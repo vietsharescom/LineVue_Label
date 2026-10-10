@@ -1,0 +1,14 @@
+﻿__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+venv/
+.venv/
+*.egg-info/
+.env
+
+# Session logs -- cac phien cu khong can push
+docs/records/*.md
+!docs/records/.gitkeep
+# NGOAI LE: LATEST_SESSION.md PHAI push de dong bo Desktop <-> Laptop
+!docs/records/LATEST_SESSION.md
