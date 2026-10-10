@@ -2,7 +2,19 @@
 # ISO/IEC 42001:2023 | Khoi tao: 2026-10-10
 
 ## [Unreleased]
-- Chua co release
+- 2026-10-10: AIMS_MANUAL v1.9 §14 Jira (nguon duy nhat cho tien do, J1-J7, thu 2 tuan); PROJECT_STATUS ban giao; LVL-SES-20261010-02
+- 2026-10-10: Bao cao phien / ngay: chuan song (PROJECT_STATUS) + bat bien (moi phien 1 tep), thu muc thang sessions/YYYY-MM, daily/YYYY-MM (AIMS_MANUAL v1.8); check_docs kiem thang khop ngay
+- 2026-10-10: AIMS_MANUAL v1.7 §13 luu tru: thi nghiem 1 ma 1 thu muc experiments/LVL-EXP-.../ (README ke hoach+ket qua, config, RUN_INFO tu sinh, results, figs, docx), runs/ ngoai git; scripts/run_exp.py (tu choi khi chua APPROVED, tu ghi RUN_INFO); the dataset LVL-DS, tham khao LVL-REF, cua vao _inbox/; mau EXP/DS/REF; check_docs kiem thu muc thi nghiem + so ket qua trong INDEX; bo docs/records/experiments + exp_data
+- 2026-10-10: Quy dinh tu van kiem cheo (AIMS_MANUAL v1.6 §12, luat C1-C6): 1 tep chinh LVL-CONS-NNN + thu muc nguyen van, mau CONS_TEMPLATE.md, thu muc docs/records/consultations/; consultation/261007_NEWPIPELINE.md -> source/ (NAME_MAP); check_docs kiem CONS; 12 passed
+- 2026-10-10: Co che nhac + chan chong AI quen (AIMS_MANUAL v1.4 §8): the nhac 5 lop 1 noi; .claude/settings.json hook SessionStart (ca khi compact) + UserPromptSubmit (1 dong nhac) + PreToolUse chan ghi ngoai du an + chan commit/push khi pytest do; scripts/session_digest.py, scripts/hook_guard.py, tests/test_hooks.py; check_docs mo rong (loai ho so, mo coi, COPY_MANIFEST, fig, INDEX) — 10 passed
+- 2026-10-10: Bo ISO tinh gon: docs/iso/AIMS_MANUAL.md v1.3 (thay AI_ASSISTANT_CONTROL + quy dinh trong CLAUDE.md); CLAUDE.md chi con con tro; ho so theo loai (sessions/daily/experiments/reports/decisions/meetings/sent), NAME_MAP, SENT_LOG, INDEX; scripts/check_docs.py + tests/test_check_docs.py; xoa phan template con lai (src/tests/config/.vscode) [AIMS_MANUAL]
+- 2026-10-10: Xoa dong co agent LLM cua template (src/pipeline, adapters, core orchestrator..., traceability, validation, prompts, config/pipeline|schemas|contracts) + test lien quan; giu governance/audit/documents/reporting/risk; 94 passed
+- 2026-10-10: Xoa docs/_template_iso/ (54 tep template ISO khong dung: cl01..cl10, root_files, scripts) — Andy: khong dung thi xoa; template goc o D:\ISO_framework tag iso-framework-v1.1
+- 2026-10-10: Doi ten theo ISO (Andy: chi can 1 theo iso, bo ten de bai): docs/iso/DE_BAI.md -> SRS.md, KIEN_TRUC.md -> SOFTWARE_ARCHITECTURE.md; sua moi lien ket
+- 2026-10-10: Xoa PROJECT_INFO_FORM.md (Andy: bo di) — noi dung da vao docs/iso/DE_BAI.md; chi con 1 de bai
+- 2026-10-10: Rut gon tai lieu nen (Andy ok): BRS + SRS + RTM -> docs/iso/DE_BAI.md; SOFTWARE_ARCHITECTURE + SOFTWARE_DESIGN -> docs/iso/KIEN_TRUC.md; AI_ASSISTANT_CONTROL -> CLAUDE.md; xoa 6 tep da gop; sua lien ket README / CLAUDE.md / PROJECT_STATUS / end / note / FID_TEMPLATE
+- 2026-10-10: To chuc lai theo khuon D:\Euka_Email_Intelligence (Andy: ISO don gian, de bai la cot loi): docs/iso/ (BRS = de bai, SRS theo tang, SAD, SDD khung, RTM STUB, AI_ASSISTANT_CONTROL, CAL_REFERENCES, fig/); docs/records/ (source, cal_inputs, consultation, COPY_MANIFEST); PROJECT_STATUS.md gop LATEST_SESSION + PENDING; cl01..cl10 -> docs/_template_iso/ (tham khao); .gitignore: docs/records vao git; bo huong PROJECT_KICKOFF
+- 2026-10-10: PROJECT_KICKOFF.md v0.1 DRAFT (S1-S9 dien tu slide James + scope James 16/09 + CAL-RPT-023/024/025 + quet web Qwen3-VL / SAM 3.1); S10 cho Andy ky
 
 ## [2026-10-10] -- INIT
 - Khoi tao project tu ISO_framework template (tag iso-framework-v1.1, 6fa186f) bang New-ISOProject.ps1

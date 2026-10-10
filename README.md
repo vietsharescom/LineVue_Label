@@ -1,17 +1,20 @@
 # LineVue_Label (LVL)
-## Dự án auto-label khách số 1 — ISO/IEC 42001:2023 (template ISO_EU_CA `iso-framework-v1.1`)
-
-**Mục tiêu:** đưa một lớp lỗi mới của một khách công nghiệp từ 0 nhãn tới bộ nhãn mask đã duyệt + model pre-label đạt mức chốt trên gold (quy trình slide James 09/10: Cold start → Stage 1 → Stage 2).
-**Trạng thái:** PRE-KICKOFF (2026-10-10). Bắt đầu: đọc `docs/records/LATEST_SESSION.md`.
-**Code gán nhãn:** dùng từ Auto-Label CAL (`D:\Auto_Label`) theo tag — xem `docs/cl02_normative_references/CAL_REFERENCES.md`.
+Dự án auto-label khách số 1 — nhãn mask cho lớp lỗi mới từ 0 nhãn (slide James 09/10). Code gán nhãn lõi: CAL `D:\Auto_Label` (theo tag).
 
 | Cần | Ở đâu |
 |---|---|
-| Quy tắc làm việc của AI | `CLAUDE.md` |
-| Bộ nhớ giữa phiên | `docs/records/LATEST_SESSION.md`, `docs/records/PENDING.md` |
-| Nguồn đầu vào (slide, phân tích) | `docs/cl04_context/` (`source/`, `cal_inputs/`, `COPY_MANIFEST.md`) |
-| Lưu đồ | `docs/cl08_operation/fig/` (figA = đúng slide, figB = tối ưu) |
-| Tài liệu ISO bắt buộc | `docs/cl01_scope/` … `docs/cl10_improvement/` |
-| Kickoff (ký trước mọi FID) | `docs/cl08_operation/PROJECT_KICKOFF.md` |
+| **Yêu cầu dự án (SRS)** — vấn đề, mục tiêu, yêu cầu, truy vết | [docs/iso/SRS.md](docs/iso/SRS.md) |
+| Kiến trúc + thiết kế + lưu đồ | [docs/iso/SOFTWARE_ARCHITECTURE.md](docs/iso/SOFTWARE_ARCHITECTURE.md) |
+| **Sổ tay quản lý** — trình tự, hồ sơ, đặt tên, phiên bản, lưu trữ, kiểm soát AI, mở / đóng phiên | [docs/iso/AIMS_MANUAL.md](docs/iso/AIMS_MANUAL.md) |
+| Trạng thái + việc đang làm + việc mở | [PROJECT_STATUS.md](PROJECT_STATUS.md) |
+| Chỉ mục mọi hồ sơ (FID, phiên, ngày, thí nghiệm, báo cáo…) | [docs/records/INDEX.md](docs/records/INDEX.md) |
+| Tên cũ → tên mới | [docs/records/NAME_MAP.md](docs/records/NAME_MAP.md) |
+| **Thí nghiệm** — mỗi mã một thư mục (kế hoạch, kết quả, hình, Word) | `experiments/LVL-EXP-…/` (mẫu `EXP_TEMPLATE.md`; chạy `python scripts/run_exp.py LVL-EXP-NNN -- <lệnh>`) |
+| Đưa tài liệu / ảnh / dataset vào | thả vào `_inbox/` (hoặc dán chat + `lưu tham khảo: <chủ đề>`) — AIMS_MANUAL §13.3 |
+| Thẻ dataset · tài liệu tham khảo | `docs/records/datasets/` · `docs/records/references/` |
+| Tư vấn kiểm chéo (AI khác / dev) | `docs/records/consultations/` (mẫu `CONS_TEMPLATE.md`, quy định AIMS_MANUAL §12) |
+| Nguồn chép từ CAL | [docs/records/COPY_MANIFEST.md](docs/records/COPY_MANIFEST.md) |
+| Đường dẫn về Auto_Label | [docs/iso/CAL_REFERENCES.md](docs/iso/CAL_REFERENCES.md) |
+| Thay đổi | [CHANGELOG.md](CHANGELOG.md) |
 
-Template gốc: `D:\ISO_framework` (README template giữ trong repo đó).
+Kiểm quy định: `python -m pytest tests -q` (chạy `scripts/check_docs.py`). Template ISO gốc: `D:\ISO_framework` tag `iso-framework-v1.1`.

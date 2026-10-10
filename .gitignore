@@ -7,15 +7,9 @@ venv/
 *.egg-info/
 .env
 
-# Session logs -- cac phien cu khong can push
-docs/records/*.md
-!docs/records/.gitkeep
-# NGOAI LE: LATEST_SESSION.md PHAI push de dong bo Desktop <-> Laptop
-!docs/records/LATEST_SESSION.md
 
 # LVL (2026-10-10): du lieu / model ngoai git; ho so phien can trong git
 data/
 models/
-experiments/
-!docs/records/PENDING.md
-!docs/records/LVL-SES-*.md
+runs/
+_inbox/

@@ -1,0 +1,78 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"$CLAUDE_PROJECT_DIR/scripts/session_digest.py\" --json",
+            "timeout": 20,
+            "statusMessage": "LVL: nap trang thai + the nhac 5 lop..."
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"$CLAUDE_PROJECT_DIR/scripts/session_digest.py\" --line",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write|NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"$CLAUDE_PROJECT_DIR/scripts/hook_guard.py\" path",
+            "timeout": 10,
+            "statusMessage": "LVL L3: kiem duong dan ghi..."
+          }
+        ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "if": "Bash(git commit*)",
+            "command": "python \"$CLAUDE_PROJECT_DIR/scripts/hook_guard.py\" commit",
+            "timeout": 300,
+            "statusMessage": "LVL: pytest + check_docs truoc commit..."
+          },
+          {
+            "type": "command",
+            "if": "Bash(git push*)",
+            "command": "python \"$CLAUDE_PROJECT_DIR/scripts/hook_guard.py\" commit",
+            "timeout": 300,
+            "statusMessage": "LVL: pytest + check_docs truoc push..."
+          }
+        ]
+      },
+      {
+        "matcher": "PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "if": "PowerShell(git commit*)",
+            "command": "python \"$CLAUDE_PROJECT_DIR/scripts/hook_guard.py\" commit",
+            "timeout": 300,
+            "statusMessage": "LVL: pytest + check_docs truoc commit..."
+          },
+          {
+            "type": "command",
+            "if": "PowerShell(git push*)",
+            "command": "python \"$CLAUDE_PROJECT_DIR/scripts/hook_guard.py\" commit",
+            "timeout": 300,
+            "statusMessage": "LVL: pytest + check_docs truoc push..."
+          }
+        ]
+      }
+    ]
+  }
+}

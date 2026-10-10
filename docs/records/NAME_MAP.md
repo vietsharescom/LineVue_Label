@@ -1,0 +1,18 @@
+# NAME_MAP — sổ tên cũ → tên mới (và tệp đã xoá)
+Quy tắc: docs/iso/AIMS_MANUAL.md §5. Mỗi lần đổi tên / chuyển chỗ / xoá tệp → 1 dòng ở đây **cùng commit**. Mã tài liệu (ID) không đổi khi đổi tên tệp.
+
+| Ngày | Tên / vị trí cũ | Tên / vị trí mới | Lý do | Commit |
+|---|---|---|---|---|
+| 2026-10-10 | `docs/cl04_context/source/`, `cal_inputs/`, `consultation/`, `COPY_MANIFEST.md` | `docs/records/source/`, `cal_inputs/`, `consultation/`, `COPY_MANIFEST.md` | tổ chức theo khuôn Euka (Andy) | (commit tổ chức lại) |
+| 2026-10-10 | `docs/cl02_normative_references/CAL_REFERENCES.md` | `docs/iso/CAL_REFERENCES.md` | như trên | như trên |
+| 2026-10-10 | `docs/cl08_operation/fig/` | `docs/iso/fig/` | như trên | như trên |
+| 2026-10-10 | `docs/records/LATEST_SESSION.md` + `PENDING.md` | gộp vào `PROJECT_STATUS.md` (đã xoá 2 tệp) | một file trạng thái (khuôn Euka) | như trên |
+| 2026-10-10 | `docs/iso/BRS.md` + `SRS.md` + `RTM.md` (bản 1) | gộp → `docs/iso/DE_BAI.md` → đổi tên `docs/iso/SRS.md` | rút gọn; "chỉ cần 1 theo iso", "bỏ tên đề bài" (Andy) | như trên |
+| 2026-10-10 | `docs/iso/SOFTWARE_ARCHITECTURE.md` (bản 1) + `SOFTWARE_DESIGN.md` | gộp → `KIEN_TRUC.md` → đổi tên `docs/iso/SOFTWARE_ARCHITECTURE.md` | như trên | như trên |
+| 2026-10-10 | `docs/iso/AI_ASSISTANT_CONTROL.md` | gộp vào `docs/iso/AIMS_MANUAL.md` §8 (đã xoá) | một sổ tay quản lý | như trên |
+| 2026-10-10 | `PROJECT_INFO_FORM.md`, `PROJECT_KICKOFF.md` | đã xoá — nội dung vào `docs/iso/SRS.md` | Andy: "bỏ đi", kickoff không cần | như trên |
+| 2026-10-10 | `docs/cl01…cl10/`, `docs/_template_iso/`, `START_ENGINE.md`, `QUICK_REFERENCE.md`, `AGENTS.md`, `LINEAGE.md`, `CLAUDE_INIT_PROMPT.md`, `CLAUDE_SYNC_PROMPT.md`, `scripts/*.ps1`, `session_end.ps1` | đã xoá (template không dùng) | Andy: "không dùng thì xoá"; gốc ở `D:\ISO_framework` tag `iso-framework-v1.1` | như trên |
+| 2026-10-10 | `src/`, `tests/`, `prompts/`, `config/`, `conftest.py`, `.vscode/` (động cơ agent LLM + thư viện template) | đã xoá; `tests/` mới chỉ có `test_check_docs.py` | Andy: "dư thì xoá", "template không dùng bỏ cho gọn" | như trên |
+| 2026-10-10 | `docs/records/consultation/261007_NEWPIPELINE.md` | `docs/records/source/261007_NEWPIPELINE.md` | bản tư vấn cũ chép từ CAL là nguồn đầu vào; thư mục tư vấn mới là `consultations/` theo AIMS_MANUAL §12 | (commit tổ chức lại) |
+| 2026-10-10 | `docs/records/experiments/`, `docs/records/exp_data/` (chưa có hồ sơ) | `experiments/LVL-EXP-…/` (một mã một thư mục, trong git); phần nặng `runs/` ngoài git | AIMS_MANUAL v1.7 §13.1 — Andy: "cùng 1 thử nghiệm lưu quá nhiều nơi" | (commit tổ chức lại) |
+| 2026-10-10 | `docs/records/sessions/LVL-SES-20261010-01.md`, `docs/records/daily/LVL-DAY-20261010.md` | `docs/records/sessions/2026-10/…`, `docs/records/daily/2026-10/…` | thư mục tháng (AIMS_MANUAL v1.8 §4) | (commit tổ chức lại) |
