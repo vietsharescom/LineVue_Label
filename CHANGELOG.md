@@ -2,6 +2,9 @@
 # ISO/IEC 42001:2023 | Khoi tao: 2026-10-10
 
 ## [Unreleased]
+- 2026-10-10: CT-006 template ISO tinh gon tach tu LVL -> D:\ISO_lean_template v1.0 (project/ + TEMPLATE_FILES.txt + sync_template.py new/pull/check + test du an mau) [CT-006]
+- 2026-10-10: AIMS_MANUAL v1.10 §8.4: cho ghi thu muc tam Claude (CA-001), chan commit nhan ca git -C .. commit, bo "if" (CA-002) [CT-004]
+- 2026-10-10: CT-004 dong: hook 4/4 chay that; hook_guard CA-001 + CA-002, test 18 passed; CLAUDE.md bay BOM; CAL_REFERENCES v1.1 @3478f70 (commit 3715774) [CT-004]
 - 2026-10-10: AIMS_MANUAL v1.9 §14 Jira (nguon duy nhat cho tien do, J1-J7, thu 2 tuan); PROJECT_STATUS ban giao; LVL-SES-20261010-02
 - 2026-10-10: Bao cao phien / ngay: chuan song (PROJECT_STATUS) + bat bien (moi phien 1 tep), thu muc thang sessions/YYYY-MM, daily/YYYY-MM (AIMS_MANUAL v1.8); check_docs kiem thang khop ngay
 - 2026-10-10: AIMS_MANUAL v1.7 §13 luu tru: thi nghiem 1 ma 1 thu muc experiments/LVL-EXP-.../ (README ke hoach+ket qua, config, RUN_INFO tu sinh, results, figs, docx), runs/ ngoai git; scripts/run_exp.py (tu choi khi chua APPROVED, tu ghi RUN_INFO); the dataset LVL-DS, tham khao LVL-REF, cua vao _inbox/; mau EXP/DS/REF; check_docs kiem thu muc thi nghiem + so ket qua trong INDEX; bo docs/records/experiments + exp_data

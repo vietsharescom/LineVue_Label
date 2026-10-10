@@ -11,7 +11,7 @@ Stage 1 → Stage 2). Yêu cầu dự án (SRS): [docs/iso/SRS.md](docs/iso/SRS.
 theo tag — đường dẫn: [docs/iso/CAL_REFERENCES.md](docs/iso/CAL_REFERENCES.md).
 
 ## WORKING_ON (đọc ĐẦU TIÊN — AIMS_MANUAL §11)
-**(none)** — CT-004 đóng (CA-001, CA-002), CAL_REFERENCES v1.1 @ `3478f70`, đã commit `fix(LVL): CT-004 dong …` (2026-10-10). Việc tiếp: VIỆC CẦN LÀM TIẾP #3 Jira (PA-002) hoặc #4 duyệt SRS / AIMS_MANUAL (PA-001).
+**(none)** — CT-006 xong và đã commit (LVL + commit đầu `D:\ISO_lean_template`, 2026-10-10). Việc tiếp: Jira (#10); chờ Andy quyết #12 `[PROJECT_DIR]`.
 
 ## HÀNG ĐỢI PHIÊN (AIMS_MANUAL §11b — mọi việc Andy giao trong phiên, kể cả nhắn giữa chừng; tối đa 1 ĐANG LÀM)
 | # | Việc (lời Andy, rút gọn) | Giao lúc | Trạng thái |
@@ -21,6 +21,11 @@ theo tag — đường dẫn: [docs/iso/CAL_REFERENCES.md](docs/iso/CAL_REFERENC
 | 3 | CT-004: thử chặn ghi `D:\lvl_hooktest.txt` (lọt → xoá tệp) | 2026-10-10 | XONG — bị chặn, tệp không tạo |
 | 4 | CT-004: thử chặn commit bằng tệp mồ côi (+ thử lệnh có tiền tố trước `git commit`) → xoá tệp | 2026-10-10 | XONG — chặn cả 3 đường, tệp đã xoá |
 | 5 | Ghi bẫy BOM commit message vào CLAUDE.md BẪY MÔI TRƯỜNG | 2026-10-10 | XONG |
+| 8 | AIMS_MANUAL §8.4: bổ sung nhận lệnh `git -C … commit` + cho ghi thư mục tạm Claude | 2026-10-10 | XONG — v1.10 (18 passed) |
+| 9 | CT-006 TRƯỚC Jira: tách template vào `D:\ISO_lean_template` (Andy cho tạo), git riêng, TEMPLATE_FILES.txt, ô trống `[PROJECT_CODE]`, sync_template.py, test tạo dự án mẫu | 2026-10-10 | XONG — `D:\ISO_lean_template` (44 tệp, `git init`, chưa commit); template 6 passed; dự án mẫu DMO: check_docs 0, 18 passed |
+| 10 | Jira (sau #9) | 2026-10-10 | CHỜ |
+| 11 | "commit" — (a) LVL AIMS_MANUAL v1.10 + PROJECT_STATUS + CHANGELOG; (b) commit đầu `D:\ISO_lean_template` | 2026-10-10 | XONG — 2 commit (hash: `git log -1` ở mỗi repo) |
+| 12 | Thêm ô `[PROJECT_DIR]` cho template (dòng nhắc lấy thư mục thật) — Claude đề xuất | 2026-10-10 | CHỜ Andy quyết |
 | 7 | (a) thử chặn commit đỏ kiểu `git -C … commit` (lọt → sửa `if` settings.json + CA-002) → rồi commit | 2026-10-10 | XONG — lọt → đã sửa (CA-002, 18 passed); commit `fix(LVL): CT-004 dong …` |
 | 6 | CAL_REFERENCES: đổi hash SAU khi Andy commit CAL | 2026-10-10 | XONG — `3478f70` (v1.1); 5 tệp chép không chép lại (CAL chỉ thêm dòng "đã chép" + lịch sử RPT-025) |
 
@@ -31,8 +36,8 @@ theo tag — đường dẫn: [docs/iso/CAL_REFERENCES.md](docs/iso/CAL_REFERENC
 - **Cấu trúc:** theo khuôn `D:\Euka_Email_Intelligence` (Andy 10/10): `docs/iso/` tài liệu nền · `docs/features/` FID · `docs/records/` RECORD + nguồn · `PROJECT_STATUS.md` trạng thái. Phần thừa của template ISO đã xoá (Andy: "không dùng thì xoá"); template gốc ở `D:\ISO_framework` tag `iso-framework-v1.1`.
 
 ## VIỆC CẦN LÀM TIẾP (đọc ở mỗi SESSION START)
-1. **Kiểm hook chạy thật** (CT-004): mở phiên ở `D:\LineVue_Label` phải thấy "[LVL memory digest]"; mỗi lượt thấy "[LVL nhắc]" + "[Hàng đợi phiên]"; thử ghi tệp ngoài dự án phải bị chặn. Hỏng → sửa + ghi CA.
-2. **Commit** toàn bộ phần tổ chức lại (hỏi Andy) — `docs(LVL): bo ISO tinh gon …`.
+1. Andy quyết ô `[PROJECT_DIR]` cho template (hàng đợi #12).
+2. Sửa quy trình chung sau này → sửa ở LVL rồi `python D:\ISO_lean_template\sync_template.py pull` (tệp own: chép tay + `--ack`).
 3. **Jira** (AIMS_MANUAL §14): Andy cài Jira Cloud (Free) + connector cho Claude Code (PA-002) → Claude tạo project LVL, Epic theo BO / tầng, issue theo SRS chưa làm (CT-005), thử 2 tuần.
 4. Andy duyệt `docs/iso/SRS.md` + `docs/iso/AIMS_MANUAL.md` v1.9 (PA-001) → LVL-FID-001 (hợp đồng lớp + cấu hình dự án cho Hydro).
 5. Đo Qwen3-VL bằng thư mục `experiments/LVL-EXP-001_…` + `scripts/run_exp.py` (CT-002).
@@ -47,7 +52,7 @@ theo tag — đường dẫn: [docs/iso/CAL_REFERENCES.md](docs/iso/CAL_REFERENC
 | CT-003 | Khi Andy duyệt CAL-PLN-008: chép sang `docs/records/`, cập nhật CAL_REFERENCES | Claude | OPEN |
 | CT-004 | Kiểm hook `.claude/settings.json` chạy thật trong phiên LVL đầu tiên (SessionStart, UserPromptSubmit, chặn ghi ngoài, chặn commit đỏ); hỏng → sửa + ghi CA | Claude | CLOSED 2026-10-10 — 4/4 chạy thật (V0); commit đỏ bị chặn qua PowerShell, PowerShell có tiền tố, Bash, `git -C … commit` (sau CA-002); CA-001, CA-002 |
 | CT-005 | Sau PA-002: kiểm connector chạy với gói Free; tạo project LVL + Epic (BO / tầng) + issue (SRS chưa làm, CT / PA mở); bỏ tiến độ viết tay theo §14 J1; đo J7 sau 2 tuần | Claude | OPEN |
-| CT-006 | Tách **template ISO cải tiến** từ LVL (sau khi hook đã kiểm thật CT-004 + chạy ổn 1–2 tuần): giữ phần chung — CLAUDE.md khung, `docs/iso/AIMS_MANUAL.md` (bỏ nội dung riêng LVL), mẫu FID / EXP / DS / REF / CONS, `scripts/` (check_docs, session_digest, hook_guard, run_exp), `tests/`, `.claude/` (settings + start / note / end), cây thư mục + `.gitignore`, PROJECT_STATUS / NAME_MAP / SENT_LOG rỗng; bỏ SRS / SOFTWARE_ARCHITECTURE / CAL_REFERENCES / hồ sơ LVL; thêm hướng dẫn tạo dự án mới. Vị trí + tên do Andy chọn (vd `D:\ISO_lean_template`). Andy sao chép hoặc Claude làm khi Andy bảo | Claude | OPEN |
+| CT-006 | Tách **template ISO cải tiến** từ LVL (sau khi hook đã kiểm thật CT-004 + chạy ổn 1–2 tuần): giữ phần chung — CLAUDE.md khung, `docs/iso/AIMS_MANUAL.md` (bỏ nội dung riêng LVL), mẫu FID / EXP / DS / REF / CONS, `scripts/` (check_docs, session_digest, hook_guard, run_exp), `tests/`, `.claude/` (settings + start / note / end), cây thư mục + `.gitignore`, PROJECT_STATUS / NAME_MAP / SENT_LOG rỗng; bỏ SRS / SOFTWARE_ARCHITECTURE / CAL_REFERENCES / hồ sơ LVL; thêm hướng dẫn tạo dự án mới. Vị trí + tên do Andy chọn (vd `D:\ISO_lean_template`). Andy sao chép hoặc Claude làm khi Andy bảo | Claude | DONE 2026-10-10 — `D:\ISO_lean_template` v1.0 (Andy: làm trước Jira, không chờ 1–2 tuần); `project/` + `TEMPLATE_FILES.txt` (sync / own / skel / gen) + `sync_template.py` (new / pull / check) + test (dự án mẫu xanh, canary, không lệch LVL); chờ Andy commit đầu ở template |
 | TP-001 | Câu hỏi James (BRS OPN-01…07 = CAL TP-027 + CAL-RPT-023 §9 câu 1–9) | Andy | OPEN |
 
 ### YÊU CẦU GỬI CAL (CALREQ — làm bên CAL theo CAL-FID, sau cổng D của CAL)
@@ -80,6 +85,7 @@ Nguyên văn: [docs/records/cal_inputs/CAL-RPT-025_…md](docs/records/cal_input
 | CA-002 | 2026-10-10 | Hook chặn commit đỏ **lọt** với `git -C D:\LineVue_Label commit` (thử thật, `--dry-run`, không tạo commit): `"if": "PowerShell(git commit*)"` / `"Bash(git commit*)"` trong `.claude/settings.json` chỉ khớp lệnh con bắt đầu bằng `git commit`; tùy chọn chen giữa (`-C`, `-c`, `--no-pager`) không khớp. Lần thử trước Claude kết luận "không có lỗ" chỉ từ 3 kiểu lệnh — kết luận quá rộng. | Bỏ `if`; một hook `Bash\|PowerShell` gọi `hook_guard.py commit`, script tự đọc `tool_input.command` và nhận `git [tùy chọn toàn cục] commit\|push` (regex `GIT_COMMIT_RE`, không phân biệt hoa thường, có `git.exe`); lệnh khác cho qua ngay; JSON lỗi → vẫn chạy pytest. Test `test_guard_detects_git_commit_variants` (8 khớp / 6 không). | CLOSED 2026-10-10 — 18 passed; thử thật với tệp mồ côi: chặn `git -C … commit` (PowerShell + Bash) và `$x = 1; git commit`; `git status` vẫn chạy khi đỏ |
 
 ## LỊCH SỬ (mới nhất trên đầu)
+- **2026-10-10 (CT-006 — template ISO tinh gọn):** AIMS_MANUAL v1.10 §8.4 (thư mục tạm Claude, nhận `git -C … commit`). Dựng `D:\ISO_lean_template` (Andy cho tạo; soạn ở scratchpad rồi chép bằng PowerShell, không ghi bằng tool Write ngoài dự án): `project/` 38 tệp có ô trống `[PROJECT_CODE]` + `[PROJECT_NAME]` (thêm ô tên vì đường dẫn `D:\<tên>` nằm trong dòng nhắc L3); `TEMPLATE_FILES.txt` 39 dòng: sync 24 (code, test, mẫu hồ sơ — FIXES bỏ CAL / CALREQ / Hydro / tầng SRS riêng), own 6 (AIMS_MANUAL, CLAUDE.md, README, start / note / end — bản chung viết tay, pull báo khi LVL đổi), skel 8, gen 1 (INDEX); `sync_template.py new / pull / check`; test 6 passed (dự án mẫu DMO: check_docs 0, 18 passed). Chưa đưa Jira vào template (đang thử ở LVL). `git init`, chưa commit.
 - **2026-10-10 (CA-002):** thử thêm `git -C D:\LineVue_Label commit` khi đỏ → **lọt** (`if` trong settings.json chỉ khớp tiền tố `git commit`); kết luận "không có lỗ" ở dòng dưới là quá rộng. Sửa: bỏ `if`, hook_guard tự nhận lệnh commit / push bằng regex; 18 passed; thử thật chặn đủ 3 kiểu, `git status` vẫn chạy.
 - **2026-10-10 (CAL_REFERENCES v1.1):** Andy commit CAL `3478f70` → đổi hash tham chiếu `8fc60d7` → `3478f70`. `8fc60d7..3478f70` (10 tệp, chỉ tài liệu): 5 tệp LVL đã chép chỉ thêm dòng "Đã chép sang LVL" + lịch sử v0.8–v0.8d của RPT-025 → không chép lại. CAL còn chưa commit CAL-PLN-008 (CT-002 / CT-003 chưa làm được).
 - **2026-10-10 (CT-004 đóng):** hook 4/4 chạy thật (V0). CA-001: hook_guard chặn nhầm thư mục tạm Claude → cho phép `%TEMP%\claude\` + test (17 passed). Thử chặn ghi `D:\lvl_hooktest.txt` → chặn. Thử commit với tệp mồ côi → chặn qua PowerShell, PowerShell có tiền tố `$x=1;`, Bash (giả thuyết V3 "tiền tố lọt hook" của Claude là SAI). Bẫy BOM commit message → CLAUDE.md.

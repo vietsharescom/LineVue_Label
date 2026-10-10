@@ -1,5 +1,6 @@
-# AIMS_MANUAL.md — Sổ tay quản lý dự án LineVue_Label (LVL) | ISO/IEC 42001 + ISO 9001 Cl.7.5 + ISO/IEC/IEEE 29148 | v1.9
+# AIMS_MANUAL.md — Sổ tay quản lý dự án LineVue_Label (LVL) | ISO/IEC 42001 + ISO 9001 Cl.7.5 + ISO/IEC/IEEE 29148 | v1.10
 # Version History:
+# v1.10 2026-10-10  §8.4: chặn ghi cho phép thư mục tạm Claude (CA-001); chặn commit nhận cả `git -C … commit`, bỏ `"if"` (CA-002) — Andy: "bổ sung 2 ý vào AIMS_MANUAL §8.4".
 # v1.9  2026-10-10  §14 Jira là nguồn duy nhất cho tiến độ (J1–J7), thử 2 tuần ở LVL — Andy: "tôi sẽ cài jira, làm như đề cập".
 # v1.8  2026-10-10  §4 báo cáo phiên / ngày theo chuẩn "sống + bất biến", thư mục tháng sessions/YYYY-MM, daily/YYYY-MM — Andy: "báo cáo phiên… chuẩn mực thế nào… phải có folder cho gọn".
 # v1.7  2026-10-10  §13 lưu trữ: thí nghiệm một mã một thư mục (E1–E6, run_exp.py tự ghi RUN_INFO), dataset (thẻ DS), tham khảo (REF),
@@ -198,8 +199,8 @@ HÀNG ĐỢI (§11b): mọi việc Andy giao → ghi ngay 1 dòng; chỉ 1 việ
 |---|---|---|---|
 | Mở phiên, **sau khi ngữ cảnh bị nén (compact)**, clear, resume | `SessionStart` | nạp WORKING_ON, 3 việc tiếp, việc mở, sai sót mở + **thẻ nhắc §8.1** | `scripts/session_digest.py --json` |
 | Mỗi lượt Andy gửi tin | `UserPromptSubmit` | thêm **1 dòng nhắc** (§8.1 REMIND-LINE) + **hàng đợi phiên** (§11b) | `scripts/session_digest.py --line` |
-| Trước khi sửa / ghi tệp | `PreToolUse` (Edit / Write / NotebookEdit) | **chặn** nếu đường dẫn ngoài `D:\LineVue_Label` | `scripts/hook_guard.py path` |
-| Trước `git commit` / `git push` | `PreToolUse` (Bash / PowerShell) | chạy `pytest` (gồm check_docs); **chặn** nếu đỏ | `scripts/hook_guard.py commit` |
+| Trước khi sửa / ghi tệp | `PreToolUse` (Edit / Write / NotebookEdit) | **chặn** nếu đường dẫn ngoài `D:\LineVue_Label`; **ngoại lệ duy nhất:** thư mục tạm của Claude Code `%TEMP%\claude\` (scratchpad — tệp tạm như commit message), chỉ đường dẫn tuyệt đối, `..` thoát ra vẫn bị chặn (CA-001) | `scripts/hook_guard.py path` |
+| Trước `git commit` / `git push` | `PreToolUse` (Bash / PowerShell, **mọi lệnh**, không dùng `"if"`) | script tự đọc lệnh, nhận `git [tùy chọn toàn cục: -C <thư mục>, -c k=v, --no-pager…] commit\|push` ở bất kỳ vị trí nào (sau `;`, `&&`; có `git.exe`) → chạy `pytest` (gồm check_docs); **chặn** nếu đỏ; lệnh khác cho qua ngay. Không dùng `"if": "Bash(git commit*)"` vì nó chỉ khớp tiền tố — `git -C … commit` đã lọt (CA-002) | `scripts/hook_guard.py commit` |
 Hook không thay được việc Andy duyệt (L4) — chỉ bảo đảm lời nhắc luôn có mặt và việc cấm không lọt.
 
 ## 9. KIỂM TRA BẰNG CODE (nhẹ)
@@ -333,4 +334,4 @@ không theo kịp, tốn thời gian, rối. Andy đã học Jira, có phần m�
 | J7 Thước đo sau 2 tuần | (a) Andy chỉ nhìn board, không đọc tệp tiến độ; (b) không còn tệp tiến độ viết tay; (c) báo cáo James vài phút. Đạt → áp cho CAL (CAL CT-142); không đạt → BOARD.md tự sinh trong repo |
 **Trạng thái:** CHỜ Andy cài Jira + connector (PA-002, CT-005). Chưa kiểm connector chạy với gói Free (V3).
 
-*AIMS_MANUAL v1.9 DRAFT | LineVue_Label | 2026-10-10*
+*AIMS_MANUAL v1.10 DRAFT | LineVue_Label | 2026-10-10*
