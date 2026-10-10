@@ -36,40 +36,12 @@
         ]
       },
       {
-        "matcher": "Bash",
+        "matcher": "Bash|PowerShell",
         "hooks": [
           {
             "type": "command",
-            "if": "Bash(git commit*)",
             "command": "python \"$CLAUDE_PROJECT_DIR/scripts/hook_guard.py\" commit",
-            "timeout": 300,
-            "statusMessage": "LVL: pytest + check_docs truoc commit..."
-          },
-          {
-            "type": "command",
-            "if": "Bash(git push*)",
-            "command": "python \"$CLAUDE_PROJECT_DIR/scripts/hook_guard.py\" commit",
-            "timeout": 300,
-            "statusMessage": "LVL: pytest + check_docs truoc push..."
-          }
-        ]
-      },
-      {
-        "matcher": "PowerShell",
-        "hooks": [
-          {
-            "type": "command",
-            "if": "PowerShell(git commit*)",
-            "command": "python \"$CLAUDE_PROJECT_DIR/scripts/hook_guard.py\" commit",
-            "timeout": 300,
-            "statusMessage": "LVL: pytest + check_docs truoc commit..."
-          },
-          {
-            "type": "command",
-            "if": "PowerShell(git push*)",
-            "command": "python \"$CLAUDE_PROJECT_DIR/scripts/hook_guard.py\" commit",
-            "timeout": 300,
-            "statusMessage": "LVL: pytest + check_docs truoc push..."
+            "timeout": 300
           }
         ]
       }

@@ -26,4 +26,4 @@ docs/iso/CAL_REFERENCES.md        Đường dẫn đọc về Auto_Label
 `start` / `note` / `end` → `.claude/commands/`.
 
 ## BẪY MÔI TRƯỜNG
-Git Bash nuốt `\` trong path Windows và heredoc → PowerShell hoặc script file · `PYTHONIOENCODING=utf-8` khi in tiếng Việt · không có LibreOffice / pandoc: Word COM + python-docx.
+Git Bash nuốt `\` trong path Windows và heredoc → PowerShell hoặc script file · `PYTHONIOENCODING=utf-8` khi in tiếng Việt · không có LibreOffice / pandoc: Word COM + python-docx · commit message nhiều dòng: PowerShell 5.1 `Out-File -Encoding utf8` ghi **BOM** → dính vào đầu message (`git commit -F`); ghi bằng tool Write vào scratchpad, hoặc `[IO.File]::WriteAllText(p, t, (New-Object Text.UTF8Encoding $false))`; `git commit -F -` + here-string không chạy (gặp ở commit `685582e`, 2026-10-10).

@@ -1,6 +1,6 @@
 # CAL_REFERENCES.md — đường dẫn tham khảo lại Auto-Label (CAL) | LVL
-Version: v1.0 | Date: 2026-10-10 | **CAL commit tham chiếu: `8fc60d7`** (repo `D:\Auto_Label`, nhánh `main`; code D.1 + D.2 ở `fa021f0`) | Template ISO: `D:\ISO_framework` tag `iso-framework-v1.1` (`6fa186f`)
-Nguồn: CAL-RPT-025 §7d.3. **Chỉ đọc** từ LVL, không chép, không ghi vào `D:\Auto_Label`. Mở đúng phiên bản: `git -C D:\Auto_Label show 8fc60d7:<đường dẫn>` hoặc `git -C D:\Auto_Label checkout 8fc60d7` (nhớ quay lại `main`).
+Version: v1.1 | Date: 2026-10-10 | **CAL commit tham chiếu: `3478f70`** (repo `D:\Auto_Label`, nhánh `main`; code D.1 + D.2 ở `fa021f0`; v1.0 trỏ `8fc60d7` — `8fc60d7..3478f70` chỉ khác tài liệu CAL, không đổi đường dẫn nào trong bảng; tệp đã chép giữ bản @ `8fc60d7` theo COPY_MANIFEST) | Template ISO: `D:\ISO_framework` tag `iso-framework-v1.1` (`6fa186f`)
+Nguồn: CAL-RPT-025 §7d.3. **Chỉ đọc** từ LVL, không chép, không ghi vào `D:\Auto_Label`. Mở đúng phiên bản: `git -C D:\Auto_Label show 3478f70:<đường dẫn>` hoặc `git -C D:\Auto_Label checkout 3478f70` (nhớ quay lại `main`).
 Đường dẫn ở CAL đổi → sửa bảng này + cập nhật hash trong cùng một commit LVL.
 
 | Cần tra | Đường dẫn | Ghi chú |

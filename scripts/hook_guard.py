@@ -1,15 +1,21 @@
 #!/usr/bin/env python3
 """Chan bang code (docs/iso/AIMS_MANUAL.md §8.4). Doc JSON cua hook PreToolUse tu stdin.
-  python scripts/hook_guard.py path    -> chan Edit / Write / NotebookEdit ngoai D:\\LineVue_Label (L3)
-  python scripts/hook_guard.py commit  -> chay pytest (gom check_docs); chan git commit / push neu do (L2, L4)
+  python scripts/hook_guard.py path    -> chan Edit / Write / NotebookEdit ngoai D:\\LineVue_Label (L3);
+                                          cho qua thu muc tam cua Claude (%TEMP%\\claude\\, CA-001)
+  python scripts/hook_guard.py commit  -> moi lenh Bash / PowerShell: neu la git [-C ..] commit|push thi chay pytest
+                                          (gom check_docs); chan neu do (L2, L4; CA-002)
 Ma thoat 2 = chan (Claude Code dua stderr cho Claude); 0 = cho qua."""
 import json
 import os
+import re
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+# Thu muc tam cua Claude Code (scratchpad, vd C:\Users\..\AppData\Local\Temp\claude\..) — ngoai du an nhung duoc ghi (CA-001)
+CLAUDE_TMP = Path(tempfile.gettempdir()) / "claude"
 
 
 def parse_payload(raw: bytes) -> dict:
@@ -43,15 +49,26 @@ def inside(path_str: str, root: Path = ROOT) -> bool:
         return False
 
 
-def check_path(payload: dict, root: Path = ROOT) -> tuple:
+def check_path(payload: dict, root: Path = ROOT, tmp: Path = CLAUDE_TMP) -> tuple:
     if payload.get("_unreadable"):
         return 2, "[LVL L3 CHẶN] Không đọc được dữ liệu hook (JSON lỗi) — chặn để an toàn; báo Andy kiểm .claude/settings.json."
     ti = payload.get("tool_input") or {}
     target = ti.get("file_path") or ti.get("notebook_path") or ""
-    if inside(target, root):
+    if inside(target, root) or (target and Path(target).is_absolute() and inside(target, tmp)):
         return 0, ""
     return 2, (f"[LVL L3 CHẶN] Không ghi ngoài {root}: {target}. CAL (D:\\Auto_Label) chỉ được ĐỌC từ phiên LVL "
                "(AIMS_MANUAL §8, L3). Cần sửa CAL → ghi CALREQ trong PROJECT_STATUS, làm trong phiên CAL.")
+
+
+# git [tuy chon toan cuc: -C <dir>, -c k=v, --x[=y], -p ...] commit|push — CA-002: "if": "Bash(git commit*)" chi khop tien to,
+# `git -C D:\LineVue_Label commit` lot hook -> tu doc lenh tu payload, khong dua vao "if" cua settings.json
+_ARG = r"""(?:"[^"]*"|'[^']*'|\S+)"""
+GIT_COMMIT_RE = re.compile(r"\bgit(?:\.exe)?[\"']?(?:\s+(?:-[Cc]\s+" + _ARG + r"|--?[\w-]+(?:=" + _ARG + r")?))*\s+(?:commit|push)\b",
+                           re.IGNORECASE)
+
+
+def is_git_commit(command: str) -> bool:
+    return bool(GIT_COMMIT_RE.search(command or ""))
 
 
 def check_commit(root: Path = ROOT) -> tuple:
@@ -70,8 +87,12 @@ def main(argv) -> int:
     if mode == "path":
         code, msg = check_path(_payload())
     elif mode == "commit":
-        _payload()
-        code, msg = check_commit()
+        payload = _payload()
+        command = (payload.get("tool_input") or {}).get("command", "")
+        if payload.get("_unreadable") or is_git_commit(command):      # doc loi -> van chay pytest (an toan)
+            code, msg = check_commit()
+        else:
+            code, msg = 0, ""
     else:
         print("usage: hook_guard.py path|commit", file=sys.stderr)
         return 0

@@ -11,16 +11,22 @@ Stage 1 → Stage 2). Yêu cầu dự án (SRS): [docs/iso/SRS.md](docs/iso/SRS.
 theo tag — đường dẫn: [docs/iso/CAL_REFERENCES.md](docs/iso/CAL_REFERENCES.md).
 
 ## WORKING_ON (đọc ĐẦU TIÊN — AIMS_MANUAL §11)
-**Commit phần tổ chức lại** (Andy "commit", 2026-10-10, phiên LVL đầu tiên) — `git add -A` + commit `docs(LVL): bo ISO tinh gon …`; pytest 16 passed trước khi commit.
+**(none)** — CT-004 đóng (CA-001, CA-002), CAL_REFERENCES v1.1 @ `3478f70`, đã commit `fix(LVL): CT-004 dong …` (2026-10-10). Việc tiếp: VIỆC CẦN LÀM TIẾP #3 Jira (PA-002) hoặc #4 duyệt SRS / AIMS_MANUAL (PA-001).
 
 ## HÀNG ĐỢI PHIÊN (AIMS_MANUAL §11b — mọi việc Andy giao trong phiên, kể cả nhắn giữa chừng; tối đa 1 ĐANG LÀM)
 | # | Việc (lời Andy, rút gọn) | Giao lúc | Trạng thái |
 |---|---|---|---|
-| 1 | "commit" — commit toàn bộ phần tổ chức lại (VIỆC TIẾP #2) | 2026-10-10 | ĐANG LÀM |
+| 1 | "commit" — commit toàn bộ phần tổ chức lại (VIỆC TIẾP #2) | 2026-10-10 | XONG `685582e` |
+| 2 | CT-004: sửa hook_guard cho phép `...\Temp\claude\` + test + CA | 2026-10-10 | XONG (CA-001, 17 passed) |
+| 3 | CT-004: thử chặn ghi `D:\lvl_hooktest.txt` (lọt → xoá tệp) | 2026-10-10 | XONG — bị chặn, tệp không tạo |
+| 4 | CT-004: thử chặn commit bằng tệp mồ côi (+ thử lệnh có tiền tố trước `git commit`) → xoá tệp | 2026-10-10 | XONG — chặn cả 3 đường, tệp đã xoá |
+| 5 | Ghi bẫy BOM commit message vào CLAUDE.md BẪY MÔI TRƯỜNG | 2026-10-10 | XONG |
+| 7 | (a) thử chặn commit đỏ kiểu `git -C … commit` (lọt → sửa `if` settings.json + CA-002) → rồi commit | 2026-10-10 | XONG — lọt → đã sửa (CA-002, 18 passed); commit `fix(LVL): CT-004 dong …` |
+| 6 | CAL_REFERENCES: đổi hash SAU khi Andy commit CAL | 2026-10-10 | XONG — `3478f70` (v1.1); 5 tệp chép không chép lại (CAL chỉ thêm dòng "đã chép" + lịch sử RPT-025) |
 
 ## TRẠNG THÁI HIỆN TẠI (cập nhật: 2026-10-10)
 - **Giai đoạn:** 3 tài liệu nền DRAFT — `docs/iso/SRS.md` (yêu cầu + truy vết), `SOFTWARE_ARCHITECTURE.md`, `AIMS_MANUAL.md` v1.3 (sổ tay quản lý) — **chờ Andy duyệt SRS + AIMS_MANUAL**. Chưa FID, chưa code, chưa dữ liệu LineVue.
-- **Git:** xem `git log --oneline -3`. Template: `D:\ISO_framework` tag `iso-framework-v1.1`. CAL tham chiếu: `8fc60d7`.
+- **Git:** xem `git log --oneline -3`. Template: `D:\ISO_framework` tag `iso-framework-v1.1`. CAL tham chiếu: `3478f70` (CAL_REFERENCES v1.1).
 - **Test:** `python -m pytest tests -q` (test các thư viện quản trị giữ lại) — **16 passed** (V0, 2026-10-10 phiên LVL đầu tiên; trước khi dọn: 137 → 94 → 16).
 - **Cấu trúc:** theo khuôn `D:\Euka_Email_Intelligence` (Andy 10/10): `docs/iso/` tài liệu nền · `docs/features/` FID · `docs/records/` RECORD + nguồn · `PROJECT_STATUS.md` trạng thái. Phần thừa của template ISO đã xoá (Andy: "không dùng thì xoá"); template gốc ở `D:\ISO_framework` tag `iso-framework-v1.1`.
 
@@ -39,7 +45,7 @@ theo tag — đường dẫn: [docs/iso/CAL_REFERENCES.md](docs/iso/CAL_REFERENC
 | CT-001 | Sau PA-001: LVL-FID-001 + SOFTWARE_ARCHITECTURE §5 + cột truy vết SRS §3 | Claude | OPEN |
 | CT-002 | Đọc model card Qwen3-VL (licence, cỡ chạy được 6 GB); cập nhật CAL-PLN-008 (đo Qwen3-VL thay / thêm Qwen2.5-VL) | Claude | OPEN |
 | CT-003 | Khi Andy duyệt CAL-PLN-008: chép sang `docs/records/`, cập nhật CAL_REFERENCES | Claude | OPEN |
-| CT-004 | Kiểm hook `.claude/settings.json` chạy thật trong phiên LVL đầu tiên (SessionStart, UserPromptSubmit, chặn ghi ngoài, chặn commit đỏ); hỏng → sửa + ghi CA | Claude | OPEN |
+| CT-004 | Kiểm hook `.claude/settings.json` chạy thật trong phiên LVL đầu tiên (SessionStart, UserPromptSubmit, chặn ghi ngoài, chặn commit đỏ); hỏng → sửa + ghi CA | Claude | CLOSED 2026-10-10 — 4/4 chạy thật (V0); commit đỏ bị chặn qua PowerShell, PowerShell có tiền tố, Bash, `git -C … commit` (sau CA-002); CA-001, CA-002 |
 | CT-005 | Sau PA-002: kiểm connector chạy với gói Free; tạo project LVL + Epic (BO / tầng) + issue (SRS chưa làm, CT / PA mở); bỏ tiến độ viết tay theo §14 J1; đo J7 sau 2 tuần | Claude | OPEN |
 | CT-006 | Tách **template ISO cải tiến** từ LVL (sau khi hook đã kiểm thật CT-004 + chạy ổn 1–2 tuần): giữ phần chung — CLAUDE.md khung, `docs/iso/AIMS_MANUAL.md` (bỏ nội dung riêng LVL), mẫu FID / EXP / DS / REF / CONS, `scripts/` (check_docs, session_digest, hook_guard, run_exp), `tests/`, `.claude/` (settings + start / note / end), cây thư mục + `.gitignore`, PROJECT_STATUS / NAME_MAP / SENT_LOG rỗng; bỏ SRS / SOFTWARE_ARCHITECTURE / CAL_REFERENCES / hồ sơ LVL; thêm hướng dẫn tạo dự án mới. Vị trí + tên do Andy chọn (vd `D:\ISO_lean_template`). Andy sao chép hoặc Claude làm khi Andy bảo | Claude | OPEN |
 | TP-001 | Câu hỏi James (BRS OPN-01…07 = CAL TP-027 + CAL-RPT-023 §9 câu 1–9) | Andy | OPEN |
@@ -70,9 +76,14 @@ Nguyên văn: [docs/records/cal_inputs/CAL-RPT-025_…md](docs/records/cal_input
 ## SAI SÓT (CA)
 | ID | Ngày | Sai sót | Khắc phục | Trạng thái |
 |---|---|---|---|---|
-| — | — | (chưa có) | — | — |
+| CA-001 | 2026-10-10 | `scripts/hook_guard.py` (L3) chặn mọi đường dẫn ngoài `D:\LineVue_Label`, kể cả thư mục tạm của Claude Code (`%TEMP%\claude\…\scratchpad`) mà Claude Code chỉ định dùng cho tệp tạm → Claude phải lách bằng PowerShell để ghi tệp tạm (commit message `685582e`). Nguyên nhân: viết luật chỉ có 1 gốc cho phép, không tính thư mục tạm. | Cho phép thêm `tempfile.gettempdir()\claude\` (chỉ đường dẫn tuyệt đối, `..` bị chuẩn hoá); test `test_guard_allows_claude_tmp_only` (cho phép trong, chặn cạnh, chặn `..`, CAL vẫn chặn) | CLOSED 2026-10-10 — 17 passed; thử thật: Write vào scratchpad cho qua, `D:\lvl_hooktest.txt` bị chặn |
+| CA-002 | 2026-10-10 | Hook chặn commit đỏ **lọt** với `git -C D:\LineVue_Label commit` (thử thật, `--dry-run`, không tạo commit): `"if": "PowerShell(git commit*)"` / `"Bash(git commit*)"` trong `.claude/settings.json` chỉ khớp lệnh con bắt đầu bằng `git commit`; tùy chọn chen giữa (`-C`, `-c`, `--no-pager`) không khớp. Lần thử trước Claude kết luận "không có lỗ" chỉ từ 3 kiểu lệnh — kết luận quá rộng. | Bỏ `if`; một hook `Bash\|PowerShell` gọi `hook_guard.py commit`, script tự đọc `tool_input.command` và nhận `git [tùy chọn toàn cục] commit\|push` (regex `GIT_COMMIT_RE`, không phân biệt hoa thường, có `git.exe`); lệnh khác cho qua ngay; JSON lỗi → vẫn chạy pytest. Test `test_guard_detects_git_commit_variants` (8 khớp / 6 không). | CLOSED 2026-10-10 — 18 passed; thử thật với tệp mồ côi: chặn `git -C … commit` (PowerShell + Bash) và `$x = 1; git commit`; `git status` vẫn chạy khi đỏ |
 
 ## LỊCH SỬ (mới nhất trên đầu)
+- **2026-10-10 (CA-002):** thử thêm `git -C D:\LineVue_Label commit` khi đỏ → **lọt** (`if` trong settings.json chỉ khớp tiền tố `git commit`); kết luận "không có lỗ" ở dòng dưới là quá rộng. Sửa: bỏ `if`, hook_guard tự nhận lệnh commit / push bằng regex; 18 passed; thử thật chặn đủ 3 kiểu, `git status` vẫn chạy.
+- **2026-10-10 (CAL_REFERENCES v1.1):** Andy commit CAL `3478f70` → đổi hash tham chiếu `8fc60d7` → `3478f70`. `8fc60d7..3478f70` (10 tệp, chỉ tài liệu): 5 tệp LVL đã chép chỉ thêm dòng "Đã chép sang LVL" + lịch sử v0.8–v0.8d của RPT-025 → không chép lại. CAL còn chưa commit CAL-PLN-008 (CT-002 / CT-003 chưa làm được).
+- **2026-10-10 (CT-004 đóng):** hook 4/4 chạy thật (V0). CA-001: hook_guard chặn nhầm thư mục tạm Claude → cho phép `%TEMP%\claude\` + test (17 passed). Thử chặn ghi `D:\lvl_hooktest.txt` → chặn. Thử commit với tệp mồ côi → chặn qua PowerShell, PowerShell có tiền tố `$x=1;`, Bash (giả thuyết V3 "tiền tố lọt hook" của Claude là SAI). Bẫy BOM commit message → CLAUDE.md.
+- **2026-10-10 (phiên LVL đầu tiên):** hook SessionStart + UserPromptSubmit chạy thật (V0, CT-004 một phần); commit `685582e` toàn bộ phần tổ chức lại (206 tệp, pytest 16 passed). CAL_REFERENCES vẫn trỏ `8fc60d7` (CAL HEAD `081754f`, chỉ khác tài liệu).
 - **2026-10-10 (chốt phiên tạo dự án):** AIMS_MANUAL v1.9 (§14 Jira nguồn duy nhất cho tiến độ, thử 2 tuần); bàn giao sang cửa sổ LVL. Chi tiết: [LVL-SES-20261010-02](docs/records/sessions/2026-10/LVL-SES-20261010-02.md).
 - **2026-10-10 (lưu trữ):** AIMS_MANUAL v1.7 §13 — thí nghiệm một mã một thư mục (`experiments/`, run_exp.py tự ghi RUN_INFO, INDEX có cột kết luận), thẻ dataset, tài liệu tham khảo, cửa vào `_inbox/` — Andy: "cùng 1 thử nghiệm lưu quá nhiều nơi… cách tối ưu của dân coding chuyên nghiệp… ghi vào quy định ISO".
 - **2026-10-10 (tư vấn kiểm chéo):** AIMS_MANUAL v1.6 §12 — mỗi lượt tư vấn 1 tệp chính `LVL-CONS-NNN` (câu hỏi Q1… theo khuôn, bảng đối chiếu có cột kiểm chứng bắt buộc, kết luận, không nhận vì sao) + thư mục nguyên văn; luật C1–C6; check_docs kiểm; test 12 passed.

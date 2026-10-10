@@ -54,6 +54,25 @@ def test_guard_payload_with_bom_still_blocks_and_garbage_blocks():
     assert guard.check_path(guard.parse_payload(b"{khong phai json"))[0] == 2    # doc loi -> chan, khong cho qua
 
 
+def test_guard_allows_claude_tmp_only(tmp_path):                     # CA-001: thu muc tam cua Claude duoc ghi
+    tmp = tmp_path / "claude"
+    assert guard.check_path({"tool_input": {"file_path": str(tmp / "sess" / "scratchpad" / "msg.txt")}}, tmp=tmp)[0] == 0
+    assert guard.check_path({"tool_input": {"file_path": str(tmp_path / "khac.txt")}}, tmp=tmp)[0] == 2       # canh claude\ -> chan
+    assert guard.check_path({"tool_input": {"file_path": str(tmp / ".." / "khac.txt")}}, tmp=tmp)[0] == 2      # ..\ thoat ra -> chan
+    assert guard.check_path({"tool_input": {"file_path": "D:\\Auto_Label\\x.md"}}, tmp=tmp)[0] == 2            # CAL van chan
+    assert guard.CLAUDE_TMP.name == "claude"
+
+
+def test_guard_detects_git_commit_variants():                       # CA-002: `git -C .. commit` tung lot hook
+    for cmd in ("git commit -m x", "git -C D:\\LineVue_Label commit --dry-run", "git -C \"D:\\a b\" commit",
+                "$x = 1; git commit -F m.txt", "cd /d/LineVue_Label && git push", "git --no-pager -c a=b commit",
+                "\"C:\\Program Files\\Git\\bin\\git.exe\" commit", "GIT COMMIT"):
+        assert guard.is_git_commit(cmd), cmd
+    for cmd in ("git status --short", "git -C D:\\Auto_Label log --oneline -1", "git log --grep commit",
+                "python -m pytest tests -q", "", "git diff --stat"):
+        assert not guard.is_git_commit(cmd), cmd
+
+
 def test_guard_allows_inside_and_relative():
     assert guard.check_path({"tool_input": {"file_path": str(ROOT / "docs" / "iso" / "SRS.md")}})[0] == 0
     assert guard.check_path({"tool_input": {"file_path": "docs/iso/SRS.md"}})[0] == 0
