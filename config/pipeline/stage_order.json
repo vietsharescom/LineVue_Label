@@ -1,0 +1,10 @@
+﻿{
+  "version": "1.0",
+  "standard": "ISO/IEC 42001:2023 Clause 8.4",
+  "description": "Pipeline stage execution order -- FROZEN.",
+  "stage_order": [
+    "L0_INPUT","L1_SEMANTIC","L2_ENFORCER","L3_ROUTING",
+    "L4_DECISION_AUTHORITY","L5_POLICY_ENGINE","L6_AGENT",
+    "L7_MEMORY_TOOL","L8_RECOVERY","L9_RESPONSE","L10_OBSERVABILITY"
+  ]
+}
