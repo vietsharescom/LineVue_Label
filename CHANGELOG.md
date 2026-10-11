@@ -2,6 +2,9 @@
 # ISO/IEC 42001:2023 | Khoi tao: 2026-10-10
 
 ## [Unreleased]
+- 2026-10-11: LVL-REF-001 Qwen3-VL model card (Apache-2.0, cỡ chạy RTX 2060) [CT-002]; LVL-FID-001 v0.2 (Q-03 shape_group theo CLM-163/184/281) [CT-001]
+- 2026-10-11: LVL-FID-001 v0.1 DRAFT hop dong lop + cau hinh du an Hydro (chi cau hinh, 7 lop doc tu du lieu goc) [CT-001]; Jira: Epic LVL-5..11, issue LVL-12..18, sprint LVL Sprint 1 [CT-005]; LVL-SES-20261010-03
+- 2026-10-10: SRS v1.0 + AIMS_MANUAL v1.10 APPROVED (commit ba0b7e1) [PA-001]
 - 2026-10-10: CT-006 template ISO tinh gon tach tu LVL -> D:\ISO_lean_template v1.0 (project/ + TEMPLATE_FILES.txt + sync_template.py new/pull/check + test du an mau) [CT-006]
 - 2026-10-10: AIMS_MANUAL v1.10 §8.4: cho ghi thu muc tam Claude (CA-001), chan commit nhan ca git -C .. commit, bo "if" (CA-002) [CT-004]
 - 2026-10-10: CT-004 dong: hook 4/4 chay that; hook_guard CA-001 + CA-002, test 18 passed; CLAUDE.md bay BOM; CAL_REFERENCES v1.1 @3478f70 (commit 3715774) [CT-004]
