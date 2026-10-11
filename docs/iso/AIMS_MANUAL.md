@@ -1,5 +1,6 @@
-# AIMS_MANUAL.md — Sổ tay quản lý dự án LineVue_Label (LVL) | ISO/IEC 42001 + ISO 9001 Cl.7.5 + ISO/IEC/IEEE 29148 | v2.0 DRAFT
+# AIMS_MANUAL.md — Sổ tay quản lý dự án LineVue_Label (LVL) | ISO/IEC 42001 + ISO 9001 Cl.7.5 + ISO/IEC/IEEE 29148 | v2.1 DRAFT
 # Version History:
+# v2.1  2026-10-11  DRAFT — §11c HAI MÁY (desktop chính / laptop) đồng bộ qua GitHub (M1–M6); `start` thêm `git fetch` + báo lệch origin; `end` thêm cập nhật Jira + hỏi push; §5 commit mang mã issue Jira `LVL-NN`; §14 J3 bỏ tầng dự án cũ, J8 GitHub for Jira, trạng thái thật; `.gitattributes` (LF) — kiểm laptop 2026-10-11 (#44) → Andy: "đồng ý" → "Làm S1–S6".
 # v2.0  2026-10-11  DRAFT — bỏ mọi phần thiết kế từ dự án cũ (vai trò "nền tảng code" ở dự án cũ, yêu cầu gửi dự án cũ, tệp đường dẫn sang dự án cũ, thư mục chép vào, hình, dữ liệu Hydro, bước so hash ở `start`, cột "bài học gốc"); thêm luật **mọi yêu cầu / thiết kế chỉ dựa vào `docs/records/source/`** — Andy: "làm lại từ đầu xoá hết những phần của claude từ auto lable thiết kế trên dự án này" · "tất cả phải dựa vào đây D:\LineVue_Label\docs\records\source" · "ngay từ lúc này". Chờ Andy duyệt lại.
 # v1.10 2026-10-10  APPROVED — Andy: "PA-001 ok approve" (nội dung như v1.10 DRAFT; giữ số v1.10 thay vì đặt lại v1.0 để khỏi lẫn với lịch sử).
 # v1.10 2026-10-10  §8.4: chặn ghi cho phép thư mục tạm Claude (CA-001); chặn commit nhận cả `git -C … commit`, bỏ `"if"` (CA-002) — Andy: "bổ sung 2 ý vào AIMS_MANUAL §8.4".
@@ -22,7 +23,7 @@
 #                    có link và được cập nhật"; kiểm tệp mồ côi; bỏ thư viện template.
 # v1.0  2026-10-10  Bản đầu — Andy: "bộ ISO tinh gọn, đủ dùng, chặt chẽ nhưng nhẹ". Gom từ CAL (5 lớp, vòng đời GOV-001 §5.2b, đặt tên
 #                    GOV-002) + khuôn Euka. Chuẩn chỉ dùng làm khung, không xin chứng nhận.
-# Trạng thái: v2.0 DRAFT — chờ Andy duyệt lại (PA-008); bản v1.10 APPROVED (Andy 2026-10-10, PA-001) còn trong git. NGUỒN DUY NHẤT cho "làm thế nào, ghi ở đâu, đặt tên gì, ai chịu trách nhiệm".
+# Trạng thái: v2.1 DRAFT — chờ Andy duyệt lại (PA-008); bản v1.10 APPROVED (Andy 2026-10-10, PA-001) còn trong git. NGUỒN DUY NHẤT cho "làm thế nào, ghi ở đâu, đặt tên gì, ai chịu trách nhiệm".
 # ============================================================================
 
 ## 1. BỘ TÀI LIỆU NỀN (chỉ chừng này — thêm loại mới phải sửa sổ tay này trước)
@@ -96,7 +97,7 @@ SES / DAY / MOM: dòng 2 `ID: LVL-SES-YYYYMMDD-NN | Date: YYYY-MM-DD` (không c�
 Mỗi lần đổi version: thêm dòng lịch sử (version · ngày · thay đổi). Bản Word / PDF xuất ra mang đúng version: `<tên>_vX.Y.docx`; bản đã gửi đi là bản đóng băng trong `sent/`.
 **Tên cũ / tên mới:** đổi tên hoặc chuyển chỗ tệp → dùng `git mv` + **một dòng trong [NAME_MAP.md](../records/NAME_MAP.md)** cùng commit + sửa mọi liên kết trỏ tới tên cũ (check_docs bắt liên kết hỏng). Mã tài liệu (ID) **không bao giờ đổi** khi đổi tên tệp.
 **Mã trong văn bản:** BO-NN · SRS-<TẦNG>-NNN (tầng theo SRS: CS / ST1 / ST2 / P1) · ADD-NN (đề xuất ngoài slide) · ô slide SL1-1… · Q-n trong LVL-CONS · ACC-NN · OPN-NN · R-NN · CA-NNN · PA / CT / TP-NNN.
-**Commit:** `<feat|fix|docs|test|chore>(LVL): <mô tả> [<mã>]`. **Cấm:** tên "master / final / synthesis / new / copy".
+**Commit:** `<feat|fix|docs|test|chore>(LVL): <mô tả> [<mã>, LVL-NN]` — `LVL-NN` = issue Jira của việc (§14 J8: Jira tự gắn commit vào issue); việc không có issue → chỉ `[<mã>]`. **Cấm:** tên "master / final / synthesis / new / copy".
 
 ## 6. LƯU TRỮ — BẢNG ĐĂNG KÝ MỌI ĐƯỜNG DẪN (không có ở đây = thừa → xoá hoặc đăng ký)
 Andy 2026-10-10: *"folder hay file nào giữ lại đều có ý nghĩa và có link và có được tương tác cập nhật"*. `check_docs.py` báo tệp không thuộc dòng nào.
@@ -108,6 +109,7 @@ Andy 2026-10-10: *"folder hay file nào giữ lại đều có ý nghĩa và có
 | `PROJECT_STATUS.md` | trạng thái, việc mở, quyết định, sai sót, lịch sử | CLAUDE.md, README, start / end | Claude · đầu / cuối phiên, sau mỗi hạng mục |
 | `CHANGELOG.md` | nhật ký thay đổi có mã | README, §4 | Claude · mỗi thay đổi |
 | `.gitignore` | giữ `data/ models/ runs/ _inbox/` ngoài git | §6 | Claude · khi thêm loại dữ liệu |
+| `.gitattributes` | tệp chữ lưu LF trên mọi máy (desktop / laptop) | §11c | Claude · khi thêm loại tệp nhị phân |
 | `requirements.txt` | thư viện chạy test (`pytest`) | §9 | Claude · khi thêm thư viện |
 | `.claude/commands/` (`start`, `note`, `end`) | quy trình mở / ghi nhanh / đóng phiên | CLAUDE.md, §3 | Claude · khi §3 / §4 đổi |
 | `docs/iso/SRS.md` · `SOFTWARE_ARCHITECTURE.md` · `AIMS_MANUAL.md` | tài liệu nền (§1) | README, CLAUDE.md | Claude sửa, Andy duyệt |
@@ -232,10 +234,10 @@ Thêm loại hồ sơ, đổi trình tự hoặc vai trò → sửa file này tr
 **`start` (mở phiên) — lệnh `.claude/commands/start.md`:**
 1. Đọc `PROJECT_STATUS.md`: **WORKING_ON trước tiên** — khác `(none)` = phiên trước dở → báo ALERT, hỏi Andy làm tiếp hay bỏ.
 2. Đọc LVL-SES mới nhất (và LVL-DAY hôm trước nếu là phiên đầu ngày).
-3. `git status` + `git log -5` đối chiếu PROJECT_STATUS; lệch → ALERT + CA.
+3. `git fetch origin` + đếm lệch `HEAD…origin/master` (§11c M2): origin mới hơn → ALERT, hỏi Andy cho `git pull --ff-only` **trước khi đọc / sửa gì**; rồi `git status` + `git log -5` đối chiếu PROJECT_STATUS; lệch → ALERT + CA.
 4. `python -m pytest tests -q` (gồm check_docs) — đỏ → ALERT.
 5. `_inbox/` có tệp → liệt kê, hỏi Andy (§13.3).
-6. Báo 1 khối (trạng thái · WORKING_ON · hàng đợi · inbox · test · git · 3 việc tiếp · việc mở · ALERTS) → hỏi Andy bắt đầu từ đâu.
+6. Báo 1 khối (trạng thái · WORKING_ON · hàng đợi · inbox · test · git + máy · 3 việc tiếp · việc mở · ALERTS) → hỏi Andy bắt đầu từ đâu.
 
 **Trong phiên:** trước mỗi việc ghi WORKING_ON; sau mỗi bước cập nhật WORKING_ON; quyết định / việc mới ghi ngay (`note`).
 
@@ -258,7 +260,20 @@ mới vừa làm 1 việc thì việc khác nhảy tới thế là toàn bộ vi
 2. `PROJECT_STATUS.md`: WORKING_ON (`(none)` nếu xong; còn dở → ghi rõ bước kế tiếp), TRẠNG THÁI, 3 việc tiếp, VIỆC MỞ (đóng việc xong + bằng chứng), thêm 1 dòng LỊCH SỬ.
 3. Viết `LVL-SES-YYYYMMDD-NN` (5 mục §4); phiên cuối ngày → thêm `LVL-DAY-YYYYMMDD`.
 4. CHANGELOG; `python scripts/check_docs.py --index`.
-5. Báo Andy: đã làm gì, tệp đổi, việc mở; hỏi commit / push (không tự làm).
+5. Jira (§14 J4): mỗi issue đã động tới trong phiên → đúng trạng thái + 1 comment (đã làm gì, tệp, commit nếu có).
+6. Báo Andy: đã làm gì, tệp đổi, việc mở; hỏi commit **và push** (không tự làm) — chưa push thì máy kia không thấy (§11c M3).
+
+### 11c. HAI MÁY — desktop (chính) / laptop, đồng bộ qua GitHub
+**Bối cảnh (Andy 2026-10-11):** máy chính = desktop (`D:\LineVue_Label`, GPU); laptop = máy thứ 2 (`C:\Projects\LineVue_Label`), thử làm việc giống desktop. Remote: `origin` = `github.com/vietsharescom/LineVue_Label`.
+| Luật | Nội dung |
+|---|---|
+| M1 Nguồn chung | GitHub `origin/master` là bản chung; trạng thái phiên nằm trong repo (PROJECT_STATUS, LVL-SES) nên máy nào cũng làm tiếp được |
+| M2 Mở phiên | `start` bước 3: `git fetch` + báo lệch; origin mới hơn → `git pull --ff-only` (Andy cho) trước khi làm |
+| M3 Đóng phiên | `end` bước 6: commit + **push** (Andy cho); chưa push = máy kia làm trên bản cũ |
+| M4 Một máy một lúc | không sửa cùng lúc trên hai máy; đổi máy = `end` (push) ở máy cũ → `start` (pull) ở máy mới |
+| M5 Theo máy | **desktop:** mọi việc, gồm chạy model GPU (Qwen / SAM 3), dữ liệu `data/`, template `D:\ISO_lean_template`. **laptop** (không GPU NVIDIA — V0 2026-10-11): tài liệu, Jira, thử GPT qua API (chỉ dữ liệu công khai) |
+| M6 Ngoài git | `data/`, `models/`, `runs/` không lên GitHub → không tự sang máy kia; cần thì Andy chép tay, ghi trong thẻ DS. Đường dẫn ghi cứng `D:\…` trong tài liệu: chỉ là chữ, hook dùng thư mục thật của repo (CT-008 `[PROJECT_DIR]`) |
+Ký tự xuống dòng: `.gitattributes` cố định LF cho tệp chữ → hai máy không lệch dù `core.autocrlf` khác nhau.
 
 ## 12. TƯ VẤN KIỂM CHÉO (AI khác / dev) — ít hồ sơ, kiểm chéo thật
 **Vấn đề (Andy 2026-10-10):** hay gửi *consultation request* cho AI khác / dev để kiểm chéo, hồ sơ nhiều lên. Bài học dự án trước: mỗi lượt 5–7 tệp rời,
@@ -325,11 +340,12 @@ không theo kịp, tốn thời gian, rối. Andy đã học Jira, có phần m�
 |---|---|
 | J1 Nguồn duy nhất | **Jira là nguồn DUY NHẤT cho trạng thái việc** (To Do → In Progress → Review → Done). Không viết tiến độ tay ở tệp khác. PROJECT_STATUS chỉ giữ WORKING_ON + hàng đợi phiên + quyết định |
 | J2 Repo giữ chi tiết | SRS, FID, EXP, hồ sơ ở repo. Issue Jira **trỏ** bằng mã + link tệp, **không chép nội dung** |
-| J3 Ánh xạ | Epic = BO-NN hoặc tầng (G0 / S1 / S2 / OUT) · Story / Task = LVL-FID hoặc LVL-EXP (tên issue bắt đầu bằng mã LVL) · Bug = lỗi code / CA · Sprint = 2 tuần · Definition of Ready = §3 bước ②③ · Definition of Done = §3 bước ⑤–⑦ |
+| J3 Ánh xạ | Epic = nhóm yêu cầu SRS (DOC · CS · ST1 · ST2 · P1) · Story / Task = LVL-FID hoặc LVL-EXP (tên issue bắt đầu bằng mã LVL) · Bug = lỗi code / CA · Sprint = 2 tuần · Definition of Ready = §3 bước ②③ · Definition of Done = §3 bước ⑤–⑦ |
 | J4 Claude cập nhật tự động | qua connector Jira cho Claude Code (MCP Atlassian / API). Mỗi bước §3 → chuyển trạng thái issue + comment link commit / tệp. **Token là secret: Andy tự nhập, Claude không đọc / in** |
 | J5 Báo cáo | tiến độ cho Andy / James = board + dashboard + sprint report của Jira; Word chỉ khi gửi chính thức, sinh từ dữ liệu Jira; bản gửi → `sent/` |
 | J6 L4 | tạo / sửa issue trên Jira là ghi lên dịch vụ ngoài: Andy cho phép một lần khi bật connector (ghi PROJECT_STATUS "QUYẾT ĐỊNH"); không đưa dữ liệu khách không công khai lên Jira |
 | J7 Thước đo sau 2 tuần | (a) Andy chỉ nhìn board, không đọc tệp tiến độ; (b) không còn tệp tiến độ viết tay; (c) báo cáo James vài phút. Đạt → giữ Jira, đưa vào template ISO; không đạt → BOARD.md tự sinh trong repo |
-**Trạng thái:** CHỜ Andy cài Jira + connector (PA-002, CT-005). Chưa kiểm connector chạy với gói Free (V3).
+| J8 Jira ↔ GitHub | Commit mang mã `LVL-NN` (§5) → app **GitHub for Jira** (Andy cài, miễn phí) tự hiện commit trong issue. Chưa cài → Claude comment link commit vào issue ở `end` (§11 bước 5) |
+**Trạng thái (2026-10-11):** Jira Cloud Free + connector Atlassian MCP chạy (V0: đọc issue, chuyển trạng thái — cả desktop và laptop); kế hoạch S1–S4 = LVL-23…58. Cập nhật Jira **không tự động**: Claude làm theo J4 / `end` bước 5. GitHub for Jira: chưa cài (J8). Đo J7 cuối sprint S1 (CT-005).
 
-*AIMS_MANUAL v2.0 DRAFT | LineVue_Label | 2026-10-10*
+*AIMS_MANUAL v2.1 DRAFT | LineVue_Label | 2026-10-11*

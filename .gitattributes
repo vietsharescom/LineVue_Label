@@ -1,0 +1,9 @@
+# LVL (2026-10-11, AIMS_MANUAL §11c): tep chu luu LF tren moi may (desktop / laptop), khong phu thuoc core.autocrlf
+* text=auto eol=lf
+*.jpg binary
+*.jpeg binary
+*.png binary
+*.docx binary
+*.xlsx binary
+*.pptx binary
+*.pdf binary

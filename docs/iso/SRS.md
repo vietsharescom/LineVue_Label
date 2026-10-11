@@ -1,5 +1,6 @@
-# SRS.md — System Requirements Specification, LineVue_Label (LVL) | ISO/IEC/IEEE 29148:2018 | v0.2 DRAFT
+# SRS.md — System Requirements Specification, LineVue_Label (LVL) | ISO/IEC/IEEE 29148:2018 | v0.3 DRAFT
 # Version History:
+# v0.3  2026-10-11  A1 LVL-28 — đối chiếu lại §0 với 3 ảnh slide (V0): thêm chú thích màu riêng của slide 3; bỏ phần Claude diễn giải lẫn trong §3: SRS-CS-001 bỏ "(tên lớp)", "(ảnh mẫu)" → câu hỏi OPN-09; SRS-P1-004 bỏ "trên cùng ảnh" (đã ở ADD-10); SRS-P1-006 bỏ "(cold start → Stage 1 → Stage 2)" (đã ở ADD-11).
 # v0.2  2026-10-11  Thuần đề bài James: §3 chỉ còn yêu cầu có trên 3 slide; quyết định / diễn giải của Andy tách sang §5b (không phải đề bài); tiêu chí nghiệm thu (Claude suy ra từ slide 3) → §4 ADD-09…11; ADD-01 (lời Andy) → §5b D-04; SRS-P1-003 bỏ chữ "bộ nhớ"; bỏ BO-08, SRS-P1-008 — Andy: "đúng theo đề bài gốc của jame … các file khác là do andy tự đọc và diễn giải có thể chưa hoàn hảo" → "ok".
 # v0.1  2026-10-11  Viết mới từ đầu, chỉ từ 3 slide James 09/10 — Andy: "làm lại từ đầu xoá hết những phần của claude từ auto lable thiết kế trên dự án này. Làm mới hoàn toàn để không bị nhiễm confused sau này" · "tôi cần làm lại sạch từ đầu theo như hiểu biết của claude mới nhất này". Bản cũ (v1.0–v2.0, dựng từ phân tích của dự án cũ) đã bỏ — còn trong git `3947906` (CA-004).
 # Trạng thái: DRAFT — chờ Andy duyệt. Duyệt file này = được viết FID.
@@ -46,7 +47,7 @@
 | SL3-1 | **1 · LineVue GPT Test** — *Testing visual recognition capabilities on specialized dataset*: *Test with LineVue data* · *Small initial sample set (~50 images)* · *Visual inspection of output quality & results* |
 | SL3-2 | **2 · Open Source Models** — *Evaluating local open-source VLM alternatives*: *Focus on Qwen model family* · *Benchmark local execution performance* · *Compare bounding box accuracy against proprietary models* |
 | SL3-3 | **3 · Pipeline Build** — *Constructing initial end-to-end user workflow*: *Start building single-user pipeline version* · *Establish core auto-labeling loop integration* · *Prepare base infrastructure for Phase 1 testing* |
-Chú thích màu trên slide: vàng = VLM · xanh dương = segmentation · cam = người · xanh lá = training · nét đứt = quyết định.
+Chú thích màu trên slide 1–2: vàng = VLM · xanh dương = segmentation · cam = người · xanh lá = training · nét đứt = quyết định. Slide 3: *"yellow = VLM / GPT · blue = open-source models · orange = pipeline implementation"*.
 
 ## 1. VẤN ĐỀ (TẠI SAO)
 Mỗi dự án (khách) đến với **lớp lỗi mới cần nhãn đầu tiên** (SL1). **Dữ liệu khách không bao giờ gộp**, nên **mọi dự án đều bắt đầu từ cold start**, và các lớp vào vòng ở các thời điểm khác nhau (SL1-a).
@@ -72,7 +73,7 @@ Mỗi dòng truy về **một ô slide** (§0). Khi một FID làm xong yêu c�
 ### CS — Cold start cho một lớp mới (SL1)
 | ID | Yêu cầu | Ô slide | BO | Ưu tiên | FID | Trạng thái |
 |---|---|---|---|---|---|---|
-| SRS-CS-001 | Mỗi lớp SHALL được khai bằng **type** (tên lớp), **anchors** (ảnh mẫu), **prompts** | SL1-1 | BO-01 | Must | — | chưa làm |
+| SRS-CS-001 | Mỗi lớp SHALL được khai bằng **type**, **anchors**, **prompts** (nghĩa từng mục → OPN-09) | SL1-1 | BO-01 | Must | — | chưa làm |
 | SRS-CS-002 | Mỗi lớp SHALL có **gold set nhỏ do người gán** | SL1-2 | BO-03 | Must | — | chưa làm |
 | SRS-CS-003 | Gold set SHALL NOT được dùng để train, ở bất kỳ bước nào | SL1-2, SL1-b | BO-03 | Must | — | chưa làm |
 | SRS-CS-004 | Gold set SHALL được dùng để chấm **mọi model**, bây giờ và sau này | SL1-b | BO-03 | Must | — | chưa làm |
@@ -112,9 +113,9 @@ Mỗi dòng truy về **một ô slide** (§0). Khi một FID làm xong yêu c�
 | SRS-P1-001 | SHALL thử **GPT** trên **dữ liệu LineVue**, mẫu nhỏ **~50 ảnh**, **kiểm bằng mắt** chất lượng kết quả | SL3-1 | BO-01 | Must | — | chưa làm |
 | SRS-P1-002 | SHALL đánh giá **VLM mở họ Qwen** chạy **tại chỗ** | SL3-2 | BO-06 | Must | — | chưa làm |
 | SRS-P1-003 | SHALL **đo hiệu năng thực thi tại chỗ** (*benchmark local execution performance*) | SL3-2 | BO-06 | Must | — | chưa làm |
-| SRS-P1-004 | SHALL **so độ chính xác bounding box** của Qwen với **model độc quyền** trên cùng ảnh | SL3-2 | BO-06 | Must | — | chưa làm |
+| SRS-P1-004 | SHALL **so độ chính xác bounding box** của Qwen với **model độc quyền** | SL3-2 | BO-06 | Must | — | chưa làm |
 | SRS-P1-005 | SHALL dựng **pipeline một người dùng** | SL3-3 | BO-07 | Must | — | chưa làm |
-| SRS-P1-006 | Pipeline SHALL **tích hợp vòng gán nhãn lõi** (cold start → Stage 1 → Stage 2) | SL3-3 | BO-07 | Must | — | chưa làm |
+| SRS-P1-006 | Pipeline SHALL **tích hợp vòng gán nhãn lõi** (*core auto-labeling loop integration*) | SL3-3 | BO-07 | Must | — | chưa làm |
 | SRS-P1-007 | SHALL chuẩn bị **hạ tầng nền cho thử nghiệm Phase 1** | SL3-3 | BO-07 | Must | — | chưa làm |
 
 ## 4. ĐỀ XUẤT BỔ SUNG — KHÔNG CÓ TRÊN SLIDE (Andy chọn từng dòng; chưa phải yêu cầu)
@@ -171,5 +172,6 @@ Nguồn: lời Andy nguyên văn [20261011_andy_yeu_cau.md](../records/source/20
 | OPN-06 | Khách có đơn vị độc lập (mã lỗi, số serial, vị trí; ảnh từ video hay chụp rời) không? Không có thì chia gold / train / lô theo gì? | James / khách |
 | OPN-07 | Hạn Phase 1, ngân sách GPT / GPU? | Andy / James |
 | OPN-08 | OBB có là đầu ra bắt buộc không (slide có *"mask → OBB"*)? | James |
+| OPN-09 | *Define class — "Type, anchors, prompts"*: mỗi mục cụ thể là gì (vd anchors = ảnh mẫu? prompts = câu lệnh cho VLM? type = tên lớp hay loại hình học?) | James |
 
-*SRS v0.2 DRAFT | ISO/IEC/IEEE 29148:2018 | LineVue_Label | 2026-10-11 — viết từ 3 slide James 09/10*
+*SRS v0.3 DRAFT | ISO/IEC/IEEE 29148:2018 | LineVue_Label | 2026-10-11 — viết từ 3 slide James 09/10*

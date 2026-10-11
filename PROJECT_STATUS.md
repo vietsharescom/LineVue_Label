@@ -9,12 +9,17 @@ Dự án mới theo **3 slide James 09/10** (họp với trưởng dự án — 
 **Mọi yêu cầu / thiết kế chỉ dựa vào [docs/records/source/](docs/records/source/)** (Andy 2026-10-11). Yêu cầu: [docs/iso/SRS.md](docs/iso/SRS.md) · kiến trúc: [docs/iso/SOFTWARE_ARCHITECTURE.md](docs/iso/SOFTWARE_ARCHITECTURE.md).
 
 ## WORKING_ON (đọc ĐẦU TIÊN — AIMS_MANUAL §11)
-**Chuyển phiên 2026-10-11** (Andy: "còn 11% compact viết báo cáo chuyển phiên. tiếp tục làm việc phiên mới cùng ngữ cảnh"). Đọc [LVL-SES-20261011-01](docs/records/sessions/2026-10/LVL-SES-20261011-01.md). Làm lại sạch đã xong + commit. **Phiên mới làm tiếp Sprint S1 (Jira, sprint id 3 "LVL S1 — Tài liệu + BASELINE", 11/10–25/10):** bắt đầu **A1 = LVL-28** (hoàn thiện `docs/iso/SRS.md` v0.2 → trình Andy PA-009 → v1.0), rồi A2 LVL-29, A5 LVL-32, A6 LVL-33, viết FID-001…008 (LVL-34…41), kế hoạch EXP (LVL-42…44) → cổng **LVL-45 BASELINE**. Chưa code trước BASELINE (quyết định 13). Nguồn duy nhất: `docs/records/source/` (3 slide = đề bài).
+**#43 A1 = LVL-28 (2026-10-11, laptop máy 2):** hoàn thiện `docs/iso/SRS.md` v0.2 → trình Andy PA-009 → v1.0. Sau đó A2 LVL-29, A5 LVL-32, A6 LVL-33, FID-001…008 (LVL-34…41), kế hoạch EXP (LVL-42…44) → cổng **LVL-45 BASELINE**. Chưa code trước BASELINE (quyết định 13). Nguồn duy nhất: `docs/records/source/`.
 
 ## HÀNG ĐỢI PHIÊN (AIMS_MANUAL §11b — mọi việc Andy giao trong phiên, kể cả nhắn giữa chừng; tối đa 1 ĐANG LÀM)
 | # | Việc (lời Andy, rút gọn) | Giao lúc | Trạng thái |
 |---|---|---|---|
-| 37 | "làm lại từ đầu xoá hết những phần của claude từ auto lable thiết kế trên dự án này. Làm mới hoàn toàn" · "tôi cần làm lại sạch từ đầu theo như hiểu biết của claude mới nhất này" · "tất cả phải dựa vào đây … docs\records\source" · "ngay từ lúc này" | 2026-10-11 | XONG (chờ commit) — xem WORKING_ON |
+| 46 | "đồng ý" → commit + push 6 tệp (SRS v0.3, AIMS v2.1, start / end, .gitattributes, PROJECT_STATUS); không coi là duyệt PA-008 / PA-009 · Andy "ok" | 2026-10-11 | XONG — commit "SRS v0.3 + AIMS v2.1 hai may" + push origin/master (hash: `git log -1`) |
+| 45 | "đồng ý" → Andy chọn (hỏi lại): **làm S1–S6** (đồng bộ laptop / desktop qua GitHub + Jira); chưa duyệt PA-009, chưa cho commit | 2026-10-11 | XONG (chưa commit) — AIMS v2.1 DRAFT: §11c hai máy M1–M6, start bước 3 fetch, end bước 5 Jira + 6 push, §5 commit `[<mã>, LVL-NN]`, §14 J3 sửa + J8 + trạng thái thật; `start.md` / `end.md`; `.gitattributes` LF (đăng ký §6); 18 passed, check_docs 0; S4 phần Andy → PA-011 |
+| 44 | "kiểm tra toàn bộ dự án mới này đã khởi động hoàn hảo chưa? link jira … đồng bộ … cập nhật mỗi lần thay đổi chưa. hệ thống iso, phần mềm đã tương thích hết chưa? khi nào … làm việc trên laptop cũng giống như desktop và đồng bộ qua github" (máy chính = desktop, đang thử laptop) | 2026-10-11 | XONG kiểm (V0 laptop) — chạy: hook 4/4, guard chặn ngoài repo, 18 passed, Jira MCP đọc + chuyển trạng thái, git = origin (0/0). Thiếu: start không fetch/pull, end không push/Jira; Jira chỉ cập nhật khi Claude gọi (không có comment link tệp/commit, commit không mang mã LVL-NN, chưa kiểm GitHub↔Jira); AIMS §14 lỗi thời; không .gitattributes (laptop autocrlf=true); laptop không GPU NVIDIA, không D:\ISO_lean_template / D:\Auto_Label; data/ models/ ngoài git. Andy chọn S1–S6 → #45 |
+| 43 | "Bắt đầu A1 LVL-28" — hoàn thiện SRS v0.2 → trình Andy PA-009 → v1.0 | 2026-10-11 | ĐANG LÀM — SRS v0.3 DRAFT (đối chiếu V0 3 ảnh slide; 4 sửa + OPN-09); 18 passed, check_docs 0, 32/32 có ô slide; Jira In Review; CHỜ Andy PA-009 |
+| 42 | "Sửa 2 chỗ lệch (#37, VIỆC TIẾP v0.2)" — PROJECT_STATUS | 2026-10-11 | XONG — #37 ghi commit `7c26a70`; VIỆC TIẾP mục 1 + TRẠNG THÁI: SRS v0.2, ADD-02…11 |
+| 37 | "làm lại từ đầu xoá hết những phần của claude từ auto lable thiết kế trên dự án này. Làm mới hoàn toàn" · "tôi cần làm lại sạch từ đầu theo như hiểu biết của claude mới nhất này" · "tất cả phải dựa vào đây … docs\records\source" · "ngay từ lúc này" | 2026-10-11 | XONG — commit `7c26a70` |
 | 36 | Viết lại SRS từ 3 slide | 2026-10-11 | XONG — gộp vào #37: SRS v0.1 viết mới |
 | 41 | "đây là dự án theo iso kiềm soát quá trì nên tất cả tài liệu yêu cầu từ đầu đều phải đưa vào trước khi bắt đẩu dự án" → sửa kế hoạch: S1 = toàn bộ tài liệu + cổng BASELINE; code / đo từ S2 (quyết định 13) | 2026-10-11 | XONG — Jira V0: 36 issue mới (Epic LVL-23 DOC · 24 CS · 25 ST1 · 26 ST2 · 27 P1; S1 = LVL-28…45 (18), S2 = LVL-46…51, S3 = LVL-52…53, S4 = LVL-54…58); sprint id 3 S1 11/10–25/10, id 4 S2, id 5 S3, id 6 S4; 22 issue cũ nhãn `xoa-cu` ở backlog |
 | 40 | (ảnh slide 3) "Lập cho tôi toàn bộ kế hoạch mới từ đầu đến cuối theo đúng yêu cầu trong dự án là end to end user" → kế hoạch E2E (mốc, gói việc, phụ thuộc, sprint) chỉ từ 3 slide → làm nền cho Jira (#39) | 2026-10-11 | XONG — Andy "pk" / "ok" → quyết định 12; đang dựng trên Jira (#39) |
@@ -24,13 +29,13 @@ Dự án mới theo **3 slide James 09/10** (họp với trưởng dự án — 
 Các dòng #1–#34 (phiên 2026-10-10 / 11): xem [LVL-SES-20261010-03](docs/records/sessions/2026-10/LVL-SES-20261010-03.md) và git `3947906`.
 
 ## TRẠNG THÁI HIỆN TẠI (cập nhật: 2026-10-11)
-- **Giai đoạn:** làm lại sạch từ đầu. `docs/iso/SRS.md` **v0.1 DRAFT** + `SOFTWARE_ARCHITECTURE.md` **v0.1 DRAFT** (viết mới từ 3 slide) chờ Andy duyệt (PA-009); `AIMS_MANUAL.md` **v2.0 DRAFT** (bỏ phần dự án cũ) chờ duyệt lại (PA-008). Chưa FID, chưa code, **chưa dữ liệu LineVue**.
+- **Giai đoạn:** làm lại sạch từ đầu. `docs/iso/SRS.md` **v0.3 DRAFT** + `SOFTWARE_ARCHITECTURE.md` **v0.1 DRAFT** (viết mới từ 3 slide) chờ Andy duyệt (PA-009); `AIMS_MANUAL.md` **v2.1 DRAFT** chờ duyệt lại (PA-008). Chưa FID, chưa code, **chưa dữ liệu LineVue**.
 - **Tiến độ việc:** **Jira** (J1) — `https://vietsharescom-1791689533088.atlassian.net`, project `LVL`, board 1. Kế hoạch end-to-end (quyết định 12, 13): **S1 "Tài liệu + BASELINE"** (id 3, 11/10–25/10, đang chạy) = LVL-28…45; cổng **LVL-45 BASELINE** (Andy duyệt toàn bộ tài liệu) trước khi code; S2 (id 4) LVL-46…51 · S3 (id 5) LVL-52…53 · S4 (id 6) LVL-54…58. Epic: LVL-23 DOC · 24 CS · 25 ST1 · 26 ST2 · 27 P1. Issue cũ LVL-1…22 nhãn `xoa-cu` (Andy xoá). Connector Atlassian MCP v2 (user scope, OAuth), cloudId `e9c0af27-ee2a-45f2-9e26-98a3fc0ff052`.
 - **Git:** mốc trước khi làm lại `3947906`. Template ISO: `D:\ISO_lean_template`.
 - **Test:** `python -m pytest tests -q` (gồm check_docs).
 
 ## VIỆC CẦN LÀM TIẾP (đọc ở mỗi SESSION START)
-1. Hoàn tất #37 (WORKING_ON) → Andy duyệt **PA-009** (SRS v0.1 + SOFTWARE_ARCHITECTURE v0.1, kể cả chọn từng dòng ADD-01…08) và **PA-008** (AIMS_MANUAL v2.0).
+1. **A1 LVL-28** (WORKING_ON) → Andy duyệt **PA-009** (SRS v0.3 + SOFTWARE_ARCHITECTURE v0.1, kể cả chọn từng dòng ADD-02…11) và **PA-008** (AIMS_MANUAL v2.1).
 2. **CT-009** khảo sát + đề xuất số ảnh "đủ nhãn để train" Stage 1 (OPN-02, Andy: "stage 1 claude khải sát và đề xuất").
 3. **CT-010** dataset thử (chưa có dữ liệu LineVue): chọn dataset cáp (Hydro hoặc cùng loại cáp khác), thẻ DS + licence trước khi dùng.
 4. Theo slide 3: FID / EXP cho SRS-P1-001 (GPT ~50 ảnh) và SRS-P1-002…004 (Qwen tại chỗ, so box) — sau PA-009.
@@ -39,9 +44,10 @@ Các dòng #1–#34 (phiên 2026-10-10 / 11): xem [LVL-SES-20261010-03](docs/rec
 ## VIỆC MỞ
 | ID | Việc | Ai | Trạng thái |
 |---|---|---|---|
-| PA-008 | Duyệt lại `docs/iso/AIMS_MANUAL.md` **v2.0 DRAFT** (bỏ phần thiết kế dự án cũ; luật mới: mọi yêu cầu / thiết kế chỉ dựa vào `docs/records/source/`) | Andy | OPEN |
-| PA-009 | Duyệt `docs/iso/SRS.md` **v0.2** (§3 thuần 3 slide; §5b quyết định Andy D-01…05) + `docs/iso/SOFTWARE_ARCHITECTURE.md` **v0.1**; chọn Giữ / Bỏ từng dòng **ADD-02…11** (SRS §4) | Andy | OPEN |
+| PA-008 | Duyệt lại `docs/iso/AIMS_MANUAL.md` **v2.1 DRAFT** (v2.0: bỏ phần thiết kế dự án cũ; v2.1: §11c hai máy + GitHub, Jira J8 — #45; luật mới: mọi yêu cầu / thiết kế chỉ dựa vào `docs/records/source/`) | Andy | OPEN |
+| PA-009 | Duyệt `docs/iso/SRS.md` **v0.3** (§3 thuần 3 slide; §5b quyết định Andy D-01…05) + `docs/iso/SOFTWARE_ARCHITECTURE.md` **v0.1**; chọn Giữ / Bỏ từng dòng **ADD-02…11** (SRS §4) | Andy | OPEN |
 | PA-003 | Ngày kết thúc LVL Sprint 1 | Andy | CLOSED 2026-10-11 — sprint id 3 sửa thành "LVL S1 — Tài liệu + BASELINE" 11/10 → 25/10 18:00 (theo kế hoạch Andy duyệt) |
+| PA-011 | Cài app **GitHub for Jira** (miễn phí, Atlassian Marketplace) nối repo `vietsharescom/LineVue_Label` với Jira `LVL` → commit có `LVL-NN` tự hiện trong issue (AIMS §14 J8) | Andy | OPEN |
 | PA-010 | Xoá hàng loạt 22 issue cũ trên Jira: JQL `project = LVL AND labels = xoa-cu` → Bulk change → Delete (connector không có lệnh xoá) | Andy | DONE 2026-10-11 — Andy bulk delete 09:29; kiểm V0: `labels = xoa-cu` = 0, `project = LVL` = 36 (kế hoạch mới) |
 | CT-009 | Khảo sát + đề xuất số ảnh "đủ nhãn để train" Stage 1 (SRS-ST1-005, OPN-02) — nguồn ngoài (tài liệu / số đo), không suy luận | Claude | OPEN |
 | CT-010 | Dataset thử khi chưa có dữ liệu LineVue (Andy: Hydro hoặc dataset cùng loại cáp ở `D:\Auto_Label\data\raw`): liệt kê ứng viên, đọc licence, thẻ LVL-DS, Andy chọn; dữ liệu ngoài git | Claude | OPEN |
@@ -49,7 +55,7 @@ Các dòng #1–#34 (phiên 2026-10-10 / 11): xem [LVL-SES-20261010-03](docs/rec
 | CT-005 | Thử Jira 2 tuần, đo J7 (AIMS_MANUAL §14) | Claude | OPEN — Epic / issue cần sửa theo SRS mới; đo J7 khi kết thúc sprint (PA-003) |
 | CT-006 | Tách template ISO cải tiến từ LVL | Claude | DONE 2026-10-10 — `D:\ISO_lean_template` (`e70b44e`, `4d08f11`, `49f1ea4`); cần `pull` lại sau làm sạch (FIXES) |
 | CT-007 | Đảo chiều đồng bộ: template là gốc — sau đợt thử Jira (kế hoạch ở `D:\ISO_lean_template\README.md` "Kế hoạch v2") | Claude | OPEN — chờ J7 |
-| CT-008 | Template: ô `[PROJECT_DIR]` + `.gitattributes` + test | Claude | OPEN — chờ Andy |
+| CT-008 | Template: ô `[PROJECT_DIR]` + `.gitattributes` + test. Bối cảnh (Andy 2026-10-11): laptop là máy thứ 2, repo ở `C:\Projects\LineVue_Label`; máy chính vẫn `D:\LineVue_Label` (không chuyển thư mục, không CA) → đường dẫn cứng trong CLAUDE.md / thẻ nhắc L3 / AIMS cần ô `[PROJECT_DIR]` | Claude | OPEN — chờ Andy |
 | TP-001 | Câu hỏi James: SRS v0.1 §7 OPN-01…08 | Andy | OPEN |
 | PA-001, PA-002, PA-004, PA-005, PA-006, PA-007, CT-001, CT-003, CT-004 | — | — | CLOSED / SUPERSEDED 2026-10-11 (làm lại từ đầu: tài liệu / FID / việc gắn dự án cũ đã bỏ; PA-002 Jira DONE; CT-004 hook DONE) — chi tiết ở git `3947906` |
 
