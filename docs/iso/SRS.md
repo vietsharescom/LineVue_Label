@@ -1,9 +1,11 @@
-# SRS.md — System Requirements Specification, LineVue_Label (LVL): vấn đề · mục tiêu · yêu cầu · truy vết | ISO/IEC/IEEE 29148:2018 | v1.0 APPROVED
+# SRS.md — System Requirements Specification, LineVue_Label (LVL): vấn đề · mục tiêu · yêu cầu · truy vết | ISO/IEC/IEEE 29148:2018 | v2.0 DRAFT
 # Version History:
+# v2.0  2026-10-11  DRAFT — đổi nội dung yêu cầu đã duyệt SRS-G0-002: chuẩn lớp tối thiểu = type + anchors + prompts (đúng slide 2.1: "type, anchors, prompts"; LineVue dùng gold set riêng từng khách thay "S1 table" — `docs/records/source/PIPELINE LINEVUE.md`:49); bỏ bắt buộc định nghĩa / thang mức độ kiểu Table S1 — Andy: "theo đề bài mới thì chỉ đề cập đến gold set mà không thấy nói phải có table s1 hay technical specification …" → "ok". Cùng v2.0 — Andy: "LVL không được dựa vào Hydro để thiết kế khuôn. Hydro chỉ là mô phỏng. Đơn vị độc lập của khách thật phải hỏi khách (OPN-08), và nếu khách không trả lời thì dùng mức chặt nhất dữ liệu cho phép. SRS phải sửa để bỏ Table S1 và anomaly_id" → sửa thêm SRS-G0-005 (đơn vị độc lập hỏi khách / mức chặt nhất), G0-006 (không chia theo ảnh lẻ), G0-110 (recall theo đơn vị độc lập, mask theo hình dạng từng lỗi); OPN-06, OPN-08 bỏ chữ riêng Hydro. Các yêu cầu khác giữ như v1.1 (đã duyệt). Chờ Andy duyệt lại.
+# v1.1  2026-10-11  Sửa nhỏ (không đổi yêu cầu): thêm câu hỏi mở OPN-08 (đơn vị độc lập); ghi thông tin Andy ở OPN-06 — Andy: "Q-06 và OPN-08 phải thêm vào FID-001 và SRS v1.1 vì khách LineVue thật không có anomaly_id và không có thang mức độ như Hydro".
 # v1.0  2026-10-10  APPROVED — Andy: "PA-001 ok approve" (nội dung không đổi so với bản DRAFT).
 # v1.0  2026-10-10  Gộp BRS + SRS + RTM vào một file SRS duy nhất theo ISO (Andy: "chỉ cần 1 theo iso", "bỏ tên đề bài") (Andy: "có thể rút gọn không" → ok). Nguồn: đề bài James 16/09,
 #                    slide James 09/10, quyết định Andy (CAL-RPT-025 §8, 19/19), số đo CAL (mã CLM).
-# Trạng thái: APPROVED — Andy 2026-10-10 (PA-001). Được bắt đầu viết FID. Đổi yêu cầu / tiêu chí → v2.0 DRAFT, Andy duyệt lại (AIMS_MANUAL §5).
+# Trạng thái: v2.0 DRAFT — chờ Andy duyệt lại **SRS-G0-002, G0-005, G0-006, G0-110** + OPN-06 / 08 (đổi 2026-10-11, PA-007); mọi yêu cầu khác giữ như v1.1 APPROVED (Andy 2026-10-10, PA-001). Đổi yêu cầu / tiêu chí → v2.0 DRAFT, Andy duyệt lại (AIMS_MANUAL §5).
 # Chuẩn tham chiếu: ISO/IEC/IEEE 29148 (yêu cầu + truy vết) — dùng làm khung, không xin chứng nhận.
 # Ký hiệu nguồn: (JS) đề bài James 16/09 · (SL) slide James 09/10 · (A) Andy · (Q§8-n) CAL-RPT-025 §8 câu n ·
 # (V0) đã đo ở CAL (mã CLM) · (V3) suy luận của Claude, cần xác nhận.
@@ -78,11 +80,11 @@ Mỗi dòng: yêu cầu hệ thống phải làm (SHALL), mục tiêu BO nó ph�
 | ID | Yêu cầu | BO | Ưu tiên | CAL đã có | FID | Trạng thái |
 |---|---|---|---|---|---|---|
 | SRS-G0-001 | SHALL có **cấu hình dự án**: các lớp, nguồn dữ liệu, chính sách dữ liệu (`public` / `on-prem`), licence dữ liệu, phiên bản gold, ngưỡng | BO-01, BO-02 | Must | chưa (CALREQ-001) | — | chưa làm |
-| SRS-G0-002 | Mỗi lớp SHALL có **chuẩn lớp** (kiểu Table S1): tên, định nghĩa, cách phân biệt lớp gần, **nhóm hình dạng** (khối / mảnh-dài), mức độ (nếu khách có), ảnh mẫu (anchors), prompt, phiên bản | BO-01 | Must | Table S1 Hydro (CAL-DSC-001 §5) | — | chưa làm |
+| SRS-G0-002 | Mỗi lớp SHALL có **chuẩn lớp tối thiểu đúng slide 2.1** — **type** (tên lớp), **anchors** (ảnh mẫu khách đưa), **prompts** (có phiên bản) — cùng `version` + `state`; định nghĩa bằng lời **tuỳ chọn** (khách tự viết nếu có); phân biệt lớp gần quyết ở G0_TRIAL bằng số đo + ảnh thật, không suy luận trước; **không khai nhóm hình dạng** — làn mask theo lớp là kết quả đo ở G0_TRIAL (SRS-G0-106), chấm theo hình dạng từng lỗi (SRS-G0-110). SHALL NOT đòi bảng định nghĩa / technical specification / thang mức độ (khách LineVue không có — A, OPN-06); khuôn SHALL NOT dựa vào cấu trúc dataset thử (Hydro chỉ là mô phỏng) | BO-01 | Must | — (bản mô phỏng Hydro: LVL-FID-001 §3b) | LVL-FID-001 (DRAFT) | chưa làm |
 | SRS-G0-003 | Đổi định nghĩa lớp SHALL tạo phiên bản mới; nhãn cũ giữ phiên bản lúc tạo | BO-04 | Must | chưa | — | chưa làm |
 | SRS-G0-004 | Lớp SHALL vào vòng ở các thời điểm khác nhau; mỗi lớp có trạng thái riêng COLD → STAGE 1 → STAGE 2 | BO-01 | Must | chưa | — | chưa làm |
-| SRS-G0-005 | Mỗi ảnh SHALL ghi nguồn, sha256, **đơn vị độc lập** (lỗi vật lý / vị trí / sản phẩm) và lineage | BO-07 | Must | manifest FID-101 | — | chưa làm |
-| SRS-G0-006 | Gold, lô Stage 1 và dữ liệu train SHALL chia theo **đơn vị độc lập**, không theo khung (khung video gần trùng) | BO-04 | Must | FID-102 | — | chưa làm |
+| SRS-G0-005 | Mỗi ảnh SHALL ghi nguồn, sha256, **đơn vị độc lập** và lineage. Đơn vị độc lập SHALL **hỏi khách** (OPN-08: mã khách ghi sẵn — mã lỗi, số serial, vị trí…); khách không trả lời được → **mức chặt nhất dữ liệu cho phép**: lượt chụp / tệp video (cả video / phiên là một khối) → cụm ảnh gần trùng (so ảnh) | BO-07 | Must | manifest FID-101 | — | chưa làm |
+| SRS-G0-006 | Gold, lô Stage 1 và dữ liệu train SHALL chia theo **đơn vị độc lập** (SRS-G0-005), gom thêm ảnh gần trùng giữa các khối; SHALL NOT chia theo từng ảnh / khung lẻ khi ảnh từ video | BO-04 | Must | FID-102 | — | chưa làm |
 | SRS-G0-007 | Mỗi nhãn SHALL có **vai trò** (gold / reviewed / unverified / pseudo) + nguồn (ai / model nào, lúc nào, phiên bản mask) | BO-04 | Must | D.2 `label_role` (fa021f0) | — | chưa làm |
 | SRS-G0-008 | Lượt chạy của dự án này SHALL NOT đọc dữ liệu dự án khác; checkpoint SHALL NOT khởi tạo từ model khách khác | BO-02 | Must | chưa (CALREQ-005) | — | chưa làm |
 | SRS-G0-009 | Kiểm chất lượng dữ liệu (trùng, mask rỗng / hỏng, box ngoài ảnh) SHALL chạy trước khi dùng nhãn | BO-07 | Must | FID-106 / 112 | — | chưa làm |
@@ -100,7 +102,7 @@ Mỗi dòng: yêu cầu hệ thống phải làm (SHALL), mục tiêu BO nó ph�
 | SRS-G0-107 | Gọi API bên ngoài SHALL bị chặn khi chính sách dữ liệu = `on-prem` | BO-02 | Must | chưa (CALREQ-005) | — | chưa làm |
 | SRS-G0-108 | Prompt SHALL có phiên bản, chọn trên anchors, không dò trên gold | BO-04 | Must | — (CLM-267: đổi prompt 0 → 22,4 %) | — | chưa làm |
 | SRS-G0-109 | Làn VLM tại chỗ SHALL được đo (Qwen3-VL 4B / 8B, cùng luật chấm CAL) trước khi chốt | BO-08 | Must | Qwen2.5-VL-3B đã đo (CLM-267) | — | chưa làm |
-| SRS-G0-110 | Luật chấm SHALL chốt **trước** khi chấm: recall theo lỗi vật lý, báo nhầm / ảnh, chất lượng mask theo hình dạng (mask IoU, phủ chiều dài vết mảnh); IoU box báo kèm | BO-04, BO-05 | Must | FID-601, GOV-004 | — | chưa làm |
+| SRS-G0-110 | Luật chấm SHALL chốt **trước** khi chấm: recall theo **đơn vị độc lập** (SRS-G0-005), báo nhầm / ảnh, chất lượng mask theo hình dạng **từng lỗi** (mask IoU; lỗi dài / mảnh: phủ chiều dài); IoU box báo kèm | BO-04, BO-05 | Must | FID-601, GOV-004 | — | chưa làm |
 | SRS-G0-111 | Cổng good-enough SHALL trả PASS / FAIL / **INCONCLUSIVE** (gold quá ít); INCONCLUSIVE → chế độ gán tay + cờ "lớp chưa đủ bằng chứng" | BO-01 | Must | mức bằng chứng FID-611; CALREQ-004 | — | chưa làm |
 
 ### S1_DRAFT_REVIEW — Stage 1: chưa có model riêng
@@ -182,7 +184,8 @@ nghiên cứu ở CAL) · code lõi gán nhãn (ở CAL).
 | OPN-03 | Gold của khách thật do ai gán, cỡ bao nhiêu? | James / khách |
 | OPN-04 | Ngưỡng "good enough" theo lớp | Andy / khách |
 | OPN-05 | Hạn Phase 1, ngân sách (API / Colab) | Andy / James |
-| OPN-06 | Khách có bảng định nghĩa / mức độ lỗi riêng không? | James / khách |
+| OPN-06 | Khách có bảng định nghĩa / mức độ lỗi riêng không? — **(A, 2026-10-11): khách LineVue thật không có thang mức độ**; còn hỏi James: khách có bảng định nghĩa lớp nào không | James / khách |
 | OPN-07 | Model Stage 2 có dùng làm detector thật trên dây chuyền không (ý định B)? | James |
+| OPN-08 | Khách thật có **đơn vị độc lập** không (mã lỗi, số serial, vị trí; ảnh từ video hay chụp rời)? Nếu không có, dùng đơn vị nào để chia gold / train / lô? — **(A, 2026-10-11): khách LineVue thật không có mã đánh dấu từng lỗi.** Mặc định khi chưa có câu trả lời: mức chặt nhất dữ liệu cho phép (SRS-G0-005, G0-006) | James / khách |
 
-*SRS v1.0 APPROVED | ISO/IEC/IEEE 29148:2018 | LineVue_Label | 2026-10-10*
+*SRS v2.0 DRAFT | ISO/IEC/IEEE 29148:2018 | LineVue_Label | 2026-10-11*

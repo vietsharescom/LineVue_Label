@@ -3,7 +3,7 @@ Sinh bằng `python scripts/check_docs.py --index` (docs/iso/AIMS_MANUAL.md §4,
 
 | Loại | Tiêu đề | Version | Status | Kết luận | Date | Tệp |
 |---|---|---|---|---|---|---|
-| FID | LVL-FID-001 — Hợp đồng lớp + cấu hình dự án (áp cho Hydro) | v0.2 | DRAFT |  | 2026-10-11 | [LVL-FID-001_20261011_CLASS_CONTRACT_PROJECT_CONFIG.md](../../docs/features/LVL-FID-001_20261011_CLASS_CONTRACT_PROJECT_CONFIG.md) |
+| FID | LVL-FID-001 — Hợp đồng lớp + cấu hình dự án (khuôn chung cho mọi khách; Hydro = bản mô phỏng) | v0.12 | DRAFT |  | 2026-10-11 | [LVL-FID-001_20261011_CLASS_CONTRACT_PROJECT_CONFIG.md](../../docs/features/LVL-FID-001_20261011_CLASS_CONTRACT_PROJECT_CONFIG.md) |
 | SES | LVL-SES-20261010-01 — Tạo dự án LineVue_Label và dựng bộ ISO tinh gọn |  |  |  | 2026-10-10 | [LVL-SES-20261010-01.md](sessions/2026-10/LVL-SES-20261010-01.md) |
 | SES | LVL-SES-20261010-02 — Hoàn thiện bộ ISO tinh gọn: hàng đợi, nhắc chống quên, tư vấn, lưu trữ, báo cáo phiên, Jira |  |  |  | 2026-10-10 | [LVL-SES-20261010-02.md](sessions/2026-10/LVL-SES-20261010-02.md) |
 | SES | LVL-SES-20261010-03 — Phiên LVL đầu tiên: kiểm hook, template ISO tinh gọn, duyệt SRS, Jira, nháp FID-001 |  |  |  | 2026-10-10 | [LVL-SES-20261010-03.md](sessions/2026-10/LVL-SES-20261010-03.md) |
