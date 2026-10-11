@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Chay mot thi nghiem va TU GHI RUN_INFO.json (docs/iso/AIMS_MANUAL.md §13.1 E3).
-  python scripts/run_exp.py LVL-EXP-001 -- python src/lvl/bench.py --config experiments/LVL-EXP-001_.../config.yaml
+  python scripts/run_exp.py LVL-EXP-001 -- python src/bench.py --config experiments/LVL-EXP-001_.../config.yaml
 - Tu choi neu README.md cua thu muc chua Status APPROVED (ke hoach + tieu chi chua duyet).
 - Ghi experiments/<thu muc>/RUN_INFO.json: commit code, co sua chua commit khong, lenh, ma thoat, gio bat dau / ket thuc, Python, may, GPU.
 - Ghi stdout + stderr vao runs/<ma>/stdout.log (ngoai git)."""

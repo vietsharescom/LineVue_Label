@@ -56,8 +56,8 @@ def check_path(payload: dict, root: Path = ROOT, tmp: Path = CLAUDE_TMP) -> tupl
     target = ti.get("file_path") or ti.get("notebook_path") or ""
     if inside(target, root) or (target and Path(target).is_absolute() and inside(target, tmp)):
         return 0, ""
-    return 2, (f"[LVL L3 CHẶN] Không ghi ngoài {root}: {target}. CAL (D:\\Auto_Label) chỉ được ĐỌC từ phiên LVL "
-               "(AIMS_MANUAL §8, L3). Cần sửa CAL → ghi CALREQ trong PROJECT_STATUS, làm trong phiên CAL.")
+    return 2, (f"[LVL L3 CHẶN] Không ghi ngoài {root}: {target}. Dự án khác chỉ được ĐỌC từ phiên LVL "
+               "(AIMS_MANUAL §8, L3). Cần sửa ở dự án khác → ghi việc trong PROJECT_STATUS, làm trong phiên của dự án đó.")
 
 
 # git [tuy chon toan cuc: -C <dir>, -c k=v, --x[=y], -p ...] commit|push — CA-002: "if": "Bash(git commit*)" chi khop tien to,

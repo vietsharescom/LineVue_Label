@@ -3,6 +3,8 @@ Quy tắc: docs/iso/AIMS_MANUAL.md §5. Mỗi lần đổi tên / chuyển chỗ
 
 | Ngày | Tên / vị trí cũ | Tên / vị trí mới | Lý do | Commit |
 |---|---|---|---|---|
+| 2026-10-11 | `docs/records/cal_inputs/` (CAL-RPT-023, 024, 025 + `_v0.7.docx`), `docs/iso/fig/` (7 hình), `docs/iso/CAL_REFERENCES.md`, `docs/features/LVL-FID-001_20261011_CLASS_CONTRACT_PROJECT_CONFIG.md`, `docs/records/source/261007_NEWPIPELINE.md` | **đã xoá** — mốc trước khi xoá: git `3947906` | Andy: "làm lại từ đầu xoá hết những phần của claude từ auto lable thiết kế trên dự án này. Làm mới hoàn toàn để không bị nhiễm confused sau này" (CA-004) | (commit làm lại) |
+| 2026-10-11 | `docs/iso/SRS.md` v2.0, `docs/iso/SOFTWARE_ARCHITECTURE.md` v1.0 (dựng từ dự án cũ) | viết mới cùng tên: SRS v0.1, SOFTWARE_ARCHITECTURE v0.1 (chỉ từ `docs/records/source/`); mã yêu cầu mới SRS-CS / ST1 / ST2 / P1 — **mã cũ SRS-G0 / S1 / S2 / OUT / NFR bỏ, không dùng lại** | như trên | (commit làm lại) |
 | 2026-10-10 | `docs/cl04_context/source/`, `cal_inputs/`, `consultation/`, `COPY_MANIFEST.md` | `docs/records/source/`, `cal_inputs/`, `consultation/`, `COPY_MANIFEST.md` | tổ chức theo khuôn Euka (Andy) | (commit tổ chức lại) |
 | 2026-10-10 | `docs/cl02_normative_references/CAL_REFERENCES.md` | `docs/iso/CAL_REFERENCES.md` | như trên | như trên |
 | 2026-10-10 | `docs/cl08_operation/fig/` | `docs/iso/fig/` | như trên | như trên |

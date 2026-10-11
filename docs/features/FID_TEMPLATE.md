@@ -1,7 +1,7 @@
 # LVL-FID-NNN — <Tên việc ngắn>
 ID: LVL-FID-NNN | Version: v0.1 | Status: DRAFT | Date: YYYY-MM-DD
 Truy vết: SRS-…, SRS-…
-Owner: Andy Phan | Author: Claude | Làm ở: LVL (`src/lvl`, `config/projects`) | CAL (CALREQ-NNN → CAL-FID-NNN)
+Owner: Andy Phan | Author: Claude | Làm ở: `src/` (module / tệp)
 
 <!-- Mẫu FID của LVL (docs/iso/AIMS_MANUAL.md §3 bước ③). Chép thành LVL-FID-NNN_YYYYMMDD_TEN_NGAN.md, điền, xoá dòng chú thích. -->
 

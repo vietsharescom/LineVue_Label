@@ -11,9 +11,9 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-ISO_ALLOWED = {"SRS.md", "SOFTWARE_ARCHITECTURE.md", "AIMS_MANUAL.md", "CAL_REFERENCES.md", "fig"}
+ISO_ALLOWED = {"SRS.md", "SOFTWARE_ARCHITECTURE.md", "AIMS_MANUAL.md", "fig"}
 LIVING = ["CLAUDE.md", "README.md", "PROJECT_STATUS.md", "docs/iso/SRS.md", "docs/iso/SOFTWARE_ARCHITECTURE.md", "docs/iso/AIMS_MANUAL.md"]
-SOURCE_DIRS = ("source", "cal_inputs")
+SOURCE_DIRS = ("source",)
 VER = r"(_v\d+\.\d+)?"
 CODED = {  # thu muc -> (mau ten, loai, can Truy vet)
     "docs/features": (re.compile(r"^LVL-FID-\d{3}_\d{8}_[A-Z0-9_]+\.md$"), "FID", True),
@@ -37,7 +37,7 @@ HEAD_RE = re.compile(r"^ID: LVL-(FID|EXP|RPT|DEC)-\d{3} \| Version: v\d+\.\d+ \|
 CONS_HEAD_RE = re.compile(r"^ID: LVL-CONS-\d{3} \| Version: v\d+\.\d+ \| Status: (DRAFT|APPROVED|DONE|SUPERSEDED)\b.*\| Date: \d{4}-\d{2}-\d{2}")
 CONS_SECTIONS = ("## 1. Câu hỏi", "## 2. Bảng đối chiếu", "## 3. Kết luận", "## 4. Không nhận")
 SIMPLE_HEAD_RE = re.compile(r"^ID: LVL-(SES-\d{8}-\d{2}|DAY-\d{8}|MOM-\d{8}-\d{2}) \| Date: \d{4}-\d{2}-\d{2}")
-SRS_ID_RE = re.compile(r"\bSRS-(?:G0|S1|S2|OUT|NFR)-\d{3}\b")
+SRS_ID_RE = re.compile(r"\bSRS-[A-Z0-9]+-\d{3}\b")
 FID_ID_RE = re.compile(r"\bLVL-FID-\d{3}\b")
 LINK_RE = re.compile(r"\]\(([^)#\s]+)(?:#[^)]*)?\)")
 BANNED = re.compile(r"(?i)(master|final|synthesis|_new\b|copy)")

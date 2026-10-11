@@ -1,191 +1,175 @@
-# SRS.md — System Requirements Specification, LineVue_Label (LVL): vấn đề · mục tiêu · yêu cầu · truy vết | ISO/IEC/IEEE 29148:2018 | v2.0 DRAFT
+# SRS.md — System Requirements Specification, LineVue_Label (LVL) | ISO/IEC/IEEE 29148:2018 | v0.2 DRAFT
 # Version History:
-# v2.0  2026-10-11  DRAFT — đổi nội dung yêu cầu đã duyệt SRS-G0-002: chuẩn lớp tối thiểu = type + anchors + prompts (đúng slide 2.1: "type, anchors, prompts"; LineVue dùng gold set riêng từng khách thay "S1 table" — `docs/records/source/PIPELINE LINEVUE.md`:49); bỏ bắt buộc định nghĩa / thang mức độ kiểu Table S1 — Andy: "theo đề bài mới thì chỉ đề cập đến gold set mà không thấy nói phải có table s1 hay technical specification …" → "ok". Cùng v2.0 — Andy: "LVL không được dựa vào Hydro để thiết kế khuôn. Hydro chỉ là mô phỏng. Đơn vị độc lập của khách thật phải hỏi khách (OPN-08), và nếu khách không trả lời thì dùng mức chặt nhất dữ liệu cho phép. SRS phải sửa để bỏ Table S1 và anomaly_id" → sửa thêm SRS-G0-005 (đơn vị độc lập hỏi khách / mức chặt nhất), G0-006 (không chia theo ảnh lẻ), G0-110 (recall theo đơn vị độc lập, mask theo hình dạng từng lỗi); OPN-06, OPN-08 bỏ chữ riêng Hydro. Các yêu cầu khác giữ như v1.1 (đã duyệt). Chờ Andy duyệt lại.
-# v1.1  2026-10-11  Sửa nhỏ (không đổi yêu cầu): thêm câu hỏi mở OPN-08 (đơn vị độc lập); ghi thông tin Andy ở OPN-06 — Andy: "Q-06 và OPN-08 phải thêm vào FID-001 và SRS v1.1 vì khách LineVue thật không có anomaly_id và không có thang mức độ như Hydro".
-# v1.0  2026-10-10  APPROVED — Andy: "PA-001 ok approve" (nội dung không đổi so với bản DRAFT).
-# v1.0  2026-10-10  Gộp BRS + SRS + RTM vào một file SRS duy nhất theo ISO (Andy: "chỉ cần 1 theo iso", "bỏ tên đề bài") (Andy: "có thể rút gọn không" → ok). Nguồn: đề bài James 16/09,
-#                    slide James 09/10, quyết định Andy (CAL-RPT-025 §8, 19/19), số đo CAL (mã CLM).
-# Trạng thái: v2.0 DRAFT — chờ Andy duyệt lại **SRS-G0-002, G0-005, G0-006, G0-110** + OPN-06 / 08 (đổi 2026-10-11, PA-007); mọi yêu cầu khác giữ như v1.1 APPROVED (Andy 2026-10-10, PA-001). Đổi yêu cầu / tiêu chí → v2.0 DRAFT, Andy duyệt lại (AIMS_MANUAL §5).
-# Chuẩn tham chiếu: ISO/IEC/IEEE 29148 (yêu cầu + truy vết) — dùng làm khung, không xin chứng nhận.
-# Ký hiệu nguồn: (JS) đề bài James 16/09 · (SL) slide James 09/10 · (A) Andy · (Q§8-n) CAL-RPT-025 §8 câu n ·
-# (V0) đã đo ở CAL (mã CLM) · (V3) suy luận của Claude, cần xác nhận.
-# Nguồn gốc: docs/records/source/ · docs/records/cal_inputs/ · D:\Auto_Label\Ref\document from Jame\20260916_cv_auto_labeling_tool_scope.docx
-# Kiến trúc (THẾ NÀO): SOFTWARE_ARCHITECTURE.md · Đường dẫn về CAL: CAL_REFERENCES.md
-# Thay thế: PROJECT_INFO_FORM.md (phiếu nhập liệu nháp 10/10) — nội dung đã vào file này; phiếu đã xoá theo Andy 2026-10-10 (còn trong git history).
+# v0.2  2026-10-11  Thuần đề bài James: §3 chỉ còn yêu cầu có trên 3 slide; quyết định / diễn giải của Andy tách sang §5b (không phải đề bài); tiêu chí nghiệm thu (Claude suy ra từ slide 3) → §4 ADD-09…11; ADD-01 (lời Andy) → §5b D-04; SRS-P1-003 bỏ chữ "bộ nhớ"; bỏ BO-08, SRS-P1-008 — Andy: "đúng theo đề bài gốc của jame … các file khác là do andy tự đọc và diễn giải có thể chưa hoàn hảo" → "ok".
+# v0.1  2026-10-11  Viết mới từ đầu, chỉ từ 3 slide James 09/10 — Andy: "làm lại từ đầu xoá hết những phần của claude từ auto lable thiết kế trên dự án này. Làm mới hoàn toàn để không bị nhiễm confused sau này" · "tôi cần làm lại sạch từ đầu theo như hiểu biết của claude mới nhất này". Bản cũ (v1.0–v2.0, dựng từ phân tích của dự án cũ) đã bỏ — còn trong git `3947906` (CA-004).
+# Trạng thái: DRAFT — chờ Andy duyệt. Duyệt file này = được viết FID.
+# Chuẩn tham chiếu: ISO/IEC/IEEE 29148 (yêu cầu + truy vết) — khung, không xin chứng nhận.
+# Kiến trúc (THẾ NÀO): SOFTWARE_ARCHITECTURE.md
 # ============================================================================
 
+## 0. NGUỒN — mọi yêu cầu phải truy về một ô slide
+| Mã | Nguồn | Vai trò |
+|---|---|---|
+| **SL1 · SL2 · SL3** | 3 slide James 09/10 — trích từ buổi họp với trưởng dự án ([all.jpg](../records/source/20261009_james_slides/all.jpg); từng slide `1.jpg`, `2.jpg`, `3.jpg`) | **ĐỀ BÀI — nguồn yêu cầu duy nhất** (§1–§3, §5) |
+| A | Lời Andy (chủ dự án), nguyên văn: [20261011_andy_yeu_cau.md](../records/source/20261011_andy_yeu_cau.md) | **không phải đề bài** — quyết định / diễn giải của Andy, chỉ ở §5b |
+| AD | Mô tả của Andy (`docs/records/source/PIPELINE LINEVUE.md`) | **không phải đề bài** — chỉ tham khảo; Andy: "andy mô tả theo hiểu biết co thể sai … hãy bám vào đề bài mới" |
+| V3 | Claude đề xuất / suy ra | **không phải yêu cầu**; chỉ ở §4, Andy duyệt từng dòng |
+**Luật (Andy 2026-10-11):** *"tất cả phải dựa vào đây `D:\LineVue_Label\docs\records\source`" — "ngay từ lúc này"*; *"đúng theo đề bài gốc của jame … các file khác là do andy tự đọc và diễn giải có thể chưa hoàn hảo"*. → §1–§3 và §5 **chỉ** từ 3 slide; lời Andy ở §5b; suy ra của Claude ở §4.
+
+**Mã ô slide** (đọc trực tiếp ảnh, 2026-10-11):
+| Ô | Nguyên văn trên slide |
+|---|---|
+| SL1 — *"Cold start: first labels for a new class"* | |
+| SL1-1 | **1 · Define class** — *Type, anchors, prompts* |
+| SL1-2 | **2 · Build gold set** — *People label a small set; it is never trained on* |
+| SL1-3 | **3 · VLM finds items** — *Boxes or points. Qwen locally; GPT only if data is public* |
+| SL1-4 | **4 · SAM 3 makes masks** — *Box prompt → mask → OBB* |
+| SL1-5 | **5 · Good enough?** (quyết định) — *Score the drafts on the gold set* |
+| SL1-Y | **YES · VLM + SAM 3 draft** — *In Stage 1: people check and adjust* → *Go to labeling loop, Stage 1, next slide* |
+| SL1-N | **NO · People label** — *Stage 1 starts from scratch in CVAT* |
+| SL1-a | *Runs once per class, per project. Client data is never pooled, so every project starts here. Classes join the loop at different times.* |
+| SL1-b | *Gold set scores every model, now and later. It is never used for training.* |
+| SL2 — *"Labeling loop in two stages"* | |
+| SL2-1 | **STAGE 1 · No pre-label model yet**: *VLM + SAM 3 draft (or people label from scratch, if cold start failed)* |
+| SL2-1a | **Next batch** — *Of client images* |
+| SL2-1b | **VLM finds items** — *Qwen local; GPT if public* |
+| SL2-1c | **SAM 3 masks** — *Box → mask → OBB* |
+| SL2-1d | **People verify** — *Fix drafts in CVAT; labels saved* |
+| SL2-1e | **Enough labels to train?** (quyết định) — *e.g. [ ] images* · NO → *next batch, repeat Stage 1* · YES → Stage 2 |
+| SL2-2 | **STAGE 2 · The pre-label model drafts, and is retrained as verified labels grow** |
+| SL2-2a | **Train model v1** — *On all verified labels* |
+| SL2-2b | **Model drafts** — *Pre-label model: boxes and masks* |
+| SL2-2c | **People verify** — *Fix drafts in CVAT; labels saved* |
+| SL2-2d | **Retrain due?** (quyết định) — *N new labels since last train* · NO → *next batch, repeat Stage 2* |
+| SL2-2e | **YES · Retrain** — *Kept if better on the gold set* |
+| SL3 — *"Action Items & Next Steps"* | |
+| SL3-1 | **1 · LineVue GPT Test** — *Testing visual recognition capabilities on specialized dataset*: *Test with LineVue data* · *Small initial sample set (~50 images)* · *Visual inspection of output quality & results* |
+| SL3-2 | **2 · Open Source Models** — *Evaluating local open-source VLM alternatives*: *Focus on Qwen model family* · *Benchmark local execution performance* · *Compare bounding box accuracy against proprietary models* |
+| SL3-3 | **3 · Pipeline Build** — *Constructing initial end-to-end user workflow*: *Start building single-user pipeline version* · *Establish core auto-labeling loop integration* · *Prepare base infrastructure for Phase 1 testing* |
+Chú thích màu trên slide: vàng = VLM · xanh dương = segmentation · cam = người · xanh lá = training · nét đứt = quyết định.
+
 ## 1. VẤN ĐỀ (TẠI SAO)
-
-**Vấn đề:** tạo dữ liệu huấn luyện cho thị giác máy (box, **mask phân đoạn**) là phần tốn công nhất của phát
-triển CV. Mỗi khách công nghiệp mới đến với **0 hoặc rất ít nhãn** cho các lớp lỗi của riêng họ, và **dữ liệu
-khách không được gộp** với khách khác, nên không dùng lại được nhãn / model của khách trước (JS; SL slide 1).
-
-**Nguyên văn đề bài gốc (James, 16/09/2026):**
-> *"The goal of this project is to research and develop an AI-assisted workflow for creating computer vision
-> training data … how a small amount of human-provided information can be used to help generate additional
-> labeled data."* — *"Given only a small number of examples, what is the most practical and cost-effective way
-> to create additional high-quality computer vision training data?"* — Dataset: *arXiv 2409.20353 (Hydro
-> CableInspect-AD) — "Having ground truth already, can use that to do evaluation."*
-
-**Quy trình James đề xuất (slide 09/10):** Cold start theo lớp (định nghĩa lớp → gold set → VLM tìm vật →
-SAM 3 tạo mask → "good enough?") → **Stage 1** (chưa có model riêng: VLM + SAM 3 nháp, người sửa trong CVAT,
-tới khi đủ nhãn) → **Stage 2** (train model riêng, model nháp, người sửa, train lại khi đủ N nhãn mới, giữ
-model nếu tốt hơn trên gold). Việc trước mắt (slide 3): thử GPT trên ~50 ảnh LineVue; đo VLM mở họ Qwen chạy
-tại chỗ; dựng pipeline một người dùng cho Phase 1.
-
-**3 VẤN ĐỀ CỐT LÕI phải giải quyết:**
-1. **Lớp mới từ 0 nhãn:** máy phải nháp được nhãn cho một lớp lỗi chưa từng thấy, đủ tốt để người **sửa**
-   thay vì **vẽ từ đầu** — và biết được *khi nào* máy đủ tốt (đo trên gold, không đoán).
-2. **Nhãn đúng hình dạng lỗi:** nhãn chính là **mask đường bao** (A, 08/10); box / OBB chỉ suy ra từ mask.
-   Box thẳng khoanh sai diện tích lỗi gấp ~3,5 lần, mask ~1,1 lần (V0, CLM-259).
-3. **Thước đo cố định và dữ liệu tách bạch:** mỗi lớp có gold **không bao giờ train**, chấm mọi model; dữ liệu,
-   nhãn, checkpoint mỗi khách tách riêng; chỉ gửi ảnh ra dịch vụ ngoài khi dữ liệu công khai.
-
-**Bằng chứng đã có (Hydro, đo ở CAL — V0):**
-- Detector train trên toàn bộ 2.418 box chuyên gia: F1 80,6 %. Chỉ 9 lỗi vật lý (368 box): 72,6 % ≈ 90 % mức
-  đầy đủ (CLM-221) → phần lớn giá trị đến từ vài nhãn đầu.
-- VLM zero-shot chênh lệch rất lớn: GPT-6 72,1 % · Qwen2.5-VL-3B 22,4 % · GPT-4o 7,0 % (CLM-262 / 267 / 266).
-- SAM 3 không hơn SAM 2 trung bình (0,587 vs 0,597); cả hai hỏng với vết mảnh dài (CLM-184 / 163).
-
----
+Mỗi dự án (khách) đến với **lớp lỗi mới cần nhãn đầu tiên** (SL1). **Dữ liệu khách không bao giờ gộp**, nên **mọi dự án đều bắt đầu từ cold start**, và các lớp vào vòng ở các thời điểm khác nhau (SL1-a).
+Cách làm theo slide: **VLM tìm vật + SAM 3 tạo mask** làm nháp, **người sửa trong CVAT**, một **gold set** nhỏ do người gán chấm mọi model (SL1); khi đủ nhãn đã duyệt thì **train model pre-label riêng của dự án**, và train lại khi nhãn duyệt tăng, chỉ giữ model mới nếu tốt hơn trên gold set (SL2).
+**Việc trước mắt (Phase 1, SL3):** thử GPT trên dữ liệu LineVue · đánh giá VLM mở họ Qwen chạy tại chỗ · dựng pipeline một người dùng.
+*(Dữ liệu thử khi chưa có dữ liệu LineVue: quyết định của Andy — §5b D-01, không phải đề bài.)*
 
 ## 2. MỤC TIÊU + NGHIỆM THU
-
-| ID | Mục tiêu | Ưu tiên | Đo bằng | Nguồn |
-|---|---|---|---|---|
-| BO-01 | Đưa một **lớp lỗi mới** của một **dự án mới** từ 0 nhãn tới bộ nhãn mask đã duyệt + model pre-label | Must | số mask người sửa cần tới khi đạt mức chốt trên gold (theo lớp) | JS; SL 1 |
-| BO-02 | **Dữ liệu khách không gộp**; xử lý tại chỗ; GPT chỉ cho dữ liệu công khai | Must | không có đường dữ liệu khách không công khai ra ngoài | SL 1–2 |
-| BO-03 | **Người sửa nháp của máy** thay vì vẽ từ đầu (chấp nhận / sửa / thêm / xoá / đánh dấu không chắc) | Must | thời gian duyệt / ảnh; % chấp nhận / sửa / xoá | JS; SL 2 |
-| BO-04 | Mỗi lớp có **gold nhỏ, không bao giờ train**, chấm mọi model "now and later"; model mới chỉ thay khi **tốt hơn trên gold** | Must | nhật ký giữ / thay model | SL 1–2 |
-| BO-05 | Nhãn dùng được cho model của khách: **mask là nhãn chính**, OBB là định dạng xuất suy ra từ mask | Must | xuất COCO mask + OBB | A; SL 1 |
-| BO-06 | Chứng minh giá trị: công gán nhãn tiết kiệm so với gán tay | Must | thời gian / ảnh, số ảnh tới khi đạt mức gold | JS |
-| BO-07 | Chạy trên máy một người dùng, tái lập được, licence rõ ràng | Must | cài sạch chạy được; licence từng trọng số | SL 3; JS |
-| BO-08 | Báo chi phí: API, thời gian, GPU, chi phí / ảnh; so sánh zero-shot ↔ few-shot | Should | bảng chi phí mỗi lượt chạy | JS |
-
-**Tiêu chí nghiệm thu Phase 1:**
-| ID | Tiêu chí | Nguồn |
+| ID | Mục tiêu | Nguồn |
 |---|---|---|
-| ACC-01 | Chạy trọn Giai đoạn 0 → Stage 1 → Stage 2 trên **Hydro** cho ít nhất 1 lớp, có hồ sơ mỗi lượt chạy | SL 3; JS |
-| ACC-02 | Báo theo lớp: chất lượng nhãn (precision / recall, mask IoU, Dice), công người (thời gian / ảnh, % chấp nhận / sửa / xoá), chi phí, điểm model trên gold-lock | JS |
-| ACC-03 | So sánh zero-shot ↔ few-shot: chất lượng đổi thế nào khi thêm ví dụ | JS |
-| ACC-04 | Thử VLM trên ~50 ảnh LineVue, có gold tối thiểu để báo **số** (không chỉ xem bằng mắt) — khi có dữ liệu | SL 3; Q§8-8 |
-| ACC-05 | VLM mở họ Qwen so với model độc quyền trên cùng ảnh, cùng luật chấm (box **và** mask) | SL 3; Q§8-7 |
-
----
+| BO-01 | Tạo **nhãn đầu tiên cho một lớp mới** bằng VLM + SAM 3 | SL1 |
+| BO-02 | **Người sửa nháp** trong CVAT thay vì vẽ từ đầu | SL1-Y, SL2-1d, SL2-2c |
+| BO-03 | **Gold set** chấm mọi model, bây giờ và sau này; **không bao giờ train** | SL1-2, SL1-b |
+| BO-04 | **Model pre-label riêng của dự án**, train lại khi nhãn duyệt tăng, **chỉ giữ khi tốt hơn trên gold set** | SL2-2 |
+| BO-05 | **Dữ liệu khách không gộp**; GPT **chỉ** khi dữ liệu công khai | SL1-a, SL1-3, SL2-1b |
+| BO-06 | Đánh giá **VLM mở họ Qwen chạy tại chỗ** so với model độc quyền | SL3-2 |
+| BO-07 | **Pipeline một người dùng** với vòng gán nhãn lõi cho Phase 1 | SL3-3 |
+*(BO-01…07 là Claude gom các ô slide thành mục tiêu — mỗi dòng ghi ô nguồn. Slide không ghi tiêu chí nghiệm thu; đề xuất của Claude ở §4 ADD-09…11.)*
 
 ## 3. YÊU CẦU (CÁI GÌ) + TRUY VẾT
-Mỗi dòng: yêu cầu hệ thống phải làm (SHALL), mục tiêu BO nó phục vụ, CAL đã có gì, và **truy vết**: FID nào làm, trạng thái (chưa làm → đang làm → xong + bằng chứng). Khi một LVL-FID làm xong một yêu cầu: sửa cột FID + Trạng thái ngay tại đây (thay cho RTM riêng).
+Mỗi dòng truy về **một ô slide** (§0). Khi một FID làm xong yêu cầu: sửa cột FID + Trạng thái ngay tại đây.
 
-### G0_CONFIG — Dự án, lớp, dữ liệu (dùng chung mọi tầng)
-| ID | Yêu cầu | BO | Ưu tiên | CAL đã có | FID | Trạng thái |
+### CS — Cold start cho một lớp mới (SL1)
+| ID | Yêu cầu | Ô slide | BO | Ưu tiên | FID | Trạng thái |
 |---|---|---|---|---|---|---|
-| SRS-G0-001 | SHALL có **cấu hình dự án**: các lớp, nguồn dữ liệu, chính sách dữ liệu (`public` / `on-prem`), licence dữ liệu, phiên bản gold, ngưỡng | BO-01, BO-02 | Must | chưa (CALREQ-001) | — | chưa làm |
-| SRS-G0-002 | Mỗi lớp SHALL có **chuẩn lớp tối thiểu đúng slide 2.1** — **type** (tên lớp), **anchors** (ảnh mẫu khách đưa), **prompts** (có phiên bản) — cùng `version` + `state`; định nghĩa bằng lời **tuỳ chọn** (khách tự viết nếu có); phân biệt lớp gần quyết ở G0_TRIAL bằng số đo + ảnh thật, không suy luận trước; **không khai nhóm hình dạng** — làn mask theo lớp là kết quả đo ở G0_TRIAL (SRS-G0-106), chấm theo hình dạng từng lỗi (SRS-G0-110). SHALL NOT đòi bảng định nghĩa / technical specification / thang mức độ (khách LineVue không có — A, OPN-06); khuôn SHALL NOT dựa vào cấu trúc dataset thử (Hydro chỉ là mô phỏng) | BO-01 | Must | — (bản mô phỏng Hydro: LVL-FID-001 §3b) | LVL-FID-001 (DRAFT) | chưa làm |
-| SRS-G0-003 | Đổi định nghĩa lớp SHALL tạo phiên bản mới; nhãn cũ giữ phiên bản lúc tạo | BO-04 | Must | chưa | — | chưa làm |
-| SRS-G0-004 | Lớp SHALL vào vòng ở các thời điểm khác nhau; mỗi lớp có trạng thái riêng COLD → STAGE 1 → STAGE 2 | BO-01 | Must | chưa | — | chưa làm |
-| SRS-G0-005 | Mỗi ảnh SHALL ghi nguồn, sha256, **đơn vị độc lập** và lineage. Đơn vị độc lập SHALL **hỏi khách** (OPN-08: mã khách ghi sẵn — mã lỗi, số serial, vị trí…); khách không trả lời được → **mức chặt nhất dữ liệu cho phép**: lượt chụp / tệp video (cả video / phiên là một khối) → cụm ảnh gần trùng (so ảnh) | BO-07 | Must | manifest FID-101 | — | chưa làm |
-| SRS-G0-006 | Gold, lô Stage 1 và dữ liệu train SHALL chia theo **đơn vị độc lập** (SRS-G0-005), gom thêm ảnh gần trùng giữa các khối; SHALL NOT chia theo từng ảnh / khung lẻ khi ảnh từ video | BO-04 | Must | FID-102 | — | chưa làm |
-| SRS-G0-007 | Mỗi nhãn SHALL có **vai trò** (gold / reviewed / unverified / pseudo) + nguồn (ai / model nào, lúc nào, phiên bản mask) | BO-04 | Must | D.2 `label_role` (fa021f0) | — | chưa làm |
-| SRS-G0-008 | Lượt chạy của dự án này SHALL NOT đọc dữ liệu dự án khác; checkpoint SHALL NOT khởi tạo từ model khách khác | BO-02 | Must | chưa (CALREQ-005) | — | chưa làm |
-| SRS-G0-009 | Kiểm chất lượng dữ liệu (trùng, mask rỗng / hỏng, box ngoài ảnh) SHALL chạy trước khi dùng nhãn | BO-07 | Must | FID-106 / 112 | — | chưa làm |
-| SRS-G0-010 | Hydro SHALL đọc tại chỗ qua `CAL_REFERENCES.md`, không chép | BO-07 | Must | — | — | chưa làm |
+| SRS-CS-001 | Mỗi lớp SHALL được khai bằng **type** (tên lớp), **anchors** (ảnh mẫu), **prompts** | SL1-1 | BO-01 | Must | — | chưa làm |
+| SRS-CS-002 | Mỗi lớp SHALL có **gold set nhỏ do người gán** | SL1-2 | BO-03 | Must | — | chưa làm |
+| SRS-CS-003 | Gold set SHALL NOT được dùng để train, ở bất kỳ bước nào | SL1-2, SL1-b | BO-03 | Must | — | chưa làm |
+| SRS-CS-004 | Gold set SHALL được dùng để chấm **mọi model**, bây giờ và sau này | SL1-b | BO-03 | Must | — | chưa làm |
+| SRS-CS-005 | VLM SHALL tìm vật trên ảnh, trả **box hoặc điểm** | SL1-3 | BO-01 | Must | — | chưa làm |
+| SRS-CS-006 | VLM SHALL chạy **Qwen tại chỗ**; **GPT chỉ khi dữ liệu công khai** | SL1-3 | BO-05 | Must | — | chưa làm |
+| SRS-CS-007 | **SAM 3** SHALL tạo **mask từ box prompt**; **OBB** suy ra từ mask | SL1-4 | BO-01 | Must | — | chưa làm |
+| SRS-CS-008 | Bản nháp (VLM + SAM 3) SHALL được **chấm trên gold set** để quyết "good enough?" | SL1-5 | BO-01, BO-03 | Must | — | chưa làm |
+| SRS-CS-009 | Good enough = YES → lớp vào **Stage 1** với nháp VLM + SAM 3, người kiểm và sửa | SL1-Y | BO-02 | Must | — | chưa làm |
+| SRS-CS-010 | Good enough = NO → **Stage 1 bắt đầu bằng người gán từ đầu trong CVAT** | SL1-N | BO-02 | Must | — | chưa làm |
+| SRS-CS-011 | Cold start SHALL chạy **một lần cho mỗi lớp, mỗi dự án**; lớp vào vòng ở **thời điểm khác nhau** | SL1-a | BO-01 | Must | — | chưa làm |
+| SRS-CS-012 | Dữ liệu khách SHALL NOT gộp giữa các dự án; **mỗi dự án bắt đầu từ cold start** | SL1-a | BO-05 | Must | — | chưa làm |
 
-### G0_TRIAL — Giai đoạn 0: thử nghiệm theo lớp (slide 1 + slide 3 việc 1–2)
-| ID | Yêu cầu | BO | Ưu tiên | CAL đã có | FID | Trạng thái |
+### ST1 — Stage 1: chưa có model pre-label (SL2 trên)
+| ID | Yêu cầu | Ô slide | BO | Ưu tiên | FID | Trạng thái |
 |---|---|---|---|---|---|---|
-| SRS-G0-101 | Mỗi lớp SHALL có gold do người có thẩm quyền gán theo chuẩn lớp; **không bao giờ train** | BO-04 | Must | holdout v0.3 (Hydro) | — | chưa làm |
-| SRS-G0-102 | Gold SHALL chia **gold-dev** (cổng good-enough, giữ / thay model) và **gold-lock** (chỉ đọc ở mốc bàn giao) | BO-04 | Must | chưa (CALREQ-003) | — | chưa làm |
-| SRS-G0-103 | Mọi lần đọc gold SHALL ghi nhật ký (ai, model nào, phần nào) | BO-04 | Must | chưa | — | chưa làm |
-| SRS-G0-104 | Anchors SHALL NOT lấy từ gold | BO-04 | Must | — | — | chưa làm |
-| SRS-G0-105 | SHALL chạy **nhiều làn tìm vật song song** trên gold-dev, chọn làn tốt nhất **theo lớp**: Qwen-VL tại chỗ, GPT (chỉ khi `public`), SAM 3 (chữ + ảnh mẫu), detector train trên anchors | BO-01, BO-02 | Must | thí nghiệm rời (CAL-EXP-051…054); CALREQ-002 | — | chưa làm |
-| SRS-G0-106 | SHALL chạy **làn mask** SAM 2 (mặc định) và SAM 3 (tuỳ chọn, licence chấp nhận), chọn theo lớp; lớp mảnh-dài SHALL NOT tự động mask bằng SAM ở cold start | BO-01, BO-05 | Must | SAM 2 FID-204; CLM-184 / 185 | — | chưa làm |
-| SRS-G0-107 | Gọi API bên ngoài SHALL bị chặn khi chính sách dữ liệu = `on-prem` | BO-02 | Must | chưa (CALREQ-005) | — | chưa làm |
-| SRS-G0-108 | Prompt SHALL có phiên bản, chọn trên anchors, không dò trên gold | BO-04 | Must | — (CLM-267: đổi prompt 0 → 22,4 %) | — | chưa làm |
-| SRS-G0-109 | Làn VLM tại chỗ SHALL được đo (Qwen3-VL 4B / 8B, cùng luật chấm CAL) trước khi chốt | BO-08 | Must | Qwen2.5-VL-3B đã đo (CLM-267) | — | chưa làm |
-| SRS-G0-110 | Luật chấm SHALL chốt **trước** khi chấm: recall theo **đơn vị độc lập** (SRS-G0-005), báo nhầm / ảnh, chất lượng mask theo hình dạng **từng lỗi** (mask IoU; lỗi dài / mảnh: phủ chiều dài); IoU box báo kèm | BO-04, BO-05 | Must | FID-601, GOV-004 | — | chưa làm |
-| SRS-G0-111 | Cổng good-enough SHALL trả PASS / FAIL / **INCONCLUSIVE** (gold quá ít); INCONCLUSIVE → chế độ gán tay + cờ "lớp chưa đủ bằng chứng" | BO-01 | Must | mức bằng chứng FID-611; CALREQ-004 | — | chưa làm |
+| SRS-ST1-001 | Stage 1 SHALL xử lý **từng lô ảnh mới** của khách | SL2-1a | BO-02 | Must | — | chưa làm |
+| SRS-ST1-002 | Mỗi lô: **VLM tìm vật** (Qwen tại chỗ; GPT nếu công khai) | SL2-1b | BO-01, BO-05 | Must | — | chưa làm |
+| SRS-ST1-003 | Mỗi lô: **SAM 3** tạo mask (box → mask → OBB) | SL2-1c | BO-01 | Must | — | chưa làm |
+| SRS-ST1-004 | **Người sửa nháp trong CVAT**; nhãn đã sửa SHALL được lưu | SL2-1d | BO-02 | Must | — | chưa làm |
+| SRS-ST1-005 | Sau mỗi lô SHALL quyết **"đủ nhãn để train?"** theo một **số ảnh** (slide để trống *"e.g. [ ] images"* → OPN-02) | SL2-1e | BO-04 | Must | — | chưa làm |
+| SRS-ST1-006 | Chưa đủ → **lô tiếp, lặp Stage 1**; đủ → sang **Stage 2** | SL2-1e | BO-04 | Must | — | chưa làm |
+| SRS-ST1-007 | Khi cold start thất bại, Stage 1 = **người gán từ đầu** (không có nháp VLM + SAM 3) | SL2-1, SL1-N | BO-02 | Must | — | chưa làm |
 
-### S1_DRAFT_REVIEW — Stage 1: chưa có model riêng
-| ID | Yêu cầu | BO | Ưu tiên | CAL đã có | FID | Trạng thái |
+### ST2 — Stage 2: model pre-label riêng của dự án (SL2 dưới)
+| ID | Yêu cầu | Ô slide | BO | Ưu tiên | FID | Trạng thái |
 |---|---|---|---|---|---|---|
-| SRS-S1-001 | SHALL nháp lô ảnh **mới** bằng làn đã chọn cho lớp (không chạy lại ảnh đã duyệt) | BO-03 | Must | — | — | chưa làm |
-| SRS-S1-002 | Cổng FAIL / INCONCLUSIVE → Stage 1 SHALL chạy **chế độ gán tay** trong CVAT (SAM 2 bằng điểm) | BO-03 | Must | CVAT FID-501…506; CALREQ-008 | — | chưa làm |
-| SRS-S1-003 | Người duyệt SHALL chấp nhận / sửa / thêm / xoá / đánh dấu không chắc trong CVAT; mỗi nhãn ghi kết quả duyệt | BO-03 | Must | FID-503 | — | chưa làm |
-| SRS-S1-004 | SHALL tính **tỉ lệ sửa** mỗi lô | BO-06 | Must | dữ liệu có từ FID-503 | — | chưa làm |
-| SRS-S1-005 | Lô SHALL chọn tránh gần trùng (≤ 3 khung / lỗi vật lý, ưu tiên ca khó / đa dạng) | BO-06 | Should | hàm chọn FID-218 (chưa code) | — | chưa làm |
-| SRS-S1-006 | Hàng đợi duyệt SHALL đưa nháp nghi sai lên trước (ý kiến thứ hai lệch, điểm thấp) | BO-06 | Should | FID-502 / 212 | — | chưa làm |
-| SRS-S1-007 | Nhãn duyệt SHALL qua cổng chất lượng (trùng, rỗng, sai lớp) trước khi vào kho train | BO-07 | Must | FID-112 | — | chưa làm |
-| SRS-S1-008 | Chuyển Stage 2 khi lớp đủ **N** nhãn; N SHALL **đo**, không đặt tay (giả lập cold start trên Hydro, đường cong học) | BO-01 | Must | FID-218 / 113 (chưa chạy); CLM-221 | — | chưa làm |
+| SRS-ST2-001 | SHALL **train model v1 trên mọi nhãn đã duyệt** | SL2-2a | BO-04 | Must | — | chưa làm |
+| SRS-ST2-002 | Model pre-label SHALL **nháp cả box và mask** | SL2-2b | BO-04 | Must | — | chưa làm |
+| SRS-ST2-003 | **Người sửa nháp trong CVAT**; nhãn SHALL được lưu | SL2-2c | BO-02 | Must | — | chưa làm |
+| SRS-ST2-004 | **Train lại đến hạn** khi có **N nhãn mới** kể từ lần train trước (N → OPN-03) | SL2-2d | BO-04 | Must | — | chưa làm |
+| SRS-ST2-005 | Model train lại SHALL **chỉ được giữ nếu tốt hơn trên gold set** | SL2-2e | BO-03, BO-04 | Must | — | chưa làm |
+| SRS-ST2-006 | Chưa đến hạn → **lô tiếp, lặp Stage 2** | SL2-2d | BO-04 | Must | — | chưa làm |
 
-### S2_MODEL_LOOP — Stage 2: model riêng của dự án
-| ID | Yêu cầu | BO | Ưu tiên | CAL đã có | FID | Trạng thái |
+### P1 — Việc Phase 1 (SL3)
+| ID | Yêu cầu | Ô slide | BO | Ưu tiên | FID | Trạng thái |
 |---|---|---|---|---|---|---|
-| SRS-S2-001 | SHALL train model v1 (box + mask) trên **mọi nhãn đã duyệt** của dự án | BO-01 | Must | FID-205 / 211, 701 / 702 | — | chưa làm |
-| SRS-S2-002 | Model SHALL nháp lô mới; người duyệt như SRS-S1-003 | BO-03 | Must | L1 production + CVAT | — | chưa làm |
-| SRS-S2-003 | Train lại SHALL kích hoạt khi đủ N nhãn mới **hoặc** tỉ lệ sửa tăng | BO-06 | Must | chưa (CALREQ-007) | — | chưa làm |
-| SRS-S2-004 | Model mới SHALL thay model đang dùng chỉ khi tốt hơn trên gold-dev **ở mọi lớp**; quyết định ghi người duyệt | BO-04 | Must | FID-703 (chấm toàn tập) | — | chưa làm |
-| SRS-S2-005 | Trọng số khởi đầu SHALL là trọng số công khai (vd COCO), không lấy model khách khác | BO-02 | Must | — | — | chưa làm |
-| SRS-S2-006 | Mỗi dự án SHALL có **luật dừng**: đạt mục tiêu gold-lock + tỉ lệ sửa thấp 2 lô liên tiếp, hoặc hết ảnh | BO-06 | Must | chưa (slide không có) | — | chưa làm |
+| SRS-P1-001 | SHALL thử **GPT** trên **dữ liệu LineVue**, mẫu nhỏ **~50 ảnh**, **kiểm bằng mắt** chất lượng kết quả | SL3-1 | BO-01 | Must | — | chưa làm |
+| SRS-P1-002 | SHALL đánh giá **VLM mở họ Qwen** chạy **tại chỗ** | SL3-2 | BO-06 | Must | — | chưa làm |
+| SRS-P1-003 | SHALL **đo hiệu năng thực thi tại chỗ** (*benchmark local execution performance*) | SL3-2 | BO-06 | Must | — | chưa làm |
+| SRS-P1-004 | SHALL **so độ chính xác bounding box** của Qwen với **model độc quyền** trên cùng ảnh | SL3-2 | BO-06 | Must | — | chưa làm |
+| SRS-P1-005 | SHALL dựng **pipeline một người dùng** | SL3-3 | BO-07 | Must | — | chưa làm |
+| SRS-P1-006 | Pipeline SHALL **tích hợp vòng gán nhãn lõi** (cold start → Stage 1 → Stage 2) | SL3-3 | BO-07 | Must | — | chưa làm |
+| SRS-P1-007 | SHALL chuẩn bị **hạ tầng nền cho thử nghiệm Phase 1** | SL3-3 | BO-07 | Must | — | chưa làm |
 
-### OUT_EXPORT — Xuất và bàn giao
-| ID | Yêu cầu | BO | Ưu tiên | CAL đã có | FID | Trạng thái |
-|---|---|---|---|---|---|---|
-| SRS-OUT-001 | SHALL xuất nhãn đã duyệt dạng COCO mask + lineage + vai trò nhãn | BO-05 | Must | FID-505 | — | chưa làm |
-| SRS-OUT-002 | OBB SHALL suy ra từ mask (hình chữ nhật xoay nhỏ nhất, ghi quy ước góc); không vẽ tay, không dùng để chấm | BO-05 | Must | M2 FID-101; CALREQ-006 | — | chưa làm |
-| SRS-OUT-003 | Gói bàn giao mỗi mốc: nhãn, model, bảng điểm gold-lock theo lớp, hồ sơ lượt chạy | BO-06 | Must | chưa | — | chưa làm |
+## 4. ĐỀ XUẤT BỔ SUNG — KHÔNG CÓ TRÊN SLIDE (Andy chọn từng dòng; chưa phải yêu cầu)
+| ID | Đề xuất | Vì sao | Nguồn | Andy |
+|---|---|---|---|---|
+| ADD-02 | **Hồ sơ mỗi lượt chạy** (đầu vào, phiên bản, hash, seed) để tái lập | so model "tốt hơn trên gold" (SL2-2e) cần biết chính xác đã chạy gì | V3 (AIMS_MANUAL §13.1) | ? |
+| ADD-03 | Ghi **licence** mọi trọng số / dataset trước khi dùng | giao nhãn / model cho khách | V3 (AIMS_MANUAL L4) | ? |
+| ADD-04 | Ghi **chi phí** mỗi lượt chạy (API GPT, GPU, thời gian) | so GPT với Qwen tại chỗ (SL3-2) | V3 | ? |
+| ADD-05 | Tách gold làm hai: một phần cho quyết định "good enough?" / giữ model, một phần chỉ đọc lúc bàn giao | "kept if better on the gold set" lặp nhiều vòng thì gold dần thành tập chọn, điểm lạc quan | V3 | ? |
+| ADD-06 | Mỗi nhãn ghi **nguồn** (người / model nào, lúc nào) | phân biệt nhãn người duyệt với nháp máy khi train (SL2-2a "verified labels") | V3 | ? |
+| ADD-07 | Xuất nhãn đã duyệt ra định dạng chuẩn (vd COCO: box + mask + OBB) | dùng nhãn ngoài pipeline | V3 | ? |
+| ADD-08 | Chạy được trên máy hiện có: Windows 11 + RTX 2060 6 GB | ràng buộc phần cứng Phase 1 | V0 (`nvidia-smi` 2026-10-11) | ? |
+| ADD-09 | Nghiệm thu SRS-P1-001: GPT chạy trên ~50 ảnh, kết quả được xem bằng mắt **và ghi lại** (ảnh + nhận xét) | slide không ghi tiêu chí nghiệm thu | V3 (suy từ SL3-1) | ? |
+| ADD-10 | Nghiệm thu SRS-P1-002…004: có số đo thực thi tại chỗ (vd thời gian / ảnh, bộ nhớ GPU) và độ chính xác bounding box của Qwen so với model độc quyền **trên cùng ảnh** | như trên | V3 (suy từ SL3-2) | ? |
+| ADD-11 | Nghiệm thu SRS-P1-005…007: pipeline một người dùng chạy trọn cold start → Stage 1 → Stage 2 cho **ít nhất 1 lớp** | như trên | V3 (suy từ SL3-3) | ? |
+(ADD-01 chuyển sang §5b D-04 vì là lời Andy, không phải đề xuất của Claude; số ADD-01 không dùng lại.)
 
-### NFR — Phi chức năng
-| ID | Yêu cầu | BO | Ưu tiên | FID | Trạng thái |
-|---|---|---|---|---|---|
-| SRS-NFR-001 | Mỗi lượt chạy SHALL sinh hồ sơ (đầu vào, phiên bản, hash, đầu ra) | BO-07 | Must | — | chưa làm |
-| SRS-NFR-002 | Lượt chạy SHALL tái lập được từ hồ sơ (cùng hash dữ liệu, cấu hình, seed) | BO-07 | Must | — | chưa làm |
-| SRS-NFR-003 | Phase 1 SHALL chạy trên Windows 11 + RTX 2060 6 GB | BO-07 | Must | — | chưa làm |
-| SRS-NFR-004 | Mọi trọng số / dataset SHALL ghi licence trước khi dùng hoặc giao | BO-07 | Must | — | chưa làm |
-| SRS-NFR-005 | Code lõi SHALL lấy từ CAL theo tag; LVL chỉ giữ cấu hình, dữ liệu, kết quả, tài liệu | BO-07 | Must | — | chưa làm |
-| SRS-NFR-006 | Mọi test SHALL xanh trước commit | BO-07 | Must | — | chưa làm |
-| SRS-NFR-007 | Mỗi lượt chạy SHALL ghi chi phí: API, thời gian, GPU | BO-08 | Should | — | chưa làm |
+## 5. RÀNG BUỘC
+| Loại | Ràng buộc | Nguồn |
+|---|---|---|
+| Phạm vi Phase 1 | Một người dùng (Andy) | SL3-3 |
+| Model | Qwen chạy tại chỗ; GPT chỉ cho dữ liệu công khai | SL1-3, SL2-1b |
+| Dữ liệu | Dữ liệu khách không gộp giữa dự án | SL1-a |
+| Công cụ người duyệt | CVAT | SL1-N, SL2-1d, SL2-2c |
+**Ngoài phạm vi:** mọi thứ không có trên 3 slide, cho tới khi Andy / James yêu cầu (quyết định của Andy ở §5b; đề xuất của Claude ở §4).
 
+## 5b. QUYẾT ĐỊNH CỦA CHỦ DỰ ÁN — KHÔNG PHẢI ĐỀ BÀI JAMES
+Nguồn: lời Andy nguyên văn [20261011_andy_yeu_cau.md](../records/source/20261011_andy_yeu_cau.md). Andy: *"các file khác là do andy tự đọc và diễn giải có thể chưa hoàn hảo"* → các dòng dưới **không phải yêu cầu của James**; là cách Andy cho làm trong khi chờ James trả lời, có thể đổi.
+| ID | Quyết định | Andy (nguyên văn, rút) |
+|---|---|---|
+| D-01 | **Dữ liệu thử:** chưa có dữ liệu LineVue → dùng Hydro hoặc dataset cùng loại cáp khác; Hydro chỉ làm dataset thử / tham khảo khi chưa có dữ liệu LineVue | "chỉ làm dataset thử khi chưa có dữ liệu LineVue" · "có thể copy từ hydro dataset hoặc cần thì lấy dataset mới cùng loại cable" |
+| D-02 | **Code viết mới trong LVL**, không dùng lại code dự án cũ | "làm mới vì model khác như qwen families" |
+| D-03 | Thử trên **nhiều model** và **dataset tổng quát khác, khó hơn** | "theo yêu cầu mới thử nghiệm trên các model và yêu cầu datset tổng quát khác khó hơn" |
+| D-04 | **Đơn vị độc lập** để chia gold / lô / train: hỏi khách (OPN-06); khách không trả lời → **mức chặt nhất dữ liệu cho phép** (lượt chụp / tệp video → cụm ảnh gần trùng); không chia theo ảnh lẻ khi ảnh từ video | "Đơn vị độc lập của khách thật phải hỏi khách … nếu khách không trả lời thì dùng mức chặt nhất dữ liệu cho phép" |
+| D-05 | Ngưỡng Stage 1 "đủ nhãn để train": **Claude khảo sát + đề xuất** (OPN-02) | "stage 1 claude khải sát và đề xuất" |
 
----
-
-## 4. RÀNG BUỘC
-
-| Loại | Ràng buộc |
-|---|---|
-| Phạm vi | Phase 1: một người dùng (Andy), máy local; Hydro là **dataset thử chính** (James chỉ định; Q§8-4) |
-| Kỹ thuật | Windows 11, RTX 2060 6 GB (dùng chung với CAL, CAL ưu tiên GPU); VLM lớn chỉ chạy Colab với dữ liệu được phép |
-| Code | **Code gán nhãn lõi ở CAL** (`D:\Auto_Label`), dùng theo tag, không chép, không fork; sau này tách lõi khi đủ điều kiện (Q§8-15) |
-| Dữ liệu | Hydro CableInspect-AD: công khai, CC BY-NC-SA 4.0, Andy nhận qua Kinectrics; đọc tại chỗ, không chép (licence chỉ ghi làm thông tin — A) |
-| Pháp lý | PIPEDA chỉ khi ảnh khách có người (xét theo từng khách); EU không áp dụng trực tiếp |
-| Licence model | Ghi licence từng trọng số trước khi dùng / giao: RF-DETR Apache-2.0, SAM 2 Apache-2.0, SAM 3 licence Meta, Mask2Former checkpoint cần kiểm, Qwen theo cỡ |
-
-### Ngoài phạm vi (Phase 1)
-Nhiều người dùng · gộp dữ liệu / nhãn / checkpoint giữa khách · cloud cho dữ liệu khách không công khai ·
-detector triển khai trên dây chuyền (ý định B — chờ James) · sinh dữ liệu tổng hợp 2D (phần 2 đề bài James —
-nghiên cứu ở CAL) · code lõi gán nhãn (ở CAL).
-
----
-
-## 5. RỦI RO
+## 6. RỦI RO
 | ID | Rủi ro | Mức | Kiểm soát |
 |---|---|---|---|
-| R-P01 | Checkpoint khách bị model mới kém hơn ghi đè | Cao | thư mục model theo dự án + khoá riêng; giữ / bỏ model ghi người duyệt + lý do |
-| R-P02 | Dữ liệu khách lẫn với Hydro / khách khác | Cao | repo riêng mỗi khách; dữ liệu ngoài git trong `data/`; chặn đọc ngoài thư mục dự án |
-| R-P03 | Không kiểm toán được lượt chạy | Cao | hồ sơ mỗi lượt chạy (RunRecord CAL) |
-| R-P04 | Không bàn giao được (không điểm dừng, không gói giao) | Trung bình | luật dừng + gói bàn giao (§3 SRS-S2-006, SRS-OUT-002) |
-| R-P05 | Code lõi trôi thành 2 bản | Cao | lõi chỉ ở CAL theo tag; tách bằng quyết định CAL khi đủ điều kiện |
-*(Andy duyệt Q§8-16; rủi ro licence Hydro đã bỏ theo Andy 10/10.)*
+| R-01 | Thiết kế bị nhiễm dự án cũ (đã xảy ra — CA-004) | Cao | mọi yêu cầu truy về ô slide (§0); phần ngoài slide chỉ vào qua §4 khi Andy duyệt |
+| R-02 | Chưa có dữ liệu LineVue (SRS-P1-001 cần dữ liệu LineVue) → kết quả trên dataset thay thế không đại diện | Cao | ghi rõ dataset trong mọi kết quả; dataset thay thế theo §5b D-01, D-03 |
+| R-03 | VLM nhỏ chạy được tại chỗ có thể yếu | Trung bình | đo trước (SRS-P1-003 / 004) |
+| R-04 | Model mới kém hơn ghi đè model đang dùng | Cao | chỉ giữ khi tốt hơn trên gold set (SRS-ST2-005) |
+| R-05 | Dữ liệu khách lẫn giữa dự án | Cao | không gộp (SRS-CS-012); dữ liệu ngoài git trong `data/` |
 
-## 6. CÂU HỎI MỞ (không chặn việc duyệt)
+## 7. CÂU HỎI MỞ (không chặn việc duyệt)
 | ID | Câu hỏi | Ai |
 |---|---|---|
-| OPN-01 | LineVue là gì (dữ liệu / sản phẩm), ngành nào, được gửi cloud không? | James |
-| OPN-02 | Đầu ra bắt buộc: mask, OBB hay cả hai? | James |
-| OPN-03 | Gold của khách thật do ai gán, cỡ bao nhiêu? | James / khách |
-| OPN-04 | Ngưỡng "good enough" theo lớp | Andy / khách |
-| OPN-05 | Hạn Phase 1, ngân sách (API / Colab) | Andy / James |
-| OPN-06 | Khách có bảng định nghĩa / mức độ lỗi riêng không? — **(A, 2026-10-11): khách LineVue thật không có thang mức độ**; còn hỏi James: khách có bảng định nghĩa lớp nào không | James / khách |
-| OPN-07 | Model Stage 2 có dùng làm detector thật trên dây chuyền không (ý định B)? | James |
-| OPN-08 | Khách thật có **đơn vị độc lập** không (mã lỗi, số serial, vị trí; ảnh từ video hay chụp rời)? Nếu không có, dùng đơn vị nào để chia gold / train / lô? — **(A, 2026-10-11): khách LineVue thật không có mã đánh dấu từng lỗi.** Mặc định khi chưa có câu trả lời: mức chặt nhất dữ liệu cho phép (SRS-G0-005, G0-006) | James / khách |
+| OPN-01 | LineVue là gì (dữ liệu / sản phẩm, ngành)? Dữ liệu có được gửi cloud (quyết GPT dùng được không)? | James |
+| OPN-02 | Stage 1 "đủ nhãn để train" = bao nhiêu ảnh (slide *"e.g. [ ] images"* để trống)? | James — trong lúc chờ: Claude khảo sát + đề xuất (§5b D-05) |
+| OPN-03 | "N new labels since last train" — N bao nhiêu? | James / đo |
+| OPN-04 | "Good enough?" chấm thế nào, ngưỡng nào? | James / khách |
+| OPN-05 | Gold set cỡ bao nhiêu, ai gán? | James / khách |
+| OPN-06 | Khách có đơn vị độc lập (mã lỗi, số serial, vị trí; ảnh từ video hay chụp rời) không? Không có thì chia gold / train / lô theo gì? | James / khách |
+| OPN-07 | Hạn Phase 1, ngân sách GPT / GPU? | Andy / James |
+| OPN-08 | OBB có là đầu ra bắt buộc không (slide có *"mask → OBB"*)? | James |
 
-*SRS v2.0 DRAFT | ISO/IEC/IEEE 29148:2018 | LineVue_Label | 2026-10-11*
+*SRS v0.2 DRAFT | ISO/IEC/IEEE 29148:2018 | LineVue_Label | 2026-10-11 — viết từ 3 slide James 09/10*

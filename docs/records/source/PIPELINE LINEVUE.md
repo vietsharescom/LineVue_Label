@@ -1,4 +1,4 @@
-> **Bản chép** từ `D:\Auto_Label\docs\consultation\LineVue\PIPELINE LINEVUE.md` @ CAL commit `8fc60d7` (2026-10-10). Liên kết nội bộ (`exp_data/…`, `CLAIM_REGISTER.md`, mã CLM / FID) tra theo [CAL_REFERENCES.md](../../iso/CAL_REFERENCES.md). **Không sửa nội dung bản chép**; bản gốc ở CAL.
+> **Mô tả của Andy theo hiểu biết của Andy — chỉ tham khảo, có thể sai** (Andy 2026-10-11); đề bài chính là 3 slide `20261009_james_slides/`. Nội dung dưới dòng này giữ nguyên văn bản Andy viết.
 
 BÁO CÁO PHÂN TÍCH QUY TRÌNH LABELING – SO SÁNH AUTO‑LABEL HIỆN NAY & PIPELINE LINEVUE
 🧩 I. Tổng quan hai mô hình

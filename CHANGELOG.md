@@ -2,6 +2,7 @@
 # ISO/IEC 42001:2023 | Khoi tao: 2026-10-10
 
 ## [Unreleased]
+- 2026-10-11: LAM LAI SACH TU DAU (Andy): xoa 14 tep thiet ke tu du an cu (moc git 3947906); SRS v0.1 + SOFTWARE_ARCHITECTURE v0.1 viet moi chi tu docs/records/source (3 slide James); nguon 20261011_andy_yeu_cau.md; AIMS_MANUAL v2.0 DRAFT; check_docs ma SRS dang chung; Jira theo SRS moi [CA-004]
 - 2026-10-11: LVL-REF-001 Qwen3-VL model card (Apache-2.0, cỡ chạy RTX 2060) [CT-002]; LVL-FID-001 v0.2 (Q-03 shape_group theo CLM-163/184/281) [CT-001]
 - 2026-10-11: LVL-FID-001 v0.1 DRAFT hop dong lop + cau hinh du an Hydro (chi cau hinh, 7 lop doc tu du lieu goc) [CT-001]; Jira: Epic LVL-5..11, issue LVL-12..18, sprint LVL Sprint 1 [CT-005]; LVL-SES-20261010-03
 - 2026-10-10: SRS v1.0 + AIMS_MANUAL v1.10 APPROVED (commit ba0b7e1) [PA-001]

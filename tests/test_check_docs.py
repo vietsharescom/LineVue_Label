@@ -18,7 +18,7 @@ GOOD_HEAD = "ID: LVL-FID-001 | Version: v0.1 | Status: DRAFT | Date: 2026-10-10"
 def _mini(tmp_path):
     files = {"CLAUDE.md": "x", "README.md": "x", "PROJECT_STATUS.md": "x", "docs/iso/SOFTWARE_ARCHITECTURE.md": "x",
              "docs/iso/AIMS_MANUAL.md": MANUAL, "docs/records/COPY_MANIFEST.md": "x", "docs/records/NAME_MAP.md": "x",
-             "docs/iso/SRS.md": "| SRS-G0-001 | yêu cầu | BO-01 | Must | — | — | chưa làm |\n"}
+             "docs/iso/SRS.md": "| SRS-CS-001 | yêu cầu | BO-01 | Must | — | — | chưa làm |\n"}
     for rel, text in files.items():
         (tmp_path / rel).parent.mkdir(parents=True, exist_ok=True)
         (tmp_path / rel).write_text(text, encoding="utf-8")
@@ -37,7 +37,7 @@ def test_repo_clean():
 
 def test_good_mini_repo_passes(tmp_path):
     r = _mini(tmp_path)
-    (r / "docs/features/LVL-FID-001_20261010_X.md").write_text(f"# t\n{GOOD_HEAD}\nTruy vết: SRS-G0-001\n", encoding="utf-8")
+    (r / "docs/features/LVL-FID-001_20261010_X.md").write_text(f"# t\n{GOOD_HEAD}\nTruy vết: SRS-CS-001\n", encoding="utf-8")
     (r / "docs/records/sessions/2026-10").mkdir(parents=True)
     (r / "docs/records/sessions/2026-10/LVL-SES-20261010-01.md").write_text("# s\nID: LVL-SES-20261010-01 | Date: 2026-10-10\n", encoding="utf-8")
     assert _finish(r) == []
@@ -46,10 +46,10 @@ def test_good_mini_repo_passes(tmp_path):
 def test_bad_name_header_trace_caught(tmp_path):
     r = _mini(tmp_path)
     (r / "docs/features/fid1.md").write_text("x", encoding="utf-8")
-    (r / "docs/features/LVL-FID-002_20261010_Y.md").write_text("# t\nID: sai\nTruy vết: SRS-G0-001\n", encoding="utf-8")
-    (r / "docs/features/LVL-FID-003_20261010_Z.md").write_text(f"# t\n{GOOD_HEAD.replace('001', '003')}\nTruy vết: SRS-G0-999\n", encoding="utf-8")
+    (r / "docs/features/LVL-FID-002_20261010_Y.md").write_text("# t\nID: sai\nTruy vết: SRS-CS-001\n", encoding="utf-8")
+    (r / "docs/features/LVL-FID-003_20261010_Z.md").write_text(f"# t\n{GOOD_HEAD.replace('001', '003')}\nTruy vết: SRS-CS-999\n", encoding="utf-8")
     errs = " | ".join(_finish(r))
-    assert "ten sai mau FID" in errs and "dong 2" in errs and "SRS-G0-999" in errs
+    assert "ten sai mau FID" in errs and "dong 2" in errs and "SRS-CS-999" in errs
 
 
 def test_consultation_rules(tmp_path):
@@ -75,20 +75,20 @@ def test_experiment_folder_rules(tmp_path):
     (e / "figs").mkdir(parents=True)
     (e / "figs" / "a.png").write_bytes(b"x")
     head = "ID: LVL-EXP-001 | Version: v1.0 | Status: DONE | Date: 2026-10-15"
-    (e / "README.md").write_text(f"# t\n{head}\nTruy vết: SRS-G0-001\n## 5. Kết luận: ĐẠT / KHÔNG ĐẠT\n\n## 6. x\n", encoding="utf-8")
+    (e / "README.md").write_text(f"# t\n{head}\nTruy vết: SRS-CS-001\n## 5. Kết luận: ĐẠT / KHÔNG ĐẠT\n\n## 6. x\n", encoding="utf-8")
     (r / "experiments" / "bad_name").mkdir()
     errs = " | ".join(_finish(r))
     assert "RUN_INFO" in errs and "chua ghi ket luan" in errs and "figs/a.png" in errs and "bad_name" in errs and "V0" in errs
     (r / "experiments" / "bad_name").rmdir()
     (e / "RUN_INFO.json").write_text("{}", encoding="utf-8")
-    (e / "README.md").write_text(f"# t\n{head}\nTruy vết: SRS-G0-001\n![a](figs/a.png)\nF1 0,81 (V0)\n## 5. Kết luận: ĐẠT / KHÔNG ĐẠT\nKHÔNG ĐẠT — dưới ngưỡng.\n## 6. x\n", encoding="utf-8")
+    (e / "README.md").write_text(f"# t\n{head}\nTruy vết: SRS-CS-001\n![a](figs/a.png)\nF1 0,81 (V0)\n## 5. Kết luận: ĐẠT / KHÔNG ĐẠT\nKHÔNG ĐẠT — dưới ngưỡng.\n## 6. x\n", encoding="utf-8")
     assert _finish(r) == []
     assert "| KHÔNG ĐẠT |" in (r / "docs/records/INDEX.md").read_text(encoding="utf-8")
 
 
 def test_orphan_broken_link_missing_fid_stale_index(tmp_path):
     r = _mini(tmp_path)
-    (r / "docs/iso/SRS.md").write_text("| SRS-G0-001 | y | BO-01 | Must | — | LVL-FID-007 | xong |\n[x](khong_co.md)\n", encoding="utf-8")
+    (r / "docs/iso/SRS.md").write_text("| SRS-CS-001 | y | BO-01 | Must | — | LVL-FID-007 | xong |\n[x](khong_co.md)\n", encoding="utf-8")
     (r / "scratch.txt").write_text("mo coi", encoding="utf-8")                     # tep khong dang ky
     (r / "docs/records/sessions/2026-10").mkdir(parents=True)
     errs = " | ".join(_finish(r))

@@ -13,7 +13,7 @@ _spec.loader.exec_module(rx)
 def _exp(tmp_path, status):
     d = tmp_path / "experiments" / "LVL-EXP-001_20261015_X"
     d.mkdir(parents=True)
-    (d / "README.md").write_text(f"# t\nID: LVL-EXP-001 | Version: v1.0 | Status: {status} | Date: 2026-10-15\nTruy vết: SRS-G0-109\n", encoding="utf-8")
+    (d / "README.md").write_text(f"# t\nID: LVL-EXP-001 | Version: v1.0 | Status: {status} | Date: 2026-10-15\nTruy vết: SRS-P1-002\n", encoding="utf-8")
     return d
 
 

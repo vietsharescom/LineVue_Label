@@ -4,7 +4,8 @@
 
 ## DỰ ÁN
 Owner: Andy Phan (Viet) | Maple Leaf Group, Canada | tiếng Việt mặc định (tài liệu gửi James: tiếng Anh).
-Dự án khách số 1 của nền tảng auto-label: lớp lỗi mới từ 0 nhãn → nhãn **mask** đã duyệt + model pre-label (slide James 09/10). Hydro (CableInspect-AD) là dataset thử chính Phase 1. Code gán nhãn lõi ở CAL `D:\Auto_Label`, dùng theo tag; **chỉ đọc** CAL theo `docs/iso/CAL_REFERENCES.md`.
+Dự án mới theo **3 slide James 09/10**: cold start cho lớp mới (VLM + SAM 3 + gold set) → vòng gán nhãn 2 stage với model pre-label riêng của dự án; Phase 1: thử GPT, đo VLM mở họ Qwen tại chỗ, pipeline một người dùng. Code viết mới trong LVL.
+**MỌI YÊU CẦU / THIẾT KẾ CHỈ DỰA VÀO `docs/records/source/`** (Andy 2026-10-11, "ngay từ lúc này"). Dự án cũ `D:\Auto_Label` **không phải nguồn yêu cầu**; Hydro chỉ làm dataset thử khi chưa có dữ liệu LineVue.
 
 ## ĐỌC GÌ
 ```
@@ -13,13 +14,13 @@ docs/iso/AIMS_MANUAL.md           Sổ tay: vai trò · trình tự §3 · hồ 
                                   · kiểm soát AI 5 lớp §8 · kiểm tra bằng code §9 · mở / đóng phiên §11
 docs/iso/SRS.md                   Yêu cầu + truy vết (CÁI GÌ)
 docs/iso/SOFTWARE_ARCHITECTURE.md Kiến trúc + thiết kế (THẾ NÀO)
-docs/iso/CAL_REFERENCES.md        Đường dẫn đọc về Auto_Label
+docs/records/source/              ĐỀ BÀI GỐC — 3 slide James + lời Andy nguyên văn (+ mô tả Andy, chỉ tham khảo)
 ```
 
 ## 5 ĐIỀU KHÔNG BAO GIỜ QUÊN (tóm tắt AIMS_MANUAL §8 — bản đầy đủ ở đó)
 1. Không claim khi chưa có bằng chứng (V0–V3); không bịa đường dẫn, lệnh, số.
-2. Không làm khi việc chưa có trong SRS / FID chưa APPROVED.
-3. Chỉ làm trong `D:\LineVue_Label`; đọc CAL, không ghi vào CAL; không secrets; dữ liệu khách ngoài git, không gộp; GPT chỉ dữ liệu công khai.
+2. Không làm khi việc chưa có trong SRS / FID chưa APPROVED; mỗi yêu cầu truy về một tệp trong `docs/records/source/`.
+3. Chỉ làm trong `D:\LineVue_Label`; dự án khác chỉ đọc, không ghi; không secrets; dữ liệu khách ngoài git, không gộp; GPT chỉ dữ liệu công khai.
 4. Hỏi Andy trước: commit · push · xoá / di chuyển tệp · gửi ngoài · tải > 1 GB · tiêu tiền · licence · đổi quyết định.
 5. Ghi ngay (WORKING_ON, việc, quyết định, sai sót) vào PROJECT_STATUS; cuối phiên `end`.
 

@@ -44,12 +44,12 @@ def test_queue_lists_doing_and_waiting():
 
 
 def test_guard_blocks_write_outside_project():                       # canary: phai bat duoc
-    code, msg = guard.check_path({"tool_input": {"file_path": "D:\\Auto_Label\\docs\\records\\X.md"}})
+    code, msg = guard.check_path({"tool_input": {"file_path": "D:\\OTHER_PROJECT\\docs\\records\\X.md"}})
     assert code == 2 and "CHẶN" in msg
 
 
 def test_guard_payload_with_bom_still_blocks_and_garbage_blocks():
-    raw = '\ufeff{"tool_input": {"file_path": "D:\\\\Auto_Label\\\\x.md"}}'.encode("utf-8")
+    raw = '\ufeff{"tool_input": {"file_path": "D:\\\\OTHER_PROJECT\\\\x.md"}}'.encode("utf-8")
     assert guard.check_path(guard.parse_payload(raw))[0] == 2                    # BOM khong lam lot
     assert guard.check_path(guard.parse_payload(b"{khong phai json"))[0] == 2    # doc loi -> chan, khong cho qua
 
@@ -59,7 +59,7 @@ def test_guard_allows_claude_tmp_only(tmp_path):                     # CA-001: t
     assert guard.check_path({"tool_input": {"file_path": str(tmp / "sess" / "scratchpad" / "msg.txt")}}, tmp=tmp)[0] == 0
     assert guard.check_path({"tool_input": {"file_path": str(tmp_path / "khac.txt")}}, tmp=tmp)[0] == 2       # canh claude\ -> chan
     assert guard.check_path({"tool_input": {"file_path": str(tmp / ".." / "khac.txt")}}, tmp=tmp)[0] == 2      # ..\ thoat ra -> chan
-    assert guard.check_path({"tool_input": {"file_path": "D:\\Auto_Label\\x.md"}}, tmp=tmp)[0] == 2            # CAL van chan
+    assert guard.check_path({"tool_input": {"file_path": "D:\\OTHER_PROJECT\\x.md"}}, tmp=tmp)[0] == 2            # du an khac van chan
     assert guard.CLAUDE_TMP.name == "claude"
 
 
@@ -68,7 +68,7 @@ def test_guard_detects_git_commit_variants():                       # CA-002: `g
                 "$x = 1; git commit -F m.txt", "cd /d/LineVue_Label && git push", "git --no-pager -c a=b commit",
                 "\"C:\\Program Files\\Git\\bin\\git.exe\" commit", "GIT COMMIT"):
         assert guard.is_git_commit(cmd), cmd
-    for cmd in ("git status --short", "git -C D:\\Auto_Label log --oneline -1", "git log --grep commit",
+    for cmd in ("git status --short", "git -C D:\\OTHER_PROJECT log --oneline -1", "git log --grep commit",
                 "python -m pytest tests -q", "", "git diff --stat"):
         assert not guard.is_git_commit(cmd), cmd
 

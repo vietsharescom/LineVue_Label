@@ -1,6 +1,6 @@
 # LVL-DS-NNN — <Tên bộ dữ liệu>
 ID: LVL-DS-NNN | Version: v0.1 | Status: DRAFT | Date: YYYY-MM-DD
-Đường dẫn: `data/raw/<tên>/` (ngoài git) — hoặc đọc tại chỗ: `D:\Auto_Label\…` (qua docs/iso/CAL_REFERENCES.md)
+Đường dẫn: `data/raw/<tên>/` (ngoài git)
 
 <!-- Mẫu thẻ dataset (docs/iso/AIMS_MANUAL.md §13.2). Chép thành LVL-DS-NNN_YYYYMMDD_TEN.md. -->
 

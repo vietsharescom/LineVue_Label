@@ -6,7 +6,7 @@ Nguồn được hỏi: GPT · Grok · Copilot · dev <tên> — nguyên văn �
 <!-- Mẫu tư vấn kiểm chéo (docs/iso/AIMS_MANUAL.md §12). Chép thành LVL-CONS-NNN_YYYYMMDD_TEN_NGAN.md, tạo thư mục LVL-CONS-NNN/. -->
 
 ## 1. Câu hỏi (dán nguyên phần này cho AI / dev)
-**Bối cảnh + bằng chứng** (số đo kèm mã CLM / EXP, trích SRS; không đưa dữ liệu khách không công khai):
+**Bối cảnh + bằng chứng** (số đo kèm mã EXP, trích SRS; không đưa dữ liệu khách không công khai):
 
 **Câu hỏi:**
 - Q1 …
