@@ -124,7 +124,7 @@ Mỗi dòng truy về **một ô slide** (§0). Khi một FID làm xong yêu c�
 | ADD-02 | **Hồ sơ mỗi lượt chạy** (đầu vào, phiên bản, hash, seed) để tái lập | so model "tốt hơn trên gold" (SL2-2e) cần biết chính xác đã chạy gì | V3 (AIMS_MANUAL §13.1) | ? |
 | ADD-03 | Ghi **licence** mọi trọng số / dataset trước khi dùng | giao nhãn / model cho khách | V3 (AIMS_MANUAL L4) | ? |
 | ADD-04 | Ghi **chi phí** mỗi lượt chạy (API GPT, GPU, thời gian) | so GPT với Qwen tại chỗ (SL3-2) | V3 | ? |
-| ADD-05 | Tách gold làm hai: một phần cho quyết định "good enough?" / giữ model, một phần chỉ đọc lúc bàn giao | "kept if better on the gold set" lặp nhiều vòng thì gold dần thành tập chọn, điểm lạc quan | V3 | ? |
+| ADD-05 | Tách gold làm hai: một phần cho quyết định "good enough?" / giữ model, một phần chỉ đọc lúc bàn giao | "kept if better on the gold set" lặp nhiều vòng thì gold dần thành tập chọn, điểm lạc quan | V3 | ✓ Andy 2026-10-11 (quyết định 20 / D1, LVL-CONS-012) |
 | ADD-06 | Mỗi nhãn ghi **nguồn** (người / model nào, lúc nào) | phân biệt nhãn người duyệt với nháp máy khi train (SL2-2a "verified labels") | V3 | ? |
 | ADD-07 | Xuất nhãn đã duyệt ra định dạng chuẩn (vd COCO: box + mask + OBB) | dùng nhãn ngoài pipeline | V3 | ? |
 | ADD-08 | Chạy được trên máy hiện có: Windows 11 + RTX 2060 6 GB | ràng buộc phần cứng Phase 1 | V0 (`nvidia-smi` 2026-10-11) | ? |

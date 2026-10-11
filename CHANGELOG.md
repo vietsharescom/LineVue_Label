@@ -2,6 +2,8 @@
 # ISO/IEC 42001:2023 | Khoi tao: 2026-10-10
 
 ## [Unreleased]
+- 2026-10-11: FID-002 v1.0 + FID-005 v1.0 APPROVED; FID-001 v2.0 (T3 moi, CA-005); FID-003 v0.4 (D1-D5, ADD-05 duyet), FID-004 v0.1 (SAM 3, licence); SOFTWARE_ARCHITECTURE v0.2; LVL-CONS-001..012 (Pilot / GPT / Grok); LVL-RPT-003 Gantt; EXP-001 v1.2 (A); quyet dinh 17-20; LVL-SES-20261011-03 [CT-011, LVL-35, LVL-38, LVL-48]
+- 2026-10-11: LVL-FID-001 + LVL-EXP-001 v1.0 APPROVED (Qwen zero-shot tung lop, Hydro mo phong, gold G-579 + G-can; GPT -> Qwen + RF-DETR / YOLO lam moc); quyet dinh 13a (lam ngay), 15, 16; code moi src/lvl/ (data, score, stored, bench, vlm_run, figs) + tests/test_lvl_score.py; B0 chep 804 khung + du doan da luu; T1 hieu chuan dat; LVL-DS-001 + goi chia dung chung zip (data/share); LVL-RPT-002 khao sat Auto_Label + phan thieu Qwen; AIMS §6 dang ky src/ + test [CT-011, LVL-60]
 - 2026-10-11: LVL-RPT-001 v0.1 DRAFT luu do pipeline end-to-end + Word VI (7 trang) / EN (8 trang, 12 cau hoi lam ro + de xuat); quyet dinh 14 + CT-011 khao sat Auto_Label + ho Qwen (desktop); LVL-SES-20261011-02 [LVL-28]
 - 2026-10-11: SRS v0.3 DRAFT; AIMS_MANUAL v2.1 DRAFT §11c hai may (desktop/laptop) dong bo GitHub + Jira; .gitattributes LF (commit c59dec2) [PA-008, PA-009, LVL-28]
 - 2026-10-11: LAM LAI SACH TU DAU (Andy): xoa 14 tep thiet ke tu du an cu (moc git 3947906); SRS v0.1 + SOFTWARE_ARCHITECTURE v0.1 viet moi chi tu docs/records/source (3 slide James); nguon 20261011_andy_yeu_cau.md; AIMS_MANUAL v2.0 DRAFT; check_docs ma SRS dang chung; Jira theo SRS moi [CA-004]
