@@ -1,8 +1,9 @@
-# SRS.md — System Requirements Specification, LineVue_Label (LVL): vấn đề · mục tiêu · yêu cầu · truy vết | ISO/IEC/IEEE 29148:2018 | v1.0 DRAFT
+# SRS.md — System Requirements Specification, LineVue_Label (LVL): vấn đề · mục tiêu · yêu cầu · truy vết | ISO/IEC/IEEE 29148:2018 | v1.0 APPROVED
 # Version History:
+# v1.0  2026-10-10  APPROVED — Andy: "PA-001 ok approve" (nội dung không đổi so với bản DRAFT).
 # v1.0  2026-10-10  Gộp BRS + SRS + RTM vào một file SRS duy nhất theo ISO (Andy: "chỉ cần 1 theo iso", "bỏ tên đề bài") (Andy: "có thể rút gọn không" → ok). Nguồn: đề bài James 16/09,
 #                    slide James 09/10, quyết định Andy (CAL-RPT-025 §8, 19/19), số đo CAL (mã CLM).
-# Trạng thái: DRAFT — chờ Andy duyệt. Duyệt file này = được bắt đầu viết FID.
+# Trạng thái: APPROVED — Andy 2026-10-10 (PA-001). Được bắt đầu viết FID. Đổi yêu cầu / tiêu chí → v2.0 DRAFT, Andy duyệt lại (AIMS_MANUAL §5).
 # Chuẩn tham chiếu: ISO/IEC/IEEE 29148 (yêu cầu + truy vết) — dùng làm khung, không xin chứng nhận.
 # Ký hiệu nguồn: (JS) đề bài James 16/09 · (SL) slide James 09/10 · (A) Andy · (Q§8-n) CAL-RPT-025 §8 câu n ·
 # (V0) đã đo ở CAL (mã CLM) · (V3) suy luận của Claude, cần xác nhận.
@@ -184,4 +185,4 @@ nghiên cứu ở CAL) · code lõi gán nhãn (ở CAL).
 | OPN-06 | Khách có bảng định nghĩa / mức độ lỗi riêng không? | James / khách |
 | OPN-07 | Model Stage 2 có dùng làm detector thật trên dây chuyền không (ý định B)? | James |
 
-*SRS v1.0 DRAFT | ISO/IEC/IEEE 29148:2018 | LineVue_Label | 2026-10-10*
+*SRS v1.0 APPROVED | ISO/IEC/IEEE 29148:2018 | LineVue_Label | 2026-10-10*

@@ -25,12 +25,18 @@ theo tag — đường dẫn: [docs/iso/CAL_REFERENCES.md](docs/iso/CAL_REFERENC
 | 9 | CT-006 TRƯỚC Jira: tách template vào `D:\ISO_lean_template` (Andy cho tạo), git riêng, TEMPLATE_FILES.txt, ô trống `[PROJECT_CODE]`, sync_template.py, test tạo dự án mẫu | 2026-10-10 | XONG — `D:\ISO_lean_template` (44 tệp, `git init`, chưa commit); template 6 passed; dự án mẫu DMO: check_docs 0, 18 passed |
 | 10 | Jira (sau #9) | 2026-10-10 | CHỜ |
 | 11 | "commit" — (a) LVL AIMS_MANUAL v1.10 + PROJECT_STATUS + CHANGELOG; (b) commit đầu `D:\ISO_lean_template` | 2026-10-10 | XONG — 2 commit (hash: `git log -1` ở mỗi repo) |
+| 16 | "commit cả 2" — LVL (SRS, AIMS_MANUAL APPROVED, PROJECT_STATUS) + template (bỏ nguồn gốc, ack) | 2026-10-10 | XONG — xem `git log -1` mỗi repo |
+| 17 | Test drift của template tự skip khi không có `D:\LineVue_Label` | 2026-10-10 | CHỜ |
+| 18 | Ghi kế hoạch đảo chiều đồng bộ (template là gốc) sau đợt thử Jira | 2026-10-10 | CHỜ |
+| 14 | "PA-001 ok approve" — SRS + AIMS_MANUAL → APPROVED | 2026-10-10 | XONG — SRS v1.0 APPROVED, AIMS_MANUAL v1.10 APPROVED |
+| 15 | "PA-002 Jira hướng dẫn link tải" — hướng dẫn + link chính thức (đã kiểm) cài Jira Cloud Free + connector cho Claude Code | 2026-10-10 | XONG — đã gửi Andy: đăng ký atlassian.com/software/jira/free (Free ≤ 10 người, 2 GB — V1 trang giá); connector `claude mcp add --transport http atlassian https://mcp.atlassian.com/v2/mcp` + `/mcp` đăng nhập OAuth (V1 github.com/atlassian/atlassian-mcp-server); Free + MCP chạy được chưa kiểm (V3) → CT-005 |
+| 13 | Template: bỏ 20 chỗ ghi nguồn gốc (CAL / LifeOS / Euka / dự án gốc) trong `project/docs/iso/AIMS_MANUAL.md`; giữ Andy (Andy chọn "Chỉ bỏ nguồn gốc") | 2026-10-10 | XONG — còn 0 chỗ (`git grep`), template 6 passed; **chưa commit ở template** |
 | 12 | Thêm ô `[PROJECT_DIR]` cho template (dòng nhắc lấy thư mục thật) — Claude đề xuất | 2026-10-10 | CHỜ Andy quyết |
 | 7 | (a) thử chặn commit đỏ kiểu `git -C … commit` (lọt → sửa `if` settings.json + CA-002) → rồi commit | 2026-10-10 | XONG — lọt → đã sửa (CA-002, 18 passed); commit `fix(LVL): CT-004 dong …` |
 | 6 | CAL_REFERENCES: đổi hash SAU khi Andy commit CAL | 2026-10-10 | XONG — `3478f70` (v1.1); 5 tệp chép không chép lại (CAL chỉ thêm dòng "đã chép" + lịch sử RPT-025) |
 
 ## TRẠNG THÁI HIỆN TẠI (cập nhật: 2026-10-10)
-- **Giai đoạn:** 3 tài liệu nền DRAFT — `docs/iso/SRS.md` (yêu cầu + truy vết), `SOFTWARE_ARCHITECTURE.md`, `AIMS_MANUAL.md` v1.3 (sổ tay quản lý) — **chờ Andy duyệt SRS + AIMS_MANUAL**. Chưa FID, chưa code, chưa dữ liệu LineVue.
+- **Giai đoạn:** `docs/iso/SRS.md` v1.0 + `AIMS_MANUAL.md` v1.10 **APPROVED** (Andy 2026-10-10, PA-001); `SOFTWARE_ARCHITECTURE.md` DRAFT. Được viết FID — kế tiếp LVL-FID-001 (CT-001). Chưa code, chưa dữ liệu LineVue.
 - **Git:** xem `git log --oneline -3`. Template: `D:\ISO_framework` tag `iso-framework-v1.1`. CAL tham chiếu: `3478f70` (CAL_REFERENCES v1.1).
 - **Test:** `python -m pytest tests -q` (test các thư viện quản trị giữ lại) — **16 passed** (V0, 2026-10-10 phiên LVL đầu tiên; trước khi dọn: 137 → 94 → 16).
 - **Cấu trúc:** theo khuôn `D:\Euka_Email_Intelligence` (Andy 10/10): `docs/iso/` tài liệu nền · `docs/features/` FID · `docs/records/` RECORD + nguồn · `PROJECT_STATUS.md` trạng thái. Phần thừa của template ISO đã xoá (Andy: "không dùng thì xoá"); template gốc ở `D:\ISO_framework` tag `iso-framework-v1.1`.
@@ -45,7 +51,7 @@ theo tag — đường dẫn: [docs/iso/CAL_REFERENCES.md](docs/iso/CAL_REFERENC
 ## VIỆC MỞ
 | ID | Việc | Ai | Trạng thái |
 |---|---|---|---|
-| PA-001 | Duyệt `docs/iso/SRS.md` + `docs/iso/AIMS_MANUAL.md` v1.9 (DRAFT 10/10) | Andy | OPEN |
+| PA-001 | Duyệt `docs/iso/SRS.md` + `docs/iso/AIMS_MANUAL.md` v1.9 (DRAFT 10/10) | Andy | DONE 2026-10-10 — Andy "PA-001 ok approve": SRS v1.0 APPROVED, AIMS_MANUAL v1.10 APPROVED → CT-001 (LVL-FID-001) mở khoá |
 | PA-002 | Cài Jira Cloud (gói Free, kiểm trang chính thức) + connector Jira cho Claude Code; tự nhập API token (Claude không đọc); cho phép Claude ghi lên Jira (§14 J6) | Andy | OPEN |
 | CT-001 | Sau PA-001: LVL-FID-001 + SOFTWARE_ARCHITECTURE §5 + cột truy vết SRS §3 | Claude | OPEN |
 | CT-002 | Đọc model card Qwen3-VL (licence, cỡ chạy được 6 GB); cập nhật CAL-PLN-008 (đo Qwen3-VL thay / thêm Qwen2.5-VL) | Claude | OPEN |
@@ -75,6 +81,8 @@ Nguyên văn: [docs/records/cal_inputs/CAL-RPT-025_…md](docs/records/cal_input
 4. Hydro = dataset thử chính (James chỉ định), công khai, không ràng buộc thêm.
 5. Thư mục `D:\LineVue_Label`, repo riêng; code lõi ở CAL theo tag; tách lõi sau khi đủ điều kiện (CAL CT-141).
 6. Andy 2026-10-10: ISO **đơn giản** theo nhu cầu quản lý tài liệu (cấu trúc, đặt tên, truy vết), bắt chước Euka; **đề bài là cốt lõi**; PROJECT_KICKOFF không cần.
+
+8. **Andy 2026-10-10 (PA-001):** duyệt `docs/iso/SRS.md` v1.0 + `docs/iso/AIMS_MANUAL.md` v1.10 → APPROVED. Được viết FID.
 
 7. **Andy 2026-10-10:** sẽ **sao một bản bộ ISO tinh gọn của LVL làm template ISO cải tiến** cho các dự án sau, thay cho bản gốc `D:\ISO_framework` ("bản gốc nặng quá") → CT-006.
 

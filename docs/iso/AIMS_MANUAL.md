@@ -1,5 +1,6 @@
 # AIMS_MANUAL.md — Sổ tay quản lý dự án LineVue_Label (LVL) | ISO/IEC 42001 + ISO 9001 Cl.7.5 + ISO/IEC/IEEE 29148 | v1.10
 # Version History:
+# v1.10 2026-10-10  APPROVED — Andy: "PA-001 ok approve" (nội dung như v1.10 DRAFT; giữ số v1.10 thay vì đặt lại v1.0 để khỏi lẫn với lịch sử).
 # v1.10 2026-10-10  §8.4: chặn ghi cho phép thư mục tạm Claude (CA-001); chặn commit nhận cả `git -C … commit`, bỏ `"if"` (CA-002) — Andy: "bổ sung 2 ý vào AIMS_MANUAL §8.4".
 # v1.9  2026-10-10  §14 Jira là nguồn duy nhất cho tiến độ (J1–J7), thử 2 tuần ở LVL — Andy: "tôi sẽ cài jira, làm như đề cập".
 # v1.8  2026-10-10  §4 báo cáo phiên / ngày theo chuẩn "sống + bất biến", thư mục tháng sessions/YYYY-MM, daily/YYYY-MM — Andy: "báo cáo phiên… chuẩn mực thế nào… phải có folder cho gọn".
@@ -20,7 +21,7 @@
 #                    có link và được cập nhật"; kiểm tệp mồ côi; bỏ thư viện template.
 # v1.0  2026-10-10  Bản đầu — Andy: "bộ ISO tinh gọn, đủ dùng, chặt chẽ nhưng nhẹ". Gom từ CAL (5 lớp, vòng đời GOV-001 §5.2b, đặt tên
 #                    GOV-002) + khuôn Euka. Chuẩn chỉ dùng làm khung, không xin chứng nhận.
-# Trạng thái: DRAFT — chờ Andy duyệt. NGUỒN DUY NHẤT cho "làm thế nào, ghi ở đâu, đặt tên gì, ai chịu trách nhiệm".
+# Trạng thái: APPROVED — Andy 2026-10-10 (PA-001). Sửa nhỏ → v1.11…; đổi quy định → v2.0 DRAFT, Andy duyệt lại (§5). NGUỒN DUY NHẤT cho "làm thế nào, ghi ở đâu, đặt tên gì, ai chịu trách nhiệm".
 # ============================================================================
 
 ## 1. BỘ TÀI LIỆU NỀN (chỉ chừng này — thêm loại mới phải sửa sổ tay này trước)
@@ -334,4 +335,4 @@ không theo kịp, tốn thời gian, rối. Andy đã học Jira, có phần m�
 | J7 Thước đo sau 2 tuần | (a) Andy chỉ nhìn board, không đọc tệp tiến độ; (b) không còn tệp tiến độ viết tay; (c) báo cáo James vài phút. Đạt → áp cho CAL (CAL CT-142); không đạt → BOARD.md tự sinh trong repo |
 **Trạng thái:** CHỜ Andy cài Jira + connector (PA-002, CT-005). Chưa kiểm connector chạy với gói Free (V3).
 
-*AIMS_MANUAL v1.10 DRAFT | LineVue_Label | 2026-10-10*
+*AIMS_MANUAL v1.10 APPROVED | LineVue_Label | 2026-10-10*
