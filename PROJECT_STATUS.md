@@ -42,7 +42,7 @@ Các dòng #1–#34 (phiên 2026-10-10 / 11): xem [LVL-SES-20261010-03](docs/rec
 | PA-008 | Duyệt lại `docs/iso/AIMS_MANUAL.md` **v2.0 DRAFT** (bỏ phần thiết kế dự án cũ; luật mới: mọi yêu cầu / thiết kế chỉ dựa vào `docs/records/source/`) | Andy | OPEN |
 | PA-009 | Duyệt `docs/iso/SRS.md` **v0.2** (§3 thuần 3 slide; §5b quyết định Andy D-01…05) + `docs/iso/SOFTWARE_ARCHITECTURE.md` **v0.1**; chọn Giữ / Bỏ từng dòng **ADD-02…11** (SRS §4) | Andy | OPEN |
 | PA-003 | Ngày kết thúc LVL Sprint 1 | Andy | CLOSED 2026-10-11 — sprint id 3 sửa thành "LVL S1 — Tài liệu + BASELINE" 11/10 → 25/10 18:00 (theo kế hoạch Andy duyệt) |
-| PA-010 | Xoá hàng loạt 22 issue cũ trên Jira: JQL `project = LVL AND labels = xoa-cu` → Bulk change → Delete (connector không có lệnh xoá) | Andy | OPEN |
+| PA-010 | Xoá hàng loạt 22 issue cũ trên Jira: JQL `project = LVL AND labels = xoa-cu` → Bulk change → Delete (connector không có lệnh xoá) | Andy | DONE 2026-10-11 — Andy bulk delete 09:29; kiểm V0: `labels = xoa-cu` = 0, `project = LVL` = 36 (kế hoạch mới) |
 | CT-009 | Khảo sát + đề xuất số ảnh "đủ nhãn để train" Stage 1 (SRS-ST1-005, OPN-02) — nguồn ngoài (tài liệu / số đo), không suy luận | Claude | OPEN |
 | CT-010 | Dataset thử khi chưa có dữ liệu LineVue (Andy: Hydro hoặc dataset cùng loại cáp ở `D:\Auto_Label\data\raw`): liệt kê ứng viên, đọc licence, thẻ LVL-DS, Andy chọn; dữ liệu ngoài git | Claude | OPEN |
 | CT-002 | Đọc model card Qwen3-VL (licence, cỡ chạy được) | Claude | DONE 2026-10-11 — [LVL-REF-001](docs/records/references/LVL-REF-001_20261011_QWEN3_VL_MODEL_CARD.md); kế hoạch đo → EXP sau PA-009 |
