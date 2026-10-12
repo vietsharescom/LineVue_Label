@@ -6,6 +6,7 @@ Buoc (README §2.1): s0 · t4 · t5 · a (tang reference, TRAIN) · b (tang vlm,
 import argparse
 import gc
 import json
+import math
 import random
 import statistics
 import sys
@@ -158,6 +159,14 @@ def s0(ctx, fake=False):
     return out
 
 
+def _reserved_mb(fake):
+    """VRAM PyTorch GIU LAI (dinh) — tach voi 'da cap phat' (peak_vram_mb) va muc GPU nvidia-smi (CONS-020 GPT T4)."""
+    if fake:
+        return None
+    import torch
+    return round(torch.cuda.max_memory_reserved() / 2**20, 1) if torch.cuda.is_available() else None
+
+
 # ----------------------------------------------------------------------------- T4 theo pha
 def t4(ctx, fake=False):
     """VLM (pha 1) -> giai phong -> SAM 3 (pha 2): 1 anh roi 20 khung dev; VRAM moi moc; 0 OOM; khong nap dong thoi."""
@@ -196,7 +205,9 @@ def t4(ctx, fake=False):
                 t1 = time.perf_counter()
                 seg.segment(img, pr)
                 secs.append(time.perf_counter() - t1)
-            ph[tag] = {"n_images": len(fs), "n_boxes": sum(len(ctx.ann[f]) for f in fs), "peak_vram_mb": seg.vram_mb(),
+            ph[tag] = {"n_images": len(fs), "n_boxes": sum(len(ctx.ann[f]) for f in fs),
+                       "peak_vram_mb": seg.vram_mb(), "peak_reserved_mb": _reserved_mb(fake), "nvidia_smi_mb": _nvsmi_mb(),
+                       "seconds_total": round(sum(secs), 3),
                        "sec_per_image_median": round(statistics.median(secs), 3) if secs else None}
     except Exception as e:
         out["oom"] = "OutOfMemory" in type(e).__name__
@@ -215,31 +226,110 @@ def t4(ctx, fake=False):
 
 
 # ----------------------------------------------------------------------------- T5a tat dinh
+def _det_flags():
+    try:
+        import torch
+        return {"use_deterministic_algorithms": torch.are_deterministic_algorithms_enabled(),
+                "cudnn_deterministic": torch.backends.cudnn.deterministic, "cudnn_benchmark": torch.backends.cudnn.benchmark}
+    except Exception as e:
+        return {"error": f"{type(e).__name__}: {e}"}
+
+
+def _boundary_share(a, b):
+    """Ti le pixel khac nam o dai bien (1 px quanh vien mask cua bat ky lan nao) — sai khac o bien hay ben trong."""
+    import cv2
+    k = np.ones((3, 3), np.uint8)
+    band = np.zeros(a.shape, bool)
+    for m in (a, b):
+        m8 = m.astype(np.uint8)
+        band |= (cv2.dilate(m8, k) - cv2.erode(m8, k)).astype(bool)
+    d = np.logical_xor(a, b)
+    return float((d & band).sum() / d.sum()) if d.any() else None
+
+
 def t5(ctx, fake=False):
+    """T5a (FID-004 v1.0): 2 lan NAP RIENG, cung dau vao, DUNG cau hinh luot that (khong bat che do tat dinh rieng cho T5) ->
+    PASS (moi mask trung 100 %) / FAIL (khac) / BLOCKED (loi moi truong). KHONG tu noi nguong — bao Andy (CONS-020 E6)."""
     from PIL import Image
     frames = [f for f in _dev_frames(ctx) if ctx.ann.get(f)]
+    out = {"criterion": "moi mask trung 100 % pixel (FID-004 T5a) — FAIL thi bao so, Andy chon", "flags": _det_flags()}
     runs = []
-    for _ in range(ctx.c["t5"]["repeats"]):
-        seg = _seg(ctx, fake)
-        seg.load()
-        res = {}
-        try:
-            for f in frames:
-                img = Image.open(ctx.path(f)).convert("RGB")
-                pr = [{"type": "box", "xyxy": [a["bbox"][0], a["bbox"][1], a["bbox"][0] + a["bbox"][2], a["bbox"][1] + a["bbox"][3]]}
-                      for a in ctx.ann[f]]
-                res[f] = [o["mask"] for o in seg.segment(img, pr)]
-        finally:
-            seg.unload()
-        runs.append(res)
-    diff = {f: [int(np.logical_xor(a, b).sum()) for a, b in zip(runs[0][f], runs[1][f])] for f in frames}
-    n_masks = sum(len(v) for v in diff.values())
-    out = {"n_images": len(frames), "n_masks": n_masks, "masks_identical": sum(d == 0 for v in diff.values() for d in v),
-           "pixels_differ_total": int(sum(sum(v) for v in diff.values())), "per_image": diff}
-    out["t5a_ok"] = out["masks_identical"] == n_masks
-    if not out["t5a_ok"]:
-        out["note"] = "KHONG tu noi nguong — bao Andy so pixel khac + nguyen nhan (FID-004 T5)"
+    try:
+        for _ in range(ctx.c["t5"]["repeats"]):
+            seg = _seg(ctx, fake)
+            seg.load()
+            res = {}
+            try:
+                for f in frames:
+                    img = Image.open(ctx.path(f)).convert("RGB")
+                    pr = [{"type": "box", "xyxy": [a["bbox"][0], a["bbox"][1], a["bbox"][0] + a["bbox"][2], a["bbox"][1] + a["bbox"][3]]}
+                          for a in ctx.ann[f]]
+                    res[f] = [o["mask"] for o in seg.segment(img, pr)]
+            finally:
+                seg.unload()
+            runs.append(res)
+    except Exception as e:
+        out.update(status="BLOCKED", error=f"{type(e).__name__}: {e}")
+        _write("t5.json", out)
+        return out
+    per = []
+    for f in frames:
+        for i, (a, b) in enumerate(zip(runs[0][f], runs[1][f])):
+            d = int(np.logical_xor(a, b).sum())
+            per.append({"frame": f, "k": i, "pixels_differ": d, "iou_between_runs": masks.mask_iou(a, b) if (a.any() or b.any()) else 1.0,
+                        "boundary_share_of_diff": _boundary_share(a, b)})
+    same = sum(p["pixels_differ"] == 0 for p in per)
+    out.update(n_images=len(frames), n_masks=len(per), masks_identical=same,
+               pixels_differ_total=sum(p["pixels_differ"] for p in per),
+               iou_between_runs_min=min((p["iou_between_runs"] for p in per), default=None), per_mask=per,
+               status="PASS" if same == len(per) else "FAIL")
+    if out["status"] == "FAIL":
+        out["note"] = "KHONG tu noi nguong — bao Andy so pixel khac + vi tri (bien / trong) + nguyen nhan (FID-004 T5)"
     _write("t5.json", out)
+    return out
+
+
+# ----------------------------------------------------------------------------- kiem goc OBB bang box xoay chuyen gia (E7)
+def angle_check(ctx, fake=False):
+    """OBB-tu-mask (geometry) vs box XOAY chuyen gia tren cung vat, khung TRAIN co ca hai (khong SAM, khong gold).
+    Kiem QUY UOC goc / tam / kich thuoc — bao rieng, khong phai cham chat luong (FID-004 §3.3; CONS-020 E7)."""
+    from lvl.data import rotated_aabb
+    root = ROOT / ctx.c["data"]["root"]
+    rows = []
+    for n in (1, 2, 3):
+        d = json.loads((root / f"cable_{n}.json").read_text(encoding="utf-8"))
+        cat = {c["id"]: c["name"] for c in d["categories"]}
+        ims = {im["id"]: (Path(im["file_name"]).stem, im["width"], im["height"]) for im in d["images"]}
+        for a in d["annotations"]:
+            rot = float((a.get("attributes") or {}).get("rotation") or 0.0)
+            f, W, H = ims[a["image_id"]]
+            if not rot or f not in ctx.train:
+                continue
+            unit, cid = f"C{n:02d}:{(a.get('attributes') or {}).get('anomaly_id', '')}", ctx.class_map[cat[a["category_id"]]]
+            conv = rotated_aabb(*a["bbox"], rot, W, H)
+            hit = [e for e in ctx.ann.get(f, []) if e["unit"] == unit and e["class_id"] == cid and e["mask"] is not None
+                   and np.allclose(e["bbox"], conv, atol=1e-6)]
+            if not hit:
+                continue
+            x, y, w, h = a["bbox"]
+            t = math.radians(rot)
+            c_, s_ = math.cos(t), math.sin(t)
+            cx, cy = x + w / 2, y + h / 2
+            pts = [[cx + dx * c_ - dy * s_, cy + dx * s_ + dy * c_] for dx, dy in ((-w / 2, -h / 2), (w / 2, -h / 2), (w / 2, h / 2), (-w / 2, h / 2))]
+            th_exp = (rot if w >= h else rot + 90.0) % 180.0
+            o = geometry.mask_obb(masks.decode(hit[0]["mask"], *hit[0]["mask"]["size"]))
+            stable = not (o["angle_unstable"] or o["obb_multi_part"] or max(w, h) / max(min(w, h), 1e-9) < geometry.ASPECT_UNSTABLE)
+            rows.append({"frame": f, "unit": unit, "class_id": cid, "obb_iou": masks.obb_iou(o["points"], pts),
+                         "angle_err_deg": masks.angle_diff(o["theta"], th_exp) if stable else None,
+                         "center_err_px": float(math.hypot(o["cx"] - cx, o["cy"] - cy)),
+                         "long_side_ratio": o["w"] / max(w, h), "short_side_ratio": o["h"] / max(min(w, h), 1e-9)})
+    ang = [r["angle_err_deg"] for r in rows if r["angle_err_deg"] is not None]
+    out = {"n_pairs": len(rows), "n_angle_pairs": len(ang), "angle_err_deg_median": _med(ang),
+           "obb_iou_median": _med([r["obb_iou"] for r in rows]), "center_err_px_median": _med([r["center_err_px"] for r in rows]),
+           "long_side_ratio_median": _med([r["long_side_ratio"] for r in rows]),
+           "note": "box xoay va mask chuyen gia VE RIENG -> lech gom ca khac biet nhan; chi doc quy uoc (goc lech ~90 do = sai quy uoc)",
+           "rows": rows}
+    _write("angle_check.json", out)
     return out
 
 
@@ -268,6 +358,32 @@ def select_reference(ctx, cap, seed):
     return out
 
 
+PAIR_WITH_BOX = ("tight_box", "point")      # hieu ghep cap (cung mask chuyen gia) so voi box chuyen gia
+
+
+def _prompt_box(a, ptype):
+    """box = box chuyen gia ve rieng (M2) · tight_box = box bao sat mask chuyen gia (tran hinh hoc, CONS-020 E2) ·
+    point = DIEM ORACLE (pixel mask chuyen gia gan tam khoi — khong phai diem Qwen se dua, CONS-020 GPT Q6), dang w = h = 0."""
+    if ptype == "box":
+        return list(a["bbox"])
+    g = masks.decode(a["mask"], *a["mask"]["size"])
+    if ptype == "tight_box":
+        return list(masks.bbox_from_mask(g))
+    if ptype == "point":
+        return geometry.reference_point(g) + [0, 0]
+    raise SystemExit(f"kieu prompt khong biet: {ptype}")
+
+
+def box_ceiling(ctx, sel, thrs):
+    """Tran box cua MASK HOAN HAO (CONS-020 E5): box bao sat mask chuyen gia trung box chuyen gia o nguong t bao nhieu %
+    -> muc 'phat oan' toi da khi cham 'giup / hai' bang box gold ve rieng. Khong can SAM."""
+    out = {}
+    for c, picks in sel.items():
+        v = [box_iou(tuple(ctx.ann[f][k]["bbox"]), tuple(_prompt_box(ctx.ann[f][k], "tight_box"))) for f, k in picks]
+        out[c] = {f"hit_iou{t}": sum(x >= t for x in v) / len(v) for t in thrs} | {"n": len(v)}
+    return out
+
+
 def tier_a(ctx, fake=False):
     sel = select_reference(ctx, ctx.c["tier_a"]["cap_per_class"], ctx.c["seed"])
     seg_cfg = ctx.seg_cfg()
@@ -276,9 +392,7 @@ def tier_a(ctx, fake=False):
         for ptype in ctx.c["tier_a"]["prompts"]:
             by_f = defaultdict(list)
             for f, k in picks:
-                a = ctx.ann[f][k]
-                box = a["bbox"] if ptype == "box" else geometry.reference_point(masks.decode(a["mask"], *a["mask"]["size"])) + [0, 0]
-                by_f[f].append({"prediction_id": f"{f}#{k}", "box": box})
+                by_f[f].append({"prediction_id": f"{f}#{k}", "box": _prompt_box(ctx.ann[f][k], ptype)})
             items = [{"image_id": f, "path": ctx.path(f), "predictions": p} for f, p in sorted(by_f.items())]
             rid = f"exp003_a_{ptype}"
             p = ctx.out.path("preds", f"{c}/{_seg(ctx, fake).file_prefix}_{rid}.jsonl")
@@ -289,12 +403,13 @@ def tier_a(ctx, fake=False):
             paths[(c, ptype)] = p
     res = {"selection": {c: {"n_masks": len(v), "n_units": len({ctx.ann[f][k]["unit"] for f, k in v}),
                              "n_frames": len({f for f, _ in v})} for c, v in sel.items()},
-           "box_source": "box chuyen gia doc lap (box xoay -> khung thang M2), KHONG suy tu mask",
+           "box_source": "box chuyen gia ve RIENG voi mask (M2; 11 / 379 co xoay), KHONG suy tu mask",
+           "point_note": "diem ORACLE lay tu mask chuyen gia — khong ket luan 'diem kem box trong thuc te'",
+           "perfect_mask_box_ceiling": box_ceiling(ctx, sel, [ctx.c["scoring"]["iou_main"], *ctx.c["scoring"]["iou_extra"]]),
            "per_class": {}}
     n_boot, seed = ctx.c["scoring"]["bootstrap"]["n"], ctx.c["scoring"]["bootstrap"]["seed"]
     for c in sorted(sel):
         res["per_class"][c] = {}
-        per_unit_diff = defaultdict(list)
         vals = {}
         for ptype in ctx.c["tier_a"]["prompts"]:
             rows = [json.loads(x) for x in paths[(c, ptype)].read_text(encoding="utf-8").splitlines()][1:-1]
@@ -303,8 +418,8 @@ def tier_a(ctx, fake=False):
                 f, k = r["source_prediction_id"].split("#")
                 a = ctx.ann[f][int(k)]
                 g = masks.decode(a["mask"], *a["mask"]["size"])
-                if ptype == "box":                                   # moc so sanh: mask = lap day box chuyen gia (khong SAM)
-                    x, y, w, h = (int(round(v)) for v in a["bbox"])
+                if ptype in ("box", "tight_box"):                    # moc so sanh: mask = lap day CHINH box prompt (khong SAM)
+                    x, y, w, h = (int(round(v)) for v in _prompt_box(a, ptype))
                     rect = np.zeros_like(g)
                     rect[y:y + h, x:x + w] = 1
                     base.append(masks.mask_iou(rect, g))
@@ -331,12 +446,14 @@ def tier_a(ctx, fake=False):
                 for v, b0, u in zip(ious, base, units):
                     d[u].append(v - b0)
                 res["per_class"][c][ptype]["sam_minus_box_fill"] = _unit_mean_ci(d, n_boot, seed)
-        if {"box", "point"} <= set(vals):
-            for pid, v in vals["box"].items():
-                if pid in vals["point"]:
-                    f, k = pid.split("#")
-                    per_unit_diff[ctx.ann[f][int(k)]["unit"]].append(vals["point"][pid] - v)
-            res["per_class"][c]["point_minus_box"] = _unit_mean_ci(per_unit_diff, n_boot, seed)
+        for other in PAIR_WITH_BOX:
+            if {"box", other} <= set(vals):
+                per_unit_diff = defaultdict(list)
+                for pid, v in vals["box"].items():
+                    if pid in vals[other]:
+                        f, k = pid.split("#")
+                        per_unit_diff[ctx.ann[f][int(k)]["unit"]].append(vals[other][pid] - v)
+                res["per_class"][c][f"{other}_minus_box"] = _unit_mean_ci(per_unit_diff, n_boot, seed)
     _write("tier_a.json", res)
     return res
 
@@ -422,30 +539,50 @@ def score_tier_b(ctx, cid, version, pred_path, key):
             m = geometry.decode_rle(r["mask_rle"]) if r["mask_status"] == "valid" else None
             preds.append(score_mask.MaskPred(r["image_id"], cid, m, tuple(r["prompt_box_original"] or ()) or None))
     g_mask = [g for g in golds if g.frame_id in frames_mask]
+    units_all = {g.unit for g in golds}
+    units_mask = {g.unit for g in g_mask}
     out = {"gold_meta": {k: meta[k] for k in ("annotation_hash", "dataset_manifest_hash", "gold_version", "manifest_sha256")},
-           "frames_all": len(frames_all), "frames_mask_subset": len(frames_mask), "gold_boxes": len(golds),
-           "gold_masks_scored": len(g_mask),
-           "mask_rule": ctx.c["tier_b"]["mask_frames_rule"]}
+           "mask_rule": ctx.c["tier_b"]["mask_frames_rule"],
+           "assumption": "khung khong co gold cua lop = am tinh hop le vi nhan chuyen gia Hydro day du theo khung (D4, RPT-006 v1.1)",
+           "frames": {"all": len(frames_all), "mask_subset": len(frames_mask),
+                      "excluded_box_only_gold": len(box_only), "reason_excluded": "co gold cua lop nhung khong co mask (khung ngoai luot quay 1)"},
+           "gold": {"boxes": len(golds), "masks_scored": len(g_mask), "units_all": len(units_all), "units_with_mask": len(units_mask)}}
     if g_mask:
-        out["mask_obb"] = score_mask.score_masks(frames_mask, preds, g_mask, thr=sc["iou_main"], extra=tuple(sc["iou_extra"]),
-                                                 n_boot=sc["bootstrap"]["n"], seed=sc["bootstrap"]["seed"])
+        # BANG MO TA (CONS-020 E4): moi instance mask gold -> IoU mask tot nhat voi du doan cung khung + don vi; KHONG F1 + KTC
+        by_f = defaultdict(list)
+        for p in preds:
+            if p.mask is not None:
+                by_f[p.frame_id].append(p.mask)
+        out["mask_descriptive"] = [{"frame": g.frame_id, "unit": g.unit,
+                                    "best_mask_iou": max((masks.mask_iou(m, g.mask) for m in by_f.get(g.frame_id, [])), default=0.0)}
+                                   for g in g_mask]
+        raw = score_mask.score_masks(frames_mask, preds, g_mask, thr=sc["iou_main"], extra=tuple(sc["iou_extra"]),
+                                     n_boot=sc["bootstrap"]["n"], seed=sc["bootstrap"]["seed"])
+        out["mask_obb_fid005_raw"] = dict(raw, report_rule="CHI MO TA — khong trinh F1 / KTC khi < 5 don vi (CONS-020 E4)")
     else:
-        out["mask_obb"] = "khong co khung gold co mask cho lop nay"
-    out["sam_helps"] = score_mask.sam_helps(frames_all, preds, [(g.frame_id, g.box) for g in golds], thr=sc["iou_main"],
-                                            n_boot=sc["bootstrap"]["n"], seed=sc["bootstrap"]["seed"])
+        out["mask_descriptive"] = "khong co khung gold co mask cho lop nay"
+    # "giup / hai" = PHEP DO BOX (tuong thich nhan box gold), khong phai chat luong mask — 3 nguong (CONS-020 E5)
+    gb = [(g.frame_id, g.box) for g in golds]
+    out["sam_helps_box"] = {f"iou{t}": score_mask.sam_helps(frames_all, preds, gb, thr=t, n_boot=sc["bootstrap"]["n"],
+                                                            seed=sc["bootstrap"]["seed"])
+                            for t in [sc["iou_main"], *sc["iou_extra"]]}
     return out
 
 
-STEPS = {"s0": s0, "t4": t4, "t5": t5, "a": tier_a, "b": tier_b}
+STEPS = {"s0": s0, "t4": t4, "t5": t5, "angle": angle_check, "a": tier_a, "b": tier_b}
+GROUPS = {"all": ["s0", "t4", "t5", "angle"],      # DUNG sau T5: ghi uoc tinh gio GPU vao README §4, Andy cho chay tiep (E8)
+          "heavy": ["a", "b"]}
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("step", choices=[*STEPS, "all"])
+    ap.add_argument("step", choices=[*STEPS, *GROUPS])
     ap.add_argument("--fake", action="store_true", help="segmenter gia lap — chi kiem duong ong, khong phai ket qua")
     a = ap.parse_args()
     if a.fake:
         RES = ROOT / "runs" / "LVL-EXP-003" / "fake" / "results"
     ctx = Ctx(cfg_load(), a.fake)
-    for name in (STEPS if a.step == "all" else [a.step]):
+    for name in GROUPS.get(a.step, [a.step]):
         print(f"=== {name} ===", flush=True)
         STEPS[name](ctx, a.fake)
+    if a.step == "all":
+        print("DUNG sau S0 / T4 / T5 / kiem goc — ghi uoc tinh gio GPU vao README §4, Andy cho moi chay 'heavy' (tang a / b)")

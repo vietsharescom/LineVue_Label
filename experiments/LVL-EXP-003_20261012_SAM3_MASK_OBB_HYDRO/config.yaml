@@ -22,7 +22,8 @@ t5: {repeats: 2}                      # T5a — 2 lan nap rieng, cung dau vao ->
 
 tier_a:                               # prompt_source = reference: box + diem chuyen gia tren khung TRAIN co mask (ngoai gold)
   cap_per_class: 60                   # nhu gold: <= 60 mask / lop rai theo loi vat ly (seed)
-  prompts: [box, point]               # box = box chuyen gia (M2, nhan doc lap, khong suy tu mask); diem = geometry.reference_point
+  prompts: [box, tight_box, point]    # box = box chuyen gia ve rieng (M2) · tight_box = box bao sat mask (tran hinh hoc) ·
+                                      # point = DIEM ORACLE geometry.reference_point (CONS-020 E2, E3)
 tier_b:                               # prompt_source = vlm: box Qwen3-VL cua EXP-002 tren gold v1, cham qua FID-005 (read_for_scoring)
   exp002_dir: experiments/LVL-EXP-002_20261011_QWEN_ZEROSHOT_HYDRO_VAL_V03
   runs: runs/LVL-EXP-002

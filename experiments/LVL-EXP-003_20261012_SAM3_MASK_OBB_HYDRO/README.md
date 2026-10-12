@@ -1,67 +1,100 @@
 # LVL-EXP-003 — SAM 3: box / điểm → mask → OBB trên hydro_sim (spike S0, VRAM theo pha, tất định, chất lượng 2 tầng)
-ID: LVL-EXP-003 | Version: v0.1 | Status: DRAFT | Date: 2026-10-12
-Truy vết: SRS-CS-007 (SL1-4 *"SAM 3 makes masks — Box prompt → mask → OBB"*), SRS-ST1-003, SRS-CS-008 (SL1-5) · LVL-FID-004 v1.0 (T0, T4, T5, §5 EXP chất lượng), LVL-FID-005 v2.0 (§3.2–3.6), LVL-FID-003 v2.0 §3.5 · LVL-RPT-005 v1.0 bước **E5** · licence `model_licences.sam3` (Andy #172)
-Owner: Andy Phan | Author: Claude | Chạy (PowerShell, `$env:PYTHONPATH='src'`): `python scripts/run_exp.py LVL-EXP-003 -- python experiments/LVL-EXP-003_20261012_SAM3_MASK_OBB_HYDRO/exp003.py all` | Phần nặng: `runs/LVL-EXP-003/` + nháp mask `projects/hydro_sim/preds/<lớp>/sam3_exp003_*.jsonl` (ngoài git)
+ID: LVL-EXP-003 | Version: v0.2 | Status: DRAFT | Date: 2026-10-12
+Truy vết: SRS-CS-007 (SL1-4 *"SAM 3 makes masks — Box prompt → mask → OBB"*), SRS-ST1-003, SRS-CS-008 (SL1-5) · LVL-FID-004 v1.0 (T0, T4, T5, §5 EXP chất lượng), LVL-FID-005 v2.0 (§3.2–3.6), LVL-FID-003 v2.0 §3.5 · LVL-RPT-005 v1.0 bước **E5** · licence `model_licences.sam3` (Andy #172) · phản biện [LVL-CONS-020 v1.0](../../docs/records/consultations/LVL-CONS-020_20261012_EXP003_REQUEST.md) (Pilot · Grok · GPT → E1–E10)
+Owner: Andy Phan | Author: Claude | Chạy (PowerShell, `$env:PYTHONPATH='src'`): **lượt 1** `python scripts/run_exp.py LVL-EXP-003 -- python experiments/LVL-EXP-003_20261012_SAM3_MASK_OBB_HYDRO/exp003.py all` (S0, T4, T5, kiểm góc — **tự dừng**) → ghi ước tính giờ GPU vào §4, Andy cho chạy → **lượt 2** `… exp003.py heavy` (tầng (a), (b)) | Phần nặng: `runs/LVL-EXP-003/` + nháp mask `projects/hydro_sim/preds/<lớp>/sam3_exp003_*.jsonl` (ngoài git)
 
-> **Suy luận, KHÔNG train.** SAM 3 (`Sam3TrackerModel`, trọng số đã có tại `D:\Auto_Label\models\sam3`, chỉ đọc, **không tải**). Chạy **sau** EXP-002 (GPU 6 GB dùng một việc một lúc). TEST **không mở**. Kết quả là của dữ liệu Hydro mô phỏng, không suy sang LineVue.
+> **Suy luận, KHÔNG train.** SAM 3 (`Sam3TrackerModel`, trọng số đã có tại `D:\Auto_Label\models\sam3`, chỉ đọc, **không tải**). **Mọi đường nạp SAM 3 qua cổng licence trước** (E1). Chạy **sau** EXP-002 (GPU 6 GB một việc một lúc). TEST **không mở**. Kết quả là của dữ liệu Hydro mô phỏng, không suy sang LineVue.
 
 ## 1. Mục tiêu
-Trả lời slide 1 ô 4 trên hydro_sim, theo từng lớp:
-1. API SAM 3 thật có đúng hợp đồng FID-004 §3.2 / §3.5 không (S0 / T0)? Chạy vừa RTX 2060 6 GB theo pha VLM → SAM 3 không (T4)? Chạy lại có ra cùng mask không (T5a)?
-2. **Trần chất lượng mask** khi box đúng (tầng (a): box + điểm chuyên gia trên khung TRAIN có mask) — và SAM 3 có hơn mốc "mask = lấp đầy box" không.
-3. **Chất lượng nháp thật** khi box do Qwen3-VL đưa (tầng (b): box EXP-002 trên gold v1, chấm FID-005) — và "SAM 3 giúp hay hại" so với box VLM gốc.
+Trả lời slide 1 ô 4 trên hydro_sim, theo từng lớp, thành **ba kết luận tách nhau** (§5):
+1. **Hợp lệ kỹ thuật (C0):** API SAM 3 thật đúng hợp đồng FID-004 §3.2 / §3.5 (S0 / T0)? Vừa RTX 2060 6 GB theo pha VLM → SAM 3 (T4)? Chạy lại ra cùng mask (T5a)? Quy ước góc OBB khớp chuyên gia?
+2. **Bằng chứng chất lượng (C1 / C2):** (a) mask tốt đến đâu khi box đúng — với box chuyên gia, box bao sát mask, điểm oracle — và có hơn mốc "lấp đầy box" không; (b) nháp thật khi box do Qwen3-VL đưa, chấm trên gold.
+3. **Quyết định dùng** — **không** thuộc EXP này: E6, Andy quyết "good enough?" từng lớp. **C0 ĐẠT không có nghĩa SAM 3 đủ tốt** (CONS-020 GPT).
 
 ## 2. Kế hoạch + tiêu chí (chốt TRƯỚC khi chạy)
 ### 2.1 Quy trình
 | Bước | Việc | GPU | Ghi chú (V0 2026-10-12) |
 |---|---|---|---|
-| S0 (T0) | 1 khung dev (TRAIN): 1 box, 3 box, box diện tích 0 / ngoài ảnh / 2 px (gọi thẳng API để ghi hành vi thật), 1 điểm, nhiều điểm, ảnh nửa kích thước → `results/s0.json`: số mask / prompt, `iou_scores`, kích thước, thời gian, VRAM, bản thư viện | có, vài phút | khác giả định FID → **dừng, sửa FID theo S0** (FID-004 T0), không viết logic bù |
-| T4 | Pha 1 Qwen3-VL-2B (1 lượt) → giải phóng → đo VRAM về nền → pha 2 SAM 3: warm-up, 1 ảnh, 20 khung dev (box chuyên gia) → giải phóng | có | `results/t4.json` |
-| T5a | 20 khung dev × 2 lần nạp riêng, cùng đầu vào → số mask trùng 100 % / số pixel khác | có | không trùng → **không tự nới**, báo Andy |
-| (a) | `prompt_source = reference`: khung **TRAIN v3** có mask chuyên gia, ≤ 60 mask / lớp rải theo lỗi vật lý (seed 0) → **box** chuyên gia (M2, nhãn độc lập, không suy từ mask) **và điểm** tham chiếu (`geometry.reference_point`) | có | 379 prompt × 2 kiểu: bent 30 (7 lỗi) · broken 60 (15) · crushed 60 (16) · deposit 60 (25) · long scratch 60 (15) · spaced 60 (37) · welded 49 (9) |
-| (b) | `prompt_source = vlm`: box Qwen3-VL **2B và 4B** (cả hai, chốt trước — không chọn model trên gold) của EXP-002 trên 289 khung gold v1 → SAM 3 → chấm FID-005 (`score_mask`, gold qua `read_for_scoring`) | có | cần EXP-002 xong |
+| S0 (T0) | Qua cổng licence → 1 khung dev (TRAIN): 1 box, 3 box, box diện tích 0 / ngoài ảnh / 2 px (gọi thẳng API để ghi hành vi thật), 1 điểm, nhiều điểm, ảnh nửa kích thước → `results/s0.json` + **bảng hợp đồng API** §4.1 | có, vài phút | khác giả định FID → **dừng, sửa FID theo S0**, không viết logic bù. `iou_scores` = điểm model tự chấm, **không** phải IoU thật |
+| T4 | Pha 1 Qwen3-VL-2B (1 lượt) → giải phóng → VRAM về nền → pha 2 SAM 3: warm-up, 1 ảnh, 20 khung dev (box chuyên gia) → giải phóng. Ghi **tách** 3 loại số: PyTorch đã cấp phát (đỉnh) · PyTorch giữ lại (đỉnh) · nvidia-smi; giờ warm-up / 1 ảnh / 20 khung | có | vượt 5,5 GB / OOM → C0 không đạt; **không** tự giảm ảnh / đổi dtype trong cùng lượt (lượt cấu hình khác = ghi riêng) |
+| T5a | 20 khung dev × 2 lần **nạp riêng**, cùng đầu vào, **đúng cấu hình lượt thật** (không bật chế độ tất định riêng cho T5) → so mask nhị phân | có | **PASS** (mọi mask trùng 100 %) / **FAIL** (khác: báo số pixel, IoU giữa 2 lần, tỉ lệ pixel khác nằm ở biên, cờ tất định) / **BLOCKED** (lỗi môi trường). **Không tự nới** (FID-004 T5) — FAIL thì Andy chọn bước sau |
+| Kiểm góc | OBB-từ-mask (`geometry`) vs **box xoay chuyên gia** trên cùng vật, khung TRAIN có cả hai — góc / tâm / kích thước, **báo riêng** | không | thử khô (số thật, không model): 19 cặp, 4 cặp góc ổn định lệch **0,3–1,3°** (trung vị 0,87°) → quy ước góc khớp. OBB IoU trung vị 0,34 vì box xoay và mask **vẽ riêng** |
+| **DỪNG** | Ghi ước tính giờ GPU (từ s / ảnh của T4) vào §4 → Andy cho chạy lượt 2 | — | lệnh `all` tự dừng ở đây |
+| (a) | `prompt_source = reference`: khung **TRAIN v3** có mask chuyên gia, ≤ 60 mask / lớp rải theo lỗi vật lý (seed 0). **Ba điều kiện trên cùng mask:** `box` = box chuyên gia (vẽ riêng với mask) · `tight_box` = box bao sát mask (trần hình học) · `point` = **điểm oracle** (pixel mask gần tâm khối) | có | 379 mask × 3: bent 30 (7 lỗi) · broken 60 (15) · crushed 60 (16) · deposit 60 (25) · long scratch 60 (15) · spaced 60 (37) · welded 49 (9) |
+| (b) | `prompt_source = vlm`: box Qwen3-VL **2B và 4B** (cả hai, chốt trước) của EXP-002 trên 289 khung gold v1 → SAM 3 → chấm FID-005 (`score_mask`, gold qua `read_for_scoring`) | có | cần EXP-002 xong |
 
-Thời gian GPU: **chưa biết** — S0 đo s / ảnh; ghi ước tính vào §4 trước khi chạy (a) / (b). Đã thử khô toàn bộ đường ống bằng segmenter giả lập (`--fake`, ghi vào `runs/LVL-EXP-003/fake/`, không phải kết quả): chạy hết 5 bước, box suy từ mask trùng box chuyên gia (IoU trung vị 0,99 — toạ độ khớp đầu cuối).
+Đã thử khô cả hai lượt bằng segmenter giả lập (`--fake`, ghi vào `runs/LVL-EXP-003/fake/`, **không phải kết quả**): chạy hết; box suy từ mask trùng box nhập (toạ độ khớp đầu cuối); cổng licence chặn đúng khi thiếu khối.
 
 ### 2.2 Dữ liệu
 | Tầng | Ảnh | Nhãn so sánh | Đã từng dùng để chọn gì? |
 |---|---|---|---|
-| S0 / T4 / T5 | 20 khung dev (`frames_dev20.txt` của EXP-002, ⊂ TRAIN v3) | — | kiểm thang toạ độ Qwen (EXP-002 B4) |
+| S0 / T4 / T5 | 20 khung dev (`frames_dev20.txt` của EXP-002, ⊂ TRAIN v3) | — | kiểm thang toạ độ Qwen (EXP-002 B4) — chỉ dùng kiểm API / VRAM, không tuyên bố chất lượng |
+| Kiểm góc | khung TRAIN có box xoay + mask chuyên gia (19 cặp) | box xoay chuyên gia | chưa |
 | (a) | 379 mask chuyên gia trên khung TRAIN v3 (ngoài gold) | mask chuyên gia cùng khung | chưa |
-| (b) | 289 khung gold v1 (VAL v3) | gold đóng băng (box mọi khung; mask chỉ khung lượt quay 1) | chấm EXP-002 (box) |
+| (b) | 289 khung gold v1 (VAL v3) | gold đóng băng (box mọi khung; mask chỉ khung lượt quay 1) | **đã chấm box EXP-002** → không phải kiểm độc lập mới |
 
-### 2.3 Tiêu chí
+### 2.3 Tiêu chí + định nghĩa
 | # | Tiêu chí | Ngưỡng |
 |---|---|---|
-| C0 | Phép đo hợp lệ | Cổng licence qua; S0 ghi đủ và hợp đồng §3.2 / §3.5 khớp đầu ra thật (T0); T4: đỉnh mỗi pha ≤ 5,5 GB, 0 OOM, VRAM về nền giữa 2 pha; T5a ghi số; mọi prompt có đúng 1 dòng (`valid` / `invalid` + lý do) |
-| C1 | Tầng (a) theo lớp | **Chỉ báo**: IoU mask trung vị / trung bình + KTC 95 % (bootstrap theo lỗi vật lý), IoU OBB, IoU box-từ-mask; **SAM 3 − mốc lấp đầy box** + KTC; **điểm − box** + KTC; `fill_ratio` / `outside_ratio`; số `invalid` |
-| C2 | Tầng (b) theo lớp | **Chỉ báo**: FID-005 mask + OBB (P / R / F1, IoU đầu–cuối, góc, tâm) trên khung có mask gold (Q1); "SAM 3 giúp hay hại" = F1 box-từ-mask − F1 box VLM + KTC ghép cặp trên **mọi** 289 khung; lớp < 5 đơn vị → chỉ mô tả |
-| C3 | Bảng đọc lỗi (FID-004 §5) | (a) kém → SAM 3 / prompt / hậu xử lý; (a) tốt mà (b) kém → box VLM; mask đúng mà OBB sai → `geometry.py` |
-EXP **ĐẠT** khi C0 đạt. Không quyết YES / NO ở đây — "good enough?" là E6 (Andy, `decide.record`, không ngưỡng tự đặt).
+| C0 | Phép đo hợp lệ | Cổng licence qua trước mọi lần nạp; S0 ghi đủ, hợp đồng §3.2 / §3.5 khớp đầu ra thật (T0); T4 đỉnh mỗi pha ≤ 5,5 GB, 0 OOM, VRAM về nền giữa 2 pha; T5a có trạng thái PASS / FAIL / BLOCKED kèm số; kiểm góc chạy xong; mọi prompt có đúng 1 dòng (`valid` / `invalid` + lý do) |
+| C1 | Tầng (a) theo lớp — **chỉ báo** | Cho từng điều kiện `box` / `tight_box` / `point`: IoU mask trung vị / trung bình + KTC 95 %, IoU OBB, IoU box-từ-mask, `fill_ratio` / `outside_ratio`, số `invalid`. **Hiệu ghép cặp trên cùng mask**, bootstrap theo lỗi vật lý: SAM 3 − lấp đầy (chính box đó) · `tight_box` − `box` · `point` − `box`. Báo **từng lớp**, không chỉ số gộp |
+| C2 | Tầng (b) theo lớp — **chỉ báo** | (i) **Phép đo box** "giúp / hại": F1 box-từ-mask − F1 box VLM, cả hai so box gold, KTC ghép cặp theo đơn vị, ở IoU **0,3 / 0,5 / 0,7**, đọc kèm **trần box của mask hoàn hảo** từ (a) (V0: 90,5 % ở 0,3 · 71,5 % ở 0,5). Đây **không** phải bằng chứng chất lượng mask. (ii) **Mask / OBB:** chỉ trên khung mà **mọi** gold của lớp có mask (Q1 = A); 1–4 đơn vị / lớp → **bảng mô tả** (IoU tốt nhất của từng instance gold + đơn vị), **không trình F1 / KTC** |
+| C3 | Bảng đọc lỗi (FID-004 §5) | (a) kém → SAM 3 / prompt / hậu xử lý; `tight_box` tốt mà `box` kém → box chuyên gia lệch mask; (a) tốt mà (b) kém → box VLM; mask đúng mà OBB sai → `geometry.py` |
 
-### 2.4 Giới hạn biết trước (V0)
-- **Gold có mask rất ít:** số đơn vị có mask gold mỗi lớp ở (b) = bent 1 · broken 2 · crushed 3 · deposit 4 · long scratch 2 · spaced 4 · welded 1 → **mọi lớp < 5 đơn vị: phần mask / OBB của (b) chỉ mô tả**. Bằng chứng chính về chất lượng mask là (a) (7–37 lỗi / lớp, nhưng **trên TRAIN**, so với mask chuyên gia — trần khi box đúng).
-- (a) và (b) khác tập ảnh → so mức, không so cặp.
-- Mốc "lấp đầy box" chỉ là mốc dưới thô (mask = cả box), không phải phương án thay SAM 3.
+Định nghĩa (FID-004 §3.4, `geometry.box_checks`): `fill_ratio` = số pixel mask / diện tích box prompt (pixel, sau cắt theo ảnh) · `outside_ratio` = pixel mask nằm ngoài box prompt / tổng pixel mask · `touches_edge` = cạnh box mà mask chạm. Chỉ ghi, **không** ngưỡng, không cờ tự động. Mốc **lấp đầy box** = mask là toàn bộ box prompt (không SAM) — mốc dưới thô, **không** phải phương án cạnh tranh.
+
+EXP **ĐẠT** khi C0 đạt. Không quyết YES / NO ở đây.
+
+### 2.4 Giới hạn biết trước
+- **Gold có mask rất ít (V0):** đơn vị có mask gold mỗi lớp = bent 1 · broken 2 · crushed 3 · deposit 4 · long scratch 2 · spaced 4 · welded 1 → phần mask / OBB của (b) **chỉ mô tả**; bằng chứng chính về mask là (a) (7–37 lỗi / lớp, nhưng **trên TRAIN**). Với 7–37 lỗi, KTC có thể rộng — trình độ bất định, không xếp hạng lớp theo điểm trung bình.
+- **Thiên lệch chọn mẫu:** mask gold chỉ ở khung lượt quay 1 → kết quả mask (b) là "trên khung lượt quay 1 có mask", không suy cho mọi khung.
+- **Giả định Q1 = A:** khung không có gold của lớp được coi là âm tính hợp lệ vì nhãn chuyên gia Hydro đầy đủ theo khung (Andy xác nhận ở D4, LVL-RPT-006 v1.1); khung có vật mà thiếu mask **bị loại**, không coi là âm. Báo số khung vào / loại theo lớp + lý do.
+- **Box chuyên gia vẽ riêng với mask** (V0: chỉ 11 / 379 box có xoay; IoU box chuyên gia ↔ box bao mask trung vị 0,47–0,74) → `box` là trần "theo box chuyên gia", `tight_box` là trần hình học.
+- **Điểm là oracle** (lấy từ mask chuyên gia) và chỉ 1 điểm → bất lợi cho vết dài / mảnh; **không** kết luận "điểm kém box trong thực tế" hay về SAM 3 trên long scratch / spaced từ phép so này.
+- **2B vs 4B** trên gold đã dùng ở EXP-002: báo quan sát, **không** dùng để chọn model rồi gọi là đã kiểm độc lập.
+- (a) và (b) khác tập ảnh → so mức, không so cặp. Sau khi xem gold, đổi prompt / ngưỡng / hậu xử lý = vòng phát triển thích nghi, ghi rõ, không gọi là bằng chứng độc lập.
 
 ## 3. Andy cần quyết trước khi duyệt
-| # | Câu hỏi | Đề xuất |
+| # | Câu hỏi | Đề xuất (sau CONS-020) |
 |---|---|---|
-| **Q1** | FID-005 chưa quy định cách chấm **mask** khi gold có box **không** có mask (Hydro: mask chỉ ở khung lượt quay 1). `score_masks` hiện dừng khi gặp gold không mask | **A (đề xuất):** chấm mask / OBB chỉ trên khung mà **mọi** gold của lớp đó có mask (khung sạch / lớp khác vẫn tính để đếm dự đoán thừa); ghi số khung + đơn vị; phần box ("giúp hay hại") vẫn chấm trên cả 289 khung. **B:** coi box không mask là "vùng bỏ qua" (dự đoán trùng box đó không tính thừa) — phức tạp hơn, phải sửa FID-005. **C:** bỏ chấm mask trên gold, chỉ dùng (a) |
-| Q2 | Tầng (b) chạy cả 2B và 4B? | **Có** — chốt trước, tránh chọn model trên gold rồi chấm trên chính gold đó |
+| **Q1** | Chấm **mask** khi gold có box không có mask | **A** — cả Pilot, Grok, GPT cùng chọn: chỉ khung mà mọi gold của lớp có mask, kèm giả định §2.4, bảng mô tả, không F1 / KTC. B (vùng bỏ qua) phải sửa FID-005; C mất bằng chứng nháp trên gold (ô 5) |
+| Q2 | Tầng (b) chạy cả 2B và 4B | **Có** — ba nguồn đồng ý; chốt trước, không chọn model trên gold |
 
 ## 4. Kết quả
+### 4.1 S0 — hợp đồng API (điền sau lượt 1)
+| Trường hợp | Cần xác nhận | Thật |
+|---|---|---|
+| 1 box | hình dạng + số mask / box (giả định: 1 khi `multimask_output=False`) | |
+| 3 box | mask ánh xạ đúng thứ tự prompt | |
+| box diện tích 0 | API từ chối / bỏ qua / trả gì | |
+| box ngoài ảnh | hành vi + thông báo | |
+| box 2 px | có đầu ra không | |
+| 1 điểm | định dạng toạ độ, số mask (giả định: 3) | |
+| nhiều điểm | ánh xạ từng điểm ↔ mask | |
+| ảnh nửa kích thước | toạ độ prompt + kích thước mask khớp ảnh | |
+
+### 4.2 Ước tính giờ GPU lượt 2 (điền sau T4, trước khi chạy `heavy`)
 (chưa chạy)
 
-## 5. Kết luận: ĐẠT / KHÔNG ĐẠT
-(chưa chạy)
+## 5. Kết luận (điền sau khi chạy)
+| Kết luận | Cổng | Kết quả |
+|---|---|---|
+| Hợp lệ kỹ thuật | C0 | |
+| Chất lượng mask khi box đúng | C1 | |
+| Chất lượng nháp Qwen → SAM 3 trên gold | C2 | |
+| Có dùng không ("good enough?") | **E6 — Andy**, ngoài EXP này | |
 
 ## 6. Đánh giá, bài học, vì sao không chọn phương án khác
 - Không dùng box gold làm prompt (FID-004 Q3, Andy #166): tầng (a) dùng TRAIN ngoài gold.
 - Không chọn ngưỡng / hậu xử lý trên gold: `POSTPROCESS` cố định trong `sam3_run.py` (mask_threshold 0, binarize).
-- Thử khô đã bắt 1 lỗi thật trước khi chạy GPU: ngày trong khối licence YAML không ghi JSON được → sửa `sam3_run.check_licence` + test.
+- Thử khô bắt 1 lỗi thật trước khi chạy GPU: ngày trong khối licence YAML không ghi JSON được → sửa `sam3_run.check_licence` + test.
+- CONS-020 (GPT) bắt 1 lỗi thật: S0 / T4 / T5 nạp SAM 3 không qua cổng licence → sửa `exp003._seg` (E1).
+- **Không nới tiêu chí T5** dù Pilot / Grok đề nghị (IoU 0,999, 50–100 pixel — không nguồn): FID-004 v1.0 đã duyệt ghi "không tự nới, Andy chọn sau khi có số"; GPT đồng ý giữ.
+- Không thêm nhiều điểm / điểm đầu mút / "line prompt" (Pilot, Grok): ngoài FID-004 v1.0 (Phase 1 = 1 điểm dương) — để EXP sau nếu cần.
+- Không thêm SAM 2.1 vào EXP này (cả ba nguồn): EXP so sánh riêng (quyết định 22).
 
 ## 7. Lịch sử
 | Version | Date | Thay đổi |
 |---|---|---|
-| v0.1 | 2026-10-12 | Kế hoạch (Andy #225 "làm cho xong"): S0 / T4 / T5 + tầng (a) / (b); thử khô `--fake` chạy hết; Q1 chấm mask khi gold thiếu mask, Q2 cả 2B + 4B — chờ Andy |
+| v0.1 | 2026-10-12 | Kế hoạch (Andy #225 "làm cho xong"): S0 / T4 / T5 + tầng (a) / (b); thử khô `--fake`; Q1 / Q2 chờ Andy |
+| v0.2 | 2026-10-12 | Theo LVL-CONS-020 v1.0 E1–E10 (Andy #232 "đồng ý"): cổng licence mọi đường nạp (E1); (a) thêm `tight_box`, gọi điểm là oracle (E2, E3); Q1 = A + giả định nhãn đầy đủ + bảng mô tả, không F1 / KTC (E4); "giúp / hại" = phép đo box ở 0,3 / 0,5 / 0,7 + trần mask hoàn hảo (E5); T5 PASS / FAIL / BLOCKED, giữ 100 % (E6); bước kiểm góc (E7); T4 tách 3 loại VRAM + lệnh `all` tự dừng trước lượt nặng (E8); định nghĩa `fill_ratio` / `outside_ratio`, bảng hợp đồng S0, 3 kết luận (E9); giới hạn lượt quay 1 + 2B / 4B (E10). Thử khô lại cả hai lượt |
