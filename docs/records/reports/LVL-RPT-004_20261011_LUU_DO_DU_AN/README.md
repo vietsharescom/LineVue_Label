@@ -16,6 +16,10 @@ Truy vết: SRS-CS-001…012, SRS-ST1-001…007, SRS-ST2-001…006, SRS-P1-001�
 - **Lưu đồ mới nhất (v3, số thực tế 2026-10-12):** [figs/luu_do_v3.png](figs/luu_do_v3.png) — sinh lại: `python fig_luu_do_v3.py figs/luu_do_v3.png`. Nguồn số: `projects/hydro_sim/split/v3/split_assignment.csv`, LVL-RPT-005 E0, README EXP-001 / 002 / 003 (V0).
 
 ![Lưu đồ dự án v3 — số liệu thực tế phép chia v3, gold v1, EXP-001…003](figs/luu_do_v3.png)
+
+**English version (for James, Andy #295):** [figs/luu_do_v3_en.png](figs/luu_do_v3_en.png) — same layout and numbers, status updated 2026-10-12 (EXP-003 run 2 approved, EXP-004 points running); regenerate: `python fig_luu_do_v3_en.py figs/luu_do_v3_en.png`.
+
+![Project flowchart v3 — English](figs/luu_do_v3_en.png)
 - **Bản dùng: Word v0.4** [LVL-RPT-004_LUU_DO_DU_AN_v0.4.docx](LVL-RPT-004_LUU_DO_DU_AN_v0.4.docx) — như v0.3 + §2.3 "Vì sao chia dữ liệu theo hướng này". Sinh lại: `python fig_split.py figs` · `python make_rpt_v04.py LVL-RPT-004_LUU_DO_DU_AN_v0.4.docx`.
 - Word **v0.3** [LVL-RPT-004_LUU_DO_DU_AN_v0.3.docx](LVL-RPT-004_LUU_DO_DU_AN_v0.3.docx) — mục lục: Tóm tắt · 1 Lưu đồ · 2 Ô 0 (hồ sơ dữ liệu, chia 3 tập 2 bước, Hydro dẫn chứng, pretrain) · 3 Ô 1 · 4 Ô 2 · 5 Ô 3 / 8 · 6 Ô 4 / 9 · 7 Ô 5 · 8 Stage 1 + auto-label · 9 Stage 2 · 10 Model song song + thứ tự thử · 11 Cần Andy quyết. Sinh lại: `python fig_luu_do_gon.py figs/luu_do_gon.png` · `python fig_model_song_song.py figs/model_song_song.png` · `python fig_split.py figs` · `python make_rpt_v03.py LVL-RPT-004_LUU_DO_DU_AN_v0.3.docx`.
 - Word **v0.2**: [LVL-RPT-004_LUU_DO_DU_AN_v0.2.docx](LVL-RPT-004_LUU_DO_DU_AN_v0.2.docx) — 13 trang; thêm §0 ba tập, §4c, §6, §7. Hình mới: [figs/quy_trinh_chia_khach_moi.png](figs/quy_trinh_chia_khach_moi.png), [figs/hydro_split_imbalance.png](figs/hydro_split_imbalance.png) (sinh lại: `python fig_split.py figs`; bảng màu đã chạy validate_palette.js).

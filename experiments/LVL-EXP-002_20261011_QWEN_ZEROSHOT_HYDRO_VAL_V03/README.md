@@ -53,6 +53,8 @@ Dòng `Chạy` ở đầu. `run_exp.py` từ chối nếu README chưa APPROVED;
 ![Cách chấm + phép tính P / R / F1 từ TP / FP / FN](figs/fig7_evaluation.png)
 ![Ảnh gold: đúng / thừa / sót](figs/fig8_gold_examples.png)
 
+**English version (for James, Andy #295):** [report_v1.1_EN.docx](report_v1.1_EN.docx) — same structure and numbers ([make_report_en.py](make_report_en.py)); English figures via [fig_en.py](fig_en.py) (same plotting code, labels only): ![EN overview](figs/en/fig6_results_overview.png) ![EN evaluation](figs/en/fig7_evaluation.png) ![EN gold examples](figs/en/fig8_gold_examples.png) ![EN EXP-001 models](figs/en/fig1_f1_models_exp001.png)
+
 ![B3 hiệu chuẩn: bộ chấm LVL tái lập số 6 model đã lưu](figs/fig3_calibration.png)
 ![F1 theo lớp 2B / 4B với KTC 95 %](figs/fig1_f1_per_class.png)
 ![Precision / recall theo lớp và % khung không có lớp mà vẫn vẽ box](figs/fig2_precision_recall.png)
