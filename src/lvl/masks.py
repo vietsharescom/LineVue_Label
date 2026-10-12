@@ -6,8 +6,10 @@ import numpy as np
 from pycocotools import mask as mutils
 
 
-GEOMETRY_VERSION = "lvl.masks 0.1 (TAM — geometry.py chinh thuc thuoc FID-004, chua APPROVED)"
-ASPECT_UNSTABLE = 1.2          # FID-004 v0.8 §3.3 "nguong quy uoc de xuat", chua co bang chung cho LineVue
+from . import geometry
+
+GEOMETRY_VERSION = geometry.GEOMETRY_VERSION     # OBB chinh thuc o geometry.py (FID-004 v1.0); ban tam "lvl.masks 0.1" da thay
+ASPECT_UNSTABLE = geometry.ASPECT_UNSTABLE
 
 
 class MaskError(ValueError):
@@ -53,34 +55,14 @@ def mask_iou(a: np.ndarray, b: np.ndarray) -> float:
 
 
 def obb_from_mask(m: np.ndarray):
-    """OBB = hinh chu nhat xoay nho nhat bao mask (FID-004 §3.3) -> 4 dinh float (x, y). Mask rong -> None."""
-    ys, xs = np.nonzero(m)
-    if not len(xs):
-        return None
-    pts = np.stack([xs, ys], axis=1).astype(np.float32)
-    rect = cv2.minAreaRect(pts)
-    (cx, cy), (rw, rh), ang = rect
-    rect = ((cx, cy), (max(rw, 1.0), max(rh, 1.0)), ang)         # vat 1 pixel -> OBB 1 x 1, khong dien tich 0
-    return [tuple(map(float, p)) for p in cv2.boxPoints(rect)]
+    """4 dinh OBB (geometry.mask_obb). Mask rong -> None."""
+    o = geometry.mask_obb(m)
+    return None if o is None else [tuple(p) for p in o["points"]]
 
 
 def obb_info(m: np.ndarray):
-    """OBB + co (FID-004 v0.8 §3.3, ban tam): cx, cy, w >= h, theta mod 180, 4 dinh, aspect, n_parts,
-    angle_unstable (aspect < 1,2 hoac vat 1 pixel / 1 hang / 1 cot), obb_multi_part (n_parts > 1). Mask rong -> None."""
-    pts = obb_from_mask(m)
-    if pts is None:
-        return None
-    ys, xs = np.nonzero(m)
-    (cx, cy), (rw, rh), ang = cv2.minAreaRect(np.stack([xs, ys], axis=1).astype(np.float32))
-    rw, rh = max(rw, 1.0), max(rh, 1.0)
-    if rw < rh:
-        rw, rh, ang = rh, rw, ang + 90.0
-    n_parts = int(cv2.connectedComponents(m.astype(np.uint8), connectivity=8)[0] - 1)
-    degenerate = xs.min() == xs.max() or ys.min() == ys.max()
-    aspect = float(rw / rh)
-    return {"cx": float(cx), "cy": float(cy), "w": float(rw), "h": float(rh), "theta": float(ang % 180.0), "points": pts,
-            "aspect": aspect, "n_parts": n_parts, "angle_unstable": bool(aspect < ASPECT_UNSTABLE or degenerate),
-            "obb_multi_part": n_parts > 1}
+    """OBB + co — goi geometry.mask_obb (FID-004 v1.0 §3.3, mot noi tinh cho model va gold). Mask rong -> None."""
+    return geometry.mask_obb(m)
 
 
 def angle_diff(a: float, b: float) -> float:

@@ -14,6 +14,8 @@ Dự án mới theo **3 slide James 09/10** (họp với trưởng dự án — 
 ## HÀNG ĐỢI PHIÊN (AIMS_MANUAL §11b — mọi việc Andy giao trong phiên, kể cả nhắn giữa chừng; tối đa 1 ĐANG LÀM)
 | # | Việc (lời Andy, rút gọn) | Giao lúc | Trạng thái |
 |---|---|---|---|
+| 224 | "FID-004 đã APPROVED vậy code" | 2026-10-12 | XONG phần không GPU — `geometry.py` + `sam3_run.py`; 42 test mới (T1–T3, T6–T10), tổng 161 xanh; khối licence `sam3` hydro_sim qua cổng (V0). Còn S0 / T4 / T5 cần GPU → sau E3; chưa commit (chờ Andy) |
+| 223 | "BÁO CÁO KẾ HOẠCH TIẾP THEO" | 2026-10-12 | XONG — báo theo RPT-005 E3–E6 + tiến độ GPU |
 | 222 | "COMMIT PUSH SANG PHIÊN MỚI" | 2026-10-12 | XONG — cập nhật WORKING_ON, commit + push |
 | 221 | "Commit + push VÀ XOÁ frames_val_v03.txt" | 2026-10-12 | XONG — commit `738c3a3` push; tệp đã xoá |
 | 220 | "duyệt EXP-002" | 2026-10-12 | ĐANG LÀM — commit + push xong; GPU chạy nền từ 07:45 (~3 h), B3 ĐẠT; chờ kết quả → §4 / §5 |
