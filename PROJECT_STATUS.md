@@ -14,6 +14,7 @@ Dự án mới theo **3 slide James 09/10** (họp với trưởng dự án — 
 ## HÀNG ĐỢI PHIÊN (AIMS_MANUAL §11b — mọi việc Andy giao trong phiên, kể cả nhắn giữa chừng; tối đa 1 ĐANG LÀM)
 | # | Việc (lời Andy, rút gọn) | Giao lúc | Trạng thái |
 |---|---|---|---|
+| 175 | "đã xoay lại rồi, thay đổi … all.jpg" | 2026-10-11 | XONG — xem V0: ảnh đúng chiều, có số Andy viết tay; COPY_MANIFEST cập nhật sha / cỡ; commit |
 | 174 | "bỏ file này …v0.2_andy_review.docx" (= tệp `…v0.2 -andy Copy.docx`) | 2026-10-11 | XONG — xoá; check_docs 0 vi phạm; 109 passed |
 | 173 | "duyệt thế nào? tôi đồng ý. chạy dự án đi" | 2026-10-11 | ĐANG LÀM — commit (trừ `source/…/all.jpg`, PA-016) → CT-012 chạy nền → code FID-004 |
 | 172 | "tôi duyệt" (licence SAM 3 cho hydro_sim) | 2026-10-11 | XONG — khối `model_licences.sam3` trong `configs/projects/hydro_sim.project.yaml` (người Andy, licence 2025-11-19, sha256 LICENSE, revision `3c879f3…`, end_use_checked true + phạm vi); PA-012 đóng cho hydro_sim |
