@@ -14,6 +14,13 @@ Dự án mới theo **3 slide James 09/10** (họp với trưởng dự án — 
 ## HÀNG ĐỢI PHIÊN (AIMS_MANUAL §11b — mọi việc Andy giao trong phiên, kể cả nhắn giữa chừng; tối đa 1 ĐANG LÀM)
 | # | Việc (lời Andy, rút gọn) | Giao lúc | Trạng thái |
 |---|---|---|---|
+| 231 | "…Andy_Note/GPT.md" | 2026-10-12 | XONG — nguyên văn `LVL-CONS-020/gpt.md`; CONS-020 **v1.0 DONE**: GPT 13 ý (nhận 8 · một phần 1 · đã có 4); **sửa lỗi thật** `exp003.py`: S0 / T4 / T5 nạp SAM 3 không qua cổng licence → `_seg()` gọi `check_licence` (thử chặn đúng); gộp → E1–E10 sửa EXP-003 v0.2, chờ Andy |
+| 230 | "…Andy_Note/GROK.md" | 2026-10-12 | XONG — nguyên văn `LVL-CONS-020/grok.md`; CONS-020 v0.4: 10 ý (nhận 3 · một phần 3 · đã có 2 · không nhận 1); đo V0 trần box của mask hoàn hảo 90,5 % (IoU 0,3) → Q4 có giới hạn |
+| 229 | "…Andy_Note/Pilot.md" (Pilot lượt 2, đọc đủ README) | 2026-10-12 | XONG — nguyên văn `LVL-CONS-020/pilot_r2.md`; CONS-020 v0.3: 9 ý mới (nhận 3 · đồng ý 1 · không nhận 5) |
+| 228 | "README EXP-003 link" · "khác nhau gì README và thư mục EXP-003" | 2026-10-12 | XONG (trả lời) |
+| 227 | "phân tích báo cáo ưu nhược phương án này …Andy_Note/Pilot.md" | 2026-10-12 | XONG — CONS-020 v0.2: nguyên văn `LVL-CONS-020/pilot.md`; bảng 14 ý (nhận 4 · một phần 1 · đồng ý 1 · đã có 1 · không nhận 6); đo V0 box ↔ mask (11 / 379 box xoay) → sửa tiền đề câu hỏi Q2 / Q4 trước khi gửi GPT / Grok |
+| 226 | "viết cho tôi tư vấn request …LVL-EXP-003…/README.md" | 2026-10-12 | XONG — [LVL-CONS-020](docs/records/consultations/LVL-CONS-020_20261012_EXP003_REQUEST.md) v0.1: §1 đủ ngữ cảnh (đề bài, tình trạng + số V0, điều đã chốt, tóm tắt EXP-003, Q1–Q7, khuôn trả lời); Andy dán §1 + toàn văn README EXP-003 cho GPT / Grok / Pilot |
+| 225 | "tất cả fid đã code hết chưa? làm cho xong" | 2026-10-12 | XONG phần làm được — 6 / 6 FID APPROVED có code + test (đối chiếu tiêu chí T: chỉ còn FID-004 T0 / T4 / T5 cần GPU); soạn [EXP-003 v0.1 DRAFT](experiments/LVL-EXP-003_20261012_SAM3_MASK_OBB_HYDRO/README.md) + `exp003.py` + config, thử khô `--fake` chạy hết; sửa lỗi ngày YAML trong `sam3_run` (+1 test). **Chờ Andy: Q1 (chấm mask khi gold thiếu mask), Q2, duyệt EXP-003, commit** |
 | 224 | "FID-004 đã APPROVED vậy code" | 2026-10-12 | XONG phần không GPU — `geometry.py` + `sam3_run.py`; 42 test mới (T1–T3, T6–T10), tổng 161 xanh; khối licence `sam3` hydro_sim qua cổng (V0). Còn S0 / T4 / T5 cần GPU → sau E3; chưa commit (chờ Andy) |
 | 223 | "BÁO CÁO KẾ HOẠCH TIẾP THEO" | 2026-10-12 | XONG — báo theo RPT-005 E3–E6 + tiến độ GPU |
 | 222 | "COMMIT PUSH SANG PHIÊN MỚI" | 2026-10-12 | XONG — cập nhật WORKING_ON, commit + push |

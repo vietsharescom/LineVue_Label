@@ -138,6 +138,16 @@ def test_t1_real_hydro_block_passes_gate():
         pytest.skip("khong co trong so SAM 3 tren may nay")
     snap = sam3_run.check_licence(cfg, "sam3", md)
     assert snap["model_revision_checked"] == cfg["model_licences"]["sam3"]["model_revision"]
+    json.dumps(snap)                                                # YAML doc `date:` thanh kieu ngay -> van ghi JSON duoc
+
+
+def test_licence_snapshot_with_yaml_dates_is_json(tmp_path):
+    import datetime
+    store, cfg, sc, items, seg = _setup(tmp_path, [{"prediction_id": "p1", "box": [10, 10, 20, 10]}])
+    cfg["model_licences"]["fake"].update(date=datetime.date(2026, 10, 11), license_date=datetime.date(2025, 11, 19))
+    out = sam3_run.run(store, cfg, sc, class_id="crack", definition_version=1, prompt_source="vlm", items=items,
+                       run_id="r1", segmenter=seg)
+    assert _read(out["path"])[0]["licence"]["date"] == "2026-10-11"
 
 
 # ----------------------------------------------------------------------------- T6

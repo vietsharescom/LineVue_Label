@@ -77,8 +77,8 @@ def check_licence(project_cfg: dict, licence_key: str, model_dir) -> dict:
     rev = model_revision(model_dir)
     if rev != str(block["model_revision"]):
         raise LicenceError(f"revision model {rev} khac model_revision da xac nhan {block['model_revision']}")
-    return {"licence_key": licence_key, **{k: block[k] for k in block}, "license_file_sha256_checked": sha,
-            "model_revision_checked": rev}
+    snap = {k: (v.isoformat() if hasattr(v, "isoformat") else v) for k, v in block.items()}   # YAML doc ngay -> date
+    return {"licence_key": licence_key, **snap, "license_file_sha256_checked": sha, "model_revision_checked": rev}
 
 
 # ----------------------------------------------------------------------------- giao dien segmenter (§3.2a)

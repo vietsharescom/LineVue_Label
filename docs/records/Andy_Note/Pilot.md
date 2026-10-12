@@ -1,257 +1,246 @@
-Q1 — Hai bước A/B có đúng hướng không? Có lỗ hổng gì? Có chuẩn nào cho “nhãn đến dần”?
-Quan điểm
-Hai bước A/B đúng hướng, phù hợp với yêu cầu “khách 0 nhãn, lớp đến dần”, và không có lỗ hổng lớn.
-Thiết kế này khớp với chuẩn industry cho “incremental labeling + group‑aware splitting”.
+đọc xong README v0.1 thì bức tranh rõ hơn nhiều—SAM 3 trong EXP‑003 đang gánh một phần rất “nhạy” của pipeline: biến box/điểm thành mask/OBB để người dùng dựa vào.
 
-Lý do
-FID‑009 v0.4 chính thức ghi rõ lý do chia hai bước:
+Mình đi đúng khuôn F: mỗi Q có Quan điểm · Lý do · Nguồn (khái niệm/paper) · Độ tin cậy, rồi một mục riêng “Chỗ kế hoạch này có thể đang sai” chỉ rõ § trong README.
 
-“Khách mới 0 nhãn… lúc nhận ảnh chưa biết lớp… vì vậy chia hai bước.”  
-(FID‑009 §3)
+Q1 — Chấm mask khi gold chỉ có mask ở một phần khung
+Quan điểm:  
+Phương án A là lựa chọn đúng nhất cho EXP‑003, với điều kiện:
 
-Bước A giải quyết rò theo đơn vị, điều được CAL‑RPT‑022 chứng minh là nguyên nhân rò lớn nhất:
+ghi rõ đây là subset khung có mask gold,
 
-“Rò do đơn vị chia, không do tỉ lệ… chia ảnh ngẫu nhiên → 100% lỗi test đã có ở train.”  
-(FID‑009 §2.1)
+không dùng kết luận mask/OBB tầng (b) để nói chung cho lớp (vì mọi lớp < 5 đơn vị).
 
-Bước B giải quyết lệch lớp, theo đúng StratifiedGroupKFold:
+Lý do:
 
-“Phân tầng đa mục tiêu… lớp hiếm xếp trước… không tách nhóm.”  
-(FID‑009 §3.2)
+Hydro: mask chỉ ở khung lượt quay 1 → nếu chấm trên toàn bộ 289 khung, phần lớn gold chỉ có box, không có mask → dễ “phạt oan” SAM 3 ở nơi không có ground truth mask.
 
-Đây chính là mô hình “progressive stratification” trong active learning:
+A: “chấm mask/OBB chỉ trên khung mà mọi gold của lớp đó có mask” → đúng tinh thần evaluation: chỉ so sánh trên vùng có ground truth.
 
-Lúc chưa có nhãn → chia theo đơn vị
+B: coi box không mask là “vùng bỏ qua” → phải sửa FID‑005, logic phức tạp, dễ che mất lỗi “mask sai vị trí nhưng trùng box”.
 
-Khi có nhãn → phân tầng theo lớp
+C: bỏ chấm mask trên gold, chỉ dùng tầng (a) → mất luôn bằng chứng “nháp thật” trên gold, trong khi slide 1 muốn biết chất lượng draft trên gold.
 
-Không đảo ngược bể đã gán
+Thiên lệch chọn mẫu: khung lượt quay 1 có thể khác các lượt quay khác (góc quay, ánh sáng, vị trí lỗi). Kết luận phải ghi rõ: “chất lượng mask/OBB trên khung có mask gold”, không suy sang toàn bộ pipeline.
 
-Không có chuẩn công nghiệp nào yêu cầu “chia một lần từ đầu” khi nhãn đến dần.
-Ngược lại, các hệ thống labeling lớn (Scale AI, Labelbox, LandingAI) đều dùng hai pha:
+Nguồn:
 
-Phase 1: split theo nguồn dữ liệu
+Thực hành chuẩn trong segmentation: COCO/LVIS chỉ chấm IoU trên vùng có ground truth mask.
 
-Phase 2: stratify theo lớp khi nhãn xuất hiện
+README §2.4: mọi lớp < 5 đơn vị có mask gold → “chỉ mô tả”.
 
-Nguồn
-FID‑009 §3, §3.1, §3.2
-
-CAL‑RPT‑022 §8.3
-
-CAL‑FID‑102 v0.3 §12.3
-
-Độ tin cậy
-Cao.
-
-Chỗ thiết kế có thể đang sai
-Không có kiểm rò “đơn vị chứa nhiều lớp đến dần”:
-Nếu một đơn vị chứa 3 lớp, lớp A đến trước, lớp B đến sau, lớp C đến cuối → phân tầng nhiều lần có thể gây lệch nhẹ.
-FID‑009 đã nói “không tách nhóm”, nhưng chưa nói rõ ưu tiên nhóm đa lớp khi lớp sau đến.
-
-⭐ Q2 — Chuyển TRAIN → ĐÁNH GIÁ trước lượt train đầu có rò không? Có nên dùng VLM để tìm lớp hiếm?
-Quan điểm
-(a) Không rò, nếu chuyển trước lượt train đầu.
-(b) Không nên dùng VLM để chủ động tìm lớp hiếm trong bể ĐÁNH GIÁ.
-
-Lý do
-(a) Không rò
-FID‑009 v0.4 ghi rõ:
-
-“Nếu chưa có lượt train nào… được chuyển đơn vị từ train sang hold — hợp lệ vì chưa model nào học trên chúng; VLM zero‑shot / SAM không học nên không tính là tiếp xúc.”  
-(FID‑009 §3.2)
-
-Người dùng đã xem ảnh trong Stage 1 không tạo rò, vì rò được định nghĩa theo tiếp xúc model, không theo tiếp xúc người.
-
-(b) Không dùng VLM để tìm lớp hiếm
-Nếu dùng VLM để “đánh hơi” lớp hiếm trong hold:
-
-VLM có bias theo texture → gold sẽ thiên lệch
-
-Gold phải là đại diện thật, không phải “ảnh VLM nghĩ là có lỗi”
-
-FID‑003 yêu cầu gold không được sinh từ model
-
-FID‑009 cũng cảnh báo:
-
-“Gold không bao giờ train, cũng không dùng để chọn prompt / ngưỡng / checkpoint.”  
-(FID‑009 §C2)
-
-Nguồn
-FID‑009 §3.2
-
-FID‑003 (gold không sinh từ model)
-
-CAL‑RPT‑022 §8.3
-
-Độ tin cậy
-Cao.
-
-Chỗ thiết kế có thể đang sai
-FID‑009 chưa ghi rõ người xem nháp Stage 1 có thể tạo bias gold (không phải rò, nhưng là bias).
-Nên bổ sung cảnh báo: “Gold phải được gán độc lập, không dựa vào nháp Stage 1”.
-
-⭐ Q3 — Gold dùng lặp lại có gây overfitting? TEST mở một lần có đủ không? Khi nào làm mới gold?
-Quan điểm
-Có rủi ro overfitting nhẹ, nhưng chấp nhận được nếu gold đủ đa dạng theo đơn vị.
-TEST mở một lần đủ để phát hiện overfit, nhưng không đủ để kết luận theo lớp hiếm.
-Gold nên làm mới khi lớp mở rộng, không phải theo số lần retrain.
-
-Lý do
-Gold nhỏ (vài chục đơn vị) → nguy cơ adaptive overfitting:
-
-Model v2, v3, v4 đều được chọn “better on gold”
-
-Có thể học bias của gold
-
-Nhưng gold được chia theo đơn vị độc lập, không theo ảnh → giảm overfit.
-
-TEST mở một lần theo ADD‑05:
-
-“Holdout mở một lần theo lịch.”  
-(FID‑009 §1)
-
-TEST theo đơn vị → đủ để phát hiện overfit theo miền.
-
-Lớp hiếm:
-
-“Lớp < 20 lỗi… mức ADEQUATE / REPORTABLE_LOW_N / INCONCLUSIVE.”  
-(FID‑009 §2.1)
-
-→ TEST không đủ để kết luận theo lớp hiếm.
-
-Khi nào làm mới gold?
-
-Khi lớp mở rộng (nhiều đơn vị mới)
-
-Khi gold cũ không còn đại diện
-
-Không làm mới theo số lần retrain (tránh bias)
-
-Nguồn
-FID‑009 §1, §2.1
-
-ADD‑05 (holdout)
-
-CAL‑RPT‑022 §9
-
-Độ tin cậy
+Độ tin cậy:  
 Vừa.
 
-Chỗ thiết kế có thể đang sai
-FID‑009 chưa có quy trình làm mới gold.
-Nên bổ sung: “Gold được mở rộng khi lớp có thêm ≥ X đơn vị mới”.
+Q2 — Tầng (a) làm bằng chứng chính về chất lượng mask (TRAIN + box chuyên gia)
+Quan điểm:  
+Dùng mask chuyên gia trên TRAIN với prompt = box chuyên gia là hợp lệ cho “trần khi box đúng”, nhưng phải coi đó là trần theo box thẳng, không phải trần tuyệt đối của SAM 3. Nên thêm một điều kiện phụ nhỏ với prompt = box suy từ mask (bao sát) để đo “trần thật”.
 
-⭐ Q4 — TEST miền-mới: giữ nguyên một miền có làm TRAIN thiếu dữ liệu không? Chọn miền nào?
-Quan điểm
-Giữ nguyên một miền làm TEST không làm TRAIN thiếu dữ liệu, vì TRAIN vẫn có ≥ 70% đơn vị.
-Chọn miền theo luật định trước, không theo kết quả model.
+Lý do:
 
-Lý do
-FID‑009 ghi rõ:
+README §2.2: tầng (a) dùng 379 mask TRAIN, box chuyên gia là box xoay đã đổi sang box thẳng → box thẳng luôn rộng hơn vật khi vật nằm chéo.
 
-“Khi có ≥ 2 miền… chọn một miền giữ nguyên làm TEST miền-mới… không cần biết lớp.”  
-(FID‑009 §3.2b)
+Với lỗi dài/mảnh (long scratch, spaced), box thẳng chứa rất nhiều nền → IoU mask với box thẳng bị “đè xuống” ngay cả khi SAM 3 làm tốt.
 
-TRAIN vẫn có 70% đơn vị → không thiếu.
+Tầng (a) đang trả lời: “SAM 3 có hơn mốc lấp đầy box không, khi box đúng nhưng rộng?” → đúng mục tiêu, nhưng không phải trần tuyệt đối.
 
-Chọn miền theo luật định trước:
+Thêm một subset nhỏ (vd 10–20 mask/lớp) với prompt = box bao sát mask (suy từ mask gold) → đo “trần thật” của SAM 3 khi box tối ưu, không bị box thẳng làm lệch.
 
-Miền có số ảnh trung bình
+Không dùng box gold làm prompt trên gold (đã chốt ở §6), nên việc này chỉ làm trên TRAIN là hợp lệ.
 
-Miền khách chỉ định
+Nguồn:
 
-Miền có metadata rõ nhất
+SAM 3 paper: chất lượng box prompt ảnh hưởng mạnh đến IoU mask.
 
-Báo cáo riêng:
+README §2.2, §2.4.
 
-“Báo riêng từng giao thức, không gộp.”  
-(FID‑009 §3.2b)
-
-Nguồn
-FID‑009 §3.2b
-
-CAL‑RPT‑022 §8.5
-
-Độ tin cậy
-Cao.
-
-Chỗ thiết kế có thể đang sai
-FID‑009 chưa định nghĩa luật chọn miền (chỉ nói “định trước”).
-Nên bổ sung: “Chọn miền có số ảnh trung vị”.
-
-⭐ Q5 — Hydro mô phỏng: VAL/TEST chỉ có 2 đơn vị có đủ ý nghĩa thống kê không? Có nên dùng group k-fold?
-Quan điểm
-Không đủ để kết luận theo lớp hiếm.
-Nên dùng group k-fold trên TRAIN+VAL cho lớp REPORTABLE_LOW_N.
-
-Lý do
-FID‑009 ghi rõ:
-
-“Lớp < 20 lỗi… REPORTABLE_LOW_N… kiểm định chéo theo nhóm.”  
-(FID‑009 §2.1)
-
-Bent strand 15 lỗi → VAL=2, TEST=2 → không đủ để kết luận.
-
-Group k-fold theo đơn vị là chuẩn industry cho lớp hiếm.
-
-Nguồn
-FID‑009 §2.1
-
-CAL‑RPT‑022 §9
-
-Độ tin cậy
-Cao.
-
-Chỗ thiết kế có thể đang sai
-FID‑009 chưa mô tả cách chạy group k-fold (chỉ nói “nên”).
-Nên bổ sung thuật toán cụ thể.
-
-⭐ Q6 — Vùng đệm độ giống (cosine ≥ 0.99) hợp lý không? Chọn ngưỡng thế nào khi chưa có model?
-Quan điểm
-Hợp lý, nhưng ngưỡng 0.99 phải đo lại trên dữ liệu khách, không dùng mặc định.
-Chọn ngưỡng bằng phân bố embedding, không bằng kết quả model.
-
-Lý do
-FID‑009 ghi rõ:
-
-“Ngưỡng phải kiểm lại trên dữ liệu khách trước khi dùng.”  
-(FID‑009 §3.2)
-
-DINOv2 cosine 0.99 là ngưỡng Auto_Label, không chắc phù hợp mọi khách.
-
-Cách chọn ngưỡng:
-
-Lấy embedding DINOv2 của 500–1000 ảnh
-
-Tính phân bố cosine giữa ảnh gần nhau trong cùng đơn vị
-
-Chọn ngưỡng = percentile 99.9 của phân bố này
-
-Không nhìn kết quả model
-
-Nguồn
-FID‑009 §3.2
-
-CAL‑FID‑102 §12.4
-
-Độ tin cậy
+Độ tin cậy:  
 Vừa.
 
-Chỗ thiết kế có thể đang sai
-FID‑009 chưa ghi rõ phương pháp chọn ngưỡng (chỉ nói “kiểm lại”).
-Nên bổ sung quy trình chọn ngưỡng theo phân bố embedding.
+Q3 — Mốc “mask = lấp đầy box” và cách báo “SAM − mốc”
+Quan điểm:  
+Mốc “mask = lấp đầy box” là mốc dưới hợp lý, đặc biệt cho lỗi dài/mảnh. Cách báo “SAM 3 − mốc” bằng hiệu IoU trung bình + KTC 95% bootstrap theo lỗi vật lý là đúng và nên giữ.
 
-⭐ Kết luận tổng thể
-Thiết kế FID‑009 v0.4 đúng hướng, không có lỗi nghiêm trọng, và phù hợp với chuẩn CAL‑FID‑102 v0.3 + CAL‑RPT‑022.
-Các điểm cần bổ sung:
+Lý do:
 
-Quy trình chọn miền TEST.
+README §2.4: mốc “lấp đầy box” đã đo trên TRAIN, cho thấy long scratch/spaced có IoU rất thấp (0.11, 0.14) → mốc dưới rõ ràng.
 
-Quy trình mở rộng gold.
+Với bent/crushed/deposit, “lấp đầy box” vẫn cho IoU trung bình ~0.3–0.4 → baseline hợp lý.
 
-Thuật toán group k-fold cho lớp hiếm.
+SAM 3 mà không vượt mốc này thì coi như không giúp gì so với “đổ đầy box”.
 
-Cảnh báo bias khi người xem nháp Stage 1.
+Hiệu IoU trung bình + KTC bootstrap theo lỗi vật lý là cách chuẩn để báo “lợi ích thêm” của một phương pháp so với baseline, tránh chỉ nhìn số trung bình.
 
-Quy trình chọn ngưỡng vùng đệm độ giống.
+Mốc khác (SAM 2.1 cùng box) là ý hay, nhưng đúng như README §2.4: nên để thí nghiệm sau, không trộn vào EXP‑003.
+
+Nguồn:
+
+Baseline trong segmentation: “full box fill” thường dùng làm mốc dưới.
+
+Bootstrap CI (Efron) cho IoU theo đơn vị.
+
+Độ tin cậy:  
+Cao.
+
+Q4 — “SAM 3 giúp hay hại” ở tầng (b), so trên box thẳng gold
+Quan điểm:  
+So box‑suy‑từ‑mask với box VLM, cả hai đối chiếu box gold thẳng, là chấp nhận được cho câu hỏi “giúp hay hại trong triển khai thực tế”, nhưng phải:
+
+ghi rõ “box gold thẳng rộng hơn vật”,
+
+bổ sung báo cáo song song trên OBB/mask cho lớp có mask gold (dù chỉ mô tả).
+
+Lý do:
+
+Pipeline thực tế của LineVue sẽ dùng box thẳng (không xoay) cho người dùng, nên việc so trên box thẳng gold phản ánh đúng “giúp hay hại” trong bối cảnh triển khai.
+
+Box bao sát mask (từ SAM 3) có thể bị phạt oan vì gold là box thẳng rộng hơn vật, đặc biệt với vết dài/mảnh.
+
+Tuy nhiên, nếu SAM 3 cải thiện F1 box thẳng (so với box VLM) thì đó là lợi ích thực tế: người dùng sẽ thấy box thẳng tốt hơn.
+
+Với lớp có mask gold (dù < 5 đơn vị), nên thêm:
+
+IoU OBB (SAM vs OBB gold)
+
+IoU mask (SAM vs mask gold)
+→ báo “chỉ mô tả”, không kết luận, nhưng giúp đọc lỗi: SAM đúng mask mà box thẳng bị phạt, hay ngược lại.
+
+README §2.3 đã nói: phần mask/OBB của (b) chỉ mô tả vì mọi lớp < 5 đơn vị → phù hợp.
+
+Nguồn:
+
+SAM 3 docs: OBB từ mask là chuẩn cho vật dài/mảnh.
+
+README §2.3, §2.4.
+
+Độ tin cậy:  
+Vừa.
+
+Q5 — T5a tất định: đòi mask trùng 100% pixel
+Quan điểm:  
+Đòi mask trùng 100% pixel giữa 2 lần nạp trên GPU fp16 là không thực tế. Nên:
+
+giữ T5a,
+
+báo IoU giữa 2 lần + số pixel khác + vị trí khác (biên),
+
+không bật deterministic mode trừ khi thật sự cần reproducibility tuyệt đối.
+
+Lý do:
+
+cuDNN và nhiều kernel GPU không tất định: thứ tự cộng khác nhau → sai khác nhỏ ở biên.
+
+fp16 càng dễ tạo sai khác nhỏ do rounding.
+
+100% trùng pixel là yêu cầu quá cứng, dễ tạo “test đỏ” không có ý nghĩa thực tế.
+
+IoU ~0.999 giữa 2 lần là đủ để coi là ổn định; nếu IoU tụt xuống 0.95–0.9 thì mới đáng báo lỗi.
+
+Bật deterministic mode của PyTorch sẽ làm chậm đáng kể, không cần cho thí nghiệm mô phỏng Hydro.
+
+README §2.1: “không tự nới, báo Andy” → tốt, nhưng nên nới tiêu chí từ “100% pixel” sang “IoU ~1, sai khác ở biên”.
+
+Nguồn:
+
+PyTorch docs: deterministic vs nondeterministic ops.
+
+cuDNN determinism notes.
+
+Độ tin cậy:  
+Cao.
+
+Q6 — Prompt điểm: một điểm gần tâm khối
+Quan điểm:  
+Một điểm gần tâm khối là prompt hợp lý cho lỗi “khối” (bent, broken, crushed, deposit), nhưng không đủ công bằng cho vết dài/mảnh (long scratch, spaced). So “điểm − box” sẽ thiên lệch về phía box cho các lớp này; kết luận phải ghi rõ điều đó.
+
+Lý do:
+
+SAM 3 với point prompt thường mở rộng quanh điểm theo texture/edge gần đó.
+
+Với vết dài/mảnh, một điểm ở giữa không chứa đủ thông tin về hướng/độ dài → mask dễ bị ngắn hoặc phình, trong khi box prompt chứa toàn bộ vùng → có lợi thế rõ ràng.
+
+README §2.2: điểm tham chiếu = pixel mask gần tâm khối nhất → tốt cho khối, nhưng không cho “đường”.
+
+Nếu muốn so công bằng, cần:
+
+nhiều điểm dọc theo vết, hoặc
+
+line/curve prompt (nếu SAM 3 hỗ trợ).
+
+Kết luận “điểm − box” phải được ghi là: “so trong điều kiện điểm ít, bất lợi cho vết dài/mảnh”, không dùng để kết luận chung về SAM 3 trên long scratch/spaced.
+
+Nguồn:
+
+SAM 1/2/3 papers: performance vs number of points.
+
+Interactive segmentation literature.
+
+Độ tin cậy:  
+Vừa.
+
+Q7 — OBB: từ mask, từ box xoay chuyên gia
+Quan điểm:  
+OBB từ mask có nghĩa với lỗi “khối” và một phần với vết dài/mảnh, nhưng với lỗi nhiều mảnh/mảnh dài phải coi là mô tả hình học, không phải vị trí chính xác. Hydro có box xoay chuyên gia → nên dùng chúng để:
+
+kiểm quy ước góc/tâm/extent (báo riêng),
+
+không thay thế mask gold trong đánh giá chính.
+
+Lý do:
+
+OBB từ mask cho ta: tâm, hướng chính, độ dài, độ rộng → hữu ích cho báo cáo hình học (SRS‑CS‑007).
+
+Với vết dài/mảnh, OBB vẫn mô tả “hướng” và “extent”, nhưng không nói được chi tiết từng đoạn; nhiều mảnh rời rạc càng khó.
+
+Box xoay chuyên gia là nguồn tốt để kiểm:
+
+góc OBB từ mask có lệch nhiều không,
+
+độ dài/ rộng có lệch nhiều không.
+
+Khi không có mask gold, OBB từ box xoay có thể dùng làm mốc phụ để kiểm geometry, nhưng không thay thế mask gold trong FID‑005 scoring.
+
+README §2.3: FID‑005 mask + OBB là chỉ báo chính trên khung có mask gold; phần còn lại chỉ mô tả.
+
+Nguồn:
+
+Oriented bounding box geometry.
+
+Hydro dataset docs (box xoay + mask).
+
+Độ tin cậy:  
+Vừa.
+
+Chỗ kế hoạch này có thể đang sai (bắt buộc)
+1. §2.1 / T5a — yêu cầu “mask trùng 100% pixel”:
+
+Với cuDNN fp16, yêu cầu này gần như chắc chắn không đạt, dù SAM 3 ổn định.
+
+Nên sửa tiêu chí T5a từ “100% pixel trùng” sang “IoU ~1, sai khác nhỏ ở biên”, báo số pixel khác + vị trí khác.
+
+2. §2.3 / C2 — chấm mask/OBB tầng (b) trên gold:
+
+README nói “chỉ mô tả” vì mọi lớp < 5 đơn vị, nhưng chưa ghi rõ thiên lệch chọn mẫu (khung lượt quay 1).
+
+Nên bổ sung: “kết luận mask/OBB tầng (b) chỉ áp dụng cho khung có mask gold (lượt quay 1), không suy sang toàn bộ pipeline”.
+
+3. §2.2 / tầng (a) — “trần khi box đúng”:
+
+Trần hiện tại là trần theo box thẳng (xoay → thẳng), không phải trần tuyệt đối của SAM 3.
+
+Nên tách rõ trong README:
+
+“trần theo box thẳng”,
+
+thêm một điều kiện phụ nhỏ với box suy từ mask để đo “trần thật”.
+
+4. §2.2 / prompt điểm cho vết dài/mảnh:
+
+Một điểm gần tâm khối là bất lợi cho long scratch/spaced.
+
+Nên ghi rõ trong README: “so điểm vs box trong điều kiện điểm ít, bất lợi cho vết dài/mảnh; không dùng kết quả này để kết luận chung về SAM 3 trên các lớp đó”.
+
+5. §2.3 / “SAM 3 giúp hay hại” chỉ trên box thẳng:
+
+So trên box thẳng gold có thể phạt oan box‑suy‑từ‑mask.
+
+Nên bổ sung báo cáo song song trên OBB/mask cho lớp có mask gold (dù chỉ mô tả), để đọc lỗi geometry.
