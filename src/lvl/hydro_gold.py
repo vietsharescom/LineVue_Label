@@ -196,7 +196,10 @@ def freeze(cfg_path, data_root, projects_root, checked_by):
                                      "not_represented": ["mask chi co o luot quay 1", "3 cap Hydro, khong phai LineVue",
                                                          "val / test cu da xem o Auto_Label (tai phan tich)"],
                                      "uncertain": 0, "mask_frames": st["with_mask"], "box_frames": st["frames_with_class"]},
-                        represented={"cables": sorted({f[:3] for f in frames})})
+                        represented={"cables": sorted({f[:3] for f in frames})}, reviewer=checked_by,
+                        review_notes=("D4: nguoi xem mau 17 khung bang anh VE DU NHAN (LVL-RPT-006 v1.1) va xac nhan nhan chuyen gia "
+                                      "dung (Andy #217); gold = nhan chuyen gia Hydro (PA-017 cach A, Andy #219). Tinh day du dua "
+                                      "vao nhan chuyen gia, nguoi KHONG ra tung khung. Box = M2 (trung CAL axis_box 3.864 / 3.864)."))
         out[c] = gold.confirm_gold_ready(statelog, store, c, dv, v, checked_by, splitter=sp)["to"]
     return out
 

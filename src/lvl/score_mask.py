@@ -83,6 +83,20 @@ def load_gold(store, class_id: str, version: int, purpose: str, by: str):
     return out, meta
 
 
+def gold_box_gts(store, class_versions: dict, purpose: str, by: str):
+    """Box gold cua nhieu lop qua read_for_scoring (FID-003 §3.5) -> ([score.Gt], {frame_id: don vi}, {lop: meta}).
+    class_versions: {class_id: gold_version}. Dung cho cham box FID-001 / EXP-002 tren gold da dong bang."""
+    from .data import Gt
+    gts, frames, metas = [], {}, {}
+    for cid, ver in sorted(class_versions.items()):
+        golds, meta = load_gold(store, cid, ver, purpose, by)
+        metas[cid] = {k: meta[k] for k in ("annotation_hash", "dataset_manifest_hash", "gold_role", "gold_version", "manifest_sha256")}
+        for f in meta["images"]:
+            frames.setdefault(f, meta["frame_units"].get(f, f"frame:{f}"))
+        gts += [Gt(g.frame_id, tuple(g.box), cid, g.unit) for g in golds]
+    return gts, frames, metas
+
+
 # ----------------------------------------------------------------------------- §3.2 mask + §3.6 OBB
 def score_masks(frames: dict, preds, golds, thr=IOU_MAIN, extra=EXTRA_IOU, n_boot=2000, seed=0) -> dict:
     """frames: {frame_id: unit}. Tra so mask + OBB + dem. Mask gold rong / sai kich thuoc -> ScoreError."""

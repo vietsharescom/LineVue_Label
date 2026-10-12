@@ -171,3 +171,14 @@ def test_generic_any_number_of_classes():
         r = evaluate_per_class({"f1": "x", "f2": "x"}, p, g, classes, n_boot=50)
         assert set(r) == set(classes)
         assert all(v["f1"] == 1.0 for v in r.values())
+
+
+def test_rotated_aabb_m2_clips_polygon_first():
+    """M2 (CAL axis_box): box xoay vuot mep -> cat da giac roi bao; khung bao nho hon cach 'bao roi cat' (CAL-RES-036)."""
+    from lvl.data import rotated_aabb
+    x, y, w, h, ang = -10.0, 4.0, 20.0, 2.0, 30.0          # thanh mong xoay 30 do, nua ben trai ngoai anh
+    m2 = rotated_aabb(x, y, w, h, ang, 100, 100)
+    naive = rotated_aabb(x, y, w, h, ang)                    # khong kich thuoc anh -> khung bao da giac khong cat
+    naive_clip_h = min(100.0, naive[1] + naive[3]) - max(0.0, naive[1])
+    assert m2[0] == 0.0 and m2[3] < naive_clip_h - 1.0       # phan trong anh chi la nua phai -> thap hon
+    assert rotated_aabb(-50, -50, 10, 10, 30, 100, 100) == (0.0, 0.0, 0.0, 0.0)   # hoan toan ngoai anh

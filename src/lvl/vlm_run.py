@@ -204,13 +204,28 @@ def score(c, key, limit=0):
             "vram_peak_mb": max((r["vram_peak_mb"] for r in recs.values()), default=None), "unparsed": unparsed,
             "unparsed_frac": unparsed / len(recs) if recs else None, "coord_scale": sc, **_versions(c, key)}
     out = {"model": key, "perf": perf}
+    gs = c.get("gold_store")
+    if gs:
+        # gold DA DONG BANG, doc qua read_for_scoring (FID-003 §3.5) — khong doc nhan tho tu du lieu
+        from .score_mask import gold_box_gts
+        from .store import ProjectStore
+        g_all, fr_all, metas = gold_box_gts(ProjectStore(ROOT / gs["root"], gs["project_id"]), gs["versions"],
+                                            f"{c.get('exp', 'EXP')} cham {key}", "lvl.vlm_run")
+        name_of = {cid: cid.replace("_", " ") for cid in gs["versions"]}          # class_id -> ten lop trong class_prompts
+        g_all = [g.__class__(g.frame_id, g.box, name_of[g.label], g.unit) for g in g_all]
+        out["gold_meta"] = metas
     for name, fids in sets.items():
-        sub = ds.subset(fids)
-        fr = {k: v.group for k, v in sub.frames.items()}
-        out[name] = {"per_class": {k: _b(v) for k, v in evaluate_per_class(fr, preds, sub.gts, classes).items()}}
+        if gs:
+            fr = {f: fr_all[f] for f in fids}
+            gts = [g for g in g_all if g.frame_id in fr]
+        else:
+            sub = ds.subset(fids)
+            fr = {k: v.group for k, v in sub.frames.items()}
+            gts = sub.gts
+        out[name] = {"per_class": {k: _b(v) for k, v in evaluate_per_class(fr, preds, gts, classes).items()}}
         if c["gold"][name].get("aggregate", name == "G579"):
             agg = nms([Pred(p.frame_id, p.box, "defect", p.score) for p in preds])
-            agg_gts = [g.__class__(g.frame_id, g.box, "defect", g.unit) for g in sub.gts]
+            agg_gts = [g.__class__(g.frame_id, g.box, "defect", g.unit) for g in gts]
             out[name]["aggregate"] = _b(evaluate(fr, agg, agg_gts))
             out[name]["aggregate_by_group"] = {grp: evaluate({k: v for k, v in fr.items() if v == grp}, agg, agg_gts, n_boot=200)["f1"]
                                                for grp in sorted(set(fr.values()))}

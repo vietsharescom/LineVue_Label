@@ -1,13 +1,21 @@
 # LVL-RPT-006 — Phân tích nhãn chuyên gia Hydro khi dựng gold hydro_sim: quy trình, xem mẫu D4, Andy đối chiếu chuyên gia
-ID: LVL-RPT-006 | Version: v1.0 | Status: DRAFT | Date: 2026-10-12
+ID: LVL-RPT-006 | Version: v1.1 | Status: DRAFT | Date: 2026-10-12
 Truy vết: SRS-CS-002, SRS-CS-003 (SL1-2 gold) · LVL-FID-003 v2.0 §3.4 (nhánh Hydro, D4 "xem mẫu thực tế trước khi dùng") · LVL-FID-009 v1.0 §3.5 · LVL-RPT-005 v1.0 bước E2 · LVL-DS-001 · LVL-REF-002 (cách đọc nhãn) · CA-011
 
 ## Version History
 | Version | Ngày | Thay đổi |
 |---|---|---|
 | v1.0 | 2026-10-12 | Bản đầu — Andy #214: "ghi vào báo cáo phân tích dataset, quy trình, có trích dẫn hình ảnh của Andy và chuyên gia" (sau khi Andy xem mẫu #196–#213) |
+| v1.1 | 2026-10-12 | **Sửa kết luận** — Andy #217 (so ảnh 348 bản 1 với bản đủ nhãn): "kiểm lại thư mục chuyên gia họ làm đúng. hình Claude đưa tôi sai … tôi sửa sai nhiều". Đánh giá "nhãn chuyên gia khác / thiếu" ở v1.0 **phần lớn do ảnh mẫu bản 1 của Claude chỉ vẽ một lớp** (CA-011). Thêm §0; §1 v1.0 giữ làm hồ sơ, không còn hiệu lực |
 
-## 1. Kết luận nhanh
+## 0. Kết luận (v1.1 — thay §1)
+1. **Nhãn chuyên gia Hydro đúng** — Andy kiểm lại bằng ảnh **vẽ đủ nhãn** (`figs/chuyen_gia_du_nhan/`) và xác nhận (#217). Claude đọc nhãn đúng, trùng Auto_Label 3.604 / 3.604 (§4).
+2. **Nguyên nhân Andy đánh giá "sai / thiếu" ở lần xem đầu:** ảnh mẫu bản 1 (Andy chụp ở `figs/andy/`) **chỉ vẽ nhãn của một lớp mỗi ảnh**, nên các nhãn khác của cùng khung không hiện. Ví dụ khung C03_B02_000348: ảnh bản 1 chỉ có spaced 092_00; ảnh đủ nhãn có thêm **broken 092_00** (đúng chỗ Andy khoanh cam) và **bent 107_00** (đúng chỗ Andy vạch xanh dương). Tương tự khung 138, 163, 177, 189, 201, 402, 474. Lỗi của Claude — **CA-011**.
+3. Các chỗ Andy đánh dấu ở §3 phần lớn **trùng nhãn chuyên gia đã có** (chuyên gia gán đủ hơn ảnh bản 1 thể hiện). Cột "Loại khác" ở §3 viết theo ảnh bản 1 → **không còn dùng để kết luận** về chất lượng nhãn.
+4. Bài học: tài liệu xem mẫu phải vẽ **đủ mọi nhãn** của khung (LVL-REF-002 §3.4 mục 1); kiểm định lượng trước khi kết luận về nhãn (§4).
+5. Hệ quả: gold hydro_sim dùng **nhãn chuyên gia Hydro** là hợp lý (PA-017 cách A) — chờ Andy xác nhận.
+
+## 1. Kết luận nhanh (v1.0 — KHÔNG CÒN HIỆU LỰC, giữ làm hồ sơ; xem §0)
 1. **Claude đọc nhãn chuyên gia ĐÚNG, trùng Auto_Label:** so với manifest của CAL (`D:\Auto_Label\data\processed\manifest\`), **3.604 / 3.604 box góc xoay 0 trùng tuyệt đối** (IoU 1,0), gồm mọi box Andy chỉ ra (§4). Tệp box và tệp mask (độc lập) khớp nhau IoU trung vị **0,62** — đọc sai thì ≈ 0.
 2. **Nhưng theo mắt Andy, nhãn chuyên gia Hydro khác chuẩn của Andy ở hầu hết khung đã xem: 14 / 15 khung** (§3). Kiểu khác lặp lại: (a) **spaced strand** (khe hở sợi) không gán hoặc box không bám khe; (b) **deposit** bao không hết vết; (c) **long scratch** gán thành box dài gần hết ảnh, mức "light", Andy không thấy vết; (d) **gọi lớp khác**: chỗ Andy thấy deposit / spaced thì chuyên gia gọi welded / bent; (e) vết **"light"** (crushed, deposit) Andy không coi là lỗi.
 3. **Mức "light" là phần lớn định nghĩa lớp của Hydro** trong gold ứng viên: bent 21 / 21 · crushed 34 / 34 · long scratch 119 / 119 · spaced 115 / 124 · deposit 65 / 73 (broken, welded: không có "light") → bỏ "light" thì 5 / 7 lớp gần như rỗng.
