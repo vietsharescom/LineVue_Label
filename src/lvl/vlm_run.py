@@ -110,16 +110,32 @@ def _run_calls(c, key, calls, out_path, ds):
     model, proc, load_s = load(c, key)
     print(f"nap model {load_s:.1f}s", flush=True)
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    with open(out_path, "a", encoding="utf-8") as f:
-        for i, (fid, cls) in enumerate(todo):
-            rec = ask(model, proc, ds.frames[fid].path, prompt_for(c, cls), c.get("generation", {}))
-            rec.update({"frame_id": fid, "cls": cls, "model": key, "load_sec": round(load_s, 1)})
-            f.write(json.dumps(rec, ensure_ascii=False) + "\n")
-            f.flush()
-            done[(fid, cls)] = rec
-            if i % 25 == 0 or i == len(todo) - 1:
-                print(f"({i + 1}/{len(todo)}) {fid} {cls} {rec['sec']}s {rec['vram_peak_mb']}MB :: {rec['raw'][:100]!r}", flush=True)
+    try:
+        with open(out_path, "a", encoding="utf-8") as f:
+            for i, (fid, cls) in enumerate(todo):
+                rec = ask(model, proc, ds.frames[fid].path, prompt_for(c, cls), c.get("generation", {}))
+                rec.update({"frame_id": fid, "cls": cls, "model": key, "load_sec": round(load_s, 1)})
+                f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+                f.flush()
+                done[(fid, cls)] = rec
+                if i % 25 == 0 or i == len(todo) - 1:
+                    print(f"({i + 1}/{len(todo)}) {fid} {cls} {rec['sec']}s {rec['vram_peak_mb']}MB :: {rec['raw'][:100]!r}", flush=True)
+    finally:
+        del model, proc
+        release()                       # CA-012: buoc sau (vd B4 -> B5) khong duoc nap them ban thu hai khi ban cu con tren GPU
     return done
+
+
+def release():
+    """Giai phong bo nho GPU sau khi xoa model (gc + empty_cache) — moi buoc nap model xong phai goi (CA-012, EXP-002 4B)."""
+    import gc
+    gc.collect()
+    try:
+        import torch
+        if torch.cuda.is_available():
+            torch.cuda.empty_cache()
+    except ImportError:
+        pass
 
 
 def coordcheck(c, key, limit=0):

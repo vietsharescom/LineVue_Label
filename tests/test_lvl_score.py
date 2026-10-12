@@ -182,3 +182,40 @@ def test_rotated_aabb_m2_clips_polygon_first():
     naive_clip_h = min(100.0, naive[1] + naive[3]) - max(0.0, naive[1])
     assert m2[0] == 0.0 and m2[3] < naive_clip_h - 1.0       # phan trong anh chi la nua phai -> thap hon
     assert rotated_aabb(-50, -50, 10, 10, 30, 100, 100) == (0.0, 0.0, 0.0, 0.0)   # hoan toan ngoai anh
+
+def test_run_calls_releases_model_each_step(tmp_path, monkeypatch):
+    """CA-012 (EXP-002 4B nap 2 lan): moi lan _run_calls nap model thi phai giai phong truoc khi tra ve — ke ca khi loi —
+    de buoc sau (kiem thang B4 -> chay chinh B5) khong giu 2 ban model tren GPU."""
+    import gc
+    import weakref
+    from types import SimpleNamespace
+
+    from lvl import vlm_run
+
+    class Model:
+        pass
+
+    alive, released = [], []
+    def fake_load(c, key):
+        m = Model()
+        alive.append(weakref.ref(m))
+        return m, object(), 0.1
+    def fake_release():
+        gc.collect()
+        released.append([r() is None for r in alive])          # ban vua dung da duoc thu hoi chua
+    monkeypatch.setattr(vlm_run, "load", fake_load)
+    monkeypatch.setattr(vlm_run, "ask", lambda *a, **k: {"raw": "[]", "sec": 0.0, "vram_peak_mb": 0})
+    monkeypatch.setattr(vlm_run, "release", fake_release)
+    c = {"prompt_template": "{prompt}", "class_prompts": {"crack": "crack"}}
+    ds = SimpleNamespace(frames={"f1": SimpleNamespace(path="x.jpg"), "f2": SimpleNamespace(path="y.jpg")})
+    vlm_run._run_calls(c, "m", [("f1", "crack")], tmp_path / "dev.jsonl", ds)       # buoc 1 (vd B4)
+    vlm_run._run_calls(c, "m", [("f2", "crack")], tmp_path / "pred.jsonl", ds)      # buoc 2 (vd B5)
+    assert released == [[True], [True, True]]                  # moi buoc giai phong; khong luc nao con 2 ban
+    monkeypatch.setattr(vlm_run, "ask", lambda *a, **k: (_ for _ in ()).throw(RuntimeError("loi giua chung")))
+    try:
+        vlm_run._run_calls(c, "m", [("f1", "crack")], tmp_path / "x.jsonl", ds)
+    except RuntimeError:
+        pass
+    assert len(released) == 3                                  # loi van goi release (finally)
+    gc.collect()
+    assert all(r() is None for r in alive)                     # het loi (traceback tha) -> model duoc thu hoi

@@ -1,5 +1,5 @@
 # LVL-CONS-020 — Phản biện kế hoạch thí nghiệm SAM 3 (LVL-EXP-003 v0.1) trước khi chạy GPU
-ID: LVL-CONS-020 | Version: v1.0 | Status: DONE | Date: 2026-10-12
+ID: LVL-CONS-020 | Version: v1.1 | Status: DONE | Date: 2026-10-12
 Liên quan: [LVL-EXP-003 v0.1](../../../experiments/LVL-EXP-003_20261012_SAM3_MASK_OBB_HYDRO/README.md) · LVL-FID-004 v1.0 · LVL-FID-005 v2.0 · LVL-FID-003 v2.0 §3.5 · LVL-RPT-005 E5 · SRS-CS-007, SRS-ST1-003, SRS-CS-008
 Nguồn được hỏi: GPT · Grok · Pilot — nguyên văn lưu ở `LVL-CONS-020/` (`gpt.md`, `grok.md`, `pilot.md`, không sửa)
 
@@ -108,6 +108,16 @@ Không chắc thì nói không chắc; không bịa nguồn; không đưa con s�
 | T4 | GPT | Tách VRAM PyTorch (đã cấp / giữ lại) với mức GPU công cụ ngoài; ghi giờ warm-up; vượt 5,5 GB → C0 không đạt, **không tự giảm ảnh / đổi dtype** trong cùng lượt | `exp003.t4` đã có `max_memory_allocated` + nvidia-smi; **thiếu** `memory_reserved` và giờ warm-up riêng → thêm | Nhận | `exp003.py t4` |
 | fill | GPT | Định nghĩa `fill_ratio` / `outside_ratio` trước khi chạy | **Đã định nghĩa** ở FID-004 §3.4 + `geometry.box_checks` — GPT không có FID. README nên trích lại | Đã có (trích vào README) | EXP-003 §2.3 |
 | Kết | GPT | Tách **3 kết luận**: hợp lệ kỹ thuật (C0) · bằng chứng chất lượng (C1 / C2) · quyết định dùng (E6 Andy) — C0 ĐẠT ≠ SAM 3 đủ tốt | Đúng tinh thần README §2.3; nên thành bảng trong §5 | Nhận | EXP-003 §5 |
+| — | GPT lượt 2 | Đánh giá **README v0.2** (`gpt_r2.md`, 09:20) — "**duyệt có điều kiện**": giữ kiến trúc, siết định nghĩa trước lượt nặng; tự ghi chưa xem code | Đúng phạm vi; nêu rõ chỗ "cần xác minh" thay vì khẳng định lỗi | — | — |
+| r2 §2.1 | GPT r2 | "Trần box của mask hoàn hảo" nói quá: số tính trên **TRAIN**, chưa phải trần trên gold → đổi tên "mốc tham chiếu hình học", ghi tập / cách tính; nếu được, tính thêm trên subset gold có mask (mô tả) | **Đúng** — 90,5 % / 71,5 % tính trên 379 mask TRAIN (V0) | Nhận | README C2; `exp003`: `geometry_reference_train` + `geometry_reference_gold_subset` |
+| r2 §2.2 | GPT r2 | `tight_box` dựng từ mask mục tiêu = **oracle chẩn đoán**, không phải điều kiện vận hành | Đúng | Nhận | README §2.4 |
+| r2 §2.3 | GPT r2 | "Kiểm góc chạy xong" ≠ "quy ước đúng"; tách **quy ước (hình tổng hợp, PASS / FAIL)** khỏi đối chiếu chuyên gia (mô tả); ghi vì sao 15 / 19 cặp bị loại | **Đúng.** Quy ước tổng hợp **đã có** = `test_lvl_geometry` T2 (PASS). Ghi lý do loại (V0): **cả 15 vì mask chuyên gia nhiều mảnh** — README v0.2 chưa ghi; Claude suýt ghi sai "gần vuông" khi soạn v0.3, sửa theo số đo | Nhận | README §2.1 + C0; `angle_check` ghi `angle_excluded_reason` |
+| r2 §2.4 | GPT r2 | Chốt ước lượng: trung bình theo mask hay theo lỗi; bootstrap cụm theo lỗi giữ mọi quan sát | Code (V0): trung bình **theo mask**, bootstrap **cụm theo lỗi** đã đúng; thêm `mean_per_unit` (theo lỗi) làm số phụ | Nhận | README C1; `_unit_mean_ci` |
+| r2 §2.5 | GPT r2 | Q1 = A cần **assert** trong bộ chấm (khung có instance thiếu mask bị loại cả khung; "không mask" ≠ "không vật") | Logic đã đúng (`box_only` loại cả khung) nhưng chưa có assert → thêm | Nhận | `exp003.score_tier_b` |
+| r2 §3.1 | GPT r2 | **Manifest lượt 1** + điều kiện cho lượt 2 (licence, S0, T4, T5, cấu hình, Andy cho phép) | Nhận — `run1_manifest.json`; `heavy` từ chối khi thiếu manifest / cấu hình đổi / thiếu `--andy-ok` / T5 không PASS mà thiếu `--accept-t5`. Thử khô: chặn đúng 2 trường hợp | Nhận | `exp003.py` |
+| r2 §3.3 | GPT r2 | Ước tính giờ GPU gồm warm-up, dao động, số prompt thật, giờ riêng 2B / 4B / SAM 3 | Hợp lý — điền §4.2 sau T4 | Nhận | README §4.2 khi điền |
+| r2 §4 | GPT r2 | Trường hợp biên `fill_ratio` / `outside_ratio`; không cắt mask theo box; tách tên 3 loại IoU | Code (V0) **đã đúng** (mask rỗng → invalid; mẫu 0 → null; không cắt mask; `sam3_iou_score` / `mask_iou` / `iou_between_runs`) — ghi vào README | Đã có (ghi rõ) | README §2.3 |
+| r2 §6 | GPT r2 | 6 điểm cần kiểm code (licence mọi đường, ánh xạ prompt, nhiều mask, ghép cặp, nhật ký, tái lập) | Licence: test + thử khô chặn (V0). Ghép cặp / nhiều mask: `Segmenter.segment` kiểm số mask = số prompt, chọn `iou_scores` cao nhất (test T8 / T9). Ánh xạ thật: S0. Fake tách `runs/…/fake/`. Tái lập: manifest | Đã có / S0 | — |
 
 ## 3. Kết luận + việc
 - **Pilot (2026-10-12):** 14 ý → nhận 4 · nhận một phần 1 · đồng ý 1 · đã có 1 · không nhận 6 (2 lý do sai, 3 nguồn không kiểm được / ngược chiều, 1 ngoài phạm vi) · 1 giới hạn (không thấy README đầy đủ).
@@ -140,6 +150,7 @@ Không chắc thì nói không chắc; không bịa nguồn; không đưa con s�
 ## 5. Lịch sử
 | Version | Date | Thay đổi |
 |---|---|---|
+| v1.1 | 2026-10-12 | Đối chiếu **GPT lượt 2** về README v0.2 (`gpt_r2.md`, Andy #235): 9 ý — nhận 7, đã có 2; EXP-003 → **v0.3** (bản trình duyệt) |
 | v1.0 | 2026-10-12 | Đối chiếu GPT (`LVL-CONS-020/gpt.md`, Andy #231): 13 ý, bắt lỗi cổng licence ở S0 / T4 / T5 (đã sửa `exp003.py`); gộp 3 nguồn → §3.1 E1–E10; DONE |
 | v0.4 | 2026-10-12 | Đối chiếu Grok (`LVL-CONS-020/grok.md`, 2 bản, Andy #230); đo V0 trần box của mask hoàn hảo (90,5 % ở IoU 0,3) cho Q4; chờ GPT |
 | v0.3 | 2026-10-12 | Đối chiếu Pilot lượt 2 (đọc đủ README, `LVL-CONS-020/pilot_r2.md`, Andy #229): 9 ý mới — nhận 3, đồng ý 1, không nhận 5 (gồm nới T5 trái FID-004) |

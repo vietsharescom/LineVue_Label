@@ -1,312 +1,262 @@
-Báo cáo thẩm định kỹ thuật LVL-EXP-003 v0.1 — SAM 3: Box/Point → Mask → OBB
-Ngày đánh giá: 12/10/2026 · Cơ sở: README LVL-EXP-003 v0.1, nội dung LVL-CONS-020 đã cung cấp và các quyết định thiết kế LVL được ghi nhận trước đó.
-1. Kết luận điều hành
-Sau khi có README đầy đủ hơn, tôi đánh giá kế hoạch EXP-003 có cấu trúc thực nghiệm hợp lý và có thể triển khai sau khi làm rõ một số điểm quan trọng. README đã giải quyết tốt nhiều vấn đề của một thử nghiệm kỹ thuật nghiêm túc: tách hai tầng đánh giá, khóa trước tiêu chí, không dùng TEST, không chọn ngưỡng theo gold, kiểm tra API thật trước khi chạy hàng loạt và tách việc đo GPU theo từng pha.
-Tuy nhiên, có một điểm cần phân biệt rõ: EXP-003 có thể đạt C0 về tính hợp lệ của phép đo nhưng điều đó không có nghĩa SAM 3 đạt chất lượng tốt hoặc sẵn sàng dùng trong sản phẩm. Theo README, EXP được tuyên bố ĐẠT khi C0 đạt; C1 và C2 là các chỉ báo chất lượng, còn quyết định “good enough?” thuộc E6 của Andy. Đây là cách tách cổng kỹ thuật khỏi quyết định sản phẩm hợp lý, nhưng báo cáo cuối phải thể hiện thật rõ ba kết luận độc lập:
-- Tính hợp lệ kỹ thuật: API, hợp đồng đầu vào/đầu ra, VRAM, tính tất định và nhật ký chạy có đáp ứng yêu cầu không?
-- Bằng chứng chất lượng: SAM 3 tạo mask/OBB tốt đến đâu trong từng điều kiện đã thử?
-- Quyết định sử dụng: Andy có chấp nhận chất lượng đó cho bước tiếp theo hay không?
-Không được suy ra kết luận thứ ba chỉ từ việc thử nghiệm đạt C0.
-Khuyến nghị tổng thể
-Giữ nguyên kiến trúc thử nghiệm hai tầng (a)/(b).
-Tầng (a) trả lời SAM 3 có khả năng tạo mask khi được cung cấp box chuyên gia hay không; tầng (b) trả lời pipeline thực tế với box từ Qwen có tạo ra kết quả tốt hơn hay kém hơn.
-
-
-Cần làm rõ trước khi chạy chính thức: Q1 về gold thiếu mask; Q4 về cách diễn giải “SAM 3 giúp hay hại”; cách tính khoảng tin cậy theo lỗi vật lý; và ý nghĩa của kiểm tra tất định T5a.
-
-
-Giữ nguyên các quyết định đã chốt: không mở TEST, không dùng gold để train hoặc điều chỉnh prompt/ngưỡng/hậu xử lý, không chạy Qwen và SAM 3 đồng thời trên GPU 6 GB, và không suy rộng kết quả Hydro sang khách hàng thật.
+Double-check LVL-EXP-003 v0.2 — thẩm định phương án tối ưu
+Kết luận sơ bộ: v0.2 đã cải thiện đáng kể so với v0.1. Các sửa đổi quan trọng nhất đều đúng hướng: cổng licence được đưa lên trước mọi lần nạp model, all tự dừng trước phần chạy nặng, chất lượng box được tách khỏi chất lượng mask, thiếu mask gold được xử lý rõ hơn, và quyết định sử dụng được tách khỏi kết quả kỹ thuật.
+Tôi sẽ kiểm tra thêm một tầng nữa: không chỉ xem các sửa đổi có hợp lý hay không, mà còn xem liệu phép đo có thực sự trả lời đúng câu hỏi của dự án, có nguy cơ tạo kết luận sai ở đâu, và có thể tiết kiệm thời gian GPU mà không làm giảm giá trị bằng chứng hay không.
+Phạm vi đánh giá là nội dung README v0.2 bạn vừa cung cấp, đối chiếu với các quyết định đã nêu trong LVL-CONS-020 và những nguyên tắc đánh giá mô hình liên quan. Tôi chưa có mã nguồn exp003.py, sam3_run.py, geometry.py hay score_mask trong lượt này, nên các nhận định về logic triển khai bên trong những hàm đó sẽ được đánh dấu là cần kiểm tra, không coi là lỗi đã xác nhận.
+1. Đánh giá tổng thể
+Đúng hướng — nên giữ nguyên
+Tách C0/C1/C2/E6; licence gate; hai lượt chạy; Q1 = A; Qwen 2B và 4B chốt trước; T5a không tự nới tiêu chí; không mở TEST.
 
 
 
-Một giới hạn quan trọng: README cho biết EXP chưa chạy và mục kết quả vẫn để trống. Vì vậy, báo cáo này thẩm định thiết kế và tính hợp lệ dự kiến của phương pháp, không phải kết quả thực nghiệm của SAM 3. Các điểm dưới đây được phân biệt giữa yêu cầu ghi trong README, nhận định kỹ thuật và đề xuất bổ sung.
-2. Đánh giá cấu trúc thử nghiệm và dữ liệu
-2.1. Hai tầng đánh giá là thiết kế đúng
-
-Tầng (a) — SAM 3 khi box đã đúng
-379 mask chuyên gia trên TRAIN v3 · ngoài gold
+Cần làm rõ trước khi chạy heavy
+Cách định nghĩa và tính “trần box của mask hoàn hảo”; phép so sánh tight_box với box; tính hợp lệ của bootstrap theo đơn vị; tính đầy đủ của nhãn âm tính; điều kiện kiểm góc OBB.
 
 
-Câu hỏi được trả lời: Nếu vị trí đối tượng đã được xác định tương đối tốt, SAM 3 có tạo được mask tốt hơn việc lấp đầy box không?
-Đây là thử nghiệm cô lập khâu segmentation. Dùng box chuyên gia độc lập với mask để tạo prompt là hợp lý vì không lấy chính mask mục tiêu để tạo box đầu vào. Tuy nhiên, box chuyên gia chuyển từ rotated box sang AABB vẫn có thể chứa nhiều nền.
-Cách diễn giải: Chất lượng SAM 3 có điều kiện theo loại box đầu vào đã thử, không phải trần tuyệt đối về khả năng segmentation của mô hình.
+
+Chưa thể kết luận đạt chất lượng
+README chưa có kết quả SAM 3 thật. Thử khô --fake chỉ xác minh một phần đường ống và kiểm soát luồng, không xác nhận hành vi API, VRAM, mask hay chất lượng thực tế.
 
 
-Tầng (b) — Pipeline thực tế với box Qwen
-289 khung gold v1 · Qwen3-VL-2B và 4B
+
+Nhận định của tôi: không cần thiết kế lại EXP-003. Nên giữ kiến trúc v0.2, xử lý một số điểm về định nghĩa và tính toán trước khi chạy heavy, sau đó thực hiện theo đúng hai lượt đã thiết kế.
+2. Những điểm quan trọng nhất cần double-check
+2.1. P0 — “Trần box của mask hoàn hảo” chưa được định nghĩa đủ chặt
+Trong C2, bạn ghi:
+Đọc kèm trần box của mask hoàn hảo từ (a): 90,5% ở IoU 0,3 và 71,5% ở IoU 0,5.
+
+Đây là điểm tôi muốn kiểm tra kỹ nhất trong v0.2.
+Nếu hai số 90,5% và 71,5% được tính bằng cách lấy mask chuyên gia ở TRAIN, chuyển thành box rồi so với box chuyên gia được vẽ độc lập, chúng đo được mức độ tương thích giữa box từ mask và box chuyên gia trong TRAIN. Chúng chưa phải là trần thực nghiệm đã được xác nhận trên gold của tầng (b).
+Tại sao quan trọng? Tầng (b) đánh giá trên 289 khung gold, nhưng mask gold chỉ có ở một số khung thuộc lượt quay 1. Hơn nữa, README đã ghi nhận box chuyên gia và mask chuyên gia được vẽ riêng, có thể khác nhau đáng kể. Vì thế, chênh lệch giữa hai kiểu hình học có thể thay đổi theo lớp, hình dạng lỗi và cách vẽ nhãn.
+Tôi đề xuất sửa tên và cách trình bày như sau:
+- Nếu 90,5% và 71,5% được tính từ TRAIN: gọi là “mốc tham chiếu hình học trên TRAIN”, không gọi là trần đã xác nhận cho gold.
+- Ghi rõ công thức, tập ảnh, lớp và ngưỡng IoU đã dùng để tính hai con số.
+- Nếu có thể tính từ mask gold trên cùng subset đánh giá tầng (b), báo cáo riêng dưới tên “trần box quan sát được trên mask-gold subset”. Nhưng với chỉ 1–4 đơn vị mỗi lớp, số này vẫn chỉ mang tính mô tả.
+- Nếu không thể tính trực tiếp trên gold, giữ mốc TRAIN như một tham chiếu, nhưng không dùng nó để khẳng định rằng SAM 3 đã đạt một tỷ lệ phần trăm cụ thể của chất lượng tối đa trên gold.
+Điểm này không đòi hỏi thay đổi pipeline. Chỉ cần bảo đảm tên chỉ số không nói quá điều dữ liệu chứng minh được.
+2.2. P0 — tight_box là phép thử oracle, không phải điều kiện vận hành
+Thêm tight_box là một cải tiến có giá trị. Nó giúp tách hai nguồn vấn đề:
+- Box chuyên gia có thể rộng hoặc lệch so với mask chuyên gia.
+- SAM 3 có thể không tạo mask tốt ngay cả khi vùng đầu vào đã ôm sát đối tượng.
+Tuy nhiên, vì tight_box được tạo trực tiếp từ mask mục tiêu, nó sử dụng thông tin hình học mà pipeline thực tế không có trước khi segmentation. Do đó:
+Điều kiện	Ý nghĩa hợp lệ
+box	SAM 3 với box chuyên gia được vẽ độc lập
+tight_box	Chẩn đoán SAM 3 khi hình học đầu vào đã được biết từ mask chuyên gia
+point	Chẩn đoán SAM 3 với điểm oracle nằm trong mask
+Box Qwen ở tầng (b)	Điều kiện gần với pipeline sử dụng thực tế hơn
+Tôi khuyến nghị giữ tight_box, nhưng bổ sung một câu rõ ràng trong mục giới hạn:
+tight_box là điều kiện oracle để chẩn đoán khả năng segmentation; không phải ước lượng hiệu quả của một bộ tạo box có thể triển khai trong pipeline.
+
+Đồng thời, không dùng kết quả tight_box để kết luận rằng SAM 3 sẽ đạt chất lượng tương tự khi nhận box từ Qwen.
+2.3. P0 — Kiểm tra góc OBB hiện chưa có tiêu chí PASS/FAIL đủ rõ
+README ghi:
+- 19 cặp box xoay và mask chuyên gia.
+- 4 cặp góc ổn định lệch 0,3–1,3°, trung vị 0,87°.
+- IoU OBB trung vị 0,34 do box xoay và mask được vẽ riêng.
+- C0 yêu cầu bước kiểm góc chạy xong.
+Tôi thấy có một điểm cần làm rõ: “chạy xong kiểm góc” khác với “đã xác nhận quy ước góc khớp”.
+Nếu chỉ 4 trong 19 cặp cho góc ổn định, cần ghi lý do 15 cặp còn lại không dùng được hoặc không ổn định. Nếu “4 cặp góc ổn định” chỉ là các trường hợp có thể so sánh đáng tin cậy, không nên suy rộng kết luận từ chúng sang toàn bộ 19 cặp.
+Ngoài ra, hai OBB có thể biểu diễn cùng một hình chữ nhật nhưng dùng góc khác nhau do quy ước đổi chiều rộng/chiều cao, góc modulo 90° hoặc 180°, hoặc hệ tọa độ ảnh có trục \(y\) hướng xuống. Vì vậy, so sánh góc cần chuẩn hóa quy ước trước.
+Phương án tốt hơn: tách kiểm tra quy ước và kiểm tra chất lượng hình học.
+1. Kiểm tra quy ước hình học: dùng các hình chữ nhật tổng hợp có góc đã biết, gồm hình ngang, dọc và một số góc nghiêng. Xác nhận geometry trả đúng góc, tâm, kích thước và quy ước chiều rộng/chiều cao.
+2. Đối chiếu với dữ liệu chuyên gia: dùng 19 cặp như một phân tích mô tả để xem OBB từ mask khác box xoay chuyên gia ra sao. Không xem IoU thấp ở đây là bằng chứng chắc chắn rằng geometry.py sai, vì hai loại nhãn được tạo độc lập.
+3. Định nghĩa tiêu chí: nếu kiểm tra tổng hợp đúng quy ước, ghi PASS cho phép kiểm tra quy ước; kết quả đối chiếu chuyên gia được báo riêng, không gộp vào cùng một kết luận.
+Điều này không có nghĩa phải thay đổi quy tắc OBB đã chốt. Nó chỉ giúp tránh một kết luận sai trong C0.
+2.4. P1 — Bootstrap theo lỗi vật lý đúng hướng, nhưng phải chốt đơn vị ước lượng
+v0.2 đã sửa đúng điểm quan trọng: so sánh các phương pháp trên cùng mask và bootstrap theo lỗi vật lý, thay vì coi tất cả các khung hoặc mask là các mẫu độc lập.
+Tuy nhiên, với dữ liệu có 7–37 lỗi vật lý mỗi lớp và số mask trên mỗi lỗi không đồng đều, cần chốt thêm một chi tiết: mỗi lỗi vật lý có trọng số bằng nhau hay mỗi mask có trọng số bằng nhau trong kết quả cuối?
+Hai cách trả lời hai câu hỏi khác nhau:
+- Trung bình theo mask: ước lượng chất lượng trung bình của một mask; lỗi có nhiều mask sẽ đóng góp nhiều hơn.
+- Trung bình theo lỗi vật lý: ước lượng chất lượng trung bình của một lỗi độc lập; mỗi lỗi đóng góp ngang nhau.
+Cả hai đều có thể hợp lệ, nhưng không được trộn lẫn. Tôi khuyến nghị:
+- Giữ IoU trung vị/trung bình theo mask như README đang dự kiến.
+- Ghi rõ cách tính trung bình theo mask hay theo lỗi vật lý.
+- Bootstrap lấy mẫu lại các lỗi vật lý, giữ nguyên toàn bộ các quan sát thuộc mỗi lỗi được lấy mẫu.
+- Nếu mục tiêu là đánh giá một lỗi vật lý điển hình, bổ sung số trung bình theo lỗi như một thống kê phụ, không nhất thiết thay thế chỉ số chính.
+Đối với C2, F1 ghép cặp theo đơn vị cũng phải giữ toàn bộ khung thuộc đơn vị được lấy mẫu. Không bootstrap từng khung độc lập khi chúng thuộc cùng một lỗi hoặc cùng một nhóm thu nhận.
+2.5. P1 — Q1 = A tốt, nhưng phải kiểm tra logic của bộ chấm
+Bạn đã bổ sung giả định rằng nhãn box Hydro đầy đủ theo khung, nên khung không có đối tượng của lớp đang xét được coi là âm tính hợp lệ. Đây là một giả định được README nêu rõ, không phải điều tôi cần tự thay thế bằng một giả định khác.
+Tôi khuyến nghị kiểm tra nó bằng một số assertion trong bộ chấm:
+- Nếu một khung có đối tượng của lớp nhưng thiếu mask gold, khung đó không được đưa vào mask/OBB scoring.
+- Nếu khung không có đối tượng của lớp, dự đoán mask/box của lớp đó vẫn được tính theo quy tắc false positive đã định, với điều kiện nhãn lớp đầy đủ.
+- Nếu khung có nhiều instance thuộc cùng lớp, chỉ cần một instance thiếu mask thì khung bị loại khỏi phần mask/OBB của lớp đó theo Q1 = A.
+- Không được dùng việc “không có mask” làm bằng chứng rằng “không có đối tượng”.
+- Phải xuất số khung được đưa vào và loại ra cho từng lớp.
+Nếu các điều kiện này đã được thực thi đúng trong score_mask, không cần sửa kiến trúc. Nhưng README hiện mô tả ý định chấm, chưa đủ để xác minh mã nguồn đã thực hiện chính xác.
+
+3. Kiểm tra quy trình chạy hai lượt — có tối ưu không?
+Tôi ủng hộ việc đổi từ một lệnh all chạy xuyên suốt sang hai lượt có điểm dừng. Với GPU 6 GB, đây là cải tiến về quản lý rủi ro và quyền kiểm soát chi phí tính toán.
+
+Lượt 1 — Kiểm tra và lập dự toán
+
+1. Kiểm tra licence trước mọi đường nạp SAM 3.
+2. Chạy S0 và ghi bảng hợp đồng API.
+3. Chạy T4 để đo VRAM, thời gian warm-up và inference.
+4. Chạy T5a theo đúng cấu hình dự kiến dùng thật.
+5. Kiểm tra quy ước góc OBB.
+6. Ghi kết quả, ước tính thời gian GPU cho heavy và dừng chờ Andy duyệt.
 
 
-Câu hỏi được trả lời: Khi box do Qwen cung cấp, bước SAM 3 có cải thiện mask hoặc kết quả hình học không, và nó có làm giảm chất lượng so với box VLM gốc không?
-Đây là đánh giá pipeline gần với sử dụng thực tế hơn. Nó kết hợp hai nguồn sai số: box từ VLM và quá trình chuyển box/điểm thành mask.
-Cách diễn giải: Kết quả phản ánh tổ hợp Qwen + SAM 3 + quy tắc hậu xử lý trên bộ dữ liệu này. Nó không tự chứng minh SAM 3 tốt hoặc xấu độc lập với chất lượng box.
+
+Lượt 2 — Chạy chất lượng
+
+1. Chạy tầng (a): 379 mask × ba điều kiện prompt.
+2. Chạy tầng (b): Qwen 2B và 4B → SAM 3 → chấm trên gold theo Q1.
+3. Ghi số liệu theo lớp, theo lỗi vật lý và các trường hợp không hợp lệ.
+4. Xuất báo cáo E5; không tự đưa ra quyết định E6 thay Andy.
 
 
-Điểm mạnh lớn nhất của thiết kế là không trộn lẫn hai câu hỏi này. Nếu tầng (a) tốt nhưng tầng (b) kém, hướng điều tra ưu tiên là chất lượng box VLM, quy tắc chuyển tọa độ và các trường hợp box không bao phủ đối tượng. Nếu tầng (a) đã kém, cần kiểm tra prompt, hành vi API và đặc tính đối tượng trước khi quy trách nhiệm cho Qwen.
-Tuy nhiên, có một giới hạn đã được README ghi nhận: tầng (a) và (b) dùng các tập ảnh khác nhau. Vì vậy, không được lấy chênh lệch số đo giữa hai tầng làm một phép so sánh trực tiếp. Chỉ được so sánh hai phương pháp trên cùng ảnh, cùng instance và cùng quy tắc chấm.
-2.2. Dữ liệu theo lớp và mức độ chắc chắn
-Lớp	Mask TRAIN dùng ở tầng (a)	Số lỗi vật lý ở tầng (a)	Đơn vị có mask gold ở tầng (b)
-bent	30	7	1
-broken	60	15	2
-crushed	60	16	3
-deposit	60	25	4
-long scratch	60	15	2
-spaced strand	60	37	4
-welded strand	49	9	1
-Các con số này dẫn đến ba hệ quả:
-1. Tầng (a) là nguồn bằng chứng chính về mask, nhưng số lỗi vật lý vẫn thấp ở một số lớp. Nhiều mask hoặc nhiều khung của cùng một lỗi không tương đương với nhiều lỗi vật lý độc lập.
-2. Tầng (b) không đủ để xếp hạng ổn định chất lượng mask giữa các lớp. Với chỉ 1–4 đơn vị có mask gold, số đo theo lớp phải được xem là mô tả trường hợp đã quan sát, không phải ước lượng đáng tin cậy cho mọi lỗi tương lai.
-3. Các lớp có số lượng khác nhau đáng kể. Không nên chỉ đưa một điểm trung bình gộp toàn bộ dữ liệu mà không trình bày kết quả riêng từng lớp.
-README đã chủ động ghi rõ giới hạn này; tôi khuyến nghị giữ nguyên. Không nên bổ sung một ngưỡng chất lượng tổng hợp để biến các dữ liệu ít thành kết luận chắc chắn hơn mức bằng chứng cho phép.
-2.3. Vấn đề split và gold đã từng được dùng
-README cho biết các khung dev20 đã từng được sử dụng để kiểm tra thang tọa độ Qwen trong EXP-002 B4; tầng (a) nằm trên TRAIN ngoài gold; tầng (b) sử dụng 289 khung gold đã được dùng để chấm box EXP-002.
-Điều này không tự động làm vô hiệu phép thử. Tuy nhiên, cần giữ rõ ranh giới:
-- dev20 có thể dùng để kiểm tra API, kích thước ảnh, tọa độ và VRAM; không nên dùng kết quả ở đó để tuyên bố chất lượng tổng quát.
-- Dùng đầu ra Qwen đã cố định của EXP-002 làm prompt cho SAM 3 là hợp lý để đánh giá tác động của bước segmentation lên các box ấy.
-- Chạy cả 2B và 4B theo kế hoạch đã khóa trước giúp tránh việc chọn một model sau khi xem kết quả rồi trình bày điểm của model thắng như thể đó là phép đánh giá độc lập.
-- Sau khi xem gold, không điều chỉnh prompt, threshold, hậu xử lý hay quy tắc chấm rồi tiếp tục gọi cùng tập gold là bằng chứng độc lập. Nếu có thay đổi dựa trên kết quả, phải ghi nhận đó là một vòng phát triển thích nghi.
-Đây là điểm cần thực hiện nghiêm túc trong vận hành, không chỉ ghi trong README.
-3. Thẩm định từng câu hỏi Q1–Q2 trong README
-Q1 — Gold có box nhưng thiếu mask: nên chọn A, B hay C?
-Khuyến nghị: chọn A làm phương án chính, nhưng phải bổ sung điều kiện về tính đầy đủ của nhãn.
-Phương án A chỉ chấm mask/OBB trên những khung mà mọi instance gold thuộc lớp đang đánh giá đều có mask. Đây là cách đơn giản và dễ kiểm toán hơn phương án B, đồng thời vẫn giữ được đánh giá mask/OBB ở tầng (b), thay vì bỏ hoàn toàn như phương án C.
-Điều kiện quan trọng là phải phân biệt:
-- Instance đã được xác nhận có mask gold: có thể chấm IoU mask và OBB theo quy tắc đã định.
-- Instance có box gold nhưng không có mask: không thể giả định box đó chính là mask hoặc dùng nó để tính IoU mask.
-- Khung không có đối tượng của lớp đang chấm: chỉ được tính là âm tính hợp lệ nếu nhãn của lớp đó được xác nhận đầy đủ trên khung.
-- Khung có đối tượng nhưng mask bị thiếu: không được coi như khung âm tính và đếm dự đoán tương ứng là false positive chỉ vì thiếu nhãn mask.
-Tôi không khuyến nghị phương án B làm phương án chính ở phiên bản này. Ignore region có thể hữu ích nếu nhãn không đầy đủ, nhưng cần định nghĩa chính xác cách xử lý dự đoán giao với vùng bỏ qua, dự đoán chỉ giao một phần, và cách tính precision/recall. Đó là thay đổi đáng kể đối với bộ chấm, không nên thêm vội trong một EXP đang kiểm tra hành vi API.
-Phương án C chỉ nên là phương án dự phòng nếu dữ liệu mask gold không đủ để tạo được tập con đánh giá hợp lệ. Nó không trả lời được câu hỏi mask thực tế của tầng (b).
-Điều cần thêm vào README:
-1. Quy tắc xác định một khung đủ điều kiện chấm mask cho từng lớp.
-2. Số khung và số đơn vị vật lý được đưa vào, bị loại ra theo từng lớp và lý do.
-3. Xác nhận nhãn trên các khung âm tính có đầy đủ đối với lớp đang đánh giá hay không.
-4. Báo cáo rõ kết quả tầng (b) là kết quả trên mask-evaluable subset, không đại diện cho toàn bộ 289 khung.
-5. Phần “giúp hay hại” vẫn có thể tính trên toàn bộ 289 khung nếu mục tiêu so sánh là box và nhãn box đầy đủ.
-Q2 — Có nên chạy cả Qwen 2B và 4B ở tầng (b)?
-Có. Giữ nguyên quyết định chạy cả hai.
-Lý do: kế hoạch đã chốt trước cả hai model, nên kết quả sẽ cho biết SAM 3 phản ứng thế nào với hai bộ box khác nhau mà không cần lựa chọn model dựa trên kết quả gold.
-Tuy nhiên, cần trình bày đúng phạm vi kết luận. Đây là so sánh trên tập gold đã sử dụng trong EXP-002, không phải kiểm chứng độc lập trên một tập test chưa mở. Nếu một model cho kết quả tốt hơn, có thể báo cáo quan sát đó, nhưng không nên dựa vào chính so sánh này để chọn model rồi tuyên bố kết quả lựa chọn đã được xác nhận độc lập.
-4. Thẩm định các vấn đề kỹ thuật cần bổ sung hoặc làm rõ
-README chỉ nêu Q1 và Q2 trong mục Andy cần quyết. Những vấn đề dưới đây là các điểm tôi khuyến nghị bổ sung vào bản kế hoạch trước khi chạy chính thức, không phải các quyết định đã được Andy phê duyệt.
-Q3 — Mốc “mask = lấp đầy box” có hợp lý không?
-Có. Giữ làm baseline hình học đơn giản, nhưng không gọi nó là một phương án segmentation cạnh tranh với SAM 3.
-Baseline này trả lời một câu hỏi hữu ích: nếu không chạy segmentation mà chỉ tô kín box, mask IoU sẽ đạt bao nhiêu? Đây là đối chứng đơn giản, dễ tái lập và giúp xác định SAM 3 có thêm giá trị hình học hay không.
-Tuy nhiên, README đã nói đúng rằng đây chỉ là mốc dưới thô. Một mask lấp đầy box có thể đạt kết quả tương đối tốt với lỗi dạng khối, nhưng sẽ kém với vết xước dài, dây mảnh hoặc đối tượng có hình dạng phức tạp. Do đó, không nên lấy baseline này làm tiêu chuẩn chất lượng sản phẩm.
-Cách tính chênh lệch nên giữ như sau:
-\[
-\Delta_i = IoU_{\mathrm{SAM3},i} - IoU_{\mathrm{fillbox},i}
-\]
+3.1. Một cải tiến nhỏ nên bổ sung: kiểm tra điều kiện trước khi cho phép chạy heavy
+Lượt 2 nên kiểm tra một manifest kết quả từ lượt 1, thay vì chỉ dựa vào việc người chạy đã đọc báo cáo.
+Manifest tối thiểu nên có:
+- license_gate = PASS.
+- Trạng thái S0 và đường dẫn bảng hợp đồng API.
+- Trạng thái T4, peak VRAM và thời gian ước tính.
+- Trạng thái T5a: PASS, FAIL hoặc BLOCKED.
+- Kết quả kiểm tra quy ước OBB.
+- Hash hoặc mã nhận diện cấu hình, phiên bản code và trọng số.
+- Xác nhận đã được Andy cho phép chạy phần nặng.
+Điểm này đặc biệt hữu ích nếu sau này có sửa code giữa hai lượt. Không nên cho phép heavy chạy với cấu hình khác cấu hình đã được dùng để ước tính thời gian hoặc kiểm tra VRAM mà không ghi rõ.
+3.2. Nếu T5a FAIL thì có được chạy heavy không?
+README đã nói Andy chọn bước tiếp theo sau khi T5a FAIL. Tôi khuyến nghị giữ nguyên quy tắc đó.
+Không nhất thiết phải mặc định hủy mọi thử nghiệm chất lượng khi T5a FAIL. Tuy nhiên, không nên tự động chạy heavy: phải dừng và để Andy quyết định có tiếp tục để thu thập số liệu mô tả hay không. Nếu tiếp tục, báo cáo phải nêu rõ rủi ro tái lập và không trình bày các lần chạy như một kết quả tất định đã xác nhận.
+Nếu T5a BLOCKED do lỗi môi trường, ưu tiên sửa môi trường trước khi tốn GPU cho hàng trăm prompt.
+3.3. Ước tính thời gian GPU: cần ghi cả thời gian và số lượt thực tế
+README yêu cầu điền ước tính giờ GPU trước khi chạy heavy, đây là quyết định tốt. Nhưng không nên chỉ nhân số ảnh với thời gian của một ảnh nếu warm-up, xử lý nhiều mask, giải mã mask hoặc ghi kết quả tạo thêm chi phí.
+Tôi đề xuất báo cáo:
+- Thời gian warm-up.
+- Thời gian trung bình và khoảng dao động trên 20 khung.
+- Số prompt dự kiến thực sự được xử lý ở tầng (a) và (b), sau khi loại các trường hợp không hợp lệ.
+- Thời gian riêng cho Qwen 2B, Qwen 4B và SAM 3.
+- Tổng giờ GPU dự kiến, kèm dự phòng được ghi rõ là ước tính.
+- Tổng thời gian thực tế sau khi hoàn thành.
+Không thể đưa ra một con số giờ GPU đáng tin cậy từ README hiện tại vì chưa có số đo T4 thật.
+4. Double-check các định nghĩa metric
+4.1. fill_ratio và outside_ratio
+v0.2 đã định nghĩa rõ hai chỉ số này. Đó là một cải tiến tốt vì giúp đọc hành vi mask ngoài IoU.
+Tôi đề nghị bổ sung cách xử lý các trường hợp biên:
+Trường hợp	Quy tắc nên dùng
+Mask rỗng	Không tính outside_ratio bằng 0; ghi N/A hoặc trạng thái riêng vì mẫu số bằng 0
+Box không hợp lệ	Ghi prompt invalid cùng lý do; không tính tỷ lệ dựa trên diện tích box bằng 0
+Box vượt ngoài ảnh	Ghi rõ box trước và sau clipping; dùng cùng quy ước diện tích trong toàn bộ lần chạy
+Mask chạm cạnh box	Ghi touches_edge, không tự động coi đó là lỗi
+Mask vượt ngoài box	Cho phép ghi nhận outside_ratio; không tự cắt mask để làm đẹp metric
+Điểm cuối cùng quan trọng: nếu cắt mask theo box prompt sau khi inference thì sẽ thay đổi kết quả segmentation. Chỉ thực hiện nếu đó là một bước hậu xử lý đã được FID quy định từ trước; không tự thêm để cải thiện số đo.
+4.2. iou_scores không phải IoU thực tế
+README đã sửa đúng khi nói iou_scores là điểm do model tự đánh giá. Nên tiếp tục bảo đảm hai loại số liệu được đặt tên khác nhau trong JSON và báo cáo:
+- predicted_iou_score: điểm do model trả về.
+- mask_iou_vs_ground_truth: IoU thực tế tính với mask chuyên gia.
+- mask_iou_between_runs: IoU dùng kiểm tra T5a giữa hai lần chạy.
+Không nên đặt tên chung là iou cho cả ba, vì dễ dẫn đến việc dùng nhầm điểm mô hình làm bằng chứng chất lượng.
+4.3. Mask và box phải được chấm riêng
+Đây là điểm v0.2 đã xử lý tốt. Các tài liệu đánh giá segmentation và detection thường phân biệt IoU của mask với IoU của box; hai chỉ số trả lời hai câu hỏi khác nhau. 
 
-Tính chênh lệch trên cùng instance, sau đó bootstrap theo lỗi vật lý. Không nên lấy trung bình IoU SAM 3 trừ trung bình IoU baseline từ hai tập khác nhau.
-Báo cáo nên có:
-- IoU trung vị và trung bình của SAM 3.
-- IoU trung vị và trung bình của fill-box baseline.
-- Chênh lệch ghép cặp \(\Delta\) và KTC 95%.
-- Số lỗi vật lý độc lập, số mask và số instance trong từng lớp.
-Với số lỗi vật lý chỉ từ 7 đến 37 tùy lớp, khoảng tin cậy có thể rộng và không ổn định. Cần trình bày độ bất định thay vì chỉ xếp hạng các lớp theo điểm trung bình.
-Có thể nghiên cứu SAM 2.1 làm đối chứng ở một EXP sau, nhưng tôi không khuyến nghị thêm vào EXP-003 hiện tại. Việc đó sẽ làm tăng khối lượng chạy và thêm biến số khi mục tiêu trước mắt là xác minh SAM 3 trên RTX 2060 6 GB.
-Q4 — “SAM 3 giúp hay hại” khi so box từ mask với box VLM gốc
-Đây là điểm tôi đánh giá cần làm rõ nhất sau Q1.
-README định nghĩa:
-\[
-\Delta F1 =
-F1_{\mathrm{box\ từ\ mask}} -
-F1_{\mathrm{box\ VLM}}
-\]
+ai.meta.com
++1
 
-Công thức có thể dùng để trả lời một câu hỏi hẹp: thay đổi từ box VLM sang box được suy ra từ mask có cải thiện chỉ số box hay không? Nhưng nó không trực tiếp đo chất lượng mask.
-Lý do: gold box được chuyển từ expert rotated box sang AABB. Trong khi đó, box suy ra từ mask có thể ôm sát hình dạng đối tượng hơn, nhưng không nhất thiết trùng với AABB của expert box. Một mask tốt vẫn có thể tạo box không khớp hoàn toàn với nhãn box đang dùng.
-Tôi đề xuất giữ phép so sánh F1 trong README vì nó phản ánh một phần tính hữu ích của pipeline hiện tại, nhưng sửa cách diễn giải:
-- Box metric: đo khả năng tương thích với nhãn box hiện có.
-- Mask metric: đo chất lượng phân đoạn trên subset có mask gold đầy đủ.
-- OBB metric: đo chất lượng hình học theo quy tắc OBB đã chốt.
-Không nên lấy \(\Delta F1\) box làm bằng chứng duy nhất rằng SAM 3 cải thiện hoặc làm giảm chất lượng mask.
-Với tầng (b), nên báo cáo chênh lệch box F1 ở các ngưỡng IoU 0.3, 0.5 và 0.7 đã định trước, dùng cùng khung và cùng quy tắc ghép cặp. Nếu thực hiện bootstrap, cần lấy mẫu lại theo lỗi vật lý hoặc đơn vị độc lập, không coi mọi khung video là mẫu độc lập.
-Q5 — T5a có nên bắt buộc mask trùng từng pixel 100%?
-Giữ tiêu chí 100% như một phép kiểm tra nghiêm ngặt, nhưng không được mặc định rằng SAM 3 chắc chắn đạt.
-README yêu cầu nạp model hai lần riêng biệt, chạy cùng đầu vào trên 20 khung dev và ghi số pixel khác nhau. Đây là một bài kiểm tra tái lập tốt. Tuy nhiên, kết quả phụ thuộc vào toàn bộ môi trường phần mềm và phần cứng, không chỉ trọng số mô hình.
-Tài liệu PyTorch nêu rõ torch.use_deterministic_algorithms(True) sẽ chọn thuật toán tất định khi có thể; nếu không có thuật toán tất định phù hợp, một số thao tác sẽ phát sinh lỗi. Tùy chọn này cũng không tự đảm bảo mọi ứng dụng đều tái lập hoàn toàn. 
+
+
+Tôi khuyến nghị duy trì ba nhóm kết quả độc lập:
+1. Mask: mask IoU, P/R/F1 khi dữ liệu đủ điều kiện chấm.
+2. Box: F1 của box từ mask so với box VLM gốc, theo các ngưỡng đã khóa.
+3. OBB: IoU, góc, tâm và kích thước; giải thích giới hạn do khác biệt giữa mask và box chuyên gia.
+Không cộng hoặc gộp ba nhóm thành một điểm “SAM score” duy nhất. Với dữ liệu ít, điểm tổng hợp dễ che giấu một lớp mà SAM 3 làm rất kém.
+
+5. Rà soát cổng C0, C1, C2 và E6
+Cách chia ba kết luận trong v0.2 là đúng. Tôi đề xuất làm rõ thêm cách xử lý các trạng thái chưa đủ dữ liệu để tránh báo cáo “ĐẠT” quá rộng.
+Thành phần	Câu hỏi	Kết quả nên cho phép
+C0 — Kỹ thuật	API, licence, VRAM, T5a, OBB và log có đạt điều kiện?	ĐẠT / KHÔNG ĐẠT; T5a ghi trạng thái riêng
+C1 — Tầng (a)	SAM 3 làm gì khi box đúng hoặc sát mask?	Chỉ báo theo lớp, có bất định
+C2 — Tầng (b)	Qwen → SAM 3 hoạt động thế nào trên gold?	Box metric trên toàn bộ tập đủ nhãn box; mask/OBB chỉ trên subset hợp lệ
+E6 — Quyết định sử dụng	Có đủ tốt để dùng cho từng lớp không?	Andy quyết định riêng theo lớp
+Tôi không khuyến nghị đổi quy tắc EXP ĐẠT = C0 đạt, vì đó là định nghĩa đã chốt. Thay vào đó, cần ghi rõ trong báo cáo cuối:
+EXP-003 ĐẠT theo C0 chỉ xác nhận tính hợp lệ kỹ thuật của phép thử. Kết quả C1/C2 được báo cáo độc lập; không tự động suy ra quyết định dùng SAM 3.
+
+Nếu C1/C2 thiếu dữ liệu, hãy ghi “chỉ báo mô tả” hoặc “chưa đủ bằng chứng” thay vì biến trạng thái đó thành đạt hoặc không đạt chất lượng.
+5.1. T5a: không bật deterministic riêng là đúng mục tiêu, nhưng cần ghi chính xác
+README v0.2 ghi T5a phải dùng đúng cấu hình lượt thật, không bật chế độ tất định riêng cho T5. Tôi đồng ý nếu câu hỏi là liệu cấu hình inference thực tế có cho kết quả lặp lại 100% hay không.
+Tuy nhiên, nên lưu rõ cấu hình deterministic hiện có ở thời điểm chạy. Nếu ứng dụng vốn đã bật các tùy chọn deterministic thì không cần tắt chúng chỉ để T5a “tự nhiên” hơn. Nếu chưa bật, không nên bật riêng cho T5a rồi tuyên bố cấu hình vận hành mặc định tất định.
+PyTorch lưu ý rằng các thuật toán deterministic có thể chậm hơn và tính tái lập không được đảm bảo xuyên phiên bản hoặc nền tảng. 
 
 PyTorch 2.14 documentation
 +1
 
 
 
-Tôi đề xuất T5a thực hiện theo trình tự:
-1. Chạy hai lượt độc lập, mỗi lượt nạp model riêng, cùng ảnh, prompt, kích thước, dtype, cấu hình và quy tắc hậu xử lý.
-2. Cố định seed và bật chế độ deterministic của PyTorch nếu tương thích với pipeline.
-3. Ghi phiên bản PyTorch, Transformers, CUDA, driver, GPU, dtype, cấu hình inference và trạng thái các tùy chọn deterministic.
-4. So sánh mask nhị phân sau khi áp dụng cùng threshold, không chỉ so sánh iou_scores.
-5. Nếu không trùng, ghi số pixel khác, IoU giữa hai mask, tỷ lệ pixel khác trên ảnh, và nếu có thể, sai khác ở biên mask.
-Kết quả T5a cần được phân loại rõ:
-- PASS: hai lượt tạo mask trùng hoàn toàn.
-- FAIL: hai lượt khác mask và đã xác nhận khác biệt thực sự.
-- BLOCKED: chưa thể kết luận vì lỗi môi trường hoặc hành vi API chưa được giải quyết.
-Không được tự nới từ 100% xuống một tỷ lệ thấp hơn sau khi thấy kết quả. Nếu không đạt, báo cáo đúng thực tế và đề xuất quyết định tiếp theo.
-Q6 — Một điểm tham chiếu có đủ cho vết xước dài hoặc dây mảnh không?
-Trong tầng (a), điểm lấy từ geometry.reference_point được xây dựng từ thông tin tham chiếu của đối tượng. Nếu điểm được xác định từ mask chuyên gia, đó là một oracle point: điểm có lợi thế vì được biết hình dạng mục tiêu.
-Điểm này vẫn hữu ích để trả lời câu hỏi: SAM 3 có phản ứng ra sao khi được cung cấp một điểm nằm trong đối tượng? Nhưng không nên coi đó là điểm mà Qwen sẽ cung cấp trong sử dụng thực tế.
-Với các lớp như long scratch và spaced strand, một điểm đơn có thể không đủ để phân biệt đối tượng với cấu trúc lân cận. Đây là rủi ro cần quan sát trong kết quả, không phải lý do để tự thay đổi prompt sau khi xem điểm số.
-Khuyến nghị:
-- Giữ so sánh box và point như kế hoạch.
-- Ghi rõ điểm ở tầng (a) là điểm tham chiếu oracle.
-- So sánh box và point trên cùng các instance, cùng ảnh, cùng điều kiện chấm.
-- Báo cáo riêng từng lớp, nhất là các lớp mảnh và dài.
-- Không kết luận “point kém box trong thực tế” chỉ từ so sánh với oracle point.
-Nếu Qwen chưa có đầu ra point thực tế, không cần bổ sung một chiến lược sinh point mới vào EXP-003. Đó nên là một thử nghiệm riêng khi có nhu cầu.
-Q7 — OBB lấy từ toàn bộ mask có thể sai về ý nghĩa hình học không?
-Có thể, đặc biệt với mask gồm nhiều thành phần rời nhau.
-Theo quy ước đã chốt, OBB được suy ra từ toàn bộ pixel foreground bằng cùng hàm min-area rectangle cho cả mask dự đoán và mask gold. Cách này có ưu điểm là nhất quán, dễ tái lập và không tạo ra hai quy tắc khác nhau cho prediction và ground truth.
-Nhưng nếu mask có nhiều mảnh rời nhau, OBB có thể bao trùm cả khoảng trống giữa các mảnh. Với lỗi dài và mảnh, chỉ một vài pixel ngoài biên cũng có thể làm thay đổi góc hoặc kích thước OBB đáng kể.
-Khuyến nghị:
-1. Giữ quy tắc OBB đã chốt; không đổi cách tính chỉ để làm kết quả tốt hơn.
-2. Ghi số thành phần liên thông của mask và cảnh báo khi OBB bao trùm nhiều mảnh rời nhau.
-3. Báo cáo IoU OBB, góc và tâm cùng với mask IoU, không dùng OBB như chỉ số thay thế hoàn toàn cho mask.
-4. Có thể dùng expert rotated box để kiểm tra quy ước góc, thứ tự tọa độ và cách chuẩn hóa hình học.
-5. Không thay mask-derived gold OBB bằng expert OBB trong cùng chỉ số mà không định nghĩa rõ đó là một phép đánh giá khác.
-Đặc biệt, nếu hệ thống dùng OBB trong bước xuất nhãn, cần xác minh quy ước góc, chiều rộng/chiều cao và hệ tọa độ trước khi diễn giải sai số OBB như lỗi segmentation.
+T5a vẫn nên giữ tiêu chí mask nhị phân trùng 100%. Đây là một tiêu chí chặt và dễ kiểm tra. Nếu thất bại, các số pixel khác, IoU giữa hai lần chạy và sai khác biên là dữ liệu chẩn đoán, không phải lý do tự hạ tiêu chí.
+6. Những kiểm tra trong mã nguồn tôi sẽ yêu cầu trước khi ký duyệt
+README v0.2 mô tả thiết kế tốt hơn, nhưng có một số lỗi chỉ có thể phát hiện bằng cách xem mã. Tôi không khẳng định các lỗi này đang tồn tại; đây là các điểm cần xác minh trong exp003.py, sam3_run.py, geometry.py và bộ chấm FID-005.
 
-5. Đánh giá S0, T4 và tiêu chí C0
-S0 — API spike
-S0 là bước đúng và nên chạy trước tất cả các thử nghiệm chất lượng. README yêu cầu thử một box, nhiều box, box không hợp lệ, point, nhiều point và ảnh giảm kích thước; đồng thời ghi cấu trúc đầu ra, số mask, iou_scores, thời gian, VRAM và phiên bản thư viện.
-Điểm tôi khuyến nghị bổ sung là một bảng hợp đồng API rõ ràng cho từng tình huống:
-Trường hợp	Điều cần xác nhận
-Một box	Hình dạng và số lượng đầu ra có đúng với FID-004 không?
-Ba box	Kết quả có ánh xạ đúng về từng prompt không?
-Box diện tích 0	API từ chối, bỏ qua hay trả đầu ra?
-Box ngoài ảnh	Hành vi thực tế và thông báo lỗi là gì?
-Box 2 px	Có hợp lệ về mặt API và tạo ra đầu ra nào?
-Một điểm	Định dạng tọa độ và số mask trả về?
-Nhiều điểm	Có phân biệt positive/negative point không, và ánh xạ đầu ra ra sao?
-Ảnh nửa kích thước	Kích thước đầu vào, tọa độ prompt và mask đầu ra có nhất quán không?
-Không nên tự viết logic bù để ép API trả kết quả theo giả định của FID. Nếu hành vi thật khác hợp đồng thiết kế, dừng và sửa hợp đồng như README đã quy định.
-iou_scores cũng cần được hiểu là điểm chất lượng do mô hình trả về, không mặc nhiên là IoU thực tế với mask chuyên gia. Chỉ số chất lượng thực tế vẫn phải được tính bằng đối chiếu mask dự đoán với ground truth.
-T4 — VRAM trên RTX 2060 6 GB
-Nguyên tắc chạy Qwen rồi giải phóng trước khi nạp SAM 3 là phù hợp với giới hạn GPU của dự án. Tuy nhiên, ngưỡng 5,5 GB và 0 OOM là điều kiện thử nghiệm, không phải điều đã được chứng minh trước.
-Tôi đề xuất ghi ít nhất:
-- VRAM nền trước mỗi pha.
-- VRAM peak trong warm-up và inference.
-- VRAM đã cấp phát và VRAM được PyTorch giữ lại, nếu có thể lấy từ allocator.
-- Mức VRAM hệ thống/GPU quan sát được bằng công cụ ngoài PyTorch.
-- Thời gian warm-up, thời gian một ảnh và thời gian trung bình trên 20 khung.
-- Kết quả giải phóng model, bộ nhớ GPU và trạng thái trước khi chuyển pha.
-Lưu ý: VRAM hiển thị từ PyTorch không nhất thiết bằng toàn bộ VRAM mà hệ thống GPU đang sử dụng. Cần chọn cách đo rõ ràng và không trộn các loại số đo trong cùng một cột.
-Nếu Qwen hoặc SAM 3 vượt 5,5 GB, hoặc có OOM, hãy ghi nhận đúng tiêu chí C0 là không đạt. Không nên tự giảm kích thước ảnh hoặc đổi dtype sau khi thấy kết quả rồi ghi chung vào cùng lần chạy. Nếu cần thử cấu hình khác, tạo một lần chạy được ghi rõ cấu hình riêng.
-C0 — “ĐẠT” chỉ có nghĩa phép đo hợp lệ
-Đây là một điểm trong README tôi ủng hộ. C0 yêu cầu cổng licence, API, VRAM, ghi nhận T5a và mỗi prompt có một dòng valid hoặc invalid kèm lý do.
-Nhưng nên trình bày ở phần kết luận theo dạng:
-Cổng	Kết luận được phép đưa ra
-C0	Hạ tầng và phép đo có đáp ứng các điều kiện đã chốt không?
-C1	SAM 3 có tạo mask/OBB hữu ích trong điều kiện box chuyên gia không?
-C2	Pipeline Qwen → SAM 3 hoạt động ra sao trên gold có điều kiện đánh giá hợp lệ?
-E6	Andy có chấp nhận chất lượng để chuyển sang bước tiếp theo không?
-C1 và C2 có thể cho kết quả tốt hoặc xấu mà không thay đổi định nghĩa của C0. Một EXP đạt C0 nhưng C1/C2 yếu vẫn là một thử nghiệm kỹ thuật hợp lệ, chỉ là chưa chứng minh được chất lượng mong muốn.
-6. Các điểm cần chốt về báo cáo số liệu
-Tôi đề xuất bổ sung các quy ước sau để tránh kết quả đẹp nhưng dễ hiểu sai.
-6.1. Bootstrap và khoảng tin cậy
-- Bootstrap theo lỗi vật lý/đơn vị độc lập, không bootstrap từng khung như các quan sát độc lập nếu nhiều khung thuộc cùng lỗi.
-- Với so sánh SAM 3 và fill-box, lấy mẫu lại cùng đơn vị cho cả hai phương pháp rồi tính chênh lệch.
-- Với “SAM giúp hay hại”, dùng bootstrap ghép cặp theo đơn vị trên cùng các khung.
-- Ghi số đơn vị vật lý thực sự tham gia bootstrap và cách xử lý đơn vị có nhiều mask.
-- Với lớp chỉ có một vài đơn vị, hiển thị kết quả từng đơn vị hoặc chỉ số mô tả; không đưa ra kết luận tổng quát chỉ vì KTC 95% được tính ra.
-6.2. Quy tắc ghép cặp và ngưỡng IoU
-README nêu Hungarian matching, IoU 0.3 và báo cáo thêm 0.5/0.7. Điều này phù hợp với mục tiêu đo chất lượng detection/segmentation ở nhiều mức khắt khe khác nhau.
-Cần bảo đảm các lần chấm dùng cùng quy tắc ghép cặp và cùng ngưỡng khi so sánh các phương pháp. COCO API cũng tách loại đánh giá box và segmentation, và hỗ trợ cấu hình các ngưỡng IoU; điều đó củng cố nguyên tắc không trộn box metric và mask metric thành cùng một kết luận. 
-
-GitHub
-+1
+1. Licence gate phải bao phủ mọi đường nạp
+Không chỉ lệnh all mà cả heavy, gọi trực tiếp hàm chạy SAM 3, kiểm thử API và các đường chạy phụ đều phải bị chặn khi licence chưa hợp lệ. Thử khô nên chứng minh được việc chặn này mà không nạp trọng số.
 
 
 
-Ngoài ra, nên ghi rõ:
-- Quy tắc xử lý dự đoán không có đối tượng ghép cặp.
-- Quy tắc xử lý nhiều dự đoán trùng cùng một ground truth.
-- Cách tính end-to-end IoU khi bỏ sót ground truth.
-- Cách xử lý lớp không có ground truth hợp lệ trong một tập con.
-Đây là các chi tiết triển khai bộ chấm, không phải đề nghị thay đổi kiến trúc FID-005.
-6.3. fill_ratio và outside_ratio
-README yêu cầu ghi hai chỉ số này nhưng phần nội dung được cung cấp chưa định nghĩa công thức. Cần ghi công thức cụ thể trước khi chạy, chẳng hạn:
-- fill_ratio: tỷ lệ diện tích mask trên diện tích box prompt.
-- outside_ratio: tỷ lệ pixel mask nằm ngoài box prompt trên tổng pixel mask.
-Đây là đề xuất định nghĩa, không phải khẳng định README hiện đã dùng các công thức đó. Nếu ý nghĩa dự kiến khác, cần giữ định nghĩa chính thức của dự án và ghi vào README.
-Các chỉ số này có thể giúp phát hiện mask phủ gần hết box, mask tràn khỏi box hoặc hành vi bất thường. Nhưng chúng không thay thế IoU với ground truth.
 
-7. Kiểm soát licence và phạm vi dữ liệu
-README ghi rõ phải qua model_licences.sam3 trước khi chạy và trọng số tại D:\Auto_Label\models\sam3 chỉ được đọc, không tải lại. Đây là một cổng bắt buộc, không phải một thủ tục nên hoàn thiện sau.
-Không nên chạy S0 bằng SAM 3 thật, kể cả chỉ một ảnh, trước khi cổng licence xác nhận được phép sử dụng cho dự án và mục đích thử nghiệm này. Việc đã dùng model trong dự án khác không tự động cấp quyền sử dụng trong LVL hoặc trên dữ liệu khách hàng. 
-Trang chính thức của Meta mô tả SAM 3 có thể dùng prompt hình ảnh như box và các loại prompt khác để phân đoạn đối tượng; tuy nhiên, mô tả năng lực kỹ thuật không thay thế việc kiểm tra điều khoản licence áp dụng cho bản trọng số cụ thể mà dự án đang sử dụng. 
-
-ai.meta.com
+2. Tọa độ và ánh xạ prompt
+Với 3 box, xác nhận mỗi mask được ánh xạ đúng box tương ứng; với ảnh nửa kích thước, xác nhận tọa độ prompt, kích thước ảnh và mask được chuyển đổi nhất quán. Không giả định rằng số mask luôn bằng số prompt nếu API chưa xác nhận.
 
 
 
-Các giới hạn khác trong README nên tiếp tục được giữ:
-- Không train trong EXP-003.
-- Không mở TEST.
-- Không dùng kết quả Hydro mô phỏng để khẳng định chất lượng trên dự án khách hàng thật.
-- Không tải lại hoặc thay đổi trọng số ngoài kế hoạch đã ghi.
-- Không đồng thời nạp Qwen và SAM 3 trên GPU 6 GB.
-8. Danh sách thay đổi đề xuất trước khi chạy
-Đây là danh sách khuyến nghị thẩm định, không phải danh sách thay đổi đã được Andy duyệt.
-Checklist sửa README
-0/8 đã đánh dấu
 
-[ ] P0
-Hoàn tất cổng licence
-
-Xác nhận model_licences.sam3 cho đúng model, dự án và mục đích dùng; chỉ sau đó mới chạy S0.
+3. Xử lý đầu ra nhiều mask
+Với point prompt, nếu API trả nhiều mask, phải xác nhận iou_scores được ghép đúng với từng mask và quy tắc chọn mask cao nhất thực sự là quy tắc đã chốt. Không dùng điểm do model trả về như ground-truth IoU.
 
 
-[ ] P0
-Chốt quy tắc Q1
-
-Chỉ chấm mask/OBB trên khung có nhãn mask đầy đủ cho lớp; xác nhận các khung âm tính thực sự đã được gán nhãn đầy đủ.
 
 
-[ ] P0
-Sửa cách diễn giải Q4
-
-Tách rõ box F1, mask metrics và OBB metrics; không dùng box F1 làm đại diện cho chất lượng mask.
+4. Matching và F1
+Xác nhận Hungarian matching được thực hiện theo lớp, ngưỡng IoU áp dụng đúng, một ground truth không bị ghép với nhiều dự đoán, và các dự đoán dư/bỏ sót được tính đúng. Khi so box gốc với box từ mask, phải giữ cùng dữ liệu và quy tắc scoring.
 
 
-[ ] P1
-Ghi quy tắc bootstrap
-
-Bootstrap theo lỗi vật lý, dùng chênh lệch ghép cặp cho SAM 3 − fill-box và SAM giúp/hại.
 
 
-[ ] P1
-Bổ sung quy ước T5a
-
-Ghi môi trường, cấu hình deterministic và cách đo số pixel khác; không tự nới tiêu chí 100%.
+5. Nhật ký và khả năng truy xuất
+Mỗi prompt cần một bản ghi có ID, lớp, ảnh, nguồn prompt, trạng thái hợp lệ, lý do, cấu hình, thời gian và liên kết đến đầu ra. Phải phân biệt dữ liệu thật với --fake; kết quả giả lập không được ghi vào cùng vùng kết quả như thể đã chạy SAM 3 thật.
 
 
-[ ] P1
-Định nghĩa fill_ratio/outside_ratio
-
-Chốt công thức, mẫu số và hệ tọa độ trước khi chạy.
 
 
-[ ] P1
-Bổ sung log VRAM/thời gian
-
-Tách VRAM PyTorch và mức sử dụng GPU quan sát được; ghi riêng warm-up và inference.
+6. Tái lập giữa hai lượt
+Lưu hash cấu hình, phiên bản code, nhận diện trọng số và các file đầu vào. Nếu cấu hình thay đổi sau lượt 1, cảnh báo và yêu cầu đo lại những điều kiện bị ảnh hưởng trước khi chạy heavy.
 
 
-[ ] P2
-Ghi số liệu mask-evaluable subset
 
-Báo cáo số khung, số instance và số lỗi vật lý theo lớp sau khi áp dụng Q1.
+7. Bản sửa cuối cùng tôi khuyến nghị cho README v0.2
+Tôi không đề nghị viết lại toàn bộ README. Chỉ cần bổ sung hoặc sửa bốn nội dung dưới đây.
+Sửa 1 — Đổi tên “trần box”
+Vị trí: mục 2.3, C2
+Thay “trần box của mask hoàn hảo từ (a)” bằng “mốc tham chiếu hình học từ mask chuyên gia trên TRAIN”, cho đến khi xác nhận được phép tính trần trực tiếp trên subset gold có mask. Ghi tập ảnh và cách tính hai số 90,5% và 71,5%.
 
+Sửa 2 — Xác định rõ kiểm tra góc OBB
+Vị trí: mục 2.1, Kiểm góc; mục 2.3, C0
+Tách kiểm tra quy ước góc bằng hình tổng hợp đã biết trước khỏi đối chiếu hình học với 19 cặp nhãn chuyên gia. Không dùng việc “chạy xong” để thay cho việc xác nhận đúng quy ước.
 
- Sao chép checklist
-9. Kết luận cuối cùng
-Tôi đánh giá LVL-EXP-003 v0.1 đủ nền tảng để tiến tới triển khai, nhưng nên sửa README trước khi chạy chính thức. Không cần thiết kế lại toàn bộ EXP và cũng không nên mở rộng thêm model hoặc hậu xử lý ở giai đoạn này.
-Các việc quan trọng nhất là:
-1. Qua cổng licence trước khi chạy model.
-2. Chốt Q1 sao cho nhãn mask thiếu không bị hiểu nhầm thành ground truth âm tính.
-3. Giữ Q4 nhưng chỉ xem F1 box là phép đo box, không phải bằng chứng chất lượng mask.
-4. Báo cáo kết quả theo lớp, theo lỗi vật lý và theo tập con thực sự đủ nhãn.
-5. Giữ nguyên tiêu chí tất định đã chốt; nếu không đạt, ghi đúng kết quả.
-6. Không đánh đồng C0 ĐẠT với việc SAM 3 đủ tốt để dùng trong sản phẩm.
-Trình tự thực hiện hợp lý là cổng licence → S0 → cập nhật FID nếu API thực tế khác thiết kế → T4 → T5a → tầng (a) → tầng (b) → báo cáo E5 → Andy quyết định E6. Trình tự này giảm nguy cơ tốn GPU cho một đường ống chưa đúng hợp đồng, đồng thời giữ nguyên các ranh giới dữ liệu và quy tắc đánh giá đã thống nhất.
+Sửa 3 — Chốt estimand của bootstrap
+Vị trí: mục 2.3, C1/C2
+Ghi rõ IoU trung bình được tính theo mask hay theo lỗi vật lý; bootstrap lấy mẫu theo lỗi vật lý và giữ các quan sát thuộc cùng lỗi trong một cụm. Với so sánh ghép cặp, tính chênh lệch trên cùng đơn vị.
+
+Sửa 4 — Thêm điều kiện cho phép chạy lượt 2
+Vị trí: phần hướng dẫn chạy PowerShell
+Lượt 2 chỉ được bắt đầu sau khi có kết quả lượt 1, cổng licence hợp lệ, ước tính thời gian GPU, cấu hình được nhận diện rõ và quyết định tiếp tục của Andy. Nếu T5a FAIL/BLOCKED, dừng chờ quyết định thay vì tự chạy tiếp.
+
+8. Quyết định đề xuất
+Khuyến nghị: duyệt có điều kiện
+
+Có thể duyệt kiến trúc v0.2. Chưa nên ký duyệt để chạy heavy cho đến khi làm rõ các điểm P0.
+Đây là khuyến nghị thẩm định thiết kế, không phải xác nhận rằng mã nguồn đã vượt qua các kiểm tra.
+
+Trước lượt 1
+- Xác nhận licence gate hoạt động ở mọi đường nạp.
+- Chốt cách gọi và diễn giải mốc box của mask hoàn hảo.
+- Bổ sung tiêu chí kiểm tra quy ước góc OBB.
+  Sau lượt 1, trước heavy
+- Kiểm tra kết quả S0 và T4 có đủ để ước tính tài nguyên không.
+- Xử lý trạng thái T5a theo đúng PASS/FAIL/BLOCKED.
+- Xác nhận cấu hình lượt 2 và quyết định cho phép chạy.
+  Sau lượt 2
+- Báo cáo C0, C1, C2 riêng biệt.
+- Giữ rõ giới hạn của mask gold lượt quay 1 và số lỗi vật lý ít.
+- Chuyển quyết định “good enough?” từng lớp cho E6 của Andy.
+
+Kết luận cuối: v0.2 đã đạt mức thiết kế thực nghiệm tốt hơn rõ rệt so với v0.1. Ba quyết định tôi đánh giá đặc biệt đúng là dùng tight_box như phép chẩn đoán oracle, không đánh đồng box F1 với mask quality, và tách lượt kiểm tra tài nguyên khỏi lượt chạy nặng. Các điểm còn lại chủ yếu là làm chặt định nghĩa chỉ số và tiêu chí xác nhận, không cần thay đổi kiến trúc tổng thể.
+Một lưu ý cuối: vì đây là đánh giá README chứ chưa phải đánh giá code, tôi chưa thể xác nhận rằng logic của score_mask, geometry và licence gate thực sự khớp với thiết kế. Nếu mục tiêu tiếp theo là ký duyệt để chạy thật, bước có giá trị cao nhất là kiểm tra trực tiếp ba phần mã đó cùng exp003.py, thay vì tiếp tục mở rộng tài liệu ở mức khái niệm.

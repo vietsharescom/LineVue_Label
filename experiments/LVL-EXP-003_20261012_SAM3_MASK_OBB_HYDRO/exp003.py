@@ -318,13 +318,24 @@ def angle_check(ctx, fake=False):
             pts = [[cx + dx * c_ - dy * s_, cy + dx * s_ + dy * c_] for dx, dy in ((-w / 2, -h / 2), (w / 2, -h / 2), (w / 2, h / 2), (-w / 2, h / 2))]
             th_exp = (rot if w >= h else rot + 90.0) % 180.0
             o = geometry.mask_obb(masks.decode(hit[0]["mask"], *hit[0]["mask"]["size"]))
-            stable = not (o["angle_unstable"] or o["obb_multi_part"] or max(w, h) / max(min(w, h), 1e-9) < geometry.ASPECT_UNSTABLE)
-            rows.append({"frame": f, "unit": unit, "class_id": cid, "obb_iou": masks.obb_iou(o["points"], pts),
+            why = [r for r, bad in (("mask_" + (o["angle_unstable_reason"] or ""), o["angle_unstable"]),
+                                    ("mask_obb_multi_part", o["obb_multi_part"]),
+                                    ("box_xoay_gan_vuong", max(w, h) / max(min(w, h), 1e-9) < geometry.ASPECT_UNSTABLE)) if bad]
+            stable = not why
+            rows.append({"frame": f, "unit": unit, "class_id": cid, "angle_excluded_reason": why or None,
+                         "obb_iou": masks.obb_iou(o["points"], pts),
                          "angle_err_deg": masks.angle_diff(o["theta"], th_exp) if stable else None,
                          "center_err_px": float(math.hypot(o["cx"] - cx, o["cy"] - cy)),
                          "long_side_ratio": o["w"] / max(w, h), "short_side_ratio": o["h"] / max(min(w, h), 1e-9)})
     ang = [r["angle_err_deg"] for r in rows if r["angle_err_deg"] is not None]
-    out = {"n_pairs": len(rows), "n_angle_pairs": len(ang), "angle_err_deg_median": _med(ang),
+    excl = defaultdict(int)
+    for r in rows:
+        for w_ in r["angle_excluded_reason"] or []:
+            excl[w_] += 1
+    out = {"convention_check": "quy uoc goc kiem bang HINH TONG HOP goc biet truoc = tests/test_lvl_geometry.py T2 (PASS khi pytest xanh);"
+                               " 19 cap duoi day CHI MO TA doi chieu nhan chuyen gia (CONS-020 GPT r2 §2.3)",
+           "n_pairs": len(rows), "n_angle_pairs": len(ang), "angle_excluded_by_reason": dict(excl),
+           "angle_err_deg_median": _med(ang),
            "obb_iou_median": _med([r["obb_iou"] for r in rows]), "center_err_px_median": _med([r["center_err_px"] for r in rows]),
            "long_side_ratio_median": _med([r["long_side_ratio"] for r in rows]),
            "note": "box xoay va mask chuyen gia VE RIENG -> lech gom ca khac biet nhan; chi doc quy uoc (goc lech ~90 do = sai quy uoc)",
@@ -375,8 +386,8 @@ def _prompt_box(a, ptype):
 
 
 def box_ceiling(ctx, sel, thrs):
-    """Tran box cua MASK HOAN HAO (CONS-020 E5): box bao sat mask chuyen gia trung box chuyen gia o nguong t bao nhieu %
-    -> muc 'phat oan' toi da khi cham 'giup / hai' bang box gold ve rieng. Khong can SAM."""
+    """MOC THAM CHIEU HINH HOC tren TRAIN (CONS-020 E5, doi ten theo GPT r2 §2.1 — khong phai 'tran' da xac nhan cho gold):
+    box bao sat mask chuyen gia trung box chuyen gia (ve rieng) o nguong t bao nhieu %, tren 379 mask tang (a). Khong can SAM."""
     out = {}
     for c, picks in sel.items():
         v = [box_iou(tuple(ctx.ann[f][k]["bbox"]), tuple(_prompt_box(ctx.ann[f][k], "tight_box"))) for f, k in picks]
@@ -405,7 +416,7 @@ def tier_a(ctx, fake=False):
                              "n_frames": len({f for f, _ in v})} for c, v in sel.items()},
            "box_source": "box chuyen gia ve RIENG voi mask (M2; 11 / 379 co xoay), KHONG suy tu mask",
            "point_note": "diem ORACLE lay tu mask chuyen gia — khong ket luan 'diem kem box trong thuc te'",
-           "perfect_mask_box_ceiling": box_ceiling(ctx, sel, [ctx.c["scoring"]["iou_main"], *ctx.c["scoring"]["iou_extra"]]),
+           "geometry_reference_train": box_ceiling(ctx, sel, [ctx.c["scoring"]["iou_main"], *ctx.c["scoring"]["iou_extra"]]),
            "per_class": {}}
     n_boot, seed = ctx.c["scoring"]["bootstrap"]["n"], ctx.c["scoring"]["bootstrap"]["seed"]
     for c in sorted(sel):
@@ -470,7 +481,10 @@ def _unit_mean_ci(per_unit, n, seed):
     rng = np.random.default_rng(seed)
     bs = [(lambda s: s[0] / s[1])(sums[rng.integers(0, len(sums), len(sums))].sum(0)) for _ in range(n)]
     tot = sums.sum(0)
-    return {"mean": float(tot[0] / tot[1]), "ci95": [float(np.percentile(bs, 2.5)), float(np.percentile(bs, 97.5))],
+    # mean = trung binh THEO MASK (moi mask nang nhu nhau); KTC = bootstrap cum theo loi vat ly (giu moi quan sat cua loi duoc
+    # lay mau). mean_per_unit = trung binh THEO LOI (moi loi nang nhu nhau) — thong ke phu (CONS-020 GPT r2 §2.4)
+    return {"mean": float(tot[0] / tot[1]), "mean_per_unit": float(np.mean(sums[:, 0] / sums[:, 1])),
+            "ci95": [float(np.percentile(bs, 2.5)), float(np.percentile(bs, 97.5))],
             "n_units": len(keys), "n": int(tot[1])}
 
 
@@ -539,6 +553,10 @@ def score_tier_b(ctx, cid, version, pred_path, key):
             m = geometry.decode_rle(r["mask_rle"]) if r["mask_status"] == "valid" else None
             preds.append(score_mask.MaskPred(r["image_id"], cid, m, tuple(r["prompt_box_original"] or ()) or None))
     g_mask = [g for g in golds if g.frame_id in frames_mask]
+    # Q1 = A — kiem bat buoc (CONS-020 GPT r2 §2.5): moi gold trong subset co mask; khong khung subset nao con gold thieu mask;
+    # "khong co mask" KHONG duoc hieu la "khong co vat" (khung do bi loai, khong thanh am tinh)
+    assert all(g.mask is not None for g in g_mask), "subset mask con gold khong co mask"
+    assert not (set(frames_mask) & box_only), "khung co gold thieu mask lot vao subset mask"
     units_all = {g.unit for g in golds}
     units_mask = {g.unit for g in g_mask}
     out = {"gold_meta": {k: meta[k] for k in ("annotation_hash", "dataset_manifest_hash", "gold_version", "manifest_sha256")},
@@ -548,6 +566,11 @@ def score_tier_b(ctx, cid, version, pred_path, key):
                       "excluded_box_only_gold": len(box_only), "reason_excluded": "co gold cua lop nhung khong co mask (khung ngoai luot quay 1)"},
            "gold": {"boxes": len(golds), "masks_scored": len(g_mask), "units_all": len(units_all), "units_with_mask": len(units_mask)}}
     if g_mask:
+        thr_all = [sc["iou_main"], *sc["iou_extra"]]
+        gi = [box_iou(tuple(masks.bbox_from_mask(g.mask)), tuple(g.box)) for g in g_mask]
+        out["geometry_reference_gold_subset"] = {          # mo ta, 1–4 don vi — KHONG phai tran da xac nhan
+            "what": "box bao sat MASK GOLD vs BOX GOLD tren cung instance (subset co mask)",
+            **{f"hit_iou{t}": sum(x >= t for x in gi) / len(gi) for t in thr_all}, "n": len(gi)}
         # BANG MO TA (CONS-020 E4): moi instance mask gold -> IoU mask tot nhat voi du doan cung khung + don vi; KHONG F1 + KTC
         by_f = defaultdict(list)
         for p in preds:
@@ -573,16 +596,63 @@ STEPS = {"s0": s0, "t4": t4, "t5": t5, "angle": angle_check, "a": tier_a, "b": t
 GROUPS = {"all": ["s0", "t4", "t5", "angle"],      # DUNG sau T5: ghi uoc tinh gio GPU vao README §4, Andy cho chay tiep (E8)
           "heavy": ["a", "b"]}
 
+def _identity(ctx):
+    """Nhan dien luot: hash config, commit + co sua chua commit, revision trong so (CONS-020 GPT r2 §3.1, §6.6)."""
+    import hashlib
+    import subprocess
+    git = lambda *a: subprocess.run(["git", "-C", str(ROOT), *a], capture_output=True, text=True).stdout.strip()  # noqa: E731
+    return {"config_sha256": hashlib.sha256((HERE / "config.yaml").read_bytes()).hexdigest(),
+            "exp003_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+            "git_commit": git("rev-parse", "HEAD"), "git_dirty": bool(git("status", "--porcelain", "--", "src", str(HERE))),
+            "model_revision": sam3_run.model_revision(ctx.c["segmenter"]["model_dir"])}
+
+
+def write_run1_manifest(ctx, results):
+    s0r, t4r, t5r, ang = (results.get(k) or {} for k in ("s0", "t4", "t5", "angle"))
+    man = {**_identity(ctx), "licence_gate": "PASS",               # moi buoc da qua _seg -> check_licence, neu khong da dung
+           "s0": {"ran": bool(s0r), "errors": sorted(k for k, v in s0r.items() if isinstance(v, dict) and "error" in v)},
+           "t4": {"ok": t4r.get("t4_ok"), "oom": t4r.get("oom")},
+           "t5": {"status": t5r.get("status")}, "angle": {"n_pairs": ang.get("n_pairs"), "n_angle_pairs": ang.get("n_angle_pairs")},
+           "fake": ctx.fake}
+    _write("run1_manifest.json", man)
+    return man
+
+
+def check_heavy_allowed(ctx, andy_ok, accept_t5):
+    """Luot 2 chi chay khi: co manifest luot 1 · cung config + exp003.py + trong so · Andy cho phep (ghi nguyen loi) ·
+    T5 PASS hoac Andy chap nhan rieng trang thai T5 (CONS-020 GPT r2 §3.1, §3.2)."""
+    p = RES / "run1_manifest.json"
+    if not p.exists():
+        raise SystemExit("chua co run1_manifest.json — chay 'all' (luot 1) truoc")
+    man = json.loads(p.read_text(encoding="utf-8"))
+    now = _identity(ctx)
+    changed = [k for k in ("config_sha256", "exp003_sha256", "model_revision") if man.get(k) != now[k]]
+    if changed:
+        raise SystemExit(f"cau hinh doi sau luot 1 ({changed}) — do lai luot 1 truoc khi chay heavy")
+    if not (andy_ok or "").strip():
+        raise SystemExit("heavy can --andy-ok \"<loi Andy cho chay luot 2>\" (sau khi doc uoc tinh gio GPU)")
+    if man["t5"]["status"] != "PASS" and not accept_t5:
+        raise SystemExit(f"T5a = {man['t5']['status']} — dung, Andy quyet; chay tiep can them --accept-t5")
+    _write("heavy_permit.json", {**now, "andy_ok": andy_ok, "t5_status": man["t5"]["status"], "accept_t5": bool(accept_t5)})
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("step", choices=[*STEPS, *GROUPS])
     ap.add_argument("--fake", action="store_true", help="segmenter gia lap — chi kiem duong ong, khong phai ket qua")
+    ap.add_argument("--andy-ok", default="", help="heavy: nguyen loi Andy cho chay luot 2")
+    ap.add_argument("--accept-t5", action="store_true", help="heavy: Andy chap nhan chay tiep du T5a khong PASS")
     a = ap.parse_args()
     if a.fake:
         RES = ROOT / "runs" / "LVL-EXP-003" / "fake" / "results"
     ctx = Ctx(cfg_load(), a.fake)
+    if a.step == "heavy" or a.step in GROUPS["heavy"]:
+        check_heavy_allowed(ctx, a.andy_ok, a.accept_t5)
+    results = {}
     for name in GROUPS.get(a.step, [a.step]):
         print(f"=== {name} ===", flush=True)
-        STEPS[name](ctx, a.fake)
+        results[name] = STEPS[name](ctx, a.fake)
     if a.step == "all":
-        print("DUNG sau S0 / T4 / T5 / kiem goc — ghi uoc tinh gio GPU vao README §4, Andy cho moi chay 'heavy' (tang a / b)")
+        write_run1_manifest(ctx, results)
+        print("DUNG sau S0 / T4 / T5 / kiem goc — ghi uoc tinh gio GPU vao README §4.2; Andy cho moi chay "
+              "'heavy --andy-ok \"...\"' (tang a / b)")
