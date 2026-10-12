@@ -132,7 +132,8 @@ Andy 2026-10-10: *"folder hay file nào giữ lại đều có ý nghĩa và có
 | `scripts/check_docs.py` · `tests/test_check_docs.py` | kiểm quy định bằng code + test của nó | §9 | Claude · khi quy định đổi |
 | `scripts/session_digest.py` · `scripts/hook_guard.py` · `tests/test_hooks.py` | nhắc (thẻ §8.1, trạng thái) + chặn (ghi ngoài dự án, commit đỏ) + test | §8.4 | Claude · khi §8 / §11 đổi |
 | `.claude/settings.json` | cấu hình hook §8.4 + quyền | §8.4 | Claude · Andy duyệt khi đổi |
-| `src/` · `tests/test_lvl_score.py` | code của LVL (viết mới): `src/lvl/` = công cụ đo VLM (LVL-FID-001, từ 2026-10-11) + test của nó | SOFTWARE_ARCHITECTURE §4b, FID | Claude · theo FID APPROVED |
+| `src/` · `tests/test_lvl_score.py` · `test_lvl_split.py` · `test_lvl_project.py` · `test_lvl_store.py` · `test_lvl_gold.py` · `test_lvl_score_mask.py` · `test_lvl_decide.py` · `_lvl_world.py` | code của LVL (viết mới): `src/lvl/` = công cụ đo VLM (LVL-FID-001) + chia dữ liệu (FID-009), dự án / store (FID-002), gold (FID-003), chấm mask + quyết định (FID-005) — từ 2026-10-11 — + test của chúng | SOFTWARE_ARCHITECTURE §4b, FID | Claude · theo FID APPROVED |
+| `configs/` | cấu hình dự án `project.yaml` (FID-002) — vd `configs/projects/hydro_sim.project.yaml`; dữ liệu + kết quả của dự án ở `projects/<project_id>/` (ngoài git) | FID-002, FID-009 | Claude · Andy duyệt khi đổi `split:` (đổi = `split_version` mới) |
 | `data/`, `models/`, `runs/`, `_inbox/` *(ngoài git)* | dữ liệu (`data/raw/<tên>/` + thẻ DS), checkpoint, phần nặng lượt chạy, cửa vào tạm | thẻ DS, RUN_INFO, §13.3 | Claude · khi chạy / xử lý inbox |
 - **Sống** (tài liệu nền, PROJECT_STATUS, CHANGELOG, NAME_MAP, INDEX): sửa thẳng, ghi version / lịch sử.
 - **Đóng băng** (FID sau DONE, SES, DAY, EXP, DEC, MOM, sent, nguồn): không sửa đè; sửa FID → thêm mục version cuối file; đổi EXP / DEC → bản mới mã mới, bản cũ ghi SUPERSEDED.

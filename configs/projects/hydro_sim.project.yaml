@@ -1,0 +1,40 @@
+# project.yaml — du an mo phong hydro_sim (LVL-FID-002 v1.0 §3.1 + LVL-FID-009 v1.0 §3.1). CT-014, Andy #163.
+# Hydro-Quebec CableInspect-AD (LVL-DS-001, du lieu cong khai, CC BY-NC-SA) chi la khach GIA de chay thu quy trinh;
+# khong dung de quyet dinh cho khach LineVue that (FID-003 §3.4, FID-009 §3.5). Du lieu that: data/raw/cableinspect_ad (ngoai git).
+schema_version: 1
+project_id: hydro_sim
+created_by: Claude (CT-014)
+independence_unit: anomaly_id          # don vi = cap + anomaly_id (khach Hydro co cung cap, D-04); khung sach -> lui ve video (quyet dinh 19)
+classes:                               # 7 lop Hydro khai lai nhu 7 lop moi doc lap (quyet dinh 15); prompts = EXP-001 config.yaml
+  - {class_id: broken_strand, name: broken strand, definition_version: 1, type: box, prompts: ["broken strand on the cable"], anchors: []}
+  - {class_id: welded_strand, name: welded strand, definition_version: 1, type: box, prompts: ["welded strand on the cable"], anchors: []}
+  - {class_id: bent_strand,   name: bent strand,   definition_version: 1, type: box, prompts: ["bent strand on the cable"],   anchors: []}
+  - {class_id: long_scratch,  name: long scratch,  definition_version: 1, type: box, prompts: ["long scratch on the cable"],  anchors: []}
+  - {class_id: crushed,       name: crushed,       definition_version: 1, type: box, prompts: ["crushed area on the cable"],  anchors: []}
+  - {class_id: spaced_strand, name: spaced strand, definition_version: 1, type: box, prompts: ["spaced strand on the cable"], anchors: []}
+  - {class_id: deposit,       name: deposit,       definition_version: 1, type: box, prompts: ["deposit on the cable"],       anchors: []}
+model_licences:                        # FID-004 v1.0 §3.1 + §3.2a — cong licence theo tung model; co true KHONG phai ket luan phap ly
+  sam3:
+    accepted_by: Andy Phan
+    date: 2026-10-11
+    license_name: SAM License
+    license_date: 2025-11-19
+    license_file: D:\Auto_Label\models\sam3\LICENSE          # ban tai cung trong so (chi doc)
+    license_file_sha256: BEC48F70BD37BF8280A9D1EBF01642D26086F6122BA735BAA08FE03C5A6E7448
+    model_id: facebook/sam3
+    model_revision: 3c879f39826c281e95690f02c7821c4de09afae7  # .cache/huggingface/download/*.metadata
+    end_use_checked: true
+    end_use_note: "hydro_sim: nghien cuu noi bo tren dataset cong khai anh cap dien Hydro-Quebec (LVL-DS-001); khong quan su / chien tranh, khong nganh hat nhan, khong gian diep, khong vu khi, khong ITAR (khoan 1.b.v); Andy xac nhan #172. Chi ap cho du an nay — du an LineVue that phai xac nhan rieng."
+split:                                 # FID-009 v1.0 — tao 1 lan cho phien ban split, khong tu sinh lai; co dinh TRUOC khi xem ket qua model
+  split_version: 1
+  unit_field: anomaly_id
+  domain_fields: [cable]
+  domain_field: cable                  # 3 cap < 4 mien -> khong giu cap nao lam TEST; chi khao sat leave-one-domain-out (S6)
+  holdout_domain: null
+  salt: hydro_sim-split-v1-20261011
+  pool_ratio: {train: 0.70, hold: 0.30}
+  val_test_ratio: {val: 0.5, test: 0.5}
+  buffer_frames: 5
+  similarity: {model: dinov2, threshold: null, calibrated: false}   # chua hieu chinh -> tat (S9)
+  stratify_seed: 0
+  rare_min_hold_units: 4               # lop co < 4 don vi trong hold -> chuyen don vi CHUA vao Stage 1, truoc luot train dau (FID-009 §3.2 "vd < 4")

@@ -1,220 +1,161 @@
-Phản biện LVL-FID-003 v0.1 — Gold set + CVAT
-Câu hỏi bạn nêu — “Dựa vào đâu trong gold set này làm chuẩn? Đây chính là tập validation” — là vấn đề cốt lõi cần giải quyết trước khi triển khai FID-003.
-Tôi đồng ý rằng cần phản biện từ chính câu hỏi này, thay vì chỉ kiểm tra CVAT có xuất được nhãn hay hash có hoạt động hay không.
-FID-003 hiện đề xuất một quy trình tạo gold set từ nhãn do người gán, kiểm tra, đóng băng bằng hash và xác nhận GOLD_READY. Nhưng đóng băng một bộ nhãn chỉ bảo đảm tính toàn vẹn của dữ liệu; nó không chứng minh bộ nhãn đó đúng, đại diện cho dữ liệu thực tế hoặc đủ đáng tin để làm chuẩn so sánh model.
-Có ba câu hỏi độc lập cần trả lời:
-1. Độ đúng của ground truth: Vì sao nhãn do người gán được xem là chuẩn?
-2. Vai trò của tập dữ liệu: Gold set này dùng để phát triển và hiệu chỉnh hệ thống, hay dùng để đánh giá độc lập?
-3. Điều kiện sẵn sàng: Khi nào bộ dữ liệu thực sự đủ điều kiện để gọi là GOLD_READY?
-Nếu chưa giải quyết ba câu hỏi này, FID-003 có thể vận hành đúng về mặt phần mềm nhưng vẫn tạo ra các kết luận kỹ thuật không đáng tin cậy.
-1. Phản biện lớn nhất: Gold set hiện đang gánh quá nhiều vai trò
-Theo FID-003, gold set được tạo bằng cách chọn khung theo đơn vị độc lập, nhờ người gán nhãn trong CVAT, kiểm tra, đóng băng rồi chuyển sang GOLD_READY. Sau đó, FID-005 sử dụng gold để chấm các model hiện tại và tương lai. FID-003 cũng quy định gold không được dùng để train, chọn prompt hoặc chọn threshold.
-Đây là các quy tắc quan trọng, nhưng cần phân biệt tên gọi gold set với vai trò thống kê thực tế của bộ dữ liệu.
-Vai trò	Câu hỏi cần trả lời
-Bộ tham chiếu nhãn	Nhãn trong bộ dữ liệu có đúng và nhất quán không?
-Tập phát triển/validation	Có được dùng để so sánh phương án, sửa prompt, chọn threshold hoặc cải thiện pipeline không?
-Tập quyết định	Có được dùng để quyết định lớp đã đủ tốt để chuyển Stage 1 không?
-Tập xác nhận độc lập	Có còn độc lập với quá trình lựa chọn model và cấu hình không?
-Một bộ dữ liệu có thể mang tên “gold”, nhưng nếu người phát triển liên tục xem điểm số trên đó rồi sửa prompt hoặc lựa chọn cấu hình, thì về chức năng nó đã trở thành tập validation dùng cho phát triển, chứ không còn là phép kiểm tra cuối cùng độc lập.
-Đó chính là điểm cần sửa trong quan hệ giữa FID-003, FID-005 và FID-007.
-2. Phản biện P0: Phải tách “nhãn chuẩn” khỏi “tập validation”
-Tôi đề xuất phân biệt hai khái niệm ngay trong FID-003.
-- Ground truth: nội dung nhãn được xác nhận là tham chiếu cho việc đánh giá — gồm class, box, mask và quan hệ với ảnh/đơn vị dữ liệu.
-- Evaluation set: tập ảnh cùng nhãn được dùng trong một phép đánh giá cụ thể. Nó có thể phục vụ phát triển, quyết định vận hành hoặc xác nhận độc lập, tùy vai trò được quy định.
-Một tập ảnh không tự trở thành ground truth đáng tin chỉ vì được đưa vào CVAT và xuất ra COCO. Tương tự, một bộ nhãn đã được kiểm tra và đóng băng vẫn có thể là tập validation nếu kết quả của nó được sử dụng để lựa chọn phương án.
-Tôi đề xuất sửa nguyên tắc của FID-003 như sau
-Đề xuất, cần Andy xác nhận:
-1. Gold phải có quy trình xác lập nhãn và kiểm tra chất lượng riêng.
-2. Mỗi phiên bản gold phải được gán vai trò sử dụng rõ ràng.
-3. Không dùng tập xác nhận độc lập để chọn prompt, threshold, cấu hình hoặc model.
-4. Nếu dùng một tập để hỗ trợ quyết định “good enough”, phải ghi nhận rằng nó đã được dùng cho mục đích đó.
-5. Nếu sau này thay đổi nhãn gold, tạo phiên bản mới và truy nguyên những báo cáo đánh giá bị ảnh hưởng.
-FID-003 đã có ý tưởng gold_role = decision và gold_role = holdout theo ADD-05. Tôi khuyến nghị phát triển điểm này thành một quy tắc chính thức, thay vì để nó chỉ là lựa chọn “nếu chọn ADD-05”.
-Vai trò của hai tập nên được hiểu thế nào?
-Gold — decision
+Đánh giá phản biện cuối cùng — LVL-FID-009 v0.5
+Kết luận của tôi: chưa nên chuyển v0.5 sang APPROVED hoặc bắt đầu triển khai src/lvl/split.py theo toàn bộ đặc tả hiện tại. Hướng thiết kế đã tiến bộ rõ rệt, đặc biệt ở việc chia theo đơn vị độc lập, xử lý lớp hiếm, quản lý tiếp xúc với TEST và phân biệt đánh giá trong miền với miền mới. Tuy nhiên, vẫn còn một số mâu thuẫn ở cấp thuật toán và hợp đồng dữ liệu có thể khiến code làm đúng đặc tả nhưng kết quả đánh giá vẫn bị rò hoặc không còn độc lập.
+Tôi sẽ phân biệt ba loại nhận xét:
+- Lỗi logic cần sửa trước khi duyệt: các quy tắc tự mâu thuẫn hoặc không thể đồng thời bảo đảm.
+- Rủi ro phương pháp: có thể triển khai được, nhưng phải ghi rõ giới hạn và cách diễn giải.
+- Cải tiến sau: không nhất thiết chặn việc xây dựng bộ chia dữ liệu cơ bản.
+Đánh giá dưới đây dựa trên toàn bộ nội dung v0.5 bạn đã cung cấp và các quyết định S1–S9 được ghi trong tài liệu. Tôi chưa xác minh độc lập các tài liệu CAL/FID/SRS gốc được dẫn chiếu, nên những khẳng định trích từ các tài liệu đó được xem là tiền đề của đặc tả, không phải bằng chứng tôi đã kiểm tra trực tiếp.
+1. Những lỗi cần sửa trước khi duyệt
+Tôi xếp 4 vấn đề dưới đây là P0: nếu không sửa, bộ chia dữ liệu có thể tạo ra các tập không nhất quán dù toàn bộ test code vẫn xanh.
+P0-1. Quy tắc “nhóm liên thông đi cùng nhau” chưa tương thích với cách hash từng unit_key
+Ở §3.1, tài liệu yêu cầu:
+- Các ảnh cùng đơn vị độc lập phải đi cùng tập.
+- Nếu một ảnh chứa nhiều đơn vị, các đơn vị liên quan phải đi cùng tập.
+- Phân bể bằng sha256(salt + project_id + unit_key).
+Ba quy tắc này chưa đủ để xác định cách xử lý khi hai đơn vị đã được gán vào hai bể khác nhau nhưng sau đó phát hiện chúng cùng xuất hiện trong một ảnh.
+Ví dụ:
+Thời điểm	Đơn vị	Bể đã gán
+Lô 1	U-A	TRAIN
+Lô 1	U-B	EVALUATION
+Lô 2	Phát hiện ảnh chứa cả U-A và U-B	Xung đột
+Nếu ép hai đơn vị cùng bể, một đơn vị cũ phải đổi bể, trái T2. Nếu giữ nguyên bể, vi phạm quy tắc nhóm liên thông và có nguy cơ rò rỉ.
+Đề xuất bắt buộc: không hash riêng từng unit_key rồi mặc định rằng mọi quan hệ được phát hiện sau này sẽ không ảnh hưởng đến phân chia. Cần có quy tắc phát hiện xung đột:
+1. Nếu quan hệ mới nối hai đơn vị khác bể, đánh dấu SPLIT_CONFLICT và dừng việc train/chấm các tập liên quan.
+2. Không tự động chuyển bể hay âm thầm loại ảnh để làm cho phép chia trông hợp lệ.
+3. Chỉ cho phép giải quyết bằng một quyết định có ghi sổ; nếu phải thay đổi vai trò của dữ liệu đã khóa, tạo phiên bản split mới và ghi rõ phiên bản trước không còn là cùng một phép đánh giá.
+4. Bổ sung test cho tình huống liên thông phát hiện muộn.
+Đây là vấn đề cấu trúc, không phải lỗi có thể xử lý chỉ bằng cách chọn seed khác.
+P0-2. Chưa xác định rõ TEST theo miền có nằm trong bể 30% hay không
+§3.1 mô tả hash đơn vị vào TRAIN khoảng 70% hoặc EVALUATION khoảng 30%. Nhưng §3.2b yêu cầu khi có ít nhất 4 miền, giữ nguyên một miền làm TEST.
+Nếu miền đó đã được hash vào TRAIN, phải chuyển dữ liệu đã khóa. Nếu miền đó đã vào EVALUATION, phải loại khỏi bước phân tầng VAL/TEST. Nếu 70/30 vẫn tính trên toàn bộ dữ liệu sau khi giữ miền, tỷ lệ TRAIN thực tế có thể thấp hơn đáng kể.
+Đề xuất: xác định thứ tự phân chia rõ ràng và duy nhất:
+1. Xác định miền mục tiêu và khóa miền TEST trước.
+2. Gán toàn bộ đơn vị thuộc miền đó vào test.
+3. Chỉ hash phần miền còn lại vào train hoặc hold.
+4. Chỉ phân tầng hold của các miền còn lại thành val và test trong miền.
+5. Báo cáo riêng tỷ lệ thực tế, vì sau khi giữ nguyên một miền, không thể cam kết tỷ lệ 70/15/15 cho toàn dự án.
+Cần quyết định rõ pool_ratio có áp dụng sau khi tách miền TEST hay không. Tôi khuyến nghị là có.
+P0-3. Manifest bất biến nhưng class_ids_seen thay đổi theo thời gian
+§3.3 yêu cầu split_manifest.jsonl là append-only, mỗi dòng cũ không sửa. Tuy nhiên, schema hiện có class_ids_seen, trong khi lớp chỉ được biết sau khi người gán nhãn ở các giai đoạn sau.
+Nếu cập nhật class_ids_seen trong dòng cũ, manifest không còn bất biến. Nếu không cập nhật, trường đó không phản ánh dữ liệu hiện tại.
+Đề xuất: tách sự kiện phân chia và sự kiện gán nhãn:
+- split_assignment: ảnh, hash, đơn vị, miền, vai trò, cấu hình và thời điểm gán.
+- label_observed: ảnh/đơn vị, lớp xuất hiện, phiên bản định nghĩa lớp, người gán và thời điểm.
+- split_transition: chỉ ghi khi có quyết định chuyển vai trò hợp lệ; không ghi đè sự kiện trước.
+Bảng class × split phải được dựng từ các sự kiện này tại một phiên bản dữ liệu cụ thể. Như vậy, vừa giữ được lịch sử bất biến vừa cập nhật được thông tin lớp.
+P0-4. T7 yêu cầu tối thiểu 2 đơn vị ở VAL và TEST, nhưng đặc tả lại nói tỷ lệ chỉ là mục tiêu
+T7 yêu cầu bent strand có ít nhất 2 lỗi ở VAL và 2 lỗi ở TEST. Nhưng §3.2 nói 70/15/15 là mục tiêu, không bảo đảm; nhóm chứa nhiều lớp có thể làm cho phân tầng hoàn hảo bất khả thi.
+Đây là mâu thuẫn giữa tiêu chí bắt buộc của test và giới hạn đã thừa nhận của thuật toán.
+Đề xuất: sửa T7 thành kiểm tra hai điều:
+- Với dữ liệu Hydro cụ thể và cấu hình/seed đã khóa, bộ chia tạo được kết quả đáp ứng điều kiện 2/2 hay không.
+- Nếu không thể vì ràng buộc nhóm, thuật toán phải báo SPLIT_INFEASIBLE hoặc REPORTABLE_LOW_N, nêu nguyên nhân và không tự ý phá nhóm hay chọn seed theo kết quả model.
+Nếu muốn T7 luôn phải xanh, cần xác nhận trước bằng phép chạy split thuần dữ liệu rằng cấu hình Hydro đã chọn thực sự khả thi. Không nên để test ép thuật toán vi phạm các quy tắc chống rò.
 
-Dùng làm tham chiếu để chấm nháp, phân tích lỗi và hỗ trợ người có thẩm quyền quyết định YES/NO theo quy trình đã thống nhất. Nếu kết quả được dùng để thay đổi prompt hoặc cấu hình, cần ghi nhận lịch sử sử dụng.
+2. Các vấn đề P1 cần chốt trong đặc tả
+P1-1. Quy tắc S6 chọn miền lớn thứ hai chưa có căn cứ đủ mạnh
+Ưu tiên miền do khách hàng chỉ định làm mục tiêu triển khai là hợp lý. Nhưng nếu khách không chỉ định, “chọn miền có số đơn vị nhiều thứ hai” hiện là một heuristic, không phải nguyên tắc thống kê đã được chứng minh.
+Cần xác định mục tiêu của quy tắc này là gì: đủ mẫu để đánh giá, giữ đủ dữ liệu train, hay đại diện cho miền khách có thể triển khai tiếp theo? Ba mục tiêu đó không luôn dẫn đến cùng một miền được chọn.
+Tôi đề xuất:
+- Giữ lựa chọn của khách hàng nếu được ghi nhận trước khi xem kết quả model.
+- Nếu không có chỉ định, dùng miền lớn thứ hai chỉ như quy tắc mặc định vận hành; ghi rõ lý do và số đơn vị.
+- Nếu miền được chọn thiếu các lớp quan trọng, vẫn giữ nguyên giao thức đã chọn và báo class_not_present_in_test_domain; không chuyển miền chỉ vì kết quả model hoặc vì muốn có bảng lớp đẹp hơn.
+- Lưu tất cả trường miền độc lập, chẳng hạn camera, equipment, route, capture_session, delivery_batch. domain_key nên chỉ ra chiều domain nào đang được kiểm định trong dự án này, không gom các khái niệm khác nhau thành một khóa không phân biệt.
+Leave-one-domain-out là một phương pháp khảo sát thường dùng, nhưng kết quả phụ thuộc vào miền bị bỏ ra; các tài liệu phương pháp cũng cảnh báo về sự thiếu ổn định khi số miền hạn chế. 
 
-Gold — holdout
-
-Được giữ riêng để xác nhận độc lập theo quy trình đã định trước. Không sử dụng kết quả holdout để lựa chọn prompt, threshold, model hoặc cấu hình.
-
-Một lưu ý quan trọng: nếu holdout được dùng để đưa ra quyết định chọn model, rồi model tiếp tục được sửa dựa trên kết quả đó, holdout cũng dần mất tính độc lập. Không thể chỉ đổi tên bộ dữ liệu thành holdout để bảo đảm điều này.
-Khuyến nghị: giữ decision và holdout là hai vai trò khác nhau; quản lý chúng theo đơn vị độc lập, không chia ngẫu nhiên từng ảnh. Tỷ lệ chia và số đơn vị cần có chưa nên tự chốt trước khi James trả lời OPN-05 và nhóm xác nhận cấu trúc dữ liệu.
-
-3. Phản biện P0: Dựa vào đâu để coi nhãn của người gán là chuẩn?
-Đây là câu hỏi sâu hơn cả chuyện validation.
-FID-003 quy định Phase 1 chỉ có một người gán nhãn, ghi tên người gán và cho phép tạo phiên bản gold mới nếu cần. Điều này phù hợp với phạm vi một người dùng, nhưng ghi tên người gán không phải là bằng chứng nhãn đã đúng.
-Tôi đề nghị bổ sung một quy trình xác lập ground truth tối thiểu.
-3.1. Quy tắc nhãn phải có trước khi gán
-Với mỗi lớp, cần xác định:
-- Định nghĩa vật thể thuộc lớp.
-- Trường hợp nào được gán nhãn và trường hợp nào không.
-- Ranh giới vật thể khi vẽ box hoặc mask.
-- Cách xử lý vật thể bị che khuất, chỉ nhìn thấy một phần hoặc có hình dạng không rõ.
-- Cách xử lý nhiều vật thể gần nhau, các vật thể chồng lấn và vật thể gồm nhiều mảnh.
-- Cách ghi nhận trường hợp ảnh không đủ thông tin để quyết định.
-FID-003 hiện đề xuất đính kèm prompts[0] và description để người gán cùng hiểu một định nghĩa. Đây là khởi đầu tốt, nhưng prompt VLM không nên mặc nhiên được xem là hướng dẫn annotation hoàn chỉnh.
-Lý do: prompt được viết để hướng dẫn mô hình tìm vật thể; hướng dẫn gán nhãn phải xác định cả các trường hợp biên và quy tắc xử lý bất đồng.
-3.2. Kiểm tra nhãn trước khi đóng băng
-Tôi đề nghị có checklist xác nhận cho từng lớp:
-Hạng mục	Cần xác nhận
-Định nghĩa lớp	Người gán có tài liệu định nghĩa và ví dụ rõ ràng.
-Phạm vi vật thể	Các vật thể nhìn thấy trong ảnh được xử lý nhất quán theo quy tắc.
-Box	Tọa độ hợp lệ, nằm trong ảnh và tuân thủ quy ước vẽ đã thống nhất.
-Mask	Mask hợp lệ, đúng kích thước ảnh, ranh giới tuân thủ quy tắc.
-Nhãn âm tính	Ảnh không có lớp đó được phân biệt với ảnh chưa kiểm tra hoặc chưa đủ thông tin.
-Tính đầy đủ	Có kiểm tra rằng những vật thể thuộc lớp không bị bỏ sót theo quy trình đã định.
-Đơn vị dữ liệu	Mỗi ảnh liên kết được với đúng đơn vị độc lập.
-Người gán và phiên bản	Có người gán, thời điểm, hướng dẫn và phiên bản định nghĩa lớp.
-Tôi muốn nhấn mạnh mục tính đầy đủ. Kiểm tra mọi box và mask hiện có đều hợp lệ không chứng minh rằng người gán đã đánh dấu hết các vật thể cần có. Một bộ nhãn có thể đúng đối với những vật thể đã gán nhưng vẫn thiếu nhiều vật thể.
-3.3. Có cần người thứ hai kiểm tra không?
-FID-003 nói rõ chưa làm nhiều người gán hoặc đo đồng thuận trong Phase 1. Tôi không đề nghị tự mở rộng phạm vi thành hệ thống annotation nhiều người.
-Nhưng cần phân biệt:
-- Không triển khai inter-annotator agreement: có thể chấp nhận ở Phase 1.
-- Không có bất kỳ biện pháp kiểm tra chất lượng nào: không nên chấp nhận.
-Một giải pháp khả thi trong phạm vi một người dùng là người gán tự rà soát theo checklist, xem lại các trường hợp khó và ghi lại các quyết định về trường hợp biên. Với các lớp quan trọng hoặc nhãn chuyên gia có sẵn, có thể yêu cầu một bước xác nhận bổ sung khi nguồn lực cho phép; đây là đề xuất, không phải yêu cầu đã được chốt.
-
-4. Phản biện P0: “Ít nhất 5 đơn vị độc lập” không phải tiêu chuẩn gold đủ tốt
-FID-003 đang tạm dùng quy tắc tối thiểu ≥ 5 đơn vị độc lập có lớp đó, theo quyết định Andy #70, trong lúc chờ James trả lời OPN-05. Nếu ít hơn 5, chỉ báo cáo mô tả.
-Tôi đề nghị giữ đây là quy tắc tạm thời về cách báo cáo, không coi là bằng chứng gold đã đủ đại diện hoặc đủ mạnh về thống kê.
-Vì sao?
-- Năm đơn vị có thể chỉ chứa một vài vật thể dễ nhận diện.
-- Năm đơn vị cùng điều kiện chụp không đại diện cho các điều kiện khác.
-- Một đơn vị có thể chứa nhiều frame tương tự, khiến số frame lớn nhưng lượng thông tin độc lập nhỏ.
-- Một lớp hiếm có thể không xuất hiện trong đủ các đơn vị.
-- Một tập gold chỉ gồm ảnh dương tính không đo được false positive trên ảnh âm tính.
-Đề xuất cho §3.1
-Ngoài số đơn vị độc lập, cần ghi:
-- Số đơn vị được xem xét.
-- Số đơn vị được chọn vào gold.
-- Số đơn vị có lớp mục tiêu.
-- Số ảnh có lớp và số ảnh không có lớp.
-- Số vật thể gold.
-- Những điều kiện dữ liệu được đại diện và những điều kiện chưa có.
-Không nên đặt thêm một số lượng tối thiểu mới nếu chưa có căn cứ. Nhưng GOLD_READY phải phản ánh việc quy trình đã được thực hiện và các hạn chế đã được ghi nhận, chứ không chỉ là một phép đếm.
-
-5. Phản biện riêng cho nhánh mô phỏng Hydro: Nhãn chuyên gia có sẵn có thật sự là ground truth?
-FID-003 §3.4 đề xuất dùng nhãn chuyên gia từ G-cân/G-579, chuyển đổi box xoay thành box thẳng, lấy mask từ cable_*_seg.json và nối box với mask theo ảnh, anomaly_id và lớp.
-Đây là lợi thế lớn vì không cần tạo toàn bộ nhãn từ đầu. Nhưng cần tránh một suy luận chưa được chứng minh:
-Nhãn được gọi là “expert labels” chưa tự động chứng minh rằng mọi nhãn đều chính xác, đầy đủ và phù hợp với định nghĩa lớp mà LVL đang đánh giá.
-
-Cần phân biệt ba điều:
-1. Nguồn gốc: nhãn được cung cấp bởi bộ dữ liệu hoặc chuyên gia.
-2. Tính toàn vẹn: nhãn không bị thay đổi ngoài ý muốn trong quá trình nhập.
-3. Tính hợp lệ cho nhiệm vụ LVL: nhãn phù hợp với định nghĩa lớp, hình học và tiêu chí đánh giá hiện tại.
-Hash giúp kiểm tra điều thứ hai. Nó không tự chứng minh điều thứ ba.
-5.1. Các rủi ro trong chuyển đổi dữ liệu Hydro
-Điểm cần phản biện	Rủi ro	Kiểm tra nên có
-Box xoay → box thẳng	Có thể thay đổi diện tích và độ bao phủ của vật thể.	Kiểm tra tọa độ trước/sau chuyển đổi, ảnh minh họa và các trường hợp góc đặc biệt.
-Mask từ tệp segmentation	Mask có thể sai kích thước, thiếu hoặc không ánh xạ đúng ảnh.	Xác nhận định danh ảnh, kích thước và giá trị mask.
-Nối box ↔ mask	Có thể nối sai nếu anomaly_id không duy nhất trong phạm vi giả định.	Kiểm tra tính duy nhất và tính đầy đủ của khóa ghép.
-Nhãn chuyên gia ↔ class definition của LVL	Khái niệm lớp có thể khác giữa dataset gốc và dự án LVL.	Có bảng ánh xạ nhãn và xác nhận định nghĩa lớp trước khi chấm.
-Chọn G-cân/G-579	Có thể vô tình trộn nguồn validation và test của bộ dữ liệu gốc.	Ghi rõ nguồn gốc và vai trò từng tập, không chỉ ghi tổng số frame.
-T6 hiện yêu cầu dựng lại G-579 với 579 frame và 441 box. Đây là một phép kiểm tra số lượng hữu ích, nhưng đếm đúng 579 frame và 441 box không chứng minh nội dung gold đúng. Cần có kiểm tra ánh xạ, hình học và một bước xem xét mẫu thực tế.
-5.2. Vấn đề quan trọng: Box suy ra từ mask không phải một nguồn xác nhận độc lập
-Q3 đề xuất có mask gold để chấm mask SAM 3, rồi suy box từ mask.
-Điều này có thể hợp lý nếu mục tiêu là lấy box làm hình bao ngoài nhất quán với mask. Tuy nhiên:
-- Nếu box gold ban đầu và mask gold được tạo từ cùng một nhãn nguồn, chúng không độc lập hoàn toàn.
-- Nếu box gold được suy ra trực tiếp từ mask gold, việc so box dự đoán với box đó chỉ đo mức độ phù hợp với hình bao của mask.
-- Nếu box gốc là box xoay hoặc có quy ước annotation khác, box suy từ mask có thể không tương đương với box gốc.
-Vì vậy, FID-003 nên ghi rõ box nào là nhãn gốc, box nào là box được chuyển đổi, box nào được suy ra từ mask. Không nên gộp chúng thành một trường box chung mà mất nguồn gốc.
-
-6. Phản biện T1–T6: Các test hiện tại chứng minh điều gì và chưa chứng minh điều gì?
-Test	Có thể chứng minh	Chưa chứng minh
-T1 — Chia theo đơn vị	Không có đơn vị xuất hiện ở cả gold và phần ngoài gold; cùng seed tạo cùng danh sách.	Gold đại diện tốt cho dữ liệu thực tế.
-T2 — Kiểm nhập	Validator phát hiện đúng các loại lỗi được dựng sẵn.	Người gán đã gán đầy đủ và chính xác mọi vật thể.
-T3 — Đóng băng	Thay đổi nội dung nhãn dẫn đến hash/phiên bản thay đổi.	Nhãn trước khi đóng băng là đúng.
-T4 — GOLD_READY	Chỉ chuyển trạng thái qua hàm có bằng chứng hợp lệ.	Bằng chứng gold đủ chất lượng nếu điều kiện chuyển trạng thái chỉ kiểm tra sự tồn tại của manifest.
-T5 — Chống rò	Phát hiện ảnh trùng nội dung chính xác giữa các tập trong ca kiểm thử.	Phát hiện được mọi bản gần trùng, biến đổi ảnh hoặc rò rỉ do các frame tương quan.
-T6 — Hydro	Dữ liệu nhập có số lượng và ánh xạ theo các điều kiện kiểm tra.	Nhãn chuyên gia hoàn toàn đúng hoặc phù hợp với mọi tiêu chí đánh giá LVL.
-Hai điểm cần sửa cụ thể
-T5 — Hash ảnh chỉ phát hiện trùng nội dung chính xác
-Nếu ảnh gold bị đổi tên nhưng nội dung byte không đổi, hash nội dung có thể phát hiện. Nhưng nếu ảnh bị resize, nén lại hoặc chuyển đổi định dạng, hash thông thường có thể khác dù hai ảnh có cùng nội dung hình ảnh.
-Đề xuất:
-- Giữ exact content hash để phát hiện trùng chính xác.
-- Dùng đơn vị độc lập và lineage để ngăn rò rỉ giữa các frame liên quan.
-- Nếu có nhu cầu phát hiện ảnh gần trùng, bổ sung phương pháp kiểm tra riêng và ghi rõ giới hạn; không nên tuyên bố exact hash xử lý được mọi trường hợp.
-T4 — GOLD_READY không nên chỉ dựa vào việc có gold_manifest.json
-Manifest chỉ là bằng chứng mô tả dữ liệu. FID-002 cần có điều kiện chuyển trạng thái tương ứng với kết quả xác nhận của FID-003, chẳng hạn:
-- Cấu trúc dữ liệu hợp lệ.
-- Hash và phiên bản đã tạo thành công.
-- Định nghĩa lớp và vai trò gold đã được ghi.
-- Kiểm tra chất lượng theo checklist hoàn tất.
-- Các hạn chế về số đơn vị hoặc phạm vi dữ liệu được ghi nhận.
-- Không có lỗi ngăn cản sử dụng gold theo vai trò đã khai báo.
-Không cần biến GOLD_READY thành một chứng nhận rằng nhãn chắc chắn hoàn hảo. Nên định nghĩa đây là trạng thái đã hoàn thành quy trình kiểm tra và đủ điều kiện sử dụng theo phạm vi đã khai báo.
-
-7. Tôi đề nghị sửa định nghĩa GOLD_READY
-Đây là chỉnh sửa quan trọng nhất về mặt thiết kế giữa FID-003 và FID-002.
-Định nghĩa hiện tại có nguy cơ khiến GOLD_READY trở thành trạng thái “đã có nhãn và hash”. Tôi đề nghị thay bằng định nghĩa có điều kiện rõ ràng hơn.
----
-GOLD_READY — Điều kiện xác nhận gold set
-
-Một lớp chỉ được xác nhận GOLD_READY khi quy trình tạo và kiểm tra gold set đã hoàn tất theo phạm vi sử dụng được khai báo.
-
-Điều kiện tối thiểu:
-
-Gold được liên kết với đúng project_id, class_id và phiên bản định nghĩa lớp.
-
-Danh sách ảnh, đơn vị độc lập và annotation được xác định rõ; không có lỗi cấu trúc chưa được xử lý.
-
-Các kiểm tra hình học, nhãn, tính đầy đủ và ánh xạ dữ liệu theo quy tắc annotation đã được thực hiện.
-
-Vai trò của gold được khai báo rõ ràng, bao gồm decision hoặc holdout nếu áp dụng.
-
-dataset_manifest_hash, annotation_hash và phiên bản gold đã được ghi nhận.
-
-Người thực hiện và kết quả kiểm tra được lưu trong hồ sơ gold.
-
-Các hạn chế về số đơn vị độc lập, độ bao phủ dữ liệu và những trường hợp chưa được xác nhận được ghi nhận.
-
-GOLD_READY xác nhận rằng quy trình tạo và kiểm tra đã hoàn tất theo phạm vi khai báo; không phải là bảo đảm tuyệt đối rằng mọi annotation đều không có sai sót, hoặc rằng gold set đại diện đầy đủ cho mọi dữ liệu tương lai.
-
-Việc chuyển trạng thái phải thực hiện qua hàm quản lý trạng thái của FID-002 và tham chiếu đến bằng chứng của phiên bản gold cụ thể.
-Những quyết định Andy cần chốt trước khi FID-003 được duyệt
-Tôi không đề nghị chốt mọi thông số ngay. Chỉ nên chốt những điều ảnh hưởng đến tính đúng đắn của hệ thống.
-Chọn phương án để tiếp tục phản biện hoặc chuẩn bị bản sửa FID-003. Các lựa chọn chưa tự động thay đổi trạng thái tài liệu.
-1. Vai trò gold
-
-Tách decision và holdout theo đơn vị độc lập (khuyến nghị)
-
-Dùng một gold chung, chấp nhận đây là tập validation phục vụ quyết định
+Springer Nature Link
 
 
-2. Điều kiện GOLD_READY
 
-Bắt buộc checklist chất lượng và manifest hợp lệ (khuyến nghị)
+P1-2. Lớp hiếm: quy tắc chọn gold chưa xác định số đơn vị phải chọn
+S7 đã xử lý đúng một nguy cơ: không dồn tất cả đơn vị của lớp hiếm vào gold chỉ để thỏa yêu cầu “lớp nào cũng có gold”. Nhưng câu “theo quy tắc chọn mẫu đã thống nhất” vẫn chưa đủ để lập trình.
+Ví dụ, một lớp có 3 đơn vị trong hold. Quy tắc hiện tại cho phép chọn một số đơn vị làm gold, giữ số còn lại chưa gán và để TEST trống. Nhưng chưa rõ phải chọn 1, 2 hay cả 3 làm gold, và cách bảo đảm quy tắc “mỗi lớp phải có gold” khi có nhóm liên thông.
+Cần ghi rõ:
+1. Đơn vị chọn gold được chọn theo đơn vị độc lập, không theo số khung.
+2. Số đơn vị tối thiểu cần để lớp xuất hiện trong gold là bao nhiêu.
+3. Nếu nhóm liên thông làm số lượng thực tế khác dự kiến, xử lý thế nào.
+4. Nếu không thể vừa có gold vừa giữ được đánh giá độc lập, trạng thái nào được ghi và điều gì không được kết luận.
+Tôi không đề xuất tự đặt một con số mới khi tài liệu chưa có căn cứ để chọn nó.
+P1-3. REPORTABLE_LOW_N và group k-fold chưa được phân biệt về mục đích
+§3.2b quy định group k-fold chỉ chạy trên TRAIN, không chạm VAL/GOLD hay TEST. Đây là ranh giới dữ liệu nhất quán với quyết định đã chốt.
+Nhưng kết quả k-fold trên TRAIN chỉ cho biết hiệu suất trong các phép chia phát triển đó. Nó không thể thay thế phép đánh giá trên gold/test của lớp hiếm. Group-aware cross-validation hữu ích để tránh cùng một nhóm xuất hiện trong cả phần fit và phần đánh giá, nhưng phân tầng theo nhóm vẫn có thể không đạt tỷ lệ lớp mong muốn khi số nhóm ít hoặc phân bố nhóm lệch. 
 
-Chỉ kiểm cấu trúc, hash và số đơn vị tối thiểu
-
-
-3. Cỡ gold
-
-Giữ ≥5 đơn vị/lớp như luật tạm thời, chờ James quyết OPN-05
-
-Chưa cho GOLD_READY đến khi James chốt cỡ gold
-
-
-4. Gold mô phỏng Hydro
-
-Xác minh nguồn nhãn, ánh xạ và mẫu thực tế trước khi dùng (khuyến nghị)
-
-Chỉ cần đạt kiểm tra số lượng và ánh xạ tự động
+scikit-learn 1.9.1 documentation
++1
 
 
-5. Quan hệ mask và box
 
-Mask là nhãn chính; ghi rõ box suy ra từ mask (khuyến nghị nếu đánh giá mask là chính)
+Đề xuất: trong split_report.json, ghi riêng:
+- gold_evaluation_status
+- test_evaluation_status
+- train_group_cv_status
+Không được chuyển kết quả từ train_group_cv_status thành bằng chứng rằng lớp đã được kiểm định độc lập trên khách hàng.
+P1-4. Vùng đệm thời gian và độ giống chưa được định nghĩa nhất quán với TEST theo miền
+§3.1 chỉ nói loại khung TRAIN/hold cách nhau không quá buffer_frames. §3.2 lại nói loại ảnh TRAIN/VAL giống trực tiếp ảnh TEST.
+Cần làm rõ vùng đệm thời gian áp dụng cho mọi ranh giới giữa các tập, bao gồm TRAIN–TEST, VAL–TEST và TEST miền mới, hay chỉ TRAIN–hold. Nếu chỉ áp dụng TRAIN–hold, một khung liền kề TEST có thể vẫn nằm trong VAL hoặc TRAIN ở các cấu hình khác.
+Đề xuất định nghĩa chung: mọi ảnh bị vùng đệm loại đều có trạng thái excluded, lý do và ảnh tham chiếu; không được lặng lẽ xóa khỏi thống kê mẫu. Quy tắc metadata là chính, similarity chỉ là tín hiệu gắn cờ nếu chưa hiệu chỉnh.
+P1-5. “Mở TEST một lần theo bản model phát hành” tốt cho kiểm toán, nhưng không bảo toàn tính độc lập qua nhiều vòng
+S8 đã diễn đạt tương đối tốt: mỗi bản phát hành ghi một sự kiện test_result_viewed; nếu kết quả ảnh hưởng tới sửa model hoặc quy trình, các lần chấm sau không còn độc lập.
+Điểm cần thêm là phiên bản nhãn TEST. Một bản model có thể được chấm khi mới có nhãn cho một số lớp; về sau, các lớp mới được gán nhãn trên cùng ảnh. Nếu không lưu snapshot nhãn và cấu hình metric, so sánh giữa hai bản model có thể không còn cùng điều kiện đánh giá.
+Đề xuất thêm vào sự kiện TEST: test_annotation_snapshot_id, test_manifest_hash, model_release_id, metric_config_hash. Không nên gọi hai kết quả là so sánh trực tiếp nếu chúng dùng các snapshot nhãn khác nhau mà chưa tính lại trên cùng phạm vi dữ liệu.
+Việc ghi sổ số lần mở TEST không ngăn được thích nghi dần theo kết quả. Nghiên cứu về adaptive data analysis và reusable holdout nhấn mạnh chính nguy cơ này khi tập giữ lại được dùng lặp đi lặp lại để định hướng lựa chọn mô hình. 
 
-Giữ box và mask gold độc lập nếu nguồn nhãn hỗ trợ
+Cynthia Dwork
 
 
-Tiếp tục với các lựa chọn này
-9. Kết luận phản biện
-Tôi đánh giá FID-003 v0.1 đã có nền tảng tốt về quản lý dữ liệu và tính toàn vẹn, nhưng chưa đủ để chứng minh gold set là một chuẩn đánh giá đáng tin cậy.
-Ba chỉnh sửa quan trọng nhất:
-1. Xác định rõ gold là chuẩn nhãn, còn validation/decision/holdout là vai trò sử dụng tập dữ liệu. Không đánh đồng việc có gold với việc có một tập đánh giá độc lập.
-2. Bổ sung quy trình kiểm tra chất lượng annotation trước khi đóng băng. Hash chỉ chứng minh tính toàn vẹn, không chứng minh nhãn đúng.
-3. Định nghĩa GOLD_READY dựa trên quy trình và bằng chứng hoàn tất. Không chỉ dựa vào số nhãn, số đơn vị hoặc sự tồn tại của manifest.
-Câu hỏi “Dựa vào đâu trong gold set này làm chuẩn?” nên được trả lời bằng một chuỗi bằng chứng: định nghĩa lớp rõ ràng → quy tắc annotation → nhãn được kiểm tra → dữ liệu và nguồn gốc được xác nhận → đóng băng phiên bản → kiểm soát vai trò sử dụng → đánh giá có thể tái lập.
+
+3. Hai điểm phương pháp cần ghi rõ để tránh hiểu sai
+3.1. Gold có thể bị thích nghi dần, dù không dùng để chọn checkpoint
+Tài liệu đã phân biệt đúng: chọn prompt, ngưỡng và checkpoint trên dev trong TRAIN; gold dùng để chấm và hỗ trợ quyết định “đủ tốt chưa?” hoặc “giữ model mới không?”.
+Tuy nhiên, nếu nhiều model liên tiếp được chấm trên gold rồi người dùng chọn giữ model có kết quả tốt hơn, gold vẫn đang tham gia vào quá trình lựa chọn model ở cấp phát hành. Điều đó không giống chọn checkpoint bên trong một lần train, nhưng vẫn tạo nguy cơ thích nghi theo gold.
+Tôi không yêu cầu bỏ quyết định của Andy về vai trò gold. Tôi đề nghị thêm một ghi chú bắt buộc:
+Kết quả gold là căn cứ vận hành để ra quyết định trong vòng phát triển; khi được dùng lặp lại để so sánh và lựa chọn model, kết quả gold không được diễn giải như một ước lượng độc lập, không thiên lệch của hiệu suất tổng quát hóa. Đánh giá cuối cùng cần dựa trên TEST chưa được dùng để điều chỉnh model hoặc quy trình.
+
+3.2. Hydro v0.3-LVL không phải đánh giá độc lập mới nếu dữ liệu đã được tiếp xúc
+Tài liệu đã ghi nhận val/test cũ của Auto_Label đã được xem và gọi là “holdout đã khóa”, không phải dữ liệu chưa từng thấy. Đây là cách diễn đạt thận trọng.
+Nhưng đổi cách chia dữ liệu không xóa được lịch sử tiếp xúc. Nếu dữ liệu Hydro đã được dùng để phát triển hoặc so sánh model, việc chia lại thành v0.3-LVL có thể hỗ trợ phân tích theo lớp tốt hơn, nhưng không biến các kết quả đó thành một phép đánh giá độc lập chưa từng được tiếp xúc.
+Đề xuất giữ nguyên kế hoạch EXP-001, nhưng mọi báo cáo cần nêu rõ mục đích là tái phân tích/phân tầng lại dữ liệu đã tiếp xúc, không dùng để chứng minh hiệu suất trên holdout độc lập mới.
+
+4. Các lỗi nhỏ hơn nhưng nên sửa ngay trong bản đặc tả
+Vị trí	Vấn đề	Sửa đề xuất
+§3.1	Hash tính trên unit_key, nhưng chưa nói cách tạo khóa ổn định cho nhóm nhiều đơn vị	Quy định khóa gán bể và xử lý xung đột liên thông trước khi code
+§3.1	salt và stratify_seed chưa nêu rõ phạm vi vòng đời	Tạo một lần cho phiên bản split; không tự sinh lại khi chạy lại
+§3.1	split_config_hash chưa định nghĩa cách chuẩn hóa cấu hình	Hash cấu hình chuẩn hóa, gồm các trường thực sự ảnh hưởng kết quả; thay đổi cấu hình phải tạo phiên bản mới
+§3.3	class_ids_seen nằm trong manifest bất biến	Chuyển thông tin lớp sang sự kiện nhãn append-only
+§3.3	Kiểm tra image_sha256 nằm trong một tập chưa mô tả cách xử lý ảnh trùng đã phát hiện sau khi khóa	Xung đột phải dừng và ghi sự kiện; không tự chuyển tập
+§3.4	Báo cáo số mask nhưng chưa xác định phiên bản nhãn và phạm vi snapshot	Thêm phiên bản định nghĩa lớp/nhãn và snapshot được báo cáo
+§4	Tên test T7b đứng trước T8/T7	Sắp lại mã test theo thứ tự số, không đổi ý nghĩa
+§5	Hydro T7 chạy trước GPU nhưng chưa nêu rõ đầu ra được lưu ở đâu, gắn với cấu hình nào	Lưu split_report.json, config hash, manifest hash và phiên bản thuật toán
+Một lưu ý về thuật toán: phân tầng theo nhóm không đồng nghĩa với việc luôn đạt phân bố lớp mong muốn. Ngay cả StratifiedGroupKFold cũng chỉ cố gắng cân bằng lớp trong khi giữ nguyên nhóm; kết quả có thể lệch khi số nhóm hoặc cấu trúc dữ liệu không cho phép phân tầng hoàn hảo. 
+
+GitHub
++1
+
+
+
+5. Thứ tự sửa trước khi giao Claude triển khai
+Tôi đề xuất trình tự này để tránh viết code rồi phải sửa lại cấu trúc dữ liệu.
+1. Chốt hợp đồng đơn vị và nhóm liên thông. Xác định khóa nào được hash, xử lý ra sao khi phát hiện quan hệ mới giữa các đơn vị đã ở khác tập; thêm trạng thái xung đột và quy tắc dừng.
+2. Chốt thứ tự giữ miền và chia bể. Miền TEST được khóa trước; hash chỉ chạy trên phần dữ liệu còn lại; tỷ lệ cuối cùng được báo cáo thay vì cam kết.
+3. Chốt mô hình manifest append-only. Tách sự kiện phân chia, gán nhãn, chuyển vai trò và mở kết quả TEST; định nghĩa phiên bản snapshot.
+4. Chốt hành vi khi không thể phân tầng. Sửa T7 để không ép thuật toán phá nhóm; định nghĩa trạng thái lỗi hoặc báo cáo giới hạn khi không thể có đủ đơn vị.
+5. Chốt quy tắc gold cho lớp hiếm. Xác định cách chọn mẫu và điều kiện tối thiểu để báo cáo, không tự suy diễn một số lượng chưa được phê duyệt.
+6. Sau đó mới code và chạy test. Chạy test tổng hợp, sau đó chạy Hydro split và kiểm tra báo cáo; chỉ khi các kiểm tra chống rò đạt mới dùng kết quả cho EXP-001.
+6. Quyết định cuối cùng
+Khuyến nghị: giữ DRAFT, sửa các điểm P0
+
+Đây là đánh giá thiết kế, không phải xác nhận rằng mã hiện tại đã được kiểm thử.
+
+Nên giữ
+Chia theo đơn vị độc lập; tách TRAIN, VAL/GOLD, TEST; xử lý lớp hiếm bằng REPORTABLE_LOW_N; ghi nhận tiếp xúc với TEST; giữ riêng giao thức trong miền và miền mới; hiệu chỉnh vùng đệm độ giống trước khi dùng.
+
+
+Phải sửa trước khi duyệt
+1. Xung đột giữa nhóm liên thông và hash ổn định.
+2. Thứ tự giữ miền TEST và chia bể 70/30.
+3. Manifest bất biến nhưng thông tin lớp thay đổi.
+4. T7 đòi hỏi phân bố tối thiểu mà thuật toán không bảo đảm.
+
+
+
+Nhận xét tổng thể: v0.5 đã xử lý tốt hơn nhiều rủi ro phương pháp so với một cách chia 70/15/15 ngẫu nhiên theo ảnh. Điểm yếu còn lại không phải thiếu thêm quy tắc cân lớp, mà là chưa định nghĩa đầy đủ cách duy trì tính nhất quán khi dữ liệu, quan hệ giữa các đơn vị và nhãn thay đổi theo thời gian.
+Tôi sẽ không yêu cầu viết lại toàn bộ FID-009. Hãy sửa bốn điểm P0, chốt các quy tắc vận hành P1 nêu trên và bổ sung test cho các trường hợp xung đột. Sau đó có thể đánh giá lại để chuyển sang APPROVED.

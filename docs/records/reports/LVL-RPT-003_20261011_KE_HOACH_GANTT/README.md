@@ -1,11 +1,14 @@
 # LVL-RPT-003 — Kế hoạch end-to-end + Gantt (hôm nay 11/10 và lộ trình S1–S4)
-ID: LVL-RPT-003 | Version: v0.1 | Status: DRAFT | Date: 2026-10-11
+ID: LVL-RPT-003 | Version: v0.2 | Status: SUPERSEDED | Date: 2026-10-11
 Truy vết: SRS-P1-001, SRS-P1-002, SRS-P1-005, SRS-CS-001, SRS-ST1-001, SRS-ST2-001 (toàn bộ SRS §3 v0.3) · quyết định 12, 13a, 18
 
 ## Version History
 | Version | Ngày | Thay đổi |
 |---|---|---|
+| v0.2 | 2026-10-11 | SUPERSEDED — Andy #141: "iso chỉ cần cho quản lý hệ thống hồ sơ. tiến độ là jira" (quyết định 32) |
 | v0.1 | 2026-10-11 | Andy: "lập cho tôi toàn bộ kế hoạch từ end to end user và link vào jira … cập nhật tiến độ" · "cho tôi biết gant là gì và hoàn tất phần nào trước đảm bảo chất lượng" (#76, #77) |
+
+> **Không dùng làm nguồn tiến độ** (Andy 2026-10-11 #141, quyết định 32): ISO chỉ quản lý hệ thống hồ sơ; **lịch + tiến độ chỉ ở Jira** (project `LVL`, sprint S1–S4). Tệp này là ảnh chụp kế hoạch lúc 11/10, giữ để truy vết, không cập nhật.
 
 ## Nội dung
 ![Gantt](figs/gantt.png)

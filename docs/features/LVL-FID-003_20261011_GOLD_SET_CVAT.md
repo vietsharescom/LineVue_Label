@@ -1,5 +1,5 @@
 # LVL-FID-003 — Gold set + CVAT: người gán gold, kiểm, đóng băng, xác nhận GOLD_READY (slide 1 ô 2)
-ID: LVL-FID-003 | Version: v0.4 | Status: DRAFT | Date: 2026-10-11
+ID: LVL-FID-003 | Version: v2.0 | Status: APPROVED | Date: 2026-10-11
 Truy vết: SRS-CS-002, SRS-CS-003, SRS-CS-004 (SL1-2 *"Build gold set — People label a small set; it is never trained on"*, SL1-b) · CVAT (SL1-N, SL2-1d) · OPN-05 (cỡ gold) · OPN-06 (đơn vị độc lập) · ADD-05 (tách gold) · FID-002 (GOLD_READY), FID-005 (`annotation_hash`, `gold_role`)
 Owner: Andy Phan | Author: Claude | Làm ở: `src/lvl/gold.py` (mới) + CVAT tại chỗ (một người dùng, SL3-3) — mọi đọc / ghi qua `ProjectStore` (FID-002)
 
@@ -48,6 +48,7 @@ Gold là chuẩn **khi có đủ chuỗi bằng chứng**:
 - Chia decision / holdout **theo nhóm đơn vị** (§3.1). Tỉ lệ chưa chốt (OPN-05).
 
 ### 3.1 Chọn khung gold
+- **Nguồn khung gold = CHỈ bể ĐÁNH GIÁ** (khoá ở ô 0 khi nhận dữ liệu — FID-009 bước A). Khi gán gold từng lớp, bể này mới được tách theo lớp thành `val` (gold, `gold_role = decision`) và `test` (`holdout`) — FID-009 bước B. Gold không bao giờ lấy từ bể TRAIN. Kiểm rò FID-009 §3.3 chạy trước GOLD_READY.
 - **Theo đơn vị độc lập** (FID-002 / D-04 / quyết định 19), **không theo ảnh lẻ**: mọi khung của một đơn vị vào cùng một tập, **kể cả khi đơn vị xuất hiện ở nhiều video / lượt chụp**. Gold và phần còn lại (Stage 1, train) **không chung đơn vị**.
 - **Nhóm liên thông:** một khung chứa 2 đơn vị thì 2 đơn vị đó (và mọi đơn vị nối với chúng qua khung chung) **đi cùng nhau** thành một nhóm; chọn theo nhóm, không theo đơn vị lẻ (LVL-CONS-011 2.2; như cách chia của Auto_Label, CAL-RPT-022 §2.2 bước 1).
 - Xuất **`gold_units.json`** = danh sách nhóm → đơn vị → mọi khung. Đây là bằng chứng bất biến của lần chọn.
@@ -140,3 +141,7 @@ GOLD_READY **không** bảo đảm nhãn hoàn hảo hay đại diện mọi d�
 | v0.3 | 2026-10-11 | Theo LVL-CONS-011 (Grok, nhận 7): gold = tập đánh giá bất biến **ép bằng code** (§3.5 `read_for_scoring` duy nhất, FID-007 chỉ nhận hash, T7); **nhóm liên thông** khi một khung có 2 đơn vị + `gold_units.json` (T1); `annotation_hash` trên dữ liệu chuẩn hoá; manifest có `definition_version`; task CVAT ghi `definition_version`; gold Hydro không dùng cho quyết định LineVue. Không nhận ngưỡng 15–20 đơn vị — Andy #90 |
 | v0.4 | 2026-10-11 | Theo LVL-CONS-012 (GPT, 9 / 9 nhận): §3.0 chuỗi bằng chứng 'gold là chuẩn' + tách nhãn chuẩn / vai trò dùng tập (`gold_role` bắt buộc, lịch sử dùng); quy tắc gán theo lớp + cờ `uncertain`; **checklist chất lượng bắt buộc gồm tính đầy đủ**; `box_source`; báo điều kiện đại diện; kiểm nhãn chuyên gia Hydro + xem mẫu; §3.6 định nghĩa GOLD_READY; test chứng minh gì / chưa; giới hạn hash; câu hỏi D1–D5 cho Andy — Andy #91 |
 | v0.4 (chốt D1–D5) | 2026-10-11 | Andy "ok D1–D5" (#92, quyết định 20): tách decision / holdout (ADD-05 duyệt), GOLD_READY bắt buộc checklist, ≥ 5 đơn vị luật tạm, xem mẫu Hydro, mask là nhãn chính + box_source. FID vẫn DRAFT chờ duyệt toàn văn |
+| v1.0 | 2026-10-11 | **APPROVED** — Andy: "FID-003 v0.4 đ approve" (#95). Nội dung như v0.4 (đã gộp LVL-CONS-010…012 + D1–D5). §6: Q1 theo D3 (≥ 5 đơn vị / lớp, chờ James OPN-05); Q3 theo D5 (có mask); **Q2 cài CVAT tại chỗ vẫn cần Andy cho phép riêng** (Docker, dung lượng — AIMS §8 L4), duyệt FID không bao gồm việc cài |
+| v1.1 | 2026-10-11 | Andy #118 (quyết định 21): §3.1 nguồn gold = chỉ tập `val`, holdout = chỉ tập `test` (FID-009 chia lúc nhận dữ liệu). **DRAFT chờ Andy duyệt lại** (v1.0 vẫn hiệu lực) |
+| v1.2 | 2026-10-11 | Andy #135 (rà từng dòng): §3.1 sửa cho khớp FID-009 v0.4 chia 2 bước — gold lấy từ **bể ĐÁNH GIÁ**; tách val / test theo lớp khi gán gold (bản v1.1 viết 'tập val đã gán lúc nhận dữ liệu' là sai, khách mới chưa có lớp lúc nhận). DRAFT chờ Andy duyệt lại |
+| v2.0 | 2026-10-11 | **APPROVED** — Andy #169 "duyệt FID-003 v1.2 + FID-005 v1.1" (trước đó #167 "003 Gold set cũng vậy"). Nội dung như v1.2: §3.1 nguồn gold = bể ĐÁNH GIÁ, tách val (decision) / test (holdout) theo lớp khi gán gold (FID-009 v1.0). PA-014 phần FID-003 đóng |

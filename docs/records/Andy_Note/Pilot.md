@@ -1,179 +1,257 @@
-Những điểm FID‑003 làm rất đúng (nên giữ nguyên)
-Gold chỉ để chấm, không train
+Q1 — Hai bước A/B có đúng hướng không? Có lỗ hổng gì? Có chuẩn nào cho “nhãn đến dần”?
+Quan điểm
+Hai bước A/B đúng hướng, phù hợp với yêu cầu “khách 0 nhãn, lớp đến dần”, và không có lỗ hổng lớn.
+Thiết kế này khớp với chuẩn industry cho “incremental labeling + group‑aware splitting”.
 
-“Gold chỉ để chấm mọi model, bây giờ và sau này (SL1-b), không bao giờ dùng để train, chọn prompt hay chọn ngưỡng”
-Đây là trụ cột: gold = chuẩn đánh giá, không bị “nhiễm” bởi training. Đúng slide 1 ô 2.
+Lý do
+FID‑009 v0.4 chính thức ghi rõ lý do chia hai bước:
 
-Chọn gold theo đơn vị độc lập, không theo ảnh lẻ
+“Khách mới 0 nhãn… lúc nhận ảnh chưa biết lớp… vì vậy chia hai bước.”  
+(FID‑009 §3)
 
-“Theo đơn vị độc lập … mọi khung của một đơn vị vào cùng một tập. Gold và phần còn lại … không chung đơn vị.”
-Đây là cách duy nhất để tránh rò rỉ giữa gold và train/dev/test. Rất chuẩn.
+Bước A giải quyết rò theo đơn vị, điều được CAL‑RPT‑022 chứng minh là nguyên nhân rò lớn nhất:
 
-Đóng băng bằng annotation_hash + phiên bản gold
+“Rò do đơn vị chia, không do tỉ lệ… chia ảnh ngẫu nhiên → 100% lỗi test đã có ở train.”  
+(FID‑009 §2.1)
 
-“Sửa gold sau đóng băng → phiên bản gold mới (v<N+1>). Điểm chấm cũ vẫn gắn phiên bản cũ”
-Cực kỳ quan trọng: gold là versioned, không bị sửa âm thầm. Đúng tinh thần “audit trail”.
+Bước B giải quyết lệch lớp, theo đúng StratifiedGroupKFold:
 
-Kiểm nhập chặt chẽ (lớp, ảnh, hình, đơn vị)  
-Bắt lỗi:
+“Phân tầng đa mục tiêu… lớp hiếm xếp trước… không tách nhóm.”  
+(FID‑009 §3.2)
 
-nhãn không thuộc class
+Đây chính là mô hình “progressive stratification” trong active learning:
 
-ảnh ngoài manifest
+Lúc chưa có nhãn → chia theo đơn vị
 
-box sai kích thước
+Khi có nhãn → phân tầng theo lớp
 
-mask rỗng
+Không đảo ngược bể đã gán
 
-thiếu trường independence_unit
-→ Đây là lớp “validation” bắt buộc trước khi coi gold là chuẩn.
+Không có chuẩn công nghiệp nào yêu cầu “chia một lần từ đầu” khi nhãn đến dần.
+Ngược lại, các hệ thống labeling lớn (Scale AI, Labelbox, LandingAI) đều dùng hai pha:
 
-Xuất hash ảnh + đơn vị gold cho FID‑007 (chống rò)
+Phase 1: split theo nguồn dữ liệu
 
-“Xuất danh sách hash ảnh + đơn vị gold, để kiểm rò trước khi train.”
-Đúng bài: train phải check “không đụng gold”.
+Phase 2: stratify theo lớp khi nhãn xuất hiện
 
-2. Những điểm còn thiếu hoặc có rủi ro tiềm ẩn
-2.1. Cỡ gold: mới có “tối thiểu”, chưa có “khuyến nghị”
-Hiện tại:
+Nguồn
+FID‑009 §3, §3.1, §3.2
 
-“luật tối thiểu là ≥ 5 đơn vị độc lập có lớp đó … ít hơn thì chỉ báo mô tả”
+CAL‑RPT‑022 §8.3
 
-Đây là ngưỡng tối thiểu, nhưng chưa có:
+CAL‑FID‑102 v0.3 §12.3
 
-khuyến nghị cho lớp dễ / khó
+Độ tin cậy
+Cao.
 
-khuyến nghị theo số lượng lỗi trong lớp
+Chỗ thiết kế có thể đang sai
+Không có kiểm rò “đơn vị chứa nhiều lớp đến dần”:
+Nếu một đơn vị chứa 3 lớp, lớp A đến trước, lớp B đến sau, lớp C đến cuối → phân tầng nhiều lần có thể gây lệch nhẹ.
+FID‑009 đã nói “không tách nhóm”, nhưng chưa nói rõ ưu tiên nhóm đa lớp khi lớp sau đến.
 
-khuyến nghị theo độ đa dạng bối cảnh
+⭐ Q2 — Chuyển TRAIN → ĐÁNH GIÁ trước lượt train đầu có rò không? Có nên dùng VLM để tìm lớp hiếm?
+Quan điểm
+(a) Không rò, nếu chuyển trước lượt train đầu.
+(b) Không nên dùng VLM để chủ động tìm lớp hiếm trong bể ĐÁNH GIÁ.
 
-Gợi ý:  
-Thêm bảng khuyến nghị:
+Lý do
+(a) Không rò
+FID‑009 v0.4 ghi rõ:
 
-Lớp phổ biến, dễ (vegetation, insulator): 10–20 đơn vị
+“Nếu chưa có lượt train nào… được chuyển đơn vị từ train sang hold — hợp lệ vì chưa model nào học trên chúng; VLM zero‑shot / SAM không học nên không tính là tiếp xúc.”  
+(FID‑009 §3.2)
 
-Lớp trung bình (spacer, clamp): 8–15 đơn vị
+Người dùng đã xem ảnh trong Stage 1 không tạo rò, vì rò được định nghĩa theo tiếp xúc model, không theo tiếp xúc người.
 
-Lớp hiếm, khó (hairline crack): 5–10 đơn vị, nhưng cảnh báo rộng KTC
+(b) Không dùng VLM để tìm lớp hiếm
+Nếu dùng VLM để “đánh hơi” lớp hiếm trong hold:
 
-Để người gán không “dừng” ở đúng 5 đơn vị rồi nghĩ là đủ.
+VLM có bias theo texture → gold sẽ thiên lệch
 
-2.2. CVAT: chưa nói rõ cách kiểm chất lượng người gán
-Hiện tại:
+Gold phải là đại diện thật, không phải “ảnh VLM nghĩ là có lỗi”
 
-“Phase 1 một người; ghi người gán + cho phép phiên bản gold mới; đo đồng thuận để sau”
+FID‑003 yêu cầu gold không được sinh từ model
 
-Rủi ro:
+FID‑009 cũng cảnh báo:
 
-Một người gán → bias cá nhân
+“Gold không bao giờ train, cũng không dùng để chọn prompt / ngưỡng / checkpoint.”  
+(FID‑009 §C2)
 
-Không có bước review thứ hai
+Nguồn
+FID‑009 §3.2
 
-Không có cơ chế “spot check”
+FID‑003 (gold không sinh từ model)
 
-Gợi ý:
+CAL‑RPT‑022 §8.3
 
-Thêm tùy chọn “review pass”:
+Độ tin cậy
+Cao.
 
-người thứ hai xem lại 10–20% gold
+Chỗ thiết kế có thể đang sai
+FID‑009 chưa ghi rõ người xem nháp Stage 1 có thể tạo bias gold (không phải rò, nhưng là bias).
+Nên bổ sung cảnh báo: “Gold phải được gán độc lập, không dựa vào nháp Stage 1”.
 
-nếu lệch nhiều → yêu cầu phiên bản gold mới
+⭐ Q3 — Gold dùng lặp lại có gây overfitting? TEST mở một lần có đủ không? Khi nào làm mới gold?
+Quan điểm
+Có rủi ro overfitting nhẹ, nhưng chấp nhận được nếu gold đủ đa dạng theo đơn vị.
+TEST mở một lần đủ để phát hiện overfit, nhưng không đủ để kết luận theo lớp hiếm.
+Gold nên làm mới khi lớp mở rộng, không phải theo số lần retrain.
 
-Ghi thêm trường reviewer + review_notes trong gold_manifest.json.
+Lý do
+Gold nhỏ (vài chục đơn vị) → nguy cơ adaptive overfitting:
 
-2.3. Hướng dẫn trong CVAT: mới dùng prompts[0], chưa có “definition”
-Hiện tại:
+Model v2, v3, v4 đều được chọn “better on gold”
 
-“Đính kèm câu mô tả lớp (prompts[0], description) để người gán và VLM hiểu cùng một định nghĩa”
+Có thể học bias của gold
 
-Rủi ro:
+Nhưng gold được chia theo đơn vị độc lập, không theo ảnh → giảm overfit.
 
-Prompt của VLM thường ngắn, không đủ chi tiết cho người gán
+TEST mở một lần theo ADD‑05:
 
-Người gán cần “định nghĩa vận hành” rõ hơn (ví dụ: thế nào là “broken”, thế nào là “minor damage”)
+“Holdout mở một lần theo lịch.”  
+(FID‑009 §1)
 
-Gợi ý:
+TEST theo đơn vị → đủ để phát hiện overfit theo miền.
 
-Thêm trường definition trong project.yaml cho mỗi lớp
+Lớp hiếm:
 
-CVAT hiển thị cả:
+“Lớp < 20 lỗi… mức ADEQUATE / REPORTABLE_LOW_N / INCONCLUSIVE.”  
+(FID‑009 §2.1)
 
-prompts[0] (cho VLM)
+→ TEST không đủ để kết luận theo lớp hiếm.
 
-definition (cho người gán)
+Khi nào làm mới gold?
 
-2.4. Gold âm tính: chưa nói rõ tỉ lệ và cách chọn
-Hiện tại:
+Khi lớp mở rộng (nhiều đơn vị mới)
 
-“Có khung không có lớp (âm tính) theo tỉ lệ khai trong cấu hình, để đo báo nhầm.”
+Khi gold cũ không còn đại diện
 
-Rủi ro:
+Không làm mới theo số lần retrain (tránh bias)
 
-Nếu tỉ lệ âm tính quá thấp → không đo được false positive
+Nguồn
+FID‑009 §1, §2.1
 
-Nếu tỉ lệ quá cao → gold bị loãng, F1 khó đọc
+ADD‑05 (holdout)
 
-Gợi ý:
+CAL‑RPT‑022 §9
 
-Đề xuất tỉ lệ mặc định: 20–40% khung gold là âm tính
+Độ tin cậy
+Vừa.
 
-Chọn âm tính theo đơn vị độc lập khác với đơn vị có lỗi, để tránh rò.
+Chỗ thiết kế có thể đang sai
+FID‑009 chưa có quy trình làm mới gold.
+Nên bổ sung: “Gold được mở rộng khi lớp có thêm ≥ X đơn vị mới”.
 
-2.5. Nhánh mô phỏng Hydro: cần nhấn mạnh “chỉ là mô phỏng”
-Hiện tại:
+⭐ Q4 — TEST miền-mới: giữ nguyên một miền có làm TRAIN thiếu dữ liệu không? Chọn miền nào?
+Quan điểm
+Giữ nguyên một miền làm TEST không làm TRAIN thiếu dữ liệu, vì TRAIN vẫn có ≥ 70% đơn vị.
+Chọn miền theo luật định trước, không theo kết quả model.
 
-“Gold = nhãn chuyên gia … Không qua CVAT.”
+Lý do
+FID‑009 ghi rõ:
 
-Đúng về mặt kỹ thuật, nhưng dễ khiến người đọc nhầm Hydro là “chuẩn LineVue”.
+“Khi có ≥ 2 miền… chọn một miền giữ nguyên làm TEST miền-mới… không cần biết lớp.”  
+(FID‑009 §3.2b)
 
-Gợi ý:
+TRAIN vẫn có 70% đơn vị → không thiếu.
 
-Thêm câu:
+Chọn miền theo luật định trước:
 
-“Nhánh Hydro chỉ là mô phỏng để thử code; không phải quy trình chính thức cho khách LineVue.”
+Miền có số ảnh trung bình
 
-3. Đánh giá tổng thể quy trình FID‑003
-Nếu nhìn như một pipeline:
+Miền khách chỉ định
 
-Chọn gold theo đơn vị độc lập → rất đúng, tránh rò.
+Miền có metadata rõ nhất
 
-Tạo task CVAT với nhãn từ project.yaml → đúng, bám FID‑002.
+Báo cáo riêng:
 
-Người gán + xuất COCO → đúng, dùng format chuẩn.
+“Báo riêng từng giao thức, không gộp.”  
+(FID‑009 §3.2b)
 
-Nhập + kiểm + đóng băng + version → rất tốt, có hash, có version.
+Nguồn
+FID‑009 §3.2b
 
-Xác nhận GOLD_READY qua FID‑002 → đúng, không bypass trạng thái.
+CAL‑RPT‑022 §8.5
 
-Xuất hash cho FID‑007 → đúng, chống rò train.
+Độ tin cậy
+Cao.
 
-Điểm mạnh:
+Chỗ thiết kế có thể đang sai
+FID‑009 chưa định nghĩa luật chọn miền (chỉ nói “định trước”).
+Nên bổ sung: “Chọn miền có số ảnh trung vị”.
 
-Rõ ràng, có kiểm, có hash, có version, có chống rò.
+⭐ Q5 — Hydro mô phỏng: VAL/TEST chỉ có 2 đơn vị có đủ ý nghĩa thống kê không? Có nên dùng group k-fold?
+Quan điểm
+Không đủ để kết luận theo lớp hiếm.
+Nên dùng group k-fold trên TRAIN+VAL cho lớp REPORTABLE_LOW_N.
 
-Bám chặt slide 1 ô 2: “People label a small set; it is never trained on”.
+Lý do
+FID‑009 ghi rõ:
 
-Điểm cần siết:
+“Lớp < 20 lỗi… REPORTABLE_LOW_N… kiểm định chéo theo nhóm.”  
+(FID‑009 §2.1)
 
-Cỡ gold (khuyến nghị, không chỉ tối thiểu).
+Bent strand 15 lỗi → VAL=2, TEST=2 → không đủ để kết luận.
 
-Chất lượng người gán (review, spot check).
+Group k-fold theo đơn vị là chuẩn industry cho lớp hiếm.
 
-Định nghĩa lớp cho người gán (không chỉ prompt).
+Nguồn
+FID‑009 §2.1
 
-Tỉ lệ âm tính.
+CAL‑RPT‑022 §9
 
-Nhấn mạnh Hydro chỉ là mô phỏng.
+Độ tin cậy
+Cao.
 
-4. Phương án “tốt nhất cho dự án” nếu anh muốn nâng FID‑003 lên v0.2
-Nếu anh muốn FID‑003 thật “production‑grade” cho LineVue, tôi đề xuất:
+Chỗ thiết kế có thể đang sai
+FID‑009 chưa mô tả cách chạy group k-fold (chỉ nói “nên”).
+Nên bổ sung thuật toán cụ thể.
 
-Thêm mục 3.5 “Khuyến nghị cỡ gold theo loại lớp”
+⭐ Q6 — Vùng đệm độ giống (cosine ≥ 0.99) hợp lý không? Chọn ngưỡng thế nào khi chưa có model?
+Quan điểm
+Hợp lý, nhưng ngưỡng 0.99 phải đo lại trên dữ liệu khách, không dùng mặc định.
+Chọn ngưỡng bằng phân bố embedding, không bằng kết quả model.
 
-Thêm mục 3.6 “Review chất lượng gold” (optional, nhưng nên có)
+Lý do
+FID‑009 ghi rõ:
 
-Thêm trường definition cho lớp trong FID‑002 và dùng ở CVAT
+“Ngưỡng phải kiểm lại trên dữ liệu khách trước khi dùng.”  
+(FID‑009 §3.2)
 
-Ghi rõ tỉ lệ âm tính khuyến nghị
+DINOv2 cosine 0.99 là ngưỡng Auto_Label, không chắc phù hợp mọi khách.
 
-Thêm câu nhấn mạnh Hydro là mô phỏng
+Cách chọn ngưỡng:
+
+Lấy embedding DINOv2 của 500–1000 ảnh
+
+Tính phân bố cosine giữa ảnh gần nhau trong cùng đơn vị
+
+Chọn ngưỡng = percentile 99.9 của phân bố này
+
+Không nhìn kết quả model
+
+Nguồn
+FID‑009 §3.2
+
+CAL‑FID‑102 §12.4
+
+Độ tin cậy
+Vừa.
+
+Chỗ thiết kế có thể đang sai
+FID‑009 chưa ghi rõ phương pháp chọn ngưỡng (chỉ nói “kiểm lại”).
+Nên bổ sung quy trình chọn ngưỡng theo phân bố embedding.
+
+⭐ Kết luận tổng thể
+Thiết kế FID‑009 v0.4 đúng hướng, không có lỗi nghiêm trọng, và phù hợp với chuẩn CAL‑FID‑102 v0.3 + CAL‑RPT‑022.
+Các điểm cần bổ sung:
+
+Quy trình chọn miền TEST.
+
+Quy trình mở rộng gold.
+
+Thuật toán group k-fold cho lớp hiếm.
+
+Cảnh báo bias khi người xem nháp Stage 1.
+
+Quy trình chọn ngưỡng vùng đệm độ giống.

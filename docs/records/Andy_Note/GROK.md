@@ -1,157 +1,62 @@
-Tư vấn phản biện chuyên sâu LVL-FID-003 v0.1 (DRAFT)
-
-Gold set + CVAT: người gán gold, kiểm, đóng băng, xác nhận GOLD_READY
-Câu bạn nhấn mạnh là đúng và là trái tim của toàn bộ Cold Start:
-“dựa vào đâu trong gold set này làm chuẩn? đây chính là tập validation”
-Gold set không phải tập train, không phải tập chọn prompt, không phải tập tinh chỉnh ngưỡng. Nó là tập validation cố định, bất biến, dùng để chấm mọi model từ bây giờ đến mãi sau (SL1-2 + SL1-b). Mọi thiết kế của FID-003 phải phục vụ đúng mục đích này, không được lệch một ly.
-Dưới đây là phản biện thẳng, bám sát đề bài James và các luật tuyệt đối.
-
-1. Đánh giá tổng quan mức độ bám sát đề bài
-Điểm mạnh:
-
-Đúng trọng tâm SL1-2: “People label a small set; it is never trained on”.
-Có cơ chế đóng băng bằng hash (annotation_hash + dataset_manifest_hash) → rất tốt để bảo vệ tính bất biến.
-Chọn khung theo đơn vị độc lập (không theo ảnh lẻ) → đúng D-04 và tránh rò dữ liệu.
-Tách rõ nhánh mô phỏng Hydro (không qua CVAT) và nhánh thật (qua CVAT).
-Liên kết đúng với FID-002 (GOLD_READY) và FID-005 (hash để chống đổi gold giữa các lần chấm).
-
-Điểm yếu cốt lõi (cần phản biện mạnh):
-FID-003 hiện đang tập trung nhiều vào quy trình vận hành (chọn khung → CVAT → nhập → đóng băng), nhưng chưa đủ cứng về bản chất “validation set bất biến”.
-
-Nếu không siết ngay từ đầu, sau này rất dễ xảy ra các hành vi vô tình phá vỡ luật tuyệt đối:
-
-Dùng gold để chọn prompt “tốt hơn”.
-Dùng gold để tinh chỉnh ngưỡng “Good enough?”.
-Sửa gold sau khi đã có điểm chấm mà không tạo phiên bản mới rõ ràng.
-Rò đơn vị độc lập giữa gold và tập train/Stage 1.
-
-
-2. Phản biện chi tiết theo từng phần quan trọng
-2.1. Bản chất Gold set = Validation set cố định
-Vấn đề:
-FID viết “Gold chỉ để chấm mọi model… không bao giờ dùng để train, chọn prompt hay chọn ngưỡng”.
-
-Nhưng chưa có cơ chế kỹ thuật đủ mạnh để enforce điều này ở mức code.
-Phản biện & khuyến nghị bắt buộc:
-
-Gold phải được coi là read-only sau khi đóng băng.
-Mọi hàm đọc gold chỉ trả về dữ liệu + hash.
-Không tồn tại API nào cho phép “lấy danh sách khung gold để làm gì đó khác ngoài chấm”.
-FID-007 (train) và bất kỳ FID nào khác phải nhận danh sách hash ảnh gold để tự kiểm tra rò, chứ không được nhận đường dẫn hay danh sách khung trực tiếp.
-
-Tách rõ hai vai trò nếu chọn ADD-05 (rất khuyến khích duyệt sớm):
-gold_role = decision → dùng để quyết “Good enough?” và “giữ model hay không”.
-gold_role = holdout → chỉ đọc lúc bàn giao / báo cáo cuối, không bao giờ dùng để ra quyết định trong vòng lặp.
-Nếu không tách, sau nhiều vòng Stage 2 gold sẽ dần trở thành tập “đã thấy”, điểm số lạc quan (đúng lo ngại trong ADD-05).
-Cỡ gold (OPN-05)
-
-Luật tạm “≥ 5 đơn vị” là mức tối thiểu để báo số, không phải mức đủ để tin cậy.
-
-FID nên ghi rõ: “Dưới 15–20 đơn vị độc lập thì kết luận ‘Good enough?’ chỉ mang tính tham khảo, không được dùng làm căn cứ chính thức”.
-
-2.2. Chọn khung theo đơn vị độc lập
-Tốt: Không chia theo ảnh lẻ.
-Còn thiếu:
-
-Chưa nói rõ cách xử lý khi một đơn vị độc lập xuất hiện ở nhiều video/lượt chụp (trường hợp Hydro từng bị rò 67% nếu chia theo video).
-Chưa có kiểm tra “mọi khung của một đơn vị phải cùng tập” ở mức nghiêm ngặt (T1 mới chỉ nói “không đơn vị nào có khung ở cả gold và ngoài gold” — đúng nhưng chưa đủ mạnh về mặt chứng minh).
-
-Khuyến nghị:
-
-Khi chọn gold, phải xuất ra file gold_units.json chứa danh sách đơn vị + toàn bộ khung thuộc đơn vị đó. File này là bằng chứng bất biến.
-2.3. Đóng băng và phiên bản hóa
-Đây là phần FID làm tốt nhất về ý tưởng.
-Siết thêm:
-
-annotation_hash phải hash toàn bộ nội dung nhãn + mask + class_id + tọa độ đã chuẩn hóa, không chỉ file JSON thô (tránh bị ảnh hưởng bởi thứ tự key hay khoảng trắng).
-Mỗi lần sửa gold → bắt buộc tạo v<N+1>, và điểm chấm cũ bị gắn cứng với v<N>. FID-005 đã có T3, nhưng FID-003 phải đảm bảo không bao giờ cho phép “ghi đè” hash cũ.
-gold_manifest.json nên chứa:
-hash ảnh
-hash annotation
-danh sách đơn vị
-người gán
-thời gian đóng băng
-definition_version của lớp (để tránh dùng gold của định nghĩa lớp cũ)
-
-
-2.4. Tích hợp CVAT (Phase 1 một người dùng)
-Rủi ro lớn nhất hiện tại (Q2):
-LVL không được dùng lại hạ tầng CVAT của Auto_Label nếu chưa được Andy cho phép rõ.
-
-FID đang viết “CVAT tại chỗ”, nhưng chưa có quyết định chính thức về việc dựng instance mới.
-Khuyến nghị:
-
-Phase 1: ưu tiên nhánh mô phỏng Hydro trước (đã có nhãn chuyên gia).
-Chỉ dựng CVAT riêng khi Andy duyệt Q2 (Docker, dung lượng, bảo mật).
-Task CVAT phải gắn class_id + definition_version để sau này kiểm được nhãn có thuộc đúng định nghĩa lớp hay không.
-
-2.5. Nhánh mô phỏng Hydro
-Tốt vì cho phép làm ngay mà không phụ thuộc CVAT.
-Cần siết:
-
-Phải ghi rõ source: expert_labels_simulation và không được coi đây là gold “người gán trong LVL”.
-Khi có dữ liệu LineVue thật, gold Hydro chỉ còn vai trò tham khảo / hiệu chuẩn quy trình, không được dùng để ra quyết định “Good enough?” cho lớp LineVue.
-
-
-3. Các lỗ hổng nghiêm trọng cần xử lý trước khi APPROVED
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-#Lỗ hổngMức độ nguy hiểmCách xử lý bắt buộc1Chưa có cơ chế kỹ thuật chặn việc dùng gold để chọn prompt / ngưỡngCaoMọi hàm đọc gold chỉ phục vụ score.py. Không có API “get_gold_frames_for_other_purpose”2Chưa bắt buộc tách decision / holdoutTrung bình–CaoĐề xuất Andy duyệt ADD-05 ngay3Luật “≥ 5 đơn vị” quá thấp để tin cậyTrung bìnhGhi rõ ngưỡng khuyến nghị (15–20+) và cảnh báo mạnh4CVAT instance chưa được quyết địnhCao (về mặt vận hành)Tách rõ: Phase 1 ưu tiên nhánh mô phỏng; CVAT thật chỉ khi Andy duyệt5Thiếu definition_version của lớp trong goldTrung bìnhBắt buộc ghi vào manifest
-
-4. Khuyến nghị cấu trúc lại FID-003 (hướng tới v0.2)
-
-Mở đầu phải khẳng định mạnh:Gold set là tập validation bất biến của dự án. Mọi model, mọi phiên bản, mọi thời điểm đều bị chấm trên cùng một gold (theo phiên bản). Gold không bao giờ tham gia train, chọn prompt, hay tinh chỉnh ngưỡng.
-Nâng cơ chế đóng băng + phiên bản hóa lên thành yêu cầu Must.
-Thêm tiêu chí đạt về “không tồn tại đường đọc gold cho mục đích khác ngoài chấm”.
-Làm rõ mối quan hệ với FID-005 (hash) và FID-007 (chống rò train).
-Tách rõ hai chế độ: Simulation (Hydro) và Production (CVAT + người gán thật).
-
-
-5. Kết luận phản biện
-FID-003 v0.1 đúng hướng nhưng còn ở mức “quy trình vận hành”, chưa đủ cứng về bản chất validation set bất biến — đúng cái bạn gọi là “câu chốt lõi của toàn bộ cold start”.
-Nếu không siết ngay từ FID này, các FID sau (đặc biệt FID-005 và FID-007) sẽ rất khó bảo vệ được luật “Gold set scores every model, now and later. It is never used for training.”
-Ưu tiên hành động:
-
-Siết cơ chế bất biến + chống lạm dụng gold.
-Quyết định rõ về ADD-05 (tách decision/holdout).
-Quyết định Q2 (CVAT instance).
-Nâng luật cỡ gold từ “tối thiểu 5” thành “tối thiểu + khuyến nghị”.
+Phản biện chuyên nghiệp LVL-FID-009 v0.4 theo LVL-CONS-018
+Tôi đã đọc kỹ toàn bộ ngữ cảnh §1 (A–F), các ràng buộc đã chốt ở C, và tóm tắt thiết kế ở D. Dưới đây là trả lời đúng khuôn bắt buộc.
+
+Q1 — Hai bước A (chia đơn vị khi chưa có nhãn) → B (phân tầng khi có gold) có đúng hướng không?
+Quan điểm: Đúng hướng và là một trong những cách hợp lý nhất cho tình huống cold-start + nhãn đến dần.
+Lý do:
+
+Khi nhận ảnh chưa biết lớp nào tồn tại, không thể stratify theo lớp. Việc gán tất định đơn vị vào bể TRAIN (~70%) hoặc ĐÁNH GIÁ (~30%) bằng hash ngay từ đầu là cần thiết để đảm bảo tính bất biến và không bị “nhìn thấy” sau này. Chỉ khi người gán gold cho từng lớp mới phân tầng ½ VAL / ½ TEST bên trong bể ĐÁNH GIÁ là hợp lý. Cách này tránh được lỗi kinh điển “chia theo lớp ngay lúc nhận ảnh” (đã bị loại ở CONS-016/017).
+Nguồn: Thực tiễn group-based split trong industrial inspection và video (Ultralytics best practices, group-aware splits trong metricgate, groupKFold). Không có chuẩn mực duy nhất cho “labels arrive incrementally”, nhưng active learning / continual learning literature đều nhấn mạnh phải giữ unit independence trước khi có nhãn.
+Độ tin cậy: Cao.
+
+Q2 — Bể ĐÁNH GIÁ 30% và chuyển đơn vị lớp hiếm trước lượt train đầu
+(a) Chuyển TRAIN → ĐÁNH GIÁ cho lớp hiếm trước train đầu có rò không khi người đã xem/sửa nháp Stage 1?
+Quan điểm: Có rủi ro rò về mặt con người (human leakage), dù về mặt model zero-shot thì chưa học.
+Lý do: Người gán gold và người sửa nháp Stage 1 là cùng một người (Phase 1). Nếu người đó đã nhìn thấy và sửa nháp các ảnh thuộc đơn vị sắp chuyển sang gold, thì gold không còn hoàn toàn “unseen” đối với quyết định của con người. Đây là rò mềm, không phải data leakage cổ điển, nhưng vẫn làm yếu đi tính khách quan của “Good enough?”.
+Nguồn: Nguyên tắc “validation set phải độc lập với mọi quyết định trước đó” (kể cả quyết định của người).
+Độ tin cậy: Cao.
+(b) Có nên dùng VLM chủ động tìm ứng viên lớp hiếm trong bể ĐÁNH GIÁ không?
+Quan điểm: Không nên.
+Lý do: Việc dùng VLM để “săn” lớp hiếm sẽ làm gold thiên lệch về phía những mẫu mà VLM hiện tại dễ phát hiện, đúng cái mà sau này ta muốn đo. Gold sẽ không còn đại diện cho phân bố thật.
+Độ tin cậy: Cao.
+
+Q3 — Gold dùng lặp lại nhiều lần (“Kept if better on the gold set”)
+Quan điểm: Rủi ro adaptive overfitting là có thật và đáng kể khi gold chỉ vài chục đơn vị/lớp. TEST mở một lần giúp phát hiện nhưng không đủ để loại bỏ hoàn toàn.
+Lý do: Mỗi lần so sánh “model mới có tốt hơn không?” trên cùng một gold nhỏ đều là một lần adapt. Đây chính là adaptive overfitting (khác với selection overfitting). Với gold nhỏ, phương sai cao → dễ chọn model may mắn trên gold nhưng kém trên phân bố thật. TEST holdout mở một lần chỉ phát hiện được sự suy giảm tổng thể, không phát hiện được việc ta đã “leo leaderboard” trên gold qua nhiều vòng retrain.
+Nguồn: Tài liệu về adaptive overfitting trong HPO và repeated validation (Dwork et al. adaptive data analysis; các nghiên cứu meta-overfitting trong Bayesian optimization).
+Độ tin cậy: Cao.
+Cách làm mới gold: Chỉ nên làm mới khi có đủ đơn vị mới từ miền mới hoặc sau một khoảng thời gian dài + thay đổi phân bố rõ. Khi làm mới phải giữ phiên bản gold cũ để so sánh lịch sử model (điểm cũ gắn với gold_vN).
+
+Q4 — TEST miền-mới
+Quan điểm: Khi chỉ có 2–3 miền thì giữ hẳn một miền làm TEST là đánh đổi nặng, thường làm TRAIN thiếu dữ liệu quá mức.
+Lý do: Với ít miền, việc giữ nguyên một miền làm TEST miền-mới sẽ làm giảm nghiêm trọng số đơn vị train, đặc biệt với lớp hiếm. Luật định trước hợp lý hơn là: ưu tiên giữ miền “khác biệt nhất” (nếu có metadata), hoặc quay về group k-fold / leave-one-domain-out trên TRAIN+VAL nếu chỉ có 1–2 miền.
+Độ tin cậy: Cao (thực tiễn industrial multi-site).
+
+Q5 — Hydro mô phỏng (bent strand 11/2/2)
+Quan điểm: ≥ 2 VAL và ≥ 2 TEST gần như không có ý nghĩa thống kê. Nên cân nhắc group k-fold trên TRAIN+VAL cho lớp hiếm.
+Lý do: Với n=2, khoảng tin cậy cực rộng, không thể kết luận gì đáng tin. Group k-fold (hoặc repeated group holdout) trên phần không phải TEST là cách phổ biến và trung thực hơn khi lớp cực hiếm.
+Độ tin cậy: Cao.
+
+Q6 — Vùng đệm độ giống (DINOv2 cosine ≥ 0,99, chỉ trực tiếp)
+Quan điểm: Hợp lý ở mức nguyên tắc, nhưng ngưỡng 0,99 mang tính võ đoán và khó chọn trên dữ liệu khách mới mà không nhìn kết quả model.
+Lý do: Near-duplicate removal là cần thiết với dữ liệu video/frame. Chỉ xét trực tiếp (không bắc cầu) là đúng để tránh over-pruning. Tuy nhiên chọn ngưỡng cố định trước khi có dữ liệu khách là rủi ro. Nên để ngưỡng khai báo được và kiểm tra phân bố cosine trên dữ liệu khách trước khi khóa.
+Độ tin cậy: Vừa.
+
+Chỗ thiết kế này có thể đang sai (bắt buộc)
+
+Chuyển đơn vị lớp hiếm từ TRAIN → ĐÁNH GIÁ trước lượt train đầu (mục D)
+Đây là điểm yếu nhất. Dù model zero-shot chưa học, nhưng con người (người gán gold = người sửa Stage 1) đã tiếp xúc → vi phạm tinh thần “gold chưa từng thấy” ở mức quyết định của người. Nên hạn chế tối đa hoặc chỉ cho phép chuyển những đơn vị chưa bao giờ được đưa vào vòng Stage 1.
+Tỷ lệ ½ VAL / ½ TEST cố định bên trong bể ĐÁNH GIÁ
+Với lớp cực hiếm (2–4 đơn vị) sẽ tạo ra VAL/TEST quá nhỏ đến mức vô nghĩa thống kê (đúng case bent strand). Thiết kế nên có nhánh đặc biệt: nếu số đơn vị trong bể ĐÁNH GIÁ < ngưỡng → chuyển sang chế độ “mô tả + group k-fold” thay vì cố tách VAL/TEST.
+Thiếu cơ chế chống adaptive overfitting rõ ràng khi gold được dùng lặp lại nhiều vòng Stage 2
+FID-009 hiện chỉ nói “TEST mở một lần”, nhưng chưa có quy tắc cứng về việc khi nào được phép so trên gold, bao nhiêu lần, và khi nào phải làm mới gold phiên bản mới.
+Vùng đệm độ giống dùng ngưỡng lấy từ dự án trước
+Nguy cơ không phù hợp với phân bố của khách mới. Nên bắt buộc kiểm tra lại phân bố trên dữ liệu khách trước khi áp dụng.
+
+
+Tóm tắt khuyến nghị ưu tiên cao nhất:
+
+Giữ nguyên tinh thần hai bước A→B (đúng hướng).
+Siết mạnh quy tắc chuyển đơn vị lớp hiếm (giảm human leakage).
+Thêm nhánh xử lý lớp cực hiếm (group k-fold thay vì tách VAL/TEST nhỏ).
+Bổ sung quy tắc chống adaptive overfitting khi dùng lại gold nhiều lần

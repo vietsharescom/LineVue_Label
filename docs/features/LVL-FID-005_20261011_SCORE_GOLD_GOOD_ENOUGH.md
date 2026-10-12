@@ -1,5 +1,5 @@
 # LVL-FID-005 — Chấm nháp trên gold + quyết "Good enough?" (slide 1 ô 5)
-ID: LVL-FID-005 | Version: v1.0 | Status: APPROVED | Date: 2026-10-11
+ID: LVL-FID-005 | Version: v2.0 | Status: APPROVED | Date: 2026-10-11
 Truy vết: SRS-CS-003, SRS-CS-004, SRS-CS-008, SRS-CS-009, SRS-CS-010 (SL1-2, SL1-5, SL1-Y, SL1-N, SL1-b) · ADD-05 (chờ Andy) · dùng lại LVL-FID-001 §3.4 · quyết định 19
 Owner: Andy Phan | Author: Claude | Làm ở: `src/lvl/score.py` (đã có, FID-001) + `src/lvl/score_mask.py`, `src/lvl/decide.py` (mới) | Cross-check: LVL-CONS-007 (Pilot), LVL-CONS-008 (GPT)
 
@@ -22,7 +22,7 @@ Ba việc **tách riêng**:
 - Chấm box / điểm (FID-001) và mask (mới).
 - So "SAM 3 giúp hay hại".
 - Bảng nháp sai lớp.
-- OBB phụ.
+- OBB (chính thức từ v1.1, quyết định 25).
 - Tệp chấm tái lập được.
 - Tệp quyết định.
 - So 2 model trên cùng gold.
@@ -85,13 +85,13 @@ Ba việc **tách riêng**:
 - Ô (A, B) = số **đơn vị độc lập** có ít nhất một nháp của prompt A ghép được (IoU ≥ 0,3) với gold B. Kèm số cặp. Gold B chỉ đếm 1 lần cho mỗi hàng.
 - Đây là lỗi định vị / nhầm lớp **theo phép ghép hình học**. Bảng **không kết luận** nguyên nhân (prompt, vật khó phân biệt, box lệch, định nghĩa nhãn); chỉ chỉ ra chỗ cần điều tra.
 
-### 3.6 OBB (phụ, có điều kiện — OPN-08)
-**Không** là tiêu chí "good enough" cho đến khi OPN-08 được chốt. Nếu báo:
-- OBB = hình chữ nhật xoay nhỏ nhất bao mask.
-- Sai lệch góc tính **mod 180°**. Vật gần vuông (cạnh dài / cạnh ngắn < 1,2) không báo góc.
-- Sai lệch tâm theo pixel và theo phần trăm cạnh dài.
-- Chỉ trên cặp trúng, và ghi rõ kết quả không gồm vật bị bỏ sót.
-
+### 3.6 OBB (chính thức — quyết định 25, v1.1)
+OBB là đầu ra **bắt buộc** (Andy #117): báo **cùng** mask và box ở mỗi lần chấm.
+- OBB dự đoán và OBB gold đều tính từ **mask** (dự đoán / gold) bằng cùng `geometry.py` + `geometry_version` (FID-004 §3.3) → so cùng thước.
+- **Số chính của OBB:** IoU xoay (giao đa giác / hợp đa giác), ghép 1–1 cùng luật §3.2, F1 theo lớp ở cùng ngưỡng IoU chính; KTC bootstrap theo đơn vị độc lập như mask.
+- **Góc:** sai lệch tính **mod 180°**, chỉ trên cặp trúng **không** có `angle_unstable` / `obb_multi_part`; sai lệch tâm theo pixel và theo % cạnh dài. Ghi rõ không gồm vật bị bỏ sót.
+- **Vai trò trong "good enough":** người quyết thấy số OBB cùng mask / box và có thể dựa vào (ghi trong `basis`); **ngưỡng không đặt trước** (OPN-04).
+- Hydro: đối chiếu thêm với 260 box xoay chuyên gia (LVL-DS-001) → kiểm quy ước góc, báo riêng.
 ### 3.7 Quyết định
 ```
 decide.record(project_id, class_id, definition_version, YES|NO, người, lý do, basis, evaluation_id)
@@ -142,7 +142,7 @@ decide.record(project_id, class_id, definition_version, YES|NO, người, lý do
 | Q3 | Tách gold (ADD-05)? | Đề xuất **có** khi gold LineVue đủ đơn vị; FID-005 đã hỗ trợ `gold_role` |
 | Q4 | Ngưỡng IoU **chính** cho mask khi quyết good enough: 0,3 (cùng thang FID-001 / EXP-001) hay 0,5 (Grok đề xuất)? Luôn báo cả 0,3 / 0,5 / 0,7 | Đề xuất **giữ 0,3 làm số chính** (nhất quán với box và với số đã đo), xem thêm 0,5 / 0,7 — Andy quyết (LVL-CONS-009) |
 | R1 | Gold nhỏ (OPN-05) → KTC rộng | ≥ 5 đơn vị chỉ là tối thiểu; luôn báo KTC + số đơn vị |
-| R2 | OBB chưa chốt (OPN-08) | Chỉ báo phụ |
+| R2 | OBB: James chưa trả lời dùng vào việc gì thêm (OPN-08) | Andy chốt bắt buộc (quyết định 25); chấm IoU xoay, ngưỡng không đặt trước |
 
 ## 7. Lịch sử
 | Version | Date | Thay đổi |
@@ -153,3 +153,5 @@ decide.record(project_id, class_id, definition_version, YES|NO, người, lý do
 | v0.4 | 2026-10-11 | LVL-CONS-008 (GPT, 13 / 13 ý nhận): bảo vệ gold (không chọn trên gold, ngưỡng định trước, `gold_role`, ADD-05, danh sách hash ảnh + đơn vị gold cho FID-007); bảng ca biên mask (mask dự đoán rỗng = đầu ra lỗi, không "bỏ"); định nghĩa mask IoU đầu–cuối; bootstrap ghép cặp tính lại; 3 câu hỏi SAM 3 + giới hạn diễn giải; định nghĩa bảng A × B; OBB phụ (góc mod 180°); quyết định gắn `evaluation_id` + phiên bản, quyết định lại = sự kiện mới; 4 hash; tệp chấm không ghi đè; T1–T6 mở rộng — Andy #83 |
 | v0.5 | 2026-10-11 | LVL-CONS-009 (Grok, nhận 3): nhánh nháp chỉ có box; `basis` = ghi chú bắt buộc + cấu trúc tuỳ chọn; FID-005 chỉ gọi hàm chuyển của FID-002 (T7); Q4 ngưỡng IoU chính cho mask — Andy #84 |
 | v1.0 | 2026-10-11 | **APPROVED** — Andy: "duyệt fid 005 v0.5" (#85). Nội dung như v0.5. Các khuyến nghị trong §6 coi như được nhận theo bản duyệt: Q1 không đặt ngưỡng trước; Q2 mask là phép đo chính; **Q4 IoU 0,3 là số chính** (báo kèm 0,5 / 0,7). Q3 (tách gold, ADD-05) vẫn phụ thuộc Andy chọn ADD-05 trong PA-009 |
+| v1.1 | 2026-10-11 | Andy #117 (quyết định 25): §3.6 OBB thành **chính thức** — IoU xoay F1 theo lớp, góc chỉ khi ổn định, gold OBB từ mask gold; R2 sửa. **DRAFT chờ Andy duyệt lại** (v1.0 vẫn là bản APPROVED tới khi duyệt) |
+| v2.0 | 2026-10-11 | **APPROVED** — Andy #169 "duyệt FID-003 v1.2 + FID-005 v1.1" (trước đó #168 "005 … cũng đã approve"). Nội dung như v1.1: §3.6 OBB đầu ra chính thức (IoU xoay, F1 theo lớp, góc chỉ khi ổn định; quyết định 25). PA-014 đóng |

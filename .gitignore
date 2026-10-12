@@ -10,6 +10,7 @@ venv/
 
 # LVL (2026-10-10): du lieu / model ngoai git; ho so phien can trong git
 data/
+/projects/
 models/
 runs/
 _inbox/
