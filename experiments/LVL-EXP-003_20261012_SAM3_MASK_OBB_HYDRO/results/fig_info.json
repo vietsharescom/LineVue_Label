@@ -1,0 +1,25 @@
+{
+ "s0": {
+  "box_iou_vs_expert": [
+   0.7287878404693862,
+   0.8474693145772997,
+   0.21349499209277806
+  ],
+  "point_chosen_px": [
+   548007,
+   549224,
+   552652
+  ]
+ },
+ "angle_pair": {
+  "frame": "C02_A01_frame_000128",
+  "unit": "C02:041_01",
+  "class_id": "spaced_strand",
+  "angle_excluded_reason": null,
+  "obb_iou": 0.3110091935768059,
+  "angle_err_deg": 1.02443619389798,
+  "center_err_px": 31.372100604159495,
+  "long_side_ratio": 1.003816939631862,
+  "short_side_ratio": 0.3265905621792599
+ }
+}

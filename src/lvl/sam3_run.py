@@ -103,6 +103,11 @@ class Segmenter:
         return {}
 
     def vram_mb(self):
+        """Dinh da cap phat (max_memory_allocated) tu lan dat lai gan nhat — KHONG phai muc hien tai."""
+        return None
+
+    def vram_now_mb(self):
+        """Muc dang cap phat hien tai (memory_allocated) — dung cho 'sau nap' / 'sau giai phong' (EXP-003 §4.2)."""
         return None
 
     def reset_peak(self):
@@ -179,6 +184,10 @@ class Sam3TrackerSegmenter(Segmenter):
     def vram_mb(self):
         t = getattr(self, "_torch", None)
         return round(t.cuda.max_memory_allocated() / 2**20, 1) if t is not None and t.cuda.is_available() else None
+
+    def vram_now_mb(self):
+        t = getattr(self, "_torch", None)
+        return round(t.cuda.memory_allocated() / 2**20, 1) if t is not None and t.cuda.is_available() else None
 
     def reset_peak(self):
         t = getattr(self, "_torch", None)

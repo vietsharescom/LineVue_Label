@@ -1,0 +1,21 @@
+{
+ "perf_clean": {
+  "qwen3vl_2b": {
+   "n": 2023,
+   "excluded": 0,
+   "sec_median": 2.289,
+   "vram_peak": 4437
+  },
+  "qwen3vl_4b": {
+   "n": 2019,
+   "excluded": 4,
+   "sec_median": 3.234,
+   "vram_peak": 3569
+  }
+ },
+ "dev_example_frames": [
+  "C03_A01_frame_000195",
+  "C03_A03_frame_000123",
+  "C01_A03_frame_000011"
+ ]
+}

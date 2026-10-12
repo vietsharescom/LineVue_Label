@@ -1,32 +1,52 @@
 {
- "frame": "C01_B01_frame_000147",
+ "frame": "C03_A01_frame_000195",
  "boxes_xywh": [
   [
-   210.59,
-   568.97,
-   75.04999999999998,
-   109.52999999999997
+   881.34,
+   430.62,
+   337.98000000000013,
+   161.24
+  ],
+  [
+   1538.71,
+   452.31,
+   380.0799999999999,
+   166.73999999999995
+  ],
+  [
+   0.0,
+   469.47,
+   50.3,
+   160.61
   ]
  ],
  "points": [
   [
-   249.5,
-   622.5
+   1069.5,
+   517.5
+  ],
+  [
+   1751.5,
+   528.5
+  ],
+  [
+   20.5,
+   519.5
   ]
  ],
- "nvidia_smi_before_mb": 1618,
+ "nvidia_smi_before_mb": 1022,
  "env": {
   "transformers": "5.14.1",
   "torch": "2.13.0+cu130",
   "cuda": "13.0",
   "gpu": "NVIDIA GeForce RTX 2060"
  },
- "load_s": 10.15,
+ "load_s": 7.2,
  "vram_after_load_mb": 913.9,
  "box_1": {
   "n_prompts": 1,
   "n_returned": 1,
-  "seconds": 0.172,
+  "seconds": 0.12,
   "per_prompt": [
    {
     "masks_shape": [
@@ -35,18 +55,18 @@
      1920
     ],
     "iou_scores": [
-     0.7866
+     0.8926
     ],
     "fg_px": [
-     2085
+     29242
     ]
    }
   ]
  },
  "box_many": {
-  "n_prompts": 1,
-  "n_returned": 1,
-  "seconds": 0.312,
+  "n_prompts": 3,
+  "n_returned": 3,
+  "seconds": 0.353,
   "per_prompt": [
    {
     "masks_shape": [
@@ -55,55 +75,41 @@
      1920
     ],
     "iou_scores": [
-     0.7866
+     0.8926
     ],
     "fg_px": [
-     2085
+     29245
+    ]
+   },
+   {
+    "masks_shape": [
+     1,
+     1080,
+     1920
+    ],
+    "iou_scores": [
+     0.9438
+    ],
+    "fg_px": [
+     37148
+    ]
+   },
+   {
+    "masks_shape": [
+     1,
+     1080,
+     1920
+    ],
+    "iou_scores": [
+     0.2217
+    ],
+    "fg_px": [
+     1804
     ]
    }
   ]
  },
  "box_zero_area_raw": {
-  "n_prompts": 1,
-  "n_returned": 1,
-  "seconds": 0.316,
-  "per_prompt": [
-   {
-    "masks_shape": [
-     1,
-     1080,
-     1920
-    ],
-    "iou_scores": [
-     0.1099
-    ],
-    "fg_px": [
-     13
-    ]
-   }
-  ]
- },
- "box_outside_raw": {
-  "n_prompts": 1,
-  "n_returned": 1,
-  "seconds": 0.317,
-  "per_prompt": [
-   {
-    "masks_shape": [
-     1,
-     1080,
-     1920
-    ],
-    "iou_scores": [
-     0.3523
-    ],
-    "fg_px": [
-     0
-    ]
-   }
-  ]
- },
- "box_tiny_2px": {
   "n_prompts": 1,
   "n_returned": 1,
   "seconds": 0.323,
@@ -115,10 +121,50 @@
      1920
     ],
     "iou_scores": [
-     0.3835
+     0.121
     ],
     "fg_px": [
-     38
+     9
+    ]
+   }
+  ]
+ },
+ "box_outside_raw": {
+  "n_prompts": 1,
+  "n_returned": 1,
+  "seconds": 0.319,
+  "per_prompt": [
+   {
+    "masks_shape": [
+     1,
+     1080,
+     1920
+    ],
+    "iou_scores": [
+     0.5527
+    ],
+    "fg_px": [
+     6
+    ]
+   }
+  ]
+ },
+ "box_tiny_2px": {
+  "n_prompts": 1,
+  "n_returned": 1,
+  "seconds": 0.314,
+  "per_prompt": [
+   {
+    "masks_shape": [
+     1,
+     1080,
+     1920
+    ],
+    "iou_scores": [
+     0.3972
+    ],
+    "fg_px": [
+     24
     ]
    }
   ]
@@ -126,7 +172,7 @@
  "point_1": {
   "n_prompts": 1,
   "n_returned": 1,
-  "seconds": 0.374,
+  "seconds": 0.366,
   "per_prompt": [
    {
     "masks_shape": [
@@ -135,22 +181,22 @@
      1920
     ],
     "iou_scores": [
-     0.7373,
-     0.0025,
-     0.0175
+     0.1396,
+     0.7158,
+     0.1415
     ],
     "fg_px": [
-     872,
-     562021,
-     77579
+     26615,
+     548008,
+     196800
     ]
    }
   ]
  },
  "point_many": {
-  "n_prompts": 1,
-  "n_returned": 1,
-  "seconds": 0.334,
+  "n_prompts": 3,
+  "n_returned": 3,
+  "seconds": 0.357,
   "per_prompt": [
    {
     "masks_shape": [
@@ -159,14 +205,48 @@
      1920
     ],
     "iou_scores": [
-     0.7373,
-     0.0025,
-     0.0175
+     0.1398,
+     0.7158,
+     0.1416
     ],
     "fg_px": [
-     872,
-     562021,
-     77579
+     26606,
+     548007,
+     196199
+    ]
+   },
+   {
+    "masks_shape": [
+     3,
+     1080,
+     1920
+    ],
+    "iou_scores": [
+     0.0621,
+     0.957,
+     0.3755
+    ],
+    "fg_px": [
+     30367,
+     549224,
+     264485
+    ]
+   },
+   {
+    "masks_shape": [
+     3,
+     1080,
+     1920
+    ],
+    "iou_scores": [
+     0.0038,
+     0.8062,
+     0.2727
+    ],
+    "fg_px": [
+     108,
+     552652,
+     310938
     ]
    }
   ]
@@ -174,7 +254,7 @@
  "half_size_box_1": {
   "n_prompts": 1,
   "n_returned": 1,
-  "seconds": 0.316,
+  "seconds": 0.318,
   "per_prompt": [
    {
     "masks_shape": [
@@ -183,10 +263,10 @@
      960
     ],
     "iou_scores": [
-     0.7773
+     0.9102
     ],
     "fg_px": [
-     575
+     7523
     ]
    }
   ]
@@ -200,5 +280,5 @@
   540
  ],
  "peak_vram_mb": 1133.8,
- "nvidia_smi_after_unload_mb": 1820
+ "nvidia_smi_after_unload_mb": 1225
 }

@@ -47,6 +47,14 @@ EXP **ĐẠT** khi C0 đạt. C1 / C2 / C4 ghi ở §5.
 Dòng `Chạy` ở đầu. `run_exp.py` từ chối nếu README chưa APPROVED; tự ghi `RUN_INFO.json` + `RUN_HISTORY.jsonl` + log riêng từng lượt (CA-010). Chạy nền; dở thì chạy lại, `_run_calls` bỏ lượt đã có. Chỉ chạy sau khi code đã commit (CA-007).
 
 ## 4. Kết quả
+**Báo cáo Word cho người đọc (Andy):** [report_v1.1.docx](report_v1.1.docx) — 6 trang, 5 hình (`figs/`, dựng bằng [fig_exp002.py](fig_exp002.py); Word bằng [make_report.py](make_report.py); số đọc từ `results/` và `runs/` — không gõ tay; số phụ của hình: `results/fig_info.json`). Ảnh minh hoạ chỉ dùng khung DEV (TRAIN) — gold không vẽ ra (FID-003 §3.5). Thêm (V0): 2B trả “không có” 0 / 2.023 lượt, 4B 281 / 2.019 (cụm ~1,1 s ở hình 4).
+
+![B3 hiệu chuẩn: bộ chấm LVL tái lập số 6 model đã lưu](figs/fig3_calibration.png)
+![F1 theo lớp 2B / 4B với KTC 95 %](figs/fig1_f1_per_class.png)
+![Precision / recall theo lớp và % khung không có lớp mà vẫn vẽ box](figs/fig2_precision_recall.png)
+![Tốc độ và VRAM (bỏ 4 lượt lỗi CA-012)](figs/fig4_performance.png)
+![Ví dụ khung DEV: nhãn chuyên gia vs box 2B / 4B](figs/fig5_dev_examples.png)
+
 Nguồn (V0, đọc 2026-10-12 sau lượt chạy kết thúc 10:58, mã thoát 0): `results/calibration.json`, `results/metrics_qwen3vl_2b.json`, `results/metrics_qwen3vl_4b.json`, `RUN_INFO.json`, `RUN_HISTORY.jsonl`; dữ liệu thô `runs/LVL-EXP-002/pred_qwen3vl_{2b,4b}.jsonl` (ngoài git).
 
 ### 4.1 Hợp lệ (C0)

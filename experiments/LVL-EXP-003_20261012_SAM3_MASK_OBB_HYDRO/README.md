@@ -1,5 +1,5 @@
 # LVL-EXP-003 — SAM 3: box / điểm → mask → OBB trên hydro_sim (spike S0, VRAM theo pha, tất định, chất lượng 2 tầng)
-ID: LVL-EXP-003 | Version: v1.1 | Status: APPROVED | Date: 2026-10-12
+ID: LVL-EXP-003 | Version: v1.2 | Status: APPROVED | Date: 2026-10-12
 Truy vết: SRS-CS-007 (SL1-4 *"SAM 3 makes masks — Box prompt → mask → OBB"*), SRS-ST1-003, SRS-CS-008 (SL1-5) · LVL-FID-004 v1.0 (T0, T4, T5, §5 EXP chất lượng), LVL-FID-005 v2.0 (§3.2–3.6), LVL-FID-003 v2.0 §3.5 · LVL-RPT-005 v1.0 bước **E5** · licence `model_licences.sam3` (Andy #172) · phản biện [LVL-CONS-020 v1.0](../../docs/records/consultations/LVL-CONS-020_20261012_EXP003_REQUEST.md) (Pilot · Grok · GPT → E1–E10)
 Owner: Andy Phan | Author: Claude | Chạy (PowerShell, `$env:PYTHONPATH='src'`): **lượt 1** `python scripts/run_exp.py LVL-EXP-003 -- python experiments/LVL-EXP-003_20261012_SAM3_MASK_OBB_HYDRO/exp003.py all` (S0, T4, T5, kiểm góc — **tự dừng**) → ghi ước tính giờ GPU vào §4.2, Andy cho chạy → **lượt 2** `… exp003.py heavy --andy-ok "<lời Andy>"` (tầng (a), (b)); lượt 2 **tự từ chối** nếu thiếu `run1_manifest.json`, config / `exp003.py` / trọng số đổi sau lượt 1, thiếu lời Andy, hoặc T5a không PASS mà không có `--accept-t5` | Phần nặng: `runs/LVL-EXP-003/` + nháp mask `projects/hydro_sim/preds/<lớp>/sam3_exp003_*.jsonl` (ngoài git)
 
@@ -62,6 +62,14 @@ EXP **ĐẠT** khi C0 đạt. Không quyết YES / NO ở đây.
 | Q2 | Tầng (b) chạy cả 2B và 4B | **Có** — ba nguồn đồng ý; chốt trước, không chọn model trên gold |
 
 ## 4. Kết quả
+**Báo cáo Word cho người đọc (Andy):** [report_v1.2.docx](report_v1.2.docx) — 5 trang, 5 hình (`figs/`, dựng bằng [fig_exp003.py](fig_exp003.py); Word bằng [make_report.py](make_report.py), số đọc từ `results/` — không gõ tay). README này là hồ sơ kỹ thuật (truy vết, tiêu chí, V0–V3). Số phụ của hình: `results/fig_info.json`.
+
+![S0 — 3 box chuyên gia → 3 mask SAM 3 đúng thứ tự (khung C03_A01_frame_000195)](figs/fig1_s0_box.png)
+![S0 — 1 điểm → 3 mask; luật “điểm số cao nhất” chọn mask cả sợi cáp](figs/fig2_s0_point.png)
+![T4 — VRAM theo pha Qwen → giải phóng → SAM 3](figs/fig3_t4_vram.png)
+![Kiểm góc — OBB từ mask chuyên gia vs box xoay chuyên gia (cặp ổn định)](figs/fig4_angle.png)
+![EXP-002 — F1 box zero-shot theo lớp (đầu vào tầng b)](figs/fig5_exp002_f1.png)
+
 **Lượt 1** chạy 2026-10-12 (log `runs/LVL-EXP-003/stdout_20261012T150521Z.log`, mã thoát 0; `results/s0.json`, `t4.json`, `t5.json`, `angle_check.json`, `run1_manifest.json` — V0 đọc trực tiếp). Môi trường: transformers 5.14.1 · torch 2.13.0+cu130 · CUDA 13.0 · RTX 2060 · trọng số `facebook/sam3` revision `3c879f39…` · fp16. Cổng licence **PASS**. `run1_manifest.git_dirty = true` chỉ vì `results/`, `RUN_INFO.json`, `RUN_HISTORY.jsonl` chưa commit — `src/` và `exp003.py` sạch (commit `d39108f`).
 
 ### 4.1 S0 — hợp đồng API (khung dev `C01_B01_frame_000147`, 1920 × 1080)
@@ -76,7 +84,17 @@ EXP **ĐẠT** khi C0 đạt. Không quyết YES / NO ở đây.
 | nhiều điểm | ánh xạ từng điểm ↔ mask | **CHƯA THỬ** — chỉ có 1 điểm (cùng lý do 3 box) | ⚠️ thiếu |
 | ảnh nửa kích thước | mask theo kích thước ảnh vào | mask `(1, 540, 960)`, 575 px ≈ ¼ của 2.085 (đúng tỉ lệ diện tích), `iou_scores` 0,777 | ✅ |
 - `iou_scores` là điểm model tự chấm (vd box ngoài ảnh mask rỗng vẫn 0,35) — **không** dùng làm chất lượng (FID-004 §3.4).
-- **Việc cần làm trước lượt 2:** chạy lại S0 trên `C03_A01_frame_000195` (3 box có mask) để thử **3 box + 3 điểm** — đây là phép kiểm ánh xạ một–một, tầng (a) / (b) dựa vào nó. Sửa `exp003.s0` chọn khung nhiều box nhất → `exp003.py` đổi → manifest bắt **chạy lại lượt 1** (~2 phút).
+- **Đã bổ sung (lượt 1 chạy lại, log `stdout_20261012T151050Z.log`, Andy #240 "ok"):** `exp003.s0` chọn khung dev **nhiều box nhất** = `C03_A01_frame_000195` (3 box chuyên gia, cả 3 có mask):
+
+| Trường hợp | Thật (V0) | Khớp FID-004? |
+|---|---|---|
+| 1 box | 1 mask, 29.242 px, `iou_scores` 0,893 | ✅ |
+| **3 box** | **3 mask, đúng thứ tự**: mask 1 = 29.245 px (≈ chạy 1 box: 29.242 — lệch 3 px do chạy theo lô), mask 2 = 37.148 px (0,944), mask 3 = 1.804 px (0,222; box sát mép trái) | ✅ một–một |
+| box 0 / ngoài ảnh / 2 px | trả mask 9 / 6 / 24 px, không báo lỗi → adapter chặn trước (`bad_box`) | ✅ (nhờ adapter) |
+| **3 điểm** | **3 × 3 mask, đúng thứ tự** (điểm 1 ≈ chạy 1 điểm) | ✅ một–một |
+| nửa kích thước | mask `(1, 540, 960)`, 7.523 px ≈ ¼ của 29.242 | ✅ |
+
+- ⚠️ **Phát hiện về prompt điểm (FID-004 R5):** trên khung này, mask có `iou_scores` **cao nhất** ở cả 3 điểm là mask **~548.000 px (~26 % ảnh — nhiều khả năng cả sợi cáp)**, điểm 0,72–0,96; mask nhỏ (~26.000–30.000 px, gần cỡ box chuyên gia) điểm chỉ 0,06–0,14. Luật đã chốt "chọn `iou_scores` cao nhất" (FID-004 §3.2, không chọn trên gold) sẽ chọn **mask cả cáp** → dự kiến điều kiện `point` của tầng (a) cho IoU thấp. Ở khung lượt 1 ban đầu luật chọn đúng mask nhỏ (0,737). **Không đổi luật trong EXP này** (đổi = sửa FID-004 + EXP mới); lượt 2 sẽ đo đúng mức ảnh hưởng (`fill`, `point − box`). FID-004 R5 dự đoán ngược chiều ("mask một phần vật") — thực tế có thể là "mask cả vật lớn chứa lỗi".
 
 ### 4.2 T4 — VRAM theo pha, T5a, kiểm góc
 | Phép đo | Kết quả (V0) | Đạt? |
@@ -88,7 +106,7 @@ EXP **ĐẠT** khi C0 đạt. Không quyết YES / NO ở đây.
 | **T5a** | 15 khung · 20 mask × 2 lần nạp riêng: **20 / 20 trùng 100 %**, 0 pixel khác; cờ tất định đều **tắt** (cấu hình lượt thật) | **PASS** |
 | Kiểm góc (i) quy ước | `test_lvl_geometry` T2 (hình tổng hợp) | **PASS** |
 | Kiểm góc (ii) đối chiếu chuyên gia | 19 cặp; 4 đủ điều kiện → lệch góc trung vị **0,87°**; 15 loại vì mask nhiều mảnh; OBB IoU trung vị 0,34; lệch tâm 14,3 px; cạnh dài OBB / box ≈ 0,97 | mô tả |
-- **Lưu ý đọc `t4.json`:** ở pha SAM 3, trường `vram_after_load_mb` (4.489,4) và `vram_after_unload_mb` (1.134,6) là **đỉnh tích luỹ** của tiến trình (`max_memory_allocated`, bộ đếm chưa đặt lại sau pha VLM), **không** phải mức hiện tại. Mức thật đọc ở nvidia-smi (về 1.165 MiB). Sửa `Segmenter.vram_mb` / T4 ghi thêm mức hiện tại (`memory_allocated`) — cùng lần sửa S0.
+- **Đã sửa (lượt 1 chạy lại):** lần đầu, `vram_after_load_mb` (4.489,4) / `vram_after_unload_mb` (1.134,6) ở pha SAM 3 là **đỉnh tích luỹ** (`max_memory_allocated`), không phải mức hiện tại. Thêm `Segmenter.vram_now_mb()` (`memory_allocated`); chạy lại: **sau nạp SAM 3 975,9 MB** (gồm ~62 MB còn lại của pha VLM) · **sau giải phóng 62,1 MB** (= mức sau pha VLM) · đỉnh suy luận 1.134,6 MB · đỉnh tích luỹ cả tiến trình 4.489,4 MB (pha VLM) ghi riêng `vram_peak_since_process_start_mb`. Trường `vram_before_load_mb` = null (adapter chưa nạp torch trước `load`) — mức trước nạp đọc ở pha VLM `vram_after_unload_mb` 62,1. T4 đạt; **T5a PASS lần 2** (20 / 20).
 
 ### 4.3 Ước tính giờ GPU lượt 2 (từ T4: 0,38 s / ảnh + nạp 3–10 s / lượt)
 | Phần | Lượt ảnh SAM 3 (ước tính) | GPU |
@@ -124,3 +142,4 @@ EXP **ĐẠT** khi C0 đạt. Không quyết YES / NO ở đây.
 | v0.3 | 2026-10-12 | Bản trình duyệt — theo GPT lượt 2 (`LVL-CONS-020/gpt_r2.md`, Andy #235 "cập nhật bản final"): "trần box" → **mốc tham chiếu hình học** (TRAIN + subset gold có mask, mô tả); kiểm góc tách **quy ước (PASS / FAIL, test tổng hợp T2)** khỏi đối chiếu chuyên gia (mô tả, ghi lý do loại cặp); ước lượng theo mask (chính) + theo lỗi (phụ), bootstrap cụm theo lỗi; `tight_box` = oracle chẩn đoán; assert Q1 trong `exp003.score_tier_b`; **cổng manifest** lượt 2 (`run1_manifest.json`, `--andy-ok`, `--accept-t5`, chặn khi cấu hình đổi); quy tắc trường hợp biên + tên 3 loại IoU. Thử khô: cổng chặn đúng 2 trường hợp (thiếu manifest, thiếu lời Andy) |
 | v1.0 | 2026-10-12 | **APPROVED** — Andy #236 "Duyệt EXP-003 v0.3". Nội dung như v0.3; **Q1 = A**, **Q2 = có** (2B + 4B). Chạy lượt 1 sau khi EXP-002 xong + commit (CA-007) |
 | v1.1 | 2026-10-12 | Kết quả **lượt 1** §4.1–4.3 (Andy #239 "viết báo cáo thử nghiệm"): licence PASS · T4 đạt (SAM 3 đỉnh 1,13 GB, 0,38 s / ảnh) · **T5a PASS** (20 / 20) · quy ước góc PASS. **S0 thiếu 2 trường hợp** (3 box, nhiều điểm — khung chọn chỉ 1 box) → sửa `exp003.s0` + ghi VRAM hiện tại, chạy lại lượt 1 trước lượt 2. Ước tính lượt 2 ~1 h. Kế hoạch / tiêu chí không đổi |
+| v1.2 | 2026-10-12 | Lượt 1 **chạy lại** (Andy #240): S0 đủ — 3 box → 3 mask đúng thứ tự, 3 điểm → 3 × 3 mask đúng thứ tự; T4 ghi đúng VRAM hiện tại (`vram_now_mb`); T5a PASS lần 2. **Phát hiện:** luật điểm "iou_scores cao nhất" chọn mask ~26 % ảnh (cả cáp) ở khung 3 điểm — giữ luật, lượt 2 đo ảnh hưởng. Kế hoạch / tiêu chí không đổi |

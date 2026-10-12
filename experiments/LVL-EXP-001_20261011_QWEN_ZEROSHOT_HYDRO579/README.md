@@ -109,6 +109,14 @@ data/raw/cableinspect_ad/                                 NGOÀI GIT — thẻ L
 SRS P1-002…004 cột Trạng thái trỏ tới **LVL-EXP-001**. Báo cáo gửi James chỉ trích số từ đây, kèm mã.
 
 ## 4. Kết quả
+**Báo cáo Word cho người đọc (Andy, 2026-10-12):** [report_v1.3.docx](report_v1.3.docx) — 5 trang, 5 hình (`figs/`, dựng bằng [fig_exp001.py](fig_exp001.py); Word bằng [make_report.py](make_report.py); số đọc từ `results/` — không gõ tay). Sơ đồ `fig0_quy_trinh_do.png` (kế hoạch v0.2, còn G-cân / 4B) **không** đưa vào báo cáo vì đã cũ.
+
+![F1 gộp các model trên G-579 + KTC 95 %](figs/fig1_f1_models.png)
+![Precision / recall các model](figs/fig2_precision_recall.png)
+![B3 hiệu chuẩn bộ chấm](figs/fig3_calibration.png)
+![Theo lớp trên G-579 — chỉ mô tả](figs/fig4_per_class.png)
+![Mốc tham chiếu: model có train với 44 box / lớp](figs/fig5_few_label_reference.png)
+
 > **Trạng thái 2026-10-11 ~13:10:** lượt chính thức đang chạy (`run_exp.py`, bắt đầu 13:00). Đã xong B3 (hiệu chuẩn) và chấm lại các model đã lưu. Qwen3-VL-2B đang chạy B5 (5.488 lượt, dự kiến xong ~16:50, V3); Qwen3-VL-4B sau đó. Số dưới đây là **V0** đọc từ `results/`. Sau khi Qwen xong, toàn bộ sẽ được **chấm lại một lần bằng code FID v2.0** (thêm `n_units`, `f1_crossfit`). Số có thể lệch ≤ 0,1 điểm do sửa Hungarian lúc 12:58, trước lượt chính thức.
 
 ### 4.0 Đọc kết quả đúng: hệ quy chiếu, cái gì giống và cái gì khác (Andy #74)

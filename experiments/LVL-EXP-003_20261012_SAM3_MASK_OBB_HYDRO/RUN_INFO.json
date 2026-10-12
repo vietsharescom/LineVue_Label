@@ -5,13 +5,13 @@
   "experiments/LVL-EXP-003_20261012_SAM3_MASK_OBB_HYDRO/exp003.py",
   "all"
  ],
- "git_commit": "d39108f226dc3d3110eb51b617f55305ca7f83ec",
+ "git_commit": "49984dddcd67fe73e44de80ab5d19b060b80378f",
  "git_dirty": true,
  "python": "3.11.9",
  "platform": "Windows-10-10.0.26200-SP0",
  "gpu": "NVIDIA GeForce RTX 2060, 6144 MiB",
- "started_utc": "2026-10-12T15:05:21+00:00",
- "log": "runs/LVL-EXP-003/stdout_20261012T150521Z.log",
+ "started_utc": "2026-10-12T15:10:50+00:00",
+ "log": "runs/LVL-EXP-003/stdout_20261012T151050Z.log",
  "exit_code": 0,
- "ended_utc": "2026-10-12T15:06:32+00:00"
+ "ended_utc": "2026-10-12T15:11:52+00:00"
 }

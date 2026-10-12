@@ -1,7 +1,7 @@
 {
  "config_sha256": "2efada3fa8401286410032e58d9c113cf68eb9d1f3f4f7c8eaa267cc42d7da09",
- "exp003_sha256": "60f1535af57e5c9997b74749b1a342bb41fbef2916a03a8caea072a712dcc3ae",
- "git_commit": "d39108f226dc3d3110eb51b617f55305ca7f83ec",
+ "exp003_sha256": "f776602beef1f5df380686f7cca0e8f1e22df7822bb48ba616bbc9a2f95e8fae",
+ "git_commit": "49984dddcd67fe73e44de80ab5d19b060b80378f",
  "git_dirty": true,
  "model_revision": "3c879f39826c281e95690f02c7821c4de09afae7",
  "licence_gate": "PASS",

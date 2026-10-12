@@ -116,9 +116,12 @@ def s0(ctx, fake=False):
     """Cau truc dau ra that: so mask / prompt, iou_scores, kich thuoc, box hong, 2 kich thuoc anh, diem 1 / nhieu, mask rong."""
     from PIL import Image
     dev = _dev_frames(ctx)
-    f = next(x for x in dev if any(a["mask"] is not None for a in ctx.ann.get(x, []))) if any(
-        a["mask"] is not None for x in dev for a in ctx.ann.get(x, [])) else next(x for x in dev if ctx.ann.get(x))
+    # khung dev NHIEU box nhat (uu tien box co mask de co diem) — S0 phai thu "nhieu box / anh" va "nhieu diem" (FID-004 T0;
+    # luot 1 ban dau chon khung 1 box -> thieu 2 truong hop, EXP-003 §4.1)
+    f = max(dev, key=lambda x: (len(ctx.ann.get(x, [])), sum(a["mask"] is not None for a in ctx.ann.get(x, [])), x))
     anns = ctx.ann[f][:ctx.c["s0"]["n_boxes"]]
+    if len(anns) < 2:
+        raise SystemExit(f"S0 can khung >= 2 box, khung tot nhat {f} chi co {len(anns)}")
     boxes = [a["bbox"] for a in anns]
     pts = [geometry.reference_point(masks.decode(a["mask"], *a["mask"]["size"])) for a in anns if a["mask"]] or \
         [[b[0] + b[2] / 2, b[1] + b[3] / 2] for b in boxes]
@@ -126,7 +129,7 @@ def s0(ctx, fake=False):
     out = {"frame": f, "boxes_xywh": boxes, "points": pts, "nvidia_smi_before_mb": _nvsmi_mb()}
     t = time.perf_counter()
     seg.load()
-    out.update(env=seg.env(), load_s=round(time.perf_counter() - t, 2), vram_after_load_mb=seg.vram_mb())
+    out.update(env=seg.env(), load_s=round(time.perf_counter() - t, 2), vram_after_load_mb=seg.vram_now_mb())
 
     def probe(img, kind, coords):
         try:
@@ -191,8 +194,11 @@ def t4(ctx, fake=False):
     ph = {"phase": "segmenter", "name": seg.name}
     try:
         t = time.perf_counter()
+        before = seg.vram_now_mb() if not fake else None
         seg.load()
-        ph.update(load_s=round(time.perf_counter() - t, 2), vram_after_load_mb=seg.vram_mb())
+        # 'sau nap' = muc HIEN TAI (memory_allocated); dinh tich luy (max_memory_allocated) ghi rieng — luot 1 ban dau nham 2 so
+        ph.update(load_s=round(time.perf_counter() - t, 2), vram_before_load_mb=before, vram_after_load_mb=seg.vram_now_mb(),
+                  vram_peak_since_process_start_mb=seg.vram_mb())
         from PIL import Image
         frames = [f for f in dev if ctx.ann.get(f)]
         for tag, fs in (("warmup", frames[:1]), ("one_image", frames[:1]), ("dev20", frames)):
@@ -214,7 +220,7 @@ def t4(ctx, fake=False):
         ph["error"] = f"{type(e).__name__}: {e}"
     finally:
         seg.unload()
-        ph["vram_after_unload_mb"] = seg.vram_mb()
+        ph["vram_after_unload_mb"] = seg.vram_now_mb()
         ph["nvidia_smi_after_unload_mb"] = _nvsmi_mb()
     out["phases"].append(ph)
     lim = ctx.c["t4"]["vram_peak_gb_max"] * 1024
