@@ -1,0 +1,156 @@
+{
+ "criterion": "moi mask trung 100 % pixel (FID-004 T5a) — FAIL thi bao so, Andy chon",
+ "flags": {
+  "use_deterministic_algorithms": false,
+  "cudnn_deterministic": false,
+  "cudnn_benchmark": false
+ },
+ "n_images": 15,
+ "n_masks": 20,
+ "masks_identical": 20,
+ "pixels_differ_total": 0,
+ "iou_between_runs_min": 1.0,
+ "per_mask": [
+  {
+   "frame": "C01_A02_frame_000252",
+   "k": 0,
+   "pixels_differ": 0,
+   "iou_between_runs": 1.0,
+   "boundary_share_of_diff": null
+  },
+  {
+   "frame": "C01_A03_frame_000011",
+   "k": 0,
+   "pixels_differ": 0,
+   "iou_between_runs": 1.0,
+   "boundary_share_of_diff": null
+  },
+  {
+   "frame": "C01_A03_frame_000011",
+   "k": 1,
+   "pixels_differ": 0,
+   "iou_between_runs": 1.0,
+   "boundary_share_of_diff": null
+  },
+  {
+   "frame": "C01_B01_frame_000147",
+   "k": 0,
+   "pixels_differ": 0,
+   "iou_between_runs": 1.0,
+   "boundary_share_of_diff": null
+  },
+  {
+   "frame": "C01_B01_frame_000456",
+   "k": 0,
+   "pixels_differ": 0,
+   "iou_between_runs": 1.0,
+   "boundary_share_of_diff": null
+  },
+  {
+   "frame": "C01_B03_frame_000223",
+   "k": 0,
+   "pixels_differ": 0,
+   "iou_between_runs": 1.0,
+   "boundary_share_of_diff": null
+  },
+  {
+   "frame": "C01_B03_frame_000255",
+   "k": 0,
+   "pixels_differ": 0,
+   "iou_between_runs": 1.0,
+   "boundary_share_of_diff": null
+  },
+  {
+   "frame": "C01_B03_frame_000350",
+   "k": 0,
+   "pixels_differ": 0,
+   "iou_between_runs": 1.0,
+   "boundary_share_of_diff": null
+  },
+  {
+   "frame": "C02_A01_frame_000305",
+   "k": 0,
+   "pixels_differ": 0,
+   "iou_between_runs": 1.0,
+   "boundary_share_of_diff": null
+  },
+  {
+   "frame": "C02_A02_frame_000120",
+   "k": 0,
+   "pixels_differ": 0,
+   "iou_between_runs": 1.0,
+   "boundary_share_of_diff": null
+  },
+  {
+   "frame": "C02_A02_frame_000354",
+   "k": 0,
+   "pixels_differ": 0,
+   "iou_between_runs": 1.0,
+   "boundary_share_of_diff": null
+  },
+  {
+   "frame": "C02_B01_frame_000421",
+   "k": 0,
+   "pixels_differ": 0,
+   "iou_between_runs": 1.0,
+   "boundary_share_of_diff": null
+  },
+  {
+   "frame": "C03_A01_frame_000195",
+   "k": 0,
+   "pixels_differ": 0,
+   "iou_between_runs": 1.0,
+   "boundary_share_of_diff": null
+  },
+  {
+   "frame": "C03_A01_frame_000195",
+   "k": 1,
+   "pixels_differ": 0,
+   "iou_between_runs": 1.0,
+   "boundary_share_of_diff": null
+  },
+  {
+   "frame": "C03_A01_frame_000195",
+   "k": 2,
+   "pixels_differ": 0,
+   "iou_between_runs": 1.0,
+   "boundary_share_of_diff": null
+  },
+  {
+   "frame": "C03_A01_frame_000606",
+   "k": 0,
+   "pixels_differ": 0,
+   "iou_between_runs": 1.0,
+   "boundary_share_of_diff": null
+  },
+  {
+   "frame": "C03_A03_frame_000123",
+   "k": 0,
+   "pixels_differ": 0,
+   "iou_between_runs": 1.0,
+   "boundary_share_of_diff": null
+  },
+  {
+   "frame": "C03_A03_frame_000123",
+   "k": 1,
+   "pixels_differ": 0,
+   "iou_between_runs": 1.0,
+   "boundary_share_of_diff": null
+  },
+  {
+   "frame": "C03_A03_frame_000123",
+   "k": 2,
+   "pixels_differ": 0,
+   "iou_between_runs": 1.0,
+   "boundary_share_of_diff": null
+  },
+  {
+   "frame": "C03_B02_frame_000144",
+   "k": 0,
+   "pixels_differ": 0,
+   "iou_between_runs": 1.0,
+   "boundary_share_of_diff": null
+  }
+ ],
+ "status": "PASS"
+}

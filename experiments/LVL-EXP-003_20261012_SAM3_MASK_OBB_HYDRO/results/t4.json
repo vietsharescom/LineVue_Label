@@ -1,0 +1,51 @@
+{
+ "phases": [
+  {
+   "phase": "vlm",
+   "key": "qwen3vl_2b",
+   "load_s": 16.4,
+   "vram_after_load_mb": 4120.1,
+   "vram_peak_mb": 4489,
+   "vram_after_unload_mb": 62.1,
+   "nvidia_smi_after_unload_mb": 1162
+  },
+  {
+   "phase": "segmenter",
+   "name": "sam3_tracker",
+   "load_s": 2.71,
+   "vram_after_load_mb": 4489.4,
+   "warmup": {
+    "n_images": 1,
+    "n_boxes": 1,
+    "peak_vram_mb": 1134.6,
+    "peak_reserved_mb": 1284.0,
+    "nvidia_smi_mb": 2342,
+    "seconds_total": 0.597,
+    "sec_per_image_median": 0.597
+   },
+   "one_image": {
+    "n_images": 1,
+    "n_boxes": 1,
+    "peak_vram_mb": 1134.6,
+    "peak_reserved_mb": 1284.0,
+    "nvidia_smi_mb": 2342,
+    "seconds_total": 0.402,
+    "sec_per_image_median": 0.402
+   },
+   "dev20": {
+    "n_images": 15,
+    "n_boxes": 20,
+    "peak_vram_mb": 1134.6,
+    "peak_reserved_mb": 1284.0,
+    "nvidia_smi_mb": 2349,
+    "seconds_total": 5.746,
+    "sec_per_image_median": 0.378
+   },
+   "vram_after_unload_mb": 1134.6,
+   "nvidia_smi_after_unload_mb": 1165
+  }
+ ],
+ "oom": false,
+ "nvidia_smi_start_mb": 1820,
+ "t4_ok": true
+}

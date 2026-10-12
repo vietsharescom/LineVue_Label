@@ -1,5 +1,5 @@
 # LVL-EXP-003 — SAM 3: box / điểm → mask → OBB trên hydro_sim (spike S0, VRAM theo pha, tất định, chất lượng 2 tầng)
-ID: LVL-EXP-003 | Version: v1.0 | Status: APPROVED | Date: 2026-10-12
+ID: LVL-EXP-003 | Version: v1.1 | Status: APPROVED | Date: 2026-10-12
 Truy vết: SRS-CS-007 (SL1-4 *"SAM 3 makes masks — Box prompt → mask → OBB"*), SRS-ST1-003, SRS-CS-008 (SL1-5) · LVL-FID-004 v1.0 (T0, T4, T5, §5 EXP chất lượng), LVL-FID-005 v2.0 (§3.2–3.6), LVL-FID-003 v2.0 §3.5 · LVL-RPT-005 v1.0 bước **E5** · licence `model_licences.sam3` (Andy #172) · phản biện [LVL-CONS-020 v1.0](../../docs/records/consultations/LVL-CONS-020_20261012_EXP003_REQUEST.md) (Pilot · Grok · GPT → E1–E10)
 Owner: Andy Phan | Author: Claude | Chạy (PowerShell, `$env:PYTHONPATH='src'`): **lượt 1** `python scripts/run_exp.py LVL-EXP-003 -- python experiments/LVL-EXP-003_20261012_SAM3_MASK_OBB_HYDRO/exp003.py all` (S0, T4, T5, kiểm góc — **tự dừng**) → ghi ước tính giờ GPU vào §4.2, Andy cho chạy → **lượt 2** `… exp003.py heavy --andy-ok "<lời Andy>"` (tầng (a), (b)); lượt 2 **tự từ chối** nếu thiếu `run1_manifest.json`, config / `exp003.py` / trọng số đổi sau lượt 1, thiếu lời Andy, hoặc T5a không PASS mà không có `--accept-t5` | Phần nặng: `runs/LVL-EXP-003/` + nháp mask `projects/hydro_sim/preds/<lớp>/sam3_exp003_*.jsonl` (ngoài git)
 
@@ -62,20 +62,41 @@ EXP **ĐẠT** khi C0 đạt. Không quyết YES / NO ở đây.
 | Q2 | Tầng (b) chạy cả 2B và 4B | **Có** — ba nguồn đồng ý; chốt trước, không chọn model trên gold |
 
 ## 4. Kết quả
-### 4.1 S0 — hợp đồng API (điền sau lượt 1)
-| Trường hợp | Cần xác nhận | Thật |
-|---|---|---|
-| 1 box | hình dạng + số mask / box (giả định: 1 khi `multimask_output=False`) | |
-| 3 box | mask ánh xạ đúng thứ tự prompt | |
-| box diện tích 0 | API từ chối / bỏ qua / trả gì | |
-| box ngoài ảnh | hành vi + thông báo | |
-| box 2 px | có đầu ra không | |
-| 1 điểm | định dạng toạ độ, số mask (giả định: 3) | |
-| nhiều điểm | ánh xạ từng điểm ↔ mask | |
-| ảnh nửa kích thước | toạ độ prompt + kích thước mask khớp ảnh | |
+**Lượt 1** chạy 2026-10-12 (log `runs/LVL-EXP-003/stdout_20261012T150521Z.log`, mã thoát 0; `results/s0.json`, `t4.json`, `t5.json`, `angle_check.json`, `run1_manifest.json` — V0 đọc trực tiếp). Môi trường: transformers 5.14.1 · torch 2.13.0+cu130 · CUDA 13.0 · RTX 2060 · trọng số `facebook/sam3` revision `3c879f39…` · fp16. Cổng licence **PASS**. `run1_manifest.git_dirty = true` chỉ vì `results/`, `RUN_INFO.json`, `RUN_HISTORY.jsonl` chưa commit — `src/` và `exp003.py` sạch (commit `d39108f`).
 
-### 4.2 Ước tính giờ GPU lượt 2 (điền sau T4, trước khi chạy `heavy`)
-(chưa chạy)
+### 4.1 S0 — hợp đồng API (khung dev `C01_B01_frame_000147`, 1920 × 1080)
+| Trường hợp | Cần xác nhận | Thật (V0) | Khớp FID-004? |
+|---|---|---|---|
+| 1 box | số mask / box khi `multimask_output=False` | **1 mask** `(1, 1080, 1920)` — đúng kích thước ảnh gốc; `iou_scores` 0,787; 2.085 px; 0,17 s | ✅ |
+| 3 box | mask ánh xạ đúng thứ tự prompt | **CHƯA THỬ** — khung được chọn chỉ có **1** box chuyên gia (`box_many` thực tế 1 prompt). Dev có khung 3 box: `C03_A01_frame_000195` | ⚠️ thiếu |
+| box diện tích 0 (gọi thẳng API) | API từ chối / trả gì | **Không từ chối:** trả 1 mask 13 px, `iou_scores` 0,11 → adapter **phải** chặn trước (đã có: `normalize_box` → `bad_box`, không gọi model — test T8) | ✅ (nhờ adapter) |
+| box ngoài ảnh (gọi thẳng API) | hành vi | **Không báo lỗi:** trả mask **rỗng** (0 px), `iou_scores` 0,35 → adapter chặn trước (`bad_box`); nếu lọt, `empty_mask` | ✅ (nhờ adapter) |
+| box 2 px | có đầu ra không | có: 38 px, `iou_scores` 0,38 | ✅ (ghi nhận) |
+| 1 điểm | số mask | **3 mask** `(3, 1080, 1920)`, `iou_scores` [0,737 · 0,003 · 0,018] → chọn mask 0 (872 px); 2 mask còn lại 562.021 / 77.579 px (gần cả ảnh) — luật "chọn `iou_scores` cao nhất" chọn đúng mask nhỏ hợp lý | ✅ |
+| nhiều điểm | ánh xạ từng điểm ↔ mask | **CHƯA THỬ** — chỉ có 1 điểm (cùng lý do 3 box) | ⚠️ thiếu |
+| ảnh nửa kích thước | mask theo kích thước ảnh vào | mask `(1, 540, 960)`, 575 px ≈ ¼ của 2.085 (đúng tỉ lệ diện tích), `iou_scores` 0,777 | ✅ |
+- `iou_scores` là điểm model tự chấm (vd box ngoài ảnh mask rỗng vẫn 0,35) — **không** dùng làm chất lượng (FID-004 §3.4).
+- **Việc cần làm trước lượt 2:** chạy lại S0 trên `C03_A01_frame_000195` (3 box có mask) để thử **3 box + 3 điểm** — đây là phép kiểm ánh xạ một–một, tầng (a) / (b) dựa vào nó. Sửa `exp003.s0` chọn khung nhiều box nhất → `exp003.py` đổi → manifest bắt **chạy lại lượt 1** (~2 phút).
+
+### 4.2 T4 — VRAM theo pha, T5a, kiểm góc
+| Phép đo | Kết quả (V0) | Đạt? |
+|---|---|---|
+| Pha 1 Qwen3-VL-2B | nạp 16,4 s; đỉnh 4.489 MB; **sau giải phóng 62,1 MB** (PyTorch), nvidia-smi 1.162 MiB | ✅ về nền |
+| Pha 2 SAM 3 | nạp 2,7 s; **đỉnh 1.134,6 MB** đã cấp phát · 1.284 MB giữ lại · nvidia-smi 2.349 MiB (gồm ứng dụng khác) | ✅ ≤ 5,5 GB |
+| Tốc độ SAM 3 | warm-up 0,60 s · 1 ảnh 0,40 s · 15 khung / 20 box: **0,38 s / ảnh** (trung vị), 5,7 s tổng | — |
+| Sau giải phóng SAM 3 | nvidia-smi 1.165 MiB (về mức trước) · 0 OOM | ✅ |
+| **T5a** | 15 khung · 20 mask × 2 lần nạp riêng: **20 / 20 trùng 100 %**, 0 pixel khác; cờ tất định đều **tắt** (cấu hình lượt thật) | **PASS** |
+| Kiểm góc (i) quy ước | `test_lvl_geometry` T2 (hình tổng hợp) | **PASS** |
+| Kiểm góc (ii) đối chiếu chuyên gia | 19 cặp; 4 đủ điều kiện → lệch góc trung vị **0,87°**; 15 loại vì mask nhiều mảnh; OBB IoU trung vị 0,34; lệch tâm 14,3 px; cạnh dài OBB / box ≈ 0,97 | mô tả |
+- **Lưu ý đọc `t4.json`:** ở pha SAM 3, trường `vram_after_load_mb` (4.489,4) và `vram_after_unload_mb` (1.134,6) là **đỉnh tích luỹ** của tiến trình (`max_memory_allocated`, bộ đếm chưa đặt lại sau pha VLM), **không** phải mức hiện tại. Mức thật đọc ở nvidia-smi (về 1.165 MiB). Sửa `Segmenter.vram_mb` / T4 ghi thêm mức hiện tại (`memory_allocated`) — cùng lần sửa S0.
+
+### 4.3 Ước tính giờ GPU lượt 2 (từ T4: 0,38 s / ảnh + nạp 3–10 s / lượt)
+| Phần | Lượt ảnh SAM 3 (ước tính) | GPU |
+|---|---|---|
+| (a) 379 mask × 3 điều kiện, 7 lớp | ~372 ảnh × 3 ≈ 1.120 + 21 lần nạp | ~10 phút |
+| (b) box 2B + 4B, 7 lớp × ≤ 289 khung | ≤ 2 × 7 × 289 ≈ 4.050 (khung có box) + 14 lần nạp | ~25–30 phút |
+| Chấm (CPU: giải mã mask, bootstrap 2.000) | — | ~15–30 phút (thử khô `--fake` mất > 10 phút) |
+| **Tổng** | | **~1 h (ước tính, V3)** — GPU 6 GB dư (đỉnh SAM 3 ~1,1 GB) |
 
 ## 5. Kết luận (điền sau khi chạy)
 | Kết luận | Cổng | Kết quả |
@@ -102,3 +123,4 @@ EXP **ĐẠT** khi C0 đạt. Không quyết YES / NO ở đây.
 | v0.2 | 2026-10-12 | Theo LVL-CONS-020 v1.0 E1–E10 (Andy #232 "đồng ý"): cổng licence mọi đường nạp (E1); (a) thêm `tight_box`, gọi điểm là oracle (E2, E3); Q1 = A + giả định nhãn đầy đủ + bảng mô tả, không F1 / KTC (E4); "giúp / hại" = phép đo box ở 0,3 / 0,5 / 0,7 + trần mask hoàn hảo (E5); T5 PASS / FAIL / BLOCKED, giữ 100 % (E6); bước kiểm góc (E7); T4 tách 3 loại VRAM + lệnh `all` tự dừng trước lượt nặng (E8); định nghĩa `fill_ratio` / `outside_ratio`, bảng hợp đồng S0, 3 kết luận (E9); giới hạn lượt quay 1 + 2B / 4B (E10). Thử khô lại cả hai lượt |
 | v0.3 | 2026-10-12 | Bản trình duyệt — theo GPT lượt 2 (`LVL-CONS-020/gpt_r2.md`, Andy #235 "cập nhật bản final"): "trần box" → **mốc tham chiếu hình học** (TRAIN + subset gold có mask, mô tả); kiểm góc tách **quy ước (PASS / FAIL, test tổng hợp T2)** khỏi đối chiếu chuyên gia (mô tả, ghi lý do loại cặp); ước lượng theo mask (chính) + theo lỗi (phụ), bootstrap cụm theo lỗi; `tight_box` = oracle chẩn đoán; assert Q1 trong `exp003.score_tier_b`; **cổng manifest** lượt 2 (`run1_manifest.json`, `--andy-ok`, `--accept-t5`, chặn khi cấu hình đổi); quy tắc trường hợp biên + tên 3 loại IoU. Thử khô: cổng chặn đúng 2 trường hợp (thiếu manifest, thiếu lời Andy) |
 | v1.0 | 2026-10-12 | **APPROVED** — Andy #236 "Duyệt EXP-003 v0.3". Nội dung như v0.3; **Q1 = A**, **Q2 = có** (2B + 4B). Chạy lượt 1 sau khi EXP-002 xong + commit (CA-007) |
+| v1.1 | 2026-10-12 | Kết quả **lượt 1** §4.1–4.3 (Andy #239 "viết báo cáo thử nghiệm"): licence PASS · T4 đạt (SAM 3 đỉnh 1,13 GB, 0,38 s / ảnh) · **T5a PASS** (20 / 20) · quy ước góc PASS. **S0 thiếu 2 trường hợp** (3 box, nhiều điểm — khung chọn chỉ 1 box) → sửa `exp003.s0` + ghi VRAM hiện tại, chạy lại lượt 1 trước lượt 2. Ước tính lượt 2 ~1 h. Kế hoạch / tiêu chí không đổi |

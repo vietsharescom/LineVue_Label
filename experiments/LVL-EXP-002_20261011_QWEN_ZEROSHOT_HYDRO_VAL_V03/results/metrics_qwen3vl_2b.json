@@ -1,0 +1,333 @@
+{
+ "model": "qwen3vl_2b",
+ "perf": {
+  "calls": 2023,
+  "expected_calls": 2023,
+  "load_sec": 82.6,
+  "sec_median": 2.289,
+  "sec_p90": 2.529,
+  "vram_peak_mb": 4437,
+  "unparsed": 28,
+  "unparsed_frac": 0.01384083044982699,
+  "coord_scale": "rel1000",
+  "hf_id": "Qwen/Qwen3-VL-2B-Instruct",
+  "revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+  "quant": "none",
+  "dtype": "fp16",
+  "max_pixels": 1016064,
+  "transformers": "5.14.1",
+  "torch": "2.13.0+cu130"
+ },
+ "gold_meta": {
+  "bent_strand": {
+   "annotation_hash": "0ae87b5e406329d73fa49816bcc7efc1775b8815c02cf4c934b8f5774134e85f",
+   "dataset_manifest_hash": "509b61d44aeef1a48b155d3d2418e3268e8b2412778a7b2396173536d34f0418",
+   "gold_role": "decision",
+   "gold_version": 1,
+   "manifest_sha256": "aefca5e118ade357d3d9be05214d4ba72a67ee69fcc428d576d751a32d51fa45"
+  },
+  "broken_strand": {
+   "annotation_hash": "a9fb971b079d3ddba957881bea198cd4ae3bb9db33f9cec41ade175705f4a0b7",
+   "dataset_manifest_hash": "509b61d44aeef1a48b155d3d2418e3268e8b2412778a7b2396173536d34f0418",
+   "gold_role": "decision",
+   "gold_version": 1,
+   "manifest_sha256": "6054a213c37f23930a08922da5bfabb6720ac108f3a2b3c648fa69fe01193df5"
+  },
+  "crushed": {
+   "annotation_hash": "9276dfc63e40ad2d873398f91666bb74f4b0d676e7d394691fa57e2661badc8f",
+   "dataset_manifest_hash": "509b61d44aeef1a48b155d3d2418e3268e8b2412778a7b2396173536d34f0418",
+   "gold_role": "decision",
+   "gold_version": 1,
+   "manifest_sha256": "c18fe25d3fc5181b1287b0420979dca9a7289c18fde819754cb8e3f6c7370a2f"
+  },
+  "deposit": {
+   "annotation_hash": "5c584693b26d1c8fafdd0242c97b5154b061900ce791f69ff55ac9fc6133d276",
+   "dataset_manifest_hash": "509b61d44aeef1a48b155d3d2418e3268e8b2412778a7b2396173536d34f0418",
+   "gold_role": "decision",
+   "gold_version": 1,
+   "manifest_sha256": "58e62ea0c6f8737865ea6e677fc09d228558deffdcc270ce7aa79009e88d85f4"
+  },
+  "long_scratch": {
+   "annotation_hash": "54ef52b4014604c6dfd2197f46d7ec645d91e46058fc4d99cc9154535aeee0ed",
+   "dataset_manifest_hash": "509b61d44aeef1a48b155d3d2418e3268e8b2412778a7b2396173536d34f0418",
+   "gold_role": "decision",
+   "gold_version": 1,
+   "manifest_sha256": "ed35decca7638fd27a1f276b687ff46f311af395ffebeaa278d4498df08a6251"
+  },
+  "spaced_strand": {
+   "annotation_hash": "bf4d23ce1736af4ddbffcb2f7eb48a99bee321001192b0c9e12567192001131e",
+   "dataset_manifest_hash": "509b61d44aeef1a48b155d3d2418e3268e8b2412778a7b2396173536d34f0418",
+   "gold_role": "decision",
+   "gold_version": 1,
+   "manifest_sha256": "993e1ca5763e110f19d2e60447011d8229e29f6555952682051a92fe2582e79b"
+  },
+  "welded_strand": {
+   "annotation_hash": "8a10f11269017b039119addbe3d3d93374487e01dfd842f701173e9c8d9d30d9",
+   "dataset_manifest_hash": "509b61d44aeef1a48b155d3d2418e3268e8b2412778a7b2396173536d34f0418",
+   "gold_role": "decision",
+   "gold_version": 1,
+   "manifest_sha256": "a6fce6f54522421c8a0d0faf07bbb959473665d2d4e5a7d84bafee7a87a11aab"
+  }
+ },
+ "gold_v1": {
+  "per_class": {
+   "bent strand": {
+    "cutoff": 0.5,
+    "tp": 1,
+    "fp": 288,
+    "fn": 20,
+    "precision": 0.0034602076124567475,
+    "recall": 0.047619047619047616,
+    "f1": 0.0064516129032258064,
+    "f1_ci95": [
+     0.0,
+     0.017394158500618383
+    ],
+    "f1_iou0.5": 0.0,
+    "f1_iou0.7": 0.0,
+    "n_frames": 289,
+    "n_gt": 21,
+    "n_pred": 289,
+    "image": {
+     "auroc": 0.5,
+     "tpr": 1.0,
+     "fpr_clean": 1.0
+    },
+    "units_found": [
+     1,
+     1
+    ],
+    "n_units": 1,
+    "f1_crossfit": 0.0064516129032258064
+   },
+   "broken strand": {
+    "cutoff": 0.5,
+    "tp": 32,
+    "fp": 257,
+    "fn": 37,
+    "precision": 0.11072664359861592,
+    "recall": 0.463768115942029,
+    "f1": 0.1787709497206704,
+    "f1_ci95": [
+     0.0,
+     0.31132159187546976
+    ],
+    "f1_iou0.5": 0.1452513966480447,
+    "f1_iou0.7": 0.1005586592178771,
+    "n_frames": 289,
+    "n_gt": 69,
+    "n_pred": 289,
+    "image": {
+     "auroc": 0.5,
+     "tpr": 1.0,
+     "fpr_clean": 1.0
+    },
+    "units_found": [
+     3,
+     3
+    ],
+    "n_units": 3,
+    "f1_crossfit": 0.1787709497206704
+   },
+   "crushed": {
+    "cutoff": 0.5,
+    "tp": 9,
+    "fp": 288,
+    "fn": 25,
+    "precision": 0.030303030303030304,
+    "recall": 0.2647058823529412,
+    "f1": 0.054380664652567974,
+    "f1_ci95": [
+     0.0,
+     0.1325696371491796
+    ],
+    "f1_iou0.5": 0.030211480362537766,
+    "f1_iou0.7": 0.012084592145015106,
+    "n_frames": 289,
+    "n_gt": 34,
+    "n_pred": 297,
+    "image": {
+     "auroc": 0.5058365758754864,
+     "tpr": 1.0,
+     "fpr_clean": 0.9883268482490273
+    },
+    "units_found": [
+     2,
+     3
+    ],
+    "n_units": 3,
+    "f1_crossfit": 0.054380664652567974
+   },
+   "deposit": {
+    "cutoff": 0.5,
+    "tp": 29,
+    "fp": 292,
+    "fn": 44,
+    "precision": 0.09034267912772585,
+    "recall": 0.3972602739726027,
+    "f1": 0.14720812182741116,
+    "f1_ci95": [
+     0.011694206446348429,
+     0.2751887342510202
+    ],
+    "f1_iou0.5": 0.10152284263959391,
+    "f1_iou0.7": 0.07614213197969544,
+    "n_frames": 289,
+    "n_gt": 73,
+    "n_pred": 321,
+    "image": {
+     "auroc": 0.4591242450388266,
+     "tpr": 0.8524590163934426,
+     "fpr_clean": 0.9342105263157895
+    },
+    "units_found": [
+     4,
+     5
+    ],
+    "n_units": 5,
+    "f1_crossfit": 0.14720812182741116
+   },
+   "long scratch": {
+    "cutoff": 0.5,
+    "tp": 1,
+    "fp": 295,
+    "fn": 118,
+    "precision": 0.0033783783783783786,
+    "recall": 0.008403361344537815,
+    "f1": 0.004819277108433735,
+    "f1_ci95": [
+     0.0,
+     0.00847487593795699
+    ],
+    "f1_iou0.5": 0.004819277108433735,
+    "f1_iou0.7": 0.004819277108433735,
+    "n_frames": 289,
+    "n_gt": 119,
+    "n_pred": 296,
+    "image": {
+     "auroc": 0.5022421524663677,
+     "tpr": 1.0,
+     "fpr_clean": 0.9955156950672646
+    },
+    "units_found": [
+     1,
+     2
+    ],
+    "n_units": 2,
+    "f1_crossfit": 0.004819277108433735
+   },
+   "spaced strand": {
+    "cutoff": 0.5,
+    "tp": 4,
+    "fp": 285,
+    "fn": 120,
+    "precision": 0.01384083044982699,
+    "recall": 0.03225806451612903,
+    "f1": 0.01937046004842615,
+    "f1_ci95": [
+     0.0,
+     0.04633316546360024
+    ],
+    "f1_iou0.5": 0.0,
+    "f1_iou0.7": 0.0,
+    "n_frames": 289,
+    "n_gt": 124,
+    "n_pred": 289,
+    "image": {
+     "auroc": 0.5,
+     "tpr": 1.0,
+     "fpr_clean": 1.0
+    },
+    "units_found": [
+     2,
+     4
+    ],
+    "n_units": 4,
+    "f1_crossfit": 0.01937046004842615
+   },
+   "welded strand": {
+    "cutoff": 0.5,
+    "tp": 17,
+    "fp": 272,
+    "fn": 37,
+    "precision": 0.058823529411764705,
+    "recall": 0.3148148148148148,
+    "f1": 0.09912536443148688,
+    "f1_ci95": [
+     0.0,
+     0.20732762902985438
+    ],
+    "f1_iou0.5": 0.08746355685131195,
+    "f1_iou0.7": 0.052478134110787174,
+    "n_frames": 289,
+    "n_gt": 54,
+    "n_pred": 289,
+    "image": {
+     "auroc": 0.5,
+     "tpr": 1.0,
+     "fpr_clean": 1.0
+    },
+    "units_found": [
+     1,
+     1
+    ],
+    "n_units": 1,
+    "f1_crossfit": 0.09912536443148688
+   }
+  },
+  "aggregate": {
+   "cutoff": 0.5,
+   "tp": 211,
+   "fp": 561,
+   "fn": 283,
+   "precision": 0.27331606217616583,
+   "recall": 0.4271255060728745,
+   "f1": 0.3333333333333333,
+   "f1_ci95": [
+    0.20377106498251804,
+    0.3879328523414019
+   ],
+   "f1_iou0.5": 0.2259083728278041,
+   "f1_iou0.7": 0.13112164296998421,
+   "n_frames": 289,
+   "n_gt": 494,
+   "n_pred": 772,
+   "image": {
+    "auroc": 0.5,
+    "tpr": 1.0,
+    "fpr_clean": 1.0
+   },
+   "units_found": [
+    9,
+    9
+   ],
+   "n_units": 9,
+   "f1_crossfit": 0.3333333333333333
+  },
+  "aggregate_by_group": {
+   "C01:004_00": 0.3905325443786982,
+   "C01:004_01": 0.32432432432432434,
+   "C01:004_03": 0.39097744360902253,
+   "C01:004_04": 0.40559440559440557,
+   "C01:005_00": 0.3333333333333333,
+   "C01:005_01": 0.4583333333333333,
+   "C01:006_00": 0.7692307692307693,
+   "C01:015_00": 0.48,
+   "C01:015_01": 0.4,
+   "C01:015_02": 0.2857142857142857,
+   "C01:022_00": 0.4,
+   "C01:022_01": 0.4,
+   "C01:023_00": 0.28,
+   "C01:023_01": 0.0,
+   "C02:044_00": 0.5,
+   "C02:050_00": 0.6666666666666666,
+   "C03:089_00": 0.3333333333333333,
+   "C03:089_01": 0.6666666666666666,
+   "C03:090_02": 0.14285714285714285,
+   "C03:092_00": 0.2857142857142857,
+   "vp:C01_A01": 0.0,
+   "vp:C03_A03": 0.0,
+   "vp:C03_B01": 0.0
+  }
+ }
+}

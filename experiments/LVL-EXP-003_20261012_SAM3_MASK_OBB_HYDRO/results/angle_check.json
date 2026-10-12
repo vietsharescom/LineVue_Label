@@ -1,0 +1,254 @@
+{
+ "convention_check": "quy uoc goc kiem bang HINH TONG HOP goc biet truoc = tests/test_lvl_geometry.py T2 (PASS khi pytest xanh); 19 cap duoi day CHI MO TA doi chieu nhan chuyen gia (CONS-020 GPT r2 §2.3)",
+ "n_pairs": 19,
+ "n_angle_pairs": 4,
+ "angle_excluded_by_reason": {
+  "mask_obb_multi_part": 15
+ },
+ "angle_err_deg_median": 0.8728757870355164,
+ "obb_iou_median": 0.34458492153425924,
+ "center_err_px_median": 14.269482450775174,
+ "long_side_ratio_median": 0.9728716050172075,
+ "note": "box xoay va mask chuyen gia VE RIENG -> lech gom ca khac biet nhan; chi doc quy uoc (goc lech ~90 do = sai quy uoc)",
+ "rows": [
+  {
+   "frame": "C02_A01_frame_000122",
+   "unit": "C02:041_01",
+   "class_id": "spaced_strand",
+   "angle_excluded_reason": null,
+   "obb_iou": 0.2882196718048645,
+   "angle_err_deg": 1.3321530656127898,
+   "center_err_px": 23.8962674348433,
+   "long_side_ratio": 1.080960122741027,
+   "short_side_ratio": 0.2999843515847546
+  },
+  {
+   "frame": "C02_A01_frame_000125",
+   "unit": "C02:041_01",
+   "class_id": "spaced_strand",
+   "angle_excluded_reason": [
+    "mask_obb_multi_part"
+   ],
+   "obb_iou": 0.29572604070096636,
+   "angle_err_deg": null,
+   "center_err_px": 33.05962975144284,
+   "long_side_ratio": 1.0166725225178512,
+   "short_side_ratio": 0.30969177435549555
+  },
+  {
+   "frame": "C02_A01_frame_000128",
+   "unit": "C02:041_01",
+   "class_id": "spaced_strand",
+   "angle_excluded_reason": null,
+   "obb_iou": 0.3110091935768059,
+   "angle_err_deg": 1.02443619389798,
+   "center_err_px": 31.372100604159495,
+   "long_side_ratio": 1.003816939631862,
+   "short_side_ratio": 0.3265905621792599
+  },
+  {
+   "frame": "C02_A01_frame_000131",
+   "unit": "C02:041_01",
+   "class_id": "spaced_strand",
+   "angle_excluded_reason": null,
+   "obb_iou": 0.2675750842526832,
+   "angle_err_deg": 0.7213153801730527,
+   "center_err_px": 5.3128057531873765,
+   "long_side_ratio": 1.0685902821997648,
+   "short_side_ratio": 0.2725497481405437
+  },
+  {
+   "frame": "C02_A01_frame_000134",
+   "unit": "C02:041_01",
+   "class_id": "spaced_strand",
+   "angle_excluded_reason": null,
+   "obb_iou": 0.25762391465891266,
+   "angle_err_deg": 0.3042431829516623,
+   "center_err_px": 13.301595755103955,
+   "long_side_ratio": 1.0345774818516498,
+   "short_side_ratio": 0.2648361357242238
+  },
+  {
+   "frame": "C02_A01_frame_000263",
+   "unit": "C02:046_01",
+   "class_id": "spaced_strand",
+   "angle_excluded_reason": [
+    "mask_obb_multi_part"
+   ],
+   "obb_iou": 0.3888554753230056,
+   "angle_err_deg": null,
+   "center_err_px": 58.26719010872362,
+   "long_side_ratio": 1.1919353100094152,
+   "short_side_ratio": 1.122089309823727
+  },
+  {
+   "frame": "C02_A01_frame_000266",
+   "unit": "C02:046_01",
+   "class_id": "spaced_strand",
+   "angle_excluded_reason": [
+    "mask_obb_multi_part"
+   ],
+   "obb_iou": 0.8469590046253295,
+   "angle_err_deg": null,
+   "center_err_px": 17.402761364941433,
+   "long_side_ratio": 0.9669168028615083,
+   "short_side_ratio": 1.1301801067937958
+  },
+  {
+   "frame": "C02_A01_frame_000269",
+   "unit": "C02:046_01",
+   "class_id": "spaced_strand",
+   "angle_excluded_reason": [
+    "mask_obb_multi_part"
+   ],
+   "obb_iou": 0.5533731509510971,
+   "angle_err_deg": null,
+   "center_err_px": 183.50104802655844,
+   "long_side_ratio": 0.8103284760595659,
+   "short_side_ratio": 0.9761006374418575
+  },
+  {
+   "frame": "C02_A01_frame_000272",
+   "unit": "C02:046_01",
+   "class_id": "spaced_strand",
+   "angle_excluded_reason": [
+    "mask_obb_multi_part"
+   ],
+   "obb_iou": 0.8541784362375677,
+   "angle_err_deg": null,
+   "center_err_px": 8.944696302172417,
+   "long_side_ratio": 0.9608295895400284,
+   "short_side_ratio": 0.8899450223219663
+  },
+  {
+   "frame": "C02_A01_frame_000275",
+   "unit": "C02:046_01",
+   "class_id": "spaced_strand",
+   "angle_excluded_reason": [
+    "mask_obb_multi_part"
+   ],
+   "obb_iou": 0.3741384550090254,
+   "angle_err_deg": null,
+   "center_err_px": 107.16633809841652,
+   "long_side_ratio": 0.49144728960177014,
+   "short_side_ratio": 0.8276587156614513
+  },
+  {
+   "frame": "C02_B01_frame_000286",
+   "unit": "C02:066_01",
+   "class_id": "long_scratch",
+   "angle_excluded_reason": [
+    "mask_obb_multi_part"
+   ],
+   "obb_iou": 0.5156960176245025,
+   "angle_err_deg": null,
+   "center_err_px": 14.269482450775174,
+   "long_side_ratio": 0.9661338012062364,
+   "short_side_ratio": 0.5451433606012399
+  },
+  {
+   "frame": "C02_B01_frame_000289",
+   "unit": "C02:066_01",
+   "class_id": "long_scratch",
+   "angle_excluded_reason": [
+    "mask_obb_multi_part"
+   ],
+   "obb_iou": 0.5522249169884628,
+   "angle_err_deg": null,
+   "center_err_px": 0.8370014259916848,
+   "long_side_ratio": 0.955938085415168,
+   "short_side_ratio": 0.5776785225118746
+  },
+  {
+   "frame": "C02_B01_frame_000292",
+   "unit": "C02:066_01",
+   "class_id": "long_scratch",
+   "angle_excluded_reason": [
+    "mask_obb_multi_part"
+   ],
+   "obb_iou": 0.21277267262754695,
+   "angle_err_deg": null,
+   "center_err_px": 116.25284902341284,
+   "long_side_ratio": 0.5021342623559855,
+   "short_side_ratio": 0.43004907560220645
+  },
+  {
+   "frame": "C03_A01_frame_000399",
+   "unit": "C03:087_01",
+   "class_id": "long_scratch",
+   "angle_excluded_reason": [
+    "mask_obb_multi_part"
+   ],
+   "obb_iou": 0.34458492153425924,
+   "angle_err_deg": null,
+   "center_err_px": 8.773414666213652,
+   "long_side_ratio": 0.9561444078745523,
+   "short_side_ratio": 0.3603900234032635
+  },
+  {
+   "frame": "C03_A01_frame_000402",
+   "unit": "C03:087_01",
+   "class_id": "long_scratch",
+   "angle_excluded_reason": [
+    "mask_obb_multi_part"
+   ],
+   "obb_iou": 0.4216625442829612,
+   "angle_err_deg": null,
+   "center_err_px": 5.091361051868313,
+   "long_side_ratio": 0.9882570139799172,
+   "short_side_ratio": 0.4266729883107358
+  },
+  {
+   "frame": "C03_A01_frame_000405",
+   "unit": "C03:087_01",
+   "class_id": "long_scratch",
+   "angle_excluded_reason": [
+    "mask_obb_multi_part"
+   ],
+   "obb_iou": 0.3700214615643557,
+   "angle_err_deg": null,
+   "center_err_px": 3.263084158146781,
+   "long_side_ratio": 1.0000761022437705,
+   "short_side_ratio": 0.37138282703431214
+  },
+  {
+   "frame": "C03_A01_frame_000408",
+   "unit": "C03:087_01",
+   "class_id": "long_scratch",
+   "angle_excluded_reason": [
+    "mask_obb_multi_part"
+   ],
+   "obb_iou": 0.27216430734402597,
+   "angle_err_deg": null,
+   "center_err_px": 7.76335393988545,
+   "long_side_ratio": 0.9728716050172075,
+   "short_side_ratio": 0.27975355274430774
+  },
+  {
+   "frame": "C03_A01_frame_000411",
+   "unit": "C03:087_01",
+   "class_id": "long_scratch",
+   "angle_excluded_reason": [
+    "mask_obb_multi_part"
+   ],
+   "obb_iou": 0.27250738264484065,
+   "angle_err_deg": null,
+   "center_err_px": 4.347421386104575,
+   "long_side_ratio": 1.044152045627797,
+   "short_side_ratio": 0.2758178023438197
+  },
+  {
+   "frame": "C03_A01_frame_000414",
+   "unit": "C03:087_01",
+   "class_id": "long_scratch",
+   "angle_excluded_reason": [
+    "mask_obb_multi_part"
+   ],
+   "obb_iou": 0.07038824114611579,
+   "angle_err_deg": null,
+   "center_err_px": 163.66673481549302,
+   "long_side_ratio": 0.33668919088329646,
+   "short_side_ratio": 0.2090599990658854
+  }
+ ]
+}

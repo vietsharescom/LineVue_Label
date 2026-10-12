@@ -1,0 +1,24 @@
+{
+ "model": "qwen3vl_4b",
+ "calls": 19,
+ "scales": {
+  "rel1000": {
+   "median_best_iou": 0.10490972653019484,
+   "n_gt": 20,
+   "hit_iou03": 5
+  },
+  "pixel_resized": {
+   "median_best_iou": 0.0,
+   "n_gt": 20,
+   "hit_iou03": 0
+  },
+  "pixel_orig": {
+   "median_best_iou": 0.014541363125193277,
+   "n_gt": 20,
+   "hit_iou03": 0
+  }
+ },
+ "chosen": "rel1000",
+ "t3_ok": true,
+ "unparsed": 0
+}
