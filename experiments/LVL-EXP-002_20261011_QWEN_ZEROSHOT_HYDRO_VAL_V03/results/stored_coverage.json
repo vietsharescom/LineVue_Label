@@ -1,0 +1,79 @@
+{
+ "gold_v1_frames": 289,
+ "g579_frames": 579,
+ "overlap_gold_g579": 20,
+ "models": {
+  "GPT-6 Astra": {
+   "frames_with_pred": 349,
+   "in_g579": 349,
+   "in_gold_v1": 15,
+   "outside_g579": 0
+  },
+  "GPT-4o": {
+   "frames_with_pred": 241,
+   "in_g579": 241,
+   "in_gold_v1": 3,
+   "outside_g579": 0
+  },
+  "Qwen2.5-VL-3B": {
+   "frames_with_pred": 398,
+   "in_g579": 398,
+   "in_gold_v1": 9,
+   "outside_g579": 0
+  },
+  "InternVL3-2B": {
+   "frames_with_pred": 82,
+   "in_g579": 82,
+   "in_gold_v1": 2,
+   "outside_g579": 0
+  },
+  "RF-DETR 7cls full": {
+   "frames_with_pred": 412,
+   "in_g579": 412,
+   "in_gold_v1": 16,
+   "outside_g579": 0
+  },
+  "YOLO11n 7cls full": {
+   "frames_with_pred": 353,
+   "in_g579": 353,
+   "in_gold_v1": 13,
+   "outside_g579": 0
+  },
+  "YOLO11n 7cls 44/class s0": {
+   "frames_with_pred": 339,
+   "in_g579": 339,
+   "in_gold_v1": 9,
+   "outside_g579": 0
+  },
+  "RF-DETR 7cls 44/class s0": {
+   "frames_with_pred": 367,
+   "in_g579": 367,
+   "in_gold_v1": 12,
+   "outside_g579": 0
+  },
+  "YOLO11n 7cls 44/class s1": {
+   "frames_with_pred": 341,
+   "in_g579": 341,
+   "in_gold_v1": 10,
+   "outside_g579": 0
+  },
+  "RF-DETR 7cls 44/class s1": {
+   "frames_with_pred": 426,
+   "in_g579": 426,
+   "in_gold_v1": 13,
+   "outside_g579": 0
+  },
+  "YOLO11n 7cls 44/class s2": {
+   "frames_with_pred": 325,
+   "in_g579": 325,
+   "in_gold_v1": 10,
+   "outside_g579": 0
+  },
+  "RF-DETR 7cls 44/class s2": {
+   "frames_with_pred": 402,
+   "in_g579": 402,
+   "in_gold_v1": 13,
+   "outside_g579": 0
+  }
+ }
+}

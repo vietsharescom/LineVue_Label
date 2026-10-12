@@ -74,9 +74,26 @@ def parse(rec, scale):
         return None
     W, H = rec["img_wh"]
     rw, rh = rec["resized_wh"]
+
+    def _sx(v):
+        return v * W / 1000 if scale == "rel1000" else (v * W / rw if scale == "pixel_resized" else v)
+
+    def _sy(v):
+        return v * H / 1000 if scale == "rel1000" else (v * H / rh if scale == "pixel_resized" else v)
+
     out = []
     for it in items if isinstance(items, list) else []:
         b = it.get("bbox_2d") if isinstance(it, dict) else None
+        pt = it.get("point_2d") if isinstance(it, dict) else None
+        if not b and pt and len(pt) == 2:
+            # DIEM (type = point, SL1-3 "Boxes or points"; Andy #268): luu dang box w = h = 0 (FID-001 §3.4)
+            try:
+                x, y = _sx(float(pt[0])), _sy(float(pt[1]))
+            except (TypeError, ValueError):
+                continue
+            if 0 <= x <= W and 0 <= y <= H:
+                out.append((x, y, 0.0, 0.0))
+            continue
         if not b or len(b) != 4:
             continue
         x1, y1, x2, y2 = (float(v) for v in b)
@@ -140,7 +157,7 @@ def release():
 
 def coordcheck(c, key, limit=0):
     """B4 / T3: chi khung DEV (train). Moi khung co loi x moi lop co tren khung -> chon thang toa do cho IoU trung vi cao nhat."""
-    from .score import iou
+    from .score import _hit as iou                 # box: IoU · diem (w = h = 0): 1 neu nam trong box gold (FID-001 §3.4)
     ds = load_cableinspect(ROOT / c["data"]["root"]).subset(read_ids(c["_dir"] / c.get("dev", {}).get("frames", "frames_train20.txt")))
     calls = sorted({(g.frame_id, g.label) for g in ds.gts if g.label in c["class_prompts"]})
     calls = calls[:limit] if limit else calls

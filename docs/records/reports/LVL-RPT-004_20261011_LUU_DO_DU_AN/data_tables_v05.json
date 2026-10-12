@@ -1,0 +1,633 @@
+{
+ "raw": {
+  "frames": 4798,
+  "videos": 18,
+  "boxes": 3864,
+  "masks": 976,
+  "physical_defects": 193,
+  "classes": [
+   "broken strand",
+   "welded strand",
+   "bent strand",
+   "long scratch",
+   "crushed",
+   "spaced strand",
+   "deposit"
+  ],
+  "per_class": {
+   "broken strand": {
+    "boxes": 580,
+    "masks": 150,
+    "physical_defects": 31
+   },
+   "welded strand": {
+    "boxes": 288,
+    "masks": 69,
+    "physical_defects": 17
+   },
+   "bent strand": {
+    "boxes": 163,
+    "masks": 42,
+    "physical_defects": 15
+   },
+   "long scratch": {
+    "boxes": 515,
+    "masks": 142,
+    "physical_defects": 24
+   },
+   "crushed": {
+    "boxes": 399,
+    "masks": 105,
+    "physical_defects": 29
+   },
+   "spaced strand": {
+    "boxes": 1309,
+    "masks": 287,
+    "physical_defects": 81
+   },
+   "deposit": {
+    "boxes": 610,
+    "masks": 181,
+    "physical_defects": 39
+   }
+  }
+ },
+ "old_split": {
+  "frames": {
+   "train": 2514,
+   "excluded": 915,
+   "test": 790,
+   "val": 579
+  },
+  "per_class_units": {
+   "bent_strand": {
+    "train": 6,
+    "val": 1,
+    "test": 8,
+    "excluded": 4,
+    "main_split_count": {
+     "test": 8,
+     "train": 6,
+     "val": 1
+    }
+   },
+   "broken_strand": {
+    "train": 21,
+    "val": 4,
+    "test": 6,
+    "excluded": 12,
+    "main_split_count": {
+     "train": 21,
+     "test": 6,
+     "val": 4
+    }
+   },
+   "crushed": {
+    "train": 17,
+    "val": 5,
+    "test": 7,
+    "excluded": 11,
+    "main_split_count": {
+     "train": 17,
+     "test": 7,
+     "val": 5
+    }
+   },
+   "deposit": {
+    "train": 27,
+    "val": 6,
+    "test": 6,
+    "excluded": 21,
+    "main_split_count": {
+     "train": 27,
+     "val": 6,
+     "test": 6
+    }
+   },
+   "long_scratch": {
+    "train": 17,
+    "val": 4,
+    "test": 3,
+    "excluded": 13,
+    "main_split_count": {
+     "train": 17,
+     "val": 4,
+     "test": 3
+    }
+   },
+   "spaced_strand": {
+    "train": 58,
+    "val": 10,
+    "test": 12,
+    "excluded": 37,
+    "main_split_count": {
+     "train": 58,
+     "test": 12,
+     "val": 10,
+     "excluded": 1
+    }
+   },
+   "welded_strand": {
+    "train": 13,
+    "val": 3,
+    "test": 1,
+    "excluded": 7,
+    "main_split_count": {
+     "train": 13,
+     "val": 3,
+     "test": 1
+    }
+   }
+  },
+  "units_in_more_than_one_split_excl_excluded": {
+   "bent_strand": 0,
+   "broken_strand": 0,
+   "crushed": 0,
+   "deposit": 0,
+   "long_scratch": 0,
+   "spaced_strand": 0,
+   "welded_strand": 0
+  }
+ },
+ "v3": {
+  "frames_live": {
+   "train": 3296,
+   "val": 496,
+   "test": 657
+  },
+  "buffer_excluded": 349,
+  "total": 4798
+ },
+ "gold_v1": {
+  "frames": 289,
+  "boxes": 494,
+  "cap": 60,
+  "clean_target": 60,
+  "clean_frames": 60,
+  "seed": 0,
+  "per_class": {
+   "broken_strand": {
+    "frames_selected": 60,
+    "frames_with_class": 53,
+    "boxes": 69,
+    "with_mask": 9,
+    "units": 5
+   },
+   "welded_strand": {
+    "frames_selected": 60,
+    "frames_with_class": 54,
+    "boxes": 54,
+    "with_mask": 9,
+    "units": 3
+   },
+   "bent_strand": {
+    "frames_selected": 21,
+    "frames_with_class": 21,
+    "boxes": 21,
+    "with_mask": 8,
+    "units": 2
+   },
+   "long_scratch": {
+    "frames_selected": 60,
+    "frames_with_class": 66,
+    "boxes": 119,
+    "with_mask": 16,
+    "units": 4
+   },
+   "crushed": {
+    "frames_selected": 34,
+    "frames_with_class": 32,
+    "boxes": 34,
+    "with_mask": 14,
+    "units": 4
+   },
+   "spaced_strand": {
+    "frames_selected": 60,
+    "frames_with_class": 120,
+    "boxes": 124,
+    "with_mask": 25,
+    "units": 12
+   },
+   "deposit": {
+    "frames_selected": 60,
+    "frames_with_class": 61,
+    "boxes": 73,
+    "with_mask": 24,
+    "units": 6
+   }
+  },
+  "origin_in_old_split": {
+   "train": 197,
+   "val": 20,
+   "excluded": 27,
+   "test": 45
+  },
+  "overlap_g579": 20
+ },
+ "g579": {
+  "n_frames": 579,
+  "n_gt": 441,
+  "models": {
+   "GPT-6 Astra": {
+    "f1": 0.7444876783398184,
+    "f1_ci95": [
+     0.6684300410851702,
+     0.8097876967376229
+    ],
+    "precision": 0.8696969696969697,
+    "recall": 0.6507936507936508,
+    "f1_iou0.5": 0.622568093385214,
+    "units_found": [
+     29,
+     29
+    ]
+   },
+   "GPT-4o": {
+    "f1": 0.06968641114982578,
+    "f1_ci95": [
+     0.038593117408906884,
+     0.10482393129649138
+    ],
+    "precision": 0.15037593984962405,
+    "recall": 0.045351473922902494,
+    "f1_iou0.5": 0.006968641114982578,
+    "units_found": [
+     13,
+     29
+    ]
+   },
+   "Qwen2.5-VL-3B": {
+    "f1": 0.23122765196662692,
+    "f1_ci95": [
+     0.12857030018452728,
+     0.3435490371191921
+    ],
+    "precision": 0.24371859296482412,
+    "recall": 0.2199546485260771,
+    "f1_iou0.5": 0.17401668653158522,
+    "units_found": [
+     19,
+     29
+    ]
+   },
+   "InternVL3-2B": {
+    "f1": 0.02782608695652174,
+    "f1_ci95": [
+     0.0045845846875385695,
+     0.05485463903185421
+    ],
+    "precision": 0.05970149253731343,
+    "recall": 0.018140589569160998,
+    "f1_iou0.5": 0.0034782608695652175,
+    "units_found": [
+     5,
+     29
+    ]
+   },
+   "RF-DETR 7cls full": {
+    "f1": 0.8050955414012739,
+    "f1_ci95": [
+     0.7258210367381386,
+     0.8700265923768519
+    ],
+    "precision": 0.9186046511627907,
+    "recall": 0.7165532879818595,
+    "f1_iou0.5": 0.7515923566878981,
+    "units_found": [
+     29,
+     29
+    ]
+   },
+   "YOLO11n 7cls full": {
+    "f1": 0.7831474597273854,
+    "f1_ci95": [
+     0.7055912215705764,
+     0.8486144536977974
+    ],
+    "precision": 0.8633879781420765,
+    "recall": 0.7165532879818595,
+    "f1_iou0.5": 0.6815365551425031,
+    "units_found": [
+     28,
+     29
+    ]
+   },
+   "YOLO11n 7cls 44/class s0": {
+    "f1": 0.6752336448598131,
+    "f1_ci95": [
+     0.5710570049082373,
+     0.7620015880501243
+    ],
+    "precision": 0.6963855421686747,
+    "recall": 0.655328798185941,
+    "f1_iou0.5": 0.5677570093457944,
+    "units_found": [
+     28,
+     29
+    ]
+   },
+   "RF-DETR 7cls 44/class s0": {
+    "f1": 0.7714631197097944,
+    "f1_ci95": [
+     0.6851169183038455,
+     0.8438761965442435
+    ],
+    "precision": 0.8264248704663213,
+    "recall": 0.7233560090702947,
+    "f1_iou0.5": 0.6892382103990327,
+    "units_found": [
+     29,
+     29
+    ]
+   },
+   "YOLO11n 7cls 44/class s1": {
+    "f1": 0.6675159235668789,
+    "f1_ci95": [
+     0.5591536878252427,
+     0.7545095162631602
+    ],
+    "precision": 0.7616279069767442,
+    "recall": 0.5941043083900227,
+    "f1_iou0.5": 0.6012738853503184,
+    "units_found": [
+     28,
+     29
+    ]
+   },
+   "RF-DETR 7cls 44/class s1": {
+    "f1": 0.737217598097503,
+    "f1_ci95": [
+     0.6372954177001999,
+     0.8229815138247562
+    ],
+    "precision": 0.775,
+    "recall": 0.7029478458049887,
+    "f1_iou0.5": 0.6325802615933412,
+    "units_found": [
+     28,
+     29
+    ]
+   },
+   "YOLO11n 7cls 44/class s2": {
+    "f1": 0.7111111111111111,
+    "f1_ci95": [
+     0.6057877160817181,
+     0.8008566787288582
+    ],
+    "precision": 0.8395061728395061,
+    "recall": 0.6167800453514739,
+    "f1_iou0.5": 0.6431372549019608,
+    "units_found": [
+     26,
+     29
+    ]
+   },
+   "RF-DETR 7cls 44/class s2": {
+    "f1": 0.7251612903225807,
+    "f1_ci95": [
+     0.6424701138519924,
+     0.8043750774061168
+    ],
+    "precision": 0.8413173652694611,
+    "recall": 0.63718820861678,
+    "f1_iou0.5": 0.6477419354838709,
+    "units_found": [
+     28,
+     29
+    ]
+   },
+   "Qwen3-VL-2B (LVL)": {
+    "f1": 0.3060747663551402,
+    "f1_ci95": [
+     0.20338291040642525,
+     0.41525773169191266
+    ],
+    "precision": 0.20613690007867821,
+    "recall": 0.5941043083900227,
+    "f1_iou0.5": 0.23948598130841123,
+    "units_found": [
+     29,
+     29
+    ]
+   }
+  }
+ },
+ "class_split_table": {
+  "bent_strand": {
+   "train": {
+    "units": 11,
+    "groups": 9,
+    "images": 161
+   },
+   "hold": {
+    "units": 0,
+    "groups": 0,
+    "images": 0
+   },
+   "val": {
+    "units": 2,
+    "groups": 1,
+    "images": 21
+   },
+   "test": {
+    "units": 2,
+    "groups": 1,
+    "images": 29
+   }
+  },
+  "broken_strand": {
+   "train": {
+    "units": 21,
+    "groups": 19,
+    "images": 360
+   },
+   "hold": {
+    "units": 0,
+    "groups": 0,
+    "images": 0
+   },
+   "val": {
+    "units": 5,
+    "groups": 3,
+    "images": 102
+   },
+   "test": {
+    "units": 5,
+    "groups": 3,
+    "images": 61
+   }
+  },
+  "crushed": {
+   "train": {
+    "units": 21,
+    "groups": 21,
+    "images": 289
+   },
+   "hold": {
+    "units": 0,
+    "groups": 0,
+    "images": 0
+   },
+   "val": {
+    "units": 4,
+    "groups": 3,
+    "images": 32
+   },
+   "test": {
+    "units": 4,
+    "groups": 3,
+    "images": 54
+   }
+  },
+  "deposit": {
+   "train": {
+    "units": 27,
+    "groups": 24,
+    "images": 377
+   },
+   "hold": {
+    "units": 0,
+    "groups": 0,
+    "images": 0
+   },
+   "val": {
+    "units": 6,
+    "groups": 5,
+    "images": 73
+   },
+   "test": {
+    "units": 6,
+    "groups": 5,
+    "images": 69
+   }
+  },
+  "long_scratch": {
+   "train": {
+    "units": 16,
+    "groups": 14,
+    "images": 300
+   },
+   "hold": {
+    "units": 0,
+    "groups": 0,
+    "images": 0
+   },
+   "val": {
+    "units": 4,
+    "groups": 2,
+    "images": 86
+   },
+   "test": {
+    "units": 4,
+    "groups": 2,
+    "images": 36
+   }
+  },
+  "spaced_strand": {
+   "train": {
+    "units": 57,
+    "groups": 45,
+    "images": 978
+   },
+   "hold": {
+    "units": 0,
+    "groups": 0,
+    "images": 0
+   },
+   "val": {
+    "units": 12,
+    "groups": 4,
+    "images": 211
+   },
+   "test": {
+    "units": 12,
+    "groups": 5,
+    "images": 199
+   }
+  },
+  "welded_strand": {
+   "train": {
+    "units": 11,
+    "groups": 10,
+    "images": 257
+   },
+   "hold": {
+    "units": 0,
+    "groups": 0,
+    "images": 0
+   },
+   "val": {
+    "units": 3,
+    "groups": 1,
+    "images": 85
+   },
+   "test": {
+    "units": 3,
+    "groups": 2,
+    "images": 44
+   }
+  }
+ },
+ "train_use": {
+  "train_frames": 3296,
+  "mask_frames": 454,
+  "masks_total": 644,
+  "per_class": {
+   "bent_strand": {
+    "masks": 30,
+    "selected": 30
+   },
+   "broken_strand": {
+    "masks": 116,
+    "selected": 60
+   },
+   "crushed": {
+    "masks": 70,
+    "selected": 60
+   },
+   "deposit": {
+    "masks": 111,
+    "selected": 60
+   },
+   "long_scratch": {
+    "masks": 89,
+    "selected": 60
+   },
+   "spaced_strand": {
+    "masks": 179,
+    "selected": 60
+   },
+   "welded_strand": {
+    "masks": 49,
+    "selected": 49
+   }
+  },
+  "selected_total": 379,
+  "dev_frames": 20,
+  "dev_defect_frames": 15,
+  "dev_in_old_split": {
+   "val": 3,
+   "train": 11,
+   "excluded": 4,
+   "test": 2
+  },
+  "prompts": {
+   "broken_strand": "broken strand on the cable",
+   "welded_strand": "welded strand on the cable",
+   "bent_strand": "bent strand on the cable",
+   "long_scratch": "long scratch on the cable",
+   "crushed": "crushed area on the cable",
+   "spaced_strand": "spaced strand on the cable",
+   "deposit": "deposit on the cable"
+  },
+  "anchors": {
+   "broken_strand": [],
+   "welded_strand": [],
+   "bent_strand": [],
+   "long_scratch": [],
+   "crushed": [],
+   "spaced_strand": [],
+   "deposit": []
+  }
+ }
+}

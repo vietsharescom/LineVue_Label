@@ -80,13 +80,27 @@ def rescore(c):
     _write(c, "stored_rescored.json", res)
 
 
+def t3_accept(cc, scale, andy_ok):
+    """Ngoai le T3 do Andy quyet: dung thang `scale` (phai co trong ket qua DEV va trung >= 1) — giu nguyen ket qua luat goc."""
+    if scale not in cc["scales"] or cc["scales"][scale]["hit_iou03"] < 1:
+        raise SystemExit(f"--t3-accept {cc['model']}={scale}: thang khong co / 0 trung tren DEV -> khong chap nhan")
+    return {**cc, "t3_rule": {"chosen": cc["chosen"], "t3_ok": cc["t3_ok"]}, "chosen": scale, "t3_ok": True,
+            "t3_override": {"scale": scale, "andy_ok": andy_ok}}
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("step", choices=["all", "scoreonly", "calibrate", "rescore", "coordcheck", "run", "score"])
     ap.add_argument("--config", required=True)
     ap.add_argument("--model", default="")
     ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument("--t3-accept", action="append", default=[], metavar="MODEL=THANG",
+                    help="ngoai le T3 do Andy quyet (vd EXP-004 diem: luat T3 viet cho box); bat buoc kem --andy-ok")
+    ap.add_argument("--andy-ok", default="", help="loi Andy nguyen van cho --t3-accept (ghi vao coord_check)")
     a = ap.parse_args(argv)
+    accept = dict(x.split("=", 1) for x in a.t3_accept)
+    if accept and not a.andy_ok.strip():
+        ap.error("--t3-accept can --andy-ok \"<loi Andy>\"")
     c = cfg_load(a.config)
     t = time.time()
     if a.step == "all":                             # mot lenh = mot RUN_INFO (run_exp.py ghi de moi lan chay)
@@ -98,7 +112,12 @@ def main(argv=None):
         for m in c["models"]:
             k = m["key"]
             vlm_run.coordcheck(c, k, 0)
-            cc = json.loads((c["_dir"] / "results" / f"coord_check_{k}.json").read_text(encoding="utf-8"))
+            p = c["_dir"] / "results" / f"coord_check_{k}.json"
+            cc = json.loads(p.read_text(encoding="utf-8"))
+            if not cc["t3_ok"] and k in accept:
+                cc = t3_accept(cc, accept[k], a.andy_ok)
+                p.write_text(json.dumps(cc, indent=1, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
+                print(f"{k}: T3 khong dat theo luat -> Andy chap nhan thang {accept[k]} ({a.andy_ok})")
             if not cc["t3_ok"]:
                 print(f"{k}: T3 khong dat (khong doc duoc toa do) -> bo qua model nay")
                 continue

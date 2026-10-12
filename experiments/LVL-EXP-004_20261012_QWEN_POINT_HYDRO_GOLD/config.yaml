@@ -1,0 +1,55 @@
+# LVL-EXP-004 v1.0 — Qwen3-VL 2B / 4B tra DIEM (point) theo lop tren hydro_sim gold v1 (Andy #268: "box va point la hai yeu cau
+# trong scope … thu ngay"). GIONG EXP-002 moi thu (anh, gold, lop, model, cach cham) TRU cau hoi: xin point_2d thay bbox_2d.
+# Sua sau APPROVED = ma EXP moi (AIMS §13.1 E4).
+exp: LVL-EXP-004
+seed: 0
+stored_runs: LVL-EXP-001              # du doan DA LUU cho B3 kiem bo cham — chi doc
+
+data:
+  dataset_card: LVL-DS-001
+  root: data/raw/cableinspect_ad
+  gt: rotation_correct
+  split: projects/hydro_sim/split/v3
+gold:
+  gold_v1: {frames: frames_gold_v1.txt, aggregate: true, expect: {frames: 289, boxes: 494}}
+gold_store:
+  root: projects
+  project_id: hydro_sim
+  versions: {bent_strand: 1, broken_strand: 1, crushed: 1, deposit: 1, long_scratch: 1, spaced_strand: 1, welded_strand: 1}
+calibration_gold: frames_val579.txt
+dev: {frames: frames_dev20.txt, from: train, defect: 15, clean: 5}   # B4 chay thu: model co tra DIEM doc duoc khong + thang toa do
+independence_unit: physical_defect
+
+prompt_template: >-
+  Point to every {prompt} in this image. Output a JSON list only:
+  [{"point_2d": [x, y], "label": "{name}"}]. If there is none, output [].
+class_prompts:                        # = EXP-002 (cung cau mo ta lop)
+  spaced strand: spaced strand on the cable
+  broken strand: broken strand on the cable
+  crushed: crushed area on the cable
+  deposit: deposit on the cable
+  bent strand: bent strand on the cable
+  long scratch: long scratch on the cable
+  welded strand: welded strand on the cable
+
+scoring:                              # FID-001 §3.4: DIEM trung = nam trong box gold cung lop (ghep 1-1 Hungarian)
+  per_class: true
+  aggregate: {nms_iou: 0.5}           # diem khong chong (IoU = 0) -> NMS khong bo diem nao
+  match: hungarian
+  iou_main: 0.3
+  bootstrap: {n: 2000, seed: 0, cluster: independence_unit}
+calibration:
+  tolerance_f1_points: 0.2
+  expect_f1_old_gt: {gpt6_astra: 72.1, gpt4o: 7.0, qwen25vl_3b_v2: 22.4, internvl3_2b: 3.1, rfdetr_7cls_full: 78.5, yolo_7cls_full: 75.1}
+
+models:
+  - {key: qwen3vl_2b, hf_id: Qwen/Qwen3-VL-2B-Instruct, dtype: fp16, quant: none, licence: Apache-2.0}
+  - {key: qwen3vl_4b, hf_id: Qwen/Qwen3-VL-4B-Instruct, dtype: fp16, quant: nf4_4bit, licence: Apache-2.0}
+generation: {do_sample: false, max_new_tokens: 512}
+max_pixels: 1016064
+coord_scale: per_model_from_B4
+
+criteria:
+  C0_valid: {calibration_ok: true, runs: "289 frames x 7 classes"}
+  min_units_to_conclude: 5
+  C4_local: {vram_peak_gb_max: 5.5, sec_per_call_median_max: 10, unparsed_frac_max: 0.05}

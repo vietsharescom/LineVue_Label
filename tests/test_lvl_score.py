@@ -219,3 +219,33 @@ def test_run_calls_releases_model_each_step(tmp_path, monkeypatch):
     assert len(released) == 3                                  # loi van goi release (finally)
     gc.collect()
     assert all(r() is None for r in alive)                     # het loi (traceback tha) -> model duoc thu hoi
+
+def test_parser_points():
+    """Andy #268: VLM tra DIEM (point_2d) -> box w = h = 0; doi thang nhu box; diem ngoai anh bi bo; tron box + diem van doc;
+    diem trong box gold = trung (FID-001 §3.4)."""
+    from lvl.score import _hit
+    from lvl.vlm_run import parse
+    rec = {"img_wh": [1920, 1080], "resized_wh": [1344, 736]}
+    r = dict(rec, raw='```json\n[{"point_2d": [500, 500], "label": "x"}, {"point_2d": [1200, 10]}, {"point_2d": [1]}]\n```')
+    assert parse(r, "rel1000") == [(960.0, 540.0, 0.0, 0.0)]                 # (1200,10) ra ngoai anh o thang 0–1000 -> bo
+    assert parse(r, "pixel_orig") == [(500.0, 500.0, 0.0, 0.0), (1200.0, 10.0, 0.0, 0.0)]
+    mix = dict(rec, raw='[{"bbox_2d": [100, 200, 300, 400]}, {"point_2d": [100, 100]}]')
+    assert parse(mix, "rel1000") == [(192.0, 216.0, 384.0, 216.0), (192.0, 108.0, 0.0, 0.0)]
+    assert _hit((960.0, 540.0, 0.0, 0.0), (900, 500, 100, 100)) == 1.0
+    assert _hit((960.0, 540.0, 0.0, 0.0), (0, 0, 100, 100)) == 0.0
+
+
+def test_t3_accept_andy_exception():
+    """Andy #269 'chay a': 2B diem khong dat T3 theo luat (11 < 3 x 4) -> ngoai le dung thang 0–1000, giu ket qua luat goc;
+    thang khong co / 0 trung -> tu choi; --t3-accept thieu --andy-ok -> loi."""
+    import pytest
+    from lvl.bench import main, t3_accept
+    cc = {"model": "qwen3vl_2b", "chosen": "rel1000", "t3_ok": False,
+          "scales": {"rel1000": {"hit_iou03": 11}, "pixel_resized": {"hit_iou03": 0}, "pixel_orig": {"hit_iou03": 4}}}
+    out = t3_accept(cc, "rel1000", "chay a")
+    assert out["t3_ok"] and out["chosen"] == "rel1000" and out["t3_rule"] == {"chosen": "rel1000", "t3_ok": False}
+    assert out["t3_override"]["andy_ok"] == "chay a"
+    with pytest.raises(SystemExit):
+        t3_accept(cc, "pixel_resized", "x")
+    with pytest.raises(SystemExit):
+        main(["all", "--config", "x.yaml", "--t3-accept", "qwen3vl_2b=rel1000"])
