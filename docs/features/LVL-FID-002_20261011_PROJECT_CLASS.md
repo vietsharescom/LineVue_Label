@@ -1,5 +1,5 @@
 # LVL-FID-002 — Dự án + lớp: khai lớp, trạng thái từng lớp, cô lập dữ liệu giữa dự án
-ID: LVL-FID-002 | Version: v1.0 | Status: APPROVED | Date: 2026-10-11
+ID: LVL-FID-002 | Version: v1.1 | Status: APPROVED | Date: 2026-10-11
 Truy vết: SRS-CS-001, SRS-CS-011, SRS-CS-012 (SL1-1, SL1-a) · liên quan SRS-CS-002 (gold), SRS-CS-009, SRS-CS-010 (YES / NO), SRS-ST1-005 (SL2-1e), SRS-P1-005 (SL3-3 một người dùng) · D-04
 Owner: Andy Phan | Author: Claude | Làm ở: `src/lvl/project.py` (một validator duy nhất, mở rộng từ FID-001) + `src/lvl/store.py` (mới) + `projects/<project_id>/` (ngoài git) | Cross-check: LVL-CONS-004 (Grok), 005 (Pilot), 006 (GPT)
 
@@ -37,7 +37,7 @@ classes:
     name: <tên hiển thị>               # đổi được, có dấu / khoảng trắng
     definition_version: 1              # tăng khi đổi trường ảnh hưởng nghĩa lớp: type, prompts, anchors
     description: <một câu>             # tuỳ chọn
-    type: box                          # GIẢ ĐỊNH TẠM (OPN-09): box | point; danh sách mở rộng được khi James trả lời
+    type: box                          # box | point — CẢ HAI BẮT BUỘC (Andy #268 / #273, slide 1 ô 3 "Boxes or points"); point đang thử EXP-004
     prompts: ["<câu mô tả>"]           # Phase 1 CHỈ dùng prompts[0]; câu sau bị bỏ qua + cảnh báo. Thử câu khác chỉ trên dev, KHÔNG trên gold
     anchors: []                        # chỉ khai, chưa ảnh hưởng kết quả (OPN-09)
 ```
@@ -92,7 +92,7 @@ Thời điểm thêm lớp **do hệ thống ghi** (sự kiện DEFINED), không
 ## 6. Rủi ro + câu hỏi cho Andy
 | # | Rủi ro / câu hỏi | Khuyến nghị |
 |---|---|---|
-| Q1 | "Type, anchors, prompts" nghĩa là gì (OPN-09) | **Giữ giả định box / point + ảnh mẫu + câu mô tả**; sửa khi James trả lời |
+| Q1 | "Type, anchors, prompts" nghĩa là gì (OPN-09) | **type = box / point: bắt buộc cả hai** (Andy #268 / #273, không chờ OPN-09); anchors + câu mô tả vẫn theo giả định, sửa khi James trả lời |
 | Q2 | Khi định nghĩa lớp thay đổi | **Giữ `class_id`, tăng `definition_version`, cold start lại cho phiên bản mới, giữ bằng chứng cũ** (GPT, LVL-CONS-006; thay đề xuất cũ "tên mới = lớp mới") |
 | Q3 | Thiếu đơn vị độc lập | ✅ **Andy chốt (quyết định 19):** vẫn chấm theo D-04, đóng dấu "số tạm"; dùng để **quyết** thì Andy xác nhận một lần cho dự án |
 | Q4 | Xoá lớp | Phase 1: chỉ FROZEN |
@@ -107,3 +107,4 @@ Thời điểm thêm lớp **do hệ thống ghi** (sự kiện DEFINED), không
 | v0.4 | 2026-10-11 | LVL-CONS-006 (GPT): **`class_id` + `definition_version`**, bảng chuyển trạng thái cho phép (điều kiện DRAFTED, GOLD_READY do FID-003 xác nhận), ghi nguyên tử + khoá + sổ hỏng thì dừng, junction / UNC / cache / log trong phạm vi cô lập, chỉ `prompts[0]`, bỏ `added` nhập tay, một validator; T6 toàn vẹn, T7 phiên bản — Andy #80 |
 | v0.5 | 2026-10-11 | Quyết định 19 (Andy #81: "vậy làm theo claude"): đơn vị lùi = số tạm; sự kiện dự án UNIT_FALLBACK_ACCEPTED bắt buộc trước khi dùng số tạm để quyết; T8 |
 | v1.0 | 2026-10-11 | **APPROVED** — Andy: "FID-002 đã xong rồi" → chọn "Duyệt v1.0" (#87). Nội dung như v0.5; khuyến nghị §6 nhận theo bản duyệt: Q1 giữ giả định box / point (OPN-09); Q2 giữ `class_id` + tăng `definition_version`, cold start lại; Q3 quyết định 19 (đơn vị lùi = số tạm, Andy xác nhận trước khi quyết); Q4 Phase 1 chỉ FROZEN, không xoá |
+| v1.1 | 2026-10-12 | Andy #273 "bắt buộc phải thử point và đang thử" (+ #268): `type` box / point **bắt buộc cả hai**, bỏ chữ "giả định tạm OPN-09" cho type; point đang thử ở LVL-EXP-004. anchors vẫn chờ OPN-09 |

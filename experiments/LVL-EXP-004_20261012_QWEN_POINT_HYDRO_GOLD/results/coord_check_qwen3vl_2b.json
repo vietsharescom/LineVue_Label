@@ -19,6 +19,14 @@
   }
  },
  "chosen": "rel1000",
- "t3_ok": false,
- "unparsed": 4
+ "t3_ok": true,
+ "unparsed": 4,
+ "t3_rule": {
+  "chosen": "rel1000",
+  "t3_ok": false
+ },
+ "t3_override": {
+  "scale": "rel1000",
+  "andy_ok": "chạy a"
+ }
 }

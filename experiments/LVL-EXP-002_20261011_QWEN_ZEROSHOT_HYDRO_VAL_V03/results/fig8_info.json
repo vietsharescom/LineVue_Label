@@ -1,0 +1,61 @@
+{
+ "rule": "moi lop ['broken strand', 'deposit', 'long scratch', 'spaced strand']: khung gold nhieu box lop do nhat",
+ "panels": [
+  {
+   "frame": "C01_A03_frame_000391",
+   "model": "qwen3vl_2b",
+   "tp": 1,
+   "fp": 1,
+   "fn": 1
+  },
+  {
+   "frame": "C01_A03_frame_000391",
+   "model": "qwen3vl_4b",
+   "tp": 2,
+   "fp": 1,
+   "fn": 0
+  },
+  {
+   "frame": "C03_A01_frame_000450",
+   "model": "qwen3vl_2b",
+   "tp": 1,
+   "fp": 1,
+   "fn": 1
+  },
+  {
+   "frame": "C03_A01_frame_000450",
+   "model": "qwen3vl_4b",
+   "tp": 1,
+   "fp": 2,
+   "fn": 1
+  },
+  {
+   "frame": "C01_A02_frame_000171",
+   "model": "qwen3vl_2b",
+   "tp": 3,
+   "fp": 2,
+   "fn": 2
+  },
+  {
+   "frame": "C01_A02_frame_000171",
+   "model": "qwen3vl_4b",
+   "tp": 2,
+   "fp": 0,
+   "fn": 3
+  },
+  {
+   "frame": "C01_A01_frame_000018",
+   "model": "qwen3vl_2b",
+   "tp": 1,
+   "fp": 3,
+   "fn": 2
+  },
+  {
+   "frame": "C01_A01_frame_000018",
+   "model": "qwen3vl_4b",
+   "tp": 1,
+   "fp": 1,
+   "fn": 2
+  }
+ ]
+}

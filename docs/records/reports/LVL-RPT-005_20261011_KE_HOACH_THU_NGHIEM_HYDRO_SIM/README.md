@@ -22,6 +22,9 @@ Truy vết: SRS-P1-002, SRS-P1-003, SRS-P1-004 (SL3-2) · SRS-CS-001…010 (SL1 
 | E3 (2026-10-12) | ✅ EXP-002 **v1.1 DONE** (xong 10:58): ĐẠT C0 + C4; F1 gộp 2B 33,3 [20,4–38,8] · 4B 30,5 [17,6–36,6]; theo lớp chỉ mô tả (1–5 nhóm đơn vị / lớp); lỗi dài / mảnh F1 ~0–2. Sự cố CA-012 (4B nạp 2 lần) đã sửa |
 | E4 (2026-10-12) | ✅ phần không GPU (Andy #224): `src/lvl/geometry.py` (RLE, AABB, OBB, số kiểm, điểm tham chiếu, chuẩn hoá prompt; `geometry_version` "lvl.geometry 1.0") + `src/lvl/sam3_run.py` (giao diện segmenter, adapter `Sam3TrackerModel`, cổng licence trước khi nạp, sổ `logs/segmenter_usage.jsonl`, không có đường đọc gold); `lvl.masks` OBB gọi lại `geometry` (chấm FID-005 cùng cách tính). Test **T1–T3, T6–T10: 42 test xanh** (`test_lvl_geometry.py`, `test_lvl_sam3_gate.py`); khối `sam3` thật của hydro_sim qua cổng (hash LICENSE + revision khớp trọng số có sẵn, không tải). **Còn T0 (S0), T4, T5 — cần GPU**, làm sau E3 |
 
+| Ghi chú (Andy #275, 2026-10-12) | **Gold + CVAT:** giai đoạn thử model (EXP-002 / 003 / 004) **không cần CVAT** — gold v1 = nhãn chuyên gia Hydro (FID-003 §3.4), phần FID-003 cho giai đoạn này **đã xong** (code, test T1–T7, GOLD_READY 7 / 7). CVAT (người gán gold, sửa nháp Stage 1 / 2, gán từ đầu khi NO) chỉ cần khi **thử toàn dây chuyền** → gộp vào kế hoạch toàn dây chuyền (#271, chưa có FID). Không mở EXP riêng cho CVAT |
+| E3b (2026-10-12) | ⏳ EXP-004 (Qwen 2B / 4B trả **điểm**, cùng gold v1) đang chạy GPU — Andy #268 / #273 point bắt buộc |
+
 > **Không có bước train.** Phase 1 = slide 3: thử VLM tìm vật (ô 3) và SAM 3 tạo mask (ô 4), chấm trên gold (ô 5). Train = Stage 2 (FID-007, chưa viết). GPU chỉ chạy **suy luận** model có sẵn.
 
 ## 1. Dataset

@@ -148,24 +148,40 @@ table(doc, ["Mục", "Nội dung"], [
     ["Người lập / duyệt", "Claude (lập) · Andy Phan (Owner, duyệt)"],
 ], [3.6, 12.9])
 
-doc.add_heading("Tóm tắt", 1)
-table(doc, ["", "Nội dung"], [
-    ["1 · Dataset vào", "**hydro_sim gold v1** — 289 khung · 494 box chuyên gia · 7 lớp"],
-    ["2 · Model thử", "**Qwen3-VL-2B** và **Qwen3-VL-4B**, zero-shot, chạy tại chỗ · **chạy thử 20 khung DEV trước** (kiểm model chạy đúng) rồi mới chạy chính thức"],
-    ["3 · Kết quả ra", f"Box (detect). F1 gộp: **2B {pct(g2['f1'])}** · **4B {pct(g4['f1'])}**"],
-    ["4 · Đánh giá (chỉ số detect)", "**4B không hơn 2B**; cả hai vẽ thừa nhiều (precision thấp); lỗi dài / mảnh gần như không tìm được"],
-], [4.0, 12.5])
+doc.add_heading("Tóm tắt", 1)                     # mau 8 cau — EXP_TEMPLATE §0 (Andy #275)
+table(doc, ["Câu hỏi", "Trả lời"], [
+    ["Mục đích", "Chọn **Qwen3-VL 2B hay 4B** để tìm lỗi (slide 1 ô 3), chấm trên **gold v1** của hydro_sim"],
+    ["Chỉ số", "**F1 @ IoU 0,3** (+ Precision / Recall, KTC 95 %). Không dùng AUROC: Qwen không trả điểm tin cậy"],
+    ["Đầu vào", "Ảnh **hydro_sim** gốc (không lấy từ model trước): 289 khung gold v1 × 1 câu hỏi cho mỗi lớp trong 7 lớp. "
+                "Chạy thử 20 khung DEV trước để kiểm model chạy đúng"],
+    ["Đầu ra", "**Box** (4 toạ độ góc). Qwen trả thang 0–1000, code đổi sang pixel ảnh gốc để so với box gold"],
+    ["Độ chính xác", f"F1 gộp **2B {pct(g2['f1'])}** {ci(g2['f1_ci95'])} · **4B {pct(g4['f1'])}** {ci(g4['f1_ci95'])}; "
+                     f"P {pct(g2['precision'])} / {pct(g4['precision'])} %"],
+    ["Ổn chưa", "Chạy hợp lệ (C0, C4 ĐẠT). **Hiệu quả chưa cao, tốn công review**: nhiều box thừa, lỗi dài / mảnh F1 ≤ 2"],
+    ["So với model nào", "**2B ≈ 4B** (KTC chồng nhau, 2B nhanh hơn ~1,4 lần). GPT / RF-DETR / YOLO chưa chạy trên gold v1"],
+    ["Cải thiện", "(1) Thử **điểm** thay box — EXP-004 · (2) GPT trên gold v1 (tốn phí, cần duyệt) · (3) Box → SAM 3 (EXP-003 tầng b)"],
+], [3.4, 13.1])
 
 # ============================================================================= 1 dataset
 doc.add_heading("1. Dataset vào — hydro_sim", 1)
 para(doc, "hydro_sim là dự án mô phỏng dựng từ dataset công khai **Hydro-Québec CableInspect-AD** (ảnh cáp điện 1920×1080, 7 lớp lỗi, "
           "nhãn chuyên gia). Dữ liệu được chia TRAIN / VAL / TEST 70 / 15 / 15 theo lớp (3.296 / 496 / 657 khung). "
           "Thí nghiệm này **chấm trên gold v1** — 289 khung lấy từ VAL (≤ 60 khung / lớp + 60 khung sạch), đã khoá. TRAIN và TEST không dùng.")
-table(doc, ["Lớp", "Box gold", "Nhóm lỗi độc lập"],
-      [[c, pc2[c]["n_gt"], pc2[c]["n_units"]] for c in CLS] + [(["**Tổng**", "**494**", "—"], HL)], [6.0, 4.0, 6.5])
-para(doc, "Nhóm lỗi độc lập = các lỗi vật lý xuất hiện chung trên khung được gộp làm một nhóm. Mỗi lớp chỉ 1–5 nhóm → số theo lớp "
-          "chỉ để mô tả, không kết luận theo lớp.", size=9.5)
-
+para(doc, "**Vì sao dùng hydro_sim?** Phạm vi LineVue là lớp **bất kỳ** do khách tự định nghĩa, không có thông tin công ty / sản phẩm. "
+          "Hiện **chưa có dữ liệu LineVue** (OPN-01), nên theo Andy (2026-10-11) Hydro “chỉ làm dataset thử khi chưa có dữ liệu LineVue”: "
+          "công khai (được gọi GPT), có **nhãn chuyên gia** để chấm ngay. Hydro **không** dùng để thiết kế (“LVL không được dựa vào Hydro "
+          "để thiết kế khuôn. Hydro chỉ là mô phỏng”). Bảng dưới so định nghĩa dữ liệu / lớp của phạm vi với hydro_sim:")
+table(doc, ["Tiêu chí", "Phạm vi LineVue (đề bài)", "hydro_sim (dùng thử)", "Hệ quả cho kết quả"], [
+    ["Định nghĩa lớp", "Mỗi khách tự khai (type · anchors · prompts), số lớp bất kỳ",
+     "Cố định 7 lớp lỗi cáp; LVL khai lại thành 7 lớp trong project.yaml", "Thử được cơ chế khai lớp, chưa thử lớp “lạ”"],
+    ["Thông tin công ty / sản phẩm", "Không có; câu hỏi chỉ từ định nghĩa lớp", "Không có; câu hỏi chung “<lỗi> on the cable”", "Giống phạm vi"],
+    ["Dữ liệu khách", "Không gộp, mỗi dự án riêng", "1 dự án riêng hydro_sim", "Giống phạm vi"],
+    ["Nhãn chuẩn (gold)", "Người gán trong CVAT", "Nhãn chuyên gia Hydro có sẵn (box + mask)", "Chấm được ngay, không cần gán"],
+    ["Số lỗi / cân bằng lớp", "Chưa biết", "**193 lỗi vật lý, lệch lớp** (15 bent → 80 spaced); 37 lỗi mang > 1 lớp",
+     "Số theo lớp chỉ mô tả (1–5 lỗi / lớp trên gold)"],
+    ["Độ khó ảnh", "Chưa biết", "Lỗi nhỏ / dài / mảnh trên sợi cáp; video 1920×1080, khung liên tiếp",
+     "Kết quả thấp **không suy** cho LineVue"],
+], [3.2, 4.3, 4.8, 4.2])
 # ============================================================================= 2 model
 doc.add_heading("2. Thử 2 model Qwen", 1)
 table(doc, ["", "Qwen3-VL-2B", "Qwen3-VL-4B"], [
@@ -174,7 +190,7 @@ table(doc, ["", "Qwen3-VL-2B", "Qwen3-VL-4B"], [
     ["Số lượt hỏi", f"{M['qwen3vl_2b']['perf']['calls']:,} (289 khung × 7 lớp)", f"{M['qwen3vl_4b']['perf']['calls']:,} (289 khung × 7 lớp)"],
 ], [3.5, 6.5, 6.5])
 para(doc, "**Trình tự chạy:** (1) **Chạy thử 20 khung DEV** lấy từ TRAIN của hydro_sim (không phải gold): kiểm model chạy được, trả JSON "
-          "đọc được, chọn cách đọc toạ độ — cả 2B và 4B đọc theo thang 0–1000 (chi tiết Phụ lục A). Kết quả chạy thử **không** dùng để đánh giá. "
+          "đọc được, chọn cách đọc toạ độ — cả 2B và 4B đọc theo thang 0–1000. Kết quả chạy thử **không** dùng để đánh giá. "
           "(2) **Chạy chính thức** trên gold v1 (289 khung × 7 lớp) → số liệu ở phần 3.")
 para(doc, "**Đầu vào mỗi lượt:** 1 ảnh + 1 câu hỏi cho 1 lớp — “Locate every <lớp> on the cable in this image. Output a JSON list only: "
           "[{\"bbox_2d\": [x1, y1, x2, y2], …}]. If there is none, output [].”")
@@ -183,69 +199,83 @@ para(doc, "**Đầu ra:** BOX (phát hiện vật — detect) dạng chữ JSON,
 
 # ============================================================================= 3 ket qua
 doc.add_heading("3. Số liệu kết quả của 2 model", 1)
-rows = [([f"**GỘP (mọi lỗi)**", f"**{pct(g2['f1'])}** {ci(g2['f1_ci95'])}", f"{pct(g2['precision'])} / {pct(g2['recall'])}",
+rows = [([f"**GỘP (7 lớp = 1 lớp “lỗi”)**", f"**{pct(g2['f1'])}** {ci(g2['f1_ci95'])}", f"{pct(g2['precision'])} / {pct(g2['recall'])}",
           f"**{pct(g4['f1'])}** {ci(g4['f1_ci95'])}", f"{pct(g4['precision'])} / {pct(g4['recall'])}"], HL)]
 rows += [[c, f"{pct(pc2[c]['f1'])} {ci(pc2[c]['f1_ci95'])}", f"{pct(pc2[c]['precision'])} / {pct(pc2[c]['recall'])}",
           f"{pct(pc4[c]['f1'])} {ci(pc4[c]['f1_ci95'])}", f"{pct(pc4[c]['precision'])} / {pct(pc4[c]['recall'])}"] for c in CLS]
 table(doc, ["Lớp", "2B · F1 % [KTC 95 %]", "2B · P / R %", "4B · F1 % [KTC 95 %]", "4B · P / R %"], rows, [3.4, 3.6, 2.6, 3.6, 2.6])
-fig(doc, FIG / "fig1_f1_per_class.png", "Hình 1 — F1 theo lớp, 2B vs 4B (thanh lỗi = KTC 95 %).")
-table(doc, ["Chạy tại chỗ", "Qwen3-VL-2B", "Qwen3-VL-4B"], [
-    ["Giây / lượt (trung vị)", f"{p2['sec_median']:.2f}", f"{p4['sec_median']:.2f}"],
-    ["VRAM đỉnh", f"{p2['vram_peak']:,} MB", f"{p4['vram_peak']:,} MB"],
-    ["Trả “không có” (khi lớp vắng)", f"{n_empty['qwen3vl_2b']} / {p2['n']:,}", f"{n_empty['qwen3vl_4b']} / {p4['n']:,}"],
-    ["Câu trả lời không đọc được", f"{pct(M['qwen3vl_2b']['perf']['unparsed_frac'])} %", f"{pct(M['qwen3vl_4b']['perf']['unparsed_frac'])} %"],
-], [6.0, 5.25, 5.25])
-fig(doc, FIG / "fig4_performance.png", "Hình 2 — Tốc độ (trái) và VRAM đỉnh (phải) trên RTX 2060 6 GB.")
+fig(doc, FIG / "fig6_results_overview.png", "Hình 1 — Kết quả 2 model: Cột trái GỘP (7 lớp = 1 lớp “lỗi”, chỉ cần đúng chỗ): (A) F1 / P / R · (D) F1 khi đòi box sát hơn. Cột phải TÁCH 7 LỚP (phải đúng tên lớp): (B) F1 · (C) Precision vs Recall (cỡ chấm = số box gold) (fig_results.py).", width=17)
 
 # ============================================================================= 4 danh gia
 doc.add_heading("4. Đánh giá bằng chỉ số detect", 1)
-doc.add_heading("4.1 Chỉ số", 2)
-table(doc, ["Chỉ số", "Ý nghĩa", "Dùng"], [
-    ["**F1 @ IoU 0,3** (chính)", "Box model ghép 1–1 với box gold cùng lớp, chồng ≥ 30 %. F1 cân bằng Precision và Recall", "So 2 model"],
-    ["Precision", "Box đúng / box model vẽ — cao = ít vẽ thừa", "Đọc lỗi"],
-    ["Recall", "Lỗi tìm được / lỗi thật — cao = ít bỏ sót", "Đọc lỗi"],
-    ["F1 @ 0,5 / 0,7", "Như trên nhưng đòi box sát hơn", "Báo kèm"],
-    ["KTC 95 %", "Khoảng tin cậy (bootstrap theo nhóm lỗi)", "Độ chắc của số"],
-    ["AUROC", f"Chỉ ở mức ảnh (có lỗi hay không), cần điểm tin cậy. Qwen không có → AUROC ≈ 0,5 ({min(au):.2f}–{max(au):.2f}), vô nghĩa", "Không dùng"],
-], [3.6, 9.4, 3.5])
-doc.add_heading("4.2 Kết luận", 2)
+fig(doc, FIG / "fig7_evaluation.png", "Hình 2 — Cách đánh giá detect (trên) và chứng minh F1 / Precision / Recall: tính trực tiếp từ số box đúng (TP), thừa (FP), sót (FN) của mỗi model (dưới) — gold v1, gộp, IoU ≥ 0,3.", width=17)
+fig(doc, FIG / "fig8_gold_examples.png", "Hình 3 — Ảnh thật: model vẽ box ở đâu so với đáp án. Mỗi hàng 1 khung gold, trái 2B, phải 4B. "
+    "Xanh lá = đáp án được tìm thấy · vàng = đáp án bị SÓT · xanh dương = box ĐÚNG · đỏ = box THỪA. "
+    "Thấy rõ: box đỏ dài bao cả sợi cáp (kết luận 3) và lỗi dài / mảnh bị sót màu vàng (kết luận 4). Chỉ để minh hoạ, không dùng so 2B / 4B.", width=17)
+fb3 = J(RES / "fp_breakdown.json")
+para(doc, "**Kết luận Hình 3: với 2B và 4B, nháp tự động chưa giảm được công review.** Trên ảnh thật, cả hai model gặp cùng hai kiểu sai:")
 bullets(doc, [
-    f"**4B không hơn 2B:** F1 gộp {pct(g4['f1'])} vs {pct(g2['f1'])}, khoảng tin cậy chồng nhau; 2B nhanh hơn ~1,4 lần → chọn **2B** "
-    "làm model nháp nếu cần một model.",
-    f"**Vẽ thừa là lỗi chính:** precision gộp {pct(g2['precision'])} % / {pct(g4['precision'])} % — hỏi “tìm lớp X” thì 2B luôn trả box "
-    f"(trả “không có” {n_empty['qwen3vl_2b']} lần), kể cả ở khung không có X.",
-    "**Lỗi dài / mảnh** (long scratch, spaced, bent): F1 ≤ 2 ở cả hai model.",
-    f"welded: 4B {pct(pc4['welded strand']['f1'])} vs 2B {pct(pc2['welded strand']['f1'])} nhưng chỉ 1 nhóm lỗi → không kết luận.",
-    "Mức chất lượng zero-shot này **chưa đủ** để dùng làm nháp; quyết “good enough?” theo lớp là của Andy, sau khi có kết quả SAM 3 (EXP-003).",
+    "**Sót lỗi (vàng):** lỗi thật đáng lẽ phải thành box xanh dương (tìm đúng) thì vẫn là box vàng (model không vẽ). Nặng nhất ở lỗi "
+    f"**dài / mảnh**: Recall long scratch {pct(pc2['long scratch']['recall'])} / {pct(pc4['long scratch']['recall'])} % · "
+    f"spaced {pct(pc2['spaced strand']['recall'])} / {pct(pc4['spaced strand']['recall'])} % · "
+    f"bent {pct(pc2['bent strand']['recall'])} / {pct(pc4['bent strand']['recall'])} % (2B / 4B).",
+    f"**Vẽ thừa (đỏ):** box bao cả sợi cáp chiếm {100 * fb3['qwen3vl_2b']['fp_wide_frac']:.0f} % / "
+    f"{100 * fb3['qwen3vl_4b']['fp_wide_frac']:.0f} % box thừa (2B / 4B).",
+    "**Hệ quả cho người duyệt:** trên gần như mọi ảnh phải vừa **xoá box thừa** vừa **tự vẽ lại lỗi bị sót** → nháp không giúp "
+    "được, có khi tốn công hơn gán từ đầu. Model chỉ ổn với lỗi tập trung, dễ nhìn (mảng deposit, chỗ welded).",
 ])
+doc.add_heading("4.1 Kết luận — mỗi kết luận kèm số liệu và hình", 2)
+fb = J(RES / "fp_breakdown.json")
+r2, r4 = fb["qwen3vl_2b"], fb["qwen3vl_4b"]
+thin = ("long scratch", "spaced strand", "bent strand")
+table(doc, ["#", "Kết luận", "Số liệu (gold v1)", "Hình"], [
+    ["1", "**2B ≈ 4B** — chọn 2B nếu cần 1 model (nhanh hơn)",
+     f"F1 gộp 2B {pct(g2['f1'])} {ci(g2['f1_ci95'])} · 4B {pct(g4['f1'])} {ci(g4['f1_ci95'])} — KTC chồng nhau; "
+     f"tốc độ {p2['sec_median']:.2f} vs {p4['sec_median']:.2f} s / lượt", "Hình 1A"],
+    ["2", "**Vẽ thừa là lỗi chính** (Precision thấp)",
+     f"Box thừa / box đúng: 2B {g2['fp']} / {g2['tp']} · 4B {g4['fp']} / {g4['tp']} (gần gấp 3)", "Hình 2"],
+    ["3", "**Box thừa chủ yếu là 1 box bao cả sợi cáp**",
+     f"Box rộng ≥ 80 % ảnh chiếm {100 * r2['fp_wide_frac']:.0f} % box thừa của 2B ({r2['fp_wide_cable']} / {r2['fp']}) và "
+     f"{100 * r4['fp_wide_frac']:.0f} % của 4B ({r4['fp_wide_cable']} / {r4['fp']})", "Hình 3 (khung đỏ dài)"],
+    ["4", "**Lỗi dài / mảnh gần như không tìm được**",
+     " · ".join(f"{c} R {pct(pc2[c]['recall'])} / {pct(pc4[c]['recall'])} %" for c in thin) + " (2B / 4B)", "Hình 1B, 1C · Hình 3 (vàng)"],
+    ["5", "**Box đặt lệch** — đòi sát hơn thì F1 giảm hơn nửa",
+     f"F1 gộp IoU 0,3 → 0,7: 2B {pct(g2['f1'])} → {pct(g2['f1_iou0.7'])} · 4B {pct(g4['f1'])} → {pct(g4['f1_iou0.7'])}", "Hình 1D"],
+    ["6", "welded 4B cao **chưa tin được**",
+     f"F1 4B {pct(pc4['welded strand']['f1'])} vs 2B {pct(pc2['welded strand']['f1'])} nhưng chỉ {pc2['welded strand']['n_units']} nhóm độc lập", "Hình 1B (nền xám)"],
+], [0.7, 5.0, 8.3, 2.5])
+doc.add_heading("4.2 Tổng kết và giải pháp cần thử", 2)
+para(doc, f"Qua so sánh trên hydro_sim gold v1, **2B và 4B cho hiệu quả tương đương và chưa cao** (F1 gộp {pct(g2['f1'])} / {pct(g4['f1'])}), "
+          "và **tốn công review**: người duyệt phải xoá box thừa và vẽ lại lỗi bị sót, nhất là lỗi dài / mảnh. "
+          "Để nháp tự động giảm được công review, cần thử các giải pháp sau — mỗi giải pháp nhắm đúng một vấn đề đo được ở 4.1:")
+table(doc, ["Vấn đề đo được", "Giải pháp cần thử", "Thí nghiệm", "Trạng thái"], [
+    ["Lỗi dài / mảnh bị sót (KL 4)", "Model trả **điểm** thay box", "EXP-004", "đang chạy GPU"],
+    ["Box lệch, box bao cả sợi cáp (KL 3, 5)", "Box Qwen → **SAM 3** tạo mask sát lỗi → box / OBB", "EXP-003 tầng (b)", "Andy đã cho chạy, sau EXP-004"],
+    ["Điểm → SAM 3", "Điểm Qwen → **SAM 3**", "EXP mới", "sau EXP-004"],
+    ["Mốc so sánh", "**GPT** trên cùng gold v1", "EXP mới", "cần Andy duyệt (tốn phí)"],
+], [4.6, 5.4, 2.8, 3.7])
 
-# ============================================================================= phu luc
-doc.add_heading("Phụ lục", 1)
-doc.add_heading("A. Chạy thử 20 khung DEV (trước khi test — không phải kết quả)", 2)
-SC = {"rel1000": "0–1000", "pixel_resized": "pixel thu nhỏ", "pixel_orig": "pixel gốc"}
-table(doc, ["Model", "Box trúng theo cách đọc toạ độ (20 box DEV)", "Chọn"],
-      [[lab, " · ".join(f"{SC[x]} {cc[k]['scales'][x]['hit_iou03']}/20" for x in SC), "thang 0–1000"]
-       for k, lab in (("qwen3vl_2b", "2B"), ("qwen3vl_4b", "4B"))], [2.0, 10.5, 4.0])
-doc.add_heading("B. Kiểm bộ chấm (không phải thử nghiệm)", 2)
-para(doc, f"Chấm lại dự đoán đã lưu của 6 model dự án trước (G-579) → lệch tối đa {cal_max:.3f} điểm F1 (≤ 0,2): bộ chấm LVL tính đúng.", 9.5)
-doc.add_heading("C. GPT / RF-DETR / YOLO — chưa thử trên hydro_sim gold v1", 2)
-para(doc, f"Dự đoán của các model này là dự đoán ĐÃ LƯU từ dự án trước, chỉ có trên val cũ 579 khung (G-579); trùng gold v1 tối đa "
-          f"{max(v['in_gold_v1'] for v in cov['models'].values())} / 289 khung → không so trên cùng dữ liệu được. GPT muốn so phải gọi lại API "
-          "(tốn phí, cần Andy duyệt); RF-DETR / YOLO đã học trên 197 / 289 khung gold v1 → không công bằng. So nhiều model chỉ có ở EXP-001 "
-          "(G-579 — tập khác):", 9.5)
+# ============================================================================= 5 boi canh: so nhieu model (EXP-001, Andy #292)
+doc.add_heading("5. Bối cảnh — Qwen so với các model khác (thử nghiệm trước, tập G-579)", 1)
+para(doc, "Thí nghiệm này so **chi tiết Qwen 2B với 4B** trên gold v1. Để thấy Qwen đứng đâu so với các model khác, dưới đây là kết quả "
+          "**EXP-001**: cùng dữ liệu Hydro nhưng trên **tập G-579** (579 khung val của dự án Auto_Label trước), cùng cách chấm **gộp F1 @ IoU 0,3**. "
+          "Số của GPT / RF-DETR / YOLO là dự đoán đã lưu từ Auto_Label, chấm lại bằng bộ chấm LVL.")
+table(doc, ["", "Hình 4 — so nhiều model (EXP-001)", "Báo cáo này — 2B vs 4B (EXP-002)"], [
+    ["Dataset", "Hydro CableInspect-AD — tập **G-579** (val của Auto_Label)", "Hydro CableInspect-AD — **gold v1** (từ VAL v3 của LVL)"],
+    ["Số khung / box gold", "579 khung · 441 box", "289 khung · 494 box"],
+    ["Số lớp", "7 lớp lỗi cáp (chấm gộp)", "7 lớp lỗi cáp (gộp + tách từng lớp)"],
+    ["Model", "7 model: RF-DETR, YOLO11n (có train) · GPT-6, GPT-4o · Qwen3-VL-2B, Qwen2.5-VL-3B, InternVL3-2B", "Qwen3-VL-2B · Qwen3-VL-4B"],
+    ["Chỉ số", "F1 gộp @ IoU 0,3", "F1 gộp + theo lớp @ IoU 0,3"],
+], [3.0, 6.9, 6.6])
 fig(doc, HERE.parent / "LVL-EXP-001_20261011_QWEN_ZEROSHOT_HYDRO579" / "figs" / "fig1_f1_models.png",
-    "Hình 3 — (TẬP KHÁC: G-579, EXP-001) F1 gộp các model đã lưu + Qwen3-VL-2B.", width=14)
-doc.add_heading("D. Sự cố CA-012", 2)
-para(doc, f"4 lượt 4B đầu chạy ~51 s / lượt vì model nạp 2 lần; đã dừng, chạy lại, sửa code. 4 lượt bị loại khỏi số tốc độ / VRAM; "
-          "câu trả lời không bị ảnh hưởng.", 9.5)
-doc.add_heading("E. Truy vết", 2)
-table(doc, ["Mục", "Giá trị"], [
-    ["Yêu cầu / thiết kế", "SRS-P1-002…004 · LVL-FID-001 v2.0 · FID-003 v2.0 · FID-009 v1.0 · LVL-RPT-005 E3"],
-    ["Số liệu", "results/metrics_qwen3vl_2b.json · metrics_qwen3vl_4b.json · coord_check_*.json · stored_coverage.json · fig_info.json"],
-    ["Dữ liệu thô", "runs/LVL-EXP-002/pred_qwen3vl_{2b,4b}.jsonl (ngoài git)"],
-    ["Lượt chạy", f"commit {run['git_commit'][:10]} · {run['started_utc']} → {run['ended_utc']} UTC · mã thoát {run['exit_code']}"],
-], [3.6, 12.9])
-
+    "Hình 4 — (TẬP G-579, EXP-001) F1 gộp các model. Xám = có train trên Hydro · tím = API độc quyền zero-shot · "
+    "cam = Qwen3-VL tại chỗ · xanh = VLM mở đã lưu.", width=16.5)
+bullets(doc, [
+    "**Qwen thấp hơn các model khác trên G-579:** Qwen3-VL-2B **30,6** so với GPT-6 **74,4** (zero-shot, API) và RF-DETR / YOLO **~78–80** (có train).",
+    "Qwen3-VL vẫn hơn các VLM mở cũ (Qwen2.5-VL-3B 23,1 · InternVL3-2B 2,8) và GPT-4o (7,0).",
+    "**Lưu ý so sánh:** tập G-579 khác gold v1; RF-DETR / YOLO đã học trên ảnh Hydro nên không phải zero-shot — chỉ là mốc tham chiếu. "
+    "GPT chưa chạy trên gold v1 (tốn phí, cần Andy duyệt).",
+])
 out = HERE / f"report_{VERSION}.docx"
 doc.save(out)
 print("->", out)

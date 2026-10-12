@@ -1,0 +1,17 @@
+{
+ "rule": "box rong >= 80 % chieu rong anh = 'bao ca soi cap'",
+ "qwen3vl_2b": {
+  "tp": 211,
+  "fp": 561,
+  "fp_wide_cable": 299,
+  "fp_wide_frac": 0.5329768270944741,
+  "tp_wide_cable": 6
+ },
+ "qwen3vl_4b": {
+  "tp": 179,
+  "fp": 501,
+  "fp_wide_cable": 283,
+  "fp_wide_frac": 0.564870259481038,
+  "tp_wide_cable": 6
+ }
+}

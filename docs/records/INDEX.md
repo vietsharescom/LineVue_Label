@@ -4,7 +4,7 @@ Sinh bằng `python scripts/check_docs.py --index` (docs/iso/AIMS_MANUAL.md §4,
 | Loại | Tiêu đề | Version | Status | Kết luận | Date | Tệp |
 |---|---|---|---|---|---|---|
 | FID | LVL-FID-001 — Công cụ đo VLM zero-shot tìm vật theo từng lớp (cold start slide 1, ô 1–3–5) — Qwen tại chỗ, so model độc quyền | v2.0 | APPROVED |  | 2026-10-11 | [LVL-FID-001_20261011_VLM_ZEROSHOT_BOX_BENCH.md](../../docs/features/LVL-FID-001_20261011_VLM_ZEROSHOT_BOX_BENCH.md) |
-| FID | LVL-FID-002 — Dự án + lớp: khai lớp, trạng thái từng lớp, cô lập dữ liệu giữa dự án | v1.0 | APPROVED |  | 2026-10-11 | [LVL-FID-002_20261011_PROJECT_CLASS.md](../../docs/features/LVL-FID-002_20261011_PROJECT_CLASS.md) |
+| FID | LVL-FID-002 — Dự án + lớp: khai lớp, trạng thái từng lớp, cô lập dữ liệu giữa dự án | v1.1 | APPROVED |  | 2026-10-11 | [LVL-FID-002_20261011_PROJECT_CLASS.md](../../docs/features/LVL-FID-002_20261011_PROJECT_CLASS.md) |
 | FID | LVL-FID-003 — Gold set + CVAT: người gán gold, kiểm, đóng băng, xác nhận GOLD_READY (slide 1 ô 2) | v2.0 | APPROVED |  | 2026-10-11 | [LVL-FID-003_20261011_GOLD_SET_CVAT.md](../../docs/features/LVL-FID-003_20261011_GOLD_SET_CVAT.md) |
 | FID | LVL-FID-004 — SAM 3: box prompt → mask → OBB (slide 1 ô 4, Stage 1) | v1.0 | APPROVED |  | 2026-10-11 | [LVL-FID-004_20261011_SAM3_MASK_OBB.md](../../docs/features/LVL-FID-004_20261011_SAM3_MASK_OBB.md) |
 | FID | LVL-FID-005 — Chấm nháp trên gold + quyết "Good enough?" (slide 1 ô 5) | v2.0 | APPROVED |  | 2026-10-11 | [LVL-FID-005_20261011_SCORE_GOLD_GOOD_ENOUGH.md](../../docs/features/LVL-FID-005_20261011_SCORE_GOLD_GOOD_ENOUGH.md) |
