@@ -1,0 +1,56 @@
+# LVL-EXP-002 v0.1 — tham số CHỐT TRƯỚC khi chạy (README §2–§3). Thay cho phần chấm theo lớp của LVL-EXP-001 trên G-cân
+# (G-cân bỏ — PA-013 Q3; phép chia mới FID-009 v1.0). Sửa sau APPROVED = mã EXP mới (AIMS §13.1 E4).
+exp: LVL-EXP-002
+seed: 0
+stored_runs: LVL-EXP-001              # dự đoán ĐÃ LƯU (GPT / Qwen2.5 / RF-DETR / YOLO) cho B3 hiệu chuẩn — chỉ đọc
+
+data:
+  dataset_card: LVL-DS-001
+  root: data/raw/cableinspect_ad      # ngoài git
+  gt: rotation_correct
+  split: projects/hydro_sim/split/v1  # FID-009 v1.0 v0.3-LVL (CT-014), split_config_hash trong split_report.json
+gold:                                 # ô 2 slide 1 — chỉ chấm; VAL = gold (FID-009); TEST KHÔNG mở ở EXP này
+  VAL_v03: {frames: frames_val_v03.txt, aggregate: true, expect: {frames: 390}}
+calibration_gold: frames_val579.txt   # B3: chỉ chấm dự đoán ĐÃ LƯU, không chạy model trên G-579
+dev: {frames: frames_dev20.txt, from: train, defect: 15, clean: 5}   # B4 kiểm thang toạ độ — dev ⊂ TRAIN v0.3-LVL
+independence_unit: physical_defect    # cable + anomaly_id (D-04)
+
+prompt_template: >-
+  Locate every {prompt} in this image. Output a JSON list only:
+  [{"bbox_2d": [x1, y1, x2, y2], "label": "{name}"}]. If there is none, output [].
+class_prompts:                        # = configs/projects/hydro_sim.project.yaml (prompts[0])
+  spaced strand: spaced strand on the cable
+  broken strand: broken strand on the cable
+  crushed: crushed area on the cable
+  deposit: deposit on the cable
+  bent strand: bent strand on the cable
+  long scratch: long scratch on the cable
+  welded strand: welded strand on the cable
+
+scoring:                              # FID-001 §3.4 — giữ thang EXP-001 để so được
+  per_class: true
+  aggregate: {nms_iou: 0.5}
+  match: hungarian
+  iou_main: 0.3
+  iou_extra: [0.5, 0.7]
+  score_sweep: {start: 0.05, stop: 0.95, step: 0.05}
+  bootstrap: {n: 2000, seed: 0, cluster: independence_unit}
+
+calibration:                          # B3 — như EXP-001 (F1 % Auto_Label, đáp án cũ, gộp, G579)
+  tolerance_f1_points: 0.2
+  expect_f1_old_gt: {gpt6_astra: 72.1, gpt4o: 7.0, qwen25vl_3b_v2: 22.4, internvl3_2b: 3.1, rfdetr_7cls_full: 78.5, yolo_7cls_full: 75.1}
+
+models:                               # B5 — tại chỗ, từng lớp, VAL v0.3-LVL (390 khung × 7 lớp = 2.730 lượt / model)
+  - {key: qwen3vl_2b, hf_id: Qwen/Qwen3-VL-2B-Instruct, dtype: fp16, quant: none, licence: Apache-2.0,
+     reuse_raw_from: runs/LVL-EXP-001/pred_qwen3vl_2b.jsonl}   # 89 khung đã chạy cùng lời gọi -> dùng lại, chạy tiếp 301
+  - {key: qwen3vl_4b, hf_id: Qwen/Qwen3-VL-4B-Instruct, dtype: fp16, quant: nf4_4bit, licence: Apache-2.0}
+generation: {do_sample: false, max_new_tokens: 512}
+max_pixels: 1016064
+coord_scale: per_model_from_B4
+
+criteria:                             # README §2.3
+  C0_valid: {calibration_ok: true, runs: "390 frames x 7 classes"}
+  min_units_to_conclude: 5
+  C4_local: {vram_peak_gb_max: 5.5, sec_per_call_median_max: 10, unparsed_frac_max: 0.05}
+
+performance_log: [load_sec, sec_per_call_median, sec_per_call_p90, vram_peak_mb, unparsed_frac, gpu, driver, torch, transformers]

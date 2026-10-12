@@ -125,10 +125,10 @@ def _run_calls(c, key, calls, out_path, ds):
 def coordcheck(c, key, limit=0):
     """B4 / T3: chi khung DEV (train). Moi khung co loi x moi lop co tren khung -> chon thang toa do cho IoU trung vi cao nhat."""
     from .score import iou
-    ds = load_cableinspect(ROOT / c["data"]["root"]).subset(read_ids(c["_dir"] / "frames_train20.txt"))
+    ds = load_cableinspect(ROOT / c["data"]["root"]).subset(read_ids(c["_dir"] / c.get("dev", {}).get("frames", "frames_train20.txt")))
     calls = sorted({(g.frame_id, g.label) for g in ds.gts if g.label in c["class_prompts"]})
     calls = calls[:limit] if limit else calls
-    recs = _run_calls(c, key, calls, ROOT / "runs" / "LVL-EXP-001" / f"dev_{key}.jsonl", ds)
+    recs = _run_calls(c, key, calls, _runs(c) / f"dev_{key}.jsonl", ds)
     res = {"model": key, "calls": len(calls), "scales": {}}
     for sc in SCALES:
         best = []
@@ -154,19 +154,32 @@ def t3_choose(scales):
     return order[0], (best >= 1 if second == 0 else best >= 3 * second)
 
 
-def _gold_ids(c):
-    g579 = read_ids(c["_dir"] / "frames_val579.txt")
-    gbal = read_ids(c["_dir"] / "frames_gold_bal.txt")
-    return g579, gbal, sorted(set(g579) | set(gbal))
+def _gold_sets(c):
+    """Tap gold khai trong config `gold:` -> {ten: [frame_id]} (EXP-001: G579 + G_bal; EXP-002: VAL v0.3-LVL)."""
+    return {name: read_ids(c["_dir"] / g["frames"]) for name, g in c["gold"].items()}
+
+
+def _runs(c):
+    return ROOT / "runs" / c.get("exp", "LVL-EXP-001")
 
 
 def run(c, key, limit=0):
-    """B5: moi lop x moi khung gold (G579 hop G-can = 784 khung)."""
+    """B5: moi lop x moi khung cua moi tap gold trong config (hop cac tap)."""
     ds = load_cableinspect(ROOT / c["data"]["root"])
-    _, _, ids = _gold_ids(c)
+    ids = sorted({f for v in _gold_sets(c).values() for f in v})
     calls = [(f, cls) for f in ids for cls in sorted(c["class_prompts"])]
     calls = calls[:limit] if limit else calls
-    _run_calls(c, key, calls, ROOT / "runs" / "LVL-EXP-001" / f"pred_{key}.jsonl", ds)
+    out = _runs(c) / f"pred_{key}.jsonl"
+    src = next((m.get("reuse_raw_from") for m in c["models"] if m["key"] == key), None)
+    if src and not out.exists():
+        # du lieu tho cung loi goi (cung prompt / anh / max_pixels) -> dung lai, khong chay lai (CA-007)
+        keep = set(calls)
+        lines = [ln for ln in (ROOT / src).read_text(encoding="utf-8-sig").splitlines()
+                 if ln.strip() and (json.loads(ln)["frame_id"], json.loads(ln)["cls"]) in keep]
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text("\n".join(lines) + ("\n" if lines else ""), encoding="utf-8")
+        print(f"{key}: dung lai {len(lines)} luot tu {src}", flush=True)
+    _run_calls(c, key, calls, out, ds)
 
 
 def score(c, key, limit=0):
@@ -174,8 +187,9 @@ def score(c, key, limit=0):
     cc = json.loads((c["_dir"] / "results" / f"coord_check_{key}.json").read_text(encoding="utf-8"))
     sc = cc["chosen"]
     ds = load_cableinspect(ROOT / c["data"]["root"])
-    g579, gbal, ids = _gold_ids(c)
-    recs = _jsonl(ROOT / "runs" / "LVL-EXP-001" / f"pred_{key}.jsonl")
+    sets = _gold_sets(c)
+    ids = sorted({f for v in sets.values() for f in v})
+    recs = {k: v for k, v in _jsonl(_runs(c) / f"pred_{key}.jsonl").items() if k[0] in set(ids)}
     classes = sorted(c["class_prompts"])
     preds, unparsed = [], 0
     for (fid, cls), r in recs.items():
@@ -190,11 +204,11 @@ def score(c, key, limit=0):
             "vram_peak_mb": max((r["vram_peak_mb"] for r in recs.values()), default=None), "unparsed": unparsed,
             "unparsed_frac": unparsed / len(recs) if recs else None, "coord_scale": sc, **_versions(c, key)}
     out = {"model": key, "perf": perf}
-    for name, fids in (("G_bal", gbal), ("G579", g579)):
+    for name, fids in sets.items():
         sub = ds.subset(fids)
         fr = {k: v.group for k, v in sub.frames.items()}
         out[name] = {"per_class": {k: _b(v) for k, v in evaluate_per_class(fr, preds, sub.gts, classes).items()}}
-        if name == "G579":
+        if c["gold"][name].get("aggregate", name == "G579"):
             agg = nms([Pred(p.frame_id, p.box, "defect", p.score) for p in preds])
             agg_gts = [g.__class__(g.frame_id, g.box, "defect", g.unit) for g in sub.gts]
             out[name]["aggregate"] = _b(evaluate(fr, agg, agg_gts))
@@ -203,9 +217,11 @@ def score(c, key, limit=0):
     d = c["_dir"] / "results"
     (d / f"metrics_{key}.json").write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
     print(json.dumps(perf, indent=1))
-    for k, v in out["G_bal"]["per_class"].items():
-        print(f"G_bal {k:15s} F1 {100 * (v['f1'] or 0):5.1f} P {100 * (v['precision'] or 0):5.1f} R {100 * (v['recall'] or 0):5.1f} n_gt {v['n_gt']}")
-    print("G579 gop F1", out["G579"]["aggregate"]["f1"])
+    for name in sets:
+        for k, v in out[name]["per_class"].items():
+            print(f"{name} {k:15s} F1 {100 * (v['f1'] or 0):5.1f} P {100 * (v['precision'] or 0):5.1f} R {100 * (v['recall'] or 0):5.1f} n_gt {v['n_gt']}")
+        if "aggregate" in out[name]:
+            print(name, "gop F1", out[name]["aggregate"]["f1"])
 
 
 def _versions(c, key):
@@ -256,12 +272,12 @@ def run_agg(c, key, limit=0):
     ids = read_ids(c["_dir"] / "frames_val579.txt")
     calls = [(f, AGG_CLS) for f in ids][: limit or None]
     c2 = dict(c, prompt_template="{prompt}", class_prompts={AGG_CLS: c["agg_run"]["prompt"]})
-    _run_calls(c2, key, calls, ROOT / "runs" / "LVL-EXP-001" / f"pred_agg_{key}.jsonl", ds)
+    _run_calls(c2, key, calls, _runs(c) / f"pred_agg_{key}.jsonl", ds)
 
 
 def score_agg(c, key, limit=0):
     ds = load_cableinspect(ROOT / c["data"]["root"]).subset(read_ids(c["_dir"] / "frames_val579.txt"))
-    recs = _jsonl(ROOT / "runs" / "LVL-EXP-001" / f"pred_agg_{key}.jsonl")
+    recs = _jsonl(_runs(c) / f"pred_agg_{key}.jsonl")
     fr = {k: v.group for k, v in ds.frames.items()}
     gts = [g.__class__(g.frame_id, g.box, "defect", g.unit) for g in ds.gts]
     out = {"model": key, "protocol": "GPT prompt 'defect' (1 luot / khung)", "n_calls": len(recs)}

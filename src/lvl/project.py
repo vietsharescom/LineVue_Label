@@ -51,17 +51,20 @@ def _validate_bench(c: dict, base: Path) -> dict:
     if not cls:
         raise ProjectError("can >= 1 lop (class_prompts)")
     _check_names_prompts(list(cls.items()))
+    gold_files = [g["frames"] for g in (c.get("gold") or {}).values() if isinstance(g, dict) and g.get("frames")] or \
+        ["frames_val579.txt", "frames_gold_bal.txt"]
+    dev_file = (c.get("dev") or {}).get("frames", "frames_train20.txt")
     files = {}
-    for key in ("frames_val579.txt", "frames_gold_bal.txt", "frames_train20.txt"):
+    for key in gold_files + [dev_file]:
         p = Path(base) / key
         if not p.exists():
             raise ProjectError(f"thieu tep {p}")
         files[key] = set(read_ids(p))
-    gold = files["frames_val579.txt"] | files["frames_gold_bal.txt"]
-    leak = gold & files["frames_train20.txt"]
+    gold = set().union(*(files[k] for k in gold_files))
+    leak = gold & files[dev_file]
     if leak:
         raise ProjectError(f"dev giao gold: {len(leak)} khung, vd {sorted(leak)[:3]}")
-    return {"n_classes": len(cls), "n_gold": len(gold), "n_dev": len(files["frames_train20.txt"])}
+    return {"n_classes": len(cls), "n_gold": len(gold), "n_dev": len(files[dev_file])}
 
 
 def class_config_hash(cl: dict) -> str:

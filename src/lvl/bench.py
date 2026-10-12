@@ -1,4 +1,4 @@
-"""Chay LVL-EXP-001 theo config.yaml (LVL-FID-001 §3.3 bench/run). Goi qua scripts/run_exp.py de tu ghi RUN_INFO.
+"""Chay LVL-EXP-001 / 002 theo config.yaml (LVL-FID-001 §3.3 bench/run). Goi qua scripts/run_exp.py de tu ghi RUN_INFO.
   python -m lvl.bench calibrate|rescore|coordcheck|run|score --config <config.yaml> [--model KEY]
 @req SRS-P1-002 SRS-P1-003 SRS-P1-004"""
 import argparse
@@ -50,7 +50,7 @@ def calibrate(c):
     exp, tol = c["calibration"]["expect_f1_old_gt"], c["calibration"]["tolerance_f1_points"]
     key = {"gpt6_astra": "GPT-6 Astra", "gpt4o": "GPT-4o", "qwen25vl_3b_v2": "Qwen2.5-VL-3B", "internvl3_2b": "InternVL3-2B",
            "rfdetr_7cls_full": "RF-DETR 7cls full", "yolo_7cls_full": "YOLO11n 7cls full"}
-    stored = load_all(ROOT / "runs" / "LVL-EXP-001" / "stored", ds.frames)
+    stored = load_all(ROOT / "runs" / c.get("stored_runs", "LVL-EXP-001") / "stored", ds.frames)
     out, ok = {"n_frames": len(ds.frames), "n_gt": len(ds.gts)}, True
     for k, name in key.items():
         r = evaluate(_frames(ds), as_agg(stored[name][1]), ds.gts, n_boot=200)
@@ -68,7 +68,7 @@ def rescore(c):
     ds = _ds(c, "rotation_correct").subset(read_ids(c["_dir"] / "frames_val579.txt"))
     classes = sorted(c["class_prompts"])
     res = {"gold": "G579", "n_frames": len(ds.frames), "n_gt": len(ds.gts), "models": {}}
-    for name, (has_cls, preds) in load_all(ROOT / "runs" / "LVL-EXP-001" / "stored", ds.frames).items():
+    for name, (has_cls, preds) in load_all(ROOT / "runs" / c.get("stored_runs", "LVL-EXP-001") / "stored", ds.frames).items():
         fr = _frames(ds)
         row = {"aggregate": _brief(evaluate(fr, as_agg(preds), ds.gts)),
                "aggregate_by_group": {grp: evaluate({k: v for k, v in fr.items() if v == grp}, as_agg(preds), ds.gts, n_boot=200)["f1"]
@@ -82,7 +82,7 @@ def rescore(c):
 
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument("step", choices=["all", "calibrate", "rescore", "coordcheck", "run", "score"])
+    ap.add_argument("step", choices=["all", "scoreonly", "calibrate", "rescore", "coordcheck", "run", "score"])
     ap.add_argument("--config", required=True)
     ap.add_argument("--model", default="")
     ap.add_argument("--limit", type=int, default=0)
@@ -107,6 +107,20 @@ def main(argv=None):
             if c.get("agg_run"):                    # Andy #75 (A)
                 vlm_run.run_agg(c, k, a.limit)
                 vlm_run.score_agg(c, k, a.limit)
+        print(f"[{time.time() - t:.0f}s]")
+        return
+    if a.step == "scoreonly":                       # KHONG goi model: hieu chuan + cham lai du doan da luu + cham du lieu tho da co
+        if not calibrate(c):
+            print("B3 hieu chuan LECH -> DUNG")
+            sys.exit(2)
+        rescore(c)
+        from . import vlm_run
+        for m in c["models"]:
+            k = m["key"]
+            if (vlm_run._runs(c) / f"pred_{k}.jsonl").exists() and (c["_dir"] / "results" / f"coord_check_{k}.json").exists():
+                vlm_run.score(c, k)
+            else:
+                print(f"{k}: chua co du lieu tho / coord_check -> bo qua (khong chay model)")
         print(f"[{time.time() - t:.0f}s]")
         return
     if a.step == "calibrate":

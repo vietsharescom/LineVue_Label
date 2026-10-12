@@ -55,13 +55,19 @@ def run(code: str, cmd: list, root: Path = ROOT) -> int:
         return 2
     run_dir = root / "runs" / code
     run_dir.mkdir(parents=True, exist_ok=True)
+    start = datetime.now(timezone.utc)
+    # moi luot mot log RIENG theo gio — khong bao gio ghi de log luot truoc (CA-010: log luot 2B EXP-001 bi ghi de 2026-10-11)
+    log_name = f"stdout_{start.strftime('%Y%m%dT%H%M%SZ')}.log"
     info = {"exp": code, "command": cmd, "git_commit": _git(["rev-parse", "HEAD"], root),
             "git_dirty": bool(_git(["status", "--porcelain"], root)), "python": sys.version.split()[0],
-            "platform": platform.platform(), "gpu": _gpu(), "started_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-            "log": f"runs/{code}/stdout.log"}
-    with open(run_dir / "stdout.log", "w", encoding="utf-8") as log:
+            "platform": platform.platform(), "gpu": _gpu(), "started_utc": start.isoformat(timespec="seconds"),
+            "log": f"runs/{code}/{log_name}"}
+    with open(run_dir / log_name, "x", encoding="utf-8") as log:
         r = subprocess.run(cmd, cwd=root, stdout=log, stderr=subprocess.STDOUT)
     info.update({"exit_code": r.returncode, "ended_utc": datetime.now(timezone.utc).isoformat(timespec="seconds")})
+    hist = exp / "RUN_HISTORY.jsonl"                 # moi luot them 1 dong; RUN_INFO.json = luot moi nhat
+    with open(hist, "a", encoding="utf-8") as h:
+        h.write(json.dumps(info, ensure_ascii=False) + "\n")
     (exp / "RUN_INFO.json").write_text(json.dumps(info, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"[run_exp] {code}: exit {r.returncode} — RUN_INFO.json ghi tai {exp.relative_to(root)}; log {info['log']}")
     return r.returncode

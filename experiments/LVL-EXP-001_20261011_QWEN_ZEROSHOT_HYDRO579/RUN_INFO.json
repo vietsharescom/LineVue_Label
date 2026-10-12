@@ -1,0 +1,20 @@
+{
+    "exp":  "LVL-EXP-001",
+    "command":  [
+                    "python",
+                    "-m",
+                    "lvl.bench",
+                    "scoreonly",
+                    "--config",
+                    "experiments/LVL-EXP-001_20261011_QWEN_ZEROSHOT_HYDRO579/config.yaml"
+                ],
+    "git_commit":  "e445727f4781d3f70cf8227fb3df7060c3535907",
+    "git_dirty":  true,
+    "python":  "3.11.9",
+    "platform":  "Windows-10-10.0.26200-SP0",
+    "gpu":  "NVIDIA GeForce RTX 2060, 6144 MiB",
+    "started_utc":  "2026-10-12T03:36:07+00:00",
+    "log":  "runs/LVL-EXP-001/stdout_20261012T033607Z.log",
+    "exit_code":  0,
+    "ended_utc":  "2026-10-12T03:36:15+00:00"
+}

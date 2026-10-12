@@ -28,4 +28,17 @@ def test_approved_runs_and_writes_run_info(tmp_path):
     assert rx.run("LVL-EXP-001", [sys.executable, "-c", "print('ok-run')"], tmp_path) == 0
     info = json.loads((d / "RUN_INFO.json").read_text(encoding="utf-8"))
     assert info["exit_code"] == 0 and info["exp"] == "LVL-EXP-001" and info["started_utc"] and info["ended_utc"]
-    assert "ok-run" in (tmp_path / "runs" / "LVL-EXP-001" / "stdout.log").read_text(encoding="utf-8")
+    assert "ok-run" in (tmp_path / info["log"]).read_text(encoding="utf-8")
+
+
+def test_second_run_never_overwrites_first_log(tmp_path):
+    """CA-010: moi luot mot log rieng + them 1 dong RUN_HISTORY.jsonl."""
+    import time
+    d = _exp(tmp_path, "APPROVED")
+    rx.run("LVL-EXP-001", [sys.executable, "-c", "print('lan-1')"], tmp_path)
+    first = json.loads((d / "RUN_INFO.json").read_text(encoding="utf-8"))["log"]
+    time.sleep(1.1)
+    rx.run("LVL-EXP-001", [sys.executable, "-c", "print('lan-2')"], tmp_path)
+    second = json.loads((d / "RUN_INFO.json").read_text(encoding="utf-8"))["log"]
+    assert first != second and "lan-1" in (tmp_path / first).read_text(encoding="utf-8")
+    assert len((d / "RUN_HISTORY.jsonl").read_text(encoding="utf-8").splitlines()) == 2

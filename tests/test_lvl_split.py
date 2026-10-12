@@ -311,3 +311,38 @@ def test_t14_hydro_split(tmp_path):
     assert rep["leak_violations"] == []
     assert rep["t14_bent_strand"]["pass_2_2"], rep["t14_bent_strand"]
     assert rep["domains"]["holdout_domain"] == ""                      # 3 cap < 4 mien (S6)
+
+# ---------------------------------------------------------------- FID-009 §3.5: dataset co nhan -> buoc B tren toan bo
+@pytest.mark.parametrize("n,expect", [(12, (8, 2, 2)), (9, (7, 1, 1)), (15, (11, 2, 2)), (3, (1, 1, 1)), (2, (0, 1, 1))])
+def test_stratify_dataset_annex_targets(n, expect):
+    sp = mk({"mode": "dataset"})
+    sp.ingest("b1", many(n))
+    assert set(sp.s.unit_split.values()) == {"hold"}                   # khong hash buoc A
+    for i in range(n):
+        sp.observe_label(f"u{i}", "R", 1, "dataset", "dataset")
+    res = sp.stratify_dataset(["R"])
+    assert (res["R"]["train"], res["R"]["val"], res["R"]["test"]) == expect
+    assert sp.check_leaks() == []
+
+
+def test_stratify_dataset_keeps_groups_and_customer_mode_refused():
+    sp = mk({"mode": "dataset"})
+    sp.ingest("b1", [img("g", ["A1", "A2"])] + many(10))
+    for u in ["A1", "A2"] + [f"u{i}" for i in range(10)]:
+        sp.observe_label(u, "R", 1, "dataset", "dataset")
+    sp.stratify_dataset(["R"])
+    assert sp.s.unit_split["A1"] == sp.s.unit_split["A2"]
+    with pytest.raises(SplitError):
+        mk().stratify_dataset(["R"])
+
+def test_stratify_dataset_unlabeled_units_reach_val_and_test():
+    """split v2 Hydro: 18 video sach chia hash -> 0 o VAL. v3: khung sach phan tang nhu mot lop -> VAL / TEST co am tinh."""
+    sp = mk({"mode": "dataset"})
+    sp.ingest("b1", many(6) + [img(f"c{i}", [], video=f"vc{i}", seq=0) for i in range(18)])
+    for i in range(6):
+        sp.observe_label(f"u{i}", "R", 1, "dataset", "dataset")
+    sp.stratify_dataset(["R"])
+    clean = [u for u in sp.s.unit_split if u.startswith("vp:")]
+    from collections import Counter
+    c = Counter(sp.s.unit_split[u] for u in clean)
+    assert c["val"] == 3 and c["test"] == 3 and c["train"] == 12        # 18 x 0,15 = 2,7 -> 3

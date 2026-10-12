@@ -62,22 +62,26 @@ def run(cfg_path, data_root, projects_root):
         for c in sorted(cs):
             if u in sp.s.unit_split:
                 sp.observe_label(u, c, 1, "dataset:hydro", "dataset")
-    # lop hiem: chua co luot train nao, chua lo Stage 1 nao -> duoc chuyen train -> hold (FID-009 §3.2)
-    need = int(raw["split"].get("rare_min_hold_units", 4))
-    rng = random.Random(scfg.stratify_seed)
     moved = []
-    for c in sorted(class_map.values()):
-        while len(sp._class_units(c, ("hold",))) < need:
-            cand = sorted(sp._class_units(c, ("train",)))
-            if not cand:
-                break
-            u = rng.choice(cand)
-            try:
-                sp.move_to_hold(u, f"lop hiem {c}: < {need} don vi trong hold", "hydro_sim.run")
-                moved.append((c, u))
-            except SplitError:
-                break
-    res = sp.stratify(sorted(class_map.values()))                          # buoc B
+    if scfg.mode == "dataset":
+        # FID-009 §3.5: Hydro da co nhan -> buoc B tren TOAN BO nhom loi, train / val / test theo lop (khong hash buoc A)
+        res = sp.stratify_dataset(sorted(class_map.values()))
+    else:
+        # quy trinh khach moi: lop hiem chua vao Stage 1, truoc luot train dau -> duoc chuyen train -> hold (FID-009 §3.2)
+        need = int(raw["split"].get("rare_min_hold_units", 4))
+        rng = random.Random(scfg.stratify_seed)
+        for c in sorted(class_map.values()):
+            while len(sp._class_units(c, ("hold",))) < need:
+                cand = sorted(sp._class_units(c, ("train",)))
+                if not cand:
+                    break
+                u = rng.choice(cand)
+                try:
+                    sp.move_to_hold(u, f"lop hiem {c}: < {need} don vi trong hold", "hydro_sim.run")
+                    moved.append((c, u))
+                except SplitError:
+                    break
+        res = sp.stratify(sorted(class_map.values()))                      # buoc B
     rep = sp.report()
     rep["limits"] = list(rep["limits"]) + [LIMIT]
     rep["rare_moves"] = moved

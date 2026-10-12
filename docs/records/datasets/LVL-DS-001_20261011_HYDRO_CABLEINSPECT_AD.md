@@ -1,6 +1,6 @@
 # LVL-DS-001 — Hydro-Québec CableInspect-AD (dataset thử / dự án mô phỏng) + gói chia dùng chung v1
 ID: LVL-DS-001 | Version: v0.1 | Status: DRAFT | Date: 2026-10-11
-Đường dẫn: ảnh + nhãn gốc **chưa chép** (đang ở `D:\Auto_Label\data\raw\CableInspect-AD\`, chờ Andy Q1) · gói chia: `data/share/LVL-DS-001_hydro_split_v1/` + `.zip` (ngoài git)
+Đường dẫn: **đã chép đủ** vào `data/raw/cableinspect_ad/` (ngoài git) — 4.798 ảnh PNG (12,07 GB) + `cable_{1,2,3}.json` + `cable_{1,2,3}_seg.json` (mask), từ `D:\Auto_Label\data\raw\CableInspect-AD\` (chỉ đọc); 2026-10-11: 804 ảnh (EXP-001) + 3.994 ảnh + 3 tệp mask (Andy #185); kiểm V0: 4.798 / 4.798 khung khớp nhãn, sha256 6 tệp nhãn / mask khớp nguồn; danh sách + cỡ từng tệp: `data/raw/cableinspect_ad/COPY_MANIFEST.json` · gói chia: `data/share/LVL-DS-001_hydro_split_v1/` + `.zip` (ngoài git) · phép chia LVL: `projects/hydro_sim/split/v1/` (FID-009 v0.3-LVL)
 
 | Mục | Giá trị |
 |---|---|
@@ -8,7 +8,7 @@ ID: LVL-DS-001 | Version: v0.1 | Status: DRAFT | Date: 2026-10-11
 | Licence (tệp licence, cho thương mại không) | **CC BY-NC-SA 4.0** (`license.txt` dòng 1; `licenses` trong `cable_*.json`) — **không thương mại**, ghi nguồn, chia sẻ cùng licence. Chỉ dùng **đo nội bộ**; không giao model train trên bộ này cho khách |
 | Công khai / riêng của khách (data_policy) | **public** — Andy 2026-10-11: "hydro được quyền sử dụng" (Q7, kể cả tập test) |
 | Số ảnh / số nhãn / số lớp / đơn vị độc lập | 4.798 khung video (3 cáp, 18 video) · 3.864 box (260 box có góc ≠ 0; 184 có \|góc\| ≥ 0,5°, theo CAL-RPT-022 v1.1) · 976 mask (chỉ lượt quay 1) · 7 lớp · 193 lỗi vật lý (37 lỗi mang > 1 lớp) · 7 mức gradation (LVL không dùng) — V0 đếm 2026-10-11. Chia: train 2.514 · val 579 · test 790 · excluded 915 |
-| sha256 các tệp nhãn chính | `cable_1.json` 600cb93f…b7c49 · `cable_2.json` f6426cae…f491e · `cable_3.json` fb7479fb…fad7 · zip gói chia v1 02a25a81…ba64237 (đủ trong `package_stats.json`) |
+| sha256 các tệp nhãn chính | `cable_1.json` 600cb93f…b7c49 · `cable_2.json` f6426cae…f491e · `cable_3.json` fb7479fb…fad7 · mask `cable_1_seg.json` 4059da6a… · `cable_2_seg.json` 4812025f… · `cable_3_seg.json` 349b1b33… (đủ trong `COPY_MANIFEST.json`) · zip gói chia v1 02a25a81…ba64237 (đủ trong `package_stats.json`) |
 | Dùng cho (FID / EXP) | LVL-FID-001, LVL-EXP-001 (gold G-579 + G-cân) · gói chia gửi bạn trong nhóm (#64) |
 | Ghi chú chất lượng | Tài liệu đặc tả + EDA đầy đủ: **CAL-RPT-022 v1.1** (`D:\Auto_Label\docs\deliverables\CAL-RPT-022_20261009_DATASET_SPEC_AND_EDA_v1.1.docx`, Andy, 09/10; V1 — số tính từ JSON gốc; 10 luật §6). Điểm chính: mỗi lỗi vật lý xuất hiện ~15 khung → **chia và đếm theo lỗi vật lý**; box xoay → xoay quanh tâm, chiều kim đồng hồ (y hướng xuống), lấy khung thẳng bao ngoài, cắt theo ảnh; nối box ↔ mask theo ảnh + anomaly_id + lớp (không theo id); bỏ dải xanh đáy ảnh; mòn tự nhiên không phải lỗi. Lớp hiếm: bent 15 lỗi, welded 17 (đếm mọi lỗi mang lớp) → val / test chỉ 1–7 lỗi / lớp; RPT-022 khuyên kiểm chéo theo cáp (§8.5). Bảng chia hiện tại **không cân lớp** (RPT-022 Annex A khuyên chia cân lớp theo lỗi — chưa làm, sẽ đổi mọi mốc cũ) |
 

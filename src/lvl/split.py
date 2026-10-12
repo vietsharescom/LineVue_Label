@@ -53,6 +53,8 @@ class SplitConfig:
     val_test_ratio: tuple = (("val", 0.5), ("test", 0.5))
     buffer_frames: int = 5
     similarity: tuple = (("model", "dinov2"), ("threshold", None), ("calibrated", False))
+    mode: str = "customer"                     # customer = buoc A (hash) roi B; dataset = da co nhan, buoc B tren toan bo (FID-009 §3.5)
+    dataset_ratio: tuple = (("test", 0.15), ("train", 0.70), ("val", 0.15))
 
     @classmethod
     def from_dict(cls, d: dict):
@@ -67,18 +69,25 @@ class SplitConfig:
                 raise SplitError(f"{name} phai >= 0 va cong lai bang 1: {r}")
         sim = dict(d.get("similarity") or {})
         sim = {"model": sim.get("model", "dinov2"), "threshold": sim.get("threshold"), "calibrated": bool(sim.get("calibrated", False))}
+        mode = str(d.get("mode") or "customer")
+        if mode not in ("customer", "dataset"):
+            raise SplitError(f"split.mode phai la customer | dataset: {mode!r}")
+        dr = dict(d.get("dataset_ratio") or {"train": 0.70, "val": 0.15, "test": 0.15})
+        if set(dr) != {"train", "val", "test"} or abs(sum(dr.values()) - 1.0) > 1e-9:
+            raise SplitError(f"dataset_ratio phai co train / val / test cong lai bang 1: {dr}")
         return cls(salt=str(d["salt"]), stratify_seed=int(d["stratify_seed"]), split_version=int(d.get("split_version", 1)),
                    unit_field=str(d.get("unit_field") or "unit_key"), domain_fields=tuple(d.get("domain_fields") or ()),
                    domain_field=str(d.get("domain_field") or ""), holdout_domain=str(d.get("holdout_domain") or ""),
                    pool_ratio=tuple(sorted(pr.items())), val_test_ratio=tuple(sorted(vt.items())),
-                   buffer_frames=int(d.get("buffer_frames", 5)), similarity=tuple(sorted(sim.items())))
+                   buffer_frames=int(d.get("buffer_frames", 5)), similarity=tuple(sorted(sim.items())),
+                   mode=mode, dataset_ratio=tuple(sorted(dr.items())))
 
     def as_dict(self):
         return {"salt": self.salt, "stratify_seed": self.stratify_seed, "split_version": self.split_version,
                 "unit_field": self.unit_field, "domain_fields": list(self.domain_fields), "domain_field": self.domain_field,
                 "holdout_domain": self.holdout_domain, "pool_ratio": dict(self.pool_ratio),
                 "val_test_ratio": dict(self.val_test_ratio), "buffer_frames": self.buffer_frames,
-                "similarity": dict(self.similarity)}
+                "similarity": dict(self.similarity), "mode": self.mode, "dataset_ratio": dict(self.dataset_ratio)}
 
     def config_hash(self):
         """Hash dang chuan hoa (khoa sap xep, so thuc chuan hoa) — doi bat ky truong nao -> hash doi."""
@@ -322,6 +331,8 @@ class Splitter:
                 tgt, by = "test", "domain_holdout"
             elif len(old) == 1:
                 tgt, by = next(iter(old)), "group_join"            # don vi moi noi vao nhom da gan -> nhan be cua nhom
+            elif self.cfg.mode == "dataset":
+                tgt, by = "hold", "dataset"                         # da co nhan: chua chia, cho buoc B tren toan bo (FID-009 §3.5)
             else:
                 tgt, by = self._hash_pool(min(members)), "hash"    # khoa nhom = min(unit_key) luc gan lan dau
             for u in new:
@@ -475,6 +486,64 @@ class Splitter:
                        by="split.stratify", classes=sorted(gc))
         self.apply_temporal_buffer()
         return {c: dict(cnt[c], target=target[c]) for c in classes}
+
+    def stratify_dataset(self, class_ids):
+        """FID-009 §3.5 (Hydro / dataset da co nhan): buoc B tren TOAN BO nhom trong be hold -> train / val / test.
+        Muc tieu moi lop n don vi: val = max(1, lam tron 0,15 n), test = max(1, lam tron 0,15 n) khi n >= 2, train = phan con lai
+        (RPT-022 Annex A: 12 -> 8 / 2 / 2, 9 -> 7 / 1 / 1). Lop hiem truoc, nhom lon truoc, so lech lop hiem truoc (tu dien),
+        khong tach nhom. Nhom khong co lop (video sach) -> chia tat dinh theo ty le bang hash."""
+        if self.cfg.mode != "dataset":
+            raise SplitError("stratify_dataset chi cho split.mode = dataset (khach moi dung buoc A + stratify)")
+        r = dict(self.cfg.dataset_ratio)
+        rng = random.Random(self.cfg.stratify_seed)
+        classes = sorted(set(class_ids), key=lambda c: (len(self._class_units(c, ("hold", "train", "val", "test"))), c))
+        rank = {c: i for i, c in enumerate(classes)}
+        target, cnt = {}, {}
+
+        def rnd(x):
+            return int(math.floor(x + 0.5))
+        for c in classes:
+            n = len(self._class_units(c, ("hold", "train", "val", "test")))
+            v = max(1, rnd(r["val"] * n)) if n >= 1 else 0
+            t = max(1, rnd(r["test"] * n)) if n >= 2 else 0
+            v, t = min(v, n), min(t, max(0, n - v))
+            target[c] = {"train": n - v - t, "val": v, "test": t}
+            cnt[c] = {sp: len(self._class_units(c, (sp,))) for sp in ("train", "val", "test")}
+        free = self._groups_in("hold")
+        rng.shuffle(free)
+        order = []
+        for c in classes:
+            mine = [g for g in free if g not in order and any(c in self.s.unit_classes.get(u, ()) for u in g)]
+            mine.sort(key=lambda g: -sum(c in self.s.unit_classes.get(u, ()) for u in g))
+            order += mine
+        unlabeled = [g for g in free if g not in order]
+        for g in order:
+            gc = Counter(c for u in g for c in self.s.unit_classes.get(u, ()) if c in target)
+
+            def cost(sp):
+                d = {c: abs(cnt[c][sp] + k - target[c][sp]) - abs(cnt[c][sp] - target[c][sp]) for c, k in gc.items()}
+                return tuple(d[c] for c in sorted(d, key=rank.get)) + (sum(d.values()),)
+            sp = min(("val", "test", "train"), key=lambda x: (cost(x), ("val", "test", "train").index(x)))
+            for c, k in gc.items():
+                cnt[c][sp] += k
+            self._move_group(g, sp, "stratify_dataset", sorted(gc))
+        # nhom khong co lop (khung sach, vd don vi video) = "lop gia" rieng, cung muc tieu -> VAL / TEST co am tinh
+        # (split v2 dung hash: 18 video sach -> 13 train / 5 test / 0 val -> gold khong co khung sach)
+        n = len(unlabeled)
+        uv = max(1, rnd(r["val"] * n)) if n >= 1 else 0
+        ut = max(1, rnd(r["test"] * n)) if n >= 2 else 0
+        quota = {"val": min(uv, n), "test": min(ut, max(0, n - uv))}
+        unlabeled.sort(key=lambda g: hashlib.sha256(f"{self.cfg.salt}|{self.project_id}|{min(g)}".encode()).hexdigest())
+        for i, g in enumerate(unlabeled):
+            sp = "val" if i < quota["val"] else ("test" if i < quota["val"] + quota["test"] else "train")
+            self._move_group(g, sp, "stratify_dataset_unlabeled", [])
+        self.apply_temporal_buffer()
+        return {c: dict(cnt[c], target=target[c]) for c in classes}
+
+    def _move_group(self, g, sp, reason, classes):
+        imgs = sorted(i for i, m in self.s.image_meta.items() if set(m["units"]) & set(g) and i in self.s.image_split)
+        self._emit("split_transition", unit_keys=list(g), image_ids=imgs, **{"from": "hold"}, to=sp, reason=reason,
+                   by="split.stratify_dataset", classes=classes)
 
     # ------------------------------------------------------------------ xung dot
     def report_conflict(self, unit_keys, evidence: str, by: str):

@@ -1,5 +1,5 @@
 # LVL-EXP-001 — Cold start mô phỏng trên Hydro: Qwen zero-shot tìm vật theo từng lớp, chấm trên gold, so GPT
-ID: LVL-EXP-001 | Version: v1.2 | Status: APPROVED | Date: 2026-10-11
+ID: LVL-EXP-001 | Version: v1.3 | Status: DONE | Date: 2026-10-11
 Truy vết: SRS-P1-002, SRS-P1-003, SRS-P1-004 (SL3-2) · SRS-CS-001, SRS-CS-005 (SL1-1, SL1-3) · FID LVL-FID-001 · quyết định 15 · nền: LVL-RPT-002
 Owner: Andy Phan | Author: Claude | Chạy (PowerShell, `$env:PYTHONPATH='src'`): B0 `python` [prepare_data.py](prepare_data.py) → `python scripts/run_exp.py LVL-EXP-001 -- python -m lvl.bench all --config experiments/LVL-EXP-001_20261011_QWEN_ZEROSHOT_HYDRO579/config.yaml` (B3–B6 trong một lượt = một RUN_INFO) → B7 `python -m lvl.figs --config …` · gói chia: [make_share_split.py](make_share_split.py), [SHARE_README_EN.md](SHARE_README_EN.md) | Phần nặng: `runs/LVL-EXP-001/` (ngoài git)
 
@@ -160,13 +160,34 @@ Chấm gộp dự đoán đã lưu bằng **đáp án cũ**, so với số Auto_
 | welded strand | 3 | 95,4 | 94,4 | chỉ mô tả |
 | bent strand | 1 | 94,7 | 84,2 | chỉ mô tả |
 
-### 4.3 Qwen3-VL (đang chạy)
+### 4.3 Qwen3-VL-2B — chấm lại bằng code v2.0 (V0 2026-10-11 23:5x, `results/metrics_qwen3vl_2b.json`, RPT-005 E1)
 - **B4 / T3 (2B, 20 khung dev, 26 box):** cách đọc toạ độ 0–1000 trúng **7 / 26**, hai cách khác 0 và 1 → **đạt T3 v2.0**. IoU trung vị chỉ 0,04: model 2B thường vẽ box bao gần cả sợi cáp.
 - **Độ phân giải (đo V0, 3 lượt dev, 2B):** ảnh gốc 1920×1080 = 18,7 s/lượt, VRAM 5,1 GB · 1344×736 = 2,3 s/lượt, 4,4 GB · 960×512 = 2,0 s/lượt, 4,2 GB → chọn 1344×756 (Andy #70).
-- B5 / B6: *chờ kết quả.*
+- **B5:** 2B chạy đủ **5.488 / 5.488 lượt** (784 khung × 7 lớp). **4B chưa chạy** (chỉ 9 lượt dev) → chuyển sang LVL-EXP-002 (RPT-005 E3). Lượt **A** (Andy #75, prompt "defect" của GPT) **chưa chạy**.
+- **B6 — gộp, G-579, đáp án đúng góc xoay (`stored_rescored.json` + `metrics_qwen3vl_2b.json`):**
+
+| Model | F1 gộp | KTC 95 % (theo lỗi vật lý) | Ghi chú |
+|---|---|---|---|
+| RF-DETR 7 lớp (train đủ) | 80,5 | 72,6–87,0 | mốc có train |
+| YOLO11n 7 lớp (train đủ) | 78,3 | 70,6–84,9 | mốc có train |
+| **GPT-6 Astra** | **74,4** | 66,8–81,0 | độc quyền, zero-shot, hỏi 1 lần "defect" |
+| **Qwen3-VL-2B** | **30,6** | 20,3–41,5 | P 20,6 · R 59,4 · tại chỗ, hỏi 7 lần theo lớp, gộp + NMS · 29 đơn vị |
+| Qwen2.5-VL-3B | 23,1 | 12,9–34,4 | hỏi 1 lần |
+| GPT-4o | 7,0 | 3,9–10,5 | |
+| InternVL3-2B | 2,8 | 0,5–5,5 | |
+- **Theo lớp, G-579 (chỉ mô tả — phép chia v0.2 lệch lớp, 3 / 7 lớp ≥ 5 lỗi):** F1 bent 0,3 · broken 4,5 · crushed 5,0 · deposit 13,9 · long scratch 5,9 · spaced 6,5 · welded 5,4 — **precision 0,2–7,7 %**: 2B vẽ rất nhiều box thừa (thường bao cả sợi cáp, xem B4), recall 10–69 %.
+- **Theo lớp trên G-cân: KHÔNG DÙNG** — G-cân trộn val + test v0.2, bỏ theo PA-013 Q3 / FID-009 §3.5. Số theo lớp hợp lệ sẽ có ở LVL-EXP-002 trên gold v0.3-LVL.
+- **Hiệu năng (C4):** VRAM đỉnh **4,4 GB** · **2,19 s / lượt** (trung vị) · không đọc được **0,8 %** · thang `rel1000`.
 
 ## 5. Kết luận: ĐẠT / KHÔNG ĐẠT
-*(chờ Qwen3-VL — C0 đã đạt phần hiệu chuẩn B3)*
+**ĐẠT (C0) cho Qwen3-VL-2B** — B3 hiệu chuẩn lệch ≤ 0,04 điểm cả 6 model (T1); 2B chạy đủ 784 × 7. 4B không chạy trong EXP này (→ EXP-002).
+| Tiêu chí | Kết quả |
+|---|---|
+| C1 theo lớp | Không kết luận ở EXP này (G-cân bỏ) → EXP-002 |
+| C2 Qwen3-VL-2B vs Qwen2.5-VL-3B (gộp) | 30,6 vs 23,1 — **chưa đủ để nói hơn**: chưa tính KTC của hiệu số ghép cặp; hai KTC chồng nhau; khác cách hỏi (7 lần theo lớp vs 1 lần) |
+| C3 vs GPT-6 (gộp) | **Kém hơn**: 30,6 vs 74,4 (−43,8 điểm), hai KTC không chồng nhau. Lưu ý giới hạn 2 và 4 bên dưới (khác cách hỏi, GPT được chọn ngưỡng trên gold) |
+| C4 chạy tại chỗ | **Đạt**: 4,4 GB ≤ 5,5 · 2,19 s ≤ 10 · 0,8 % ≤ 5 % |
+Đọc ngắn: Qwen3-VL-2B zero-shot chạy được trên RTX 2060 nhưng **chưa đủ dùng làm nháp** trên Hydro — bắt được khoảng 60 % vật nhưng 4 / 5 box là thừa. Có cần SAM 3 hay model lớn hơn (4B) để cải thiện → EXP-002 / EXP-003.
 
 ## 6. Đánh giá, bài học, vì sao không chọn phương án khác
 - **Theo từng lớp, không gộp 1 "defect"**: slide ghi "once per class"; LineVue không có taxonomy cố định. Số gộp chỉ để hiệu chuẩn với Auto_Label.
@@ -196,3 +217,4 @@ Chấm gộp dự đoán đã lưu bằng **đáp án cũ**, so với số Auto_
 | v1.1 | 2026-10-11 | Andy (#70, sau LVL-CONS-002): ảnh đưa vào Qwen ≤ 1344×756 (thay ảnh gốc); số F1 chính giữ ngưỡng tốt nhất (cùng thang Auto_Label) + số phụ chọn ngưỡng chéo 2 nửa; lớp < 5 đơn vị độc lập trên gold → chỉ mô tả |
 | v1.1 (kết quả từng phần) | 2026-10-11 | §4.0 hệ quy chiếu (giống / khác: cách hỏi 1 lớp vs từng lớp, ngưỡng lạc quan, G-cân chỉ Qwen), §4.1 hiệu chuẩn T1 ĐẠT, §4.2 model đã lưu chấm lại (gộp + theo lớp), §4.3 Qwen3-VL T3 + đo độ phân giải; §6 11 giới hạn — Andy: "vậy tất cả vấn đề này phải đưa vào báo cáo." (#74). Kế hoạch / tiêu chí không đổi |
 | v1.2 | 2026-10-11 | Andy duyệt **A** (#75): thêm B5a — Qwen3-VL với nguyên văn prompt "defect" của GPT trên G-579 (so gộp đúng cách hỏi); B để sau. Tiêu chí C0–C4 không đổi |
+| v1.3 | 2026-10-11 | **DONE** — RPT-005 v1.0 bước E1 (Andy #190): hiệu chuẩn lại (6 model lệch ≤ 0,04) + chấm lại Qwen3-VL-2B bằng code v2.0 trên dữ liệu thô (không GPU): G-579 gộp F1 30,6 [20,3–41,5]; số theo lớp G-cân **không dùng** (G-cân bỏ); 4B + lượt A chưa chạy → EXP-002 / để sau. §4.3, §5 điền; chạy qua `run_exp.py` (bước `scoreonly`, không gọi model) → `RUN_INFO.json` + `RUN_HISTORY.jsonl`; ⚠️ log lượt chạy 2B gốc (`runs/LVL-EXP-001/stdout.log`, 43 KB) **bị ghi đè** bởi lượt này (CA-010) — dữ liệu thô `pred_qwen3vl_2b.jsonl` còn nguyên |
