@@ -1,0 +1,279 @@
+{
+ "exp": "LVL-EXP-007",
+ "fake": false,
+ "selection": {
+  "train_full_mask": [
+   "C02_B01_frame_000304",
+   "C03_A01_frame_000654",
+   "C01_B01_frame_000366",
+   "C02_A01_frame_000263",
+   "C01_B01_frame_000528",
+   "C01_B01_frame_000225",
+   "C03_A01_frame_000012",
+   "C01_A01_frame_000126",
+   "C03_A01_frame_000378",
+   "C03_A01_frame_000075",
+   "C03_B01_frame_000141",
+   "C01_A01_frame_000414",
+   "C01_B01_frame_000324",
+   "C03_A01_frame_000108",
+   "C02_B01_frame_000553",
+   "C01_B01_frame_000450",
+   "C01_A01_frame_000135",
+   "C02_A01_frame_000362",
+   "C01_A01_frame_000111",
+   "C03_B01_frame_000549"
+  ],
+  "train_box_only": [
+   "C02_B02_frame_000398",
+   "C02_B03_frame_000849",
+   "C02_A03_frame_000803",
+   "C02_A02_frame_000510",
+   "C03_A02_frame_000232",
+   "C01_B03_frame_000117",
+   "C02_B03_frame_000186",
+   "C03_A03_frame_000138",
+   "C01_A02_frame_000048",
+   "C03_B02_frame_000288"
+  ],
+  "train_clean": [
+   "C01_A02_frame_000348",
+   "C01_A03_frame_000455",
+   "C01_A03_frame_000582",
+   "C01_A03_frame_000658",
+   "C01_B03_frame_000338",
+   "C02_A01_frame_000431",
+   "C02_B02_frame_000605",
+   "C03_A01_frame_000543",
+   "C03_A01_frame_000630",
+   "C03_A01_frame_000669"
+  ],
+  "valid_full_mask": [
+   "C02_B01_frame_000610",
+   "C03_A01_frame_000609",
+   "C02_B01_frame_000289",
+   "C02_B01_frame_000274",
+   "C02_B01_frame_000757",
+   "C02_A01_frame_000239",
+   "C03_B01_frame_000114",
+   "C01_A01_frame_000270"
+  ]
+ },
+ "leak_check": {
+  "all_in_train_v3": true,
+  "frames_in_val_test": [],
+  "units_train_x_valid": [],
+  "units_x_val_test": [],
+  "duplicate_frames": 0
+ },
+ "c0_pretrain": {
+  "box": {
+   "weights_sha256": "d8d6b9ee57d4d0ed2b1f305163624712a0532cb7bce0c747317984fc5457440d",
+   "license_file_sha256": "8cabf52c61130fc97a7e5da5e3685ccf44841c0c53d6f881189369b136603cca",
+   "accepted_by": "Andy #352",
+   "date": "2026-10-13",
+   "allowed_for_client": false
+  },
+  "mask": {
+   "weights_sha256": "a44613a4ecd6b5ba61a62002c600b0b6cb7a9da2936a45317ec4b62c635fb99b",
+   "license_file_sha256": "8cabf52c61130fc97a7e5da5e3685ccf44841c0c53d6f881189369b136603cca",
+   "accepted_by": "Andy #352",
+   "date": "2026-10-13",
+   "allowed_for_client": false
+  }
+ },
+ "datasets": {
+  "box": {
+   "dir": "projects/hydro_sim/cache/LVL-EXP-007/box",
+   "counts": {
+    "train": {
+     "images": 40,
+     "annotations": 43
+    },
+    "valid": {
+     "images": 8,
+     "annotations": 10
+    }
+   }
+  },
+  "mask": {
+   "dir": "projects/hydro_sim/cache/LVL-EXP-007/mask",
+   "counts": {
+    "train": {
+     "images": 30,
+     "annotations": 30
+    },
+    "valid": {
+     "images": 8,
+     "annotations": 10
+    }
+   }
+  }
+ },
+ "train_class_counts": {
+  "box": {
+   "crushed": 5,
+   "long_scratch": 5,
+   "spaced_strand": 10,
+   "welded_strand": 2,
+   "broken_strand": 7,
+   "deposit": 12,
+   "bent_strand": 2
+  },
+  "mask": {
+   "crushed": 2,
+   "long_scratch": 4,
+   "spaced_strand": 8,
+   "welded_strand": 2,
+   "broken_strand": 4,
+   "deposit": 9,
+   "bent_strand": 1
+  }
+ },
+ "c2_format": {
+  "box": {
+   "train": {
+    "images_match": true,
+    "annotations": 43,
+    "annotations_expected": 43,
+    "files_exist": true,
+    "ok": true
+   },
+   "valid": {
+    "images_match": true,
+    "annotations": 10,
+    "annotations_expected": 10,
+    "files_exist": true,
+    "ok": true
+   }
+  },
+  "mask": {
+   "train": {
+    "images_match": true,
+    "annotations": 30,
+    "annotations_expected": 30,
+    "files_exist": true,
+    "box_only_frames_present": [],
+    "empty_masks": 0,
+    "missing_segmentation": 0,
+    "ok": true
+   },
+   "valid": {
+    "images_match": true,
+    "annotations": 10,
+    "annotations_expected": 10,
+    "files_exist": true,
+    "box_only_frames_present": [],
+    "empty_masks": 0,
+    "missing_segmentation": 0,
+    "ok": true
+   }
+  }
+ },
+ "c2_ok": true,
+ "env": {
+  "rfdetr": "1.8.3",
+  "torch": "2.13.0+cu130",
+  "gpu": "NVIDIA GeForce RTX 2060"
+ },
+ "branches": {
+  "box": {
+   "class": "RFDETRNano",
+   "pretrain_weights": "D:\\LineVue_Label\\projects\\hydro_sim\\models\\pretrain\\rf-detr-nano.pth",
+   "output_dir": "runs/LVL-EXP-007/box",
+   "train_seconds": 31.5,
+   "seconds_per_epoch": 15.7,
+   "vram_peak_mb": {
+    "torch_allocated": 2251,
+    "torch_reserved": 2638,
+    "nvidia_smi_gpu": 3954
+   },
+   "checkpoints": [
+    "checkpoint_best_ema.pth",
+    "checkpoint_best_regular.pth",
+    "checkpoint_best_total.pth"
+   ],
+   "c1_vram_ok": true,
+   "c3": {
+    "frames": [
+     "C01_A01_frame_000270",
+     "C02_A01_frame_000239"
+    ],
+    "checkpoint": "checkpoint_best_total.pth",
+    "checkpoint_exists": true,
+    "reloaded_class": "RFDETRNano",
+    "reload1_vs_reload2_maxdiff": [
+     0.0,
+     0.0
+    ],
+    "memory_vs_reload_maxdiff": [
+     null,
+     null
+    ],
+    "n_dets_memory": [
+     20,
+     20
+    ],
+    "n_dets_reload": [
+     20,
+     20
+    ],
+    "masks_reload": [
+     null,
+     null
+    ],
+    "ok": true
+   }
+  },
+  "mask": {
+   "class": "RFDETRSegNano",
+   "pretrain_weights": "D:\\LineVue_Label\\projects\\hydro_sim\\models\\pretrain\\rf-detr-seg-nano.pt",
+   "output_dir": "runs/LVL-EXP-007/mask",
+   "train_seconds": 44.7,
+   "seconds_per_epoch": 22.3,
+   "vram_peak_mb": {
+    "torch_allocated": 2749,
+    "torch_reserved": 3540,
+    "nvidia_smi_gpu": 4854
+   },
+   "checkpoints": [
+    "checkpoint_best_ema.pth",
+    "checkpoint_best_regular.pth",
+    "checkpoint_best_total.pth"
+   ],
+   "c1_vram_ok": true,
+   "c3": {
+    "frames": [
+     "C01_A01_frame_000270",
+     "C02_A01_frame_000239"
+    ],
+    "checkpoint": "checkpoint_best_total.pth",
+    "checkpoint_exists": true,
+    "reloaded_class": "RFDETRSegNano",
+    "reload1_vs_reload2_maxdiff": [
+     0.0,
+     0.0
+    ],
+    "memory_vs_reload_maxdiff": [
+     null,
+     null
+    ],
+    "n_dets_memory": [
+     20,
+     20
+    ],
+    "n_dets_reload": [
+     20,
+     20
+    ],
+    "masks_reload": [
+     20,
+     20
+    ],
+    "ok": true
+   }
+  }
+ },
+ "c1_ok": true,
+ "c3_ok": true
+}

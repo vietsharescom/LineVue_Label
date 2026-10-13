@@ -1,0 +1,28 @@
+# LVL-EXP-007 v1.0 — tham so CHOT TRUOC khi chay (README §2). Sua sau APPROVED = ma EXP moi (AIMS §13.1 E4).
+exp: LVL-EXP-007
+seed: 0
+project: {config: configs/projects/hydro_sim.project.yaml, root: projects}     # ProjectStore hydro_sim (FID-002)
+data: {dataset_card: LVL-DS-001, root: data/raw/cableinspect_ad, split_version: 3}   # ngoai git; chi khung TRAIN v3
+
+select:                               # rut theo LOI VAT LY (don vi), 1 khung / don vi, seed 0 — khong gold, khong TEST
+  train_full_mask: 20                 # moi box co mask -> vao ca 2 nhanh
+  train_box_only: 10                  # >= 1 box khong mask -> CHI nhanh box (rfdetr 1.8.3 dat mask 0 cho vat thieu mask)
+  train_clean: 10                     # khong loi -> ca 2 nhanh (nen am)
+  valid_full_mask: 8                  # don vi KHAC moi don vi train (khong ro trong / ngoai), ca 2 nhanh
+
+pretrain:                             # khoi `pretrain` FID-007 §3.2 (khuon model_licences.sam3) — Andy #352 duyet cong 2
+  dir: projects/hydro_sim/models/pretrain
+  record: fetch_record.json           # sha256 + URL tai that (scripts/fetch_rfdetr_weights.py)
+  license_code: Apache-2.0            # rfdetr-1.8.3.dist-info/licenses/LICENSE (V0)
+  license_weights: "Apache-2.0 (README github.com/roboflow/rf-detr muc License, doc 2026-10-13, V1); du lieu pretrain COCO / O365: chua kiem"
+  allowed_for_client: false           # hydro_sim noi bo; chua xet cho khach
+  accepted_by: "Andy #352"
+  date: 2026-10-13
+
+branches:                             # FID-007 §3.2 hai nhanh
+  box:  {cls: RFDETRNano,    weights_key: RF_DETR_NANO}
+  mask: {cls: RFDETRSegNano, weights_key: RF_DETR_SEG_NANO}
+
+train: {epochs: 2, batch_size: 2, grad_accum_steps: 1, num_workers: 0, tensorboard: false}
+vram_peak_gb_max: 5.5                 # C1 (nhu EXP-003 T4)
+c3: {n_frames: 2, threshold: 0.0, top_k: 20}   # nap lai checkpoint -> du doan 2 khung valid, so top-k
