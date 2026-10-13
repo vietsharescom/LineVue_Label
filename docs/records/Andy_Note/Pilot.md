@@ -1,246 +1,421 @@
-đọc xong README v0.1 thì bức tranh rõ hơn nhiều—SAM 3 trong EXP‑003 đang gánh một phần rất “nhạy” của pipeline: biến box/điểm thành mask/OBB để người dùng dựa vào.
+FID‑006: Người sửa nhãn trong CVAT có thật sự nhanh hơn gán từ đầu không?
 
-Mình đi đúng khuôn F: mỗi Q có Quan điểm · Lý do · Nguồn (khái niệm/paper) · Độ tin cậy, rồi một mục riêng “Chỗ kế hoạch này có thể đang sai” chỉ rõ § trong README.
+Nếu câu trả lời là không, toàn bộ Stage 1 mất ý nghĩa.
 
-Q1 — Chấm mask khi gold chỉ có mask ở một phần khung
-Quan điểm:  
-Phương án A là lựa chọn đúng nhất cho EXP‑003, với điều kiện:
+Tôi tập trung vào Q1, Q2, Q7, Q8, Q9 vì đó là các câu quyết định sống còn.
 
-ghi rõ đây là subset khung có mask gold,
+Q1 — Thước đo công sửa tự động
+Quan điểm
 
-không dùng kết luận mask/OBB tầng (b) để nói chung cho lớp (vì mọi lớp < 5 đơn vị).
+Đếm:
 
-Lý do:
+Plain Text
+Delete
+Add
+Edit
 
-Hydro: mask chỉ ở khung lượt quay 1 → nếu chấm trên toàn bộ 289 khung, phần lớn gold chỉ có box, không có mask → dễ “phạt oan” SAM 3 ở nơi không có ground truth mask.
+là cần thiết nhưng chưa đủ.
 
-A: “chấm mask/OBB chỉ trên khung mà mọi gold của lớp đó có mask” → đúng tinh thần evaluation: chỉ so sánh trên vùng có ground truth.
+Nó đo "lượng lỗi".
 
-B: coi box không mask là “vùng bỏ qua” → phải sửa FID‑005, logic phức tạp, dễ che mất lỗi “mask sai vị trí nhưng trùng box”.
+Nó không đo:
 
-C: bỏ chấm mask trên gold, chỉ dùng tầng (a) → mất luôn bằng chứng “nháp thật” trên gold, trong khi slide 1 muốn biết chất lượng draft trên gold.
+Plain Text
+công sửa thật
+Vấn đề lớn
 
-Thiên lệch chọn mẫu: khung lượt quay 1 có thể khác các lượt quay khác (góc quay, ánh sáng, vị trí lỗi). Kết luận phải ghi rõ: “chất lượng mask/OBB trên khung có mask gold”, không suy sang toàn bộ pipeline.
+Hiện tại:
 
-Nguồn:
+Plain Text
+Box đúng = 211
+Box thừa = 561
+Box thiếu = 283
+ 
 
-Thực hành chuẩn trong segmentation: COCO/LVIS chỉ chấm IoU trên vùng có ground truth mask.
+F1 khoảng:
 
-README §2.4: mọi lớp < 5 đơn vị có mask gold → “chỉ mô tả”.
+Plain Text
+33%
+ 
 
-Độ tin cậy:  
-Vừa.
+Nhưng:
 
-Q2 — Tầng (a) làm bằng chứng chính về chất lượng mask (TRAIN + box chuyên gia)
-Quan điểm:  
-Dùng mask chuyên gia trên TRAIN với prompt = box chuyên gia là hợp lệ cho “trần khi box đúng”, nhưng phải coi đó là trần theo box thẳng, không phải trần tuyệt đối của SAM 3. Nên thêm một điều kiện phụ nhỏ với prompt = box suy từ mask (bao sát) để đo “trần thật”.
+1 box thừa:
 
-Lý do:
+Plain Text
+Delete = 1 click
 
-README §2.2: tầng (a) dùng 379 mask TRAIN, box chuyên gia là box xoay đã đổi sang box thẳng → box thẳng luôn rộng hơn vật khi vật nằm chéo.
+1 box lệch:
 
-Với lỗi dài/mảnh (long scratch, spaced), box thẳng chứa rất nhiều nền → IoU mask với box thẳng bị “đè xuống” ngay cả khi SAM 3 làm tốt.
+Plain Text
+Resize
+Drag
+Zoom
 
-Tầng (a) đang trả lời: “SAM 3 có hơn mốc lấp đầy box không, khi box đúng nhưng rộng?” → đúng mục tiêu, nhưng không phải trần tuyệt đối.
+có thể:
 
-Thêm một subset nhỏ (vd 10–20 mask/lớp) với prompt = box bao sát mask (suy từ mask gold) → đo “trần thật” của SAM 3 khi box tối ưu, không bị box thẳng làm lệch.
+Plain Text
+10–20 giây
 
-Không dùng box gold làm prompt trên gold (đã chốt ở §6), nên việc này chỉ làm trên TRAIN là hợp lệ.
+Hai lỗi có chi phí hoàn toàn khác.
 
-Nguồn:
+Tôi đề xuất
 
-SAM 3 paper: chất lượng box prompt ảnh hưởng mạnh đến IoU mask.
+Ngoài:
 
-README §2.2, §2.4.
+Plain Text
+delete
+add
+edit
 
-Độ tin cậy:  
-Vừa.
+ghi thêm:
 
-Q3 — Mốc “mask = lấp đầy box” và cách báo “SAM − mốc”
-Quan điểm:  
-Mốc “mask = lấp đầy box” là mốc dưới hợp lý, đặc biệt cho lỗi dài/mảnh. Cách báo “SAM 3 − mốc” bằng hiệu IoU trung bình + KTC 95% bootstrap theo lỗi vật lý là đúng và nên giữ.
+Plain Text
+estimated correction cost
 
-Lý do:
+ví dụ:
 
-README §2.4: mốc “lấp đầy box” đã đo trên TRAIN, cho thấy long scratch/spaced có IoU rất thấp (0.11, 0.14) → mốc dưới rõ ràng.
+Hành động	CostDelete	1
+Add	3
+Edit box	2
+Edit mask	5
 
-Với bent/crushed/deposit, “lấp đầy box” vẫn cho IoU trung bình ~0.3–0.4 → baseline hợp lý.
+Lúc đó mới ước lượng được:
 
-SAM 3 mà không vượt mốc này thì coi như không giúp gì so với “đổ đầy box”.
+Plain Text
+review burden
 
-Hiệu IoU trung bình + KTC bootstrap theo lỗi vật lý là cách chuẩn để báo “lợi ích thêm” của một phương pháp so với baseline, tránh chỉ nhìn số trung bình.
+Độ tin cậy:
 
-Mốc khác (SAM 2.1 cùng box) là ý hay, nhưng đúng như README §2.4: nên để thí nghiệm sau, không trộn vào EXP‑003.
+Plain Text
+Cao
+ 
+Q2 — Một người sửa
+Quan điểm
 
-Nguồn:
+Thiết kế hiện tại tương đối đúng.
 
-Baseline trong segmentation: “full box fill” thường dùng làm mốc dưới.
+Nhưng có một lỗi lớn:
 
-Bootstrap CI (Efron) cho IoU theo đơn vị.
+Memory effect
 
-Độ tin cậy:  
-Cao.
+Nếu Andy sửa:
 
-Q4 — “SAM 3 giúp hay hại” ở tầng (b), so trên box thẳng gold
-Quan điểm:  
-So box‑suy‑từ‑mask với box VLM, cả hai đối chiếu box gold thẳng, là chấp nhận được cho câu hỏi “giúp hay hại trong triển khai thực tế”, nhưng phải:
+Plain Text
+Image A
 
-ghi rõ “box gold thẳng rộng hơn vật”,
+hôm nay.
 
-bổ sung báo cáo song song trên OBB/mask cho lớp có mask gold (dù chỉ mô tả).
+3 ngày sau:
 
-Lý do:
+Plain Text
+Image A
 
-Pipeline thực tế của LineVue sẽ dùng box thẳng (không xoay) cho người dùng, nên việc so trên box thẳng gold phản ánh đúng “giúp hay hại” trong bối cảnh triển khai.
+lại xuất hiện.
 
-Box bao sát mask (từ SAM 3) có thể bị phạt oan vì gold là box thẳng rộng hơn vật, đặc biệt với vết dài/mảnh.
+Andy sẽ nhớ.
 
-Tuy nhiên, nếu SAM 3 cải thiện F1 box thẳng (so với box VLM) thì đó là lợi ích thực tế: người dùng sẽ thấy box thẳng tốt hơn.
+Không còn là:
 
-Với lớp có mask gold (dù < 5 đơn vị), nên thêm:
+Plain Text
+draft vs scratch
 
-IoU OBB (SAM vs OBB gold)
+nữa.
 
-IoU mask (SAM vs mask gold)
-→ báo “chỉ mô tả”, không kết luận, nhưng giúp đọc lỗi: SAM đúng mask mà box thẳng bị phạt, hay ngược lại.
+Tôi đề xuất
 
-README §2.3 đã nói: phần mask/OBB của (b) chỉ mô tả vì mọi lớp < 5 đơn vị → phù hợp.
+Không dùng cùng ảnh hai lần.
 
-Nguồn:
+Dùng:
 
-SAM 3 docs: OBB từ mask là chuẩn cho vật dài/mảnh.
+Plain Text
+Set A
+Set B
+``
 
-README §2.3, §2.4.
+có độ khó tương đương.
 
-Độ tin cậy:  
-Vừa.
+Ví dụ:
 
-Q5 — T5a tất định: đòi mask trùng 100% pixel
-Quan điểm:  
-Đòi mask trùng 100% pixel giữa 2 lần nạp trên GPU fp16 là không thực tế. Nên:
+Plain Text
+20 ảnh draft
+20 ảnh scratch
+ 
 
-giữ T5a,
+Xong:
 
-báo IoU giữa 2 lần + số pixel khác + vị trí khác (biên),
+Plain Text
+Đổi thứ tự
 
-không bật deterministic mode trừ khi thật sự cần reproducibility tuyệt đối.
+Session 2
 
-Lý do:
+Plain Text
+20 scratch
+20 draft
 
-cuDNN và nhiều kernel GPU không tất định: thứ tự cộng khác nhau → sai khác nhỏ ở biên.
+Độ tin cậy:
 
-fp16 càng dễ tạo sai khác nhỏ do rounding.
+Plain Text
+Cao
+Q7 — Automation Bias
 
-100% trùng pixel là yêu cầu quá cứng, dễ tạo “test đỏ” không có ý nghĩa thực tế.
+Đây là rủi ro lớn nhất của FID‑006.
 
-IoU ~0.999 giữa 2 lần là đủ để coi là ổn định; nếu IoU tụt xuống 0.95–0.9 thì mới đáng báo lỗi.
+Quan điểm
 
-Bật deterministic mode của PyTorch sẽ làm chậm đáng kể, không cần cho thí nghiệm mô phỏng Hydro.
+F1:
 
-README §2.1: “không tự nới, báo Andy” → tốt, nhưng nên nới tiêu chí từ “100% pixel” sang “IoU ~1, sai khác ở biên”.
+Plain Text
+~30%
 
-Nguồn:
+là quá thấp để:
 
-PyTorch docs: deterministic vs nondeterministic ops.
+Plain Text
+show all labels automatically
 
-cuDNN determinism notes.
+Người dùng sẽ thấy:
 
-Độ tin cậy:  
-Cao.
+Plain Text
+Ồ có nhãn rồi
 
-Q6 — Prompt điểm: một điểm gần tâm khối
-Quan điểm:  
-Một điểm gần tâm khối là prompt hợp lý cho lỗi “khối” (bent, broken, crushed, deposit), nhưng không đủ công bằng cho vết dài/mảnh (long scratch, spaced). So “điểm − box” sẽ thiên lệch về phía box cho các lớp này; kết luận phải ghi rõ điều đó.
+và:
 
-Lý do:
+Plain Text
+nhấn Save
 
-SAM 3 với point prompt thường mở rộng quanh điểm theo texture/edge gần đó.
+Trong khi:
 
-Với vết dài/mảnh, một điểm ở giữa không chứa đủ thông tin về hướng/độ dài → mask dễ bị ngắn hoặc phình, trong khi box prompt chứa toàn bộ vùng → có lợi thế rõ ràng.
+Plain Text
+53–56%
 
-README §2.2: điểm tham chiếu = pixel mask gần tâm khối nhất → tốt cho khối, nhưng không cho “đường”.
+box thừa là:
 
-Nếu muốn so công bằng, cần:
+Plain Text
+Cả sợi cáp
 
-nhiều điểm dọc theo vết, hoặc
+Đó không phải lỗi nhỏ.
 
-line/curve prompt (nếu SAM 3 hỗ trợ).
+Tôi đề xuất
 
-Kết luận “điểm − box” phải được ghi là: “so trong điều kiện điểm ít, bất lợi cho vết dài/mảnh”, không dùng để kết luận chung về SAM 3 trên long scratch/spaced.
+Phase 1 chỉ làm:
 
-Nguồn:
+MAIN
+Plain Text
+Human
+SUGGEST
+Plain Text
+ẩn mặc định
 
-SAM 1/2/3 papers: performance vs number of points.
+Người dùng phải:
 
-Interactive segmentation literature.
+Plain Text
+bật suggestions
 
-Độ tin cậy:  
-Vừa.
+mới thấy.
 
-Q7 — OBB: từ mask, từ box xoay chuyên gia
-Quan điểm:  
-OBB từ mask có nghĩa với lỗi “khối” và một phần với vết dài/mảnh, nhưng với lỗi nhiều mảnh/mảnh dài phải coi là mô tả hình học, không phải vị trí chính xác. Hydro có box xoay chuyên gia → nên dùng chúng để:
+Tránh:
 
-kiểm quy ước góc/tâm/extent (báo riêng),
+Plain Text
+automation bias
 
-không thay thế mask gold trong đánh giá chính.
+Độ tin cậy:
 
-Lý do:
+Plain Text
+Cao
+Q8 — "Đủ nhãn để train?"
+Quan điểm
 
-OBB từ mask cho ta: tâm, hướng chính, độ dài, độ rộng → hữu ích cho báo cáo hình học (SRS‑CS‑007).
+Không nên dùng số:
 
-Với vết dài/mảnh, OBB vẫn mô tả “hướng” và “extent”, nhưng không nói được chi tiết từng đoạn; nhiều mảnh rời rạc càng khó.
+Plain Text
+50
+100
+500
 
-Box xoay chuyên gia là nguồn tốt để kiểm:
+cố định.
 
-góc OBB từ mask có lệch nhiều không,
+Slide 2 thực ra nói:
 
-độ dài/ rộng có lệch nhiều không.
+Plain Text
+Enough labels to train?
 
-Khi không có mask gold, OBB từ box xoay có thể dùng làm mốc phụ để kiểm geometry, nhưng không thay thế mask gold trong FID‑005 scoring.
+Nghĩa là:
 
-README §2.3: FID‑005 mask + OBB là chỉ báo chính trên khung có mask gold; phần còn lại chỉ mô tả.
+Plain Text
+đủ
 
-Nguồn:
+bao nhiêu phải được đo.
 
-Oriented bounding box geometry.
+Tôi đề xuất
 
-Hydro dataset docs (box xoay + mask).
+Đúng với line của James:
 
-Độ tin cậy:  
-Vừa.
+Plain Text
+Train
+↓
+Gold
+↓
+Train
+↓
+Gold
+``
 
-Chỗ kế hoạch này có thể đang sai (bắt buộc)
-1. §2.1 / T5a — yêu cầu “mask trùng 100% pixel”:
+Khi:
 
-Với cuDNN fp16, yêu cầu này gần như chắc chắn không đạt, dù SAM 3 ổn định.
+Plain Text
+Model > VLM + SAM3
 
-Nên sửa tiêu chí T5a từ “100% pixel trùng” sang “IoU ~1, sai khác nhỏ ở biên”, báo số pixel khác + vị trí khác.
+trên GOLD.
 
-2. §2.3 / C2 — chấm mask/OBB tầng (b) trên gold:
+Thì:
 
-README nói “chỉ mô tả” vì mọi lớp < 5 đơn vị, nhưng chưa ghi rõ thiên lệch chọn mẫu (khung lượt quay 1).
+Plain Text
+Stage 2
 
-Nên bổ sung: “kết luận mask/OBB tầng (b) chỉ áp dụng cho khung có mask gold (lượt quay 1), không suy sang toàn bộ pipeline”.
+được mở.
 
-3. §2.2 / tầng (a) — “trần khi box đúng”:
+Tôi hoàn toàn đồng ý với OPN‑02.
 
-Trần hiện tại là trần theo box thẳng (xoay → thẳng), không phải trần tuyệt đối của SAM 3.
+Q9 — Chỗ có thể sai nhất
 
-Nên tách rõ trong README:
+Theo tôi đây là câu quan trọng nhất.
 
-“trần theo box thẳng”,
+Quan điểm
 
-thêm một điều kiện phụ nhỏ với box suy từ mask để đo “trần thật”.
+Hiện tại:
 
-4. §2.2 / prompt điểm cho vết dài/mảnh:
+Plain Text
+F1 30–33%
 
-Một điểm gần tâm khối là bất lợi cho long scratch/spaced.
+không đủ bằng chứng rằng:
 
-Nên ghi rõ trong README: “so điểm vs box trong điều kiện điểm ít, bất lợi cho vết dài/mảnh; không dùng kết quả này để kết luận chung về SAM 3 trên các lớp đó”.
+Plain Text
+Draft
 
-5. §2.3 / “SAM 3 giúp hay hại” chỉ trên box thẳng:
+rẻ hơn:
 
-So trên box thẳng gold có thể phạt oan box‑suy‑từ‑mask.
+Plain Text
+Scratch
 
-Nên bổ sung báo cáo song song trên OBB/mask cho lớp có mask gold (dù chỉ mô tả), để đọc lỗi geometry.
+Ngược lại.
+
+Tôi nghi ngờ:
+
+Plain Text
+long scratch
+spaced
+bent
+
+đang làm:
+
+Plain Text
+review cost
+
+cao hơn scratch.
+
+Lý do
+
+Box thừa:
+
+Plain Text
+561
+
+Box đúng:
+
+Plain Text
+211
+
+Tức là:
+
+Plain Text
+3 box sai
+ 
+
+mới có:
+
+Plain Text
+1 box đúng
+
+Đây là ngưỡng rất nguy hiểm.
+
+Tôi nghĩ FID‑006 đang giả định:
+
+Plain Text
+Draft
+=
+có lợi
+
+Nhưng số liệu hiện nay chưa chứng minh điều đó.
+
+Điều phải đo là:
+
+Plain Text
+Time to Correct
+
+không phải:
+
+Plain Text
+F1
+
+Có thể:
+
+Plain Text
+F1 = 30%
+
+nhưng:
+
+Plain Text
+tiết kiệm 40%
+
+thời gian.
+
+Hoặc:
+
+Plain Text
+F1 = 30%
+
+và:
+
+Plain Text
+tốn hơn Scratch
+
+Hiện giờ chưa ai biết.
+
+Điểm tôi nghĩ FID-006 có thể đang sai nhất
+
+Không phải CVAT.
+
+Không phải SAM 3.
+
+Không phải Qwen.
+
+Mà là giả định ngầm:
+
+"Có draft thì luôn tốt hơn không có draft."
+
+Với các số hiện tại:
+
+Plain Text
+F1 ~30%
+561 FP
+283 FN
+``
+
+tôi chưa tin điều đó.
+
+Và tôi nghĩ:
+
+Q9 phải trở thành mục tiêu chính của Phase 1.
+
+Không phải:
+
+Plain Text
+Qwen mạnh tới đâu?
+
+Mà là:
+
+Plain Text
+Draft có thật sự giảm thời gian người gán hay không?
+ 
+
+Nếu câu này là "Không", toàn bộ Stage 1 phải đổi hướng.

@@ -152,29 +152,37 @@ doc.add_heading("1. Input dataset — hydro_sim", 1)
 para(doc, "hydro_sim is a simulation project built from the public **Hydro-Québec CableInspect-AD** dataset (power-cable images "
           "1920×1080, 7 defect classes, expert labels). Data is split TRAIN / VAL / TEST 70 / 15 / 15 by class (3,296 / 496 / 657 frames). "
           "This experiment is **scored on gold v1** — 289 frames from VAL (≤ 60 frames / class + 60 clean frames), locked. TRAIN and TEST are not used.")
-para(doc, "**Why hydro_sim?** The LineVue scope is **any** class defined by the client, with no company / product information. "
-          "There is **no LineVue data yet** (OPN-01), so — per Andy (2026-10-11) — Hydro is used “only as a test dataset while there is no "
-          "LineVue data”: it is public (GPT may be called) and has **expert labels** for immediate scoring. Hydro is **not** used for design "
-          "(“LVL must not rely on Hydro to design the template. Hydro is only a simulation”). The table compares the data / class definition of the scope with hydro_sim:")
-table(doc, ["Criterion", "LineVue scope (brief)", "hydro_sim (test use)", "Effect on results"], [
-    ["Class definition", "Each client defines its own (type · anchors · prompts), any number of classes",
-     "Fixed 7 cable-defect classes; LVL re-declares them as 7 classes in project.yaml", "Tests the class-definition mechanism; “unusual” classes not tested"],
-    ["Company / product info", "None; questions come only from the class definition", "None; generic question “<defect> on the cable”", "Same as scope"],
-    ["Client data", "Never pooled; one project each", "1 separate project hydro_sim", "Same as scope"],
-    ["Reference labels (gold)", "People label in CVAT", "Existing Hydro expert labels (box + mask)", "Can be scored immediately, no labeling needed"],
-    ["Defect count / class balance", "Unknown", "**193 physical defects, imbalanced** (15 bent → 80 spaced); 37 defects carry > 1 class",
-     "Per-class numbers are descriptive only (1–5 groups / class on gold)"],
-    ["Image difficulty", "Unknown", "Small / long / thin defects on the cable strands; 1920×1080 video, consecutive frames",
-     "Low scores **do not transfer** to LineVue"],
-], [3.2, 4.3, 4.8, 4.2])
+para(doc, "**How do original Hydro and hydro_sim differ?** **Original Hydro** is Hydro-Québec's public CableInspect-AD dataset — "
+          "7 fixed classes, 193 physical defects, imbalanced. **hydro_sim** is an **LVL project built from the original Hydro images to "
+          "simulate a LineVue project** (no LineVue data yet — OPN-01): classes declared as a client would, 3 sets split, its own gold set. "
+          "Results describe the simulation only; Hydro is not used for design (Andy 2026-10-11: “Hydro is only a simulation”).")
+table(doc, ["Criterion", "Original Hydro (CableInspect-AD)", "hydro_sim — built to simulate LineVue", "Matching LineVue requirement"], [
+    ["Source", "Hydro-Québec, public (CC BY-NC-SA) · 4,798 video frames · 3 cables · 18 videos",
+     "Separate LVL project named hydro_sim, using the original Hydro images", "1 client = 1 project, data never pooled"],
+    ["Classes", "**7 fixed classes** defined by Hydro", "7 classes **re-declared as a client would** (type · prompts) in project.yaml",
+     "Client declares any classes (type · anchors · prompts)"],
+    ["Physical defects / balance", "**193 physical defects, imbalanced** (15 bent → 80 spaced); 37 defects carry > 1 class",
+     "Gold v1: **27 defects in 9 independent groups** → per-class numbers descriptive only", "Unknown (waiting for LineVue data)"],
+    ["Labels", "Hydro experts: 3,864 boxes · 976 masks", "**Gold v1** = 289 frames · 494 boxes from expert labels, locked, scoring only",
+     "Gold labeled by people, never trained on"],
+    ["Data split", "Auto_Label split: train 2,514 · val 579 · test 790 · excluded 915",
+     "Re-split v3: TRAIN 3,296 · VAL 496 · TEST 657 (70 / 15 / 15 by class)", "3 sets never mixed, split when the project is created (box 0)"],
+    ["Company / product info", "None", "Not used; generic question “<defect> on the cable”", "Not used"],
+    ["Used for", "Auto_Label: trained RF-DETR / YOLO, tested GPT / VLMs (G-579 set)",
+     "Model tests (EXP-001…004); later the full pipeline run", "Phase 1: model tests + single-user pipeline"],
+], [3.0, 4.4, 4.8, 4.3])
+para(doc, "**Class definition.** Original Hydro has **class names only** (categories in the COCO label file; each label carries rotation · "
+          "gradation · anomaly_id) — no description / prompt / example image. hydro_sim **re-declares the 7 classes as a client would**, "
+          "following slide 1 box 1 “type · anchors · prompts” (configs/projects/hydro_sim.project.yaml, definition_version 1):")
+import yaml as _yaml
+_pj = _yaml.safe_load((HERE.parents[1] / "configs" / "projects" / "hydro_sim.project.yaml").read_text(encoding="utf-8"))
+_cats = {c["name"]: c["id"] for c in J(HERE.parents[1] / "data" / "raw" / "cableinspect_ad" / "cable_1.json")["categories"]}
+table(doc, ["Original Hydro (id · name)", "hydro_sim class_id", "type", "prompt (question to the VLM)", "anchors"],
+      [[f"{_cats[c['name']]} · {c['name']}", c["class_id"], c["type"], f"“{c['prompts'][0]}”", "[] empty (OPN-09)"]
+       for c in sorted(_pj["classes"], key=lambda c: _cats[c["name"]])], [3.4, 3.2, 1.4, 5.6, 2.9])
 
 # ============================================================================= 2 models
 doc.add_heading("2. Two Qwen models tested", 1)
-table(doc, ["", "Qwen3-VL-2B", "Qwen3-VL-4B"], [
-    ["Configuration", "fp16", "4-bit quantised (nf4)"],
-    ["How run", "locally, zero-shot (no training)", "locally, zero-shot (no training)"],
-    ["Number of queries", f"{M['qwen3vl_2b']['perf']['calls']:,} (289 frames × 7 classes)", f"{M['qwen3vl_4b']['perf']['calls']:,} (289 frames × 7 classes)"],
-], [3.5, 6.5, 6.5])
 para(doc, "**Run order:** (1) **Trial run on 20 DEV frames** taken from hydro_sim TRAIN (not gold): check the models run, return readable JSON, "
           "and pick the coordinate scale — both 2B and 4B use the 0–1000 scale. Trial results are **not** used for evaluation. "
           "(2) **Official run** on gold v1 (289 frames × 7 classes) → numbers in section 3.")

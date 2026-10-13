@@ -229,5 +229,9 @@ ax.text(70.5, -21.6, "Màu theo slide: vàng = VLM · xanh dương = segmentatio
 path([(124.6, 120), (124.6, 118.4), (140.9, 118.4), (140.9, 12.0), (134.0, 12.0), (134.0, 9.5)], color=DATA, lw=1.4)
 ax.text(121.5, 12.0, "③ TEST — chỉ khi chạy CẢ pipeline chính thức", fontsize=6.6, color=DATA, ha="center", va="center",
         fontweight="bold", zorder=4, bbox=dict(fc="white", ec=DATA, lw=0.6, pad=0.3, boxstyle="round,pad=0.3"))
+# lo moi cua khach: qua o 0 (FID-009 buoc A, anh cu khong doi tap) -> phan TRAIN vao o 7 (Andy #301)
+path([(3.0, 100), (1.6, 100), (1.6, 68), (4.5, 68)], color=DATA, lw=1.4, dashed=True)
+ax.text(2.6, 90.5, "lô mới → ô 0 chia\n(FID-009 A) → TRAIN → ô 7", fontsize=5.4, color=DATA, rotation=90, ha="center", va="center",
+        fontweight="bold", zorder=4, bbox=dict(fc="white", ec="none", pad=0.2))
 plt.savefig(OUT, dpi=200, bbox_inches="tight", facecolor="white")
 print("saved", OUT)

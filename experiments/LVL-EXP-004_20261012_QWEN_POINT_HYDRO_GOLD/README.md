@@ -42,7 +42,14 @@ Dòng `Chạy` ở đầu. `run_exp.py` ghi RUN_INFO + log riêng từng lượt
 - Lệnh chính thức: `python scripts/run_exp.py LVL-EXP-004 -- python -m lvl.bench all --config experiments/LVL-EXP-004_20261012_QWEN_POINT_HYDRO_GOLD/config.yaml --t3-accept qwen3vl_2b=rel1000 --andy-ok "chạy a"` (sau commit, CA-007).
 
 ### 4.2 Chính thức trên gold v1
-(chưa chạy)
+**Xong cả 2 model (V0, `results/metrics_*.json`; lượt kết thúc 2026-10-13 02:21 UTC, mã thoát 0).** **4B** gộp: F1 **21,4** [11,8–25,8] · P 12,6 · **R 69,4** (box EXP-002: 30,5 · 26,3 · 36,2) · đúng / thừa / sót 343 / 2.372 / 151 · không đọc được **0,8 %** (C4 ĐẠT) · 2,65 s / lượt · 3.576 MB · **65 câu trả lời lặp ≥ 6 điểm chiếm 1.169 / 2.715 điểm (43 %)** → nguồn điểm thừa chính của 4B; Recall theo lớp: broken 52,2 · crushed 64,7 · deposit 58,9 · welded 85,2 (P 76,7) · spaced 16,1 · long scratch 12,6 · bent 42,9. **2B:** 2B gộp: F1 **26,0** [13,9–31,4] · P 16,5 · **R 61,5** (box EXP-002: 33,3 · 27,3 · 42,7) · đúng / thừa / sót 304 / 1.540 / 190 · **không đọc được 18,2 %** (> 5 %, C4 KHÔNG ĐẠT cho 2B) · 1.635 / 2.023 lượt trả đúng 1 điểm. Recall theo lớp tăng mạnh: bent 4,8 → 57,1 · crushed 26,5 → 58,8 · welded 31,5 → 92,6. Hình: [fig_exp004.py](fig_exp004.py)
+
+![Điểm vs box](figs/fig1_point_vs_box.png)
+![Ví dụ điểm trên gold](figs/fig2_point_examples.png)
+![Số điểm mỗi câu trả lời](figs/fig3_points_per_answer.png)
+![Cách chấm điểm + phép tính](figs/fig4_evaluation.png)
+
+**Báo cáo Word (Andy #317):** [report_v1.0.docx](report_v1.0.docx) — 6 trang, theo 3 câu hỏi mục đích, 4 hình ([make_report.py](make_report.py)).
 
 ## 5. Kết luận
 (chưa chạy)

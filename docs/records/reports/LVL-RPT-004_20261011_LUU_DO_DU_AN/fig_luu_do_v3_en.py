@@ -219,5 +219,9 @@ ax.text(70.5, -21.6, "Slide colours: yellow = VLM · blue = segmentation / model
 path([(124.6, 120), (124.6, 118.4), (140.9, 118.4), (140.9, 12.0), (134.0, 12.0), (134.0, 9.5)], color=DATA, lw=1.4)
 ax.text(119.5, 12.0, "③ TEST — only when the WHOLE pipeline runs officially", fontsize=6.4, color=DATA, ha="center", va="center",
         fontweight="bold", zorder=4, bbox=dict(fc="white", ec=DATA, lw=0.6, pad=0.3, boxstyle="round,pad=0.3"))
+# new client batch: through box 0 (FID-009 step A, old images keep their set) -> TRAIN part into box 7 (Andy #301)
+path([(3.0, 100), (1.6, 100), (1.6, 68), (4.5, 68)], color=DATA, lw=1.4, dashed=True)
+ax.text(2.6, 90.5, "new batch → box 0 split\n(FID-009 A) → TRAIN → box 7", fontsize=5.4, color=DATA, rotation=90, ha="center", va="center",
+        fontweight="bold", zorder=4, bbox=dict(fc="white", ec="none", pad=0.2))
 plt.savefig(OUT, dpi=200, bbox_inches="tight", facecolor="white")
 print("saved", OUT)

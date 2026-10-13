@@ -1,0 +1,82 @@
+{
+ "models": [
+  "qwen3vl_2b",
+  "qwen3vl_4b"
+ ],
+ "examples": [
+  {
+   "frame": "C01_A03_frame_000391",
+   "model": "qwen3vl_2b",
+   "tp": 2,
+   "fp": 3,
+   "fn": 0
+  },
+  {
+   "frame": "C01_A03_frame_000391",
+   "model": "qwen3vl_4b",
+   "tp": 2,
+   "fp": 23,
+   "fn": 0
+  },
+  {
+   "frame": "C03_A01_frame_000450",
+   "model": "qwen3vl_2b",
+   "tp": 1,
+   "fp": 5,
+   "fn": 1
+  },
+  {
+   "frame": "C03_A01_frame_000450",
+   "model": "qwen3vl_4b",
+   "tp": 2,
+   "fp": 23,
+   "fn": 0
+  },
+  {
+   "frame": "C01_A02_frame_000171",
+   "model": "qwen3vl_2b",
+   "tp": 3,
+   "fp": 2,
+   "fn": 2
+  },
+  {
+   "frame": "C01_A02_frame_000171",
+   "model": "qwen3vl_4b",
+   "tp": 4,
+   "fp": 23,
+   "fn": 1
+  },
+  {
+   "frame": "C01_A01_frame_000018",
+   "model": "qwen3vl_2b",
+   "tp": 2,
+   "fp": 4,
+   "fn": 1
+  },
+  {
+   "frame": "C01_A01_frame_000018",
+   "model": "qwen3vl_4b",
+   "tp": 2,
+   "fp": 7,
+   "fn": 1
+  }
+ ],
+ "points_per_answer": {
+  "qwen3vl_2b": {
+   "calls": 2023,
+   "unparsed": 368,
+   "one_point": 1635,
+   "runaway_calls": 12,
+   "runaway_points": 189,
+   "points": 1844
+  },
+  "qwen3vl_4b": {
+   "calls": 2023,
+   "unparsed": 16,
+   "one_point": 1447,
+   "runaway_calls": 65,
+   "runaway_points": 1169,
+   "points": 2715
+  }
+ }
+}

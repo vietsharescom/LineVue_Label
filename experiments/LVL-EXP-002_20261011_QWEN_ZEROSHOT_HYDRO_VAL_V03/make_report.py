@@ -167,28 +167,36 @@ doc.add_heading("1. Dataset vào — hydro_sim", 1)
 para(doc, "hydro_sim là dự án mô phỏng dựng từ dataset công khai **Hydro-Québec CableInspect-AD** (ảnh cáp điện 1920×1080, 7 lớp lỗi, "
           "nhãn chuyên gia). Dữ liệu được chia TRAIN / VAL / TEST 70 / 15 / 15 theo lớp (3.296 / 496 / 657 khung). "
           "Thí nghiệm này **chấm trên gold v1** — 289 khung lấy từ VAL (≤ 60 khung / lớp + 60 khung sạch), đã khoá. TRAIN và TEST không dùng.")
-para(doc, "**Vì sao dùng hydro_sim?** Phạm vi LineVue là lớp **bất kỳ** do khách tự định nghĩa, không có thông tin công ty / sản phẩm. "
-          "Hiện **chưa có dữ liệu LineVue** (OPN-01), nên theo Andy (2026-10-11) Hydro “chỉ làm dataset thử khi chưa có dữ liệu LineVue”: "
-          "công khai (được gọi GPT), có **nhãn chuyên gia** để chấm ngay. Hydro **không** dùng để thiết kế (“LVL không được dựa vào Hydro "
-          "để thiết kế khuôn. Hydro chỉ là mô phỏng”). Bảng dưới so định nghĩa dữ liệu / lớp của phạm vi với hydro_sim:")
-table(doc, ["Tiêu chí", "Phạm vi LineVue (đề bài)", "hydro_sim (dùng thử)", "Hệ quả cho kết quả"], [
-    ["Định nghĩa lớp", "Mỗi khách tự khai (type · anchors · prompts), số lớp bất kỳ",
-     "Cố định 7 lớp lỗi cáp; LVL khai lại thành 7 lớp trong project.yaml", "Thử được cơ chế khai lớp, chưa thử lớp “lạ”"],
-    ["Thông tin công ty / sản phẩm", "Không có; câu hỏi chỉ từ định nghĩa lớp", "Không có; câu hỏi chung “<lỗi> on the cable”", "Giống phạm vi"],
-    ["Dữ liệu khách", "Không gộp, mỗi dự án riêng", "1 dự án riêng hydro_sim", "Giống phạm vi"],
-    ["Nhãn chuẩn (gold)", "Người gán trong CVAT", "Nhãn chuyên gia Hydro có sẵn (box + mask)", "Chấm được ngay, không cần gán"],
-    ["Số lỗi / cân bằng lớp", "Chưa biết", "**193 lỗi vật lý, lệch lớp** (15 bent → 80 spaced); 37 lỗi mang > 1 lớp",
-     "Số theo lớp chỉ mô tả (1–5 lỗi / lớp trên gold)"],
-    ["Độ khó ảnh", "Chưa biết", "Lỗi nhỏ / dài / mảnh trên sợi cáp; video 1920×1080, khung liên tiếp",
-     "Kết quả thấp **không suy** cho LineVue"],
-], [3.2, 4.3, 4.8, 4.2])
+para(doc, "**Hydro gốc và hydro_sim khác nhau thế nào?** **Hydro gốc** là dataset công khai CableInspect-AD của Hydro-Québec — "
+          "7 lớp cố định, 193 lỗi vật lý, lệch lớp. **hydro_sim** là **dự án LVL dựng từ ảnh Hydro gốc để mô phỏng một dự án LineVue** "
+          "(chưa có dữ liệu LineVue — OPN-01): khai lớp như một khách, chia 3 tập, dựng gold riêng. Kết quả chỉ nói về dữ liệu mô phỏng; "
+          "Hydro không dùng để thiết kế (Andy 2026-10-11: “Hydro chỉ là mô phỏng”).")
+table(doc, ["Tiêu chí", "Hydro gốc (CableInspect-AD)", "hydro_sim — dựng để mô phỏng LineVue", "Yêu cầu LineVue tương ứng"], [
+    ["Nguồn", "Hydro-Québec, công khai (CC BY-NC-SA) · 4.798 khung video · 3 cáp · 18 video",
+     "Dự án LVL riêng tên hydro_sim, dùng ảnh Hydro gốc", "1 khách = 1 dự án, không gộp dữ liệu"],
+    ["Lớp", "**7 lớp cố định** do Hydro định nghĩa", "7 lớp **khai lại như một khách** (type · prompts) trong project.yaml",
+     "Khách tự khai lớp bất kỳ (type · anchors · prompts)"],
+    ["Lỗi vật lý / cân bằng", "**193 lỗi vật lý, lệch lớp** (15 bent → 80 spaced); 37 lỗi mang > 1 lớp",
+     "Gold v1: **27 lỗi trong 9 nhóm** độc lập → số theo lớp chỉ mô tả", "Chưa biết (chờ dữ liệu LineVue)"],
+    ["Nhãn", "Chuyên gia Hydro: 3.864 box · 976 mask", "**Gold v1** = 289 khung · 494 box lấy từ nhãn chuyên gia, đóng băng, chỉ để chấm",
+     "Gold do người gán, không bao giờ train"],
+    ["Chia dữ liệu", "Phép chia Auto_Label: train 2.514 · val 579 · test 790 · loại 915",
+     "Chia lại v3: TRAIN 3.296 · VAL 496 · TEST 657 (70 / 15 / 15 theo lớp)", "3 tập không trộn, chia khi tạo dự án (ô 0)"],
+    ["Thông tin công ty / sản phẩm", "Không có", "Không dùng; câu hỏi chung “<lỗi> on the cable”", "Không dùng"],
+    ["Đã dùng cho", "Auto_Label: train RF-DETR / YOLO, thử GPT / VLM (tập G-579)",
+     "Thử model (EXP-001…004); sau này chạy toàn dây chuyền", "Phase 1: thử model + pipeline một người dùng"],
+], [3.0, 4.4, 4.8, 4.3])
+para(doc, "**Định nghĩa lớp.** Hydro gốc chỉ có **tên lớp** (mục categories trong tệp nhãn COCO; mỗi nhãn kèm rotation · gradation · anomaly_id), "
+          "không có mô tả / prompt / ảnh mẫu. hydro_sim **khai lại 7 lớp như một khách** theo slide 1 ô 1 “type · anchors · prompts” "
+          "(configs/projects/hydro_sim.project.yaml, definition_version 1):")
+import yaml as _yaml
+_pj = _yaml.safe_load((HERE.parents[1] / "configs" / "projects" / "hydro_sim.project.yaml").read_text(encoding="utf-8"))
+_cats = {c["name"]: c["id"] for c in J(HERE.parents[1] / "data" / "raw" / "cableinspect_ad" / "cable_1.json")["categories"]}
+table(doc, ["Hydro gốc (id · tên)", "hydro_sim class_id", "type", "prompt (câu hỏi cho VLM)", "anchors"],
+      [[f"{_cats[c['name']]} · {c['name']}", c["class_id"], c["type"], f"“{c['prompts'][0]}”", "[] trống (OPN-09)"]
+       for c in sorted(_pj["classes"], key=lambda c: _cats[c["name"]])], [3.4, 3.2, 1.4, 5.6, 2.9])
 # ============================================================================= 2 model
 doc.add_heading("2. Thử 2 model Qwen", 1)
-table(doc, ["", "Qwen3-VL-2B", "Qwen3-VL-4B"], [
-    ["Cấu hình", "fp16", "lượng tử 4-bit (nf4)"],
-    ["Cách chạy", "tại chỗ, zero-shot (không train)", "tại chỗ, zero-shot (không train)"],
-    ["Số lượt hỏi", f"{M['qwen3vl_2b']['perf']['calls']:,} (289 khung × 7 lớp)", f"{M['qwen3vl_4b']['perf']['calls']:,} (289 khung × 7 lớp)"],
-], [3.5, 6.5, 6.5])
 para(doc, "**Trình tự chạy:** (1) **Chạy thử 20 khung DEV** lấy từ TRAIN của hydro_sim (không phải gold): kiểm model chạy được, trả JSON "
           "đọc được, chọn cách đọc toạ độ — cả 2B và 4B đọc theo thang 0–1000. Kết quả chạy thử **không** dùng để đánh giá. "
           "(2) **Chạy chính thức** trên gold v1 (289 khung × 7 lớp) → số liệu ở phần 3.")
