@@ -1,7 +1,7 @@
 # LVL-EXP-010 — FID-007 §3.7 bước 2: train lại theo công thức Auto_Label trên TRAIN v3 (box RF-DETR Small 7 lớp + mask Mask2Former + cờ RF-DETR-Seg), nháp box + point
-ID: LVL-EXP-010 | Version: v0.1 | Status: DRAFT | Date: 2026-10-13
+ID: LVL-EXP-010 | Version: v1.0 | Status: APPROVED | Date: 2026-10-13
 Truy vết: SRS-ST2-001 / 002 (SL2-2a *"Train model v1 — On all verified labels"*, SL2-2b *"boxes and masks"*) · LVL-FID-007 **v1.1** §3.7 bước 2 + §3.2b A1–A7, A9 · quyết định 33, 34, 35 · [LVL-REF-003](../../docs/records/references/LVL-REF-003_20261013_AUTO_LABEL_KET_QUA_VA_CHECKPOINT.md) · EXP-007 (thử khô `rfdetr` 1.8.3 ĐẠT) · Q15 = A
-Owner: Andy Phan | Author: Claude | Chạy: **chưa** — cần: adapter `src/lvl/train_rfdetr.py` + `src/lvl/train_m2f.py` + test không GPU, sửa `stage2.combine_drafts` sang G1 + point (T6 v1.1), thử khô, rồi Andy duyệt README v1.0
+Owner: Andy Phan | Author: Claude | Chạy: **chưa** — README **APPROVED** (Andy #369, cổng 3); trước khi chạy GPU vẫn cần: adapter `src/lvl/train_rfdetr.py` + `src/lvl/train_m2f.py` + test không GPU, sửa `stage2.combine_drafts` sang G1 + point (T6 v1.1), thử khô `--fake` ĐẠT, rồi `scripts/run_exp.py LVL-EXP-010`
 
 > Model **chỉ nội bộ hydro_sim** (Hydro CC BY-NC-SA 4.0; Mask2Former Q15 = A). Khởi tạo **chỉ từ trọng số COCO công khai** (RF-DETR Small, Mask2Former Swin-T COCO) — **không** khởi tạo từ checkpoint Auto_Label (đã thấy 197 khung gold → rò). TRAIN v3 dùng nhãn chuyên gia → đo **trần** (FID-007 §3.7 cảnh báo).
 
@@ -25,7 +25,7 @@ Owner: Andy Phan | Author: Claude | Chạy: **chưa** — cần: adapter `src/lv
 | Cờ | RF-DETR-Seg Small | 20 epoch (CAL-EXP-031) | 63 phút → **~1 giờ 05**, 1 seed |
 Ghép G1 + point A9 + cờ như EXP-009 §1 bước 2–4. **Tổng 3 seed ~12 giờ** (qua đêm), 1 seed ~4 giờ 50. Một việc GPU một lúc, không chạy job đọc dữ liệu song song (bài học CAL CA-096).
 
-## 2. Tiêu chí (chốt trước khi chạy — nháp, Andy sửa được)
+## 2. Tiêu chí (chốt trước khi chạy)
 | # | Tiêu chí | Ngưỡng |
 |---|---|---|
 | C0 | Kiểm rò `stage2.train()` (T2 / T13): 0 khung gold / TEST, 0 đơn vị chung; báo cáo rò §3.1 · khởi tạo qua `check_pretrain` (COCO công khai) | 0 vi phạm |
@@ -39,4 +39,5 @@ Ghép G1 + point A9 + cờ như EXP-009 §1 bước 2–4. **Tổng 3 seed ~12 g
 
 | Version | Date | Thay đổi |
 |---|---|---|
+| v1.0 | 2026-10-13 | **APPROVED** — Andy #369 "approve cả LVL-FID-007 và exp 009 010" (cổng 3): công thức + tiêu chí C0–C3 chốt như v0.1; GPU chỉ sau adapter + test + thử khô ĐẠT |
 | v0.1 | 2026-10-13 | Bản nháp (Andy #362 phương án 3, #364, #365 / #366): công thức Auto_Label trên TRAIN v3, 7 lớp, 3 seed, khởi tạo COCO công khai, nháp box + point. **Chờ** adapter + test + thử khô, rồi Andy duyệt |

@@ -14,6 +14,10 @@ Dự án mới theo **3 slide James 09/10** (họp với trưởng dự án — 
 ## HÀNG ĐỢI PHIÊN (AIMS_MANUAL §11b — mọi việc Andy giao trong phiên, kể cả nhắn giữa chừng; tối đa 1 ĐANG LÀM)
 | # | Việc (lời Andy, rút gọn) | Giao lúc | Trạng thái |
 |---|---|---|---|
+| 371 | "commit push" (giữa #370) | 2026-10-13 | XONG — commit EXP-010 v1.0 APPROVED + INDEX + PROJECT_STATUS, push 3 commit (`80bf336`, `600701d`, mới) |
+| 370 | "thử nghiệm hết chạy đi tôi approve kể cả licence" | 2026-10-13 | ĐANG LÀM — Andy duyệt cổng 2 (licence + tải trọng số COCO công khai RF-DETR Small / Mask2Former) + cổng 3 (GPU) cho EXP-009 + EXP-010. Thứ tự: (1) đọc code production Auto_Label (chỉ đọc) để tái lập đúng · (2) `exp009.py` thử khô → GPU · (3) adapter + test + `exp010.py` thử khô → GPU (~12 h, 3 seed) |
+| 369 | "aprrove cả LVL-FID-007 và exp 009 010" | 2026-10-13 | XONG — FID-007 v1.1 + EXP-009 v1.0 đã APPROVED (#364, #367); **EXP-010 → v1.0 APPROVED** (cổng 3: kế hoạch + tiêu chí); trước GPU vẫn phải có adapter + test + thử khô. Chưa commit |
+| 368 | "009 khac gì 010 exp" | 2026-10-13 | XONG (trả lời, từ 2 README đã viết) |
 | 367 | "commit và approve" (đang chọn README EXP-009 trong IDE) | 2026-10-13 | XONG — EXP-009 README v1.0 APPROVED (cổng 3); EXP-010 giữ v0.1 DRAFT (chờ adapter + thử khô); commit (chưa push) |
 | 366 | "cả qwen sam 3 hay bất cứ model nào trong thử nghiệm có thể xuất ra hay dùng box point" | 2026-10-13 | XONG — quyết định 35 (box + point ở mọi model, mọi EXP, ghi nguồn, chấm cả hai); FID-007 v1.1 A9; README EXP-009 / 010 |
 | 365 | "lưu ý là phải có point box trong thử nghiệm như thật" | 2026-10-13 | XONG — FID-007 v1.1 A9 + T6: point = reference_point(mask G1) hoặc tâm box, `point_source`; V0: Auto_Label không có point ("điểm" CAL-FID-205 = điểm tin cậy) |
