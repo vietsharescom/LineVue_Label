@@ -1,0 +1,16 @@
+{
+ "exp": "LVL-EXP-006",
+ "command": [
+  "python",
+  "experiments/LVL-EXP-006_20261013_SAM3_TIER_A_ALL_MASKS/exp006.py"
+ ],
+ "git_commit": "9f0a6508a6f16e67f5fdf94597bba0070c2c1261",
+ "git_dirty": true,
+ "python": "3.11.9",
+ "platform": "Windows-10-10.0.26200-SP0",
+ "gpu": "NVIDIA GeForce RTX 2060, 6144 MiB",
+ "started_utc": "2026-10-13T04:32:17+00:00",
+ "log": "runs/LVL-EXP-006/stdout_20261013T043217Z.log",
+ "exit_code": 0,
+ "ended_utc": "2026-10-13T04:48:59+00:00"
+}

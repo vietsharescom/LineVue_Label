@@ -1,5 +1,5 @@
 # LVL-EXP-005 — Stage 1 bước 2a: 20 khung DEV, Qwen3-VL 2B + 4B hỏi đủ 7 lớp → SAM 3 → nháp; đo thao tác tự động so nhãn chuyên gia
-ID: LVL-EXP-005 | Version: v1.0 | Status: APPROVED | Date: 2026-10-13
+ID: LVL-EXP-005 | Version: v1.1 | Status: DONE | Date: 2026-10-13
 Truy vết: SRS-ST1-002 / 003 / 004 (SL2-1b *"VLM finds items"*, SL2-1c *"SAM 3 masks"*, SL2-1d *"People verify — Fix drafts in CVAT"*) · **LVL-FID-006 v1.2 §3.5 bước 2a** + §3.4 (định nghĩa thao tác) · E6 YES cả 7 lớp (Andy #336) · 2B + 4B (Andy #337 "ghi cả hai, pilot so") · **Andy #340 duyệt chạy GPU đêm nay ("A rồi B")**
 Owner: Andy Phan | Author: Claude | Chạy (PowerShell, `$env:PYTHONPATH='src'`): `python scripts/run_exp.py LVL-EXP-005 -- python experiments/LVL-EXP-005_20261013_STAGE1_DEV20_DRAFT_OPS/exp005.py` · thử khô `… exp005.py --fake` | Phần nặng: `runs/LVL-EXP-005/` + nháp `projects/hydro_sim/preds/<lớp>/sam3_exp005_<model>.jsonl` (ngoài git)
 
@@ -12,10 +12,10 @@ Owner: Andy Phan | Author: Claude | Chạy (PowerShell, `$env:PYTHONPATH='src'`)
 | Chỉ số | Số ADD / DELETE / EDIT-box / EDIT-mask / EDIT-lớp / ACCEPT theo lớp + nhóm IoU box ghép (< 0,3 · 0,3–0,7 · 0,7–0,9 · ≥ 0,9); thao tác / khung (trung vị); DELETE trên khung sạch |
 | Đầu vào | 20 khung DEV (⊂ TRAIN v3, 15 có lỗi + 5 sạch) × 7 lớp × 2 model |
 | Đầu ra | Nháp box (Qwen) + mask (SAM 3); bảng thao tác |
-| Độ chính xác | (điền sau khi chạy) |
-| Ổn chưa | (điền sau khi chạy) — EXP **ĐẠT** khi C0 đạt |
-| So với model nào | 2B vs 4B (cùng khung, cùng luật) — chỉ mô tả |
-| Cải thiện | (điền sau khi chạy) |
+| Độ chính xác | 20 gold / 20 khung: **ACCEPT 0** cả hai model. 2B: 143 nháp → **DELETE 133** · EDIT 5 (+5 đổi lớp) · ADD 10. 4B: 114 nháp → **DELETE 106** · EDIT 5 (+3 đổi lớp) · ADD 12 |
+| Ổn chưa | Kỹ thuật **ĐẠT** (C0). Nháp **chưa** giúp: sửa nháp ≈ 7 / 6 thao tác / khung (trung vị) so với ~1 thao tác / khung khi gán từ đầu (20 ADD / 20 khung) — chủ yếu là **xoá nháp thừa** |
+| So với model nào | 4B ít nháp thừa hơn 2B (106 vs 133 DELETE; khung sạch 23 vs 35); welded 4B chỉ 2 DELETE + 2 EDIT — chỉ mô tả, ~15 lỗi |
+| Cải thiện | Bước 2b (CVAT) đo **thời gian thật** — DELETE có thể nhanh hơn ADD; nhưng với tỉ lệ này ma trận FID-006 §3.4 nhiều khả năng cho "gán từ đầu" ở phần lớn lớp. Giảm nháp thừa: hỏi có / không trước, lọc box bao cả sợi cáp (RPT-007 H1) |
 
 ## 1. Mục tiêu
 Bước 2a FID-006: nháp đúng cấu hình ô 3 / 4 (prompt + thang toạ độ EXP-002, SAM 3 EXP-003), hỏi **mọi lớp** trên mỗi khung (nháp DEV cũ của EXP-002 chỉ hỏi lớp có trên khung → không dùng đo, FID-006 §3.5), rồi phân loại thao tác **tự động** so nhãn chuyên gia.
@@ -34,10 +34,29 @@ Ngưỡng 0,9 cho "đạt không cần sửa" là **định nghĩa vận hành**
 - Thử khô 2026-10-13 (`--fake`: chỉ 19 / 140 lượt đã có, SAM giả lấp đầy box — **không phải kết quả**, `results/ops_fake.json`): đường ống chạy hết, 20 gold / 20 khung đếm đúng.
 
 ## 4. Kết quả
-(điền sau khi chạy)
+Chạy 2026-10-13 00:15 → 00:32 (log `runs/LVL-EXP-005/stdout_20261013T041541Z.log`, **mã thoát 0**, `RUN_INFO.json`); kết quả `results/ops.json` (V0 đọc trực tiếp). 140 / 140 lượt mỗi model (19 dùng lại từ EXP-002, 121 chạy mới), **0 lượt hỏng**. Tốc độ trung vị 2B **2,2 s / lượt** (đỉnh 4.438 MB) · 4B **3,2 s / lượt** (đỉnh 3.621 MB); lượt đầu 2B 10,9 s là khởi động.
+
+| Lớp | 2B: DELETE · EDIT · đổi lớp · ADD | 4B: DELETE · EDIT · đổi lớp · ADD |
+|---|---|---|
+| bent strand | 20 · 0 · 0 · 0 | 18 · 0 · 0 · 0 |
+| broken strand | 20 · 0 · 0 · 0 | 16 · 0 · 0 · 0 |
+| crushed | 20 · 0 · 0 · 2 | 18 · 0 · 0 · 2 |
+| deposit | 17 · 3 · 2 · 2 | 12 · 3 · 2 · 2 |
+| long scratch | 17 · 1 · 1 · 3 | 20 · 0 · 1 · 4 |
+| spaced strand | 20 · 0 · 2 · 2 | 20 · 0 · 0 · 4 |
+| welded strand | 19 · 1 · 0 · 1 | **2 · 2 · 0 · 0** |
+| **Gộp** | **133 · 5 · 5 · 10** (ACCEPT 0) | **106 · 5 · 3 · 12** (ACCEPT 0) |
+
+- "DELETE 20" ở nhiều lớp = model trả **một box cho gần như mọi khung** khi được hỏi lớp không có mặt (khớp EXP-002: box thừa phần lớn bao cả sợi cáp). 5 khung sạch: 2B 35 · 4B 23 nháp phải xoá.
+- EDIT tách: 2B box 4 / mask 3 · 4B box 4 / mask 2; không cặp nào đạt IoU box ≥ 0,9 → ACCEPT 0.
 
 ## 5. Kết luận
-(điền sau khi chạy)
+| Kết luận | Kết quả |
+|---|---|
+| C0 hợp lệ | **ĐẠT** — 140 / 140 lượt / model, SAM 3 qua cổng licence, khung DEV ∈ TRAIN, mã thoát 0 |
+| C1 thao tác (mô tả) | Sửa nháp cần **~6–8× số thao tác** của gán từ đầu (2B 153 · 4B 126 thao tác vs 20 ADD) trên 20 khung này, gần hết là **xoá nháp thừa**; 0 nháp đạt không cần sửa. Chưa có thời gian người → chưa kết luận "nháp chậm hơn" (bước 2b) |
+
+**Đầu vào cho FID-006 bước 2b (pilot CVAT):** dùng nháp `sam3_exp005_qwen3vl_{2b,4b}.jsonl`; dự kiến ma trận §3.4 rơi vào "nhiều DELETE → gán từ đầu" cho phần lớn lớp; welded 4B là lớp duy nhất nháp gần dùng được.
 
 ## 6. Đánh giá, bài học, giới hạn
 - 20 khung DEV **đã dùng** chọn thang toạ độ (EXP-002 B4) → số mô tả, không phải đánh giá độc lập; ~15 lỗi vật lý.
@@ -46,4 +65,5 @@ Ngưỡng 0,9 cho "đạt không cần sửa" là **định nghĩa vận hành**
 ## 7. Lịch sử
 | Version | Date | Thay đổi |
 |---|---|---|
+| v1.1 | 2026-10-13 | **DONE** — chạy 00:15–00:32, mã 0; §0 / §4 / §5 điền (ACCEPT 0, DELETE 133 / 106) |
 | v1.0 | 2026-10-13 | Kế hoạch + **APPROVED** — Andy #340 "A rồi B" (chạy GPU đêm nay); thử khô `--fake` OK |

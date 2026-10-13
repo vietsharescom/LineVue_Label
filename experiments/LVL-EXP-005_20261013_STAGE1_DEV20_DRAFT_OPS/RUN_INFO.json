@@ -1,0 +1,16 @@
+{
+ "exp": "LVL-EXP-005",
+ "command": [
+  "python",
+  "experiments/LVL-EXP-005_20261013_STAGE1_DEV20_DRAFT_OPS/exp005.py"
+ ],
+ "git_commit": "789163689c87831efbac6a5c2fd784c3e66ffb1d",
+ "git_dirty": true,
+ "python": "3.11.9",
+ "platform": "Windows-10-10.0.26200-SP0",
+ "gpu": "NVIDIA GeForce RTX 2060, 6144 MiB",
+ "started_utc": "2026-10-13T04:15:41+00:00",
+ "log": "runs/LVL-EXP-005/stdout_20261013T041541Z.log",
+ "exit_code": 0,
+ "ended_utc": "2026-10-13T04:32:17+00:00"
+}
