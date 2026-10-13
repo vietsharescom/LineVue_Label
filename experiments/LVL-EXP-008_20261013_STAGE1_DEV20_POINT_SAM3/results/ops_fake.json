@@ -1,0 +1,311 @@
+{
+ "frames": 20,
+ "clean_frames": 5,
+ "models": {
+  "qwen3vl_2b": {
+   "coord_scale": "rel1000",
+   "calls": 140,
+   "missing_calls": 121,
+   "unparsed": 4,
+   "qwen_points": 17,
+   "qwen_box_answers_ignored": 0,
+   "absent_class_calls": 0,
+   "absent_class_calls_with_point": 0,
+   "gold_with_point_inside_box": 11,
+   "n_gold": 20,
+   "sam3_prompts": 17,
+   "sam3_mask_status": {
+    "valid": 17
+   },
+   "point_in_mask": {
+    "True": 17
+   },
+   "n_drafts": 17,
+   "totals": {
+    "DELETE": 17,
+    "ADD": 20
+   },
+   "operations_total": 37,
+   "operations_per_frame_median": 2.0,
+   "per_class": {
+    "bent_strand": {},
+    "broken_strand": {},
+    "crushed": {
+     "DELETE": 2,
+     "ADD": 2
+    },
+    "deposit": {
+     "DELETE": 7,
+     "ADD": 7
+    },
+    "long_scratch": {
+     "DELETE": 5,
+     "ADD": 5
+    },
+    "spaced_strand": {
+     "ADD": 4,
+     "DELETE": 1
+    },
+    "welded_strand": {
+     "DELETE": 2,
+     "ADD": 2
+    }
+   },
+   "per_frame": [
+    {
+     "frame": "C01_A02_frame_000252",
+     "clean": false,
+     "operations": 2
+    },
+    {
+     "frame": "C01_A03_frame_000011",
+     "clean": false,
+     "operations": 3
+    },
+    {
+     "frame": "C01_A03_frame_000221",
+     "clean": true,
+     "operations": 0
+    },
+    {
+     "frame": "C01_B01_frame_000147",
+     "clean": false,
+     "operations": 2
+    },
+    {
+     "frame": "C01_B01_frame_000456",
+     "clean": false,
+     "operations": 2
+    },
+    {
+     "frame": "C01_B03_frame_000223",
+     "clean": false,
+     "operations": 2
+    },
+    {
+     "frame": "C01_B03_frame_000255",
+     "clean": false,
+     "operations": 2
+    },
+    {
+     "frame": "C01_B03_frame_000350",
+     "clean": false,
+     "operations": 2
+    },
+    {
+     "frame": "C02_A01_frame_000305",
+     "clean": false,
+     "operations": 1
+    },
+    {
+     "frame": "C02_A02_frame_000120",
+     "clean": false,
+     "operations": 1
+    },
+    {
+     "frame": "C02_A02_frame_000354",
+     "clean": false,
+     "operations": 1
+    },
+    {
+     "frame": "C02_B01_frame_000421",
+     "clean": false,
+     "operations": 2
+    },
+    {
+     "frame": "C02_B02_frame_000128",
+     "clean": true,
+     "operations": 0
+    },
+    {
+     "frame": "C02_B03_frame_000810",
+     "clean": true,
+     "operations": 0
+    },
+    {
+     "frame": "C03_A01_frame_000195",
+     "clean": false,
+     "operations": 7
+    },
+    {
+     "frame": "C03_A01_frame_000606",
+     "clean": false,
+     "operations": 2
+    },
+    {
+     "frame": "C03_A03_frame_000123",
+     "clean": false,
+     "operations": 6
+    },
+    {
+     "frame": "C03_B02_frame_000144",
+     "clean": false,
+     "operations": 2
+    },
+    {
+     "frame": "C03_B02_frame_000219",
+     "clean": true,
+     "operations": 0
+    },
+    {
+     "frame": "C03_B02_frame_000366",
+     "clean": true,
+     "operations": 0
+    }
+   ]
+  },
+  "qwen3vl_4b": {
+   "coord_scale": "rel1000",
+   "calls": 140,
+   "missing_calls": 121,
+   "unparsed": 0,
+   "qwen_points": 19,
+   "qwen_box_answers_ignored": 0,
+   "absent_class_calls": 0,
+   "absent_class_calls_with_point": 0,
+   "gold_with_point_inside_box": 14,
+   "n_gold": 20,
+   "sam3_prompts": 19,
+   "sam3_mask_status": {
+    "valid": 19
+   },
+   "point_in_mask": {
+    "True": 19
+   },
+   "n_drafts": 19,
+   "totals": {
+    "DELETE": 19,
+    "ADD": 20
+   },
+   "operations_total": 39,
+   "operations_per_frame_median": 2.0,
+   "per_class": {
+    "bent_strand": {},
+    "broken_strand": {},
+    "crushed": {
+     "DELETE": 2,
+     "ADD": 2
+    },
+    "deposit": {
+     "DELETE": 6,
+     "ADD": 7
+    },
+    "long_scratch": {
+     "DELETE": 5,
+     "ADD": 5
+    },
+    "spaced_strand": {
+     "DELETE": 4,
+     "ADD": 4
+    },
+    "welded_strand": {
+     "DELETE": 2,
+     "ADD": 2
+    }
+   },
+   "per_frame": [
+    {
+     "frame": "C01_A02_frame_000252",
+     "clean": false,
+     "operations": 2
+    },
+    {
+     "frame": "C01_A03_frame_000011",
+     "clean": false,
+     "operations": 4
+    },
+    {
+     "frame": "C01_A03_frame_000221",
+     "clean": true,
+     "operations": 0
+    },
+    {
+     "frame": "C01_B01_frame_000147",
+     "clean": false,
+     "operations": 2
+    },
+    {
+     "frame": "C01_B01_frame_000456",
+     "clean": false,
+     "operations": 2
+    },
+    {
+     "frame": "C01_B03_frame_000223",
+     "clean": false,
+     "operations": 2
+    },
+    {
+     "frame": "C01_B03_frame_000255",
+     "clean": false,
+     "operations": 2
+    },
+    {
+     "frame": "C01_B03_frame_000350",
+     "clean": false,
+     "operations": 2
+    },
+    {
+     "frame": "C02_A01_frame_000305",
+     "clean": false,
+     "operations": 2
+    },
+    {
+     "frame": "C02_A02_frame_000120",
+     "clean": false,
+     "operations": 2
+    },
+    {
+     "frame": "C02_A02_frame_000354",
+     "clean": false,
+     "operations": 2
+    },
+    {
+     "frame": "C02_B01_frame_000421",
+     "clean": false,
+     "operations": 2
+    },
+    {
+     "frame": "C02_B02_frame_000128",
+     "clean": true,
+     "operations": 0
+    },
+    {
+     "frame": "C02_B03_frame_000810",
+     "clean": true,
+     "operations": 0
+    },
+    {
+     "frame": "C03_A01_frame_000195",
+     "clean": false,
+     "operations": 5
+    },
+    {
+     "frame": "C03_A01_frame_000606",
+     "clean": false,
+     "operations": 2
+    },
+    {
+     "frame": "C03_A03_frame_000123",
+     "clean": false,
+     "operations": 6
+    },
+    {
+     "frame": "C03_B02_frame_000144",
+     "clean": false,
+     "operations": 2
+    },
+    {
+     "frame": "C03_B02_frame_000219",
+     "clean": true,
+     "operations": 0
+    },
+    {
+     "frame": "C03_B02_frame_000366",
+     "clean": true,
+     "operations": 0
+    }
+   ]
+  }
+ },
+ "limit": "20 khung DEV da dung o EXP-002 / 004 B4 (chon thang toa do) — mo ta; box nhap = box suy tu mask SAM 3; luat chon mask cho diem = FID-004 §3.2 ('iou_scores' cao nhat), khong doi trong EXP nay"
+}

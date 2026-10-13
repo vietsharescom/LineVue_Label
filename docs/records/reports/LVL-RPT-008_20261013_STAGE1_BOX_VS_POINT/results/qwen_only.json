@@ -1,0 +1,210 @@
+{
+ "frames": 20,
+ "split_v3": {
+  "train": 20
+ },
+ "gold_by_class": {
+  "deposit": 7,
+  "welded_strand": 2,
+  "spaced_strand": 4,
+  "crushed": 2,
+  "long_scratch": 5
+ },
+ "n_gold": 20,
+ "clean_frames": 5,
+ "rule": "ghep 1-1 trong lop; box trung IoU >= 0,3; diem trung khi nam trong box chuyen gia (lvl.score.match)",
+ "models": {
+  "box_qwen3vl_2b": {
+   "calls": 140,
+   "unparsed": 0,
+   "tp": 5,
+   "fp": 138,
+   "fn": 15,
+   "recall": 0.25,
+   "precision": 0.03496503496503497,
+   "f1": 0.06134969325153374,
+   "correct_refusals": 0,
+   "per_class": {
+    "deposit": {
+     "tp": 3,
+     "fp": 18,
+     "fn": 4
+    },
+    "spaced_strand": {
+     "tp": 0,
+     "fp": 20,
+     "fn": 4
+    },
+    "welded_strand": {
+     "tp": 1,
+     "fp": 19,
+     "fn": 1
+    },
+    "crushed": {
+     "tp": 0,
+     "fp": 21,
+     "fn": 2
+    },
+    "long_scratch": {
+     "tp": 1,
+     "fp": 19,
+     "fn": 4
+    },
+    "bent_strand": {
+     "tp": 0,
+     "fp": 20,
+     "fn": 0
+    },
+    "broken_strand": {
+     "tp": 0,
+     "fp": 21,
+     "fn": 0
+    }
+   }
+  },
+  "box_qwen3vl_4b": {
+   "calls": 140,
+   "unparsed": 0,
+   "tp": 5,
+   "fp": 109,
+   "fn": 15,
+   "recall": 0.25,
+   "precision": 0.043859649122807015,
+   "f1": 0.07462686567164178,
+   "correct_refusals": 27,
+   "per_class": {
+    "deposit": {
+     "tp": 3,
+     "fp": 13,
+     "fn": 4
+    },
+    "spaced_strand": {
+     "tp": 0,
+     "fp": 20,
+     "fn": 4
+    },
+    "welded_strand": {
+     "tp": 2,
+     "fp": 2,
+     "fn": 0
+    },
+    "crushed": {
+     "tp": 0,
+     "fp": 19,
+     "fn": 2
+    },
+    "long_scratch": {
+     "tp": 0,
+     "fp": 20,
+     "fn": 5
+    },
+    "bent_strand": {
+     "tp": 0,
+     "fp": 19,
+     "fn": 0
+    },
+    "broken_strand": {
+     "tp": 0,
+     "fp": 16,
+     "fn": 0
+    }
+   }
+  },
+  "point_qwen3vl_2b": {
+   "calls": 140,
+   "unparsed": 32,
+   "tp": 11,
+   "fp": 99,
+   "fn": 9,
+   "recall": 0.55,
+   "precision": 0.1,
+   "f1": 0.16923076923076924,
+   "correct_refusals": 0,
+   "per_class": {
+    "deposit": {
+     "tp": 5,
+     "fp": 9,
+     "fn": 2
+    },
+    "spaced_strand": {
+     "tp": 0,
+     "fp": 2,
+     "fn": 4
+    },
+    "welded_strand": {
+     "tp": 2,
+     "fp": 17,
+     "fn": 0
+    },
+    "crushed": {
+     "tp": 1,
+     "fp": 17,
+     "fn": 1
+    },
+    "long_scratch": {
+     "tp": 3,
+     "fp": 15,
+     "fn": 2
+    },
+    "bent_strand": {
+     "tp": 0,
+     "fp": 19,
+     "fn": 0
+    },
+    "broken_strand": {
+     "tp": 0,
+     "fp": 20,
+     "fn": 0
+    }
+   }
+  },
+  "point_qwen3vl_4b": {
+   "calls": 140,
+   "unparsed": 0,
+   "tp": 14,
+   "fp": 154,
+   "fn": 6,
+   "recall": 0.7,
+   "precision": 0.08333333333333333,
+   "f1": 0.14893617021276595,
+   "correct_refusals": 46,
+   "per_class": {
+    "deposit": {
+     "tp": 6,
+     "fp": 10,
+     "fn": 1
+    },
+    "spaced_strand": {
+     "tp": 2,
+     "fp": 92,
+     "fn": 2
+    },
+    "welded_strand": {
+     "tp": 2,
+     "fp": 1,
+     "fn": 0
+    },
+    "crushed": {
+     "tp": 0,
+     "fp": 17,
+     "fn": 2
+    },
+    "long_scratch": {
+     "tp": 4,
+     "fp": 16,
+     "fn": 1
+    },
+    "bent_strand": {
+     "tp": 0,
+     "fp": 8,
+     "fn": 0
+    },
+    "broken_strand": {
+     "tp": 0,
+     "fp": 10,
+     "fn": 0
+    }
+   }
+  }
+ }
+}

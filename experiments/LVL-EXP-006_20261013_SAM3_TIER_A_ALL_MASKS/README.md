@@ -12,7 +12,7 @@ Owner: Andy Phan | Author: Claude | Chạy (PowerShell, `$env:PYTHONPATH='src'`)
 | Chỉ số | Như EXP-003 C1: IoU mask TB + KTC 95 % (bootstrap cụm theo lỗi vật lý), IoU OBB, hiệu ghép cặp SAM 3 − lấp đầy box · box bao sát − box · 1 điểm − box |
 | Đầu vào | 644 mask / 454 khung TRAIN v3 · 3 điều kiện gợi ý từ nhãn chuyên gia |
 | Đầu ra | Mask → OBB |
-| Độ chính xác | Như EXP-003 (lệch ≤ 0,04 mỗi lớp): IoU TB box chuyên gia welded 0,70 · broken 0,62 · deposit 0,60 · crushed 0,48 · long scratch 0,36 · bent 0,36 · spaced 0,29 |
+| Độ chính xác | Như EXP-003 (lệch tối đa 0,05 — 1 điểm, deposit): IoU TB box chuyên gia welded 0,70 · broken 0,62 · deposit 0,60 · crushed 0,48 · long scratch 0,36 · bent 0,36 · spaced 0,29 |
 | Ổn chưa | **ĐẠT** (C0: 644 × 3 dòng, 0 invalid, mã 0). Kết luận EXP-003 **giữ nguyên**, trừ spaced: SAM 3 − lấp đầy nay +0,04 [−0,06; 0,14] (KTC chứa 0) |
 | So với model nào | So với chính EXP-003 tầng (a) (mẫu ≤ 60 / lớp) |
 | Cải thiện | Không cần chạy thêm mẫu TRAIN — số lỗi độc lập là giới hạn, không phải số khung. Lỗi dài / mảnh: hướng CONS-022 / FID-007 |
@@ -30,6 +30,10 @@ Xác nhận kết luận C1 của EXP-003 trên đủ mask. **Biết trước (t
 `exp003.select_reference(cap = 10⁶)` (mọi mask TRAIN, xếp vòng theo lỗi vật lý, seed 0) → `sam3_run.run` → chấm như `exp003.tier_a`. Thử khô 2026-10-13 (`--fake`, SAM giả — **không phải kết quả**, `results/tier_a_fake.json`): 644 mask, 7 lớp, chạy hết.
 
 ## 4. Kết quả
+**Báo cáo Word:** [report_v1.1.docx](report_v1.1.docx) — 2 trang, tóm tắt 8 câu ([fig_exp006.py](fig_exp006.py), Word [make_report.py](make_report.py), số đọc từ `results/`).
+
+![IoU mask theo lớp: EXP-003 (379 mask) vs EXP-006 (644 mask)](figs/fig1_compare.png)
+
 Chạy 2026-10-13 00:32 → 00:48 (log `runs/LVL-EXP-006/stdout_20261013T043217Z.log`, **mã thoát 0**); `results/tier_a_all.json` (V0). 644 mask, **0 invalid** ở cả 3 điều kiện. IoU mask TB [KTC 95 %] (trong ngoặc: EXP-003, 379 mask):
 
 | Lớp (mask · lỗi) | box chuyên gia | box bao sát (oracle) | 1 điểm (oracle) | SAM 3 − lấp đầy box | 1 điểm − box |

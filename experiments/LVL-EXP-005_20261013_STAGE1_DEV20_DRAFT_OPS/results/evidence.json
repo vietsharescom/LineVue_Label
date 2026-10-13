@@ -1,0 +1,97 @@
+{
+ "n_objects_with_gold_mask": 8,
+ "qwen_model": "qwen3vl_2b",
+ "qwen_points_available": true,
+ "mean_mask_iou_qwen_box": 0.31052355760459627,
+ "mean_mask_iou_expert_box": 0.4825145765968034,
+ "mean_mask_iou_qwen_point": 0.08690750085237824,
+ "mean_mask_iou_expert_point": 0.07867058986570506,
+ "per_object": [
+  {
+   "frame": "C01_B01_frame_000147",
+   "cls": "crushed",
+   "q_box_iou": 0.16731597543265456,
+   "q_mask_iou": 0.03760779041935801,
+   "e_mask_iou": 0.765525028227324,
+   "qp_in_box": true,
+   "qp_mask_iou": 0.3625910310463779,
+   "p_mask_iou": 0.3284950343773873
+  },
+  {
+   "frame": "C01_B01_frame_000456",
+   "cls": "long_scratch",
+   "q_box_iou": 0.019889272178872465,
+   "q_mask_iou": 0.10034489874126698,
+   "e_mask_iou": 0.07891389164480532,
+   "qp_in_box": true,
+   "qp_mask_iou": 0.059965554753067724,
+   "p_mask_iou": 0.05993859249997313
+  },
+  {
+   "frame": "C02_A01_frame_000305",
+   "cls": "spaced_strand",
+   "q_box_iou": 0.07804352971042976,
+   "q_mask_iou": 0.028540000385960173,
+   "e_mask_iou": 0.3444563407090174,
+   "qp_in_box": false,
+   "qp_mask_iou": 0.0,
+   "p_mask_iou": 0.02863633561975539
+  },
+  {
+   "frame": "C02_B01_frame_000421",
+   "cls": "long_scratch",
+   "q_box_iou": 0.9689490536316381,
+   "q_mask_iou": 0.6792918084529269,
+   "e_mask_iou": 0.6838655627833629,
+   "qp_in_box": true,
+   "qp_mask_iou": 0.0446415225947885,
+   "p_mask_iou": 0.04120372676996662
+  },
+  {
+   "frame": "C03_A01_frame_000195",
+   "cls": "deposit",
+   "q_box_iou": 0.8938442661615503,
+   "q_mask_iou": 0.7070663594703395,
+   "e_mask_iou": 0.7287878404693862,
+   "qp_in_box": true,
+   "qp_mask_iou": 0.07132736036063965,
+   "p_mask_iou": 0.07137252468924038
+  },
+  {
+   "frame": "C03_A01_frame_000195",
+   "cls": "deposit",
+   "q_box_iou": 0.8919039320438258,
+   "q_mask_iou": 0.8461785927662117,
+   "e_mask_iou": 0.8474693145772997,
+   "qp_in_box": true,
+   "qp_mask_iou": 0.07867031373127104,
+   "p_mask_iou": 0.07870612290230193
+  },
+  {
+   "frame": "C03_A01_frame_000195",
+   "cls": "crushed",
+   "q_box_iou": 0.0,
+   "q_mask_iou": 0.0,
+   "e_mask_iou": 0.21360759493670886,
+   "qp_in_box": false,
+   "qp_mask_iou": 0.0,
+   "p_mask_iou": 0.0009011095589991532
+  },
+  {
+   "frame": "C03_A01_frame_000606",
+   "cls": "deposit",
+   "q_box_iou": 0.2110377558251687,
+   "q_mask_iou": 0.08515901060070671,
+   "e_mask_iou": 0.1974910394265233,
+   "qp_in_box": true,
+   "qp_mask_iou": 0.07806422433288104,
+   "p_mask_iou": 0.020111272508016555
+  }
+ ],
+ "examples": [
+  "bent_strand C01_A02_frame_000252",
+  "spaced_strand C02_A01_frame_000305",
+  "crushed C01_B01_frame_000147",
+  "deposit C03_A01_frame_000195"
+ ]
+}

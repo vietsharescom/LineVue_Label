@@ -1,5 +1,5 @@
-# LVL-EXP-005 — Stage 1 bước 2a: 20 khung DEV, Qwen3-VL 2B + 4B hỏi đủ 7 lớp → SAM 3 → nháp; đo thao tác tự động so nhãn chuyên gia
-ID: LVL-EXP-005 | Version: v1.1 | Status: DONE | Date: 2026-10-13
+# LVL-EXP-005 — Stage 1 bước 2a: 20 khung DEV, Qwen3-VL 2B + 4B trả BOX cho đủ 7 lớp → SAM 3 nhận BOX → nháp; đo thao tác tự động so nhãn chuyên gia (bản ĐIỂM: EXP-008)
+ID: LVL-EXP-005 | Version: v1.3 | Status: DONE | Date: 2026-10-13
 Truy vết: SRS-ST1-002 / 003 / 004 (SL2-1b *"VLM finds items"*, SL2-1c *"SAM 3 masks"*, SL2-1d *"People verify — Fix drafts in CVAT"*) · **LVL-FID-006 v1.2 §3.5 bước 2a** + §3.4 (định nghĩa thao tác) · E6 YES cả 7 lớp (Andy #336) · 2B + 4B (Andy #337 "ghi cả hai, pilot so") · **Andy #340 duyệt chạy GPU đêm nay ("A rồi B")**
 Owner: Andy Phan | Author: Claude | Chạy (PowerShell, `$env:PYTHONPATH='src'`): `python scripts/run_exp.py LVL-EXP-005 -- python experiments/LVL-EXP-005_20261013_STAGE1_DEV20_DRAFT_OPS/exp005.py` · thử khô `… exp005.py --fake` | Phần nặng: `runs/LVL-EXP-005/` + nháp `projects/hydro_sim/preds/<lớp>/sam3_exp005_<model>.jsonl` (ngoài git)
 
@@ -34,6 +34,18 @@ Ngưỡng 0,9 cho "đạt không cần sửa" là **định nghĩa vận hành**
 - Thử khô 2026-10-13 (`--fake`: chỉ 19 / 140 lượt đã có, SAM giả lấp đầy box — **không phải kết quả**, `results/ops_fake.json`): đường ống chạy hết, 20 gold / 20 khung đếm đúng.
 
 ## 4. Kết quả
+**Báo cáo Word:** [report_v1.3.docx](report_v1.3.docx) (v1.1 / v1.2 giữ để đối chiếu) — §3 "Box và điểm" (EXP-008), §4 "Qwen hay SAM 3?" 4 kiểu gợi ý, tóm tắt 8 câu ([fig_exp005.py](fig_exp005.py), Word [make_report.py](make_report.py), số đọc từ `results/`). Tính từ dữ liệu: nháp tạo thêm việc (thao tác > số vật của lớp) ở **7 / 7 lớp** với cả 2B và 4B.
+
+![Số thao tác người phải làm theo lớp, 2B và 4B](figs/fig1_ops.png)
+![Ví dụ khung DEV: nháp mọi lớp (cam) vs nhãn chuyên gia (xanh lá)](figs/fig2_example.png)
+
+**Vì sao nháp hỏng — Qwen hay SAM 3?** (Andy #344; [fig_evidence.py](fig_evidence.py), `results/evidence.json`, V0) Cùng 8 lỗi có mask chuyên gia, cùng SAM 3, chỉ đổi box gợi ý (box Qwen EXP-005 vs box chuyên gia EXP-006): box Qwen trúng (IoU ≥ 0,89, 3 lỗi) → mask **bằng** box chuyên gia (0,68 / 0,68 · 0,71 / 0,73 · 0,85 / 0,85); box Qwen trượt (≤ 0,21, 5 lỗi) → mask 0,00–0,10 vs tới 0,77 với box chuyên gia. Lớp vắng: Qwen vẫn trả box bao cả cáp, SAM 3 tô cả cáp. **Ngoại lệ:** long scratch #456 kém cả hai cách (0,10 / 0,08) — SAM 3 cũng yếu với vết dài.
+
+**Thêm ĐIỂM (Andy #345 / #346, EXP-008):** điểm Qwen nằm trong box chuyên gia ở 6 / 8 lỗi (trỏ đúng chỗ) nhưng mask SAM 3 TB 0,09 ≈ 1 điểm chuyên gia 0,08 → nhánh **điểm** hỏng ở **SAM 3** (luật chọn mask lấy cả sợi cáp), nhánh **box** hỏng ở **Qwen**. Bảng box vs điểm: báo cáo v1.3 §3.
+
+![Hàng 1 lớp vắng; hàng 2–4 cùng lỗi: box Qwen vs box chuyên gia vs đáp án](figs/fig4_examples.png)
+![Cùng 8 lỗi, cùng SAM 3: mask IoU khi box Qwen vs box chuyên gia](figs/fig3_same_object.png)
+
 Chạy 2026-10-13 00:15 → 00:32 (log `runs/LVL-EXP-005/stdout_20261013T041541Z.log`, **mã thoát 0**, `RUN_INFO.json`); kết quả `results/ops.json` (V0 đọc trực tiếp). 140 / 140 lượt mỗi model (19 dùng lại từ EXP-002, 121 chạy mới), **0 lượt hỏng**. Tốc độ trung vị 2B **2,2 s / lượt** (đỉnh 4.438 MB) · 4B **3,2 s / lượt** (đỉnh 3.621 MB); lượt đầu 2B 10,9 s là khởi động.
 
 | Lớp | 2B: DELETE · EDIT · đổi lớp · ADD | 4B: DELETE · EDIT · đổi lớp · ADD |
@@ -56,7 +68,7 @@ Chạy 2026-10-13 00:15 → 00:32 (log `runs/LVL-EXP-005/stdout_20261013T041541Z
 | C0 hợp lệ | **ĐẠT** — 140 / 140 lượt / model, SAM 3 qua cổng licence, khung DEV ∈ TRAIN, mã thoát 0 |
 | C1 thao tác (mô tả) | Sửa nháp cần **~6–8× số thao tác** của gán từ đầu (2B 153 · 4B 126 thao tác vs 20 ADD) trên 20 khung này, gần hết là **xoá nháp thừa**; 0 nháp đạt không cần sửa. Chưa có thời gian người → chưa kết luận "nháp chậm hơn" (bước 2b) |
 
-**Đầu vào cho FID-006 bước 2b (pilot CVAT):** dùng nháp `sam3_exp005_qwen3vl_{2b,4b}.jsonl`; dự kiến ma trận §3.4 rơi vào "nhiều DELETE → gán từ đầu" cho phần lớn lớp; welded 4B là lớp duy nhất nháp gần dùng được.
+**Đầu vào cho FID-006 bước 2b (pilot CVAT):** dùng nháp `sam3_exp005_qwen3vl_{2b,4b}.jsonl`; dự kiến ma trận §3.4 rơi vào "nhiều DELETE → gán từ đầu" cho phần lớn lớp; welded 4B gần dùng được nhất (2 xoá + 2 sửa cho 2 vật) nhưng vẫn nhiều thao tác hơn gán từ đầu.
 
 ## 6. Đánh giá, bài học, giới hạn
 - 20 khung DEV **đã dùng** chọn thang toạ độ (EXP-002 B4) → số mô tả, không phải đánh giá độc lập; ~15 lỗi vật lý.
@@ -65,5 +77,8 @@ Chạy 2026-10-13 00:15 → 00:32 (log `runs/LVL-EXP-005/stdout_20261013T041541Z
 ## 7. Lịch sử
 | Version | Date | Thay đổi |
 |---|---|---|
+| v1.3 (sửa tiêu đề) | 2026-10-13 | Andy #348: tiêu đề ghi rõ **box** Qwen → SAM 3 (V0: 143 / 114 gợi ý `prompt_type = box`, 0 điểm); điểm Qwen → SAM 3 = EXP-008 |
+| v1.3 | 2026-10-13 | Andy #346 "point trình bày ở đâu": báo cáo v1.3 §3 bảng box vs điểm (EXP-008) + hình 3 / 4 thêm điểm Qwen và điểm chuyên gia; sửa kết luận: box → Qwen, điểm → SAM 3 |
+| v1.2 | 2026-10-13 | Andy #344: phép thử "Qwen hay SAM 3" — cùng 8 lỗi, cùng SAM 3, đổi box gợi ý (hình 3, 4, `evidence.json`); báo cáo Word v1.2 §3. Kết luận: lỗi chính là bước tìm vật; long scratch SAM 3 cũng yếu |
 | v1.1 | 2026-10-13 | **DONE** — chạy 00:15–00:32, mã 0; §0 / §4 / §5 điền (ACCEPT 0, DELETE 133 / 106) |
 | v1.0 | 2026-10-13 | Kế hoạch + **APPROVED** — Andy #340 "A rồi B" (chạy GPU đêm nay); thử khô `--fake` OK |

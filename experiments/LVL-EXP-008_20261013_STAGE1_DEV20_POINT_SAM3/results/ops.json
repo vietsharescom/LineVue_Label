@@ -1,0 +1,355 @@
+{
+ "frames": 20,
+ "clean_frames": 5,
+ "models": {
+  "qwen3vl_2b": {
+   "coord_scale": "rel1000",
+   "calls": 140,
+   "missing_calls": 0,
+   "unparsed": 32,
+   "qwen_points": 110,
+   "qwen_box_answers_ignored": 0,
+   "absent_class_calls": 93,
+   "absent_class_calls_with_point": 93,
+   "gold_with_point_inside_box": 11,
+   "n_gold": 20,
+   "sam3_prompts": 110,
+   "sam3_mask_status": {
+    "valid": 110
+   },
+   "point_in_mask": {
+    "True": 109,
+    "False": 1
+   },
+   "sam3_rejected_by_gate": {},
+   "n_drafts": 110,
+   "totals": {
+    "DELETE": 104,
+    "ADD": 14,
+    "EDIT_box": 3,
+    "EDIT_any": 3,
+    "EDIT_class": 3,
+    "EDIT_mask": 1
+   },
+   "operations_total": 124,
+   "operations_per_frame_median": 6.0,
+   "per_class": {
+    "bent_strand": {
+     "DELETE": 18
+    },
+    "broken_strand": {
+     "DELETE": 20
+    },
+    "crushed": {
+     "DELETE": 18,
+     "ADD": 2
+    },
+    "deposit": {
+     "EDIT_box": 1,
+     "EDIT_mask": 0,
+     "EDIT_any": 1,
+     "DELETE": 13,
+     "ADD": 4,
+     "EDIT_class": 2
+    },
+    "long_scratch": {
+     "DELETE": 17,
+     "EDIT_box": 1,
+     "EDIT_mask": 1,
+     "EDIT_any": 1,
+     "ADD": 4
+    },
+    "spaced_strand": {
+     "ADD": 3,
+     "DELETE": 2,
+     "EDIT_class": 1
+    },
+    "welded_strand": {
+     "DELETE": 16,
+     "EDIT_box": 1,
+     "EDIT_mask": 0,
+     "EDIT_any": 1,
+     "ADD": 1
+    }
+   },
+   "per_frame": [
+    {
+     "frame": "C01_A02_frame_000252",
+     "clean": false,
+     "operations": 6
+    },
+    {
+     "frame": "C01_A03_frame_000011",
+     "clean": false,
+     "operations": 7
+    },
+    {
+     "frame": "C01_A03_frame_000221",
+     "clean": true,
+     "operations": 4
+    },
+    {
+     "frame": "C01_B01_frame_000147",
+     "clean": false,
+     "operations": 6
+    },
+    {
+     "frame": "C01_B01_frame_000456",
+     "clean": false,
+     "operations": 6
+    },
+    {
+     "frame": "C01_B03_frame_000223",
+     "clean": false,
+     "operations": 6
+    },
+    {
+     "frame": "C01_B03_frame_000255",
+     "clean": false,
+     "operations": 5
+    },
+    {
+     "frame": "C01_B03_frame_000350",
+     "clean": false,
+     "operations": 7
+    },
+    {
+     "frame": "C02_A01_frame_000305",
+     "clean": false,
+     "operations": 6
+    },
+    {
+     "frame": "C02_A02_frame_000120",
+     "clean": false,
+     "operations": 7
+    },
+    {
+     "frame": "C02_A02_frame_000354",
+     "clean": false,
+     "operations": 5
+    },
+    {
+     "frame": "C02_B01_frame_000421",
+     "clean": false,
+     "operations": 6
+    },
+    {
+     "frame": "C02_B02_frame_000128",
+     "clean": true,
+     "operations": 5
+    },
+    {
+     "frame": "C02_B03_frame_000810",
+     "clean": true,
+     "operations": 6
+    },
+    {
+     "frame": "C03_A01_frame_000195",
+     "clean": false,
+     "operations": 10
+    },
+    {
+     "frame": "C03_A01_frame_000606",
+     "clean": false,
+     "operations": 7
+    },
+    {
+     "frame": "C03_A03_frame_000123",
+     "clean": false,
+     "operations": 9
+    },
+    {
+     "frame": "C03_B02_frame_000144",
+     "clean": false,
+     "operations": 5
+    },
+    {
+     "frame": "C03_B02_frame_000219",
+     "clean": true,
+     "operations": 6
+    },
+    {
+     "frame": "C03_B02_frame_000366",
+     "clean": true,
+     "operations": 5
+    }
+   ]
+  },
+  "qwen3vl_4b": {
+   "coord_scale": "rel1000",
+   "calls": 140,
+   "missing_calls": 0,
+   "unparsed": 0,
+   "qwen_points": 168,
+   "qwen_box_answers_ignored": 0,
+   "absent_class_calls": 121,
+   "absent_class_calls_with_point": 75,
+   "gold_with_point_inside_box": 14,
+   "n_gold": 20,
+   "sam3_prompts": 168,
+   "sam3_mask_status": {
+    "valid": 164,
+    "invalid": 4
+   },
+   "point_in_mask": {
+    "True": 159,
+    "False": 5,
+    "None": 4
+   },
+   "sam3_rejected_by_gate": {
+    "bad_point": 4
+   },
+   "n_drafts": 164,
+   "totals": {
+    "DELETE": 157,
+    "ADD": 13,
+    "EDIT_box": 6,
+    "EDIT_mask": 2,
+    "EDIT_any": 6,
+    "EDIT_class": 1
+   },
+   "operations_total": 177,
+   "operations_per_frame_median": 6.0,
+   "per_class": {
+    "bent_strand": {
+     "DELETE": 8
+    },
+    "broken_strand": {
+     "DELETE": 10
+    },
+    "crushed": {
+     "DELETE": 16,
+     "ADD": 2
+    },
+    "deposit": {
+     "EDIT_box": 3,
+     "EDIT_mask": 1,
+     "EDIT_any": 3,
+     "DELETE": 13,
+     "ADD": 4
+    },
+    "long_scratch": {
+     "DELETE": 19,
+     "EDIT_box": 1,
+     "EDIT_mask": 1,
+     "EDIT_any": 1,
+     "ADD": 4
+    },
+    "spaced_strand": {
+     "DELETE": 90,
+     "ADD": 3,
+     "EDIT_class": 1
+    },
+    "welded_strand": {
+     "EDIT_box": 2,
+     "EDIT_mask": 0,
+     "EDIT_any": 2,
+     "DELETE": 1
+    }
+   },
+   "per_frame": [
+    {
+     "frame": "C01_A02_frame_000252",
+     "clean": false,
+     "operations": 6
+    },
+    {
+     "frame": "C01_A03_frame_000011",
+     "clean": false,
+     "operations": 8
+    },
+    {
+     "frame": "C01_A03_frame_000221",
+     "clean": true,
+     "operations": 4
+    },
+    {
+     "frame": "C01_B01_frame_000147",
+     "clean": false,
+     "operations": 21
+    },
+    {
+     "frame": "C01_B01_frame_000456",
+     "clean": false,
+     "operations": 6
+    },
+    {
+     "frame": "C01_B03_frame_000223",
+     "clean": false,
+     "operations": 5
+    },
+    {
+     "frame": "C01_B03_frame_000255",
+     "clean": false,
+     "operations": 23
+    },
+    {
+     "frame": "C01_B03_frame_000350",
+     "clean": false,
+     "operations": 5
+    },
+    {
+     "frame": "C02_A01_frame_000305",
+     "clean": false,
+     "operations": 4
+    },
+    {
+     "frame": "C02_A02_frame_000120",
+     "clean": false,
+     "operations": 4
+    },
+    {
+     "frame": "C02_A02_frame_000354",
+     "clean": false,
+     "operations": 24
+    },
+    {
+     "frame": "C02_B01_frame_000421",
+     "clean": false,
+     "operations": 6
+    },
+    {
+     "frame": "C02_B02_frame_000128",
+     "clean": true,
+     "operations": 20
+    },
+    {
+     "frame": "C02_B03_frame_000810",
+     "clean": true,
+     "operations": 3
+    },
+    {
+     "frame": "C03_A01_frame_000195",
+     "clean": false,
+     "operations": 9
+    },
+    {
+     "frame": "C03_A01_frame_000606",
+     "clean": false,
+     "operations": 6
+    },
+    {
+     "frame": "C03_A03_frame_000123",
+     "clean": false,
+     "operations": 8
+    },
+    {
+     "frame": "C03_B02_frame_000144",
+     "clean": false,
+     "operations": 6
+    },
+    {
+     "frame": "C03_B02_frame_000219",
+     "clean": true,
+     "operations": 5
+    },
+    {
+     "frame": "C03_B02_frame_000366",
+     "clean": true,
+     "operations": 4
+    }
+   ]
+  }
+ },
+ "limit": "20 khung DEV da dung o EXP-002 / 004 B4 (chon thang toa do) — mo ta; box nhap = box suy tu mask SAM 3; luat chon mask cho diem = FID-004 §3.2 ('iou_scores' cao nhat), khong doi trong EXP nay"
+}

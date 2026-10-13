@@ -1,5 +1,5 @@
 # LVL-EXP-004 — Qwen3-VL 2B / 4B trả ĐIỂM (point) theo lớp trên hydro_sim gold v1 — so với box (EXP-002)
-ID: LVL-EXP-004 | Version: v1.0 | Status: APPROVED | Date: 2026-10-12
+ID: LVL-EXP-004 | Version: v1.1 | Status: DONE | Date: 2026-10-12
 Truy vết: SRS-CS-005 (SL1-3 *"VLM finds items — Boxes or points"*) · SRS-P1-002…004 (SL3-2) · LVL-FID-001 v2.0 §3.4 (điểm = box w = h = 0, trúng = điểm nằm trong box gold cùng lớp) · **Andy #268 "box và point là hai yêu cầu trong scope … tôi xác nhận là có, vậy thử ngay"** (quyết định của Andy, không chờ OPN-09) · cùng dữ liệu / model / cách chấm với [LVL-EXP-002](../LVL-EXP-002_20261011_QWEN_ZEROSHOT_HYDRO_VAL_V03/README.md)
 Owner: Andy Phan | Author: Claude | Chạy (PowerShell, `$env:PYTHONPATH='src'`): **B4 chạy thử** `python scripts/run_exp.py LVL-EXP-004 -- python -m lvl.bench coordcheck --model <qwen3vl_2b|qwen3vl_4b> --config experiments/LVL-EXP-004_20261012_QWEN_POINT_HYDRO_GOLD/config.yaml` → **chính thức** `… -m lvl.bench all --config …` (sau commit, CA-007) | Phần nặng: `runs/LVL-EXP-004/` (ngoài git)
 
@@ -52,12 +52,21 @@ Dòng `Chạy` ở đầu. `run_exp.py` ghi RUN_INFO + log riêng từng lượt
 **Báo cáo Word (Andy #317):** [report_v1.0.docx](report_v1.0.docx) — 6 trang, theo 3 câu hỏi mục đích, 4 hình ([make_report.py](make_report.py)).
 
 ## 5. Kết luận
-(chưa chạy)
+| Tiêu chí | Kết quả (V0, `results/metrics_*.json`) |
+|---|---|
+| C0 hợp lệ | **ĐẠT** — 2.023 / 2.023 lượt mỗi model, gold qua `read_for_scoring`; T3: 4B đạt, 2B ngoại lệ thang 0–1000 theo Andy #269 "chạy a" |
+| C1 theo lớp | chỉ mô tả (1–5 nhóm đơn vị / lớp) — bảng theo lớp trong báo cáo Word |
+| C2 điểm vs box | Recall điểm **61,5 / 69,4 %** (2B / 4B) > box 42,7 / 36,2 %; F1 điểm 26,0 / 21,4 < box 33,3 / 30,5 (điểm thừa nhiều); luật điểm dễ hơn box |
+| C4 chạy tại chỗ | **4B ĐẠT** (0,8 % không đọc được · 2,6 s / lượt · 3.576 MB). **2B KHÔNG ĐẠT** ngưỡng không đọc được ≤ 5 %: **18,2 %** (368 / 2.023 lượt — lặp chuỗi điểm), 1,9 s / lượt · 4.436 MB |
+
+**EXP ĐẠT** (C0). Điểm tìm được nhiều lỗi hơn box nhưng thừa nhiều và 2B hỏng nhiều → dùng ở EXP-008 (điểm → SAM 3) và RPT-008.
 
 ## 6. Đánh giá, bài học
-(chưa chạy)
+- Sổ sách: kết quả + báo cáo Word xong 2026-10-12 nhưng README chưa chuyển DONE tới 2026-10-13 (Andy #352) — sót của Claude.
+- Điểm Qwen → SAM 3 đo ở EXP-008 (20 khung DEV): điểm đúng chỗ nhưng SAM 3 cho mask cả sợi cáp — xem LVL-RPT-008.
 
 ## 7. Lịch sử
 | Version | Date | Thay đổi |
 |---|---|---|
+| v1.1 | 2026-10-13 | **DONE** — §5 / §6 điền (Andy #352: sổ sách); C4 2B không đạt (18,2 % không đọc được) |
 | v1.0 | 2026-10-12 | **APPROVED** theo Andy #268 ("thử ngay"): kế hoạch + tiêu chí như trên; chạy thử DEV trước, chính thức sau commit |
