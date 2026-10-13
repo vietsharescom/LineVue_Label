@@ -180,6 +180,32 @@ _cats = {c["name"]: c["id"] for c in J(HERE.parents[1] / "data" / "raw" / "cable
 table(doc, ["Original Hydro (id · name)", "hydro_sim class_id", "type", "prompt (question to the VLM)", "anchors"],
       [[f"{_cats[c['name']]} · {c['name']}", c["class_id"], c["type"], f"“{c['prompts'][0]}”", "[] empty (OPN-09)"]
        for c in sorted(_pj["classes"], key=lambda c: _cats[c["name"]])], [3.4, 3.2, 1.4, 5.6, 2.9])
+# Andy #326: field-by-field comparison of the class declaration — values read from the two files at build time
+_h = J(HERE.parents[1] / "data" / "raw" / "cableinspect_ad" / "cable_1.json")
+_hcat, _hann = _h["categories"][0], _h["annotations"][0]
+_lcl = _pj["classes"][0]
+para(doc, "**Class declaration — field by field** (extracted from the two files; example row = first class). "
+          f"Original Hydro: cable_N.json → categories (same list in cable_1/2/3 and the _seg mask files). "
+          f"hydro_sim: configs/projects/hydro_sim.project.yaml → classes, checked by validate_project (src/lvl/project.py).")
+table(doc, ["Field", "Original Hydro — categories", "hydro_sim — classes", "Note"], [
+    ["Fields declared", " · ".join(_hcat.keys()), " · ".join(_lcl.keys()), "Hydro: name list only; hydro_sim: LVL project template"],
+    ["Class key", f"id (integer) — e.g. {_hcat['id']}", f"class_id (text [a-z0-9_-]) — e.g. {_lcl['class_id']}",
+     "The integer id is **not** used to link the two"],
+    ["Name", f"name — “{_hcat['name']}”", f"name — “{_lcl['name']}”", "**Link key**: identical text in both files"],
+    ["Version of the definition", "none", f"definition_version — {_lcl['definition_version']}",
+     "Changing type / prompts / anchors without raising it → error (project.py)"],
+    ["Type (geometry)", "none (each label has bbox + rotation; masks in _seg files)", f"type — {_lcl['type']}",
+     "Allowed {box, point}; change to [box, point] planned after the GPU run (#298)"],
+    ["Prompt to the VLM", "none", f"prompts — [“{_lcl['prompts'][0]}”]", "Phase 1 uses prompts[0] only"],
+    ["Example images", "none", f"anchors — {_lcl['anchors'] or '[] empty'}", "Not yet provided (OPN-09)"],
+    ["Description / severity", f"none in categories; each label carries attributes {sorted(_hann['attributes'])}",
+     "description optional (not set); gradation not used", "LVL does not use Hydro gradation"],
+    ["Independence unit", "attributes.anomaly_id on each label", f"independence_unit: {_pj['independence_unit']} (cable + anomaly_id)",
+     "Used to split by physical defect"],
+], [3.0, 4.6, 4.6, 4.3])
+para(doc, "**How labels are linked (src/lvl/hydro_sim.py):** line 54 builds name → class_id from hydro_sim.project.yaml; "
+          "lines 29–37 read each Hydro label's category_id → name → class_id. Labels are **copied, not transformed**; "
+          "a Hydro name missing from the declaration stops the run (KeyError).")
 
 # ============================================================================= 2 models
 doc.add_heading("2. Two Qwen models tested", 1)

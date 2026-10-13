@@ -1,73 +1,83 @@
-Phản biện chuyên sâu LVL-FID-006 (Stage 1) theo LVL-CONS-021
-Tôi đã đọc kỹ toàn bộ ngữ cảnh §1 (A–D) và số liệu thật ở mục B. Dưới đây trả lời đúng khuôn, tập trung vào thực tế F1 nháp ~30–33 % và đặc thù một người dùng + dữ liệu video.
+Đánh giá cuối cùng LVL-FID-007 v0.4 — Sẵn sàng cho cổng duyệt thiết kế (1)
+Đây là bản đã trưởng thành rõ rệt so với v0.1. Các góp ý quan trọng từ Pilot, Grok và GPT đã được hấp thụ một cách có chọn lọc và nhất quán. Dưới đây là đánh giá tổng thể sát yêu cầu slide + số liệu thực tế (EXP-002/003/004 + bảng E6).
+1. Điểm mạnh cốt lõi (đã xử lý đúng)
 
-Q1 — Đo công sửa tự động (xoá / vẽ thêm / chỉnh, IoU 0,3 / 0,9)
-Quan điểm: Thước đo đếm xoá / vẽ thêm / chỉnh là hợp lý và thực dụng, nhưng ngưỡng 0,9 cho “không cần chỉnh” hơi chặt.
-Lý do: Trong tài liệu annotation cost, thời gian sửa tỷ lệ thuận với số thao tác (xoá, di chuyển, vẽ lại). IoU 0,3 là ngưỡng detection phổ biến để coi là “cùng vật”. IoU 0,9 tương đương yêu cầu gần như hoàn hảo; nhiều nghiên cứu dùng 0,7–0,8 làm ngưỡng “chấp nhận được không sửa”. Nên báo cả hai ngưỡng (0,7 và 0,9) và đo thêm IoU mask trung bình của các cặp được giữ.
-Nguồn: Các nghiên cứu về model-assisted labeling cho thấy pre-label chỉ giảm thời gian rõ khi precision đủ cao; với precision thấp, số thao tác xoá + vẽ lại có thể cao hơn gán từ đầu.
-Độ tin cậy: Cao.
+Vai trò Stage 2 được định vị lại chính xác: Khi phần lớn lớp đi NO ở ô 5, Stage 2 trở thành nguồn nháp chính. FID đã thừa nhận điều này ngay từ đầu và đặt box là cổng chính, mask là đầu ra phụ — đúng với bằng chứng EXP-003 (SAM 3 không cứu được lỗi dài ngay cả với box oracle).
+Luật giữ ô 16 đã chín:
+Hiệu ghép cặp Δ + KTC bootstrap theo đơn vị.
+Phân biệt rõ KEPT / REJECTED / INCONCLUSIVE / NO_VALID_BASELINE.
+Lớp < 5 nhóm đơn vị không phủ quyết.
+Giới hạn gold_decision_max_reads.
+Đây là phiên bản tốt nhất có thể với gold nhỏ.
 
-Q2 — Đo thời gian với một người sửa
-Quan điểm: Thiết kế “sửa nháp vs gán từ đầu, đảo thứ tự” là đủ tốt cho Phase 1, nhưng phải chấp nhận thiên lệch không tránh khỏi.
-Lý do: Cùng một người → learning effect và memory effect rất mạnh. Nên chia thành hai khối khung khác nhau (không trùng ảnh), đảo thứ tự khối, và ghi nhận thời gian theo khối. Số khung tối thiểu để có tín hiệu: khoảng 40–60 khung mỗi điều kiện (sửa vs từ đầu). Thiên lệch chính: mệt mỏi, quen tay với nháp sai, và kỳ vọng “nháp phải tốt”. Báo cáo phải ghi rõ “một annotator, không thể loại bỏ learning/memory effect”.
-Độ tin cậy: Cao.
+Tách “giữ model” (gold) và “bật nháp cho lớp” (đo công sửa FID-006) — rất quan trọng, tránh nhầm lẫn giữa hai câu hỏi khác nhau.
+Hai nhánh box / mask rõ ràng + mask_status: Không còn nguy cơ dạy model “mask rỗng” từ khung chỉ-có-box (lỗi thực tế của rfdetr 1.8.3 đã được phát hiện và xử lý).
+Cổng kiểm rò được ép ở stage2.train() + báo cáo rò có lân cận thời gian — cứng và đúng chỗ.
+Ba cổng duyệt tách nhau (thiết kế → checkpoint/licence → GPU) là cách quản trị rủi ro đúng đắn.
+Kế hoạch thử 0→7 đã bổ sung đúng hai phép đo then chốt còn thiếu trước đây: đo công sửa thật (bước 6) và train trên nhãn người sửa (bước 7).
 
-Q3 — Lấy lô từ video (khung gần trùng)
-Quan điểm: Bắt buộc rút theo đơn vị độc lập + khử gần-trùng mạnh.
-Lý do: Khung liên tiếp gần như trùng → nếu không khử, người sửa sẽ “học thuộc” và thời gian đo bị nhiễu. Nên lấy tối đa 1–2 khung mỗi đơn vị lỗi vật lý, ưu tiên khoảng cách khung đủ lớn. Tỉ lệ khung sạch nên phản ánh phân bố thật của khách (thường cao hơn nhiều so với tập có lỗi). Nếu không biết, dùng 30–50 % khung sạch làm mức khởi điểm và ghi rõ.
-Độ tin cậy: Cao.
+2. Điểm còn cần Andy chốt trước khi duyệt thiết kế (cổng 1)
+Những điểm dưới đây không chặn việc duyệt thiết kế, nhưng nên được ghi nhận rõ trong quyết định duyệt:
 
-Q4 — Chặn rò gold / TEST
-Quan điểm: Kiểm theo phép chia + hash nội dung ảnh là cần thiết nhưng chưa đủ.
-Lý do: Cùng một lỗi vật lý xuất hiện ở nhiều khung → vùng đệm khung giúp nhưng không tuyệt đối. Đường rò nguy hiểm hơn là rò gián tiếp qua quyết định của người: người sửa Stage 1 nhìn thấy pattern, sau đó vô thức dùng kiến thức đó khi quyết “good enough?” hoặc chỉnh prompt. Cần quy tắc cứng: không được xem bất kỳ ảnh gold/TEST nào trong lúc sửa Stage 1, và mọi thay đổi prompt phải được ghi nhận + không được chấm lại gold ngay sau đó.
-Độ tin cậy: Cao.
 
-Q5 — Ảnh có cả lớp YES và lớp NO
-Quan điểm: Nên tách task theo lớp hoặc ít nhất tách rõ ràng trong giao diện.
-Lý do: Rủi ro “ảnh trông như đã có nhãn” → người bỏ sót lớp NO là rất thực tế, đặc biệt khi một người làm việc lâu. Gộp chung chỉ nên dùng khi có cơ chế bắt buộc xác nhận từng lớp (checklist). Với Phase 1 một người, tách task an toàn hơn.
-Độ tin cậy: Cao.
 
-Q6 — CVAT khứ hồi box + mask + OBB + điểm
-Quan điểm: COCO 1.0 là lựa chọn an toàn nhất hiện nay, nhưng OBB và thuộc tính nguồn nháp cần xử lý cẩn thận.
-Lý do: CVAT hỗ trợ tốt box, polygon, mask (RLE). OBB thường được lưu dưới dạng attribute rotation khi export COCO; khi import lại có thể mất góc nếu không cấu hình đúng (từng có bug lịch sử). Điểm và thuộc tính nguồn (draft_accepted / draft_edited / human_new) nên lưu trong custom attributes. Khuyến nghị: luôn giữ bản export CVAT XML song song với COCO để phòng mất mát, và viết test khứ hồi ngay từ đầu.
-Độ tin cậy: Cao.
 
-Q7 — Tự động trước người (MAIN / SUGGEST) và automation bias
-Quan điểm: Phase 1 chỉ nên làm mức SUGGEST nhẹ; không nên làm MAIN mạnh.
-Lý do: Với F1 ~30 % và 53–56 % box thừa là box cả sợi cáp, nguy cơ automation bias rất cao (người chấp nhận nháp sai vì “máy đã vẽ”). Nên: (1) mặc định ẩn nháp hoặc để chế độ “gợi ý” dễ tắt, (2) chèn một tỷ lệ nhỏ nháp cố ý sai để đo tỷ lệ phát hiện của người, (3) bắt buộc xác nhận từng đối tượng thay vì “Accept all”.
-Độ tin cậy: Cao.
 
-Q8 — “Đủ nhãn để train?” (OPN-02)
-Quan điểm: Không có con số phổ quát; nên dùng đường học (learning curve) theo đơn vị độc lập.
-Lý do: Tài liệu công nghiệp hiện nay cho detector/segmenter khi dùng transfer learning thường khởi động được với 20–50 ảnh/lớp (đôi khi ít hơn với few-shot), nhưng để ổn định cần nhiều hơn, đặc biệt với lớp biến thiên mạnh. Cách có bằng chứng nhất: sau mỗi lô, train nhanh một model nhỏ trên dữ liệu đã duyệt + đánh giá trên gold (chỉ đọc), vẽ đường học theo số đơn vị. Dừng khi đường học bão hòa hoặc đạt mức chấp nhận được trên gold.
-Độ tin cậy: Vừa–Cao.
 
-Q9 — Chỗ có thể đang sai nhất (với F1 ~30 %)
-Quan điểm: Với số liệu hiện tại, dùng nháp VLM + SAM 3 ở Stage 1 có nguy cơ tốn công hơn gán từ đầu, đặc biệt với các lớp dài/mảnh.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+#Nội dungMức độGhi chú1Giá trị gold_decision_max_readsTrung bìnhĐề xuất bắt đầu thấp (5–6) và xem lại khi có gold LineVue thật2min_gain (mặc định 0)ThấpGiữ 0 là hợp lý với KTC; chỉ tăng nếu muốn bảo thủ hơn3Có cho phép nhánh from_active_model (continue training) ngay từ đầu hay để sauTrung bìnhFID đã để là nhánh thử — nên giữ nguyên4Có mở thí nghiệm pretrain dataset cùng ngành (bước tuỳ chọn) ngay khôngThấpChỉ nên mở khi có thẻ DS + licence rõ + Andy đồng ý riêng
+3. Rủi ro còn lại (đã được kiểm soát nhưng chưa biến mất)
+
+Gold quá nhỏ → quyết định KEPT/REJECTED/INCONCLUSIVE sẽ thường xuyên rơi vào INCONCLUSIVE. Đây là thực tế, không phải lỗi thiết kế. Hệ thống đã xử lý đúng bằng cách không ép buộc giữ/reject khi không đủ bằng chứng.
+Lỗi dài / mảnh vẫn là điểm yếu cấu trúc. FID đã không hứa hẹn mask tốt và chuyển sang chờ CONS-022 + phương án “model chỉ box + người vẽ mask”. Đây là thái độ đúng.
+Khoảng cách trần (nhãn chuyên gia) ↔ thực tế (nhãn người sửa) chỉ được đo ở bước 6–7. Nếu bước này cho kết quả xấu, toàn bộ giả định về giá trị Stage 2 sẽ phải xem lại — đúng như thiết kế đã dự phòng.
+Licence trọng số vẫn là cổng cứng. Không được phép bỏ qua dù code đã Apache-2.0.
+
+4. Kết luận về mức độ sẵn sàng
+LVL-FID-007 v0.4 đủ điều kiện để Andy duyệt cổng (1) — thiết kế.
 Lý do:
 
-F1 30–33 %, box thừa gấp ~2,5–3 lần box đúng.
-53–56 % box thừa là box bao cả sợi cáp → người phải xoá hàng loạt.
-Recall lỗi dài/mảnh gần như 0 % → hầu hết vẫn phải vẽ từ đầu.
-SAM 3 với điểm prompt còn chọn mask cả sợi.
+Bám sát slide (ô 12–16) và các luật tuyệt đối (gold không train, chỉ giữ nếu tốt hơn, kiểm rò).
+Xử lý trung thực các hạn chế thực tế từ EXP-002/003/004 và bài học Auto_Label.
+Có đủ tiêu chí đạt (T1–T13) để viết test không GPU ngay.
+Tách rõ ràng các cổng rủi ro (licence, GPU, quyết định giữ model).
+Không còn điểm thiết kế nào “sai nghiêm trọng” so với slide hay số liệu hiện có.
 
-Tổng chi phí sửa (xoá + chỉnh + vẽ thêm) rất có thể cao hơn gán từ đầu sạch. Đây là rủi ro lớn nhất của FID-006 nếu áp dụng đại trà cho mọi lớp YES.
-Khuyến nghị: Chỉ dùng nháp cho những lớp đã được chứng minh “good enough” rõ ràng trên gold (ô 5), và đo công sửa thực tế trên 20–40 khung trước khi quyết định quy mô lớn. Với lớp recall thấp, nên chuyển sang NO (gán từ đầu) ngay.
-Độ tin cậy: Cao (dựa trực tiếp trên số liệu mục B).
+Khuyến nghị hành động ngay sau khi duyệt thiết kế:
 
-Chỗ chúng tôi có thể đang sai (tổng hợp)
-
-Giả định rằng nháp F1 ~30 % vẫn giảm công sửa — đây là điểm yếu lớn nhất. Số liệu hiện tại cho thấy ngược lại với nhiều lớp.
-Chưa có cơ chế đo automation bias khi chỉ có một người sửa.
-Rủi ro bỏ sót lớp NO khi gộp task CVAT trên ảnh đã có nháp lớp YES.
-Thiếu quy tắc cứng chống rò kiến thức từ Stage 1 sang quyết định good-enough / chỉnh prompt.
-Ngưỡng IoU 0,9 cho “không cần chỉnh” có thể làm số liệu công sửa trông xấu hơn thực tế sử dụng.
+Viết test T1–T13 (không GPU) trước.
+Làm bước 0 + 1 (licence + thử khô VRAM + kiểm parser mask loss) ngay.
+Chỉ sau khi bước 1 sạch mới xin cổng (2) và (3) để train full.
 
 
-Kết luận ngắn trước khi triển khai CVAT:
-Với chất lượng nháp hiện tại, FID-006 nên được triển khai theo hướng thận trọng và đo lường trước:
+Tóm một câu:
 
-Ưu tiên đo công sửa thật trên tập nhỏ (20–40 khung).
-Chỉ giữ nháp cho lớp thực sự tốt trên gold.
-Các lớp kém → chuyển NO sớm.
-Tập trung làm tốt phần đo lường và chống bias trước khi mở rộng quy mô.
+Đây là bản FID-007 tốt nhất có thể xây dựng được ở thời điểm hiện tại, với đầy đủ bài học từ dữ liệu thật và các vòng tư vấn. Có thể yên tâm đưa sang giai duyệt thiết kế.

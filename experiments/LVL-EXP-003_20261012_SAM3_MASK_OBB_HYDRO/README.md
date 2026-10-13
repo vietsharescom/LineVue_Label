@@ -1,5 +1,5 @@
 # LVL-EXP-003 — SAM 3: box / điểm → mask → OBB trên hydro_sim (spike S0, VRAM theo pha, tất định, chất lượng 2 tầng)
-ID: LVL-EXP-003 | Version: v1.2 | Status: APPROVED | Date: 2026-10-12
+ID: LVL-EXP-003 | Version: v1.3 | Status: DONE | Date: 2026-10-12
 Truy vết: SRS-CS-007 (SL1-4 *"SAM 3 makes masks — Box prompt → mask → OBB"*), SRS-ST1-003, SRS-CS-008 (SL1-5) · LVL-FID-004 v1.0 (T0, T4, T5, §5 EXP chất lượng), LVL-FID-005 v2.0 (§3.2–3.6), LVL-FID-003 v2.0 §3.5 · LVL-RPT-005 v1.0 bước **E5** · licence `model_licences.sam3` (Andy #172) · phản biện [LVL-CONS-020 v1.0](../../docs/records/consultations/LVL-CONS-020_20261012_EXP003_REQUEST.md) (Pilot · Grok · GPT → E1–E10)
 Owner: Andy Phan | Author: Claude | Chạy (PowerShell, `$env:PYTHONPATH='src'`): **lượt 1** `python scripts/run_exp.py LVL-EXP-003 -- python experiments/LVL-EXP-003_20261012_SAM3_MASK_OBB_HYDRO/exp003.py all` (S0, T4, T5, kiểm góc — **tự dừng**) → ghi ước tính giờ GPU vào §4.2, Andy cho chạy → **lượt 2** `… exp003.py heavy --andy-ok "<lời Andy>"` (tầng (a), (b)); lượt 2 **tự từ chối** nếu thiếu `run1_manifest.json`, config / `exp003.py` / trọng số đổi sau lượt 1, thiếu lời Andy, hoặc T5a không PASS mà không có `--accept-t5` | Phần nặng: `runs/LVL-EXP-003/` + nháp mask `projects/hydro_sim/preds/<lớp>/sam3_exp003_*.jsonl` (ngoài git)
 
@@ -62,7 +62,7 @@ EXP **ĐẠT** khi C0 đạt. Không quyết YES / NO ở đây.
 | Q2 | Tầng (b) chạy cả 2B và 4B | **Có** — ba nguồn đồng ý; chốt trước, không chọn model trên gold |
 
 ## 4. Kết quả
-**Báo cáo Word cho người đọc (Andy):** [report_v1.2.docx](report_v1.2.docx) — 3 trang, mở đầu bằng bảng tóm tắt 8 câu (EXP_TEMPLATE §0, Andy #275), 3 hình (`figs/`, dựng bằng [fig_exp003.py](fig_exp003.py); Word bằng [make_report.py](make_report.py), số đọc từ `results/` — không gõ tay). README này là hồ sơ kỹ thuật (truy vết, tiêu chí, V0–V3). Số phụ của hình: `results/fig_info.json`.
+**Báo cáo Word cho người đọc (Andy):** [report_v1.3.docx](report_v1.3.docx) — lượt 1 + lượt 2 + **bảng E6**, mở đầu bằng bảng tóm tắt 8 câu (EXP_TEMPLATE §0, Andy #275), hình (`figs/`, dựng bằng [fig_exp003.py](fig_exp003.py) + [fig_exp003_run2.py](fig_exp003_run2.py); bản cũ lượt 1: [report_v1.2.docx](report_v1.2.docx); Word bằng [make_report.py](make_report.py), số đọc từ `results/` — không gõ tay). README này là hồ sơ kỹ thuật (truy vết, tiêu chí, V0–V3). Số phụ của hình: `results/fig_info.json`.
 
 ![S0 — 3 box chuyên gia → 3 mask SAM 3 đúng thứ tự (khung C03_A01_frame_000195)](figs/fig1_s0_box.png)
 ![S0 — 1 điểm → 3 mask; luật “điểm số cao nhất” chọn mask cả sợi cáp](figs/fig2_s0_point.png)
@@ -116,13 +116,60 @@ EXP **ĐẠT** khi C0 đạt. Không quyết YES / NO ở đây.
 | Chấm (CPU: giải mã mask, bootstrap 2.000) | — | ~15–30 phút (thử khô `--fake` mất > 10 phút) |
 | **Tổng** | | **~1 h (ước tính, V3)** — GPU 6 GB dư (đỉnh SAM 3 ~1,1 GB) |
 
-## 5. Kết luận (điền sau khi chạy)
+### 4.4 Lượt 2 — tầng (a): SAM 3 với gợi ý từ nhãn chuyên gia (C1)
+Chạy 2026-10-12 22:21 → 23:09 (log `runs/LVL-EXP-003/stdout_20261013T022138Z.log`, **mã thoát 0**, `RUN_INFO.json`; lệnh `heavy --andy-ok` Andy #277; `heavy_permit.json`). Kết quả `results/tier_a.json` (V0 đọc trực tiếp). 379 mask TRAIN v3, **0 invalid** ở cả 3 điều kiện. Hình: ![Tầng (a) — IoU mask theo lớp, 3 điều kiện + mốc lấp đầy box](figs/fig6_tier_a.png) (dựng bằng [fig_exp003_run2.py](fig_exp003_run2.py)).
+
+| Lớp (mask · lỗi) | `box` chuyên gia: IoU TB [KTC 95 %] · trung vị · ≥ 0,5 | SAM 3 − lấp đầy box [KTC] | `tight_box` − `box` [KTC] | `point` − `box` [KTC] | IoU OBB trung vị (box) |
+|---|---|---|---|---|---|
+| welded strand (49 · 9) | 0,70 [0,60–0,77] · 0,73 · 86 % | +0,14 [0,05–0,22] | +0,07 [0,01–0,15] | −0,26 [−0,44 – −0,12] | 0,71 |
+| deposit (60 · 25) | 0,62 [0,52–0,72] · 0,68 · 67 % | +0,20 [0,12–0,29] | +0,09 [0,03–0,16] | −0,14 [−0,24 – −0,03] | 0,70 |
+| broken strand (60 · 15) | 0,61 [0,52–0,69] · 0,61 · 75 % | +0,31 [0,22–0,39] | +0,16 [0,09–0,23] | −0,06 [−0,15 – 0,05] | 0,60 |
+| crushed (60 · 16) | 0,49 [0,39–0,61] · 0,51 · 50 % | +0,21 [0,11–0,31] | +0,06 [0,01–0,10] | −0,27 [−0,36 – −0,17] | 0,58 |
+| long scratch (60 · 15) | 0,40 [0,26–0,55] · 0,28 · 40 % | +0,26 [0,13–0,41] | +0,04 [0,01–0,06] | −0,29 [−0,42 – −0,17] | 0,47 |
+| bent strand (30 · 7) | 0,36 [0,27–0,43] · 0,28 · 23 % | +0,02 [−0,05 – 0,09] | +0,20 [0,09–0,34] | −0,18 [−0,32 – 0,06] | 0,41 |
+| spaced strand (60 · 37) | 0,28 [0,23–0,34] · 0,25 · 15 % | +0,08 [0,01–0,15] | +0,10 [0,03–0,17] | −0,10 [−0,17 – −0,01] | 0,34 |
+
+- **SAM 3 hơn mốc lấp đầy box** ở 6 / 7 lớp (KTC > 0); **bent** không phân biệt được (KTC chứa 0).
+- **Lỗi gọn** (welded, deposit, broken) IoU TB 0,61–0,70; **lỗi dài / mảnh** (long scratch, bent, spaced) 0,28–0,40, trung vị 0,25–0,28.
+- `tight_box` > `box` ở **mọi lớp** (KTC > 0) → một phần sai do box chuyên gia vẽ riêng, lệch mask (C3); nhưng kể cả `tight_box` (oracle), spaced chỉ 0,38, long scratch 0,43.
+- **1 điểm oracle kém box** ở 5 / 7 lớp (KTC < 0; broken, bent KTC chứa 0); trung vị điểm long scratch 0,05 · bent 0,05 · spaced 0,04 — khớp phát hiện S0 (luật "`iou_scores` cao nhất" chọn mask cả cáp). Theo §2.4: điểm là oracle 1 điểm, **không** kết luận "điểm kém box trong thực tế".
+
+### 4.5 Lượt 2 — tầng (b): Qwen3-VL → SAM 3 trên gold v1 (C2)
+Kết quả `results/tier_b.json` (V0). **0 lỗi nhánh SAM**, 0 invalid. Box Qwen gốc (`f1_a`) **trùng F1 theo lớp EXP-002** (vd bent 2B 0,6 · welded 4B 48,9) → cùng tập, cùng bộ chấm. Hình: ![Tầng (b) — F1 box-từ-mask − F1 box Qwen @ IoU 0,5](figs/fig7_tier_b.png)
+
+**(i) Phép đo box "giúp / hại"** (F1 %, box-từ-mask SAM 3 − box Qwen, KTC ghép cặp theo đơn vị):
+| Lớp | 2B @0,3 / 0,5 / 0,7 | 4B @0,3 / 0,5 / 0,7 |
+|---|---|---|
+| bent strand | −0,6 / 0,0 / 0,0 | 0,0 / 0,0 / 0,0 |
+| broken strand | 0,0 / +0,6 / +1,7 | +0,6 / −1,2 / −0,6 |
+| crushed | −1,2 / 0,0 / 0,0 | −1,2 / −2,5 / −0,6 |
+| deposit | 0,0 / −0,5 / 0,0 | −0,6 / −2,2 / 0,0 |
+| long scratch | 0,0 / 0,0 / 0,0 | −1,0 / 0,0 / 0,0 |
+| spaced strand | 0,0 / 0,0 / 0,0 | 0,0 / 0,0 / 0,0 |
+| welded strand | −0,6 / 0,0 / +1,2 | 0,0 / −1,5 / 0,0 |
+→ Mọi hiệu trong khoảng **−2,5 … +1,7 điểm F1**, mọi KTC chứa 0 hoặc chạm 0. **SAM 3 không sửa được nháp Qwen**: nút thắt là **box Qwen** (F1 theo lớp 0–19 %, trừ welded 4B 48,9), không phải SAM 3. Giới hạn ghi trong tệp: SAM 3 chỉ nhận box VLM → không tìm được vật VLM bỏ sót.
+
+**(ii) Mask trên khung gold có mask (Q1 = A) — CHỈ MÔ TẢ** (1–4 đơn vị / lớp, không F1 / KTC):
+| Lớp (đơn vị có mask · instance) | 2B: IoU tốt nhất trung vị · ≥ 0,5 | 4B: IoU tốt nhất trung vị · ≥ 0,5 |
+|---|---|---|
+| welded strand (1 · 9) | 0,54 · 6 / 9 | 0,54 · 5 / 9 |
+| broken strand (2 · 9) | 0,53 · 5 / 9 | 0,54 · 5 / 9 |
+| crushed (3 · 14) | 0,27 · 6 / 14 | 0,53 · 7 / 14 |
+| deposit (4 · 24) | 0,18 · 7 / 24 | 0,17 · 7 / 24 |
+| spaced strand (4 · 25) | 0,02 · 1 / 25 | 0,02 · 1 / 25 |
+| long scratch (2 · 16) | 0,00 · 0 / 16 | 0,01 · 0 / 16 |
+| bent strand (1 · 8) | 0,03 · 0 / 8 | 0,03 · 0 / 8 |
+Khung vào / loại theo lớp + lý do (khung có gold nhưng không có mask — ngoài lượt quay 1): bent 276 / 13 · broken 244 / 45 · crushed 269 / 20 · deposit 247 / 42 · long scratch 237 / 52 · spaced 192 / 97 · welded 244 / 45.
+
+## 5. Kết luận
 | Kết luận | Cổng | Kết quả |
 |---|---|---|
-| Hợp lệ kỹ thuật | C0 | |
-| Chất lượng mask khi box đúng | C1 | |
-| Chất lượng nháp Qwen → SAM 3 trên gold | C2 | |
-| Có dùng không ("good enough?") | **E6 — Andy**, ngoài EXP này | |
+| Hợp lệ kỹ thuật | C0 | **ĐẠT** — licence PASS · S0 đủ (§4.1) · T4 ≤ 5,5 GB, 0 OOM, về nền · T5a PASS 2 lần · quy ước góc PASS · lượt 2 mã thoát 0, 0 invalid, 0 lỗi nhánh SAM |
+| Chất lượng mask khi box đúng | C1 | **Lỗi gọn khá, lỗi dài / mảnh kém** — IoU TB welded 0,70 · deposit 0,62 · broken 0,61 · crushed 0,49 · long scratch 0,40 · bent 0,36 · spaced 0,28 (box chuyên gia); hơn mốc lấp đầy 6 / 7 lớp; 1 điểm oracle kém box 5 / 7 lớp |
+| Chất lượng nháp Qwen → SAM 3 trên gold | C2 | **SAM 3 không đổi F1 box** (−2,5 … +1,7 điểm, KTC chứa 0); nháp vẫn yếu vì box Qwen; mask mô tả: gọn ~0,5, dài / mảnh ~0 |
+| Có dùng không ("good enough?") | **E6 — Andy**, ngoài EXP này | Bảng E6 trong [report_v1.3.docx](report_v1.3.docx) §4 (box EXP-002 + điểm EXP-004 + SAM 3 EXP-003 theo lớp) — chờ Andy quyết YES / NO từng lớp |
+
+Đọc lỗi (C3): (a) kém ở bent / long scratch / spaced kể cả `tight_box` → giới hạn của **SAM 3 với vật dài / mảnh** (prompt box / 1 điểm); `tight_box` > `box` → box chuyên gia lệch mask một phần; (a) khá mà (b) kém ở welded / deposit / broken → **box VLM** là nút thắt.
 
 ## 6. Đánh giá, bài học, vì sao không chọn phương án khác
 - Không dùng box gold làm prompt (FID-004 Q3, Andy #166): tầng (a) dùng TRAIN ngoài gold.
@@ -142,4 +189,5 @@ EXP **ĐẠT** khi C0 đạt. Không quyết YES / NO ở đây.
 | v0.3 | 2026-10-12 | Bản trình duyệt — theo GPT lượt 2 (`LVL-CONS-020/gpt_r2.md`, Andy #235 "cập nhật bản final"): "trần box" → **mốc tham chiếu hình học** (TRAIN + subset gold có mask, mô tả); kiểm góc tách **quy ước (PASS / FAIL, test tổng hợp T2)** khỏi đối chiếu chuyên gia (mô tả, ghi lý do loại cặp); ước lượng theo mask (chính) + theo lỗi (phụ), bootstrap cụm theo lỗi; `tight_box` = oracle chẩn đoán; assert Q1 trong `exp003.score_tier_b`; **cổng manifest** lượt 2 (`run1_manifest.json`, `--andy-ok`, `--accept-t5`, chặn khi cấu hình đổi); quy tắc trường hợp biên + tên 3 loại IoU. Thử khô: cổng chặn đúng 2 trường hợp (thiếu manifest, thiếu lời Andy) |
 | v1.0 | 2026-10-12 | **APPROVED** — Andy #236 "Duyệt EXP-003 v0.3". Nội dung như v0.3; **Q1 = A**, **Q2 = có** (2B + 4B). Chạy lượt 1 sau khi EXP-002 xong + commit (CA-007) |
 | v1.1 | 2026-10-12 | Kết quả **lượt 1** §4.1–4.3 (Andy #239 "viết báo cáo thử nghiệm"): licence PASS · T4 đạt (SAM 3 đỉnh 1,13 GB, 0,38 s / ảnh) · **T5a PASS** (20 / 20) · quy ước góc PASS. **S0 thiếu 2 trường hợp** (3 box, nhiều điểm — khung chọn chỉ 1 box) → sửa `exp003.s0` + ghi VRAM hiện tại, chạy lại lượt 1 trước lượt 2. Ước tính lượt 2 ~1 h. Kế hoạch / tiêu chí không đổi |
+| v1.3 | 2026-10-12 | **DONE** — kết quả **lượt 2** §4.4 (tầng a) + §4.5 (tầng b) + §5 (Andy #327; lượt 2 22:21 → 23:09, mã thoát 0): C0 ĐẠT; C1 lỗi gọn IoU 0,61–0,70, lỗi dài / mảnh 0,28–0,40; C2 SAM 3 không đổi F1 box nháp Qwen. Hình 6 / 7 (`fig_exp003_run2.py`); báo cáo Word v1.3 + bảng E6. Kế hoạch / tiêu chí không đổi |
 | v1.2 | 2026-10-12 | Lượt 1 **chạy lại** (Andy #240): S0 đủ — 3 box → 3 mask đúng thứ tự, 3 điểm → 3 × 3 mask đúng thứ tự; T4 ghi đúng VRAM hiện tại (`vram_now_mb`); T5a PASS lần 2. **Phát hiện:** luật điểm "iou_scores cao nhất" chọn mask ~26 % ảnh (cả cáp) ở khung 3 điểm — giữ luật, lượt 2 đo ảnh hưởng. Kế hoạch / tiêu chí không đổi |

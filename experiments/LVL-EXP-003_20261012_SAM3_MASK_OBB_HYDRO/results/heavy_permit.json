@@ -1,0 +1,10 @@
+{
+ "config_sha256": "2efada3fa8401286410032e58d9c113cf68eb9d1f3f4f7c8eaa267cc42d7da09",
+ "exp003_sha256": "f776602beef1f5df380686f7cca0e8f1e22df7822bb48ba616bbc9a2f95e8fae",
+ "git_commit": "0c32ade7acf93c253803c035ec5afd7a46a6f815",
+ "git_dirty": true,
+ "model_revision": "3c879f39826c281e95690f02c7821c4de09afae7",
+ "andy_ok": "đồng ý chạy lượt 2 (tầng a + b, ước tính ~1 giờ GPU) — Andy #277 2026-10-12",
+ "t5_status": "PASS",
+ "accept_t5": false
+}

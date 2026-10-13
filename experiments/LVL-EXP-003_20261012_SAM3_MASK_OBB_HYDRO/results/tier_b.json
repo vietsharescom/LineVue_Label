@@ -1,0 +1,2840 @@
+{
+ "qwen3vl_2b": {
+  "coord_scale": "rel1000",
+  "per_class": {
+   "bent_strand": {
+    "gold_meta": {
+     "annotation_hash": "0ae87b5e406329d73fa49816bcc7efc1775b8815c02cf4c934b8f5774134e85f",
+     "dataset_manifest_hash": "509b61d44aeef1a48b155d3d2418e3268e8b2412778a7b2396173536d34f0418",
+     "gold_version": 1,
+     "manifest_sha256": "aefca5e118ade357d3d9be05214d4ba72a67ee69fcc428d576d751a32d51fa45"
+    },
+    "mask_rule": "all_gold_of_class_has_mask",
+    "assumption": "khung khong co gold cua lop = am tinh hop le vi nhan chuyen gia Hydro day du theo khung (D4, RPT-006 v1.1)",
+    "frames": {
+     "all": 289,
+     "mask_subset": 276,
+     "excluded_box_only_gold": 13,
+     "reason_excluded": "co gold cua lop nhung khong co mask (khung ngoai luot quay 1)"
+    },
+    "gold": {
+     "boxes": 21,
+     "masks_scored": 8,
+     "units_all": 1,
+     "units_with_mask": 1
+    },
+    "geometry_reference_gold_subset": {
+     "what": "box bao sat MASK GOLD vs BOX GOLD tren cung instance (subset co mask)",
+     "hit_iou0.3": 0.875,
+     "hit_iou0.5": 0.625,
+     "hit_iou0.7": 0.0,
+     "n": 8
+    },
+    "mask_descriptive": [
+     {
+      "frame": "C03_B01_frame_000435",
+      "unit": "C03:092_00",
+      "best_mask_iou": 0.030402823964958726
+     },
+     {
+      "frame": "C03_B01_frame_000438",
+      "unit": "C03:092_00",
+      "best_mask_iou": 0.02689486113480654
+     },
+     {
+      "frame": "C03_B01_frame_000441",
+      "unit": "C03:092_00",
+      "best_mask_iou": 0.037018460517009945
+     },
+     {
+      "frame": "C03_B01_frame_000444",
+      "unit": "C03:092_00",
+      "best_mask_iou": 0.0473517559009787
+     },
+     {
+      "frame": "C03_B01_frame_000474",
+      "unit": "C03:092_00",
+      "best_mask_iou": 0.013929384064082395
+     },
+     {
+      "frame": "C03_B01_frame_000477",
+      "unit": "C03:092_00",
+      "best_mask_iou": 0.0
+     },
+     {
+      "frame": "C03_B01_frame_000480",
+      "unit": "C03:092_00",
+      "best_mask_iou": 0.0
+     },
+     {
+      "frame": "C03_B01_frame_000483",
+      "unit": "C03:092_00",
+      "best_mask_iou": 0.040512319752215135
+     }
+    ],
+    "mask_obb_fid005_raw": {
+     "mask": {
+      "tp": 0,
+      "fp": 276,
+      "fn": 8,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "median_iou_tp": null,
+      "e2e_iou": 0.0,
+      "f1_ci95": [
+       0.0,
+       0.0
+      ],
+      "e2e_iou_ci95": [
+       0.0,
+       0.0
+      ],
+      "f1_iou0.5": 0.0,
+      "f1_iou0.7": 0.0
+     },
+     "obb": {
+      "tp": 0,
+      "fp": 276,
+      "fn": 8,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "f1_ci95": [
+       0.0,
+       0.0
+      ],
+      "angle_err_deg_median": null,
+      "n_angle_pairs": 0,
+      "center_err_px_median": null,
+      "center_err_pct_long_side_median": null,
+      "note": "goc chi tren cap trung khong co angle_unstable / obb_multi_part; khong gom vat bi bo sot"
+     },
+     "counts": {
+      "n_units_with_gold": 1,
+      "n_units": 23,
+      "n_frames": 276,
+      "n_frames_with_gold": 8,
+      "n_gold": 8,
+      "n_pred": 276,
+      "invalid_pred": 0
+     },
+     "geometry_version": "lvl.geometry 1.0",
+     "warning": "1 don vi co gold < 5: chi mo ta, khong ket luan (Andy #70)",
+     "report_rule": "CHI MO TA — khong trinh F1 / KTC khi < 5 don vi (CONS-020 E4)"
+    },
+    "sam_helps_box": {
+     "iou0.3": {
+      "f1_a": 0.0064516129032258064,
+      "f1_b": 0.0,
+      "delta": -0.0064516129032258064,
+      "delta_ci95": [
+       -0.015873015873015872,
+       0.0
+      ],
+      "method": "bootstrap ghep cap theo don vi, n=2000, seed=0",
+      "a": "box VLM goc",
+      "b": "box suy tu mask SAM 3",
+      "sam_branch_errors": 0,
+      "limit": "SAM 3 chi duoc goi tren box VLM: do muc tinh chinh ung vien, khong chung minh tim vat VLM bo sot"
+     },
+     "iou0.5": {
+      "f1_a": 0.0,
+      "f1_b": 0.0,
+      "delta": 0.0,
+      "delta_ci95": [
+       0.0,
+       0.0
+      ],
+      "method": "bootstrap ghep cap theo don vi, n=2000, seed=0",
+      "a": "box VLM goc",
+      "b": "box suy tu mask SAM 3",
+      "sam_branch_errors": 0,
+      "limit": "SAM 3 chi duoc goi tren box VLM: do muc tinh chinh ung vien, khong chung minh tim vat VLM bo sot"
+     },
+     "iou0.7": {
+      "f1_a": 0.0,
+      "f1_b": 0.0,
+      "delta": 0.0,
+      "delta_ci95": [
+       0.0,
+       0.0
+      ],
+      "method": "bootstrap ghep cap theo don vi, n=2000, seed=0",
+      "a": "box VLM goc",
+      "b": "box suy tu mask SAM 3",
+      "sam_branch_errors": 0,
+      "limit": "SAM 3 chi duoc goi tren box VLM: do muc tinh chinh ung vien, khong chung minh tim vat VLM bo sot"
+     }
+    },
+    "vlm_unparsed": 0
+   },
+   "broken_strand": {
+    "gold_meta": {
+     "annotation_hash": "a9fb971b079d3ddba957881bea198cd4ae3bb9db33f9cec41ade175705f4a0b7",
+     "dataset_manifest_hash": "509b61d44aeef1a48b155d3d2418e3268e8b2412778a7b2396173536d34f0418",
+     "gold_version": 1,
+     "manifest_sha256": "6054a213c37f23930a08922da5bfabb6720ac108f3a2b3c648fa69fe01193df5"
+    },
+    "mask_rule": "all_gold_of_class_has_mask",
+    "assumption": "khung khong co gold cua lop = am tinh hop le vi nhan chuyen gia Hydro day du theo khung (D4, RPT-006 v1.1)",
+    "frames": {
+     "all": 289,
+     "mask_subset": 244,
+     "excluded_box_only_gold": 45,
+     "reason_excluded": "co gold cua lop nhung khong co mask (khung ngoai luot quay 1)"
+    },
+    "gold": {
+     "boxes": 69,
+     "masks_scored": 9,
+     "units_all": 3,
+     "units_with_mask": 2
+    },
+    "geometry_reference_gold_subset": {
+     "what": "box bao sat MASK GOLD vs BOX GOLD tren cung instance (subset co mask)",
+     "hit_iou0.3": 0.6666666666666666,
+     "hit_iou0.5": 0.6666666666666666,
+     "hit_iou0.7": 0.4444444444444444,
+     "n": 9
+    },
+    "mask_descriptive": [
+     {
+      "frame": "C01_A01_frame_000252",
+      "unit": "C01:015_00",
+      "best_mask_iou": 0.5859934853420196
+     },
+     {
+      "frame": "C03_A01_frame_000579",
+      "unit": "C03:092_00",
+      "best_mask_iou": 0.9398028809704322
+     },
+     {
+      "frame": "C03_A01_frame_000585",
+      "unit": "C03:092_00",
+      "best_mask_iou": 0.0
+     },
+     {
+      "frame": "C03_A01_frame_000585",
+      "unit": "C03:092_00",
+      "best_mask_iou": 0.9552353155782561
+     },
+     {
+      "frame": "C03_B01_frame_000471",
+      "unit": "C03:092_00",
+      "best_mask_iou": 0.3290860318068595
+     },
+     {
+      "frame": "C03_B01_frame_000474",
+      "unit": "C03:092_00",
+      "best_mask_iou": 0.0
+     },
+     {
+      "frame": "C03_B01_frame_000477",
+      "unit": "C03:092_00",
+      "best_mask_iou": 0.5329168569175211
+     },
+     {
+      "frame": "C03_B01_frame_000480",
+      "unit": "C03:092_00",
+      "best_mask_iou": 0.9018012632235594
+     },
+     {
+      "frame": "C03_B01_frame_000483",
+      "unit": "C03:092_00",
+      "best_mask_iou": 0.0
+     }
+    ],
+    "mask_obb_fid005_raw": {
+     "mask": {
+      "tp": 6,
+      "fp": 238,
+      "fn": 3,
+      "precision": 0.02459016393442623,
+      "recall": 0.6666666666666666,
+      "f1": 0.04743083003952569,
+      "median_iou_tp": 0.7438973742827895,
+      "e2e_iou": 0.471648425982072,
+      "f1_ci95": [
+       0.0,
+       0.13890503875968985
+      ],
+      "e2e_iou_ci95": [
+       0.0,
+       0.5859934853420196
+      ],
+      "f1_iou0.5": 0.039525691699604744,
+      "f1_iou0.7": 0.023715415019762844
+     },
+     "obb": {
+      "tp": 7,
+      "fp": 237,
+      "fn": 2,
+      "precision": 0.028688524590163935,
+      "recall": 0.7777777777777778,
+      "f1": 0.05533596837944664,
+      "f1_ci95": [
+       0.0,
+       0.16593977060646142
+      ],
+      "angle_err_deg_median": 0.13484037216207412,
+      "n_angle_pairs": 3,
+      "center_err_px_median": 16.670527884206546,
+      "center_err_pct_long_side_median": 2.4227472079897097,
+      "note": "goc chi tren cap trung khong co angle_unstable / obb_multi_part; khong gom vat bi bo sot"
+     },
+     "counts": {
+      "n_units_with_gold": 2,
+      "n_units": 15,
+      "n_frames": 244,
+      "n_frames_with_gold": 8,
+      "n_gold": 9,
+      "n_pred": 244,
+      "invalid_pred": 0
+     },
+     "geometry_version": "lvl.geometry 1.0",
+     "warning": "2 don vi co gold < 5: chi mo ta, khong ket luan (Andy #70)",
+     "report_rule": "CHI MO TA — khong trinh F1 / KTC khi < 5 don vi (CONS-020 E4)"
+    },
+    "sam_helps_box": {
+     "iou0.3": {
+      "f1_a": 0.1787709497206704,
+      "f1_b": 0.1787709497206704,
+      "delta": 0.0,
+      "delta_ci95": [
+       0.0,
+       0.0
+      ],
+      "method": "bootstrap ghep cap theo don vi, n=2000, seed=0",
+      "a": "box VLM goc",
+      "b": "box suy tu mask SAM 3",
+      "sam_branch_errors": 0,
+      "limit": "SAM 3 chi duoc goi tren box VLM: do muc tinh chinh ung vien, khong chung minh tim vat VLM bo sot"
+     },
+     "iou0.5": {
+      "f1_a": 0.1452513966480447,
+      "f1_b": 0.15083798882681565,
+      "delta": 0.005586592178770944,
+      "delta_ci95": [
+       0.0,
+       0.017146562371346197
+      ],
+      "method": "bootstrap ghep cap theo don vi, n=2000, seed=0",
+      "a": "box VLM goc",
+      "b": "box suy tu mask SAM 3",
+      "sam_branch_errors": 0,
+      "limit": "SAM 3 chi duoc goi tren box VLM: do muc tinh chinh ung vien, khong chung minh tim vat VLM bo sot"
+     },
+     "iou0.7": {
+      "f1_a": 0.1005586592178771,
+      "f1_b": 0.11731843575418995,
+      "delta": 0.016759776536312845,
+      "delta_ci95": [
+       -0.014440433212996387,
+       0.05106928532460444
+      ],
+      "method": "bootstrap ghep cap theo don vi, n=2000, seed=0",
+      "a": "box VLM goc",
+      "b": "box suy tu mask SAM 3",
+      "sam_branch_errors": 0,
+      "limit": "SAM 3 chi duoc goi tren box VLM: do muc tinh chinh ung vien, khong chung minh tim vat VLM bo sot"
+     }
+    },
+    "vlm_unparsed": 0
+   },
+   "crushed": {
+    "gold_meta": {
+     "annotation_hash": "9276dfc63e40ad2d873398f91666bb74f4b0d676e7d394691fa57e2661badc8f",
+     "dataset_manifest_hash": "509b61d44aeef1a48b155d3d2418e3268e8b2412778a7b2396173536d34f0418",
+     "gold_version": 1,
+     "manifest_sha256": "c18fe25d3fc5181b1287b0420979dca9a7289c18fde819754cb8e3f6c7370a2f"
+    },
+    "mask_rule": "all_gold_of_class_has_mask",
+    "assumption": "khung khong co gold cua lop = am tinh hop le vi nhan chuyen gia Hydro day du theo khung (D4, RPT-006 v1.1)",
+    "frames": {
+     "all": 289,
+     "mask_subset": 269,
+     "excluded_box_only_gold": 20,
+     "reason_excluded": "co gold cua lop nhung khong co mask (khung ngoai luot quay 1)"
+    },
+    "gold": {
+     "boxes": 34,
+     "masks_scored": 14,
+     "units_all": 3,
+     "units_with_mask": 3
+    },
+    "geometry_reference_gold_subset": {
+     "what": "box bao sat MASK GOLD vs BOX GOLD tren cung instance (subset co mask)",
+     "hit_iou0.3": 1.0,
+     "hit_iou0.5": 0.42857142857142855,
+     "hit_iou0.7": 0.07142857142857142,
+     "n": 14
+    },
+    "mask_descriptive": [
+     {
+      "frame": "C01_B01_frame_000069",
+      "unit": "C01:022_00",
+      "best_mask_iou": 0.5770750988142292
+     },
+     {
+      "frame": "C01_B01_frame_000072",
+      "unit": "C01:022_00",
+      "best_mask_iou": 0.0
+     },
+     {
+      "frame": "C01_B01_frame_000072",
+      "unit": "C01:022_00",
+      "best_mask_iou": 0.10224344398969229
+     },
+     {
+      "frame": "C01_B01_frame_000075",
+      "unit": "C01:022_00",
+      "best_mask_iou": 0.0
+     },
+     {
+      "frame": "C01_B01_frame_000075",
+      "unit": "C01:022_00",
+      "best_mask_iou": 0.608193883439123
+     },
+     {
+      "frame": "C01_B01_frame_000078",
+      "unit": "C01:022_00",
+      "best_mask_iou": 0.5637552545539467
+     },
+     {
+      "frame": "C01_B01_frame_000081",
+      "unit": "C01:022_00",
+      "best_mask_iou": 0.876945885841364
+     },
+     {
+      "frame": "C01_B01_frame_000084",
+      "unit": "C01:022_00",
+      "best_mask_iou": 0.0030827768287001087
+     },
+     {
+      "frame": "C01_B01_frame_000108",
+      "unit": "C01:023_00",
+      "best_mask_iou": 0.729064039408867
+     },
+     {
+      "frame": "C01_B01_frame_000111",
+      "unit": "C01:023_00",
+      "best_mask_iou": 0.6215277777777778
+     },
+     {
+      "frame": "C01_B01_frame_000114",
+      "unit": "C01:023_00",
+      "best_mask_iou": 0.445630081300813
+     },
+     {
+      "frame": "C03_A01_frame_000519",
+      "unit": "C03:090_02",
+      "best_mask_iou": 0.002395535543691035
+     },
+     {
+      "frame": "C03_A01_frame_000522",
+      "unit": "C03:090_02",
+      "best_mask_iou": 0.002822254042639359
+     },
+     {
+      "frame": "C03_A01_frame_000525",
+      "unit": "C03:090_02",
+      "best_mask_iou": 0.002322527430785427
+     }
+    ],
+    "mask_obb_fid005_raw": {
+     "mask": {
+      "tp": 7,
+      "fp": 269,
+      "fn": 7,
+      "precision": 0.025362318840579712,
+      "recall": 0.5,
+      "f1": 0.04827586206896552,
+      "median_iou_tp": 0.608193883439123,
+      "e2e_iou": 0.31587085865258,
+      "f1_ci95": [
+       0.0,
+       0.12548086942663436
+      ],
+      "e2e_iou_ci95": [
+       0.0,
+       0.5987406328291526
+      ],
+      "f1_iou0.5": 0.041379310344827586,
+      "f1_iou0.7": 0.013793103448275862
+     },
+     "obb": {
+      "tp": 6,
+      "fp": 270,
+      "fn": 8,
+      "precision": 0.021739130434782608,
+      "recall": 0.42857142857142855,
+      "f1": 0.041379310344827586,
+      "f1_ci95": [
+       0.0,
+       0.10959656781574585
+      ],
+      "angle_err_deg_median": 0.9545738277987112,
+      "n_angle_pairs": 2,
+      "center_err_px_median": 10.689648267668314,
+      "center_err_pct_long_side_median": 15.142317165032127,
+      "note": "goc chi tren cap trung khong co angle_unstable / obb_multi_part; khong gom vat bi bo sot"
+     },
+     "counts": {
+      "n_units_with_gold": 3,
+      "n_units": 25,
+      "n_frames": 269,
+      "n_frames_with_gold": 12,
+      "n_gold": 14,
+      "n_pred": 276,
+      "invalid_pred": 0
+     },
+     "geometry_version": "lvl.geometry 1.0",
+     "warning": "3 don vi co gold < 5: chi mo ta, khong ket luan (Andy #70)",
+     "report_rule": "CHI MO TA — khong trinh F1 / KTC khi < 5 don vi (CONS-020 E4)"
+    },
+    "sam_helps_box": {
+     "iou0.3": {
+      "f1_a": 0.054380664652567974,
+      "f1_b": 0.04229607250755287,
+      "delta": -0.012084592145015102,
+      "delta_ci95": [
+       -0.03756015718133251,
+       0.0
+      ],
+      "method": "bootstrap ghep cap theo don vi, n=2000, seed=0",
+      "a": "box VLM goc",
+      "b": "box suy tu mask SAM 3",
+      "sam_branch_errors": 0,
+      "limit": "SAM 3 chi duoc goi tren box VLM: do muc tinh chinh ung vien, khong chung minh tim vat VLM bo sot"
+     },
+     "iou0.5": {
+      "f1_a": 0.030211480362537766,
+      "f1_b": 0.030211480362537766,
+      "delta": 0.0,
+      "delta_ci95": [
+       0.0,
+       0.0
+      ],
+      "method": "bootstrap ghep cap theo don vi, n=2000, seed=0",
+      "a": "box VLM goc",
+      "b": "box suy tu mask SAM 3",
+      "sam_branch_errors": 0,
+      "limit": "SAM 3 chi duoc goi tren box VLM: do muc tinh chinh ung vien, khong chung minh tim vat VLM bo sot"
+     },
+     "iou0.7": {
+      "f1_a": 0.012084592145015106,
+      "f1_b": 0.012084592145015106,
+      "delta": 0.0,
+      "delta_ci95": [
+       0.0,
+       0.0
+      ],
+      "method": "bootstrap ghep cap theo don vi, n=2000, seed=0",
+      "a": "box VLM goc",
+      "b": "box suy tu mask SAM 3",
+      "sam_branch_errors": 0,
+      "limit": "SAM 3 chi duoc goi tren box VLM: do muc tinh chinh ung vien, khong chung minh tim vat VLM bo sot"
+     }
+    },
+    "vlm_unparsed": 3
+   },
+   "deposit": {
+    "gold_meta": {
+     "annotation_hash": "5c584693b26d1c8fafdd0242c97b5154b061900ce791f69ff55ac9fc6133d276",
+     "dataset_manifest_hash": "509b61d44aeef1a48b155d3d2418e3268e8b2412778a7b2396173536d34f0418",
+     "gold_version": 1,
+     "manifest_sha256": "58e62ea0c6f8737865ea6e677fc09d228558deffdcc270ce7aa79009e88d85f4"
+    },
+    "mask_rule": "all_gold_of_class_has_mask",
+    "assumption": "khung khong co gold cua lop = am tinh hop le vi nhan chuyen gia Hydro day du theo khung (D4, RPT-006 v1.1)",
+    "frames": {
+     "all": 289,
+     "mask_subset": 247,
+     "excluded_box_only_gold": 42,
+     "reason_excluded": "co gold cua lop nhung khong co mask (khung ngoai luot quay 1)"
+    },
+    "gold": {
+     "boxes": 73,
+     "masks_scored": 24,
+     "units_all": 5,
+     "units_with_mask": 4
+    },
+    "geometry_reference_gold_subset": {
+     "what": "box bao sat MASK GOLD vs BOX GOLD tren cung instance (subset co mask)",
+     "hit_iou0.3": 0.8333333333333334,
+     "hit_iou0.5": 0.5833333333333334,
+     "hit_iou0.7": 0.20833333333333334,
+     "n": 24
+    },
+    "mask_descriptive": [
+     {
+      "frame": "C01_A01_frame_000255",
+      "unit": "C01:015_00",
+      "best_mask_iou": 0.7530864197530864
+     },
+     {
+      "frame": "C01_A01_frame_000258",
+      "unit": "C01:015_00",
+      "best_mask_iou": 0.7326869806094183
+     },
+     {
+      "frame": "C01_A01_frame_000261",
+      "unit": "C01:015_00",
+      "best_mask_iou": 0.0
+     },
+     {
+      "frame": "C02_A01_frame_000380",
+      "unit": "C02:050_00",
+      "best_mask_iou": 0.6472780664106619
+     },
+     {
+      "frame": "C02_A01_frame_000383",
+      "unit": "C02:050_00",
+      "best_mask_iou": 0.6635212613473483
+     },
+     {
+      "frame": "C03_A01_frame_000447",
+      "unit": "C03:089_00",
+      "best_mask_iou": 0.6759840333581284
+     },
+     {
+      "frame": "C03_A01_frame_000450",
+      "unit": "C03:089_00",
+      "best_mask_iou": 0.6352084301875097
+     },
+     {
+      "frame": "C03_A01_frame_000450",
+      "unit": "C03:089_00",
+      "best_mask_iou": 0.0
+     },
+     {
+      "frame": "C03_A01_frame_000453",
+      "unit": "C03:089_00",
+      "best_mask_iou": 0.2574418897173318
+     },
+     {
+      "frame": "C03_A01_frame_000453",
+      "unit": "C03:089_00",
+      "best_mask_iou": 0.2959481361426256
+     },
+     {
+      "frame": "C03_A01_frame_000456",
+      "unit": "C03:089_00",
+      "best_mask_iou": 0.16880297705189168
+     },
+     {
+      "frame": "C03_A01_frame_000456",
+      "unit": "C03:089_00",
+      "best_mask_iou": 0.18000533075136396
+     },
+     {
+      "frame": "C03_A01_frame_000459",
+      "unit": "C03:089_00",
+      "best_mask_iou": 0.18503875791736218
+     },
+     {
+      "frame": "C03_A01_frame_000459",
+      "unit": "C03:089_00",
+      "best_mask_iou": 0.21663125075605932
+     },
+     {
+      "frame": "C03_A01_frame_000462",
+      "unit": "C03:089_00",
+      "best_mask_iou": 0.6306865731597094
+     },
+     {
+      "frame": "C03_A01_frame_000462",
+      "unit": "C03:089_00",
+      "best_mask_iou": 0.0
+     },
+     {
+      "frame": "C03_A01_frame_000465",
+      "unit": "C03:089_00",
+      "best_mask_iou": 0.26950470161065077
+     },
+     {
+      "frame": "C03_B01_frame_000423",
+      "unit": "C03:092_00",
+      "best_mask_iou": 0.0
+     },
+     {
+      "frame": "C03_B01_frame_000426",
+      "unit": "C03:092_00",
+      "best_mask_iou": 0.0
+     },
+     {
+      "frame": "C03_B01_frame_000429",
+      "unit": "C03:092_00",
+      "best_mask_iou": 0.0
+     },
+     {
+      "frame": "C03_B01_frame_000432",
+      "unit": "C03:092_00",
+      "best_mask_iou": 0.027951452739977935
+     },
+     {
+      "frame": "C03_B01_frame_000435",
+      "unit": "C03:092_00",
+      "best_mask_iou": 0.0
+     },
+     {
+      "frame": "C03_B01_frame_000438",
+      "unit": "C03:092_00",
+      "best_mask_iou": 0.0
+     },
+     {
+      "frame": "C03_B01_frame_000441",
+      "unit": "C03:092_00",
+      "best_mask_iou": 0.0
+     }
+    ],
+    "mask_obb_fid005_raw": {
+     "mask": {
+      "tp": 7,
+      "fp": 261,
+      "fn": 17,
+      "precision": 0.026119402985074626,
+      "recall": 0.2916666666666667,
+      "f1": 0.04794520547945205,
+      "median_iou_tp": 0.6635212613473483,
+      "e2e_iou": 0.19743549020107762,
+      "f1_ci95": [
+       0.0,
+       0.11399077356603944
+      ],
+      "e2e_iou_ci95": [
+       0.0,
+       0.6553996638790052
+      ],
+      "f1_iou0.5": 0.04794520547945205,
+      "f1_iou0.7": 0.0136986301369863
+     },
+     "obb": {
+      "tp": 11,
+      "fp": 257,
+      "fn": 13,
+      "precision": 0.041044776119402986,
+      "recall": 0.4583333333333333,
+      "f1": 0.07534246575342465,
+      "f1_ci95": [
+       0.0,
+       0.1968819640469468
+      ],
+      "angle_err_deg_median": 0.8288595013150624,
+      "n_angle_pairs": 2,
+      "center_err_px_median": 53.36252953632107,
+      "center_err_pct_long_side_median": 10.096211385347786,
+      "note": "goc chi tren cap trung khong co angle_unstable / obb_multi_part; khong gom vat bi bo sot"
+     },
+     "counts": {
+      "n_units_with_gold": 4,
+      "n_units": 19,
+      "n_frames": 247,
+      "n_frames_with_gold": 19,
+      "n_gold": 24,
+      "n_pred": 268,
+      "invalid_pred": 0
+     },
+     "geometry_version": "lvl.geometry 1.0",
+     "warning": "4 don vi co gold < 5: chi mo ta, khong ket luan (Andy #70)",
+     "report_rule": "CHI MO TA — khong trinh F1 / KTC khi < 5 don vi (CONS-020 E4)"
+    },
+    "sam_helps_box": {
+     "iou0.3": {
+      "f1_a": 0.14720812182741116,
+      "f1_b": 0.14720812182741116,
+      "delta": 0.0,
+      "delta_ci95": [
+       0.0,
+       0.0
+      ],
+      "method": "bootstrap ghep cap theo don vi, n=2000, seed=0",
+      "a": "box VLM goc",
+      "b": "box suy tu mask SAM 3",
+      "sam_branch_errors": 0,
+      "limit": "SAM 3 chi duoc goi tren box VLM: do muc tinh chinh ung vien, khong chung minh tim vat VLM bo sot"
+     },
+     "iou0.5": {
+      "f1_a": 0.10152284263959391,
+      "f1_b": 0.09644670050761421,
+      "delta": -0.005076142131979697,
+      "delta_ci95": [
+       -0.01421800947867298,
+       0.0
+      ],
+      "method": "bootstrap ghep cap theo don vi, n=2000, seed=0",
+      "a": "box VLM goc",
+      "b": "box suy tu mask SAM 3",
+      "sam_branch_errors": 0,
+      "limit": "SAM 3 chi duoc goi tren box VLM: do muc tinh chinh ung vien, khong chung minh tim vat VLM bo sot"
+     },
+     "iou0.7": {
+      "f1_a": 0.07614213197969544,
+      "f1_b": 0.07614213197969544,
+      "delta": 0.0,
+      "delta_ci95": [
+       0.0,
+       0.0
+      ],
+      "method": "bootstrap ghep cap theo don vi, n=2000, seed=0",
+      "a": "box VLM goc",
+      "b": "box suy tu mask SAM 3",
+      "sam_branch_errors": 0,
+      "limit": "SAM 3 chi duoc goi tren box VLM: do muc tinh chinh ung vien, khong chung minh tim vat VLM bo sot"
+     }
+    },
+    "vlm_unparsed": 24
+   },
+   "long_scratch": {
+    "gold_meta": {
+     "annotation_hash": "54ef52b4014604c6dfd2197f46d7ec645d91e46058fc4d99cc9154535aeee0ed",
+     "dataset_manifest_hash": "509b61d44aeef1a48b155d3d2418e3268e8b2412778a7b2396173536d34f0418",
+     "gold_version": 1,
+     "manifest_sha256": "ed35decca7638fd27a1f276b687ff46f311af395ffebeaa278d4498df08a6251"
+    },
+    "mask_rule": "all_gold_of_class_has_mask",
+    "assumption": "khung khong co gold cua lop = am tinh hop le vi nhan chuyen gia Hydro day du theo khung (D4, RPT-006 v1.1)",
+    "frames": {
+     "all": 289,
+     "mask_subset": 237,
+     "excluded_box_only_gold": 52,
+     "reason_excluded": "co gold cua lop nhung khong co mask (khung ngoai luot quay 1)"
+    },
+    "gold": {
+     "boxes": 119,
+     "masks_scored": 16,
+     "units_all": 2,
+     "units_with_mask": 2
+    },
+    "geometry_reference_gold_subset": {
+     "what": "box bao sat MASK GOLD vs BOX GOLD tren cung instance (subset co mask)",
+     "hit_iou0.3": 0.9375,
+     "hit_iou0.5": 0.9375,
+     "hit_iou0.7": 0.6875,
+     "n": 16
+    },
+    "mask_descriptive": [
+     {
+      "frame": "C01_A01_frame_000033",
+      "unit": "C01:004_00",
+      "best_mask_iou": 0.0
+     },
+     {
+      "frame": "C01_A01_frame_000036",
+      "unit": "C01:004_00",
+      "best_mask_iou": 0.0
+     },
+     {
+      "frame": "C01_A01_frame_000039",
+      "unit": "C01:004_00",
+      "best_mask_iou": 0.00023641521786571616
+     },
+     {
+      "frame": "C01_A01_frame_000039",
+      "unit": "C01:004_00",
+      "best_mask_iou": 0.03090730664316332
+     },
+     {
+      "frame": "C01_A01_frame_000042",
+      "unit": "C01:004_00",
+      "best_mask_iou": 0.0
+     },
+     {
+      "frame": "C01_A01_frame_000042",
+      "unit": "C01:004_00",
+      "best_mask_iou": 0.020666720620369484
+     },
+     {
+      "frame": "C01_A01_frame_000045",
+      "unit": "C01:004_00",
+      "best_mask_iou": 0.0
+     },
+     {
+      "frame": "C01_A01_frame_000048",
+      "unit": "C01:004_00",
+      "best_mask_iou": 0.0
+     },
+     {
+      "frame": "C01_A01_frame_000060",
+      "unit": "C01:004_00",
+      "best_mask_iou": 0.0
+     },
+     {
+      "frame": "C01_A01_frame_000063",
+      "unit": "C01:004_00",
+      "best_mask_iou": 0.0
+     },
+     {
+      "frame": "C01_A01_frame_000066",
+      "unit": "C01:004_00",
+      "best_mask_iou": 0.008744772147085982
+     },
+     {
+      "frame": "C01_A01_frame_000069",
+      "unit": "C01:004_00",
+      "best_mask_iou": 0.0
+     },
+     {
+      "frame": "C03_B01_frame_000465",
+      "unit": "C03:092_00",
+      "best_mask_iou": 0.002627471756468449
+     },
+     {
+      "frame": "C03_B01_frame_000468",
+      "unit": "C03:092_00",
+      "best_mask_iou": 0.0
+     },
+     {
+      "frame": "C03_B01_frame_000471",
+      "unit": "C03:092_00",
+      "best_mask_iou": 0.0
+     },
+     {
+      "frame": "C03_B01_frame_000474",
+      "unit": "C03:092_00",
+      "best_mask_iou": 0.0
+     }
+    ],
+    "mask_obb_fid005_raw": {
+     "mask": {
+      "tp": 0,
+      "fp": 244,
+      "fn": 16,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "median_iou_tp": null,
+      "e2e_iou": 0.0,
+      "f1_ci95": [
+       0.0,
+       0.0
+      ],
+      "e2e_iou_ci95": [
+       0.0,
+       0.0
+      ],
+      "f1_iou0.5": 0.0,
+      "f1_iou0.7": 0.0
+     },
+     "obb": {
+      "tp": 0,
+      "fp": 244,
+      "fn": 16,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "f1_ci95": [
+       0.0,
+       0.0
+      ],
+      "angle_err_deg_median": null,
+      "n_angle_pairs": 0,
+      "center_err_px_median": null,
+      "center_err_pct_long_side_median": null,
+      "note": "goc chi tren cap trung khong co angle_unstable / obb_multi_part; khong gom vat bi bo sot"
+     },
+     "counts": {
+      "n_units_with_gold": 2,
+      "n_units": 17,
+      "n_frames": 237,
+      "n_frames_with_gold": 14,
+      "n_gold": 16,
+      "n_pred": 244,
+      "invalid_pred": 0
+     },
+     "geometry_version": "lvl.geometry 1.0",
+     "warning": "2 don vi co gold < 5: chi mo ta, khong ket luan (Andy #70)",
+     "report_rule": "CHI MO TA — khong trinh F1 / KTC khi < 5 don vi (CONS-020 E4)"
+    },
+    "sam_helps_box": {
+     "iou0.3": {
+      "f1_a": 0.004819277108433735,
+      "f1_b": 0.004819277108433735,
+      "delta": 0.0,
+      "delta_ci95": [
+       0.0,
+       0.0
+      ],
+      "method": "bootstrap ghep cap theo don vi, n=2000, seed=0",
+      "a": "box VLM goc",
+      "b": "box suy tu mask SAM 3",
+      "sam_branch_errors": 0,
+      "limit": "SAM 3 chi duoc goi tren box VLM: do muc tinh chinh ung vien, khong chung minh tim vat VLM bo sot"
+     },
+     "iou0.5": {
+      "f1_a": 0.004819277108433735,
+      "f1_b": 0.004819277108433735,
+      "delta": 0.0,
+      "delta_ci95": [
+       0.0,
+       0.0
+      ],
+      "method": "bootstrap ghep cap theo don vi, n=2000, seed=0",
+      "a": "box VLM goc",
+      "b": "box suy tu mask SAM 3",
+      "sam_branch_errors": 0,
+      "limit": "SAM 3 chi duoc goi tren box VLM: do muc tinh chinh ung vien, khong chung minh tim vat VLM bo sot"
+     },
+     "iou0.7": {
+      "f1_a": 0.004819277108433735,
+      "f1_b": 0.004819277108433735,
+      "delta": 0.0,
+      "delta_ci95": [
+       0.0,
+       0.0
+      ],
+      "method": "bootstrap ghep cap theo don vi, n=2000, seed=0",
+      "a": "box VLM goc",
+      "b": "box suy tu mask SAM 3",
+      "sam_branch_errors": 0,
+      "limit": "SAM 3 chi duoc goi tren box VLM: do muc tinh chinh ung vien, khong chung minh tim vat VLM bo sot"
+     }
+    },
+    "vlm_unparsed": 1
+   },
+   "spaced_strand": {
+    "gold_meta": {
+     "annotation_hash": "bf4d23ce1736af4ddbffcb2f7eb48a99bee321001192b0c9e12567192001131e",
+     "dataset_manifest_hash": "509b61d44aeef1a48b155d3d2418e3268e8b2412778a7b2396173536d34f0418",
+     "gold_version": 1,
+     "manifest_sha256": "993e1ca5763e110f19d2e60447011d8229e29f6555952682051a92fe2582e79b"
+    },
+    "mask_rule": "all_gold_of_class_has_mask",
+    "assumption": "khung khong co gold cua lop = am tinh hop le vi nhan chuyen gia Hydro day du theo khung (D4, RPT-006 v1.1)",
+    "frames": {
+     "all": 289,
+     "mask_subset": 192,
+     "excluded_box_only_gold": 97,
+     "reason_excluded": "co gold cua lop nhung khong co mask (khung ngoai luot quay 1)"
+    },
+    "gold": {
+     "boxes": 124,
+     "masks_scored": 25,
+     "units_all": 4,
+     "units_with_mask": 4
+    },
+    "geometry_reference_gold_subset": {
+     "what": "box bao sat MASK GOLD vs BOX GOLD tren cung instance (subset co mask)",
+     "hit_iou0.3": 0.96,
+     "hit_iou0.5": 0.64,
+     "hit_iou0.7": 0.2,
+     "n": 25
+    },
+    "mask_descriptive": [
+     {
+      "frame": "C01_A01_frame_000018",
+      "unit": "C01:004_00",
+      "best_mask_iou": 0.01685463164997327
+     },
+     {
+      "frame": "C01_A01_frame_000018",
+      "unit": "C01:004_00",
+      "best_mask_iou": 0.025419525574629547
+     },
+     {
+      "frame": "C01_A01_frame_000024",
+      "unit": "C01:004_00",
+      "best_mask_iou": 0.020686375939221034
+     },
+     {
+      "frame": "C01_A01_frame_000027",
+      "unit": "C01:004_00",
+      "best_mask_iou": 0.021571124675964646
+     },
+     {
+      "frame": "C01_A01_frame_000027",
+      "unit": "C01:004_00",
+      "best_mask_iou": 0.01899580657295309
+     },
+     {
+      "frame": "C01_A01_frame_000033",
+      "unit": "C01:004_00",
+      "best_mask_iou": 0.013377372616373805
+     },
+     {
+      "frame": "C01_A01_frame_000036",
+      "unit": "C01:004_00",
+      "best_mask_iou": 0.021449233718153354
+     },
+     {
+      "frame": "C01_A01_frame_000039",
+      "unit": "C01:004_00",
+      "best_mask_iou": 0.023589342928364846
+     },
+     {
+      "frame": "C01_A01_frame_000042",
+      "unit": "C01:004_00",
+      "best_mask_iou": 0.024405118679194836
+     },
+     {
+      "frame": "C01_A01_frame_000045",
+      "unit": "C01:004_00",
+      "best_mask_iou": 0.013804906274528314
+     },
+     {
+      "frame": "C01_A01_frame_000060",
+      "unit": "C01:004_00",
+      "best_mask_iou": 0.007250965237345205
+     },
+     {
+      "frame": "C01_A01_frame_000063",
+      "unit": "C01:004_00",
+      "best_mask_iou": 0.012587237846531778
+     },
+     {
+      "frame": "C01_A01_frame_000066",
+      "unit": "C01:004_00",
+      "best_mask_iou": 0.033098987081904986
+     },
+     {
+      "frame": "C01_A01_frame_000069",
+      "unit": "C01:004_00",
+      "best_mask_iou": 0.036940588961927805
+     },
+     {
+      "frame": "C01_A01_frame_000072",
+      "unit": "C01:004_00",
+      "best_mask_iou": 0.03464997742243244
+     },
+     {
+      "frame": "C01_A01_frame_000252",
+      "unit": "C01:015_00",
+      "best_mask_iou": 0.009681628438312766
+     },
+     {
+      "frame": "C01_A01_frame_000255",
+      "unit": "C01:015_00",
+      "best_mask_iou": 0.008280503591955281
+     },
+     {
+      "frame": "C02_A01_frame_000197",
+      "unit": "C02:044_00",
+      "best_mask_iou": 0.42801553208279813
+     },
+     {
+      "frame": "C02_A01_frame_000200",
+      "unit": "C02:044_00",
+      "best_mask_iou": 0.5885519916118173
+     },
+     {
+      "frame": "C03_A01_frame_000579",
+      "unit": "C03:092_00",
+      "best_mask_iou": 0.008150369141100747
+     },
+     {
+      "frame": "C03_A01_frame_000585",
+      "unit": "C03:092_00",
+      "best_mask_iou": 0.0280902477680101
+     },
+     {
+      "frame": "C03_B01_frame_000468",
+      "unit": "C03:092_00",
+      "best_mask_iou": 0.005312125716099799
+     },
+     {
+      "frame": "C03_B01_frame_000471",
+      "unit": "C03:092_00",
+      "best_mask_iou": 0.02634357308714898
+     },
+     {
+      "frame": "C03_B01_frame_000474",
+      "unit": "C03:092_00",
+      "best_mask_iou": 0.02461633464829742
+     },
+     {
+      "frame": "C03_B01_frame_000477",
+      "unit": "C03:092_00",
+      "best_mask_iou": 0.014838693215163604
+     }
+    ],
+    "mask_obb_fid005_raw": {
+     "mask": {
+      "tp": 2,
+      "fp": 190,
+      "fn": 23,
+      "precision": 0.010416666666666666,
+      "recall": 0.08,
+      "f1": 0.018433179723502304,
+      "median_iou_tp": 0.5082837618473077,
+      "e2e_iou": 0.04066270094778462,
+      "f1_ci95": [
+       0.0,
+       0.0718562874251497
+      ],
+      "e2e_iou_ci95": [
+       0.0,
+       0.4066270094778462
+      ],
+      "f1_iou0.5": 0.009216589861751152,
+      "f1_iou0.7": 0.0
+     },
+     "obb": {
+      "tp": 2,
+      "fp": 190,
+      "fn": 23,
+      "precision": 0.010416666666666666,
+      "recall": 0.08,
+      "f1": 0.018433179723502304,
+      "f1_ci95": [
+       0.0,
+       0.0718562874251497
+      ],
+      "angle_err_deg_median": 7.213255672188922,
+      "n_angle_pairs": 1,
+      "center_err_px_median": 299.86444962729956,
+      "center_err_pct_long_side_median": 25.528354614841454,
+      "note": "goc chi tren cap trung khong co angle_unstable / obb_multi_part; khong gom vat bi bo sot"
+     },
+     "counts": {
+      "n_units_with_gold": 4,
+      "n_units": 15,
+      "n_frames": 192,
+      "n_frames_with_gold": 23,
+      "n_gold": 25,
+      "n_pred": 192,
+      "invalid_pred": 0
+     },
+     "geometry_version": "lvl.geometry 1.0",
+     "warning": "4 don vi co gold < 5: chi mo ta, khong ket luan (Andy #70)",
+     "report_rule": "CHI MO TA — khong trinh F1 / KTC khi < 5 don vi (CONS-020 E4)"
+    },
+    "sam_helps_box": {
+     "iou0.3": {
+      "f1_a": 0.01937046004842615,
+      "f1_b": 0.01937046004842615,
+      "delta": 0.0,
+      "delta_ci95": [
+       0.0,
+       0.0
+      ],
+      "method": "bootstrap ghep cap theo don vi, n=2000, seed=0",
+      "a": "box VLM goc",
+      "b": "box suy tu mask SAM 3",
+      "sam_branch_errors": 0,
+      "limit": "SAM 3 chi duoc goi tren box VLM: do muc tinh chinh ung vien, khong chung minh tim vat VLM bo sot"
+     },
+     "iou0.5": {
+      "f1_a": 0.0,
+      "f1_b": 0.0,
+      "delta": 0.0,
+      "delta_ci95": [
+       0.0,
+       0.0
+      ],
+      "method": "bootstrap ghep cap theo don vi, n=2000, seed=0",
+      "a": "box VLM goc",
+      "b": "box suy tu mask SAM 3",
+      "sam_branch_errors": 0,
+      "limit": "SAM 3 chi duoc goi tren box VLM: do muc tinh chinh ung vien, khong chung minh tim vat VLM bo sot"
+     },
+     "iou0.7": {
+      "f1_a": 0.0,
+      "f1_b": 0.0,
+      "delta": 0.0,
+      "delta_ci95": [
+       0.0,
+       0.0
+      ],
+      "method": "bootstrap ghep cap theo don vi, n=2000, seed=0",
+      "a": "box VLM goc",
+      "b": "box suy tu mask SAM 3",
+      "sam_branch_errors": 0,
+      "limit": "SAM 3 chi duoc goi tren box VLM: do muc tinh chinh ung vien, khong chung minh tim vat VLM bo sot"
+     }
+    },
+    "vlm_unparsed": 0
+   },
+   "welded_strand": {
+    "gold_meta": {
+     "annotation_hash": "8a10f11269017b039119addbe3d3d93374487e01dfd842f701173e9c8d9d30d9",
+     "dataset_manifest_hash": "509b61d44aeef1a48b155d3d2418e3268e8b2412778a7b2396173536d34f0418",
+     "gold_version": 1,
+     "manifest_sha256": "a6fce6f54522421c8a0d0faf07bbb959473665d2d4e5a7d84bafee7a87a11aab"
+    },
+    "mask_rule": "all_gold_of_class_has_mask",
+    "assumption": "khung khong co gold cua lop = am tinh hop le vi nhan chuyen gia Hydro day du theo khung (D4, RPT-006 v1.1)",
+    "frames": {
+     "all": 289,
+     "mask_subset": 244,
+     "excluded_box_only_gold": 45,
+     "reason_excluded": "co gold cua lop nhung khong co mask (khung ngoai luot quay 1)"
+    },
+    "gold": {
+     "boxes": 54,
+     "masks_scored": 9,
+     "units_all": 1,
+     "units_with_mask": 1
+    },
+    "geometry_reference_gold_subset": {
+     "what": "box bao sat MASK GOLD vs BOX GOLD tren cung instance (subset co mask)",
+     "hit_iou0.3": 1.0,
+     "hit_iou0.5": 1.0,
+     "hit_iou0.7": 1.0,
+     "n": 9
+    },
+    "mask_descriptive": [
+     {
+      "frame": "C01_A01_frame_000018",
+      "unit": "C01:004_00",
+      "best_mask_iou": 0.212486602357985
+     },
+     {
+      "frame": "C01_A01_frame_000036",
+      "unit": "C01:004_00",
+      "best_mask_iou": 0.5431394675043459
+     },
+     {
+      "frame": "C01_A01_frame_000039",
+      "unit": "C01:004_00",
+      "best_mask_iou": 0.5534973285237721
+     },
+     {
+      "frame": "C01_A01_frame_000042",
+      "unit": "C01:004_00",
+      "best_mask_iou": 0.5454752390105722
+     },
+     {
+      "frame": "C01_A01_frame_000045",
+      "unit": "C01:004_00",
+      "best_mask_iou": 0.5127418278852568
+     },
+     {
+      "frame": "C01_A01_frame_000063",
+      "unit": "C01:004_00",
+      "best_mask_iou": 0.009104407764872292
+     },
+     {
+      "frame": "C01_A01_frame_000066",
+      "unit": "C01:004_00",
+      "best_mask_iou": 0.6172577422577422
+     },
+     {
+      "frame": "C01_A01_frame_000069",
+      "unit": "C01:004_00",
+      "best_mask_iou": 0.7277880901018412
+     },
+     {
+      "frame": "C01_A01_frame_000072",
+      "unit": "C01:004_00",
+      "best_mask_iou": 0.03571089755977583
+     }
+    ],
+    "mask_obb_fid005_raw": {
+     "mask": {
+      "tp": 6,
+      "fp": 238,
+      "fn": 3,
+      "precision": 0.02459016393442623,
+      "recall": 0.6666666666666666,
+      "f1": 0.04743083003952569,
+      "median_iou_tp": 0.5494862837671721,
+      "e2e_iou": 0.38887774392039226,
+      "f1_ci95": [
+       0.0,
+       0.11287046468162526
+      ],
+      "e2e_iou_ci95": [
+       0.0,
+       0.38887774392039226
+      ],
+      "f1_iou0.5": 0.04743083003952569,
+      "f1_iou0.7": 0.007905138339920948
+     },
+     "obb": {
+      "tp": 7,
+      "fp": 237,
+      "fn": 2,
+      "precision": 0.028688524590163935,
+      "recall": 0.7777777777777778,
+      "f1": 0.05533596837944664,
+      "f1_ci95": [
+       0.0,
+       0.13168220879522946
+      ],
+      "angle_err_deg_median": 6.788958043841442,
+      "n_angle_pairs": 1,
+      "center_err_px_median": 5.763972441005145,
+      "center_err_pct_long_side_median": 2.9865142181373807,
+      "note": "goc chi tren cap trung khong co angle_unstable / obb_multi_part; khong gom vat bi bo sot"
+     },
+     "counts": {
+      "n_units_with_gold": 1,
+      "n_units": 21,
+      "n_frames": 244,
+      "n_frames_with_gold": 9,
+      "n_gold": 9,
+      "n_pred": 244,
+      "invalid_pred": 0
+     },
+     "geometry_version": "lvl.geometry 1.0",
+     "warning": "1 don vi co gold < 5: chi mo ta, khong ket luan (Andy #70)",
+     "report_rule": "CHI MO TA — khong trinh F1 / KTC khi < 5 don vi (CONS-020 E4)"
+    },
+    "sam_helps_box": {
+     "iou0.3": {
+      "f1_a": 0.09912536443148688,
+      "f1_b": 0.09329446064139942,
+      "delta": -0.005830903790087466,
+      "delta_ci95": [
+       -0.010187624912145712,
+       0.0
+      ],
+      "method": "bootstrap ghep cap theo don vi, n=2000, seed=0",
+      "a": "box VLM goc",
+      "b": "box suy tu mask SAM 3",
+      "sam_branch_errors": 0,
+      "limit": "SAM 3 chi duoc goi tren box VLM: do muc tinh chinh ung vien, khong chung minh tim vat VLM bo sot"
+     },
+     "iou0.5": {
+      "f1_a": 0.08746355685131195,
+      "f1_b": 0.08746355685131195,
+      "delta": 0.0,
+      "delta_ci95": [
+       0.0,
+       0.0
+      ],
+      "method": "bootstrap ghep cap theo don vi, n=2000, seed=0",
+      "a": "box VLM goc",
+      "b": "box suy tu mask SAM 3",
+      "sam_branch_errors": 0,
+      "limit": "SAM 3 chi duoc goi tren box VLM: do muc tinh chinh ung vien, khong chung minh tim vat VLM bo sot"
+     },
+     "iou0.7": {
+      "f1_a": 0.052478134110787174,
+      "f1_b": 0.0641399416909621,
+      "delta": 0.011661807580174925,
+      "delta_ci95": [
+       0.0,
+       0.020375249824291442
+      ],
+      "method": "bootstrap ghep cap theo don vi, n=2000, seed=0",
+      "a": "box VLM goc",
+      "b": "box suy tu mask SAM 3",
+      "sam_branch_errors": 0,
+      "limit": "SAM 3 chi duoc goi tren box VLM: do muc tinh chinh ung vien, khong chung minh tim vat VLM bo sot"
+     }
+    },
+    "vlm_unparsed": 0
+   }
+  }
+ },
+ "qwen3vl_4b": {
+  "coord_scale": "rel1000",
+  "per_class": {
+   "bent_strand": {
+    "gold_meta": {
+     "annotation_hash": "0ae87b5e406329d73fa49816bcc7efc1775b8815c02cf4c934b8f5774134e85f",
+     "dataset_manifest_hash": "509b61d44aeef1a48b155d3d2418e3268e8b2412778a7b2396173536d34f0418",
+     "gold_version": 1,
+     "manifest_sha256": "aefca5e118ade357d3d9be05214d4ba72a67ee69fcc428d576d751a32d51fa45"
+    },
+    "mask_rule": "all_gold_of_class_has_mask",
+    "assumption": "khung khong co gold cua lop = am tinh hop le vi nhan chuyen gia Hydro day du theo khung (D4, RPT-006 v1.1)",
+    "frames": {
+     "all": 289,
+     "mask_subset": 276,
+     "excluded_box_only_gold": 13,
+     "reason_excluded": "co gold cua lop nhung khong co mask (khung ngoai luot quay 1)"
+    },
+    "gold": {
+     "boxes": 21,
+     "masks_scored": 8,
+     "units_all": 1,
+     "units_with_mask": 1
+    },
+    "geometry_reference_gold_subset": {
+     "what": "box bao sat MASK GOLD vs BOX GOLD tren cung instance (subset co mask)",
+     "hit_iou0.3": 0.875,
+     "hit_iou0.5": 0.625,
+     "hit_iou0.7": 0.0,
+     "n": 8
+    },
+    "mask_descriptive": [
+     {
+      "frame": "C03_B01_frame_000435",
+      "unit": "C03:092_00",
+      "best_mask_iou": 0.030402823964958726
+     },
+     {
+      "frame": "C03_B01_frame_000438",
+      "unit": "C03:092_00",
+      "best_mask_iou": 0.02689486113480654
+     },
+     {
+      "frame": "C03_B01_frame_000441",
+      "unit": "C03:092_00",
+      "best_mask_iou": 0.03702119904803662
+     },
+     {
+      "frame": "C03_B01_frame_000444",
+      "unit": "C03:092_00",
+      "best_mask_iou": 0.04735064846281301
+     },
+     {
+      "frame": "C03_B01_frame_000474",
+      "unit": "C03:092_00",
+      "best_mask_iou": 0.0
+     },
+     {
+      "frame": "C03_B01_frame_000477",
+      "unit": "C03:092_00",
+      "best_mask_iou": 0.05610883733742329
+     },
+     {
+      "frame": "C03_B01_frame_000480",
+      "unit": "C03:092_00",
+      "best_mask_iou": 0.0
+     },
+     {
+      "frame": "C03_B01_frame_000483",
+      "unit": "C03:092_00",
+      "best_mask_iou": 0.0
+     }
+    ],
+    "mask_obb_fid005_raw": {
+     "mask": {
+      "tp": 0,
+      "fp": 276,
+      "fn": 8,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "median_iou_tp": null,
+      "e2e_iou": 0.0,
+      "f1_ci95": [
+       0.0,
+       0.0
+      ],
+      "e2e_iou_ci95": [
+       0.0,
+       0.0
+      ],
+      "f1_iou0.5": 0.0,
+      "f1_iou0.7": 0.0
+     },
+     "obb": {
+      "tp": 0,
+      "fp": 276,
+      "fn": 8,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "f1_ci95": [
+       0.0,
+       0.0
+      ],
+      "angle_err_deg_median": null,
+      "n_angle_pairs": 0,
+      "center_err_px_median": null,
+      "center_err_pct_long_side_median": null,
+      "note": "goc chi tren cap trung khong co angle_unstable / obb_multi_part; khong gom vat bi bo sot"
+     },
+     "counts": {
+      "n_units_with_gold": 1,
+      "n_units": 23,
+      "n_frames": 276,
+      "n_frames_with_gold": 8,
+      "n_gold": 8,
+      "n_pred": 276,
+      "invalid_pred": 0
+     },
+     "geometry_version": "lvl.geometry 1.0",
+     "warning": "1 don vi co gold < 5: chi mo ta, khong ket luan (Andy #70)",
+     "report_rule": "CHI MO TA — khong trinh F1 / KTC khi < 5 don vi (CONS-020 E4)"
+    },
+    "sam_helps_box": {
+     "iou0.3": {
+      "f1_a": 0.0,
+      "f1_b": 0.0,
+      "delta": 0.0,
+      "delta_ci95": [
+       0.0,
+       0.0
+      ],
+      "method": "bootstrap ghep cap theo don vi, n=2000, seed=0",
+      "a": "box VLM goc",
+      "b": "box suy tu mask SAM 3",
+      "sam_branch_errors": 0,
+      "limit": "SAM 3 chi duoc goi tren box VLM: do muc tinh chinh ung vien, khong chung minh tim vat VLM bo sot"
+     },
+     "iou0.5": {
+      "f1_a": 0.0,
+      "f1_b": 0.0,
+      "delta": 0.0,
+      "delta_ci95": [
+       0.0,
+       0.0
+      ],
+      "method": "bootstrap ghep cap theo don vi, n=2000, seed=0",
+      "a": "box VLM goc",
+      "b": "box suy tu mask SAM 3",
+      "sam_branch_errors": 0,
+      "limit": "SAM 3 chi duoc goi tren box VLM: do muc tinh chinh ung vien, khong chung minh tim vat VLM bo sot"
+     },
+     "iou0.7": {
+      "f1_a": 0.0,
+      "f1_b": 0.0,
+      "delta": 0.0,
+      "delta_ci95": [
+       0.0,
+       0.0
+      ],
+      "method": "bootstrap ghep cap theo don vi, n=2000, seed=0",
+      "a": "box VLM goc",
+      "b": "box suy tu mask SAM 3",
+      "sam_branch_errors": 0,
+      "limit": "SAM 3 chi duoc goi tren box VLM: do muc tinh chinh ung vien, khong chung minh tim vat VLM bo sot"
+     }
+    },
+    "vlm_unparsed": 0
+   },
+   "broken_strand": {
+    "gold_meta": {
+     "annotation_hash": "a9fb971b079d3ddba957881bea198cd4ae3bb9db33f9cec41ade175705f4a0b7",
+     "dataset_manifest_hash": "509b61d44aeef1a48b155d3d2418e3268e8b2412778a7b2396173536d34f0418",
+     "gold_version": 1,
+     "manifest_sha256": "6054a213c37f23930a08922da5bfabb6720ac108f3a2b3c648fa69fe01193df5"
+    },
+    "mask_rule": "all_gold_of_class_has_mask",
+    "assumption": "khung khong co gold cua lop = am tinh hop le vi nhan chuyen gia Hydro day du theo khung (D4, RPT-006 v1.1)",
+    "frames": {
+     "all": 289,
+     "mask_subset": 244,
+     "excluded_box_only_gold": 45,
+     "reason_excluded": "co gold cua lop nhung khong co mask (khung ngoai luot quay 1)"
+    },
+    "gold": {
+     "boxes": 69,
+     "masks_scored": 9,
+     "units_all": 3,
+     "units_with_mask": 2
+    },
+    "geometry_reference_gold_subset": {
+     "what": "box bao sat MASK GOLD vs BOX GOLD tren cung instance (subset co mask)",
+     "hit_iou0.3": 0.6666666666666666,
+     "hit_iou0.5": 0.6666666666666666,
+     "hit_iou0.7": 0.4444444444444444,
+     "n": 9
+    },
+    "mask_descriptive": [
+     {
+      "frame": "C01_A01_frame_000252",
+      "unit": "C01:015_00",
+      "best_mask_iou": 0.5550874918988983
+     },
+     {
+      "frame": "C03_A01_frame_000579",
+      "unit": "C03:092_00",
+      "best_mask_iou": 0.0
+     },
+     {
+      "frame": "C03_A01_frame_000585",
+      "unit": "C03:092_00",
+      "best_mask_iou": 0.3744740532959327
+     },
+     {
+      "frame": "C03_A01_frame_000585",
+      "unit": "C03:092_00",
+      "best_mask_iou": 0.9543315703082255
+     },
+     {
+      "frame": "C03_B01_frame_000471",
+      "unit": "C03:092_00",
+      "best_mask_iou": 0.3876795298491799
+     },
+     {
+      "frame": "C03_B01_frame_000474",
+      "unit": "C03:092_00",
+      "best_mask_iou": 0.4168807043049834
+     },
+     {
+      "frame": "C03_B01_frame_000477",
+      "unit": "C03:092_00",
+      "best_mask_iou": 0.5369236575598096
+     },
+     {
+      "frame": "C03_B01_frame_000480",
+      "unit": "C03:092_00",
+      "best_mask_iou": 0.9075690257061251
+     },
+     {
+      "frame": "C03_B01_frame_000483",
+      "unit": "C03:092_00",
+      "best_mask_iou": 0.9555431358601768
+     }
+    ],
+    "mask_obb_fid005_raw": {
+     "mask": {
+      "tp": 8,
+      "fp": 213,
+      "fn": 1,
+      "precision": 0.03619909502262444,
+      "recall": 0.8888888888888888,
+      "f1": 0.06956521739130435,
+      "median_iou_tp": 0.546005574729354,
+      "e2e_iou": 0.5653876854203701,
+      "f1_ci95": [
+       0.0,
+       0.20276497695852536
+      ],
+      "e2e_iou_ci95": [
+       0.0,
+       0.5666752096105542
+      ],
+      "f1_iou0.5": 0.043478260869565216,
+      "f1_iou0.7": 0.02608695652173913
+     },
+     "obb": {
+      "tp": 7,
+      "fp": 214,
+      "fn": 2,
+      "precision": 0.03167420814479638,
+      "recall": 0.7777777777777778,
+      "f1": 0.06086956521739131,
+      "f1_ci95": [
+       0.0,
+       0.17500288018433177
+      ],
+      "angle_err_deg_median": 0.14304480454619295,
+      "n_angle_pairs": 4,
+      "center_err_px_median": 15.439658227555917,
+      "center_err_pct_long_side_median": 1.042940972691199,
+      "note": "goc chi tren cap trung khong co angle_unstable / obb_multi_part; khong gom vat bi bo sot"
+     },
+     "counts": {
+      "n_units_with_gold": 2,
+      "n_units": 15,
+      "n_frames": 244,
+      "n_frames_with_gold": 8,
+      "n_gold": 9,
+      "n_pred": 221,
+      "invalid_pred": 0
+     },
+     "geometry_version": "lvl.geometry 1.0",
+     "warning": "2 don vi co gold < 5: chi mo ta, khong ket luan (Andy #70)",
+     "report_rule": "CHI MO TA — khong trinh F1 / KTC khi < 5 don vi (CONS-020 E4)"
+    },
+    "sam_helps_box": {
+     "iou0.3": {
+      "f1_a": 0.191044776119403,
+      "f1_b": 0.19701492537313434,
+      "delta": 0.005970149253731349,
+      "delta_ci95": [
+       0.0,
+       0.01875146943573666
+      ],
+      "method": "bootstrap ghep cap theo don vi, n=2000, seed=0",
+      "a": "box VLM goc",
+      "b": "box suy tu mask SAM 3",
+      "sam_branch_errors": 0,
+      "limit": "SAM 3 chi duoc goi tren box VLM: do muc tinh chinh ung vien, khong chung minh tim vat VLM bo sot"
+     },
+     "iou0.5": {
+      "f1_a": 0.1791044776119403,
+      "f1_b": 0.16716417910447762,
+      "delta": -0.011940298507462671,
+      "delta_ci95": [
+       -0.03347280334728034,
+       0.0
+      ],
+      "method": "bootstrap ghep cap theo don vi, n=2000, seed=0",
+      "a": "box VLM goc",
+      "b": "box suy tu mask SAM 3",
+      "sam_branch_errors": 0,
+      "limit": "SAM 3 chi duoc goi tren box VLM: do muc tinh chinh ung vien, khong chung minh tim vat VLM bo sot"
+     },
+     "iou0.7": {
+      "f1_a": 0.11940298507462686,
+      "f1_b": 0.11343283582089553,
+      "delta": -0.0059701492537313355,
+      "delta_ci95": [
+       -0.018958471704697687,
+       0.017317899491812522
+      ],
+      "method": "bootstrap ghep cap theo don vi, n=2000, seed=0",
+      "a": "box VLM goc",
+      "b": "box suy tu mask SAM 3",
+      "sam_branch_errors": 0,
+      "limit": "SAM 3 chi duoc goi tren box VLM: do muc tinh chinh ung vien, khong chung minh tim vat VLM bo sot"
+     }
+    },
+    "vlm_unparsed": 0
+   },
+   "crushed": {
+    "gold_meta": {
+     "annotation_hash": "9276dfc63e40ad2d873398f91666bb74f4b0d676e7d394691fa57e2661badc8f",
+     "dataset_manifest_hash": "509b61d44aeef1a48b155d3d2418e3268e8b2412778a7b2396173536d34f0418",
+     "gold_version": 1,
+     "manifest_sha256": "c18fe25d3fc5181b1287b0420979dca9a7289c18fde819754cb8e3f6c7370a2f"
+    },
+    "mask_rule": "all_gold_of_class_has_mask",
+    "assumption": "khung khong co gold cua lop = am tinh hop le vi nhan chuyen gia Hydro day du theo khung (D4, RPT-006 v1.1)",
+    "frames": {
+     "all": 289,
+     "mask_subset": 269,
+     "excluded_box_only_gold": 20,
+     "reason_excluded": "co gold cua lop nhung khong co mask (khung ngoai luot quay 1)"
+    },
+    "gold": {
+     "boxes": 34,
+     "masks_scored": 14,
+     "units_all": 3,
+     "units_with_mask": 3
+    },
+    "geometry_reference_gold_subset": {
+     "what": "box bao sat MASK GOLD vs BOX GOLD tren cung instance (subset co mask)",
+     "hit_iou0.3": 1.0,
+     "hit_iou0.5": 0.42857142857142855,
+     "hit_iou0.7": 0.07142857142857142,
+     "n": 14
+    },
+    "mask_descriptive": [
+     {
+      "frame": "C01_B01_frame_000069",
+      "unit": "C01:022_00",
+      "best_mask_iou": 0.6193910256410257
+     },
+     {
+      "frame": "C01_B01_frame_000072",
+      "unit": "C01:022_00",
+      "best_mask_iou": 0.6708754208754208
+     },
+     {
+      "frame": "C01_B01_frame_000072",
+      "unit": "C01:022_00",
+      "best_mask_iou": 0.0
+     },
+     {
+      "frame": "C01_B01_frame_000075",
+      "unit": "C01:022_00",
+      "best_mask_iou": 0.6685170499603489
+     },
+     {
+      "frame": "C01_B01_frame_000075",
+      "unit": "C01:022_00",
+      "best_mask_iou": 0.0
+     },
+     {
+      "frame": "C01_B01_frame_000078",
+      "unit": "C01:022_00",
+      "best_mask_iou": 0.43306213017751477
+     },
+     {
+      "frame": "C01_B01_frame_000081",
+      "unit": "C01:022_00",
+      "best_mask_iou": 0.8860265417642467
+     },
+     {
+      "frame": "C01_B01_frame_000084",
+      "unit": "C01:022_00",
+      "best_mask_iou": 0.0021318462145011926
+     },
+     {
+      "frame": "C01_B01_frame_000108",
+      "unit": "C01:023_00",
+      "best_mask_iou": 0.8246951219512195
+     },
+     {
+      "frame": "C01_B01_frame_000111",
+      "unit": "C01:023_00",
+      "best_mask_iou": 0.6791707798617966
+     },
+     {
+      "frame": "C01_B01_frame_000114",
+      "unit": "C01:023_00",
+      "best_mask_iou": 0.8215384615384616
+     },
+     {
+      "frame": "C03_A01_frame_000519",
+      "unit": "C03:090_02",
+      "best_mask_iou": 0.2880771881461061
+     },
+     {
+      "frame": "C03_A01_frame_000522",
+      "unit": "C03:090_02",
+      "best_mask_iou": 0.002822509194400547
+     },
+     {
+      "frame": "C03_A01_frame_000525",
+      "unit": "C03:090_02",
+      "best_mask_iou": 0.0
+     }
+    ],
+    "mask_obb_fid005_raw": {
+     "mask": {
+      "tp": 8,
+      "fp": 259,
+      "fn": 6,
+      "precision": 0.0299625468164794,
+      "recall": 0.5714285714285714,
+      "f1": 0.05693950177935943,
+      "median_iou_tp": 0.6750231003686087,
+      "e2e_iou": 0.4002340379835738,
+      "f1_ci95": [
+       0.0,
+       0.14791342412451333
+      ],
+      "e2e_iou_ci95": [
+       0.0,
+       0.7751347877838258
+      ],
+      "f1_iou0.5": 0.0498220640569395,
+      "f1_iou0.7": 0.021352313167259787
+     },
+     "obb": {
+      "tp": 7,
+      "fp": 260,
+      "fn": 7,
+      "precision": 0.026217228464419477,
+      "recall": 0.5,
+      "f1": 0.0498220640569395,
+      "f1_ci95": [
+       0.0,
+       0.1292899021855861
+      ],
+      "angle_err_deg_median": 0.9469602172651435,
+      "n_angle_pairs": 3,
+      "center_err_px_median": 4.419127966546463,
+      "center_err_pct_long_side_median": 4.501151591887128,
+      "note": "goc chi tren cap trung khong co angle_unstable / obb_multi_part; khong gom vat bi bo sot"
+     },
+     "counts": {
+      "n_units_with_gold": 3,
+      "n_units": 25,
+      "n_frames": 269,
+      "n_frames_with_gold": 12,
+      "n_gold": 14,
+      "n_pred": 267,
+      "invalid_pred": 0
+     },
+     "geometry_version": "lvl.geometry 1.0",
+     "warning": "3 don vi co gold < 5: chi mo ta, khong ket luan (Andy #70)",
+     "report_rule": "CHI MO TA — khong trinh F1 / KTC khi < 5 don vi (CONS-020 E4)"
+    },
+    "sam_helps_box": {
+     "iou0.3": {
+      "f1_a": 0.055900621118012424,
+      "f1_b": 0.043478260869565216,
+      "delta": -0.012422360248447208,
+      "delta_ci95": [
+       -0.02836879432624112,
+       0.0
+      ],
+      "method": "bootstrap ghep cap theo don vi, n=2000, seed=0",
+      "a": "box VLM goc",
+      "b": "box suy tu mask SAM 3",
+      "sam_branch_errors": 0,
+      "limit": "SAM 3 chi duoc goi tren box VLM: do muc tinh chinh ung vien, khong chung minh tim vat VLM bo sot"
+     },
+     "iou0.5": {
+      "f1_a": 0.031055900621118012,
+      "f1_b": 0.006211180124223602,
+      "delta": -0.024844720496894408,
+      "delta_ci95": [
+       -0.0620222097046753,
+       0.0
+      ],
+      "method": "bootstrap ghep cap theo don vi, n=2000, seed=0",
+      "a": "box VLM goc",
+      "b": "box suy tu mask SAM 3",
+      "sam_branch_errors": 0,
+      "limit": "SAM 3 chi duoc goi tren box VLM: do muc tinh chinh ung vien, khong chung minh tim vat VLM bo sot"
+     },
+     "iou0.7": {
+      "f1_a": 0.012422360248447204,
+      "f1_b": 0.006211180124223602,
+      "delta": -0.006211180124223602,
+      "delta_ci95": [
+       -0.01892744479495268,
+       0.0
+      ],
+      "method": "bootstrap ghep cap theo don vi, n=2000, seed=0",
+      "a": "box VLM goc",
+      "b": "box suy tu mask SAM 3",
+      "sam_branch_errors": 0,
+      "limit": "SAM 3 chi duoc goi tren box VLM: do muc tinh chinh ung vien, khong chung minh tim vat VLM bo sot"
+     }
+    },
+    "vlm_unparsed": 0
+   },
+   "deposit": {
+    "gold_meta": {
+     "annotation_hash": "5c584693b26d1c8fafdd0242c97b5154b061900ce791f69ff55ac9fc6133d276",
+     "dataset_manifest_hash": "509b61d44aeef1a48b155d3d2418e3268e8b2412778a7b2396173536d34f0418",
+     "gold_version": 1,
+     "manifest_sha256": "58e62ea0c6f8737865ea6e677fc09d228558deffdcc270ce7aa79009e88d85f4"
+    },
+    "mask_rule": "all_gold_of_class_has_mask",
+    "assumption": "khung khong co gold cua lop = am tinh hop le vi nhan chuyen gia Hydro day du theo khung (D4, RPT-006 v1.1)",
+    "frames": {
+     "all": 289,
+     "mask_subset": 247,
+     "excluded_box_only_gold": 42,
+     "reason_excluded": "co gold cua lop nhung khong co mask (khung ngoai luot quay 1)"
+    },
+    "gold": {
+     "boxes": 73,
+     "masks_scored": 24,
+     "units_all": 5,
+     "units_with_mask": 4
+    },
+    "geometry_reference_gold_subset": {
+     "what": "box bao sat MASK GOLD vs BOX GOLD tren cung instance (subset co mask)",
+     "hit_iou0.3": 0.8333333333333334,
+     "hit_iou0.5": 0.5833333333333334,
+     "hit_iou0.7": 0.20833333333333334,
+     "n": 24
+    },
+    "mask_descriptive": [
+     {
+      "frame": "C01_A01_frame_000255",
+      "unit": "C01:015_00",
+      "best_mask_iou": 0.6770186335403726
+     },
+     {
+      "frame": "C01_A01_frame_000258",
+      "unit": "C01:015_00",
+      "best_mask_iou": 0.7584187408491947
+     },
+     {
+      "frame": "C01_A01_frame_000261",
+      "unit": "C01:015_00",
+      "best_mask_iou": 0.7863849765258216
+     },
+     {
+      "frame": "C02_A01_frame_000380",
+      "unit": "C02:050_00",
+      "best_mask_iou": 0.6478889139760668
+     },
+     {
+      "frame": "C02_A01_frame_000383",
+      "unit": "C02:050_00",
+      "best_mask_iou": 0.6663481065583562
+     },
+     {
+      "frame": "C03_A01_frame_000447",
+      "unit": "C03:089_00",
+      "best_mask_iou": 0.8082651349565394
+     },
+     {
+      "frame": "C03_A01_frame_000450",
+      "unit": "C03:089_00",
+      "best_mask_iou": 0.6779492928596068
+     },
+     {
+      "frame": "C03_A01_frame_000450",
+      "unit": "C03:089_00",
+      "best_mask_iou": 0.0
+     },
+     {
+      "frame": "C03_A01_frame_000453",
+      "unit": "C03:089_00",
+      "best_mask_iou": 0.17961148283264533
+     },
+     {
+      "frame": "C03_A01_frame_000453",
+      "unit": "C03:089_00",
+      "best_mask_iou": 0.13954735405158294
+     },
+     {
+      "frame": "C03_A01_frame_000456",
+      "unit": "C03:089_00",
+      "best_mask_iou": 0.16874942212827213
+     },
+     {
+      "frame": "C03_A01_frame_000456",
+      "unit": "C03:089_00",
+      "best_mask_iou": 0.1799567871695596
+     },
+     {
+      "frame": "C03_A01_frame_000459",
+      "unit": "C03:089_00",
+      "best_mask_iou": 0.1466612779284047
+     },
+     {
+      "frame": "C03_A01_frame_000459",
+      "unit": "C03:089_00",
+      "best_mask_iou": 0.17310159148886828
+     },
+     {
+      "frame": "C03_A01_frame_000462",
+      "unit": "C03:089_00",
+      "best_mask_iou": 0.32789246543335443
+     },
+     {
+      "frame": "C03_A01_frame_000462",
+      "unit": "C03:089_00",
+      "best_mask_iou": 0.11447747656958582
+     },
+     {
+      "frame": "C03_A01_frame_000465",
+      "unit": "C03:089_00",
+      "best_mask_iou": 0.16503727051236766
+     },
+     {
+      "frame": "C03_B01_frame_000423",
+      "unit": "C03:092_00",
+      "best_mask_iou": 0.0
+     },
+     {
+      "frame": "C03_B01_frame_000426",
+      "unit": "C03:092_00",
+      "best_mask_iou": 0.0
+     },
+     {
+      "frame": "C03_B01_frame_000429",
+      "unit": "C03:092_00",
+      "best_mask_iou": 0.0
+     },
+     {
+      "frame": "C03_B01_frame_000432",
+      "unit": "C03:092_00",
+      "best_mask_iou": 0.028196640921907563
+     },
+     {
+      "frame": "C03_B01_frame_000435",
+      "unit": "C03:092_00",
+      "best_mask_iou": 0.028912773139101084
+     },
+     {
+      "frame": "C03_B01_frame_000438",
+      "unit": "C03:092_00",
+      "best_mask_iou": 0.0
+     },
+     {
+      "frame": "C03_B01_frame_000441",
+      "unit": "C03:092_00",
+      "best_mask_iou": 0.0
+     }
+    ],
+    "mask_obb_fid005_raw": {
+     "mask": {
+      "tp": 8,
+      "fp": 233,
+      "fn": 16,
+      "precision": 0.03319502074688797,
+      "recall": 0.3333333333333333,
+      "f1": 0.06037735849056604,
+      "median_iou_tp": 0.6774839631999897,
+      "e2e_iou": 0.22292359436247133,
+      "f1_ci95": [
+       0.0,
+       0.13793897981884629
+      ],
+      "e2e_iou_ci95": [
+       0.0,
+       0.7406074503051295
+      ],
+      "f1_iou0.5": 0.052830188679245285,
+      "f1_iou0.7": 0.022641509433962263
+     },
+     "obb": {
+      "tp": 11,
+      "fp": 230,
+      "fn": 13,
+      "precision": 0.04564315352697095,
+      "recall": 0.4583333333333333,
+      "f1": 0.0830188679245283,
+      "f1_ci95": [
+       0.0,
+       0.20001792114695333
+      ],
+      "angle_err_deg_median": 0.5640942885501619,
+      "n_angle_pairs": 2,
+      "center_err_px_median": 47.134824457348415,
+      "center_err_pct_long_side_median": 8.399772814192874,
+      "note": "goc chi tren cap trung khong co angle_unstable / obb_multi_part; khong gom vat bi bo sot"
+     },
+     "counts": {
+      "n_units_with_gold": 4,
+      "n_units": 19,
+      "n_frames": 247,
+      "n_frames_with_gold": 19,
+      "n_gold": 24,
+      "n_pred": 241,
+      "invalid_pred": 0
+     },
+     "geometry_version": "lvl.geometry 1.0",
+     "warning": "4 don vi co gold < 5: chi mo ta, khong ket luan (Andy #70)",
+     "report_rule": "CHI MO TA — khong trinh F1 / KTC khi < 5 don vi (CONS-020 E4)"
+    },
+    "sam_helps_box": {
+     "iou0.3": {
+      "f1_a": 0.1404494382022472,
+      "f1_b": 0.1348314606741573,
+      "delta": -0.005617977528089901,
+      "delta_ci95": [
+       -0.01600106951871659,
+       0.0
+      ],
+      "method": "bootstrap ghep cap theo don vi, n=2000, seed=0",
+      "a": "box VLM goc",
+      "b": "box suy tu mask SAM 3",
+      "sam_branch_errors": 0,
+      "limit": "SAM 3 chi duoc goi tren box VLM: do muc tinh chinh ung vien, khong chung minh tim vat VLM bo sot"
+     },
+     "iou0.5": {
+      "f1_a": 0.10674157303370786,
+      "f1_b": 0.08426966292134831,
+      "delta": -0.02247191011235955,
+      "delta_ci95": [
+       -0.0640042780748663,
+       0.0
+      ],
+      "method": "bootstrap ghep cap theo don vi, n=2000, seed=0",
+      "a": "box VLM goc",
+      "b": "box suy tu mask SAM 3",
+      "sam_branch_errors": 0,
+      "limit": "SAM 3 chi duoc goi tren box VLM: do muc tinh chinh ung vien, khong chung minh tim vat VLM bo sot"
+     },
+     "iou0.7": {
+      "f1_a": 0.06741573033707865,
+      "f1_b": 0.06741573033707865,
+      "delta": 0.0,
+      "delta_ci95": [
+       0.0,
+       0.0
+      ],
+      "method": "bootstrap ghep cap theo don vi, n=2000, seed=0",
+      "a": "box VLM goc",
+      "b": "box suy tu mask SAM 3",
+      "sam_branch_errors": 0,
+      "limit": "SAM 3 chi duoc goi tren box VLM: do muc tinh chinh ung vien, khong chung minh tim vat VLM bo sot"
+     }
+    },
+    "vlm_unparsed": 0
+   },
+   "long_scratch": {
+    "gold_meta": {
+     "annotation_hash": "54ef52b4014604c6dfd2197f46d7ec645d91e46058fc4d99cc9154535aeee0ed",
+     "dataset_manifest_hash": "509b61d44aeef1a48b155d3d2418e3268e8b2412778a7b2396173536d34f0418",
+     "gold_version": 1,
+     "manifest_sha256": "ed35decca7638fd27a1f276b687ff46f311af395ffebeaa278d4498df08a6251"
+    },
+    "mask_rule": "all_gold_of_class_has_mask",
+    "assumption": "khung khong co gold cua lop = am tinh hop le vi nhan chuyen gia Hydro day du theo khung (D4, RPT-006 v1.1)",
+    "frames": {
+     "all": 289,
+     "mask_subset": 237,
+     "excluded_box_only_gold": 52,
+     "reason_excluded": "co gold cua lop nhung khong co mask (khung ngoai luot quay 1)"
+    },
+    "gold": {
+     "boxes": 119,
+     "masks_scored": 16,
+     "units_all": 2,
+     "units_with_mask": 2
+    },
+    "geometry_reference_gold_subset": {
+     "what": "box bao sat MASK GOLD vs BOX GOLD tren cung instance (subset co mask)",
+     "hit_iou0.3": 0.9375,
+     "hit_iou0.5": 0.9375,
+     "hit_iou0.7": 0.6875,
+     "n": 16
+    },
+    "mask_descriptive": [
+     {
+      "frame": "C01_A01_frame_000033",
+      "unit": "C01:004_00",
+      "best_mask_iou": 0.0
+     },
+     {
+      "frame": "C01_A01_frame_000036",
+      "unit": "C01:004_00",
+      "best_mask_iou": 0.0
+     },
+     {
+      "frame": "C01_A01_frame_000039",
+      "unit": "C01:004_00",
+      "best_mask_iou": 0.008551201215143037
+     },
+     {
+      "frame": "C01_A01_frame_000039",
+      "unit": "C01:004_00",
+      "best_mask_iou": 0.026566362472122313
+     },
+     {
+      "frame": "C01_A01_frame_000042",
+      "unit": "C01:004_00",
+      "best_mask_iou": 0.025697537035353994
+     },
+     {
+      "frame": "C01_A01_frame_000042",
+      "unit": "C01:004_00",
+      "best_mask_iou": 0.016201875013108314
+     },
+     {
+      "frame": "C01_A01_frame_000045",
+      "unit": "C01:004_00",
+      "best_mask_iou": 0.04776034845435454
+     },
+     {
+      "frame": "C01_A01_frame_000048",
+      "unit": "C01:004_00",
+      "best_mask_iou": 0.057670072234533264
+     },
+     {
+      "frame": "C01_A01_frame_000060",
+      "unit": "C01:004_00",
+      "best_mask_iou": 0.05309545646959221
+     },
+     {
+      "frame": "C01_A01_frame_000063",
+      "unit": "C01:004_00",
+      "best_mask_iou": 0.0
+     },
+     {
+      "frame": "C01_A01_frame_000066",
+      "unit": "C01:004_00",
+      "best_mask_iou": 0.04930561175481251
+     },
+     {
+      "frame": "C01_A01_frame_000069",
+      "unit": "C01:004_00",
+      "best_mask_iou": 0.025011114684211175
+     },
+     {
+      "frame": "C03_B01_frame_000465",
+      "unit": "C03:092_00",
+      "best_mask_iou": 0.005729769907161852
+     },
+     {
+      "frame": "C03_B01_frame_000468",
+      "unit": "C03:092_00",
+      "best_mask_iou": 0.0
+     },
+     {
+      "frame": "C03_B01_frame_000471",
+      "unit": "C03:092_00",
+      "best_mask_iou": 0.0
+     },
+     {
+      "frame": "C03_B01_frame_000474",
+      "unit": "C03:092_00",
+      "best_mask_iou": 0.007738082939025146
+     }
+    ],
+    "mask_obb_fid005_raw": {
+     "mask": {
+      "tp": 0,
+      "fp": 239,
+      "fn": 16,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "median_iou_tp": null,
+      "e2e_iou": 0.0,
+      "f1_ci95": [
+       0.0,
+       0.0
+      ],
+      "e2e_iou_ci95": [
+       0.0,
+       0.0
+      ],
+      "f1_iou0.5": 0.0,
+      "f1_iou0.7": 0.0
+     },
+     "obb": {
+      "tp": 0,
+      "fp": 239,
+      "fn": 16,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "f1_ci95": [
+       0.0,
+       0.0
+      ],
+      "angle_err_deg_median": null,
+      "n_angle_pairs": 0,
+      "center_err_px_median": null,
+      "center_err_pct_long_side_median": null,
+      "note": "goc chi tren cap trung khong co angle_unstable / obb_multi_part; khong gom vat bi bo sot"
+     },
+     "counts": {
+      "n_units_with_gold": 2,
+      "n_units": 17,
+      "n_frames": 237,
+      "n_frames_with_gold": 14,
+      "n_gold": 16,
+      "n_pred": 239,
+      "invalid_pred": 0
+     },
+     "geometry_version": "lvl.geometry 1.0",
+     "warning": "2 don vi co gold < 5: chi mo ta, khong ket luan (Andy #70)",
+     "report_rule": "CHI MO TA — khong trinh F1 / KTC khi < 5 don vi (CONS-020 E4)"
+    },
+    "sam_helps_box": {
+     "iou0.3": {
+      "f1_a": 0.01951219512195122,
+      "f1_b": 0.00975609756097561,
+      "delta": -0.00975609756097561,
+      "delta_ci95": [
+       -0.01587354146956796,
+       0.0
+      ],
+      "method": "bootstrap ghep cap theo don vi, n=2000, seed=0",
+      "a": "box VLM goc",
+      "b": "box suy tu mask SAM 3",
+      "sam_branch_errors": 0,
+      "limit": "SAM 3 chi duoc goi tren box VLM: do muc tinh chinh ung vien, khong chung minh tim vat VLM bo sot"
+     },
+     "iou0.5": {
+      "f1_a": 0.0,
+      "f1_b": 0.0,
+      "delta": 0.0,
+      "delta_ci95": [
+       0.0,
+       0.0
+      ],
+      "method": "bootstrap ghep cap theo don vi, n=2000, seed=0",
+      "a": "box VLM goc",
+      "b": "box suy tu mask SAM 3",
+      "sam_branch_errors": 0,
+      "limit": "SAM 3 chi duoc goi tren box VLM: do muc tinh chinh ung vien, khong chung minh tim vat VLM bo sot"
+     },
+     "iou0.7": {
+      "f1_a": 0.0,
+      "f1_b": 0.0,
+      "delta": 0.0,
+      "delta_ci95": [
+       0.0,
+       0.0
+      ],
+      "method": "bootstrap ghep cap theo don vi, n=2000, seed=0",
+      "a": "box VLM goc",
+      "b": "box suy tu mask SAM 3",
+      "sam_branch_errors": 0,
+      "limit": "SAM 3 chi duoc goi tren box VLM: do muc tinh chinh ung vien, khong chung minh tim vat VLM bo sot"
+     }
+    },
+    "vlm_unparsed": 0
+   },
+   "spaced_strand": {
+    "gold_meta": {
+     "annotation_hash": "bf4d23ce1736af4ddbffcb2f7eb48a99bee321001192b0c9e12567192001131e",
+     "dataset_manifest_hash": "509b61d44aeef1a48b155d3d2418e3268e8b2412778a7b2396173536d34f0418",
+     "gold_version": 1,
+     "manifest_sha256": "993e1ca5763e110f19d2e60447011d8229e29f6555952682051a92fe2582e79b"
+    },
+    "mask_rule": "all_gold_of_class_has_mask",
+    "assumption": "khung khong co gold cua lop = am tinh hop le vi nhan chuyen gia Hydro day du theo khung (D4, RPT-006 v1.1)",
+    "frames": {
+     "all": 289,
+     "mask_subset": 192,
+     "excluded_box_only_gold": 97,
+     "reason_excluded": "co gold cua lop nhung khong co mask (khung ngoai luot quay 1)"
+    },
+    "gold": {
+     "boxes": 124,
+     "masks_scored": 25,
+     "units_all": 4,
+     "units_with_mask": 4
+    },
+    "geometry_reference_gold_subset": {
+     "what": "box bao sat MASK GOLD vs BOX GOLD tren cung instance (subset co mask)",
+     "hit_iou0.3": 0.96,
+     "hit_iou0.5": 0.64,
+     "hit_iou0.7": 0.2,
+     "n": 25
+    },
+    "mask_descriptive": [
+     {
+      "frame": "C01_A01_frame_000018",
+      "unit": "C01:004_00",
+      "best_mask_iou": 0.01685593147556442
+     },
+     {
+      "frame": "C01_A01_frame_000018",
+      "unit": "C01:004_00",
+      "best_mask_iou": 0.025421485923009916
+     },
+     {
+      "frame": "C01_A01_frame_000024",
+      "unit": "C01:004_00",
+      "best_mask_iou": 0.020686015647315363
+     },
+     {
+      "frame": "C01_A01_frame_000027",
+      "unit": "C01:004_00",
+      "best_mask_iou": 0.02157339709000309
+     },
+     {
+      "frame": "C01_A01_frame_000027",
+      "unit": "C01:004_00",
+      "best_mask_iou": 0.018994681906990836
+     },
+     {
+      "frame": "C01_A01_frame_000033",
+      "unit": "C01:004_00",
+      "best_mask_iou": 0.013376406513115714
+     },
+     {
+      "frame": "C01_A01_frame_000036",
+      "unit": "C01:004_00",
+      "best_mask_iou": 0.02144803118566861
+     },
+     {
+      "frame": "C01_A01_frame_000039",
+      "unit": "C01:004_00",
+      "best_mask_iou": 0.023588309895669114
+     },
+     {
+      "frame": "C01_A01_frame_000042",
+      "unit": "C01:004_00",
+      "best_mask_iou": 0.024405118679194836
+     },
+     {
+      "frame": "C01_A01_frame_000045",
+      "unit": "C01:004_00",
+      "best_mask_iou": 0.01380524413972019
+     },
+     {
+      "frame": "C01_A01_frame_000060",
+      "unit": "C01:004_00",
+      "best_mask_iou": 0.007250108460634962
+     },
+     {
+      "frame": "C01_A01_frame_000063",
+      "unit": "C01:004_00",
+      "best_mask_iou": 0.012587237846531778
+     },
+     {
+      "frame": "C01_A01_frame_000066",
+      "unit": "C01:004_00",
+      "best_mask_iou": 0.03304784105252425
+     },
+     {
+      "frame": "C01_A01_frame_000069",
+      "unit": "C01:004_00",
+      "best_mask_iou": 0.0369404591419861
+     },
+     {
+      "frame": "C01_A01_frame_000072",
+      "unit": "C01:004_00",
+      "best_mask_iou": 0.03465125595648079
+     },
+     {
+      "frame": "C01_A01_frame_000252",
+      "unit": "C01:015_00",
+      "best_mask_iou": 0.00968232558466283
+     },
+     {
+      "frame": "C01_A01_frame_000255",
+      "unit": "C01:015_00",
+      "best_mask_iou": 0.008279212817979921
+     },
+     {
+      "frame": "C02_A01_frame_000197",
+      "unit": "C02:044_00",
+      "best_mask_iou": 0.42804367132278415
+     },
+     {
+      "frame": "C02_A01_frame_000200",
+      "unit": "C02:044_00",
+      "best_mask_iou": 0.5887052135537437
+     },
+     {
+      "frame": "C03_A01_frame_000579",
+      "unit": "C03:092_00",
+      "best_mask_iou": 0.008149997809611426
+     },
+     {
+      "frame": "C03_A01_frame_000585",
+      "unit": "C03:092_00",
+      "best_mask_iou": 0.029433666258192083
+     },
+     {
+      "frame": "C03_B01_frame_000468",
+      "unit": "C03:092_00",
+      "best_mask_iou": 0.005311541284833882
+     },
+     {
+      "frame": "C03_B01_frame_000471",
+      "unit": "C03:092_00",
+      "best_mask_iou": 0.02633960040821909
+     },
+     {
+      "frame": "C03_B01_frame_000474",
+      "unit": "C03:092_00",
+      "best_mask_iou": 0.02458372523281413
+     },
+     {
+      "frame": "C03_B01_frame_000477",
+      "unit": "C03:092_00",
+      "best_mask_iou": 0.014833520389075944
+     }
+    ],
+    "mask_obb_fid005_raw": {
+     "mask": {
+      "tp": 2,
+      "fp": 190,
+      "fn": 23,
+      "precision": 0.010416666666666666,
+      "recall": 0.08,
+      "f1": 0.018433179723502304,
+      "median_iou_tp": 0.5083744424382639,
+      "e2e_iou": 0.04066995539506111,
+      "f1_ci95": [
+       0.0,
+       0.0718562874251497
+      ],
+      "e2e_iou_ci95": [
+       0.0,
+       0.40669955395061114
+      ],
+      "f1_iou0.5": 0.009216589861751152,
+      "f1_iou0.7": 0.0
+     },
+     "obb": {
+      "tp": 2,
+      "fp": 190,
+      "fn": 23,
+      "precision": 0.010416666666666666,
+      "recall": 0.08,
+      "f1": 0.018433179723502304,
+      "f1_ci95": [
+       0.0,
+       0.0718562874251497
+      ],
+      "angle_err_deg_median": 7.213255672188922,
+      "n_angle_pairs": 1,
+      "center_err_px_median": 299.86444962729956,
+      "center_err_pct_long_side_median": 25.528354614841454,
+      "note": "goc chi tren cap trung khong co angle_unstable / obb_multi_part; khong gom vat bi bo sot"
+     },
+     "counts": {
+      "n_units_with_gold": 4,
+      "n_units": 15,
+      "n_frames": 192,
+      "n_frames_with_gold": 23,
+      "n_gold": 25,
+      "n_pred": 192,
+      "invalid_pred": 0
+     },
+     "geometry_version": "lvl.geometry 1.0",
+     "warning": "4 don vi co gold < 5: chi mo ta, khong ket luan (Andy #70)",
+     "report_rule": "CHI MO TA — khong trinh F1 / KTC khi < 5 don vi (CONS-020 E4)"
+    },
+    "sam_helps_box": {
+     "iou0.3": {
+      "f1_a": 0.01937046004842615,
+      "f1_b": 0.01937046004842615,
+      "delta": 0.0,
+      "delta_ci95": [
+       0.0,
+       0.0
+      ],
+      "method": "bootstrap ghep cap theo don vi, n=2000, seed=0",
+      "a": "box VLM goc",
+      "b": "box suy tu mask SAM 3",
+      "sam_branch_errors": 0,
+      "limit": "SAM 3 chi duoc goi tren box VLM: do muc tinh chinh ung vien, khong chung minh tim vat VLM bo sot"
+     },
+     "iou0.5": {
+      "f1_a": 0.0,
+      "f1_b": 0.0,
+      "delta": 0.0,
+      "delta_ci95": [
+       0.0,
+       0.0
+      ],
+      "method": "bootstrap ghep cap theo don vi, n=2000, seed=0",
+      "a": "box VLM goc",
+      "b": "box suy tu mask SAM 3",
+      "sam_branch_errors": 0,
+      "limit": "SAM 3 chi duoc goi tren box VLM: do muc tinh chinh ung vien, khong chung minh tim vat VLM bo sot"
+     },
+     "iou0.7": {
+      "f1_a": 0.0,
+      "f1_b": 0.0,
+      "delta": 0.0,
+      "delta_ci95": [
+       0.0,
+       0.0
+      ],
+      "method": "bootstrap ghep cap theo don vi, n=2000, seed=0",
+      "a": "box VLM goc",
+      "b": "box suy tu mask SAM 3",
+      "sam_branch_errors": 0,
+      "limit": "SAM 3 chi duoc goi tren box VLM: do muc tinh chinh ung vien, khong chung minh tim vat VLM bo sot"
+     }
+    },
+    "vlm_unparsed": 0
+   },
+   "welded_strand": {
+    "gold_meta": {
+     "annotation_hash": "8a10f11269017b039119addbe3d3d93374487e01dfd842f701173e9c8d9d30d9",
+     "dataset_manifest_hash": "509b61d44aeef1a48b155d3d2418e3268e8b2412778a7b2396173536d34f0418",
+     "gold_version": 1,
+     "manifest_sha256": "a6fce6f54522421c8a0d0faf07bbb959473665d2d4e5a7d84bafee7a87a11aab"
+    },
+    "mask_rule": "all_gold_of_class_has_mask",
+    "assumption": "khung khong co gold cua lop = am tinh hop le vi nhan chuyen gia Hydro day du theo khung (D4, RPT-006 v1.1)",
+    "frames": {
+     "all": 289,
+     "mask_subset": 244,
+     "excluded_box_only_gold": 45,
+     "reason_excluded": "co gold cua lop nhung khong co mask (khung ngoai luot quay 1)"
+    },
+    "gold": {
+     "boxes": 54,
+     "masks_scored": 9,
+     "units_all": 1,
+     "units_with_mask": 1
+    },
+    "geometry_reference_gold_subset": {
+     "what": "box bao sat MASK GOLD vs BOX GOLD tren cung instance (subset co mask)",
+     "hit_iou0.3": 1.0,
+     "hit_iou0.5": 1.0,
+     "hit_iou0.7": 1.0,
+     "n": 9
+    },
+    "mask_descriptive": [
+     {
+      "frame": "C01_A01_frame_000018",
+      "unit": "C01:004_00",
+      "best_mask_iou": 0.22310344827586207
+     },
+     {
+      "frame": "C01_A01_frame_000036",
+      "unit": "C01:004_00",
+      "best_mask_iou": 0.5486094169309588
+     },
+     {
+      "frame": "C01_A01_frame_000039",
+      "unit": "C01:004_00",
+      "best_mask_iou": 0.5494019690271487
+     },
+     {
+      "frame": "C01_A01_frame_000042",
+      "unit": "C01:004_00",
+      "best_mask_iou": 0.5423643077545652
+     },
+     {
+      "frame": "C01_A01_frame_000045",
+      "unit": "C01:004_00",
+      "best_mask_iou": 0.061801166323288054
+     },
+     {
+      "frame": "C01_A01_frame_000063",
+      "unit": "C01:004_00",
+      "best_mask_iou": 0.0
+     },
+     {
+      "frame": "C01_A01_frame_000066",
+      "unit": "C01:004_00",
+      "best_mask_iou": 0.621003996003996
+     },
+     {
+      "frame": "C01_A01_frame_000069",
+      "unit": "C01:004_00",
+      "best_mask_iou": 0.733497191011236
+     },
+     {
+      "frame": "C01_A01_frame_000072",
+      "unit": "C01:004_00",
+      "best_mask_iou": 0.03571604278826556
+     }
+    ],
+    "mask_obb_fid005_raw": {
+     "mask": {
+      "tp": 5,
+      "fp": 26,
+      "fn": 4,
+      "precision": 0.16129032258064516,
+      "recall": 0.5555555555555556,
+      "f1": 0.25,
+      "median_iou_tp": 0.5494019690271487,
+      "e2e_iou": 0.33276409785865607,
+      "f1_ci95": [
+       0.0,
+       0.45467607105538066
+      ],
+      "e2e_iou_ci95": [
+       0.0,
+       0.33276409785865607
+      ],
+      "f1_iou0.5": 0.25,
+      "f1_iou0.7": 0.05
+     },
+     "obb": {
+      "tp": 6,
+      "fp": 25,
+      "fn": 3,
+      "precision": 0.1935483870967742,
+      "recall": 0.6666666666666666,
+      "f1": 0.3,
+      "f1_ci95": [
+       0.0,
+       0.5456112852664567
+      ],
+      "angle_err_deg_median": 6.632513146639597,
+      "n_angle_pairs": 1,
+      "center_err_px_median": 4.827597985566035,
+      "center_err_pct_long_side_median": 2.378160115121717,
+      "note": "goc chi tren cap trung khong co angle_unstable / obb_multi_part; khong gom vat bi bo sot"
+     },
+     "counts": {
+      "n_units_with_gold": 1,
+      "n_units": 21,
+      "n_frames": 244,
+      "n_frames_with_gold": 9,
+      "n_gold": 9,
+      "n_pred": 31,
+      "invalid_pred": 0
+     },
+     "geometry_version": "lvl.geometry 1.0",
+     "warning": "1 don vi co gold < 5: chi mo ta, khong ket luan (Andy #70)",
+     "report_rule": "CHI MO TA — khong trinh F1 / KTC khi < 5 don vi (CONS-020 E4)"
+    },
+    "sam_helps_box": {
+     "iou0.3": {
+      "f1_a": 0.48854961832061067,
+      "f1_b": 0.48854961832061067,
+      "delta": 0.0,
+      "delta_ci95": [
+       0.0,
+       0.0
+      ],
+      "method": "bootstrap ghep cap theo don vi, n=2000, seed=0",
+      "a": "box VLM goc",
+      "b": "box suy tu mask SAM 3",
+      "sam_branch_errors": 0,
+      "limit": "SAM 3 chi duoc goi tren box VLM: do muc tinh chinh ung vien, khong chung minh tim vat VLM bo sot"
+     },
+     "iou0.5": {
+      "f1_a": 0.4732824427480916,
+      "f1_b": 0.4580152671755725,
+      "delta": -0.01526717557251911,
+      "delta_ci95": [
+       -0.017700096148185858,
+       0.0
+      ],
+      "method": "bootstrap ghep cap theo don vi, n=2000, seed=0",
+      "a": "box VLM goc",
+      "b": "box suy tu mask SAM 3",
+      "sam_branch_errors": 0,
+      "limit": "SAM 3 chi duoc goi tren box VLM: do muc tinh chinh ung vien, khong chung minh tim vat VLM bo sot"
+     },
+     "iou0.7": {
+      "f1_a": 0.42748091603053434,
+      "f1_b": 0.42748091603053434,
+      "delta": 0.0,
+      "delta_ci95": [
+       0.0,
+       0.0
+      ],
+      "method": "bootstrap ghep cap theo don vi, n=2000, seed=0",
+      "a": "box VLM goc",
+      "b": "box suy tu mask SAM 3",
+      "sam_branch_errors": 0,
+      "limit": "SAM 3 chi duoc goi tren box VLM: do muc tinh chinh ung vien, khong chung minh tim vat VLM bo sot"
+     }
+    },
+    "vlm_unparsed": 0
+   }
+  }
+ }
+}
