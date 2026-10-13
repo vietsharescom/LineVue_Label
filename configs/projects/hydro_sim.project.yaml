@@ -25,6 +25,18 @@ model_licences:                        # FID-004 v1.0 §3.1 + §3.2a — cong li
     model_revision: 3c879f39826c281e95690f02c7821c4de09afae7  # .cache/huggingface/download/*.metadata
     end_use_checked: true
     end_use_note: "hydro_sim: nghien cuu noi bo tren dataset cong khai anh cap dien Hydro-Quebec (LVL-DS-001); khong quan su / chien tranh, khong nganh hat nhan, khong gian diep, khong vu khi, khong ITAR (khoan 1.b.v); Andy xac nhan #172. Chi ap cho du an nay — du an LineVue that phai xac nhan rieng."
+  mask2former:                         # LVL-FID-007 v1.1 Q15 = A (Andy #364): HO SO XAC NHAN, khong phai van ban licence (HF "License: other")
+    accepted_by: Andy Phan
+    date: 2026-10-13
+    license_name: "other (HF, khong dieu khoan) — repo code MIT theo Auto_Label TP-019 (V2)"
+    license_file: projects/hydro_sim/models/pretrain/LICENSE_mask2former_note.txt   # ghi chu xac nhan (ngoai git)
+    license_file_sha256: b07439123b62f95f91aed23f4d01a0426bc2a458e26ee91c2ef449f4eccc3f8d
+    model_id: facebook/mask2former-swin-tiny-coco-instance
+    checkpoint: D:/Auto_Label/experiments/mask2former_swin_tiny_A_run_B_e20/best   # CHI DOC; fine-tune tren Hydro (production_lock 2026-10-08)
+    checkpoint_sha256: 3129cc9ff299d063c4ede5ed3609cfc0bc0f6706554a9cf717d691a8f39676a3   # dir_sha256 kieu Auto_Label, kiem 2026-10-13
+    allowed_for_client: false
+    end_use_checked: true
+    end_use_note: "hydro_sim: nghien cuu noi bo, khong thuong mai, dataset cong khai Hydro (CC BY-NC-SA 4.0). Du an khach CAM toi khi doc xong dieu khoan nguon chinh (Q15 B) hoac train tu backbone licence ro (Q15 C)."
 split:                                 # FID-009 v1.0 — tao 1 lan cho phien ban split, khong tu sinh lai; co dinh TRUOC khi xem ket qua model
   split_version: 3                     # v1 hash 70/30 truoc (lech FID-009 §3.5) · v2 dung §3.5 nhung khung sach chia hash -> VAL 0 khung sach · v3 khung sach phan tang nhu mot lop; v1, v2 giu lam ho so
   mode: dataset                        # §3.5: Hydro da co nhan -> buoc B tren toan bo nhom loi (RPT-005 v1.0 E0)
