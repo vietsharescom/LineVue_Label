@@ -1,0 +1,16 @@
+{
+ "exp": "LVL-EXP-011",
+ "command": [
+  "python",
+  "experiments/LVL-EXP-011_20261013_QWEN_POINT_SAM3_GOLD/exp011.py"
+ ],
+ "git_commit": "60bec298a91185b605429935769094c38b760160",
+ "git_dirty": true,
+ "python": "3.11.9",
+ "platform": "Windows-10-10.0.26200-SP0",
+ "gpu": "NVIDIA GeForce RTX 2060, 6144 MiB",
+ "started_utc": "2026-10-13T15:03:13+00:00",
+ "log": "runs/LVL-EXP-011/stdout_20261013T150313Z.log",
+ "exit_code": 0,
+ "ended_utc": "2026-10-13T15:53:04+00:00"
+}

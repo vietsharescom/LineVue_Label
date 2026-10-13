@@ -1,0 +1,636 @@
+{
+ "frames": 12,
+ "seeds": {
+  "0": {
+   "threshold": 0.6,
+   "threshold_sweep_trainval": [
+    {
+     "t": 0.1,
+     "tp": 6,
+     "fp": 66,
+     "fn": 0,
+     "precision": 0.08333333333333333,
+     "recall": 1.0,
+     "f1": 0.15384615384615385
+    },
+    {
+     "t": 0.15,
+     "tp": 6,
+     "fp": 28,
+     "fn": 0,
+     "precision": 0.17647058823529413,
+     "recall": 1.0,
+     "f1": 0.3
+    },
+    {
+     "t": 0.2,
+     "tp": 6,
+     "fp": 17,
+     "fn": 0,
+     "precision": 0.2608695652173913,
+     "recall": 1.0,
+     "f1": 0.41379310344827586
+    },
+    {
+     "t": 0.25,
+     "tp": 6,
+     "fp": 10,
+     "fn": 0,
+     "precision": 0.375,
+     "recall": 1.0,
+     "f1": 0.5454545454545454
+    },
+    {
+     "t": 0.3,
+     "tp": 6,
+     "fp": 5,
+     "fn": 0,
+     "precision": 0.5454545454545454,
+     "recall": 1.0,
+     "f1": 0.7058823529411765
+    },
+    {
+     "t": 0.35,
+     "tp": 6,
+     "fp": 3,
+     "fn": 0,
+     "precision": 0.6666666666666666,
+     "recall": 1.0,
+     "f1": 0.8
+    },
+    {
+     "t": 0.4,
+     "tp": 6,
+     "fp": 2,
+     "fn": 0,
+     "precision": 0.75,
+     "recall": 1.0,
+     "f1": 0.8571428571428571
+    },
+    {
+     "t": 0.5,
+     "tp": 5,
+     "fp": 1,
+     "fn": 1,
+     "precision": 0.8333333333333334,
+     "recall": 0.8333333333333334,
+     "f1": 0.8333333333333334
+    },
+    {
+     "t": 0.6,
+     "tp": 5,
+     "fp": 0,
+     "fn": 1,
+     "precision": 1.0,
+     "recall": 0.8333333333333334,
+     "f1": 0.9090909090909091
+    }
+   ],
+   "gold289": {
+    "n_frames": 12,
+    "n_gold": 31,
+    "n_drafts": 0,
+    "box_class_aware": {
+     "tp": 0,
+     "fp": 0,
+     "fn": 31,
+     "precision": null,
+     "recall": 0.0,
+     "f1": 0.0,
+     "f1_ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "box_class_agnostic": {
+     "tp": 0,
+     "fp": 0,
+     "fn": 31,
+     "precision": null,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "point_class_aware": {
+     "tp": 0,
+     "fp": 0,
+     "fn": 31,
+     "precision": null,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "per_class": {
+     "bent_strand": {
+      "n_gold": 0,
+      "box": {
+       "tp": 0,
+       "fp": 0,
+       "fn": 0,
+       "precision": null,
+       "recall": null,
+       "f1": null
+      },
+      "point": {
+       "tp": 0,
+       "fp": 0,
+       "fn": 0,
+       "precision": null,
+       "recall": null,
+       "f1": null
+      },
+      "mask_obb": null
+     },
+     "broken_strand": {
+      "n_gold": 0,
+      "box": {
+       "tp": 0,
+       "fp": 0,
+       "fn": 0,
+       "precision": null,
+       "recall": null,
+       "f1": null
+      },
+      "point": {
+       "tp": 0,
+       "fp": 0,
+       "fn": 0,
+       "precision": null,
+       "recall": null,
+       "f1": null
+      },
+      "mask_obb": null
+     },
+     "crushed": {
+      "n_gold": 0,
+      "box": {
+       "tp": 0,
+       "fp": 0,
+       "fn": 0,
+       "precision": null,
+       "recall": null,
+       "f1": null
+      },
+      "point": {
+       "tp": 0,
+       "fp": 0,
+       "fn": 0,
+       "precision": null,
+       "recall": null,
+       "f1": null
+      },
+      "mask_obb": null
+     },
+     "deposit": {
+      "n_gold": 0,
+      "box": {
+       "tp": 0,
+       "fp": 0,
+       "fn": 0,
+       "precision": null,
+       "recall": null,
+       "f1": null
+      },
+      "point": {
+       "tp": 0,
+       "fp": 0,
+       "fn": 0,
+       "precision": null,
+       "recall": null,
+       "f1": null
+      },
+      "mask_obb": null
+     },
+     "long_scratch": {
+      "n_gold": 11,
+      "box": {
+       "tp": 0,
+       "fp": 0,
+       "fn": 11,
+       "precision": null,
+       "recall": 0.0,
+       "f1": 0.0
+      },
+      "point": {
+       "tp": 0,
+       "fp": 0,
+       "fn": 11,
+       "precision": null,
+       "recall": 0.0,
+       "f1": 0.0
+      },
+      "mask_obb": {
+       "mask": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 11,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "median_iou_tp": null,
+        "e2e_iou": 0.0,
+        "f1_ci95": [
+         0.0,
+         0.0
+        ],
+        "e2e_iou_ci95": [
+         0.0,
+         0.0
+        ],
+        "f1_iou0.5": 0.0,
+        "f1_iou0.7": 0.0
+       },
+       "obb": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 11,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "f1_ci95": [
+         0.0,
+         0.0
+        ],
+        "angle_err_deg_median": null,
+        "n_angle_pairs": 0,
+        "center_err_px_median": null,
+        "center_err_pct_long_side_median": null,
+        "note": "goc chi tren cap trung khong co angle_unstable / obb_multi_part; khong gom vat bi bo sot"
+       },
+       "counts": {
+        "n_units_with_gold": 1,
+        "n_units": 1,
+        "n_frames": 12,
+        "n_frames_with_gold": 9,
+        "n_gold": 11,
+        "n_pred": 0,
+        "invalid_pred": 0
+       },
+       "geometry_version": "lvl.geometry 1.0",
+       "warning": "1 don vi co gold < 5: chi mo ta, khong ket luan (Andy #70)"
+      }
+     },
+     "spaced_strand": {
+      "n_gold": 13,
+      "box": {
+       "tp": 0,
+       "fp": 0,
+       "fn": 13,
+       "precision": null,
+       "recall": 0.0,
+       "f1": 0.0
+      },
+      "point": {
+       "tp": 0,
+       "fp": 0,
+       "fn": 13,
+       "precision": null,
+       "recall": 0.0,
+       "f1": 0.0
+      },
+      "mask_obb": {
+       "mask": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 13,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "median_iou_tp": null,
+        "e2e_iou": 0.0,
+        "f1_ci95": [
+         0.0,
+         0.0
+        ],
+        "e2e_iou_ci95": [
+         0.0,
+         0.0
+        ],
+        "f1_iou0.5": 0.0,
+        "f1_iou0.7": 0.0
+       },
+       "obb": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 13,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "f1_ci95": [
+         0.0,
+         0.0
+        ],
+        "angle_err_deg_median": null,
+        "n_angle_pairs": 0,
+        "center_err_px_median": null,
+        "center_err_pct_long_side_median": null,
+        "note": "goc chi tren cap trung khong co angle_unstable / obb_multi_part; khong gom vat bi bo sot"
+       },
+       "counts": {
+        "n_units_with_gold": 1,
+        "n_units": 1,
+        "n_frames": 12,
+        "n_frames_with_gold": 11,
+        "n_gold": 13,
+        "n_pred": 0,
+        "invalid_pred": 0
+       },
+       "geometry_version": "lvl.geometry 1.0",
+       "warning": "1 don vi co gold < 5: chi mo ta, khong ket luan (Andy #70)"
+      }
+     },
+     "welded_strand": {
+      "n_gold": 7,
+      "box": {
+       "tp": 0,
+       "fp": 0,
+       "fn": 7,
+       "precision": null,
+       "recall": 0.0,
+       "f1": 0.0
+      },
+      "point": {
+       "tp": 0,
+       "fp": 0,
+       "fn": 7,
+       "precision": null,
+       "recall": 0.0,
+       "f1": 0.0
+      },
+      "mask_obb": {
+       "mask": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 7,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "median_iou_tp": null,
+        "e2e_iou": 0.0,
+        "f1_ci95": [
+         0.0,
+         0.0
+        ],
+        "e2e_iou_ci95": [
+         0.0,
+         0.0
+        ],
+        "f1_iou0.5": 0.0,
+        "f1_iou0.7": 0.0
+       },
+       "obb": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 7,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "f1_ci95": [
+         0.0,
+         0.0
+        ],
+        "angle_err_deg_median": null,
+        "n_angle_pairs": 0,
+        "center_err_px_median": null,
+        "center_err_pct_long_side_median": null,
+        "note": "goc chi tren cap trung khong co angle_unstable / obb_multi_part; khong gom vat bi bo sot"
+       },
+       "counts": {
+        "n_units_with_gold": 1,
+        "n_units": 1,
+        "n_frames": 12,
+        "n_frames_with_gold": 7,
+        "n_gold": 7,
+        "n_pred": 0,
+        "invalid_pred": 0
+       },
+       "geometry_version": "lvl.geometry 1.0",
+       "warning": "1 don vi co gold < 5: chi mo ta, khong ket luan (Andy #70)"
+      }
+     }
+    },
+    "flags": {
+     "MASK_DISAGREE": 0,
+     "MASK_SHARED": 0
+    },
+    "contract": {
+     "point_source": {},
+     "obb": 0
+    },
+    "vs_stage1": {
+     "qwen3vl_2b": {
+      "f1_a": 0.09302325581395349,
+      "f1_b": 0.0,
+      "delta": -0.09302325581395349,
+      "delta_ci95": [
+       -0.09302325581395349,
+       -0.09302325581395349
+      ],
+      "method": "bootstrap ghep cap theo don vi, n=2000, seed=0"
+     },
+     "qwen3vl_4b": {
+      "f1_a": 0.09345794392523364,
+      "f1_b": 0.0,
+      "delta": -0.09345794392523364,
+      "delta_ci95": [
+       -0.09345794392523364,
+       -0.09345794392523364
+      ],
+      "method": "bootstrap ghep cap theo don vi, n=2000, seed=0"
+     }
+    },
+    "vs_stage1_per_class": {
+     "qwen3vl_2b": {
+      "bent_strand": {
+       "f1_a": 0.0,
+       "f1_b": 0.0,
+       "delta": 0.0,
+       "delta_ci95": [
+        0.0,
+        0.0
+       ],
+       "method": "bootstrap ghep cap theo don vi, n=2000, seed=0",
+       "n_units": 0,
+       "status": "INSUFFICIENT_CLASS_EVIDENCE"
+      },
+      "broken_strand": {
+       "f1_a": 0.0,
+       "f1_b": 0.0,
+       "delta": 0.0,
+       "delta_ci95": [
+        0.0,
+        0.0
+       ],
+       "method": "bootstrap ghep cap theo don vi, n=2000, seed=0",
+       "n_units": 0,
+       "status": "INSUFFICIENT_CLASS_EVIDENCE"
+      },
+      "crushed": {
+       "f1_a": 0.0,
+       "f1_b": 0.0,
+       "delta": 0.0,
+       "delta_ci95": [
+        0.0,
+        0.0
+       ],
+       "method": "bootstrap ghep cap theo don vi, n=2000, seed=0",
+       "n_units": 0,
+       "status": "INSUFFICIENT_CLASS_EVIDENCE"
+      },
+      "deposit": {
+       "f1_a": 0.0,
+       "f1_b": 0.0,
+       "delta": 0.0,
+       "delta_ci95": [
+        0.0,
+        0.0
+       ],
+       "method": "bootstrap ghep cap theo don vi, n=2000, seed=0",
+       "n_units": 0,
+       "status": "INSUFFICIENT_CLASS_EVIDENCE"
+      },
+      "long_scratch": {
+       "f1_a": 0.0,
+       "f1_b": 0.0,
+       "delta": 0.0,
+       "delta_ci95": [
+        0.0,
+        0.0
+       ],
+       "method": "bootstrap ghep cap theo don vi, n=2000, seed=0",
+       "n_units": 1,
+       "status": "INSUFFICIENT_CLASS_EVIDENCE"
+      },
+      "spaced_strand": {
+       "f1_a": 0.0,
+       "f1_b": 0.0,
+       "delta": 0.0,
+       "delta_ci95": [
+        0.0,
+        0.0
+       ],
+       "method": "bootstrap ghep cap theo don vi, n=2000, seed=0",
+       "n_units": 1,
+       "status": "INSUFFICIENT_CLASS_EVIDENCE"
+      },
+      "welded_strand": {
+       "f1_a": 0.631578947368421,
+       "f1_b": 0.0,
+       "delta": -0.631578947368421,
+       "delta_ci95": [
+        -0.631578947368421,
+        -0.631578947368421
+       ],
+       "method": "bootstrap ghep cap theo don vi, n=2000, seed=0",
+       "n_units": 1,
+       "status": "INSUFFICIENT_CLASS_EVIDENCE"
+      }
+     },
+     "qwen3vl_4b": {
+      "bent_strand": {
+       "f1_a": 0.0,
+       "f1_b": 0.0,
+       "delta": 0.0,
+       "delta_ci95": [
+        0.0,
+        0.0
+       ],
+       "method": "bootstrap ghep cap theo don vi, n=2000, seed=0",
+       "n_units": 0,
+       "status": "INSUFFICIENT_CLASS_EVIDENCE"
+      },
+      "broken_strand": {
+       "f1_a": 0.0,
+       "f1_b": 0.0,
+       "delta": 0.0,
+       "delta_ci95": [
+        0.0,
+        0.0
+       ],
+       "method": "bootstrap ghep cap theo don vi, n=2000, seed=0",
+       "n_units": 0,
+       "status": "INSUFFICIENT_CLASS_EVIDENCE"
+      },
+      "crushed": {
+       "f1_a": 0.0,
+       "f1_b": 0.0,
+       "delta": 0.0,
+       "delta_ci95": [
+        0.0,
+        0.0
+       ],
+       "method": "bootstrap ghep cap theo don vi, n=2000, seed=0",
+       "n_units": 0,
+       "status": "INSUFFICIENT_CLASS_EVIDENCE"
+      },
+      "deposit": {
+       "f1_a": 0.0,
+       "f1_b": 0.0,
+       "delta": 0.0,
+       "delta_ci95": [
+        0.0,
+        0.0
+       ],
+       "method": "bootstrap ghep cap theo don vi, n=2000, seed=0",
+       "n_units": 0,
+       "status": "INSUFFICIENT_CLASS_EVIDENCE"
+      },
+      "long_scratch": {
+       "f1_a": 0.0,
+       "f1_b": 0.0,
+       "delta": 0.0,
+       "delta_ci95": [
+        0.0,
+        0.0
+       ],
+       "method": "bootstrap ghep cap theo don vi, n=2000, seed=0",
+       "n_units": 1,
+       "status": "INSUFFICIENT_CLASS_EVIDENCE"
+      },
+      "spaced_strand": {
+       "f1_a": 0.0,
+       "f1_b": 0.0,
+       "delta": 0.0,
+       "delta_ci95": [
+        0.0,
+        0.0
+       ],
+       "method": "bootstrap ghep cap theo don vi, n=2000, seed=0",
+       "n_units": 1,
+       "status": "INSUFFICIENT_CLASS_EVIDENCE"
+      },
+      "welded_strand": {
+       "f1_a": 0.7692307692307693,
+       "f1_b": 0.0,
+       "delta": -0.7692307692307693,
+       "delta_ci95": [
+        -0.7692307692307693,
+        -0.7692307692307693
+       ],
+       "method": "bootstrap ghep cap theo don vi, n=2000, seed=0",
+       "n_units": 1,
+       "status": "INSUFFICIENT_CLASS_EVIDENCE"
+      }
+     }
+    }
+   },
+   "clean44": null
+  }
+ },
+ "stage1_baseline_box_class_aware": {
+  "qwen3vl_2b": {
+   "tp": 6,
+   "fp": 92,
+   "fn": 25,
+   "precision": 0.061224489795918366,
+   "recall": 0.1935483870967742,
+   "f1": 0.09302325581395349
+  },
+  "qwen3vl_4b": {
+   "tp": 5,
+   "fp": 71,
+   "fn": 26,
+   "precision": 0.06578947368421052,
+   "recall": 0.16129032258064516,
+   "f1": 0.09345794392523364
+  }
+ }
+}

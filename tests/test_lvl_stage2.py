@@ -1,7 +1,8 @@
-"""@verifies SRS-ST2-001 SRS-ST2-002 SRS-ST2-004 SRS-ST2-005 SRS-ST2-006 SRS-CS-003 SRS-CS-012 — LVL-FID-007 v1.0 T1–T14
-(du an gia + model gia, khong GPU)."""
+"""@verifies SRS-ST2-001 SRS-ST2-002 SRS-ST2-004 SRS-ST2-005 SRS-ST2-006 SRS-CS-003 SRS-CS-012 — LVL-FID-007 v1.1 T1–T14
+(du an gia + model gia, khong GPU; T6 v1.1: G1 + point + co)."""
 import hashlib
 
+import numpy as np
 import pytest
 from _lvl_world import world
 from test_lvl_decide import scored
@@ -153,17 +154,53 @@ def test_t5_t13_record_and_manifest_gate(tmp_path):
         stage2.train(st, w["log"], m["manifest_hash"], ad, **kw)
 
 
-# ---------------------------------------------------------------- T6
+# ---------------------------------------------------------------- T6 (v1.1: G1 + point + co)
+def _rle(y0, y1, x0, x1, H=100, W=300):
+    from lvl import masks
+    m = np.zeros((H, W), np.uint8)
+    m[y0:y1, x0:x1] = 1
+    return masks.canonical_rle(m)
+
+
 def test_t6_output_contract():
     B = [{"frame_id": "f", "class_id": "crack", "box": (0, 0, 10, 10), "score": 0.9},
          {"frame_id": "f", "class_id": "crack", "box": (50, 50, 10, 10), "score": 0.8}]
-    M = [{"frame_id": "f", "class_id": "crack", "mask_box": (1, 1, 9, 9), "mask_rle": {"counts": "x"}, "score": 0.7},
-         {"frame_id": "f", "class_id": "crack", "mask_box": (200, 200, 5, 5), "mask_rle": {"counts": "y"}}]
-    r = stage2.combine_drafts(B, M, match_iou=0.5, box_model_id="pw/box/v1", mask_model_id="pw/seg/v1")
+    M = [{"frame_id": "f", "class_id": "crack", "mask_rle": _rle(1, 9, 1, 9), "score": 0.7},
+         {"frame_id": "f", "class_id": "crack", "mask_rle": _rle(90, 95, 200, 205)}]
+    r = stage2.combine_drafts(B, M, box_model_id="pw/box/v1", mask_model_id="pw/seg/v1")
     d0, d1 = r["drafts"]
     assert d0["draft_mask_status"] == "predicted" and d0["mask_model_id"] == "pw/seg/v1" and d0["box_model_id"] == "pw/box/v1"
+    assert d0["point_source"] == "mask_ref" and 1 <= d0["point"][0] <= 9 and 1 <= d0["point"][1] <= 9
     assert d1["draft_mask_status"] == "none" and d1["mask_rle"] is None and d1["mask_model_id"] is None
+    assert d1["point_source"] == "box_center" and d1["point"] == [55.0, 55.0]
+    assert d0["obb_source"] == "mask" and d0["obb"]["w"] >= d0["obb"]["h"] > 0 and d1["obb"] is None   # A10
     assert r["unmatched_masks"] == 1
+
+
+def test_t6_g1_long_mask_kept_whole():
+    """Mask dai vuot box: khung bao mask IoU < 0,3 voi box nhung co diem anh trong box -> G1 ghep, giu tron mask; G0 (bbox) bo."""
+    B = [{"frame_id": "f", "class_id": "crack", "box": (0, 40, 20, 20), "score": 0.9}]
+    M = [{"frame_id": "f", "class_id": None, "mask_rle": _rle(45, 50, 0, 300)}]           # vet dai 300 px, box chi 20 px
+    g1 = stage2.combine_drafts(B, M, box_model_id="b")["drafts"][0]
+    assert g1["draft_mask_status"] == "predicted" and g1["mask_rle"] == M[0]["mask_rle"] and g1["match_mode"] == "pixels"
+    g0 = stage2.combine_drafts(B, M, box_model_id="b", match_mode="bbox", match_iou=0.3)["drafts"][0]
+    assert g0["draft_mask_status"] == "none"
+
+
+def test_t6_g1_picks_most_pixels_and_flags():
+    B = [{"frame_id": "f", "class_id": "crack", "box": (0, 0, 50, 50), "score": 0.9},
+         {"frame_id": "f", "class_id": "crack", "box": (30, 0, 50, 50), "score": 0.8}]
+    M = [{"frame_id": "f", "class_id": "crack", "mask_rle": _rle(0, 50, 0, 10)},           # 500 px trong box 0
+         {"frame_id": "f", "class_id": "crack", "mask_rle": _rle(0, 50, 20, 60)}]          # 1.500 px trong box 0, chung box 1
+    S = [{"frame_id": "f", "class_id": None, "mask_rle": _rle(0, 50, 0, 10)}]              # nhanh phu lech mask chinh box 0
+    r = stage2.combine_drafts(B, M, box_model_id="b", second_masks=S, disagree_thr=0.5)
+    d0, d1 = r["drafts"]
+    assert d0["mask_rle"] == M[1]["mask_rle"] and d1["mask_rle"] == M[1]["mask_rle"]       # nhieu diem anh nhat, mot mask 2 box
+    assert "MASK_SHARED" in d0["flags"] and "MASK_SHARED" in d1["flags"]
+    assert "MASK_DISAGREE" in d0["flags"] and d0["mask_agreement_second"] == 0.0
+    assert r["unmatched_masks"] == 1
+    other = stage2.combine_drafts(B, [dict(M[1], class_id="bent")], box_model_id="b")["drafts"][0]
+    assert other["draft_mask_status"] == "none"                                            # mask lop khac khong ghep
 
 
 # ---------------------------------------------------------------- T7

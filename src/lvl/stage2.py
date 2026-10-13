@@ -238,34 +238,120 @@ def count_new(labels, images: dict, since_annotations, triggers: dict) -> dict:
 
 
 # ----------------------------------------------------------------------------- T6 hop dong dau ra
-def combine_drafts(box_preds, mask_preds, *, match_iou: float, box_model_id: str, mask_model_id=None):
-    """o 13: box chinh = nhanh box; mask = nhanh mask ghep 1-1 (Hungarian) theo IoU(box chinh, box-tu-mask) >= match_iou
-    (nguong chon tren train-val). box_preds: [{frame_id, class_id, box, score}]; mask_preds: [{frame_id, class_id, mask_box,
-    mask_rle, score}]. Khong ghep duoc -> draft_mask_status 'none' (KHONG mask rong / mask vat khac)."""
-    out, unmatched_masks = [], 0
-    groups = defaultdict(lambda: ([], []))
+MATCH_MODES = ("pixels", "bbox")
+FLAG_DISAGREE, FLAG_SHARED = "MASK_DISAGREE", "MASK_SHARED"
+
+
+def _decode(rle):
+    from . import masks
+    return masks.decode(rle, *rle["size"]).astype(bool)
+
+
+def _px_in_box(m, box) -> int:
+    H, W = m.shape
+    x0, y0 = max(0, int(np.floor(box[0]))), max(0, int(np.floor(box[1])))
+    x1, y1 = min(W, int(np.ceil(box[0] + box[2]))), min(H, int(np.ceil(box[1] + box[3])))
+    return int(m[y0:y1, x0:x1].sum()) if x1 > x0 and y1 > y0 else 0
+
+
+def _g1(box, cands, min_px):
+    """G1 (FID-007 v1.1 A3, CAL-FID-211 §9): mask co NHIEU diem anh trong box nhat (>= min_px), giu tron mask."""
+    hits = [_px_in_box(m, box) for m in cands]
+    if not hits:
+        return None
+    j = int(np.argmax(hits))
+    return j if hits[j] >= min_px else None
+
+
+def _mask_iou(a, b) -> float:
+    u = (a | b).sum()
+    return float((a & b).sum() / u) if u else 0.0
+
+
+def combine_drafts(box_preds, mask_preds, *, box_model_id: str, mask_model_id=None, match_mode: str = "pixels",
+                   min_px: int = 1, match_iou: float = 0.3, second_masks=None, disagree_thr: float = 0.5):
+    """o 13, hop dong T6 v1.1. box chinh = nhanh box; mask = nhanh mask ghep **G1** (mac dinh `pixels`: mask co nhieu diem
+    anh trong box nhat, giu tron mask; mot mask co the cho nhieu box) — `bbox` = cach cu v1.0 (Hungarian theo IoU box <->
+    khung bao mask >= match_iou), chi de so / tai lap. Khong ghep duoc -> draft_mask_status 'none' (KHONG mask rong).
+    **Point (A9):** co mask -> geometry.reference_point(mask), `point_source = mask_ref`; khong -> tam box, `box_center`.
+    **OBB (A10, v1.2):** co mask -> geometry.mask_obb(mask) (cung noi tinh voi gold, FID-004 §3.3); khong -> None.
+    **Co (A4):** `second_masks` (nhanh phu) ghep G1 cung box; IoU voi mask chinh < disagree_thr -> MASK_DISAGREE (mask chinh
+    khong doi); hai nhap cung khung chung >= 1 diem anh -> MASK_SHARED (khong tu chia).
+    box_preds: [{frame_id, class_id, box xywh, score}]; mask_preds / second_masks: [{frame_id, class_id | None (moi lop),
+    mask_rle, score}]."""
+    from .geometry import GEOMETRY_VERSION, mask_obb, reference_point
+    if match_mode not in MATCH_MODES:
+        raise Stage2Error(f"match_mode phai la {MATCH_MODES}")
+    if min_px < 1:
+        raise Stage2Error("min_px phai >= 1")
+    byf = defaultdict(lambda: ([], [], []))
     for b in box_preds:
-        groups[(b["frame_id"], b["class_id"])][0].append(b)
+        byf[b["frame_id"]][0].append(b)
     for m in mask_preds:
-        groups[(m["frame_id"], m["class_id"])][1].append(m)
-    for (_, _), (B, M) in groups.items():
-        pair = {}
-        if B and M:
-            s = np.array([[iou(b["box"], m["mask_box"]) for m in M] for b in B])
+        byf[m["frame_id"]][1].append(m)
+    for m in second_masks or ():
+        byf[m["frame_id"]][2].append(m)
+    out, unmatched_masks = [], 0
+    for fid in sorted(byf):
+        B, M, S = byf[fid]
+        dm = [_decode(m["mask_rle"]) for m in M]
+        ds = [_decode(m["mask_rle"]) for m in S]
+        ok = lambda m, b: m.get("class_id") in (None, b["class_id"])              # noqa: E731
+        pick = {}
+        if match_mode == "pixels":
+            for i, b in enumerate(B):
+                idx = [j for j, m in enumerate(M) if ok(m, b)]
+                k = _g1(b["box"], [dm[j] for j in idx], min_px)
+                if k is not None:
+                    pick[i] = idx[k]
+        elif B and M:
+            s = np.array([[iou(b["box"], masks_box(dm[j])) if ok(M[j], b) else 0.0 for j in range(len(M))] for b in B])
             r, c = linear_sum_assignment(s, maximize=True)
-            pair = {i: j for i, j in zip(r, c) if s[i, j] >= match_iou}
-        unmatched_masks += len(M) - len(pair)
+            pick = {int(i): int(j) for i, j in zip(r, c) if s[i, j] >= match_iou}
+        unmatched_masks += len(M) - len(set(pick.values()))
+        drafts = []
         for i, b in enumerate(B):
-            j = pair.get(i)
-            d = {"frame_id": b["frame_id"], "class_id": b["class_id"], "box": list(b["box"]), "box_score": b.get("score"),
-                 "box_model_id": box_model_id, "annotation_source": "model_draft"}
+            j = pick.get(i)
+            d = {"frame_id": fid, "class_id": b["class_id"], "box": list(b["box"]), "box_score": b.get("score"),
+                 "box_model_id": box_model_id, "annotation_source": "model_draft", "match_mode": match_mode, "flags": []}
             if j is not None:
+                p = reference_point(dm[j])
                 d.update(draft_mask_status="predicted", mask_rle=M[j]["mask_rle"], mask_score=M[j].get("score"),
-                         mask_model_id=mask_model_id)
+                         mask_model_id=mask_model_id, point=[float(p[0]), float(p[1])], point_source="mask_ref", _m=dm[j])
+                o = mask_obb(dm[j])
+                d.update(obb=None if o is None else {k: (v.tolist() if hasattr(v, "tolist") else v) for k, v in o.items()},
+                         obb_source="mask", geometry_version=GEOMETRY_VERSION)
+                if second_masks is not None:
+                    idx = [k for k, m in enumerate(S) if ok(m, b)]
+                    k = _g1(b["box"], [ds[x] for x in idx], min_px)
+                    agree = _mask_iou(dm[j], ds[idx[k]]) if k is not None else None
+                    d["mask_agreement_second"] = None if agree is None else round(agree, 4)
+                    if agree is not None and agree < disagree_thr:
+                        d["flags"].append(FLAG_DISAGREE)
             else:
-                d.update(draft_mask_status="none", mask_rle=None, mask_score=None, mask_model_id=None)
-            out.append(d)
+                x, y, w, h = b["box"]
+                d.update(draft_mask_status="none", mask_rle=None, mask_score=None, mask_model_id=None,
+                         point=[float(x + w / 2), float(y + h / 2)], point_source="box_center", _m=None, obb=None,
+                         obb_source="none")
+            drafts.append(d)
+        for a in range(len(drafts)):
+            for c in range(a + 1, len(drafts)):
+                ma, mc = drafts[a]["_m"], drafts[c]["_m"]
+                if ma is not None and mc is not None and (ma & mc).any():
+                    for d in (drafts[a], drafts[c]):
+                        if FLAG_SHARED not in d["flags"]:
+                            d["flags"].append(FLAG_SHARED)
+        for d in drafts:
+            d.pop("_m")
+        out += drafts
     return {"drafts": out, "unmatched_masks": unmatched_masks}
+
+
+def masks_box(m):
+    ys, xs = np.nonzero(m)
+    if not len(xs):
+        return (0.0, 0.0, 0.0, 0.0)
+    return (float(xs.min()), float(ys.min()), float(xs.max() + 1 - xs.min()), float(ys.max() + 1 - ys.min()))
 
 
 # ----------------------------------------------------------------------------- T8 T9 o 16

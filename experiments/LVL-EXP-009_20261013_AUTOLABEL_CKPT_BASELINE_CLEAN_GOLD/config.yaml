@@ -1,0 +1,38 @@
+# LVL-EXP-009 v1.1 — tham so CHOT TRUOC khi chay (README §1–§2). Sua sau APPROVED = ma EXP moi (AIMS §13.1 E4).
+exp: LVL-EXP-009
+seed: 0
+project: {config: configs/projects/hydro_sim.project.yaml, root: projects}
+data: {root: data/raw/cableinspect_ad}
+gold_versions: {bent_strand: 1, broken_strand: 1, crushed: 1, deposit: 1, long_scratch: 1, spaced_strand: 1, welded_strand: 1}
+gold_frames: ../LVL-EXP-002_20261011_QWEN_ZEROSHOT_HYDRO_VAL_V03/frames_gold_v1.txt
+val579_frames: ../LVL-EXP-004_20261012_QWEN_POINT_HYDRO_GOLD/frames_val579.txt
+
+auto_label: D:/Auto_Label                      # CHI DOC (LVL-REF-003 v1.1)
+checkpoints:                                   # sha256 kiem V0 2026-10-13 (REF-003 §3); sai -> dung
+  box_main: {path: experiments/exp081_m2/small_s0/checkpoint_best_total.pth, sha256: 21a5011419d40420a22fda3669f9e96989891fccbb88c1cccdd6d1df00d1fa7f}
+  box_expA: {path: experiments/rfdetr_cableinspect_expA/checkpoint_best_total.pth, sha256: df4ef674b27e2801f89c0d14dca30fac625ef7a2e33375d660f736baa4e8dccc}
+  mask2former: {path: experiments/mask2former_swin_tiny_A_run_B_e20/best, sha256: 3129cc9ff299d063c4ede5ed3609cfc0bc0f6706554a9cf717d691a8f39676a3, dir: true}
+  rfdetr_seg: {path: experiments/rfdetr_seg_small_A/checkpoint_best_total.pth, sha256: 292c9851fa6b69dafd5b39331173b219b625c4254a501e20848491a2f037aebe}
+
+clean:                                         # REF-003 §4 — tinh lai tu tep goc
+  train_dirs: [data/raw/_cable_rfdetr_work_A/train, data/raw/_cable_rfdetr_seg_work/train]
+  valid_dirs: [data/raw/_cable_rfdetr_work_A/valid, data/raw/_cable_rfdetr_seg_work/valid]
+  near_dup: data/processed/manifest/near_duplicate_pairs.json
+  near_dup_min: 0.99
+  buffer_frames: 5
+  expect: {strict: 44, conditional: 8}
+
+pipeline:                                      # production_lock.json code_constants (V0)
+  box_threshold: 0.3
+  nms_iou: 0.5
+  m2f: {input_size: [1024, 576], min_score: 0.05, mask_thr: 0.5, nms_iou: 0.5}
+  rfseg_threshold: 0.05
+  min_px: 1
+  disagree_thr: 0.5
+
+c1:                                            # tai lap production tren val 579 (expA)
+  reference_run: experiments/runs/production_ref_20261008_excl/L1/proposals.json
+  expected: {e2e_iou: 0.4962, n_main: 373, n_gt_masks: 101}
+  tol: {e2e_iou: 0.01, n_main: 2, evaluator: 0.0005}
+
+score: {iou: 0.3, n_boot: 2000, poor_mask_iou: 0.5}

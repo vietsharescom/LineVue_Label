@@ -1,0 +1,2652 @@
+{
+ "exp": "LVL-EXP-011",
+ "fake": true,
+ "frames": 289,
+ "licence": "model_licences.sam3 qua (exp003._seg)",
+ "models": {
+  "qwen3vl_2b": {
+   "point_input": {
+    "input": "runs\\LVL-EXP-004\\pred_qwen3vl_2b.jsonl",
+    "input_sha256": "86d6fc4588222cfeedc25e63a6d394dfecbae5731ebe8e9aee88af0f06d911f9",
+    "box_answers_dropped": 0,
+    "points": 1844,
+    "unparsed": 368
+   },
+   "per_class": {
+    "bent_strand": {
+     "point_prompt": {
+      "sam_status": {
+       "valid": 284
+      },
+      "n_gold": 21,
+      "n_drafts": 284,
+      "n_with_mask": 284,
+      "n_with_obb": 284,
+      "box_from_mask": {
+       "tp": 0,
+       "fp": 284,
+       "fn": 21,
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "f1_ci95": [
+        0.0,
+        0.0
+       ]
+      },
+      "point_from_mask_in_box": {
+       "tp": 12,
+       "fp": 272,
+       "fn": 9,
+       "precision": 0.04225352112676056,
+       "recall": 0.5714285714285714,
+       "f1": 0.07868852459016394,
+       "f1_ci95": [
+        0.0,
+        0.21240508980468129
+       ]
+      },
+      "point_qwen_raw_in_box": {
+       "tp": 12,
+       "fp": 272,
+       "fn": 9,
+       "precision": 0.04225352112676056,
+       "recall": 0.5714285714285714,
+       "f1": 0.07868852459016394,
+       "f1_ci95": [
+        0.0,
+        0.21240508980468129
+       ]
+      },
+      "point_from_mask_in_gold_mask": {
+       "hit": 5,
+       "n": 8
+      },
+      "mask_obb_fid005": {
+       "mask": {
+        "tp": 0,
+        "fp": 271,
+        "fn": 8,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "median_iou_tp": null,
+        "e2e_iou": 0.0,
+        "f1_ci95": [
+         0.0,
+         0.0
+        ],
+        "e2e_iou_ci95": [
+         0.0,
+         0.0
+        ],
+        "f1_iou0.5": 0.0,
+        "f1_iou0.7": 0.0
+       },
+       "obb": {
+        "tp": 0,
+        "fp": 271,
+        "fn": 8,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "f1_ci95": [
+         0.0,
+         0.0
+        ],
+        "angle_err_deg_median": null,
+        "n_angle_pairs": 0,
+        "center_err_px_median": null,
+        "center_err_pct_long_side_median": null,
+        "note": "goc chi tren cap trung khong co angle_unstable / obb_multi_part; khong gom vat bi bo sot"
+       },
+       "counts": {
+        "n_units_with_gold": 1,
+        "n_units": 23,
+        "n_frames": 276,
+        "n_frames_with_gold": 8,
+        "n_gold": 8,
+        "n_pred": 271,
+        "invalid_pred": 0
+       },
+       "geometry_version": "lvl.geometry 1.0",
+       "warning": "1 don vi co gold < 5: chi mo ta, khong ket luan (Andy #70)"
+      }
+     },
+     "box_prompt_exp003b": {
+      "sam_status": {},
+      "source": null,
+      "n_gold": 21,
+      "n_drafts": 0,
+      "n_with_mask": 0,
+      "n_with_obb": 0,
+      "box_from_mask": {
+       "tp": 0,
+       "fp": 0,
+       "fn": 21,
+       "precision": null,
+       "recall": 0.0,
+       "f1": 0.0,
+       "f1_ci95": [
+        0.0,
+        0.0
+       ]
+      },
+      "point_from_mask_in_box": {
+       "tp": 0,
+       "fp": 0,
+       "fn": 21,
+       "precision": null,
+       "recall": 0.0,
+       "f1": 0.0,
+       "f1_ci95": [
+        0.0,
+        0.0
+       ]
+      },
+      "point_from_mask_in_gold_mask": {
+       "hit": 0,
+       "n": 8
+      },
+      "mask_obb_fid005": {
+       "mask": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 8,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "median_iou_tp": null,
+        "e2e_iou": 0.0,
+        "f1_ci95": [
+         0.0,
+         0.0
+        ],
+        "e2e_iou_ci95": [
+         0.0,
+         0.0
+        ],
+        "f1_iou0.5": 0.0,
+        "f1_iou0.7": 0.0
+       },
+       "obb": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 8,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "f1_ci95": [
+         0.0,
+         0.0
+        ],
+        "angle_err_deg_median": null,
+        "n_angle_pairs": 0,
+        "center_err_px_median": null,
+        "center_err_pct_long_side_median": null,
+        "note": "goc chi tren cap trung khong co angle_unstable / obb_multi_part; khong gom vat bi bo sot"
+       },
+       "counts": {
+        "n_units_with_gold": 1,
+        "n_units": 23,
+        "n_frames": 276,
+        "n_frames_with_gold": 8,
+        "n_gold": 8,
+        "n_pred": 0,
+        "invalid_pred": 0
+       },
+       "geometry_version": "lvl.geometry 1.0",
+       "warning": "1 don vi co gold < 5: chi mo ta, khong ket luan (Andy #70)"
+      }
+     }
+    },
+    "broken_strand": {
+     "point_prompt": {
+      "sam_status": {
+       "valid": 287
+      },
+      "n_gold": 69,
+      "n_drafts": 287,
+      "n_with_mask": 287,
+      "n_with_obb": 287,
+      "box_from_mask": {
+       "tp": 0,
+       "fp": 287,
+       "fn": 69,
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "f1_ci95": [
+        0.0,
+        0.0
+       ]
+      },
+      "point_from_mask_in_box": {
+       "tp": 25,
+       "fp": 262,
+       "fn": 44,
+       "precision": 0.08710801393728224,
+       "recall": 0.36231884057971014,
+       "f1": 0.1404494382022472,
+       "f1_ci95": [
+        0.0,
+        0.29143950786056044
+       ]
+      },
+      "point_qwen_raw_in_box": {
+       "tp": 25,
+       "fp": 262,
+       "fn": 44,
+       "precision": 0.08710801393728224,
+       "recall": 0.36231884057971014,
+       "f1": 0.1404494382022472,
+       "f1_ci95": [
+        0.0,
+        0.29143950786056044
+       ]
+      },
+      "point_from_mask_in_gold_mask": {
+       "hit": 3,
+       "n": 9
+      },
+      "mask_obb_fid005": {
+       "mask": {
+        "tp": 0,
+        "fp": 242,
+        "fn": 9,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "median_iou_tp": null,
+        "e2e_iou": 0.0,
+        "f1_ci95": [
+         0.0,
+         0.0
+        ],
+        "e2e_iou_ci95": [
+         0.0,
+         0.0
+        ],
+        "f1_iou0.5": 0.0,
+        "f1_iou0.7": 0.0
+       },
+       "obb": {
+        "tp": 0,
+        "fp": 242,
+        "fn": 9,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "f1_ci95": [
+         0.0,
+         0.0
+        ],
+        "angle_err_deg_median": null,
+        "n_angle_pairs": 0,
+        "center_err_px_median": null,
+        "center_err_pct_long_side_median": null,
+        "note": "goc chi tren cap trung khong co angle_unstable / obb_multi_part; khong gom vat bi bo sot"
+       },
+       "counts": {
+        "n_units_with_gold": 2,
+        "n_units": 15,
+        "n_frames": 244,
+        "n_frames_with_gold": 8,
+        "n_gold": 9,
+        "n_pred": 242,
+        "invalid_pred": 0
+       },
+       "geometry_version": "lvl.geometry 1.0",
+       "warning": "2 don vi co gold < 5: chi mo ta, khong ket luan (Andy #70)"
+      }
+     },
+     "box_prompt_exp003b": {
+      "sam_status": {},
+      "source": null,
+      "n_gold": 69,
+      "n_drafts": 0,
+      "n_with_mask": 0,
+      "n_with_obb": 0,
+      "box_from_mask": {
+       "tp": 0,
+       "fp": 0,
+       "fn": 69,
+       "precision": null,
+       "recall": 0.0,
+       "f1": 0.0,
+       "f1_ci95": [
+        0.0,
+        0.0
+       ]
+      },
+      "point_from_mask_in_box": {
+       "tp": 0,
+       "fp": 0,
+       "fn": 69,
+       "precision": null,
+       "recall": 0.0,
+       "f1": 0.0,
+       "f1_ci95": [
+        0.0,
+        0.0
+       ]
+      },
+      "point_from_mask_in_gold_mask": {
+       "hit": 0,
+       "n": 9
+      },
+      "mask_obb_fid005": {
+       "mask": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 9,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "median_iou_tp": null,
+        "e2e_iou": 0.0,
+        "f1_ci95": [
+         0.0,
+         0.0
+        ],
+        "e2e_iou_ci95": [
+         0.0,
+         0.0
+        ],
+        "f1_iou0.5": 0.0,
+        "f1_iou0.7": 0.0
+       },
+       "obb": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 9,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "f1_ci95": [
+         0.0,
+         0.0
+        ],
+        "angle_err_deg_median": null,
+        "n_angle_pairs": 0,
+        "center_err_px_median": null,
+        "center_err_pct_long_side_median": null,
+        "note": "goc chi tren cap trung khong co angle_unstable / obb_multi_part; khong gom vat bi bo sot"
+       },
+       "counts": {
+        "n_units_with_gold": 2,
+        "n_units": 15,
+        "n_frames": 244,
+        "n_frames_with_gold": 8,
+        "n_gold": 9,
+        "n_pred": 0,
+        "invalid_pred": 0
+       },
+       "geometry_version": "lvl.geometry 1.0",
+       "warning": "2 don vi co gold < 5: chi mo ta, khong ket luan (Andy #70)"
+      }
+     }
+    },
+    "crushed": {
+     "point_prompt": {
+      "sam_status": {
+       "valid": 300
+      },
+      "n_gold": 34,
+      "n_drafts": 300,
+      "n_with_mask": 300,
+      "n_with_obb": 300,
+      "box_from_mask": {
+       "tp": 0,
+       "fp": 300,
+       "fn": 34,
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "f1_ci95": [
+        0.0,
+        0.0
+       ]
+      },
+      "point_from_mask_in_box": {
+       "tp": 20,
+       "fp": 280,
+       "fn": 14,
+       "precision": 0.06666666666666667,
+       "recall": 0.5882352941176471,
+       "f1": 0.11976047904191617,
+       "f1_ci95": [
+        0.0,
+        0.2543714471585012
+       ]
+      },
+      "point_qwen_raw_in_box": {
+       "tp": 20,
+       "fp": 280,
+       "fn": 14,
+       "precision": 0.06666666666666667,
+       "recall": 0.5882352941176471,
+       "f1": 0.11976047904191617,
+       "f1_ci95": [
+        0.0,
+        0.2543714471585012
+       ]
+      },
+      "point_from_mask_in_gold_mask": {
+       "hit": 5,
+       "n": 14
+      },
+      "mask_obb_fid005": {
+       "mask": {
+        "tp": 0,
+        "fp": 281,
+        "fn": 14,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "median_iou_tp": null,
+        "e2e_iou": 0.0,
+        "f1_ci95": [
+         0.0,
+         0.0
+        ],
+        "e2e_iou_ci95": [
+         0.0,
+         0.0
+        ],
+        "f1_iou0.5": 0.0,
+        "f1_iou0.7": 0.0
+       },
+       "obb": {
+        "tp": 0,
+        "fp": 281,
+        "fn": 14,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "f1_ci95": [
+         0.0,
+         0.0
+        ],
+        "angle_err_deg_median": null,
+        "n_angle_pairs": 0,
+        "center_err_px_median": null,
+        "center_err_pct_long_side_median": null,
+        "note": "goc chi tren cap trung khong co angle_unstable / obb_multi_part; khong gom vat bi bo sot"
+       },
+       "counts": {
+        "n_units_with_gold": 3,
+        "n_units": 25,
+        "n_frames": 269,
+        "n_frames_with_gold": 12,
+        "n_gold": 14,
+        "n_pred": 281,
+        "invalid_pred": 0
+       },
+       "geometry_version": "lvl.geometry 1.0",
+       "warning": "3 don vi co gold < 5: chi mo ta, khong ket luan (Andy #70)"
+      }
+     },
+     "box_prompt_exp003b": {
+      "sam_status": {},
+      "source": null,
+      "n_gold": 34,
+      "n_drafts": 0,
+      "n_with_mask": 0,
+      "n_with_obb": 0,
+      "box_from_mask": {
+       "tp": 0,
+       "fp": 0,
+       "fn": 34,
+       "precision": null,
+       "recall": 0.0,
+       "f1": 0.0,
+       "f1_ci95": [
+        0.0,
+        0.0
+       ]
+      },
+      "point_from_mask_in_box": {
+       "tp": 0,
+       "fp": 0,
+       "fn": 34,
+       "precision": null,
+       "recall": 0.0,
+       "f1": 0.0,
+       "f1_ci95": [
+        0.0,
+        0.0
+       ]
+      },
+      "point_from_mask_in_gold_mask": {
+       "hit": 0,
+       "n": 14
+      },
+      "mask_obb_fid005": {
+       "mask": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 14,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "median_iou_tp": null,
+        "e2e_iou": 0.0,
+        "f1_ci95": [
+         0.0,
+         0.0
+        ],
+        "e2e_iou_ci95": [
+         0.0,
+         0.0
+        ],
+        "f1_iou0.5": 0.0,
+        "f1_iou0.7": 0.0
+       },
+       "obb": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 14,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "f1_ci95": [
+         0.0,
+         0.0
+        ],
+        "angle_err_deg_median": null,
+        "n_angle_pairs": 0,
+        "center_err_px_median": null,
+        "center_err_pct_long_side_median": null,
+        "note": "goc chi tren cap trung khong co angle_unstable / obb_multi_part; khong gom vat bi bo sot"
+       },
+       "counts": {
+        "n_units_with_gold": 3,
+        "n_units": 25,
+        "n_frames": 269,
+        "n_frames_with_gold": 12,
+        "n_gold": 14,
+        "n_pred": 0,
+        "invalid_pred": 0
+       },
+       "geometry_version": "lvl.geometry 1.0",
+       "warning": "3 don vi co gold < 5: chi mo ta, khong ket luan (Andy #70)"
+      }
+     }
+    },
+    "deposit": {
+     "point_prompt": {
+      "sam_status": {
+       "valid": 274
+      },
+      "n_gold": 73,
+      "n_drafts": 274,
+      "n_with_mask": 274,
+      "n_with_obb": 274,
+      "box_from_mask": {
+       "tp": 0,
+       "fp": 274,
+       "fn": 73,
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "f1_ci95": [
+        0.0,
+        0.0
+       ]
+      },
+      "point_from_mask_in_box": {
+       "tp": 24,
+       "fp": 250,
+       "fn": 49,
+       "precision": 0.08759124087591241,
+       "recall": 0.3287671232876712,
+       "f1": 0.138328530259366,
+       "f1_ci95": [
+        0.013152571963890308,
+        0.2864904481028259
+       ]
+      },
+      "point_qwen_raw_in_box": {
+       "tp": 24,
+       "fp": 250,
+       "fn": 49,
+       "precision": 0.08759124087591241,
+       "recall": 0.3287671232876712,
+       "f1": 0.138328530259366,
+       "f1_ci95": [
+        0.013152571963890308,
+        0.2864904481028259
+       ]
+      },
+      "point_from_mask_in_gold_mask": {
+       "hit": 7,
+       "n": 24
+      },
+      "mask_obb_fid005": {
+       "mask": {
+        "tp": 0,
+        "fp": 249,
+        "fn": 24,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "median_iou_tp": null,
+        "e2e_iou": 0.0,
+        "f1_ci95": [
+         0.0,
+         0.0
+        ],
+        "e2e_iou_ci95": [
+         0.0,
+         0.0
+        ],
+        "f1_iou0.5": 0.0,
+        "f1_iou0.7": 0.0
+       },
+       "obb": {
+        "tp": 0,
+        "fp": 249,
+        "fn": 24,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "f1_ci95": [
+         0.0,
+         0.0
+        ],
+        "angle_err_deg_median": null,
+        "n_angle_pairs": 0,
+        "center_err_px_median": null,
+        "center_err_pct_long_side_median": null,
+        "note": "goc chi tren cap trung khong co angle_unstable / obb_multi_part; khong gom vat bi bo sot"
+       },
+       "counts": {
+        "n_units_with_gold": 4,
+        "n_units": 19,
+        "n_frames": 247,
+        "n_frames_with_gold": 19,
+        "n_gold": 24,
+        "n_pred": 249,
+        "invalid_pred": 0
+       },
+       "geometry_version": "lvl.geometry 1.0",
+       "warning": "4 don vi co gold < 5: chi mo ta, khong ket luan (Andy #70)"
+      }
+     },
+     "box_prompt_exp003b": {
+      "sam_status": {},
+      "source": null,
+      "n_gold": 73,
+      "n_drafts": 0,
+      "n_with_mask": 0,
+      "n_with_obb": 0,
+      "box_from_mask": {
+       "tp": 0,
+       "fp": 0,
+       "fn": 73,
+       "precision": null,
+       "recall": 0.0,
+       "f1": 0.0,
+       "f1_ci95": [
+        0.0,
+        0.0
+       ]
+      },
+      "point_from_mask_in_box": {
+       "tp": 0,
+       "fp": 0,
+       "fn": 73,
+       "precision": null,
+       "recall": 0.0,
+       "f1": 0.0,
+       "f1_ci95": [
+        0.0,
+        0.0
+       ]
+      },
+      "point_from_mask_in_gold_mask": {
+       "hit": 0,
+       "n": 24
+      },
+      "mask_obb_fid005": {
+       "mask": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 24,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "median_iou_tp": null,
+        "e2e_iou": 0.0,
+        "f1_ci95": [
+         0.0,
+         0.0
+        ],
+        "e2e_iou_ci95": [
+         0.0,
+         0.0
+        ],
+        "f1_iou0.5": 0.0,
+        "f1_iou0.7": 0.0
+       },
+       "obb": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 24,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "f1_ci95": [
+         0.0,
+         0.0
+        ],
+        "angle_err_deg_median": null,
+        "n_angle_pairs": 0,
+        "center_err_px_median": null,
+        "center_err_pct_long_side_median": null,
+        "note": "goc chi tren cap trung khong co angle_unstable / obb_multi_part; khong gom vat bi bo sot"
+       },
+       "counts": {
+        "n_units_with_gold": 4,
+        "n_units": 19,
+        "n_frames": 247,
+        "n_frames_with_gold": 19,
+        "n_gold": 24,
+        "n_pred": 0,
+        "invalid_pred": 0
+       },
+       "geometry_version": "lvl.geometry 1.0",
+       "warning": "4 don vi co gold < 5: chi mo ta, khong ket luan (Andy #70)"
+      }
+     }
+    },
+    "long_scratch": {
+     "point_prompt": {
+      "sam_status": {
+       "valid": 288
+      },
+      "n_gold": 119,
+      "n_drafts": 288,
+      "n_with_mask": 288,
+      "n_with_obb": 288,
+      "box_from_mask": {
+       "tp": 0,
+       "fp": 288,
+       "fn": 119,
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "f1_ci95": [
+        0.0,
+        0.0
+       ]
+      },
+      "point_from_mask_in_box": {
+       "tp": 10,
+       "fp": 278,
+       "fn": 109,
+       "precision": 0.034722222222222224,
+       "recall": 0.08403361344537816,
+       "f1": 0.04914004914004914,
+       "f1_ci95": [
+        0.0,
+        0.08608630584277444
+       ]
+      },
+      "point_qwen_raw_in_box": {
+       "tp": 11,
+       "fp": 277,
+       "fn": 108,
+       "precision": 0.03819444444444445,
+       "recall": 0.09243697478991597,
+       "f1": 0.05405405405405406,
+       "f1_ci95": [
+        0.0,
+        0.09469493642705189
+       ]
+      },
+      "point_from_mask_in_gold_mask": {
+       "hit": 0,
+       "n": 16
+      },
+      "mask_obb_fid005": {
+       "mask": {
+        "tp": 0,
+        "fp": 236,
+        "fn": 16,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "median_iou_tp": null,
+        "e2e_iou": 0.0,
+        "f1_ci95": [
+         0.0,
+         0.0
+        ],
+        "e2e_iou_ci95": [
+         0.0,
+         0.0
+        ],
+        "f1_iou0.5": 0.0,
+        "f1_iou0.7": 0.0
+       },
+       "obb": {
+        "tp": 0,
+        "fp": 236,
+        "fn": 16,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "f1_ci95": [
+         0.0,
+         0.0
+        ],
+        "angle_err_deg_median": null,
+        "n_angle_pairs": 0,
+        "center_err_px_median": null,
+        "center_err_pct_long_side_median": null,
+        "note": "goc chi tren cap trung khong co angle_unstable / obb_multi_part; khong gom vat bi bo sot"
+       },
+       "counts": {
+        "n_units_with_gold": 2,
+        "n_units": 17,
+        "n_frames": 237,
+        "n_frames_with_gold": 14,
+        "n_gold": 16,
+        "n_pred": 236,
+        "invalid_pred": 0
+       },
+       "geometry_version": "lvl.geometry 1.0",
+       "warning": "2 don vi co gold < 5: chi mo ta, khong ket luan (Andy #70)"
+      }
+     },
+     "box_prompt_exp003b": {
+      "sam_status": {},
+      "source": null,
+      "n_gold": 119,
+      "n_drafts": 0,
+      "n_with_mask": 0,
+      "n_with_obb": 0,
+      "box_from_mask": {
+       "tp": 0,
+       "fp": 0,
+       "fn": 119,
+       "precision": null,
+       "recall": 0.0,
+       "f1": 0.0,
+       "f1_ci95": [
+        0.0,
+        0.0
+       ]
+      },
+      "point_from_mask_in_box": {
+       "tp": 0,
+       "fp": 0,
+       "fn": 119,
+       "precision": null,
+       "recall": 0.0,
+       "f1": 0.0,
+       "f1_ci95": [
+        0.0,
+        0.0
+       ]
+      },
+      "point_from_mask_in_gold_mask": {
+       "hit": 0,
+       "n": 16
+      },
+      "mask_obb_fid005": {
+       "mask": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 16,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "median_iou_tp": null,
+        "e2e_iou": 0.0,
+        "f1_ci95": [
+         0.0,
+         0.0
+        ],
+        "e2e_iou_ci95": [
+         0.0,
+         0.0
+        ],
+        "f1_iou0.5": 0.0,
+        "f1_iou0.7": 0.0
+       },
+       "obb": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 16,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "f1_ci95": [
+         0.0,
+         0.0
+        ],
+        "angle_err_deg_median": null,
+        "n_angle_pairs": 0,
+        "center_err_px_median": null,
+        "center_err_pct_long_side_median": null,
+        "note": "goc chi tren cap trung khong co angle_unstable / obb_multi_part; khong gom vat bi bo sot"
+       },
+       "counts": {
+        "n_units_with_gold": 2,
+        "n_units": 17,
+        "n_frames": 237,
+        "n_frames_with_gold": 14,
+        "n_gold": 16,
+        "n_pred": 0,
+        "invalid_pred": 0
+       },
+       "geometry_version": "lvl.geometry 1.0",
+       "warning": "2 don vi co gold < 5: chi mo ta, khong ket luan (Andy #70)"
+      }
+     }
+    },
+    "spaced_strand": {
+     "point_prompt": {
+      "sam_status": {
+       "valid": 106
+      },
+      "n_gold": 124,
+      "n_drafts": 106,
+      "n_with_mask": 106,
+      "n_with_obb": 106,
+      "box_from_mask": {
+       "tp": 0,
+       "fp": 106,
+       "fn": 124,
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "f1_ci95": [
+        0.0,
+        0.0
+       ]
+      },
+      "point_from_mask_in_box": {
+       "tp": 8,
+       "fp": 98,
+       "fn": 116,
+       "precision": 0.07547169811320754,
+       "recall": 0.06451612903225806,
+       "f1": 0.06956521739130435,
+       "f1_ci95": [
+        0.0,
+        0.1111111111111111
+       ]
+      },
+      "point_qwen_raw_in_box": {
+       "tp": 8,
+       "fp": 98,
+       "fn": 116,
+       "precision": 0.07547169811320754,
+       "recall": 0.06451612903225806,
+       "f1": 0.06956521739130435,
+       "f1_ci95": [
+        0.0,
+        0.1111111111111111
+       ]
+      },
+      "point_from_mask_in_gold_mask": {
+       "hit": 1,
+       "n": 25
+      },
+      "mask_obb_fid005": {
+       "mask": {
+        "tp": 0,
+        "fp": 77,
+        "fn": 25,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "median_iou_tp": null,
+        "e2e_iou": 0.0,
+        "f1_ci95": [
+         0.0,
+         0.0
+        ],
+        "e2e_iou_ci95": [
+         0.0,
+         0.0
+        ],
+        "f1_iou0.5": 0.0,
+        "f1_iou0.7": 0.0
+       },
+       "obb": {
+        "tp": 0,
+        "fp": 77,
+        "fn": 25,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "f1_ci95": [
+         0.0,
+         0.0
+        ],
+        "angle_err_deg_median": null,
+        "n_angle_pairs": 0,
+        "center_err_px_median": null,
+        "center_err_pct_long_side_median": null,
+        "note": "goc chi tren cap trung khong co angle_unstable / obb_multi_part; khong gom vat bi bo sot"
+       },
+       "counts": {
+        "n_units_with_gold": 4,
+        "n_units": 15,
+        "n_frames": 192,
+        "n_frames_with_gold": 23,
+        "n_gold": 25,
+        "n_pred": 77,
+        "invalid_pred": 0
+       },
+       "geometry_version": "lvl.geometry 1.0",
+       "warning": "4 don vi co gold < 5: chi mo ta, khong ket luan (Andy #70)"
+      }
+     },
+     "box_prompt_exp003b": {
+      "sam_status": {},
+      "source": null,
+      "n_gold": 124,
+      "n_drafts": 0,
+      "n_with_mask": 0,
+      "n_with_obb": 0,
+      "box_from_mask": {
+       "tp": 0,
+       "fp": 0,
+       "fn": 124,
+       "precision": null,
+       "recall": 0.0,
+       "f1": 0.0,
+       "f1_ci95": [
+        0.0,
+        0.0
+       ]
+      },
+      "point_from_mask_in_box": {
+       "tp": 0,
+       "fp": 0,
+       "fn": 124,
+       "precision": null,
+       "recall": 0.0,
+       "f1": 0.0,
+       "f1_ci95": [
+        0.0,
+        0.0
+       ]
+      },
+      "point_from_mask_in_gold_mask": {
+       "hit": 0,
+       "n": 25
+      },
+      "mask_obb_fid005": {
+       "mask": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 25,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "median_iou_tp": null,
+        "e2e_iou": 0.0,
+        "f1_ci95": [
+         0.0,
+         0.0
+        ],
+        "e2e_iou_ci95": [
+         0.0,
+         0.0
+        ],
+        "f1_iou0.5": 0.0,
+        "f1_iou0.7": 0.0
+       },
+       "obb": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 25,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "f1_ci95": [
+         0.0,
+         0.0
+        ],
+        "angle_err_deg_median": null,
+        "n_angle_pairs": 0,
+        "center_err_px_median": null,
+        "center_err_pct_long_side_median": null,
+        "note": "goc chi tren cap trung khong co angle_unstable / obb_multi_part; khong gom vat bi bo sot"
+       },
+       "counts": {
+        "n_units_with_gold": 4,
+        "n_units": 15,
+        "n_frames": 192,
+        "n_frames_with_gold": 23,
+        "n_gold": 25,
+        "n_pred": 0,
+        "invalid_pred": 0
+       },
+       "geometry_version": "lvl.geometry 1.0",
+       "warning": "4 don vi co gold < 5: chi mo ta, khong ket luan (Andy #70)"
+      }
+     }
+    },
+    "welded_strand": {
+     "point_prompt": {
+      "sam_status": {
+       "valid": 305
+      },
+      "n_gold": 54,
+      "n_drafts": 305,
+      "n_with_mask": 305,
+      "n_with_obb": 305,
+      "box_from_mask": {
+       "tp": 0,
+       "fp": 305,
+       "fn": 54,
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "f1_ci95": [
+        0.0,
+        0.0
+       ]
+      },
+      "point_from_mask_in_box": {
+       "tp": 50,
+       "fp": 255,
+       "fn": 4,
+       "precision": 0.16393442622950818,
+       "recall": 0.9259259259259259,
+       "f1": 0.2785515320334262,
+       "f1_ci95": [
+        0.0,
+        0.5882569522654422
+       ]
+      },
+      "point_qwen_raw_in_box": {
+       "tp": 50,
+       "fp": 255,
+       "fn": 4,
+       "precision": 0.16393442622950818,
+       "recall": 0.9259259259259259,
+       "f1": 0.2785515320334262,
+       "f1_ci95": [
+        0.0,
+        0.5882569522654422
+       ]
+      },
+      "point_from_mask_in_gold_mask": {
+       "hit": 9,
+       "n": 9
+      },
+      "mask_obb_fid005": {
+       "mask": {
+        "tp": 0,
+        "fp": 260,
+        "fn": 9,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "median_iou_tp": null,
+        "e2e_iou": 0.0,
+        "f1_ci95": [
+         0.0,
+         0.0
+        ],
+        "e2e_iou_ci95": [
+         0.0,
+         0.0
+        ],
+        "f1_iou0.5": 0.0,
+        "f1_iou0.7": 0.0
+       },
+       "obb": {
+        "tp": 0,
+        "fp": 260,
+        "fn": 9,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "f1_ci95": [
+         0.0,
+         0.0
+        ],
+        "angle_err_deg_median": null,
+        "n_angle_pairs": 0,
+        "center_err_px_median": null,
+        "center_err_pct_long_side_median": null,
+        "note": "goc chi tren cap trung khong co angle_unstable / obb_multi_part; khong gom vat bi bo sot"
+       },
+       "counts": {
+        "n_units_with_gold": 1,
+        "n_units": 21,
+        "n_frames": 244,
+        "n_frames_with_gold": 9,
+        "n_gold": 9,
+        "n_pred": 260,
+        "invalid_pred": 0
+       },
+       "geometry_version": "lvl.geometry 1.0",
+       "warning": "1 don vi co gold < 5: chi mo ta, khong ket luan (Andy #70)"
+      }
+     },
+     "box_prompt_exp003b": {
+      "sam_status": {},
+      "source": null,
+      "n_gold": 54,
+      "n_drafts": 0,
+      "n_with_mask": 0,
+      "n_with_obb": 0,
+      "box_from_mask": {
+       "tp": 0,
+       "fp": 0,
+       "fn": 54,
+       "precision": null,
+       "recall": 0.0,
+       "f1": 0.0,
+       "f1_ci95": [
+        0.0,
+        0.0
+       ]
+      },
+      "point_from_mask_in_box": {
+       "tp": 0,
+       "fp": 0,
+       "fn": 54,
+       "precision": null,
+       "recall": 0.0,
+       "f1": 0.0,
+       "f1_ci95": [
+        0.0,
+        0.0
+       ]
+      },
+      "point_from_mask_in_gold_mask": {
+       "hit": 0,
+       "n": 9
+      },
+      "mask_obb_fid005": {
+       "mask": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 9,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "median_iou_tp": null,
+        "e2e_iou": 0.0,
+        "f1_ci95": [
+         0.0,
+         0.0
+        ],
+        "e2e_iou_ci95": [
+         0.0,
+         0.0
+        ],
+        "f1_iou0.5": 0.0,
+        "f1_iou0.7": 0.0
+       },
+       "obb": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 9,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "f1_ci95": [
+         0.0,
+         0.0
+        ],
+        "angle_err_deg_median": null,
+        "n_angle_pairs": 0,
+        "center_err_px_median": null,
+        "center_err_pct_long_side_median": null,
+        "note": "goc chi tren cap trung khong co angle_unstable / obb_multi_part; khong gom vat bi bo sot"
+       },
+       "counts": {
+        "n_units_with_gold": 1,
+        "n_units": 21,
+        "n_frames": 244,
+        "n_frames_with_gold": 9,
+        "n_gold": 9,
+        "n_pred": 0,
+        "invalid_pred": 0
+       },
+       "geometry_version": "lvl.geometry 1.0",
+       "warning": "1 don vi co gold < 5: chi mo ta, khong ket luan (Andy #70)"
+      }
+     }
+    }
+   }
+  },
+  "qwen3vl_4b": {
+   "point_input": {
+    "input": "runs\\LVL-EXP-004\\pred_qwen3vl_4b.jsonl",
+    "input_sha256": "24aa6fa2e1aa99725e7ba13606eb6fdedd48a1c5aa42db97f87f6bcecb031809",
+    "box_answers_dropped": 0,
+    "points": 2715,
+    "unparsed": 16
+   },
+   "per_class": {
+    "bent_strand": {
+     "point_prompt": {
+      "sam_status": {
+       "valid": 187
+      },
+      "n_gold": 21,
+      "n_drafts": 187,
+      "n_with_mask": 187,
+      "n_with_obb": 187,
+      "box_from_mask": {
+       "tp": 0,
+       "fp": 187,
+       "fn": 21,
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "f1_ci95": [
+        0.0,
+        0.0
+       ]
+      },
+      "point_from_mask_in_box": {
+       "tp": 9,
+       "fp": 178,
+       "fn": 12,
+       "precision": 0.0481283422459893,
+       "recall": 0.42857142857142855,
+       "f1": 0.08653846153846154,
+       "f1_ci95": [
+        0.0,
+        0.2134599096555617
+       ]
+      },
+      "point_qwen_raw_in_box": {
+       "tp": 9,
+       "fp": 178,
+       "fn": 12,
+       "precision": 0.0481283422459893,
+       "recall": 0.42857142857142855,
+       "f1": 0.08653846153846154,
+       "f1_ci95": [
+        0.0,
+        0.2134599096555617
+       ]
+      },
+      "point_from_mask_in_gold_mask": {
+       "hit": 3,
+       "n": 8
+      },
+      "mask_obb_fid005": {
+       "mask": {
+        "tp": 0,
+        "fp": 174,
+        "fn": 8,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "median_iou_tp": null,
+        "e2e_iou": 0.0,
+        "f1_ci95": [
+         0.0,
+         0.0
+        ],
+        "e2e_iou_ci95": [
+         0.0,
+         0.0
+        ],
+        "f1_iou0.5": 0.0,
+        "f1_iou0.7": 0.0
+       },
+       "obb": {
+        "tp": 0,
+        "fp": 174,
+        "fn": 8,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "f1_ci95": [
+         0.0,
+         0.0
+        ],
+        "angle_err_deg_median": null,
+        "n_angle_pairs": 0,
+        "center_err_px_median": null,
+        "center_err_pct_long_side_median": null,
+        "note": "goc chi tren cap trung khong co angle_unstable / obb_multi_part; khong gom vat bi bo sot"
+       },
+       "counts": {
+        "n_units_with_gold": 1,
+        "n_units": 23,
+        "n_frames": 276,
+        "n_frames_with_gold": 8,
+        "n_gold": 8,
+        "n_pred": 174,
+        "invalid_pred": 0
+       },
+       "geometry_version": "lvl.geometry 1.0",
+       "warning": "1 don vi co gold < 5: chi mo ta, khong ket luan (Andy #70)"
+      }
+     },
+     "box_prompt_exp003b": {
+      "sam_status": {},
+      "source": null,
+      "n_gold": 21,
+      "n_drafts": 0,
+      "n_with_mask": 0,
+      "n_with_obb": 0,
+      "box_from_mask": {
+       "tp": 0,
+       "fp": 0,
+       "fn": 21,
+       "precision": null,
+       "recall": 0.0,
+       "f1": 0.0,
+       "f1_ci95": [
+        0.0,
+        0.0
+       ]
+      },
+      "point_from_mask_in_box": {
+       "tp": 0,
+       "fp": 0,
+       "fn": 21,
+       "precision": null,
+       "recall": 0.0,
+       "f1": 0.0,
+       "f1_ci95": [
+        0.0,
+        0.0
+       ]
+      },
+      "point_from_mask_in_gold_mask": {
+       "hit": 0,
+       "n": 8
+      },
+      "mask_obb_fid005": {
+       "mask": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 8,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "median_iou_tp": null,
+        "e2e_iou": 0.0,
+        "f1_ci95": [
+         0.0,
+         0.0
+        ],
+        "e2e_iou_ci95": [
+         0.0,
+         0.0
+        ],
+        "f1_iou0.5": 0.0,
+        "f1_iou0.7": 0.0
+       },
+       "obb": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 8,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "f1_ci95": [
+         0.0,
+         0.0
+        ],
+        "angle_err_deg_median": null,
+        "n_angle_pairs": 0,
+        "center_err_px_median": null,
+        "center_err_pct_long_side_median": null,
+        "note": "goc chi tren cap trung khong co angle_unstable / obb_multi_part; khong gom vat bi bo sot"
+       },
+       "counts": {
+        "n_units_with_gold": 1,
+        "n_units": 23,
+        "n_frames": 276,
+        "n_frames_with_gold": 8,
+        "n_gold": 8,
+        "n_pred": 0,
+        "invalid_pred": 0
+       },
+       "geometry_version": "lvl.geometry 1.0",
+       "warning": "1 don vi co gold < 5: chi mo ta, khong ket luan (Andy #70)"
+      }
+     }
+    },
+    "broken_strand": {
+     "point_prompt": {
+      "sam_status": {
+       "valid": 199
+      },
+      "n_gold": 69,
+      "n_drafts": 199,
+      "n_with_mask": 199,
+      "n_with_obb": 199,
+      "box_from_mask": {
+       "tp": 0,
+       "fp": 199,
+       "fn": 69,
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "f1_ci95": [
+        0.0,
+        0.0
+       ]
+      },
+      "point_from_mask_in_box": {
+       "tp": 36,
+       "fp": 163,
+       "fn": 33,
+       "precision": 0.18090452261306533,
+       "recall": 0.5217391304347826,
+       "f1": 0.26865671641791045,
+       "f1_ci95": [
+        0.0,
+        0.465917805354155
+       ]
+      },
+      "point_qwen_raw_in_box": {
+       "tp": 36,
+       "fp": 163,
+       "fn": 33,
+       "precision": 0.18090452261306533,
+       "recall": 0.5217391304347826,
+       "f1": 0.26865671641791045,
+       "f1_ci95": [
+        0.0,
+        0.465917805354155
+       ]
+      },
+      "point_from_mask_in_gold_mask": {
+       "hit": 4,
+       "n": 9
+      },
+      "mask_obb_fid005": {
+       "mask": {
+        "tp": 0,
+        "fp": 152,
+        "fn": 9,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "median_iou_tp": null,
+        "e2e_iou": 0.0,
+        "f1_ci95": [
+         0.0,
+         0.0
+        ],
+        "e2e_iou_ci95": [
+         0.0,
+         0.0
+        ],
+        "f1_iou0.5": 0.0,
+        "f1_iou0.7": 0.0
+       },
+       "obb": {
+        "tp": 0,
+        "fp": 152,
+        "fn": 9,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "f1_ci95": [
+         0.0,
+         0.0
+        ],
+        "angle_err_deg_median": null,
+        "n_angle_pairs": 0,
+        "center_err_px_median": null,
+        "center_err_pct_long_side_median": null,
+        "note": "goc chi tren cap trung khong co angle_unstable / obb_multi_part; khong gom vat bi bo sot"
+       },
+       "counts": {
+        "n_units_with_gold": 2,
+        "n_units": 15,
+        "n_frames": 244,
+        "n_frames_with_gold": 8,
+        "n_gold": 9,
+        "n_pred": 152,
+        "invalid_pred": 0
+       },
+       "geometry_version": "lvl.geometry 1.0",
+       "warning": "2 don vi co gold < 5: chi mo ta, khong ket luan (Andy #70)"
+      }
+     },
+     "box_prompt_exp003b": {
+      "sam_status": {},
+      "source": null,
+      "n_gold": 69,
+      "n_drafts": 0,
+      "n_with_mask": 0,
+      "n_with_obb": 0,
+      "box_from_mask": {
+       "tp": 0,
+       "fp": 0,
+       "fn": 69,
+       "precision": null,
+       "recall": 0.0,
+       "f1": 0.0,
+       "f1_ci95": [
+        0.0,
+        0.0
+       ]
+      },
+      "point_from_mask_in_box": {
+       "tp": 0,
+       "fp": 0,
+       "fn": 69,
+       "precision": null,
+       "recall": 0.0,
+       "f1": 0.0,
+       "f1_ci95": [
+        0.0,
+        0.0
+       ]
+      },
+      "point_from_mask_in_gold_mask": {
+       "hit": 0,
+       "n": 9
+      },
+      "mask_obb_fid005": {
+       "mask": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 9,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "median_iou_tp": null,
+        "e2e_iou": 0.0,
+        "f1_ci95": [
+         0.0,
+         0.0
+        ],
+        "e2e_iou_ci95": [
+         0.0,
+         0.0
+        ],
+        "f1_iou0.5": 0.0,
+        "f1_iou0.7": 0.0
+       },
+       "obb": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 9,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "f1_ci95": [
+         0.0,
+         0.0
+        ],
+        "angle_err_deg_median": null,
+        "n_angle_pairs": 0,
+        "center_err_px_median": null,
+        "center_err_pct_long_side_median": null,
+        "note": "goc chi tren cap trung khong co angle_unstable / obb_multi_part; khong gom vat bi bo sot"
+       },
+       "counts": {
+        "n_units_with_gold": 2,
+        "n_units": 15,
+        "n_frames": 244,
+        "n_frames_with_gold": 8,
+        "n_gold": 9,
+        "n_pred": 0,
+        "invalid_pred": 0
+       },
+       "geometry_version": "lvl.geometry 1.0",
+       "warning": "2 don vi co gold < 5: chi mo ta, khong ket luan (Andy #70)"
+      }
+     }
+    },
+    "crushed": {
+     "point_prompt": {
+      "sam_status": {
+       "valid": 291
+      },
+      "n_gold": 34,
+      "n_drafts": 291,
+      "n_with_mask": 291,
+      "n_with_obb": 291,
+      "box_from_mask": {
+       "tp": 0,
+       "fp": 291,
+       "fn": 34,
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "f1_ci95": [
+        0.0,
+        0.0
+       ]
+      },
+      "point_from_mask_in_box": {
+       "tp": 22,
+       "fp": 269,
+       "fn": 12,
+       "precision": 0.07560137457044673,
+       "recall": 0.6470588235294118,
+       "f1": 0.13538461538461538,
+       "f1_ci95": [
+        0.0,
+        0.2786185352308226
+       ]
+      },
+      "point_qwen_raw_in_box": {
+       "tp": 22,
+       "fp": 269,
+       "fn": 12,
+       "precision": 0.07560137457044673,
+       "recall": 0.6470588235294118,
+       "f1": 0.13538461538461538,
+       "f1_ci95": [
+        0.0,
+        0.2786185352308226
+       ]
+      },
+      "point_from_mask_in_gold_mask": {
+       "hit": 8,
+       "n": 14
+      },
+      "mask_obb_fid005": {
+       "mask": {
+        "tp": 0,
+        "fp": 269,
+        "fn": 14,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "median_iou_tp": null,
+        "e2e_iou": 0.0,
+        "f1_ci95": [
+         0.0,
+         0.0
+        ],
+        "e2e_iou_ci95": [
+         0.0,
+         0.0
+        ],
+        "f1_iou0.5": 0.0,
+        "f1_iou0.7": 0.0
+       },
+       "obb": {
+        "tp": 0,
+        "fp": 269,
+        "fn": 14,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "f1_ci95": [
+         0.0,
+         0.0
+        ],
+        "angle_err_deg_median": null,
+        "n_angle_pairs": 0,
+        "center_err_px_median": null,
+        "center_err_pct_long_side_median": null,
+        "note": "goc chi tren cap trung khong co angle_unstable / obb_multi_part; khong gom vat bi bo sot"
+       },
+       "counts": {
+        "n_units_with_gold": 3,
+        "n_units": 25,
+        "n_frames": 269,
+        "n_frames_with_gold": 12,
+        "n_gold": 14,
+        "n_pred": 269,
+        "invalid_pred": 0
+       },
+       "geometry_version": "lvl.geometry 1.0",
+       "warning": "3 don vi co gold < 5: chi mo ta, khong ket luan (Andy #70)"
+      }
+     },
+     "box_prompt_exp003b": {
+      "sam_status": {},
+      "source": null,
+      "n_gold": 34,
+      "n_drafts": 0,
+      "n_with_mask": 0,
+      "n_with_obb": 0,
+      "box_from_mask": {
+       "tp": 0,
+       "fp": 0,
+       "fn": 34,
+       "precision": null,
+       "recall": 0.0,
+       "f1": 0.0,
+       "f1_ci95": [
+        0.0,
+        0.0
+       ]
+      },
+      "point_from_mask_in_box": {
+       "tp": 0,
+       "fp": 0,
+       "fn": 34,
+       "precision": null,
+       "recall": 0.0,
+       "f1": 0.0,
+       "f1_ci95": [
+        0.0,
+        0.0
+       ]
+      },
+      "point_from_mask_in_gold_mask": {
+       "hit": 0,
+       "n": 14
+      },
+      "mask_obb_fid005": {
+       "mask": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 14,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "median_iou_tp": null,
+        "e2e_iou": 0.0,
+        "f1_ci95": [
+         0.0,
+         0.0
+        ],
+        "e2e_iou_ci95": [
+         0.0,
+         0.0
+        ],
+        "f1_iou0.5": 0.0,
+        "f1_iou0.7": 0.0
+       },
+       "obb": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 14,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "f1_ci95": [
+         0.0,
+         0.0
+        ],
+        "angle_err_deg_median": null,
+        "n_angle_pairs": 0,
+        "center_err_px_median": null,
+        "center_err_pct_long_side_median": null,
+        "note": "goc chi tren cap trung khong co angle_unstable / obb_multi_part; khong gom vat bi bo sot"
+       },
+       "counts": {
+        "n_units_with_gold": 3,
+        "n_units": 25,
+        "n_frames": 269,
+        "n_frames_with_gold": 12,
+        "n_gold": 14,
+        "n_pred": 0,
+        "invalid_pred": 0
+       },
+       "geometry_version": "lvl.geometry 1.0",
+       "warning": "3 don vi co gold < 5: chi mo ta, khong ket luan (Andy #70)"
+      }
+     }
+    },
+    "deposit": {
+     "point_prompt": {
+      "sam_status": {
+       "valid": 316,
+       "invalid": 1,
+       "gate_rejected": 1
+      },
+      "n_gold": 73,
+      "n_drafts": 316,
+      "n_with_mask": 316,
+      "n_with_obb": 316,
+      "box_from_mask": {
+       "tp": 0,
+       "fp": 316,
+       "fn": 73,
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "f1_ci95": [
+        0.0,
+        0.0
+       ]
+      },
+      "point_from_mask_in_box": {
+       "tp": 43,
+       "fp": 273,
+       "fn": 30,
+       "precision": 0.1360759493670886,
+       "recall": 0.589041095890411,
+       "f1": 0.2210796915167095,
+       "f1_ci95": [
+        0.062295651167500944,
+        0.3676066686936251
+       ]
+      },
+      "point_qwen_raw_in_box": {
+       "tp": 43,
+       "fp": 274,
+       "fn": 30,
+       "precision": 0.13564668769716087,
+       "recall": 0.589041095890411,
+       "f1": 0.2205128205128205,
+       "f1_ci95": [
+        0.062295651167500944,
+        0.3654515701138211
+       ]
+      },
+      "point_from_mask_in_gold_mask": {
+       "hit": 14,
+       "n": 24
+      },
+      "mask_obb_fid005": {
+       "mask": {
+        "tp": 0,
+        "fp": 274,
+        "fn": 24,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "median_iou_tp": null,
+        "e2e_iou": 0.0,
+        "f1_ci95": [
+         0.0,
+         0.0
+        ],
+        "e2e_iou_ci95": [
+         0.0,
+         0.0
+        ],
+        "f1_iou0.5": 0.0,
+        "f1_iou0.7": 0.0
+       },
+       "obb": {
+        "tp": 0,
+        "fp": 274,
+        "fn": 24,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "f1_ci95": [
+         0.0,
+         0.0
+        ],
+        "angle_err_deg_median": null,
+        "n_angle_pairs": 0,
+        "center_err_px_median": null,
+        "center_err_pct_long_side_median": null,
+        "note": "goc chi tren cap trung khong co angle_unstable / obb_multi_part; khong gom vat bi bo sot"
+       },
+       "counts": {
+        "n_units_with_gold": 4,
+        "n_units": 19,
+        "n_frames": 247,
+        "n_frames_with_gold": 19,
+        "n_gold": 24,
+        "n_pred": 274,
+        "invalid_pred": 0
+       },
+       "geometry_version": "lvl.geometry 1.0",
+       "warning": "4 don vi co gold < 5: chi mo ta, khong ket luan (Andy #70)"
+      }
+     },
+     "box_prompt_exp003b": {
+      "sam_status": {},
+      "source": null,
+      "n_gold": 73,
+      "n_drafts": 0,
+      "n_with_mask": 0,
+      "n_with_obb": 0,
+      "box_from_mask": {
+       "tp": 0,
+       "fp": 0,
+       "fn": 73,
+       "precision": null,
+       "recall": 0.0,
+       "f1": 0.0,
+       "f1_ci95": [
+        0.0,
+        0.0
+       ]
+      },
+      "point_from_mask_in_box": {
+       "tp": 0,
+       "fp": 0,
+       "fn": 73,
+       "precision": null,
+       "recall": 0.0,
+       "f1": 0.0,
+       "f1_ci95": [
+        0.0,
+        0.0
+       ]
+      },
+      "point_from_mask_in_gold_mask": {
+       "hit": 0,
+       "n": 24
+      },
+      "mask_obb_fid005": {
+       "mask": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 24,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "median_iou_tp": null,
+        "e2e_iou": 0.0,
+        "f1_ci95": [
+         0.0,
+         0.0
+        ],
+        "e2e_iou_ci95": [
+         0.0,
+         0.0
+        ],
+        "f1_iou0.5": 0.0,
+        "f1_iou0.7": 0.0
+       },
+       "obb": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 24,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "f1_ci95": [
+         0.0,
+         0.0
+        ],
+        "angle_err_deg_median": null,
+        "n_angle_pairs": 0,
+        "center_err_px_median": null,
+        "center_err_pct_long_side_median": null,
+        "note": "goc chi tren cap trung khong co angle_unstable / obb_multi_part; khong gom vat bi bo sot"
+       },
+       "counts": {
+        "n_units_with_gold": 4,
+        "n_units": 19,
+        "n_frames": 247,
+        "n_frames_with_gold": 19,
+        "n_gold": 24,
+        "n_pred": 0,
+        "invalid_pred": 0
+       },
+       "geometry_version": "lvl.geometry 1.0",
+       "warning": "4 don vi co gold < 5: chi mo ta, khong ket luan (Andy #70)"
+      }
+     }
+    },
+    "long_scratch": {
+     "point_prompt": {
+      "sam_status": {
+       "valid": 289
+      },
+      "n_gold": 119,
+      "n_drafts": 289,
+      "n_with_mask": 289,
+      "n_with_obb": 289,
+      "box_from_mask": {
+       "tp": 0,
+       "fp": 289,
+       "fn": 119,
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "f1_ci95": [
+        0.0,
+        0.0
+       ]
+      },
+      "point_from_mask_in_box": {
+       "tp": 15,
+       "fp": 274,
+       "fn": 104,
+       "precision": 0.05190311418685121,
+       "recall": 0.12605042016806722,
+       "f1": 0.07352941176470588,
+       "f1_ci95": [
+        0.0,
+        0.12931034482758622
+       ]
+      },
+      "point_qwen_raw_in_box": {
+       "tp": 15,
+       "fp": 274,
+       "fn": 104,
+       "precision": 0.05190311418685121,
+       "recall": 0.12605042016806722,
+       "f1": 0.07352941176470588,
+       "f1_ci95": [
+        0.0,
+        0.12931034482758622
+       ]
+      },
+      "point_from_mask_in_gold_mask": {
+       "hit": 1,
+       "n": 16
+      },
+      "mask_obb_fid005": {
+       "mask": {
+        "tp": 0,
+        "fp": 237,
+        "fn": 16,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "median_iou_tp": null,
+        "e2e_iou": 0.0,
+        "f1_ci95": [
+         0.0,
+         0.0
+        ],
+        "e2e_iou_ci95": [
+         0.0,
+         0.0
+        ],
+        "f1_iou0.5": 0.0,
+        "f1_iou0.7": 0.0
+       },
+       "obb": {
+        "tp": 0,
+        "fp": 237,
+        "fn": 16,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "f1_ci95": [
+         0.0,
+         0.0
+        ],
+        "angle_err_deg_median": null,
+        "n_angle_pairs": 0,
+        "center_err_px_median": null,
+        "center_err_pct_long_side_median": null,
+        "note": "goc chi tren cap trung khong co angle_unstable / obb_multi_part; khong gom vat bi bo sot"
+       },
+       "counts": {
+        "n_units_with_gold": 2,
+        "n_units": 17,
+        "n_frames": 237,
+        "n_frames_with_gold": 14,
+        "n_gold": 16,
+        "n_pred": 237,
+        "invalid_pred": 0
+       },
+       "geometry_version": "lvl.geometry 1.0",
+       "warning": "2 don vi co gold < 5: chi mo ta, khong ket luan (Andy #70)"
+      }
+     },
+     "box_prompt_exp003b": {
+      "sam_status": {},
+      "source": null,
+      "n_gold": 119,
+      "n_drafts": 0,
+      "n_with_mask": 0,
+      "n_with_obb": 0,
+      "box_from_mask": {
+       "tp": 0,
+       "fp": 0,
+       "fn": 119,
+       "precision": null,
+       "recall": 0.0,
+       "f1": 0.0,
+       "f1_ci95": [
+        0.0,
+        0.0
+       ]
+      },
+      "point_from_mask_in_box": {
+       "tp": 0,
+       "fp": 0,
+       "fn": 119,
+       "precision": null,
+       "recall": 0.0,
+       "f1": 0.0,
+       "f1_ci95": [
+        0.0,
+        0.0
+       ]
+      },
+      "point_from_mask_in_gold_mask": {
+       "hit": 0,
+       "n": 16
+      },
+      "mask_obb_fid005": {
+       "mask": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 16,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "median_iou_tp": null,
+        "e2e_iou": 0.0,
+        "f1_ci95": [
+         0.0,
+         0.0
+        ],
+        "e2e_iou_ci95": [
+         0.0,
+         0.0
+        ],
+        "f1_iou0.5": 0.0,
+        "f1_iou0.7": 0.0
+       },
+       "obb": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 16,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "f1_ci95": [
+         0.0,
+         0.0
+        ],
+        "angle_err_deg_median": null,
+        "n_angle_pairs": 0,
+        "center_err_px_median": null,
+        "center_err_pct_long_side_median": null,
+        "note": "goc chi tren cap trung khong co angle_unstable / obb_multi_part; khong gom vat bi bo sot"
+       },
+       "counts": {
+        "n_units_with_gold": 2,
+        "n_units": 17,
+        "n_frames": 237,
+        "n_frames_with_gold": 14,
+        "n_gold": 16,
+        "n_pred": 0,
+        "invalid_pred": 0
+       },
+       "geometry_version": "lvl.geometry 1.0",
+       "warning": "2 don vi co gold < 5: chi mo ta, khong ket luan (Andy #70)"
+      }
+     }
+    },
+    "spaced_strand": {
+     "point_prompt": {
+      "sam_status": {
+       "valid": 1327,
+       "invalid": 45,
+       "gate_rejected": 45
+      },
+      "n_gold": 124,
+      "n_drafts": 1327,
+      "n_with_mask": 1327,
+      "n_with_obb": 1327,
+      "box_from_mask": {
+       "tp": 0,
+       "fp": 1327,
+       "fn": 124,
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "f1_ci95": [
+        0.0,
+        0.0
+       ]
+      },
+      "point_from_mask_in_box": {
+       "tp": 20,
+       "fp": 1307,
+       "fn": 104,
+       "precision": 0.015071590052750565,
+       "recall": 0.16129032258064516,
+       "f1": 0.027567195037904894,
+       "f1_ci95": [
+        0.002724650200775713,
+        0.04352628216551091
+       ]
+      },
+      "point_qwen_raw_in_box": {
+       "tp": 20,
+       "fp": 1352,
+       "fn": 104,
+       "precision": 0.014577259475218658,
+       "recall": 0.16129032258064516,
+       "f1": 0.026737967914438502,
+       "f1_ci95": [
+        0.0026487851193301975,
+        0.04226138304374638
+       ]
+      },
+      "point_from_mask_in_gold_mask": {
+       "hit": 3,
+       "n": 25
+      },
+      "mask_obb_fid005": {
+       "mask": {
+        "tp": 0,
+        "fp": 772,
+        "fn": 25,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "median_iou_tp": null,
+        "e2e_iou": 0.0,
+        "f1_ci95": [
+         0.0,
+         0.0
+        ],
+        "e2e_iou_ci95": [
+         0.0,
+         0.0
+        ],
+        "f1_iou0.5": 0.0,
+        "f1_iou0.7": 0.0
+       },
+       "obb": {
+        "tp": 0,
+        "fp": 772,
+        "fn": 25,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "f1_ci95": [
+         0.0,
+         0.0
+        ],
+        "angle_err_deg_median": null,
+        "n_angle_pairs": 0,
+        "center_err_px_median": null,
+        "center_err_pct_long_side_median": null,
+        "note": "goc chi tren cap trung khong co angle_unstable / obb_multi_part; khong gom vat bi bo sot"
+       },
+       "counts": {
+        "n_units_with_gold": 4,
+        "n_units": 15,
+        "n_frames": 192,
+        "n_frames_with_gold": 23,
+        "n_gold": 25,
+        "n_pred": 772,
+        "invalid_pred": 0
+       },
+       "geometry_version": "lvl.geometry 1.0",
+       "warning": "4 don vi co gold < 5: chi mo ta, khong ket luan (Andy #70)"
+      }
+     },
+     "box_prompt_exp003b": {
+      "sam_status": {},
+      "source": null,
+      "n_gold": 124,
+      "n_drafts": 0,
+      "n_with_mask": 0,
+      "n_with_obb": 0,
+      "box_from_mask": {
+       "tp": 0,
+       "fp": 0,
+       "fn": 124,
+       "precision": null,
+       "recall": 0.0,
+       "f1": 0.0,
+       "f1_ci95": [
+        0.0,
+        0.0
+       ]
+      },
+      "point_from_mask_in_box": {
+       "tp": 0,
+       "fp": 0,
+       "fn": 124,
+       "precision": null,
+       "recall": 0.0,
+       "f1": 0.0,
+       "f1_ci95": [
+        0.0,
+        0.0
+       ]
+      },
+      "point_from_mask_in_gold_mask": {
+       "hit": 0,
+       "n": 25
+      },
+      "mask_obb_fid005": {
+       "mask": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 25,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "median_iou_tp": null,
+        "e2e_iou": 0.0,
+        "f1_ci95": [
+         0.0,
+         0.0
+        ],
+        "e2e_iou_ci95": [
+         0.0,
+         0.0
+        ],
+        "f1_iou0.5": 0.0,
+        "f1_iou0.7": 0.0
+       },
+       "obb": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 25,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "f1_ci95": [
+         0.0,
+         0.0
+        ],
+        "angle_err_deg_median": null,
+        "n_angle_pairs": 0,
+        "center_err_px_median": null,
+        "center_err_pct_long_side_median": null,
+        "note": "goc chi tren cap trung khong co angle_unstable / obb_multi_part; khong gom vat bi bo sot"
+       },
+       "counts": {
+        "n_units_with_gold": 4,
+        "n_units": 15,
+        "n_frames": 192,
+        "n_frames_with_gold": 23,
+        "n_gold": 25,
+        "n_pred": 0,
+        "invalid_pred": 0
+       },
+       "geometry_version": "lvl.geometry 1.0",
+       "warning": "4 don vi co gold < 5: chi mo ta, khong ket luan (Andy #70)"
+      }
+     }
+    },
+    "welded_strand": {
+     "point_prompt": {
+      "sam_status": {
+       "valid": 60
+      },
+      "n_gold": 54,
+      "n_drafts": 60,
+      "n_with_mask": 60,
+      "n_with_obb": 60,
+      "box_from_mask": {
+       "tp": 0,
+       "fp": 60,
+       "fn": 54,
+       "precision": 0.0,
+       "recall": 0.0,
+       "f1": 0.0,
+       "f1_ci95": [
+        0.0,
+        0.0
+       ]
+      },
+      "point_from_mask_in_box": {
+       "tp": 46,
+       "fp": 14,
+       "fn": 8,
+       "precision": 0.7666666666666667,
+       "recall": 0.8518518518518519,
+       "f1": 0.8070175438596491,
+       "f1_ci95": [
+        0.0,
+        0.8679245283018868
+       ]
+      },
+      "point_qwen_raw_in_box": {
+       "tp": 46,
+       "fp": 14,
+       "fn": 8,
+       "precision": 0.7666666666666667,
+       "recall": 0.8518518518518519,
+       "f1": 0.8070175438596491,
+       "f1_ci95": [
+        0.0,
+        0.8679245283018868
+       ]
+      },
+      "point_from_mask_in_gold_mask": {
+       "hit": 8,
+       "n": 9
+      },
+      "mask_obb_fid005": {
+       "mask": {
+        "tp": 0,
+        "fp": 17,
+        "fn": 9,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "median_iou_tp": null,
+        "e2e_iou": 0.0,
+        "f1_ci95": [
+         0.0,
+         0.0
+        ],
+        "e2e_iou_ci95": [
+         0.0,
+         0.0
+        ],
+        "f1_iou0.5": 0.0,
+        "f1_iou0.7": 0.0
+       },
+       "obb": {
+        "tp": 0,
+        "fp": 17,
+        "fn": 9,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "f1_ci95": [
+         0.0,
+         0.0
+        ],
+        "angle_err_deg_median": null,
+        "n_angle_pairs": 0,
+        "center_err_px_median": null,
+        "center_err_pct_long_side_median": null,
+        "note": "goc chi tren cap trung khong co angle_unstable / obb_multi_part; khong gom vat bi bo sot"
+       },
+       "counts": {
+        "n_units_with_gold": 1,
+        "n_units": 21,
+        "n_frames": 244,
+        "n_frames_with_gold": 9,
+        "n_gold": 9,
+        "n_pred": 17,
+        "invalid_pred": 0
+       },
+       "geometry_version": "lvl.geometry 1.0",
+       "warning": "1 don vi co gold < 5: chi mo ta, khong ket luan (Andy #70)"
+      }
+     },
+     "box_prompt_exp003b": {
+      "sam_status": {},
+      "source": null,
+      "n_gold": 54,
+      "n_drafts": 0,
+      "n_with_mask": 0,
+      "n_with_obb": 0,
+      "box_from_mask": {
+       "tp": 0,
+       "fp": 0,
+       "fn": 54,
+       "precision": null,
+       "recall": 0.0,
+       "f1": 0.0,
+       "f1_ci95": [
+        0.0,
+        0.0
+       ]
+      },
+      "point_from_mask_in_box": {
+       "tp": 0,
+       "fp": 0,
+       "fn": 54,
+       "precision": null,
+       "recall": 0.0,
+       "f1": 0.0,
+       "f1_ci95": [
+        0.0,
+        0.0
+       ]
+      },
+      "point_from_mask_in_gold_mask": {
+       "hit": 0,
+       "n": 9
+      },
+      "mask_obb_fid005": {
+       "mask": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 9,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "median_iou_tp": null,
+        "e2e_iou": 0.0,
+        "f1_ci95": [
+         0.0,
+         0.0
+        ],
+        "e2e_iou_ci95": [
+         0.0,
+         0.0
+        ],
+        "f1_iou0.5": 0.0,
+        "f1_iou0.7": 0.0
+       },
+       "obb": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 9,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "f1_ci95": [
+         0.0,
+         0.0
+        ],
+        "angle_err_deg_median": null,
+        "n_angle_pairs": 0,
+        "center_err_px_median": null,
+        "center_err_pct_long_side_median": null,
+        "note": "goc chi tren cap trung khong co angle_unstable / obb_multi_part; khong gom vat bi bo sot"
+       },
+       "counts": {
+        "n_units_with_gold": 1,
+        "n_units": 21,
+        "n_frames": 244,
+        "n_frames_with_gold": 9,
+        "n_gold": 9,
+        "n_pred": 0,
+        "invalid_pred": 0
+       },
+       "geometry_version": "lvl.geometry 1.0",
+       "warning": "1 don vi co gold < 5: chi mo ta, khong ket luan (Andy #70)"
+      }
+     }
+    }
+   }
+  }
+ }
+}

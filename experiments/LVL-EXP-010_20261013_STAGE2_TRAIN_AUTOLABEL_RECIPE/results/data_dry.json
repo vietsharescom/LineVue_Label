@@ -1,0 +1,77 @@
+{
+ "train": [
+  "C01_A01_frame_000000",
+  "C01_A01_frame_000003",
+  "C01_A01_frame_000108",
+  "C01_A01_frame_000111",
+  "C01_A01_frame_000150",
+  "C01_A01_frame_000153",
+  "C01_A01_frame_000168",
+  "C01_A01_frame_000171",
+  "C01_A01_frame_000270",
+  "C01_A01_frame_000273",
+  "C01_A01_frame_000288",
+  "C01_A01_frame_000291",
+  "C01_A02_frame_000012",
+  "C01_A02_frame_000090",
+  "C01_A02_frame_000093",
+  "C01_A02_frame_000096",
+  "C01_A02_frame_000126",
+  "C01_A02_frame_000129"
+ ],
+ "trainval": [
+  "C01_A01_frame_000123",
+  "C01_A01_frame_000126",
+  "C01_A01_frame_000132",
+  "C01_A01_frame_000135",
+  "C01_A01_frame_000138",
+  "C01_A01_frame_000183",
+  "C01_A02_frame_000006",
+  "C01_A02_frame_000033"
+ ],
+ "dropped_buffer": 596,
+ "leak": {
+  "train_in_TRAINv3": true,
+  "gold_frames_in_train": 0,
+  "units_train_x_trainval": 0,
+  "units_x_val_test": 0
+ },
+ "train_full_mask": [
+  "C01_A01_frame_000000",
+  "C01_A01_frame_000003",
+  "C01_A01_frame_000108",
+  "C01_A01_frame_000111",
+  "C01_A01_frame_000150",
+  "C01_A01_frame_000153",
+  "C01_A01_frame_000168",
+  "C01_A01_frame_000171",
+  "C01_A01_frame_000270",
+  "C01_A01_frame_000273",
+  "C01_A01_frame_000288",
+  "C01_A01_frame_000291"
+ ],
+ "trainval_full_mask": [
+  "C01_A01_frame_000123",
+  "C01_A01_frame_000126",
+  "C01_A01_frame_000132",
+  "C01_A01_frame_000135",
+  "C01_A01_frame_000138",
+  "C01_A01_frame_000183"
+ ],
+ "counts": {
+  "train": 18,
+  "trainval": 8,
+  "train_full_mask": 12,
+  "trainval_full_mask": 6,
+  "train_groups": 76,
+  "trainval_groups": 14,
+  "train_boxes_per_class": {
+   "deposit": 7,
+   "spaced_strand": 6,
+   "broken_strand": 4
+  },
+  "trainval_boxes_per_class": {
+   "deposit": 6
+  }
+ }
+}

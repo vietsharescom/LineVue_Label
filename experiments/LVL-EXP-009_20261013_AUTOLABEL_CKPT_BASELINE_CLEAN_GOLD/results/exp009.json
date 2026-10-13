@@ -1,0 +1,342 @@
+{
+ "exp": "LVL-EXP-009",
+ "fake": false,
+ "c0": {
+  "box_main": {
+   "path": "D:\\Auto_Label\\experiments\\exp081_m2\\small_s0\\checkpoint_best_total.pth",
+   "sha256": "21a5011419d40420a22fda3669f9e96989891fccbb88c1cccdd6d1df00d1fa7f",
+   "ok": true
+  },
+  "box_expA": {
+   "path": "D:\\Auto_Label\\experiments\\rfdetr_cableinspect_expA\\checkpoint_best_total.pth",
+   "sha256": "df4ef674b27e2801f89c0d14dca30fac625ef7a2e33375d660f736baa4e8dccc",
+   "ok": true
+  },
+  "mask2former": {
+   "path": "D:\\Auto_Label\\experiments\\mask2former_swin_tiny_A_run_B_e20\\best",
+   "sha256": "3129cc9ff299d063c4ede5ed3609cfc0bc0f6706554a9cf717d691a8f39676a3",
+   "ok": true
+  },
+  "rfdetr_seg": {
+   "path": "D:\\Auto_Label\\experiments\\rfdetr_seg_small_A\\checkpoint_best_total.pth",
+   "sha256": "292c9851fa6b69dafd5b39331173b219b625c4254a501e20848491a2f037aebe",
+   "ok": true
+  },
+  "licence_mask2former": true
+ },
+ "clean": {
+  "reasons": {
+   "in_train": 197,
+   "unit_in_train": 175,
+   "in_valid": 20,
+   "gap": 19,
+   "near_dup": 23,
+   "unit_in_valid": 15
+  },
+  "strict": [
+   "C01_A01_frame_000333",
+   "C01_A01_frame_000477",
+   "C03_A01_frame_000579",
+   "C03_A01_frame_000585",
+   "C03_A02_frame_000601",
+   "C03_A02_frame_000607",
+   "C03_A02_frame_000616",
+   "C03_A03_frame_000312",
+   "C03_A03_frame_000489",
+   "C03_A03_frame_000501",
+   "C03_A03_frame_000504",
+   "C03_A03_frame_000585",
+   "C03_B01_frame_000195",
+   "C03_B01_frame_000339",
+   "C03_B01_frame_000423",
+   "C03_B01_frame_000426",
+   "C03_B01_frame_000429",
+   "C03_B01_frame_000432",
+   "C03_B01_frame_000435",
+   "C03_B01_frame_000438",
+   "C03_B01_frame_000441",
+   "C03_B01_frame_000444",
+   "C03_B01_frame_000465",
+   "C03_B01_frame_000468",
+   "C03_B01_frame_000471",
+   "C03_B01_frame_000474",
+   "C03_B01_frame_000477",
+   "C03_B01_frame_000480",
+   "C03_B01_frame_000483",
+   "C03_B02_frame_000312",
+   "C03_B02_frame_000315",
+   "C03_B02_frame_000339",
+   "C03_B02_frame_000342",
+   "C03_B02_frame_000345",
+   "C03_B02_frame_000348",
+   "C03_B02_frame_000351",
+   "C03_B03_frame_000318",
+   "C03_B03_frame_000321",
+   "C03_B03_frame_000324",
+   "C03_B03_frame_000327",
+   "C03_B03_frame_000357",
+   "C03_B03_frame_000360",
+   "C03_B03_frame_000363",
+   "C03_B03_frame_000366"
+  ],
+  "conditional": [
+   "C01_A01_frame_000327",
+   "C01_A01_frame_000330",
+   "C01_A01_frame_000336",
+   "C03_A03_frame_000273",
+   "C03_A03_frame_000285",
+   "C03_A03_frame_000309",
+   "C03_B01_frame_000030",
+   "C03_B01_frame_000342"
+  ]
+ },
+ "c1": {
+  "n_gt_masks": 101,
+  "reference": {
+   "box_matched": {
+    "n": 101,
+    "found": 75,
+    "e2e_iou": 0.4962,
+    "iou_found": 0.6683
+   },
+   "mask_matched": {
+    "n": 101,
+    "found": 82,
+    "e2e_iou": 0.5362,
+    "iou_found": 0.6604
+   },
+   "n_main": 373
+  },
+  "evaluator_ok": true,
+  "lvl": {
+   "box_matched": {
+    "n": 101,
+    "found": 74,
+    "e2e_iou": 0.4947,
+    "iou_found": 0.6751
+   },
+   "mask_matched": {
+    "n": 101,
+    "found": 81,
+    "e2e_iou": 0.5346,
+    "iou_found": 0.6666
+   },
+   "n_main": 373,
+   "n_main_no_mask": 13,
+   "info": {
+    "timing": {
+     "box_s": 65.8,
+     "m2f_s": 72.4,
+     "rfseg_s": 73.9,
+     "total_s": 251.1
+    },
+    "unmatched_masks": 138,
+    "n_masks_m2f": 482,
+    "n_masks_rfseg": 8003,
+    "torch_reserved_mb": 1256
+   }
+  },
+  "note": "LVL khong co SAM 2 du phong (FID-007 v1.2 'khong ap dung') -> box thieu mask Mask2Former = 0; production: SAM 2 du phong 12 box, 1 mask gold tim duoc (production_lock expected_val src SAM2 = 1)",
+  "ok": true
+ },
+ "gold": {
+  "info": {
+   "timing": {
+    "box_s": 5.8,
+    "m2f_s": 9.4,
+    "rfseg_s": 12.3,
+    "total_s": 35.0
+   },
+   "unmatched_masks": 43,
+   "n_masks_m2f": 93,
+   "n_masks_rfseg": 1864,
+   "torch_reserved_mb": 1256
+  },
+  "strict44": {
+   "n_frames": 44,
+   "n_gold": 83,
+   "n_gold_with_mask": 33,
+   "n_drafts": 67,
+   "gold_per_class": {
+    "bent_strand": 20,
+    "broken_strand": 27,
+    "deposit": 10,
+    "long_scratch": 7,
+    "spaced_strand": 19
+   },
+   "box_class_agnostic": {
+    "tp": 48,
+    "fp": 19,
+    "fn": 35,
+    "precision": 0.7164179104477612,
+    "recall": 0.5783132530120482,
+    "f1": 0.64,
+    "f1_ci95": [
+     0.0,
+     0.64
+    ]
+   },
+   "point_in_box_all": {
+    "tp": 42,
+    "fp": 25,
+    "fn": 41,
+    "precision": 0.6268656716417911,
+    "recall": 0.5060240963855421,
+    "f1": 0.56
+   },
+   "point_in_box_mask_ref": {
+    "tp": 38,
+    "fp": 23,
+    "fn": 45,
+    "precision": 0.6229508196721312,
+    "recall": 0.4578313253012048,
+    "f1": 0.5277777777777778
+   },
+   "point_in_box_box_center": {
+    "tp": 5,
+    "fp": 1,
+    "fn": 78,
+    "precision": 0.8333333333333334,
+    "recall": 0.060240963855421686,
+    "f1": 0.11235955056179775
+   },
+   "point_in_gold_mask": {
+    "hit": 14,
+    "n": 33,
+    "rate": 0.4242
+   },
+   "mask_obb_full_mask_frames": {
+    "mask": {
+     "tp": 10,
+     "fp": 14,
+     "fn": 23,
+     "precision": 0.4166666666666667,
+     "recall": 0.30303030303030304,
+     "f1": 0.3508771929824561,
+     "median_iou_tp": 0.6741293254193286,
+     "e2e_iou": 0.18726670187376954,
+     "f1_ci95": [
+      0.0,
+      0.4931506849315068
+     ],
+     "e2e_iou_ci95": [
+      0.0,
+      0.272863499334943
+     ],
+     "f1_iou0.5": 0.21052631578947367,
+     "f1_iou0.7": 0.14035087719298245
+    },
+    "obb": {
+     "tp": 10,
+     "fp": 14,
+     "fn": 23,
+     "precision": 0.4166666666666667,
+     "recall": 0.30303030303030304,
+     "f1": 0.3508771929824561,
+     "f1_ci95": [
+      0.0,
+      0.547945205479452
+     ],
+     "angle_err_deg_median": 0.0866805511576274,
+     "n_angle_pairs": 3,
+     "center_err_px_median": 10.218367102758922,
+     "center_err_pct_long_side_median": 1.5666319878179675,
+     "note": "goc chi tren cap trung khong co angle_unstable / obb_multi_part; khong gom vat bi bo sot"
+    },
+    "counts": {
+     "n_units_with_gold": 4,
+     "n_units": 7,
+     "n_frames": 23,
+     "n_frames_with_gold": 17,
+     "n_gold": 33,
+     "n_pred": 24,
+     "invalid_pred": 0
+    },
+    "geometry_version": "lvl.geometry 1.0",
+    "warning": "4 don vi co gold < 5: chi mo ta, khong ket luan (Andy #70)"
+   },
+   "flags": {
+    "poor_masks": 16,
+    "caught_by_MASK_DISAGREE": 14,
+    "n_flagged": 43,
+    "n_shared": 42
+   },
+   "draft_contract": {
+    "has_point": true,
+    "point_source": {
+     "mask_ref": 61,
+     "box_center": 6
+    },
+    "mask_status": {
+     "predicted": 61,
+     "none": 6
+    },
+    "obb": 61
+   }
+  },
+  "conditional8": {
+   "n_frames": 8,
+   "n_gold": 0,
+   "n_gold_with_mask": 0,
+   "n_drafts": 0,
+   "gold_per_class": {},
+   "box_class_agnostic": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "precision": null,
+    "recall": null,
+    "f1": null,
+    "f1_ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "point_in_box_all": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "precision": null,
+    "recall": null,
+    "f1": null
+   },
+   "point_in_box_mask_ref": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "precision": null,
+    "recall": null,
+    "f1": null
+   },
+   "point_in_box_box_center": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "precision": null,
+    "recall": null,
+    "f1": null
+   },
+   "point_in_gold_mask": {
+    "hit": 0,
+    "n": 0,
+    "rate": null
+   },
+   "mask_obb_full_mask_frames": {
+    "note": "khong co khung du mask"
+   },
+   "flags": {
+    "poor_masks": 0,
+    "caught_by_MASK_DISAGREE": 0,
+    "n_flagged": 0,
+    "n_shared": 0
+   },
+   "draft_contract": {
+    "has_point": true,
+    "point_source": {},
+    "mask_status": {},
+    "obb": 0
+   }
+  }
+ },
+ "c2_contract_ok": true
+}

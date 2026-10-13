@@ -1,5 +1,5 @@
 # LVL-REF-003 — Tham chiếu Auto_Label: kết quả tốt nhất (CAL-RPT-018) + 4 checkpoint production + khung gold sạch
-ID: LVL-REF-003 | Version: v1.0 | Status: DONE | Date: 2026-10-13
+ID: LVL-REF-003 | Version: v1.1 | Status: DONE | Date: 2026-10-13
 Nguồn (chỉ đọc, không chép tệp sang LVL): `D:\Auto_Label\docs\deliverables\CAL-RPT-018_20261007_TEST_RESULTS_20261006_v1.0.docx` (chữ + bảng + 13 hình) · `D:\Auto_Label\config\production_lock.json` (khoá 2026-10-08) · CAL-RES-024 v1.0 · CAL-RES-030 v0.2 · CAL-FID-211 v0.2 §9–§10 · CAL-FID-205 · CLAIM_REGISTER CLM-182, 189, 276, 334–338 | Độ tin cậy: V1 (tài liệu gốc Auto_Label) · V0 phần kiểm bằng lệnh (sha256, tập train đọc từ checkpoint, khung sạch) | Thẻ: Andy #356 / #358 / #359 / #360 / #363 · quyết định 33, 34
 
 ## 1. Vì sao có thẻ này
@@ -22,8 +22,11 @@ Andy #358 chọn CAL-RPT-018 làm **nguồn kỹ thuật** (quyết định 33):
 | mask2former-hydro | `experiments/mask2former_swin_tiny_A_run_B_e20/best` (thư mục) | `3129cc9f…76a3` (`dir_sha256` kiểu Auto_Label; riêng `model.safetensors` = `9a3cba25…e177`) | `data/raw/_cable_rfdetr_seg_work/train` 433 khung (⊂ train box) | HF "other" → **chỉ nội bộ hydro_sim** (FID-007 Q15 = A, Andy #364; `model_licences.mask2former`) |
 | rfdetr-seg-hydro | `experiments/rfdetr_seg_small_A/checkpoint_best_total.pth` | `292c9851…aebe` | như Mask2Former | Apache-2.0 |
 | sam2 | `models/sam2-hiera-tiny/sam2_hiera_tiny.pt` | `65b50056…1125` | zero-shot | Apache-2.0 |
+| **rfdetr-small-m2** (v1.1, ngoài production_lock) | `experiments/exp081_m2/small_s0/checkpoint_best_total.pth` | `21a50114…fa7f` | `data/raw/_cable_rfdetr_work_A2_m2/train` — **cùng 2.514 khung train + 579 valid với expA** (V0), nhãn **M2 đúng góc xoay**; F1 82,59 (CLM-338) | Apache-2.0 |
 
-Cả 3 checkpoint fine-tune trên Hydro → theo PA-015 **không** làm khởi tạo cho model giao khách. Hằng số production (ngưỡng RF-DETR 0,3, Mask2Former input 1024 × 576, `match_mode = pixels`, `min_px = 1`, NMS 0,5…) ở `production_lock.json` `code_constants`.
+**Rà soát #372 (V0):** cả 4 checkpoint fine-tune đều **1 lớp `defect`** (RF-DETR đầu lớp 2, Mask2Former `num_labels` 1); **expA train trên nhãn trước sửa CA-112** — 109 / 171 box xoay trong train lệch M2 (IoU < 0,9) → LVL dùng `rfdetr-small-m2` làm box chính (EXP-009 v1.1), expA chỉ để tái lập production. Ảnh gold 289 + val 579 **trùng byte** với ảnh Auto_Label, 1920 × 1080.
+
+Cả các checkpoint fine-tune trên Hydro → theo PA-015 **không** làm khởi tạo cho model giao khách. Hằng số production (ngưỡng RF-DETR 0,3, Mask2Former input 1024 × 576, `match_mode = pixels`, `min_px = 1`, NMS 0,5…) ở `production_lock.json` `code_constants`.
 
 ## 4. Khung gold v1 LVL sạch đối với các checkpoint trên (V0, #363)
 Loại khung gold khi: nằm trong train (197) · đơn vị lỗi nằm trong train (175) · nằm trong valid 579 (20) · đơn vị trong valid (15) · cách khung train / valid ≤ 5 khung cùng video (19) · gần trùng DINOv2 ≥ 0,99 với khung train / valid (23; tệp `data/processed/manifest/near_duplicate_pairs.json`). Một khung có thể nhiều lý do.
@@ -34,3 +37,9 @@ Loại khung gold khi: nằm trong train (197) · đơn vị lỗi nằm trong t
 
 ## 5. Giới hạn
 Số Auto_Label đo trên val Auto_Label, khác gold LVL và khác bộ chấm (Auto_Label: khớp theo mask, sót = 0; LVL: box F1 có xét lớp) → không so thẳng. Licence Mask2Former chưa giải (Auto_Label TP-019 mở). Thẻ không thay đổi khi Auto_Label đổi khoá — đổi `production_lock.json` → kiểm lại sha + viết v1.1.
+
+## 6. Lịch sử
+| Version | Date | Thay đổi |
+|---|---|---|
+| v1.1 | 2026-10-13 | Andy #374: thêm checkpoint `rfdetr-small-m2` (EXP-081 small_s0) + kết quả rà soát #372 (1 lớp, nhãn xoay expA, frame trùng byte) |
+| v1.0 | 2026-10-13 | Bản đầu (Andy #360) |

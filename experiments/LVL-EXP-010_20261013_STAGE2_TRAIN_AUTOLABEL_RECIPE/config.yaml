@@ -1,0 +1,42 @@
+# LVL-EXP-010 v1.1 — tham so CHOT TRUOC khi chay (README §1–§2; cong thuc Auto_Label LVL-REF-003). Sua sau APPROVED = ma EXP moi.
+exp: LVL-EXP-010
+seeds: [0, 1, 2]                               # A7: >= 3 seed (box + Mask2Former); co RF-DETR-Seg 1 seed
+project: {config: configs/projects/hydro_sim.project.yaml, root: projects}
+data: {root: data/raw/cableinspect_ad}
+gold_versions: {bent_strand: 1, broken_strand: 1, crushed: 1, deposit: 1, long_scratch: 1, spaced_strand: 1, welded_strand: 1}
+gold_frames: ../LVL-EXP-002_20261011_QWEN_ZEROSHOT_HYDRO_VAL_V03/frames_gold_v1.txt
+clean44: ../LVL-EXP-009_20261013_AUTOLABEL_CKPT_BASELINE_CLEAN_GOLD/results/exp009.json   # danh sach 44 khung sach (EXP-009 C0)
+
+trainval: {frac: 0.15, seed: 0, buffer_frames: 5}   # FID-009 §3.2b: tach TU TRAIN theo nhom don vi; khung sach ngau nhien; vung dem 5 khung
+
+pretrain:                                      # chi trong so cong khai (PA-015); cong check_pretrain
+  dir: projects/hydro_sim/models/pretrain
+  record: fetch_record.json
+  license_code: Apache-2.0
+  license_weights: "Apache-2.0 (README github.com/roboflow/rf-detr muc License, doc 2026-10-13, V1); du lieu pretrain COCO / O365: chua kiem"
+  accepted_by: "Andy #352 / #370"
+  date: 2026-10-13
+  allowed_for_client: false
+
+box:   {cls: RFDETRSmall, weights_key: RF_DETR_SMALL, epochs: 15, batch_size: 2, grad_accum_steps: 8, lr: 1.0e-4,
+        threshold_sweep: [0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.5, 0.6], nms_iou: 0.5}     # nguong chon tren TRAIN-VAL
+rfseg: {cls: RFDETRSegSmall, weights_key: RF_DETR_SEG_SMALL, epochs: 20, batch_size: 2, grad_accum_steps: 8, lr: 1.0e-4, threshold: 0.05}
+m2f:                                           # CAL-EXP-033 run B (V0 exp033_mask2former.py)
+  hf_id: facebook/mask2former-swin-tiny-coco-instance
+  revision: 22c4a2f15dc88149b8b8d9f4d42c54431fbd66f6   # cache HF (V0); licence Q15 = A (model_licences.mask2former, chi noi bo)
+  size: [1024, 576]
+  epochs: 20
+  eval_every: 4
+  accum: 4
+  lr: 1.0e-4
+  lr_backbone: 1.0e-5
+  weight_decay: 0.05
+  clip: 10.0
+  infer: {min_score: 0.05, mask_thr: 0.5, nms_iou: 0.5}
+pipeline: {min_px: 1, disagree_thr: 0.5}
+score: {iou: 0.3, n_boot: 2000, seed: 0}
+stage1_baseline:                               # moc o 16 (FID-007 §3.5, dong bang TRUOC khi cham; "chon tren decision gold")
+  exp002_dir: ../LVL-EXP-002_20261011_QWEN_ZEROSHOT_HYDRO_VAL_V03
+  runs: runs/LVL-EXP-002
+  models: [qwen3vl_2b, qwen3vl_4b]
+dry: {frames: 24, epochs: 1, m2f_frames: 12}   # --dry: thu kho GPU nho truoc khi chay du

@@ -1,6 +1,7 @@
-"""Tai checkpoint RF-DETR NANO (detection + segmentation) cho LVL-EXP-007 vao projects/<id>/models/pretrain/ (ngoai git), kiem md5
+"""Tai checkpoint RF-DETR (mac dinh NANO detection + segmentation; ten khac qua tham so, vd RF_DETR_SMALL RF_DETR_SEG_SMALL cho
+LVL-EXP-010 — Andy #370 duyet) cho LVL-EXP-007 / 010 vao projects/<id>/models/pretrain/ (ngoai git), kiem md5
 cua chinh goi rfdetr 1.8.3, ghi sha256 + nguon + licence (khoi `pretrain` FID-007 §3.2). Andy #352 duyet cong 2 (tai NANO, ~0,5 GB).
-Chay tu goc repo: python scripts/fetch_rfdetr_weights.py hydro_sim"""
+Chay tu goc repo: python scripts/fetch_rfdetr_weights.py hydro_sim [TEN_ModelWeights ...]   (ghi them vao fetch_record.json)"""
 import hashlib
 import json
 import shutil
@@ -24,7 +25,7 @@ def _hash(p, algo):
     return h.hexdigest()
 
 
-def main(project_id):
+def main(project_id, want=WANT):
     import importlib.metadata as md
     import rfdetr
     from rfdetr.assets.model_weights import ModelWeights
@@ -35,8 +36,10 @@ def main(project_id):
     lic = out / "LICENSE_rfdetr.txt"
     shutil.copyfile(lic_src, lic)
     (out / "LICENSE_rfdetr_weights_note.txt").write_text(LICENCE_NOTE + "\n", encoding="utf-8")
-    rec = {"fetched_at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "rfdetr_version": ver, "files": {}}
-    for name in WANT:
+    old = out / "fetch_record.json"
+    prev = json.loads(old.read_text(encoding="utf-8")).get("files", {}) if old.exists() else {}
+    rec = {"fetched_at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "rfdetr_version": ver, "files": dict(prev)}
+    for name in want:
         a = getattr(ModelWeights, name).value
         dst = out / a.filename
         if not dst.exists() or _hash(dst, "md5") != a.md5_hash:
@@ -57,4 +60,4 @@ def main(project_id):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1] if len(sys.argv) > 1 else "hydro_sim")
+    main(sys.argv[1] if len(sys.argv) > 1 else "hydro_sim", tuple(sys.argv[2:]) or WANT)
