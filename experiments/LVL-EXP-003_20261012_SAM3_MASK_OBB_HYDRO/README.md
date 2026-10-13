@@ -167,7 +167,7 @@ Khung vào / loại theo lớp + lý do (khung có gold nhưng không có mask �
 | Hợp lệ kỹ thuật | C0 | **ĐẠT** — licence PASS · S0 đủ (§4.1) · T4 ≤ 5,5 GB, 0 OOM, về nền · T5a PASS 2 lần · quy ước góc PASS · lượt 2 mã thoát 0, 0 invalid, 0 lỗi nhánh SAM |
 | Chất lượng mask khi box đúng | C1 | **Lỗi gọn khá, lỗi dài / mảnh kém** — IoU TB welded 0,70 · deposit 0,62 · broken 0,61 · crushed 0,49 · long scratch 0,40 · bent 0,36 · spaced 0,28 (box chuyên gia); hơn mốc lấp đầy 6 / 7 lớp; 1 điểm oracle kém box 5 / 7 lớp |
 | Chất lượng nháp Qwen → SAM 3 trên gold | C2 | **SAM 3 không đổi F1 box** (−2,5 … +1,7 điểm, KTC chứa 0); nháp vẫn yếu vì box Qwen; mask mô tả: gọn ~0,5, dài / mảnh ~0 |
-| Có dùng không ("good enough?") | **E6 — Andy**, ngoài EXP này | Bảng E6 trong [report_v1.3.docx](report_v1.3.docx) §4 (box EXP-002 + điểm EXP-004 + SAM 3 EXP-003 theo lớp) — chờ Andy quyết YES / NO từng lớp |
+| Có dùng không ("good enough?") | **E6 — Andy**, ngoài EXP này | Bảng E6 trong [report_v1.3.docx](report_v1.3.docx) §4 (box EXP-002 + điểm EXP-004 + SAM 3 EXP-003 theo lớp) — **Andy #336: YES cả 7 lớp** (thử hết, không chặn; nháp 2B ghi quyết định, 4B pilot so — #337); ghi sổ bằng `scripts/e6_record_hydro_sim.py` |
 
 Đọc lỗi (C3): (a) kém ở bent / long scratch / spaced kể cả `tight_box` → giới hạn của **SAM 3 với vật dài / mảnh** (prompt box / 1 điểm); `tight_box` > `box` → box chuyên gia lệch mask một phần; (a) khá mà (b) kém ở welded / deposit / broken → **box VLM** là nút thắt.
 

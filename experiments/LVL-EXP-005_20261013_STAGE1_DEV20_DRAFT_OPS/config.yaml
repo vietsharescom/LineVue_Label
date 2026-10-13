@@ -1,0 +1,8 @@
+# LVL-EXP-005 v1.0 — tham so CHOT TRUOC khi chay (README §2). Sua sau APPROVED = ma EXP moi (AIMS §13.1 E4).
+exp: LVL-EXP-005
+dev_frames: ../LVL-EXP-002_20261011_QWEN_ZEROSHOT_HYDRO_VAL_V03/frames_dev20.txt   # TRAIN v3, khong giao gold (exp003._dev_frames kiem)
+models: [qwen3vl_2b, qwen3vl_4b]      # Andy #337 "ghi ca hai, pilot so" — khong chon model tren gold
+vlm_config: ../LVL-EXP-002_20261011_QWEN_ZEROSHOT_HYDRO_VAL_V03/config.yaml   # cung prompt / max_pixels / generation EXP-002
+coord_scale: from EXP-002 results/coord_check_<model>.json (chosen)
+segmenter: from EXP-003 config.yaml (facebook/sam3, fp16, cong licence model_licences.sam3)
+ops: {match_iou: 0.3, accept_iou: 0.9, iou_bins: [0.3, 0.7, 0.9]}    # FID-006 §3.4
