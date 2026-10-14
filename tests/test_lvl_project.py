@@ -83,3 +83,22 @@ def test_t7_definition_version():
     assert check_definition_change(old, bumped)
     with pytest.raises(ProjectError):
         check_definition_change(bumped, old)                                  # khong giam phien ban
+
+
+def test_type_list_box_point_298():
+    """#298 / FID-002 v1.1: type [box, point] hop le; rong / trung / la -> loi; doi type phai tang definition_version (T7)."""
+    import copy
+    import pytest
+    from lvl.project import ProjectError, check_definition_change, class_types, validate_project
+    assert class_types({"type": "box"}) == ["box"] and class_types({"type": ["box", "point"]}) == ["box", "point"]
+    for bad in ([], ["box", "box"], ["polygon"], 3):
+        with pytest.raises(ProjectError):
+            class_types({"class_id": "x", "type": bad})
+    old = copy.deepcopy(BASE)
+    new = copy.deepcopy(old)
+    new["classes"][0]["type"] = ["box", "point"]
+    with pytest.raises(ProjectError, match="definition_version"):
+        check_definition_change(old, new)
+    new["classes"][0]["definition_version"] = 2
+    check_definition_change(old, new)
+    assert validate_project(new)["classes"][0]["type"] == ["box", "point"]

@@ -1,8 +1,10 @@
 # LVL-FID-007 — Stage 2: train model pre-label của dự án → nháp box + mask → người sửa trong CVAT → "train lại đến hạn?" → chỉ giữ nếu tốt hơn trên gold (slide 2 dưới, ô 12–16)
-ID: LVL-FID-007 | Version: v1.2 | Status: APPROVED | Date: 2026-10-13
+ID: LVL-FID-007 | Version: v1.3 | Status: APPROVED | Date: 2026-10-13
 Truy vết: SRS-ST2-001…006 (SL2-2a *"Train model v1 — On all verified labels"*, SL2-2b *"Model drafts — Pre-label model: boxes and masks"*, SL2-2c *"People verify — Fix drafts in CVAT; labels saved"*, SL2-2d *"Retrain due? — N new labels since last train"* / *"NO — next batch, repeat Stage 2"*, SL2-2e *"YES · Retrain — Kept if better on the gold set"*) · SRS-CS-003 / 004 (gold không train, chấm mọi model) · R-04 · OPN-03 (N) · ADD-02 / 03 / 05 / 06 / 08 · PA-015 CLOSED (Andy #310: pretrain chỉ trọng số công khai) · LVL-RPT-004 §3g (b) bảng nguồn pretrain · LVL-RPT-007 H6 · FID-009 §3 (k-fold chỉ TRAIN, kiểm rò) · FID-006 §3.3 (hợp đồng CVAT / manifest) · Andy #321 · **quyết định 33 (Andy #356 / #358): CAL-RPT-018 Auto_Label = nguồn kỹ thuật** — `D:\Auto_Label\docs\deliverables\CAL-RPT-018_20261007_TEST_RESULTS_20261006_v1.0.docx` (chỉ đọc) + CAL-FID-211 v0.2 §9 (G1) + CAL-RES-024 / 030
 Owner: Andy Phan | Author: Claude | Làm ở: (dự kiến) `src/lvl/stage2.py` (train / nháp / đến hạn / giữ) + `src/lvl/train_rfdetr.py` (adapter model) — mọi đọc / ghi qua `ProjectStore` (FID-002) | Phụ thuộc: FID-002 (trạng thái ENOUGH_LABELS → STAGE2), FID-005 (bộ chấm + `gold_role`), FID-006 (kho nhãn đã duyệt + CVAT), FID-009 (phép chia + kiểm rò)
 
+> **v1.3 APPROVED (2026-10-13, Andy #384 "Duyệt FID-007 v1.3"; soạn theo #383)** — thêm **§3.7b kế hoạch cập nhật** (trạng thái V0 từng bước) + **phụ thuộc #298** (CT-018, sửa CA-014). Bước 4 (#298) vẫn cần Andy đồng ý riêng trước khi ghi sổ (append-only).
+>
 > **v1.2 APPROVED (2026-10-13, Andy #374 "sửa ngay")** — thêm **A10 OBB** (nháp Stage 2 có OBB suy từ mask, chấm FID-005 §3.6) theo rà soát #372 / #373.
 >
 > **v1.1 APPROVED (2026-10-13, Andy #364 "ok làm") — áp dụng kết quả tốt nhất Auto_Label (quyết định 33, 34), xem §3.2b.** Q15 = (A) Mask2Former **chỉ nội bộ hydro_sim**. Code `stage2.combine_drafts` hiện còn theo v1.0 (Hungarian) — sửa sang G1 + test T6 là việc tiếp. Thay đổi chính: nhánh box RF-DETR **Small** · nhánh mask **Mask2Former** (licence Q15 chưa chốt; RF-DETR-Seg thành cờ) · ghép box ↔ mask **G1 theo điểm ảnh** thay Hungarian theo IoU khung bao (= cách G0 Auto_Label đã chứng minh làm mất lỗi dài) · chấm mask theo hình dạng · danh sách hướng đã loại.
@@ -120,6 +122,29 @@ Mỗi lượt train sinh `model_id = <project_id>/<model_family>/v<k>` (không g
 
 Mỗi bước = README EXP riêng (Andy duyệt trước khi chạy GPU). Cảnh báo: TRAIN v3 dùng nhãn chuyên gia, **không** qua người sửa CVAT → bước 2–3 đo **trần** của model; bước 6–7 mới đo công sửa và khoảng cách với nhãn thật. Thứ tự làm: **0 → 1 trước** (licence + thử khô VRAM), rồi mới train full (Grok, GPT). Mỗi bước **≥ 3 seed** khi tài nguyên cho phép, báo trung vị + độ phân tán, không chỉ seed tốt nhất; **tách thí nghiệm model khỏi thí nghiệm quy trình** — không đổi model, ngưỡng và cách sửa cùng lúc (GPT Q7). Kết quả hydro_sim là kiểm tra kỹ thuật nội bộ; trước khi nói Stage 2 có ích cho LineVue phải có pilot trên dữ liệu của chính dự án khách, gold riêng (GPT Q7).
 
+### 3.7b Kế hoạch cập nhật (v1.3, 2026-10-13) — trạng thái V0 từng bước
+**Phụ thuộc #298 (CT-018 — bỏ sót ở v0.1–v1.2, CA-014):** FID-002 v1.1 bắt `type` box + point; cấu hình hydro_sim vẫn `type: box`, `definition_version` 1 (V0 `hydro_sim.project.yaml`). Đổi `type` → `definition_version` 2 (FID-002 §3.2). E6 YES (Andy #336) **đã xét box + point** (14 tệp chấm, có EXP-004) → **không quyết lại**: ghi sổ dv 2 kế thừa #336 + gold v2 từ cùng nhãn. Ô 16 (§3.5) chỉ so trên **cùng** `definition_version` → mọi quyết định ô 16 làm trên dv 2.
+
+| # | Việc | Bước §3.7 | Trạng thái (V0) | Cần | GPU |
+|---|---|---|---|---|---|
+| 0 | Licence: RF-DETR NANO / Small / Seg Small (Apache 2.0, md5 khớp `rfdetr` 1.8.3) · Mask2Former **chỉ nội bộ** (Q15 = A) | 0 | ✓ XONG (EXP-007, `fetch_record.json`, `model_licences.mask2former`) | Q15 (B) nếu dùng cho khách | — |
+| 1 | Thử khô `rfdetr` 2 nhánh | 1 | ✓ EXP-007 DONE | — | phút |
+| 2 | Mốc checkpoint Auto_Label (A8) trên 44 khung gold sạch | — | ✓ EXP-009 DONE: box F1 0,64 · point 0,56 (không xét lớp); C1 tái lập 0,4947 vs 0,4962 | — | phút |
+| 3 | Stage 1 box vs point trên gold (mốc so) | — | ✓ EXP-011 DONE: welded 4B điểm box 0,54 / point 0,79; 6 / 7 lớp ≤ 0,25 | — | 20 phút |
+| **4** | **#298**: `type` [box, point] + dv 2, ghi sổ kế thừa E6 #336, gold v2 cùng nhãn (`--dry-run` trước) | — | ✓ **XONG 2026-10-13** (Andy #385, `scripts/ct018_dv2_hydro_sim.py`): 7 lớp dv 2 `type` [box, point] → gold v2 (annotation / dataset hash **trùng** v1) → STAGE1_WITH_DRAFTS kế thừa #336; sổ 35 → 70 sự kiện; dv 1 giữ nguyên | — | 0 |
+| 5 | Train full TRAIN v3: box RF-DETR Small 7 lớp + Mask2Former 1 lớp (3 seed) + cờ RF-DETR-Seg | 2 | ▶ EXP-010 đang chạy (box s0 xong 14:34, 2 h 40 / seed — chậm hơn ước, `num_workers` 0, chưa kiểm) → ước xong ~02:00 | — | ~14 h |
+| 6 | **Ô 16 (1a):** `stage2.evaluate_keep` (code T8 thật) trên gold **v2**: ứng viên = mỗi seed EXP-010; mốc = Stage 1 đóng băng (box Qwen 2B / 4B EXP-002 **+ box từ mask SAM 3 EXP-003 tầng b** — mốc này EXP-010 chưa tính); `min_gain` 0, đếm `gold_decision_max_reads` (5) → KEPT / REJECTED / INCONCLUSIVE / INSUFFICIENT_CLASS_EVIDENCE theo lớp. `record_keep` vào sổ **chỉ khi Andy đồng ý** | 2 | chờ bước 4 + 5 | Andy duyệt ghi sổ | 0 (chấm lại từ nháp đã lưu) |
+| 7 | **Báo cáo gộp (1b)** Word: Stage 1 box vs point (EXP-011) · mốc Auto_Label (EXP-009) · Stage 2 v1 (EXP-010) · cùng gold, box / point / mask / OBB, theo lớp + seed | — | chờ bước 6 | — | 0 |
+| 8 | **Bật nháp theo lớp (1c):** đề xuất từ số (welded = điểm Stage 1; lớp Stage 2 KEPT …) — **chỉ đề xuất**, bật thật cần đo thời gian sửa (T11, bước 11) | — | chờ bước 6 | Andy | 0 |
+| 9 | Đường học 10 → 200 ảnh / lớp, ≥ 2 seed → đề xuất N (OPN-02 / 03, CT-009) | 3 | README EXP mới | Andy duyệt README | nhiều giờ |
+| 10 | Lỗi dài / mảnh: chấm A5 (clDice, phủ chiều dài) + thử ảnh 768 px (Auto_Label +2 điểm, CAL-RES-030) + "model box, người vẽ mask" | 4 | README EXP mới | Andy | ~giờ |
+| 11 | Mô phỏng vòng: v1 → lô mới → đếm ô 15 → v2 → ô 16 | 5 | README EXP mới | Andy | ~giờ |
+| 12 | Đo công sửa nháp Stage 2 trong CVAT (người) | 6 | cần pilot FID-006 | **Andy sửa vài chục khung** | phút |
+| 13 | Train trên nhãn người sửa | 7 | sau bước 12 | — | ~giờ |
+| (tuỳ chọn) | Pretrain dataset công khai cùng ngành | — | chưa mở | Andy đồng ý riêng | — |
+
+**Chờ ngoài:** James — OPN-03 (N), OPN-08 (OBB bắt buộc?), OPN-09 (anchors), rủi ro SAM 3 "cấm ngành hạt nhân" (Auto_Label ghi, LVL chưa kiểm). **Đề xuất thứ tự:** 4 → (chờ 5) → 6 → 7 → 8 → 9 (qua đêm) → 10 / 11; 12–13 khi Andy có thời gian ngồi CVAT.
+
 ## 4. Tiêu chí đạt (chốt trước khi code)
 | # | Tiêu chí | Đạt khi |
 |---|---|---|
@@ -167,6 +192,7 @@ Mỗi bước = README EXP riêng (Andy duyệt trước khi chạy GPU). Cảnh
 ## 7. Lịch sử
 | Version | Date | Thay đổi |
 |---|---|---|
+| v1.3 | 2026-10-13 | **APPROVED** (Andy #384) — soạn theo Andy #383: §3.7b kế hoạch cập nhật (trạng thái V0 bước 0–13) + phụ thuộc #298 / CT-018 (CA-014: bỏ sót #298 ở v0.1–v1.2); ô 16 làm trên dv 2, thêm mốc SAM 3 tầng b |
 | v1.2 | 2026-10-13 | **APPROVED** — Andy #374 "sửa ngay" (sau rà soát #372 / #373): **A10** OBB suy từ mask trong nháp Stage 2 + chấm OBB; T6 thêm `obb` |
 | v1.1 | 2026-10-13 | **APPROVED** (Andy #364 "ok làm") — quyết định 33 (Andy #356 "áp dụng những gì auto label đã làm tốt nhất", #358 "Làm nguồn áp dụng" CAL-RPT-018) + 34 (#362 phương án 3): §3.2b A1–A9 (Small · Mask2Former + RF-DETR-Seg làm cờ · **G1 thay Hungarian / G0** · cờ `MASK_DISAGREE` / `MASK_SHARED` · chấm hình dạng · hướng đã loại · bài học quy trình · checkpoint Auto_Label làm mốc trên 44 khung gold sạch · **nháp box + point**, #365); §3.7 bước 0 / 2 / 4; T6; Q15 = A (M2F chỉ nội bộ hydro_sim), Q16 G1. Không áp dụng SAM 2 dự phòng |
 | v1.0 | 2026-10-12 | **APPROVED** — Andy #334 "Duyệt v0.5" (cổng 1 thiết kế, sau CONS-023 Pilot / Grok / GPT 2 vòng); Q9 = 5, Q12 = 0. Nội dung như v0.5. Cổng 2 (checkpoint / licence), cổng 3 (GPU) chưa duyệt |

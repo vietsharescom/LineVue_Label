@@ -1,0 +1,20 @@
+{
+ "box_s0": {
+  "output_dir": "runs\\LVL-EXP-010\\full\\box_s0",
+  "seconds": 9634.7,
+  "pretrain_sha256": "d81979a9213a2109345158ce9232668df4c1ae52e9b8db3f2ec0a8cbad959b33",
+  "vram_reserved_mb": 4576
+ },
+ "box_s1": {
+  "output_dir": "runs\\LVL-EXP-010\\full\\box_s1",
+  "seconds": 10649.7,
+  "pretrain_sha256": "d81979a9213a2109345158ce9232668df4c1ae52e9b8db3f2ec0a8cbad959b33",
+  "vram_reserved_mb": 4578
+ },
+ "box_s2": {
+  "output_dir": "runs\\LVL-EXP-010\\full\\box_s2",
+  "seconds": 9234.1,
+  "pretrain_sha256": "d81979a9213a2109345158ce9232668df4c1ae52e9b8db3f2ec0a8cbad959b33",
+  "vram_reserved_mb": 4704
+ }
+}

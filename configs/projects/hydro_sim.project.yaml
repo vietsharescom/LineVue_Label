@@ -6,13 +6,13 @@ project_id: hydro_sim
 created_by: Claude (CT-014)
 independence_unit: anomaly_id          # don vi = cap + anomaly_id (khach Hydro co cung cap, D-04); khung sach -> lui ve video (quyet dinh 19)
 classes:                               # 7 lop Hydro khai lai nhu 7 lop moi doc lap (quyet dinh 15); prompts = EXP-001 config.yaml
-  - {class_id: broken_strand, name: broken strand, definition_version: 1, type: box, prompts: ["broken strand on the cable"], anchors: []}
-  - {class_id: welded_strand, name: welded strand, definition_version: 1, type: box, prompts: ["welded strand on the cable"], anchors: []}
-  - {class_id: bent_strand,   name: bent strand,   definition_version: 1, type: box, prompts: ["bent strand on the cable"],   anchors: []}
-  - {class_id: long_scratch,  name: long scratch,  definition_version: 1, type: box, prompts: ["long scratch on the cable"],  anchors: []}
-  - {class_id: crushed,       name: crushed,       definition_version: 1, type: box, prompts: ["crushed area on the cable"],  anchors: []}
-  - {class_id: spaced_strand, name: spaced strand, definition_version: 1, type: box, prompts: ["spaced strand on the cable"], anchors: []}
-  - {class_id: deposit,       name: deposit,       definition_version: 1, type: box, prompts: ["deposit on the cable"],       anchors: []}
+  - {class_id: broken_strand, name: broken strand, definition_version: 2, type: [box, point], prompts: ["broken strand on the cable"], anchors: []}
+  - {class_id: welded_strand, name: welded strand, definition_version: 2, type: [box, point], prompts: ["welded strand on the cable"], anchors: []}
+  - {class_id: bent_strand,   name: bent strand,   definition_version: 2, type: [box, point], prompts: ["bent strand on the cable"],   anchors: []}
+  - {class_id: long_scratch,  name: long scratch,  definition_version: 2, type: [box, point], prompts: ["long scratch on the cable"],  anchors: []}
+  - {class_id: crushed,       name: crushed,       definition_version: 2, type: [box, point], prompts: ["crushed area on the cable"],  anchors: []}
+  - {class_id: spaced_strand, name: spaced strand, definition_version: 2, type: [box, point], prompts: ["spaced strand on the cable"], anchors: []}
+  - {class_id: deposit,       name: deposit,       definition_version: 2, type: [box, point], prompts: ["deposit on the cable"],       anchors: []}
 model_licences:                        # FID-004 v1.0 §3.1 + §3.2a — cong licence theo tung model; co true KHONG phai ket luan phap ly
   sam3:
     accepted_by: Andy Phan

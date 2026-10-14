@@ -11,6 +11,16 @@ from .data import read_ids
 
 SCHEMA_VERSIONS = {1}
 TYPES = {"box", "point"}                       # GIA DINH TAM (OPN-09), mo rong khi James tra loi
+
+
+def class_types(cl: dict) -> list:
+    """`type` cua lop: mot chuoi (vd 'box') hoac danh sach (vd [box, point] — FID-002 v1.1 'ca hai bat buoc', #298)
+    -> danh sach. Rong / trung / ngoai TYPES -> ProjectError."""
+    t = cl.get("type", "box")
+    ts = [t] if isinstance(t, str) else list(t) if isinstance(t, list) else None
+    if not ts or len(set(ts)) != len(ts) or any(x not in TYPES for x in ts):
+        raise ProjectError(f"lop {cl.get('class_id')}: type {t!r} phai la mot / danh sach khong trung trong {sorted(TYPES)} (OPN-09)")
+    return ts
 ID_RE = re.compile(r"^[a-z0-9_-]+$")
 
 
@@ -98,8 +108,7 @@ def validate_project(c: dict, metadata_fields=None) -> dict:
         dv = cl.get("definition_version", 1)
         if not isinstance(dv, int) or isinstance(dv, bool) or dv < 1:
             raise ProjectError(f"lop {cid}: definition_version phai la so nguyen >= 1")
-        if cl.get("type", "box") not in TYPES:
-            raise ProjectError(f"lop {cid}: type {cl.get('type')!r} ngoai danh sach {sorted(TYPES)} (OPN-09)")
+        class_types(cl)
         prompts = cl.get("prompts")
         if not isinstance(prompts, list) or not prompts:
             raise ProjectError(f"lop {cid}: prompts phai la danh sach >= 1 cau")

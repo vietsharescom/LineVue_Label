@@ -1,0 +1,191 @@
+{
+ "gold_version": 2,
+ "definition_version": [
+  2
+ ],
+ "class_unit_groups": {
+  "bent_strand": 1,
+  "broken_strand": 3,
+  "crushed": 3,
+  "deposit": 5,
+  "long_scratch": 2,
+  "spaced_strand": 4,
+  "welded_strand": 1
+ },
+ "baseline_pick": {
+  "bent_strand": {
+   "source": "qwen_box_qwen3vl_2b",
+   "f1": 0.0065
+  },
+  "broken_strand": {
+   "source": "sam3_boxprompt_qwen3vl_4b",
+   "f1": 0.197
+  },
+  "crushed": {
+   "source": "qwen_box_qwen3vl_4b",
+   "f1": 0.0559
+  },
+  "deposit": {
+   "source": "sam3_boxprompt_qwen3vl_2b",
+   "f1": 0.1472
+  },
+  "long_scratch": {
+   "source": "qwen_box_qwen3vl_4b",
+   "f1": 0.0195
+  },
+  "spaced_strand": {
+   "source": "sam3_boxprompt_qwen3vl_4b",
+   "f1": 0.0194
+  },
+  "welded_strand": {
+   "source": "sam3_boxprompt_qwen3vl_4b",
+   "f1": 0.4885
+  }
+ },
+ "baseline_all_f1": {
+  "qwen_box_qwen3vl_2b": {
+   "bent_strand": 0.0065,
+   "broken_strand": 0.1788,
+   "crushed": 0.0544,
+   "deposit": 0.1472,
+   "long_scratch": 0.0048,
+   "spaced_strand": 0.0194,
+   "welded_strand": 0.0991
+  },
+  "sam3_boxprompt_qwen3vl_2b": {
+   "bent_strand": 0.0,
+   "broken_strand": 0.1788,
+   "crushed": 0.0423,
+   "deposit": 0.1472,
+   "long_scratch": 0.0048,
+   "spaced_strand": 0.0194,
+   "welded_strand": 0.0933
+  },
+  "qwen_box_qwen3vl_4b": {
+   "bent_strand": 0.0,
+   "broken_strand": 0.191,
+   "crushed": 0.0559,
+   "deposit": 0.1404,
+   "long_scratch": 0.0195,
+   "spaced_strand": 0.0194,
+   "welded_strand": 0.4885
+  },
+  "sam3_boxprompt_qwen3vl_4b": {
+   "bent_strand": 0.0,
+   "broken_strand": 0.197,
+   "crushed": 0.0435,
+   "deposit": 0.1348,
+   "long_scratch": 0.0098,
+   "spaced_strand": 0.0194,
+   "welded_strand": 0.4885
+  }
+ },
+ "candidates": {
+  "SELFTEST_qwen_box_qwen3vl_4b": {
+   "candidate": "SELFTEST_qwen_box_qwen3vl_4b",
+   "current": "stage1_best_box_per_class",
+   "metric": "box F1 @ IoU 0,3 co xet lop, gop vi mo",
+   "min_gain": 0.0,
+   "reason": "o 16 mo phong hydro_sim: SELFTEST_qwen_box_qwen3vl_4b vs moc Stage 1 (FID-007 v1.3 §3.7b buoc 6)",
+   "classes": {
+    "bent_strand": {
+     "f1_a": 0.0064516129032258064,
+     "f1_b": 0.0,
+     "delta": -0.0064516129032258064,
+     "delta_ci95": [
+      -0.026437591776798827,
+      0.0
+     ],
+     "method": "bootstrap ghep cap theo don vi, n=2000, seed=0",
+     "n_groups": 1,
+     "status": "INSUFFICIENT_CLASS_EVIDENCE"
+    },
+    "broken_strand": {
+     "f1_a": 0.19701492537313434,
+     "f1_b": 0.191044776119403,
+     "delta": -0.005970149253731349,
+     "delta_ci95": [
+      -0.019607843137254916,
+      0.0
+     ],
+     "method": "bootstrap ghep cap theo don vi, n=2000, seed=0",
+     "n_groups": 3,
+     "status": "INSUFFICIENT_CLASS_EVIDENCE"
+    },
+    "crushed": {
+     "f1_a": 0.055900621118012424,
+     "f1_b": 0.055900621118012424,
+     "delta": 0.0,
+     "delta_ci95": [
+      0.0,
+      0.0
+     ],
+     "method": "bootstrap ghep cap theo don vi, n=2000, seed=0",
+     "n_groups": 3,
+     "status": "INSUFFICIENT_CLASS_EVIDENCE"
+    },
+    "deposit": {
+     "f1_a": 0.14720812182741116,
+     "f1_b": 0.1404494382022472,
+     "delta": -0.006758683625163964,
+     "delta_ci95": [
+      -0.0785992221519036,
+      0.05487273559618729
+     ],
+     "method": "bootstrap ghep cap theo don vi, n=2000, seed=0",
+     "n_groups": 5,
+     "status": "OK"
+    },
+    "long_scratch": {
+     "f1_a": 0.01951219512195122,
+     "f1_b": 0.01951219512195122,
+     "delta": 0.0,
+     "delta_ci95": [
+      0.0,
+      0.0
+     ],
+     "method": "bootstrap ghep cap theo don vi, n=2000, seed=0",
+     "n_groups": 2,
+     "status": "INSUFFICIENT_CLASS_EVIDENCE"
+    },
+    "spaced_strand": {
+     "f1_a": 0.01937046004842615,
+     "f1_b": 0.01937046004842615,
+     "delta": 0.0,
+     "delta_ci95": [
+      0.0,
+      0.0
+     ],
+     "method": "bootstrap ghep cap theo don vi, n=2000, seed=0",
+     "n_groups": 4,
+     "status": "INSUFFICIENT_CLASS_EVIDENCE"
+    },
+    "welded_strand": {
+     "f1_a": 0.48854961832061067,
+     "f1_b": 0.48854961832061067,
+     "delta": 0.0,
+     "delta_ci95": [
+      0.0,
+      0.0
+     ],
+     "method": "bootstrap ghep cap theo don vi, n=2000, seed=0",
+     "n_groups": 1,
+     "status": "INSUFFICIENT_CLASS_EVIDENCE"
+    }
+   },
+   "limitation": "moc chon tren gold decision (v1 = v2, cung nhan) — chon nguon Stage 1 tot nhat theo lop — khong phai danh gia doc lap",
+   "aggregate": {
+    "f1_a": 0.09676025917926566,
+    "f1_b": 0.09310496267018006,
+    "delta": -0.0036552965090855954,
+    "delta_ci95": [
+     -0.01885602710618504,
+     0.004884739201837833
+    ],
+    "method": "bootstrap ghep cap theo don vi, n=2000, seed=0"
+   },
+   "outcome": "INCONCLUSIVE",
+   "why": "KTC hieu gop chua tach khoi 0 — thu them nhan doc lap"
+  }
+ }
+}

@@ -73,7 +73,9 @@ def cvat_task_spec(project_cfg: dict, class_id: str, frames, rules: dict) -> dic
     missing = [k for k in RULE_KEYS if not str(rules.get(k, "")).strip()]
     if missing:
         raise GoldError(f"quy tac gan phai viet TRUOC khi gan, thieu: {missing}")
-    shapes = ["rectangle" if cl["type"] == "box" else "points", "polygon"]      # mask cho gold (D5)
+    from .project import class_types
+    ts = class_types(cl)                                                          # #298: [box, point] -> ca hai hinh
+    shapes = (["rectangle"] if "box" in ts else []) + (["points"] if "point" in ts else []) + ["polygon"]   # mask cho gold (D5)
     return {"name": f"{project_cfg['project_id']}:{class_id}:v{cl['definition_version']}",
             "labels": [{"name": class_id, "shapes": shapes, "attributes": [{"name": "uncertain", "input_type": "checkbox"}]}],
             "description": {"display_name": cl["name"], "definition_version": cl["definition_version"],
