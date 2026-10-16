@@ -1,0 +1,8 @@
+# LVL-EXP-006 — cau hinh (AIMS_MANUAL §13.1). Ghi bo sung 2026-10-16 (Andy #437): exp006.py KHONG doc tep nay.
+# Tham so that lay tu config EXP-003 (exp003.cfg_load()) + hang so trong exp006.py — chep lai o day de truy vet.
+uses_config: ../LVL-EXP-003_20261012_SAM3_MASK_OBB_HYDRO/config.yaml   # seed, tier_a.prompts, scoring (iou_main, iou_extra, bootstrap)
+script: exp006.py
+overrides:
+  cap_per_class: 1000000      # CAP = 10**6 -> moi mask chuyen gia TRAIN v3 (644 mask / 454 khung), thay <= 60 / lop cua EXP-003
+  run_id_prefix: exp006_a_    # khong dung lai nhap 60 / lop cua EXP-003
+data: hydro_sim TRAIN v3 — khong gold, khong TEST

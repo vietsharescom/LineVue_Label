@@ -49,7 +49,7 @@ Dòng `Chạy` ở đầu. `run_exp.py` ghi RUN_INFO + log riêng từng lượt
 ![Số điểm mỗi câu trả lời](figs/fig3_points_per_answer.png)
 ![Cách chấm điểm + phép tính](figs/fig4_evaluation.png)
 
-**Báo cáo Word (Andy #317):** [report_v1.0.docx](report_v1.0.docx) — 6 trang, theo 3 câu hỏi mục đích, 4 hình ([make_report.py](make_report.py)).
+**Báo cáo Word (Andy #317):** [report_v1.1.docx](report_v1.1.docx) (sinh lại 2026-10-16 cho khớp README v1.1 — Andy #437; bản cũ: `report_v1.0.docx` (đã xoá 2026-10-16 Andy #445 — git `3bbc7ec`)) — 6 trang, theo 3 câu hỏi mục đích, 4 hình ([make_report.py](make_report.py)).
 
 ## 5. Kết luận
 | Tiêu chí | Kết quả (V0, `results/metrics_*.json`) |

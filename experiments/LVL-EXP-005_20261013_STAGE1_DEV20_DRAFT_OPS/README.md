@@ -34,7 +34,7 @@ Ngưỡng 0,9 cho "đạt không cần sửa" là **định nghĩa vận hành**
 - Thử khô 2026-10-13 (`--fake`: chỉ 19 / 140 lượt đã có, SAM giả lấp đầy box — **không phải kết quả**, `results/ops_fake.json`): đường ống chạy hết, 20 gold / 20 khung đếm đúng.
 
 ## 4. Kết quả
-**Báo cáo Word:** [report_v1.3.docx](report_v1.3.docx) (v1.1 / v1.2 giữ để đối chiếu) — §3 "Box và điểm" (EXP-008), §4 "Qwen hay SAM 3?" 4 kiểu gợi ý, tóm tắt 8 câu ([fig_exp005.py](fig_exp005.py), Word [make_report.py](make_report.py), số đọc từ `results/`). Tính từ dữ liệu: nháp tạo thêm việc (thao tác > số vật của lớp) ở **7 / 7 lớp** với cả 2B và 4B.
+**Báo cáo Word:** [report_v1.3.docx](report_v1.3.docx) (v1.1 / v1.2 đã xoá 2026-10-16 Andy #445 — git `c809e5a`) — §3 "Box và điểm" (EXP-008), §4 "Qwen hay SAM 3?" 4 kiểu gợi ý, tóm tắt 8 câu ([fig_exp005.py](fig_exp005.py), Word [make_report.py](make_report.py), số đọc từ `results/`). Tính từ dữ liệu: nháp tạo thêm việc (thao tác > số vật của lớp) ở **7 / 7 lớp** với cả 2B và 4B.
 
 ![Số thao tác người phải làm theo lớp, 2B và 4B](figs/fig1_ops.png)
 ![Ví dụ khung DEV: nháp mọi lớp (cam) vs nhãn chuyên gia (xanh lá)](figs/fig2_example.png)

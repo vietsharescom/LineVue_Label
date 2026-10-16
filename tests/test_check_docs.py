@@ -82,6 +82,15 @@ def test_experiment_folder_rules(tmp_path):
     (r / "experiments" / "bad_name").rmdir()
     (e / "RUN_INFO.json").write_text("{}", encoding="utf-8")
     (e / "README.md").write_text(f"# t\n{head}\nTruy vết: SRS-CS-001\n![a](figs/a.png)\nF1 0,81 (V0)\n## 5. Kết luận: ĐẠT / KHÔNG ĐẠT\nKHÔNG ĐẠT — dưới ngưỡng.\n## 6. x\n", encoding="utf-8")
+    (e / "report_v0.9.docx").write_bytes(b"x")                                    # E7: Word lech version README
+    (e / "Meetingreport_Oct14.docx").write_bytes(b"x")                            # E8: ten Word sai
+    errs = " | ".join(_finish(r))
+    assert "thieu config.yaml" in errs and "thieu results" in errs and "report_v1.0.docx" in errs and "Meetingreport_Oct14" in errs
+    (e / "Meetingreport_Oct14.docx").unlink()
+    (e / "config.yaml").write_text("seed: 0\n", encoding="utf-8")
+    (e / "results").mkdir()
+    (e / "report_v1.0_EN.docx").write_bytes(b"x")
+    (e / "~$port_v1.0_EN.docx").write_bytes(b"x")                                # tep khoa Word: bo qua
     assert _finish(r) == []
     assert "| KHÔNG ĐẠT |" in (r / "docs/records/INDEX.md").read_text(encoding="utf-8")
 

@@ -1,0 +1,9 @@
+# LVL-EXP-011 — cau hinh (AIMS_MANUAL §13.1). Ghi bo sung 2026-10-16 (Andy #437): exp011.py KHONG doc tep nay.
+# Tham so that lay tu config cac EXP nguon + hang so trong exp011.py — chep lai o day de truy vet.
+uses_config:
+  - ../LVL-EXP-003_20261012_SAM3_MASK_OBB_HYDRO/config.yaml    # SAM 3 + tier_b.models + scoring (exp003.cfg_load())
+  - ../LVL-EXP-004_20261012_QWEN_POINT_HYDRO_GOLD/results/coord_check_<model>.json   # thang toa do diem Qwen (khong doc config EXP-004)
+script: exp011.py
+overrides:
+  models: [qwen3vl_2b, qwen3vl_4b]   # MODELS trong exp011.py
+data: hydro_sim gold v1 (289 khung)

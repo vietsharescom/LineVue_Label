@@ -20,6 +20,7 @@ E3 = HERE.parent / "LVL-EXP-003_20261012_SAM3_MASK_OBB_HYDRO"
 RES, FIG = HERE / "results", HERE / "figs"
 README = (HERE / "README.md").read_text(encoding="utf-8")
 VERSION = re.search(r"Version: (v[\d.]+)", README).group(1)
+STATUS = re.search(r"Status: (\w+)", README).group(1)
 NAVY = RGBColor(0x1F, 0x3A, 0x5F)
 HL = "FFF4C2"
 KEYS = ("qwen3vl_2b", "qwen3vl_4b")
@@ -145,7 +146,7 @@ p = doc.add_paragraph()
 p.alignment = WD_ALIGN_PARAGRAPH.CENTER
 p.add_run("Qwen3-VL (2B · 4B) trả ĐIỂM thay vì BOX — có tìm lỗi tốt hơn không? (hydro_sim gold v1)").font.size = Pt(13)
 table(doc, ["Mục", "Nội dung"], [
-    ["Mã thí nghiệm", f"LVL-EXP-004 · README {VERSION} · APPROVED (Andy #268: \"box và point là hai yêu cầu trong scope … thử ngay\")"],
+    ["Mã thí nghiệm", f"LVL-EXP-004 · README {VERSION} · {STATUS} · duyệt chạy Andy #268: \"box và point là hai yêu cầu trong scope … thử ngay\""],
     ["Ô slide", "Slide 1 ô 3 “VLM finds items — Boxes or **points**” · đầu vào thứ hai của ô 4 (SAM 3)"],
     ["So với", "LVL-EXP-002 (cùng ảnh, cùng gold, cùng model — chỉ khác: xin box)"],
     ["Ngày chạy", "12/10/2026 · RTX 2060 6 GB · 2 × 2.023 lượt hỏi"],

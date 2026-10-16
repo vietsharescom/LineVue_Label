@@ -40,6 +40,7 @@ SIMPLE_HEAD_RE = re.compile(r"^ID: LVL-(SES-\d{8}-\d{2}|DAY-\d{8}|MOM-\d{8}-\d{2
 SRS_ID_RE = re.compile(r"\bSRS-[A-Z0-9]+-\d{3}\b")
 FID_ID_RE = re.compile(r"\bLVL-FID-\d{3}\b")
 LINK_RE = re.compile(r"\]\(([^)#\s]+)(?:#[^)]*)?\)")
+EXP_DOCX_RE = re.compile(r"^report_v\d+\.\d+(_EN)?\.docx$")
 BANNED = re.compile(r"(?i)(master|final|synthesis|_new\b|copy)")
 
 
@@ -254,6 +255,16 @@ def check(root: Path = ROOT) -> list:
                 errs.append(f"{p.name}: DONE nhung muc 5 chua ghi ket luan ĐẠT / KHÔNG ĐẠT (§13.1)")
             if not re.search(r"\bV[0-3]\b", text):
                 errs.append(f"{p.name}: so lieu phai ghi muc V0–V3 (§13.1 E5, §8 O01)")
+            for need in ("config.yaml", "results"):                     # E7: DONE => du bo
+                if not (p / need).exists():
+                    errs.append(f"{p.name}: DONE nhung thieu {need} (§13.1 E7)")
+            ver = re.search(r"Version: (v\d+\.\d+)", lines[1])
+            if ver and not any((p / f"report_{ver.group(1)}{s}.docx").exists() for s in ("", "_EN")):
+                errs.append(f"{p.name}: DONE nhung thieu report_{ver.group(1)}.docx dung version README (§13.1 E7)")
+        if kind == "EXP":                                                  # E8: Word trong EXP chi ten report_vX.Y[_EN]
+            for f in sorted(p.glob("*.docx")):
+                if not f.name.startswith("~$") and not EXP_DOCX_RE.match(f.name):
+                    errs.append(f"{p.name}: Word sai ten (chi report_vX.Y[_EN].docx; bao cao hop -> reports, ban da gui -> sent — §13.1 E8): {f.name}")
         for f in sorted((p / "figs").glob("*")) if (p / "figs").exists() else []:
             if f"figs/{f.name}" not in text:
                 errs.append(f"{p.name}: hinh figs/{f.name} khong duoc README lien ket (§13.1 E5)")

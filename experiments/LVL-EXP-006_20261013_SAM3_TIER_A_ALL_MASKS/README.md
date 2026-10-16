@@ -30,7 +30,7 @@ Xác nhận kết luận C1 của EXP-003 trên đủ mask. **Biết trước (t
 `exp003.select_reference(cap = 10⁶)` (mọi mask TRAIN, xếp vòng theo lỗi vật lý, seed 0) → `sam3_run.run` → chấm như `exp003.tier_a`. Thử khô 2026-10-13 (`--fake`, SAM giả — **không phải kết quả**, `results/tier_a_fake.json`): 644 mask, 7 lớp, chạy hết.
 
 ## 4. Kết quả
-**Báo cáo Word:** [report_v1.2.docx](report_v1.2.docx) — tóm tắt 8 câu + mục **Bằng chứng** ([fig_exp006.py](fig_exp006.py), [fig_evidence_exp006.py](fig_evidence_exp006.py), Word [make_report.py](make_report.py), số đọc từ `results/`). Bản trước: [report_v1.1.docx](report_v1.1.docx).
+**Báo cáo Word:** [report_v1.2.docx](report_v1.2.docx) — tóm tắt 8 câu + mục **Bằng chứng** ([fig_exp006.py](fig_exp006.py), [fig_evidence_exp006.py](fig_evidence_exp006.py), Word [make_report.py](make_report.py), số đọc từ `results/`). Bản trước: `report_v1.1.docx` (đã xoá 2026-10-16 Andy #445 — git `c809e5a`).
 
 ![IoU mask theo lớp: EXP-003 (379 mask) vs EXP-006 (644 mask)](figs/fig1_compare.png)
 

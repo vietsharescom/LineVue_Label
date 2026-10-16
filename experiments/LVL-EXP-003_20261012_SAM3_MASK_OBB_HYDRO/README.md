@@ -62,7 +62,7 @@ EXP **ĐẠT** khi C0 đạt. Không quyết YES / NO ở đây.
 | Q2 | Tầng (b) chạy cả 2B và 4B | **Có** — ba nguồn đồng ý; chốt trước, không chọn model trên gold |
 
 ## 4. Kết quả
-**Báo cáo Word cho người đọc (Andy):** [report_v1.3.docx](report_v1.3.docx) — lượt 1 + lượt 2 + **bảng E6**, mở đầu bằng bảng tóm tắt 8 câu (EXP_TEMPLATE §0, Andy #275), hình (`figs/`, dựng bằng [fig_exp003.py](fig_exp003.py) + [fig_exp003_run2.py](fig_exp003_run2.py); bản cũ lượt 1: [report_v1.2.docx](report_v1.2.docx); Word bằng [make_report.py](make_report.py), số đọc từ `results/` — không gõ tay). README này là hồ sơ kỹ thuật (truy vết, tiêu chí, V0–V3). Số phụ của hình: `results/fig_info.json`.
+**Báo cáo Word cho người đọc (Andy):** [report_v1.3.docx](report_v1.3.docx) — lượt 1 + lượt 2 + **bảng E6**, mở đầu bằng bảng tóm tắt 8 câu (EXP_TEMPLATE §0, Andy #275), hình (`figs/`, dựng bằng [fig_exp003.py](fig_exp003.py) + [fig_exp003_run2.py](fig_exp003_run2.py); bản cũ lượt 1: `report_v1.2.docx` (đã xoá 2026-10-16 Andy #445 — git `704ab17`); Word bằng [make_report.py](make_report.py), số đọc từ `results/` — không gõ tay). README này là hồ sơ kỹ thuật (truy vết, tiêu chí, V0–V3). Số phụ của hình: `results/fig_info.json`.
 
 ![S0 — 3 box chuyên gia → 3 mask SAM 3 đúng thứ tự (khung C03_A01_frame_000195)](figs/fig1_s0_box.png)
 ![S0 — 1 điểm → 3 mask; luật “điểm số cao nhất” chọn mask cả sợi cáp](figs/fig2_s0_point.png)

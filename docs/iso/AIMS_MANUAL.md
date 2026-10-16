@@ -1,5 +1,7 @@
-# AIMS_MANUAL.md — Sổ tay quản lý dự án LineVue_Label (LVL) | ISO/IEC 42001 + ISO 9001 Cl.7.5 + ISO/IEC/IEEE 29148 | v2.1 DRAFT
+# AIMS_MANUAL.md — Sổ tay quản lý dự án LineVue_Label (LVL) | ISO/IEC 42001 + ISO 9001 Cl.7.5 + ISO/IEC/IEEE 29148 | v2.2 DRAFT
 # Version History:
+# v2.2  2026-10-16  DRAFT — §4 / §13.1 nơi lưu báo cáo (Andy #442 / #443: "báo cáo hằng ngày hay báo cáo dự án lưu trong report; exp là kế hoạch và báo cáo trên từng thí nghiệm" · "daily thì cứ vậy, tôi đang nói exp và meeting"):
+#                    EXP = kế hoạch + báo cáo của TỪNG thí nghiệm, Word bắt buộc khi DONE (Andy #437 "tất cả thử nghiệm đều phải báo cáo đúng quy định"); báo cáo họp / dự án → reports; luật E7–E9; check_docs kiểm (CA-015).
 # v2.1  2026-10-11  DRAFT — §11c HAI MÁY (desktop chính / laptop) đồng bộ qua GitHub (M1–M6); `start` thêm `git fetch` + báo lệch origin; `end` thêm cập nhật Jira + hỏi push; §5 commit mang mã issue Jira `LVL-NN`; §14 J3 bỏ tầng dự án cũ, J8 GitHub for Jira, trạng thái thật; `.gitattributes` (LF) — kiểm laptop 2026-10-11 (#44) → Andy: "đồng ý" → "Làm S1–S6".
 # v2.0  2026-10-11  DRAFT — bỏ mọi phần thiết kế từ dự án cũ (vai trò "nền tảng code" ở dự án cũ, yêu cầu gửi dự án cũ, tệp đường dẫn sang dự án cũ, thư mục chép vào, hình, dữ liệu Hydro, bước so hash ở `start`, cột "bài học gốc"); thêm luật **mọi yêu cầu / thiết kế chỉ dựa vào `docs/records/source/`** — Andy: "làm lại từ đầu xoá hết những phần của claude từ auto lable thiết kế trên dự án này" · "tất cả phải dựa vào đây D:\LineVue_Label\docs\records\source" · "ngay từ lúc này". Chờ Andy duyệt lại.
 # v1.10 2026-10-10  APPROVED — Andy: "PA-001 ok approve" (nội dung như v1.10 DRAFT; giữ số v1.10 thay vì đặt lại v1.0 để khỏi lẫn với lịch sử).
@@ -63,8 +65,8 @@ Không làm ④ khi ③ chưa APPROVE. Sửa tài liệu / chính tả thuần �
 | **Báo cáo phiên** | `LVL-SES-YYYYMMDD-NN.md` (NN = phiên thứ mấy trong ngày) | **cuối mỗi phiên** (`end`) | 1 Tóm tắt (đầu → cuối) · 2 Đã làm (tệp tạo / sửa, lệnh chạy, test) · 3 Quyết định · 4 Việc tiếp · 5 Rủi ro / mang sang | `docs/records/sessions/YYYY-MM/` |
 | **Báo cáo hằng ngày** | `LVL-DAY-YYYYMMDD.md` | **cuối ngày làm việc** (phiên cuối ngày) | các phiên trong ngày (link LVL-SES) · việc xong / chưa xong · số đo mới (link LVL-EXP) · kế hoạch ngày mai · cần Andy quyết | `docs/records/daily/YYYY-MM/` |
 | **Đặc tả tính năng / code** | `LVL-FID-NNN_YYYYMMDD_TEN.md` | trước khi làm | mẫu `docs/features/FID_TEMPLATE.md` | `docs/features/` |
-| **Thí nghiệm / đánh giá** (kế hoạch + kết quả + hình + Word, **một thư mục**) | thư mục `LVL-EXP-NNN_YYYYMMDD_TEN/` (README.md · config.yaml · RUN_INFO.json · results/ · figs/ · report_vX.Y.docx) | **mở thư mục trước khi chạy** (kế hoạch), điền kết quả khi xong | mẫu `experiments/EXP_TEMPLATE.md` (§13.1) | `experiments/` (trong git); phần nặng `runs/LVL-EXP-NNN/` ngoài git |
-| **Báo cáo tổng hợp / gửi người khác** | thư mục `LVL-RPT-NNN_YYYYMMDD_TEN/` (README.md + figs/ + `_vX.Y.docx`) | khi cần tổng hợp / gửi James | tóm tắt cho người đọc đó; số trích từ LVL-EXP (link) | `docs/records/reports/` |
+| **Thí nghiệm / đánh giá** — kế hoạch + báo cáo của **TỪNG** thí nghiệm (kết quả + chỉ tiêu + hình + Word, **một thư mục**; Andy #442) | thư mục `LVL-EXP-NNN_YYYYMMDD_TEN/` (README.md · config.yaml · RUN_INFO.json · results/ · figs/ · report_vX.Y.docx) | **mở thư mục trước khi chạy** (kế hoạch), điền kết quả khi xong | mẫu `experiments/EXP_TEMPLATE.md` (§13.1) | `experiments/` (trong git); phần nặng `runs/LVL-EXP-NNN/` ngoài git |
+| **Báo cáo dự án / họp / tổng hợp** | thư mục `LVL-RPT-NNN_YYYYMMDD_TEN/` (README.md + figs/ + `_vX.Y.docx`) | báo cáo **họp**, báo cáo **dự án**, tổng hợp **≥ 2** thí nghiệm, gửi James (Andy #442 / #443). **Không** làm RPT cho một thí nghiệm đơn lẻ, **không** để báo cáo họp trong thư mục EXP | tóm tắt cho người đọc đó; số trích từ LVL-EXP (link) | `docs/records/reports/` |
 | **Quyết định lớn** | `LVL-DEC-NNN_YYYYMMDD_TEN.md` | khi Andy chốt điều đổi phạm vi / kiến trúc / chuẩn | bối cảnh · phương án · quyết định · ai, ngày · hệ quả | `docs/records/decisions/` |
 | **Tư vấn kiểm chéo** (AI khác / dev) | `LVL-CONS-NNN_YYYYMMDD_TEN.md` + thư mục nguyên văn `LVL-CONS-NNN/` | khi cần ý kiến ngoài cho quyết định khó (§12) | mẫu `consultations/CONS_TEMPLATE.md`: 1 Câu hỏi · 2 Bảng đối chiếu · 3 Kết luận + việc · 4 Không nhận vì sao | `docs/records/consultations/` |
 | **Thẻ dataset** | `LVL-DS-NNN_YYYYMMDD_TEN.md` | khi đưa một bộ dữ liệu vào dự án | mẫu `datasets/DS_TEMPLATE.md`: nguồn · licence · số ảnh / nhãn · sha256 · đường dẫn trong `data/` · dùng cho | `docs/records/datasets/` (dữ liệu ở `data/raw/<tên>/`, ngoài git) |
@@ -319,6 +321,9 @@ runs/LVL-EXP-001/  NGOÀI GIT: checkpoint, dự đoán đầy đủ, log (stdout
 | E4 | DONE = đóng băng. Chạy lại / đổi tiêu chí → mã mới, README ghi "thay cho LVL-EXP-NNN"; bản cũ Status SUPERSEDED |
 | E5 | Số trong README ghi mức V0–V3; hình trong `figs/` đều được README liên kết |
 | E6 | INDEX tự sinh **sổ kết quả**: mã · tên · Status · kết luận ĐẠT / KHÔNG ĐẠT · ngày |
+| E7 | **DONE ⇒ đủ bộ** (Andy #437, CA-015 R1): `config.yaml` (EXP dùng lại cấu hình EXP khác → `config.yaml` trỏ `uses_config` + hằng số trong mã) · `RUN_INFO.json` · `results/` (chỉ tiêu) · `figs/` (hình, README liên kết) · **`report_vX.Y.docx` đúng version README** (bản tiếng Anh thêm `_EN`). check_docs kiểm |
+| E8 | Tệp Word trong thư mục EXP chỉ được tên `report_vX.Y[_EN].docx` (CA-015 R3). Báo cáo **họp / dự án** → `docs/records/reports/` (LVL-RPT); bản đã gửi / trình bày → `docs/records/sent/` (§4). check_docs kiểm |
+| E9 | Một thí nghiệm **chỉ một nơi** báo cáo: không chép số / hình của một EXP ra RPT riêng; RPT chỉ tổng hợp ≥ 2 EXP hoặc cho buổi họp và **trỏ bằng mã** (E1) |
 Báo cáo tổng hợp (LVL-RPT) cùng kiểu: thư mục `docs/records/reports/LVL-RPT-NNN_YYYYMMDD_TEN/` (README + figs + docx). Bản đã gửi → chép thêm vào `sent/` (§4).
 
 ### 13.2 Dataset
