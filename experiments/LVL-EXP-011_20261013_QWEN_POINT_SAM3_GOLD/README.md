@@ -1,5 +1,5 @@
 # LVL-EXP-011 — Stage 1 trên GOLD với ĐIỂM: điểm Qwen3-VL (EXP-004) → SAM 3 → mask → box + point + OBB; thêm point / OBB suy từ mask cho nháp box (EXP-003 tầng b)
-ID: LVL-EXP-011 | Version: v1.1 | Status: DONE | Date: 2026-10-13
+ID: LVL-EXP-011 | Version: v1.2 | Status: DONE | Date: 2026-10-13
 Truy vết: SRS-CS-006 (SL1-3 *"Boxes or points"*) · SRS-CS-007 / SRS-ST1-003 (SL1-4, SL2-1c *"box → mask → OBB"*) · LVL-FID-002 v1.1 (box + point bắt buộc) · FID-004 (SAM 3, OBB) · FID-005 §3.2 / §3.6 · **quyết định 35** (box + point ở mọi model) · rà soát #372 / #373 · **Andy #374 duyệt (c)**
 Owner: Andy Phan | Author: Claude | Chạy: `python scripts/run_exp.py LVL-EXP-011 -- python experiments/LVL-EXP-011_20261013_QWEN_POINT_SAM3_GOLD/exp011.py` (viết + thử khô `--fake` trước)
 
@@ -60,7 +60,10 @@ Ngưỡng / luật chọn mask cho điểm như EXP-008 (FID-004 hiện hành); 
 ## 7. Việc tiếp
 So với Stage 2 (EXP-010) trên cùng gold; FID-006: bật nháp theo lớp (welded = điểm).
 
+**Báo cáo Word:** [report_v1.2.docx](report_v1.2.docx) — hình [fig_exp011.py](fig_exp011.py) → [figs/fig1_f1_by_class.png](figs/fig1_f1_by_class.png) (F1 theo lớp, điểm vs box) · [figs/fig2_examples.png](figs/fig2_examples.png) (ví dụ welded / long scratch); số đọc từ `results/` qua [make_report.py](make_report.py). Hình ví dụ đọc gold thêm 1 lần qua `score_mask.load_gold` (ghi sổ, chỉ minh hoạ).
+
 | Version | Date | Thay đổi |
 |---|---|---|
+| v1.2 | 2026-10-14 | Sửa nhỏ sau DONE (Andy #403 báo cáo có hình phân tích): thêm `fig_exp011.py` + `make_report.py` + báo cáo Word v1.2; không đổi số / kết luận |
 | v1.1 | 2026-10-13 | **DONE** — chạy GPU mã 0; §3–§7 điền (V0 `results/exp011.json`): welded 4B gợi ý điểm tốt nhất (box 0,54 · point 0,79 · mask 0,54); 6 / 7 lớp F1 ≤ 0,25 |
 | v1.0 | 2026-10-13 | **APPROVED** — Andy #374 "sửa ngay" duyệt (c) của rà soát #372: Qwen point → SAM 3 trên gold + point / OBB suy từ mask cho cả nháp box |

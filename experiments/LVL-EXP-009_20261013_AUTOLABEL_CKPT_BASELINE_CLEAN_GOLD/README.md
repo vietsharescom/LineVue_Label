@@ -1,7 +1,7 @@
 # LVL-EXP-009 — Mốc tham khảo: checkpoint Auto_Label (box + point + mask + OBB) trên 44 khung gold v1 sạch
-ID: LVL-EXP-009 | Version: v1.2 | Status: DONE | Date: 2026-10-13
+ID: LVL-EXP-009 | Version: v1.3 | Status: DONE | Date: 2026-10-13
 Truy vết: SRS-ST2-001 / 002 · LVL-FID-007 **v1.1** §3.2b **A8** (mốc checkpoint), A3 (G1), A4 (cờ), A9 (box + point), A10 (OBB) · quyết định 33, 34, 35 (Andy #358, #362, #365 / #366) · [LVL-REF-003](../../docs/records/references/LVL-REF-003_20261013_AUTO_LABEL_KET_QUA_VA_CHECKPOINT.md) · Q15 = A (Mask2Former chỉ nội bộ hydro_sim, Andy #364)
-Owner: Andy Phan | Author: Claude | Chạy: **chưa** — README **APPROVED** (Andy #367, cổng 3); còn viết `exp009.py` + thử khô `--fake` (CPU) rồi mới chạy GPU qua `scripts/run_exp.py LVL-EXP-009`
+Owner: Andy Phan | Author: Claude | Chạy: **XONG** 2026-10-13 (mã 0, §3) — README APPROVED (Andy #367 / #374); báo cáo Word [report_v1.3.docx](report_v1.3.docx)
 
 > **Suy luận, không train.** Checkpoint Auto_Label **chỉ đọc**, kiểm sha256 trước khi nạp. Chỉ chấm khung gold **sạch** đối với tập train / valid của chính các checkpoint (REF-003 §4). Kết quả là **mốc tham khảo** cho EXP-010, **không** phải mốc ô 16.
 
@@ -67,10 +67,13 @@ Point suy từ mask nằm trong mask gold: 14 / 33. Cờ: 16 mask kém (0 < IoU 
 47 / 52 khung từ cáp C03 (cáp khó nhất của Auto_Label, 0,32); KTC box `[0,0; 0,64]` từ bootstrap 7 đơn vị → không dùng; box 1 lớp → không có F1 có xét lớp; mốc này **không** thay mốc ô 16 (FID-007 §3.5).
 
 ## 7. Việc tiếp
+**Báo cáo Word:** [report_v1.3.docx](report_v1.3.docx) — hình [fig_exp009.py](fig_exp009.py) → [figs/fig1_metrics.png](figs/fig1_metrics.png) (P / R / F1 theo đầu ra) · [figs/fig2_examples.png](figs/fig2_examples.png) (3 khung ví dụ: tìm đủ / bỏ sót / cờ MASK_DISAGREE); số đọc từ `results/` qua [make_report.py](make_report.py). Hình ví dụ đọc gold thêm 1 lần qua `score_mask.load_gold` (ghi sổ, chỉ minh hoạ).
+
 EXP-010 (train lại công thức Auto_Label trên TRAIN v3, 7 lớp) — so trên cùng 44 khung + đủ gold 289; EXP-011 (box vs point Stage 1 trên gold).
 
 | Version | Date | Thay đổi |
 |---|---|---|
+| v1.3 | 2026-10-14 | Sửa nhỏ sau DONE (Andy #403 báo cáo có hình phân tích): dòng `Chạy` cập nhật (còn ghi "chưa"); thêm `fig_exp009.py` + `make_report.py` + báo cáo Word v1.3; không đổi số / kết luận |
 | v1.2 | 2026-10-13 | **DONE** — chạy GPU mã 0: C0–C3 ĐẠT; §3–§7 điền (V0 `results/exp009.json`); ghi rõ sửa thước C1 sang khớp theo box (đúng định nghĩa 0,4962) |
 | v1.1 | 2026-10-13 | **APPROVED** — Andy #374 "sửa ngay" (rà soát #372): box chính = EXP-081 small_s0 (nhãn M2), expA chỉ tái lập C1; thêm OBB (A10) vào đầu ra + chỉ số |
 | v1.0 | 2026-10-13 | **APPROVED** — Andy #367 "commit và approve" (cổng 3): kế hoạch + tiêu chí C0–C3 chốt như v0.1 |

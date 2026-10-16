@@ -1,0 +1,31 @@
+{
+ "fig2_frames": {
+  "tìm đủ": "C03_A01_frame_000585",
+  "bỏ sót nhiều nhất": "C03_B03_frame_000321",
+  "nhiều cờ MASK_DISAGREE nhất": "C03_B01_frame_000438"
+ },
+ "fig2_stat": {
+  "C03_A01_frame_000585": {
+   "n_gold": 3,
+   "found": 3,
+   "fp": 0,
+   "disagree": 3,
+   "has_mask": true
+  },
+  "C03_B03_frame_000321": {
+   "n_gold": 4,
+   "found": 1,
+   "fp": 0,
+   "disagree": 0,
+   "has_mask": false
+  },
+  "C03_B01_frame_000438": {
+   "n_gold": 2,
+   "found": 1,
+   "fp": 1,
+   "disagree": 3,
+   "has_mask": true
+  }
+ },
+ "gold_read_purpose": "LVL-EXP-009 hinh bao cao Word (chi minh hoa; khong chon nguong, khong doi ket qua)"
+}

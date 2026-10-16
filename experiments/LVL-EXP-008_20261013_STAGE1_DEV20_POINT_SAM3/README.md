@@ -1,5 +1,5 @@
 # LVL-EXP-008 — Stage 1 bước 2a với ĐIỂM: 20 khung DEV, Qwen3-VL 2B + 4B trả điểm cho đủ 7 lớp → SAM 3 nhận điểm → nháp; đếm thao tác
-ID: LVL-EXP-008 | Version: v1.1 | Status: DONE | Date: 2026-10-13
+ID: LVL-EXP-008 | Version: v1.2 | Status: DONE | Date: 2026-10-13
 Truy vết: SRS-CS-006 (SL1-3 *"VLM finds items — Boxes or points"*) · SRS-ST1-002 / 003 · LVL-FID-002 v1.1 (box + point bắt buộc, Andy #268) · LVL-FID-006 §3.5 bước 2a + §3.4 · EXP-004 (câu hỏi điểm) · EXP-005 (cùng khung, cùng luật, bản box) · **Andy #345 chọn "(a) + (b)" — duyệt chạy GPU**
 Owner: Andy Phan | Author: Claude | Chạy (PowerShell, `$env:PYTHONPATH='src'`): `python scripts/run_exp.py LVL-EXP-008 -- python experiments/LVL-EXP-008_20261013_STAGE1_DEV20_POINT_SAM3/exp008.py` · thử khô `… exp008.py --fake` | Phần nặng: `runs/LVL-EXP-008/` + nháp `projects/hydro_sim/preds/<lớp>/sam3_exp008_<model>.jsonl` (ngoài git)
 
@@ -32,7 +32,7 @@ EXP-005 chỉ hỏi box. Andy #268 chốt box **và** điểm đều trong phạ
 Như EXP-005, đổi: cấu hình Qwen = EXP-004 (`point_2d`), thang toạ độ `EXP-004/results/coord_check_<model>.json`, `run_id = exp008_<model>`. Điểm đưa vào `sam3_run` dạng box `w = h = 0` (như điểm oracle EXP-003).
 
 ## 4. Kết quả
-Chạy 2026-10-13 (log `runs/LVL-EXP-008/stdout_*.log`, lần cuối **mã thoát 0**, `RUN_INFO.json`); `results/ops.json` (V0). Báo cáo Word: nằm trong [EXP-005 report_v1.3.docx](../LVL-EXP-005_20261013_STAGE1_DEV20_DRAFT_OPS/report_v1.3.docx) §3–§4 (so cùng khung với box).
+Chạy 2026-10-13 (log `runs/LVL-EXP-008/stdout_*.log`, lần cuối **mã thoát 0**, `RUN_INFO.json`); `results/ops.json` (V0). **Báo cáo Word (bộ đầy đủ, trong thư mục này):** [report_v1.2.docx](report_v1.2.docx) — hình [fig_exp008.py](fig_exp008.py) → [figs/fig1_ops.png](figs/fig1_ops.png) (thao tác theo lớp) · [figs/fig2_point_vs_box.png](figs/fig2_point_vs_box.png) (điểm vs box cùng 20 khung) · [figs/fig3_same_object.png](figs/fig3_same_object.png) (cùng 8 lỗi, 4 kiểu gợi ý) · [figs/fig4_examples.png](figs/fig4_examples.png) (ảnh điểm Qwen 4B → mask SAM 3); Word [make_report.py](make_report.py), số đọc từ ``results/`` + EXP-005 ``results/``. Báo cáo gộp box + điểm: LVL-RPT-008.
 
 | | 2B | 4B |
 |---|---|---|
@@ -60,5 +60,6 @@ Cùng 8 lỗi có mask (EXP-005 `evidence.json`): điểm Qwen trong box chuyên
 ## 7. Lịch sử
 | Version | Date | Thay đổi |
 |---|---|---|
+| v1.2 | 2026-10-14 | Sửa nhỏ sau DONE (Andy #414 "báo cáo cũng ở đây nguyên bộ"): bộ báo cáo đầy đủ trong thư mục EXP-008 (4 hình + Word v1.2) thay vì chỉ trỏ sang EXP-005 / RPT-008 (CA-015). Không đổi số / kết luận |
 | v1.1 | 2026-10-13 | **DONE** — §0 / §4 / §5 / §6 (sửa 2 lỗi đọc trường, mã thoát 0 lần 3) |
 | v1.0 | 2026-10-13 | Kế hoạch + **APPROVED** — Andy #345 "(a) + (b)" |

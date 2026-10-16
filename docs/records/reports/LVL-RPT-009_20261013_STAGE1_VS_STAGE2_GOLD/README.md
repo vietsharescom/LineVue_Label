@@ -1,5 +1,5 @@
 # LVL-RPT-009 — Báo cáo gộp trên GOLD: Stage 1 (Qwen → SAM 3, box và điểm) · mốc checkpoint Auto_Label · Stage 2 v1 (train lại công thức Auto_Label) — box / point / mask / OBB
-ID: LVL-RPT-009 | Version: v0.1 | Status: DRAFT | Date: 2026-10-13
+ID: LVL-RPT-009 | Version: v0.1 | Status: SUPERSEDED | Date: 2026-10-13
 Truy vết: SRS-CS-006 / 007 · SRS-ST1-003 · SRS-ST2-001 / 002 / 005 / 006 · LVL-FID-007 v1.3 §3.5 + §3.7b bước 6–8 · LVL-EXP-009 v1.2 · LVL-EXP-010 v1.1 (đang chạy) · LVL-EXP-011 v1.1 · LVL-REF-003 v1.1 · quyết định 33–35 · Andy #377 / #388 (bước 1b)
 Owner: Andy Phan | Author: Claude
 
@@ -40,4 +40,5 @@ TRAIN v3 = nhãn chuyên gia (trần, chưa qua người sửa) · gold đã đ�
 
 | Version | Date | Thay đổi |
 |---|---|---|
+| v0.1 | 2026-10-16 | **SUPERSEDED — thay bằng [LVL-RPT-011](../LVL-RPT-011_20261014_TONG_HOP_THU_NGHIEM_HYDRO/README.md)** (Andy #430 "RPT-009 SUPERSEDED"): RPT-011 đã gộp Stage 1 (EXP-002 / 004 / 011) · mốc Auto_Label (EXP-009) · Stage 2 (EXP-010) trên cùng gold; số chi tiết EXP-010 ở báo cáo riêng EXP-010 v1.2 (CA-015: tránh 2 báo cáo cùng nội dung) |
 | v0.1 | 2026-10-13 | Bản khung (Andy #391, bước 1b): §1–§4 điền V0 (EXP-009 / 011), §5–§7 chờ EXP-010 + ô 16 |

@@ -16,5 +16,439 @@
   "seconds": 9234.1,
   "pretrain_sha256": "d81979a9213a2109345158ce9232668df4c1ae52e9b8db3f2ec0a8cbad959b33",
   "vram_reserved_mb": 4704
+ },
+ "m2f_s0": {
+  "output_dir": "runs\\LVL-EXP-010\\full\\m2f_s0",
+  "best_epoch": 4,
+  "best_trainval_e2e": 0.5188,
+  "history": [
+   {
+    "epoch": 1,
+    "train_loss": 28.39834712502735,
+    "elapsed_s": 669.4
+   },
+   {
+    "epoch": 2,
+    "train_loss": 20.13404120252432,
+    "elapsed_s": 1316.5
+   },
+   {
+    "epoch": 3,
+    "train_loss": 18.251067642305717,
+    "elapsed_s": 1765.6
+   },
+   {
+    "epoch": 4,
+    "train_loss": 16.45223750051905,
+    "elapsed_s": 2107.6,
+    "trainval": {
+     "n": 111,
+     "found": 105,
+     "e2e_iou": 0.5188,
+     "iou_found": 0.5485
+    }
+   },
+   {
+    "epoch": 5,
+    "train_loss": 15.396832703241234,
+    "elapsed_s": 2451.8
+   },
+   {
+    "epoch": 6,
+    "train_loss": 14.282831892941168,
+    "elapsed_s": 2912.3
+   },
+   {
+    "epoch": 7,
+    "train_loss": 13.841720676812969,
+    "elapsed_s": 3342.1
+   },
+   {
+    "epoch": 8,
+    "train_loss": 13.157191129981495,
+    "elapsed_s": 3788.6,
+    "trainval": {
+     "n": 111,
+     "found": 105,
+     "e2e_iou": 0.494,
+     "iou_found": 0.5222
+    }
+   },
+   {
+    "epoch": 9,
+    "train_loss": 12.818905742442022,
+    "elapsed_s": 5145.7
+   },
+   {
+    "epoch": 10,
+    "train_loss": 12.078583952507685,
+    "elapsed_s": 6498.3
+   },
+   {
+    "epoch": 11,
+    "train_loss": 11.709964951530832,
+    "elapsed_s": 7863.4
+   },
+   {
+    "epoch": 12,
+    "train_loss": 11.351615077159444,
+    "elapsed_s": 9195.5,
+    "trainval": {
+     "n": 111,
+     "found": 101,
+     "e2e_iou": 0.4799,
+     "iou_found": 0.5275
+    }
+   },
+   {
+    "epoch": 13,
+    "train_loss": 10.943186234906722,
+    "elapsed_s": 10418.8
+   },
+   {
+    "epoch": 14,
+    "train_loss": 10.575997017446111,
+    "elapsed_s": 11658.3
+   },
+   {
+    "epoch": 15,
+    "train_loss": 10.410885693597011,
+    "elapsed_s": 12868.4
+   },
+   {
+    "epoch": 16,
+    "train_loss": 10.050769561952581,
+    "elapsed_s": 14090.4,
+    "trainval": {
+     "n": 111,
+     "found": 98,
+     "e2e_iou": 0.4641,
+     "iou_found": 0.5256
+    }
+   },
+   {
+    "epoch": 17,
+    "train_loss": 9.744935719041877,
+    "elapsed_s": 15361.6
+   },
+   {
+    "epoch": 18,
+    "train_loss": 9.566548479059355,
+    "elapsed_s": 16582.2
+   },
+   {
+    "epoch": 19,
+    "train_loss": 9.621106067641836,
+    "elapsed_s": 17810.1
+   },
+   {
+    "epoch": 20,
+    "train_loss": 9.42752016372368,
+    "elapsed_s": 19002.6,
+    "trainval": {
+     "n": 111,
+     "found": 97,
+     "e2e_iou": 0.4787,
+     "iou_found": 0.5478
+    }
+   }
+  ],
+  "seconds": 19022.4,
+  "vram_reserved_mb": 4948
+ },
+ "m2f_s1": {
+  "output_dir": "runs\\LVL-EXP-010\\full\\m2f_s1",
+  "best_epoch": 12,
+  "best_trainval_e2e": 0.5569,
+  "history": [
+   {
+    "epoch": 1,
+    "train_loss": 27.81684445943989,
+    "elapsed_s": 1183.0
+   },
+   {
+    "epoch": 2,
+    "train_loss": 20.323574340408616,
+    "elapsed_s": 2356.4
+   },
+   {
+    "epoch": 3,
+    "train_loss": 17.615536300211005,
+    "elapsed_s": 3525.3
+   },
+   {
+    "epoch": 4,
+    "train_loss": 16.092339083145227,
+    "elapsed_s": 4676.3,
+    "trainval": {
+     "n": 111,
+     "found": 107,
+     "e2e_iou": 0.5559,
+     "iou_found": 0.5766
+    }
+   },
+   {
+    "epoch": 5,
+    "train_loss": 15.151652838363022,
+    "elapsed_s": 5871.6
+   },
+   {
+    "epoch": 6,
+    "train_loss": 14.661272843678793,
+    "elapsed_s": 7039.2
+   },
+   {
+    "epoch": 7,
+    "train_loss": 13.440101133018244,
+    "elapsed_s": 8221.5
+   },
+   {
+    "epoch": 8,
+    "train_loss": 13.078958278145295,
+    "elapsed_s": 9397.1,
+    "trainval": {
+     "n": 111,
+     "found": 106,
+     "e2e_iou": 0.52,
+     "iou_found": 0.5445
+    }
+   },
+   {
+    "epoch": 9,
+    "train_loss": 12.581228199552317,
+    "elapsed_s": 10587.7
+   },
+   {
+    "epoch": 10,
+    "train_loss": 12.075646322933052,
+    "elapsed_s": 11760.9
+   },
+   {
+    "epoch": 11,
+    "train_loss": 11.590355255564706,
+    "elapsed_s": 12927.4
+   },
+   {
+    "epoch": 12,
+    "train_loss": 11.274617121519286,
+    "elapsed_s": 14093.5,
+    "trainval": {
+     "n": 111,
+     "found": 108,
+     "e2e_iou": 0.5569,
+     "iou_found": 0.5724
+    }
+   },
+   {
+    "epoch": 13,
+    "train_loss": 11.37902658591505,
+    "elapsed_s": 15287.6
+   },
+   {
+    "epoch": 14,
+    "train_loss": 10.780303024854817,
+    "elapsed_s": 16454.9
+   },
+   {
+    "epoch": 15,
+    "train_loss": 10.519102178961854,
+    "elapsed_s": 17641.0
+   },
+   {
+    "epoch": 16,
+    "train_loss": 10.295716569723327,
+    "elapsed_s": 18816.7,
+    "trainval": {
+     "n": 111,
+     "found": 106,
+     "e2e_iou": 0.5524,
+     "iou_found": 0.5785
+    }
+   },
+   {
+    "epoch": 17,
+    "train_loss": 10.286901397783248,
+    "elapsed_s": 20031.4
+   },
+   {
+    "epoch": 18,
+    "train_loss": 10.058673531631303,
+    "elapsed_s": 21221.6
+   },
+   {
+    "epoch": 19,
+    "train_loss": 9.920190095250073,
+    "elapsed_s": 22409.7
+   },
+   {
+    "epoch": 20,
+    "train_loss": 9.682306750876005,
+    "elapsed_s": 23601.5,
+    "trainval": {
+     "n": 111,
+     "found": 96,
+     "e2e_iou": 0.4939,
+     "iou_found": 0.5711
+    }
+   }
+  ],
+  "seconds": 23621.9,
+  "vram_reserved_mb": 4948
+ },
+ "m2f_s2": {
+  "output_dir": "runs\\LVL-EXP-010\\full\\m2f_s2",
+  "best_epoch": 4,
+  "best_trainval_e2e": 0.5689,
+  "history": [
+   {
+    "epoch": 1,
+    "train_loss": 29.45827592266062,
+    "elapsed_s": 192.4
+   },
+   {
+    "epoch": 2,
+    "train_loss": 21.399068420050575,
+    "elapsed_s": 386.2
+   },
+   {
+    "epoch": 3,
+    "train_loss": 18.296977238576922,
+    "elapsed_s": 576.4
+   },
+   {
+    "epoch": 4,
+    "train_loss": 16.53676092038389,
+    "elapsed_s": 767.0,
+    "trainval": {
+     "n": 111,
+     "found": 109,
+     "e2e_iou": 0.5689,
+     "iou_found": 0.5793
+    }
+   },
+   {
+    "epoch": 5,
+    "train_loss": 15.448039865884624,
+    "elapsed_s": 983.6
+   },
+   {
+    "epoch": 6,
+    "train_loss": 14.483190692187659,
+    "elapsed_s": 1176.9
+   },
+   {
+    "epoch": 7,
+    "train_loss": 13.856230276529907,
+    "elapsed_s": 1370.8
+   },
+   {
+    "epoch": 8,
+    "train_loss": 13.200953488141462,
+    "elapsed_s": 1563.9,
+    "trainval": {
+     "n": 111,
+     "found": 105,
+     "e2e_iou": 0.5258,
+     "iou_found": 0.5559
+    }
+   },
+   {
+    "epoch": 9,
+    "train_loss": 12.40666377739828,
+    "elapsed_s": 1777.9
+   },
+   {
+    "epoch": 10,
+    "train_loss": 12.3406920648012,
+    "elapsed_s": 1975.5
+   },
+   {
+    "epoch": 11,
+    "train_loss": 11.84726118357455,
+    "elapsed_s": 2168.7
+   },
+   {
+    "epoch": 12,
+    "train_loss": 11.157264818910692,
+    "elapsed_s": 2360.5,
+    "trainval": {
+     "n": 111,
+     "found": 108,
+     "e2e_iou": 0.5474,
+     "iou_found": 0.5626
+    }
+   },
+   {
+    "epoch": 13,
+    "train_loss": 11.047069865172027,
+    "elapsed_s": 2575.3
+   },
+   {
+    "epoch": 14,
+    "train_loss": 10.58232698642491,
+    "elapsed_s": 2767.5
+   },
+   {
+    "epoch": 15,
+    "train_loss": 10.429402931791838,
+    "elapsed_s": 2959.0
+   },
+   {
+    "epoch": 16,
+    "train_loss": 10.095726731696416,
+    "elapsed_s": 3150.8,
+    "trainval": {
+     "n": 111,
+     "found": 100,
+     "e2e_iou": 0.4802,
+     "iou_found": 0.5331
+    }
+   },
+   {
+    "epoch": 17,
+    "train_loss": 10.115997835260924,
+    "elapsed_s": 3363.2
+   },
+   {
+    "epoch": 18,
+    "train_loss": 9.97476790283547,
+    "elapsed_s": 3556.9
+   },
+   {
+    "epoch": 19,
+    "train_loss": 9.599851648012796,
+    "elapsed_s": 3749.5
+   },
+   {
+    "epoch": 20,
+    "train_loss": 9.38469473879194,
+    "elapsed_s": 3941.9,
+    "trainval": {
+     "n": 111,
+     "found": 97,
+     "e2e_iou": 0.483,
+     "iou_found": 0.5528
+    }
+   }
+  ],
+  "seconds": 3962.2,
+  "vram_reserved_mb": 4902
+ },
+ "rfseg_s0": {
+  "output_dir": "runs\\LVL-EXP-010\\full\\rfseg_s0",
+  "seconds": 3816.3,
+  "pretrain_sha256": "6de3da31b2572cac214a1c76cce4a92a13966d56390ac2b3a3de9a8dc2b2bca3",
+  "vram_reserved_mb": 5270
+ },
+ "_merge_note": {
+  "by": "Claude #424",
+  "date": "2026-10-14",
+  "why": "tien trinh 2 (--stage m2f/rfseg/eval) ghi \"skipped\" de len ket qua tien trinh 1; khoi phuc tu runs/LVL-EXP-010/train_full_proc1_backup_20261014.json (sha256 B336C8FD...)",
+  "restored": [
+   "m2f_s0",
+   "m2f_s1"
+  ],
+  "process_1": "2026-10-13 11:53 -> 2026-10-14 08:38 (dung, VRAM tran)",
+  "process_2": "2026-10-14 08:38 -> 10:58 (m2f_s2, rfseg_s0, eval)"
  }
 }

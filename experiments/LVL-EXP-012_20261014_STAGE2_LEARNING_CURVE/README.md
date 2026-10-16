@@ -1,5 +1,5 @@
 # LVL-EXP-012 — FID-007 §3.7 bước 3: đường học Stage 2 (box RF-DETR Small 7 lớp) — bao nhiêu nhãn đã duyệt thì model đủ dùng → đề xuất N (OPN-02 / OPN-03)
-ID: LVL-EXP-012 | Version: v1.0 | Status: APPROVED | Date: 2026-10-13
+ID: LVL-EXP-012 | Version: v1.2 | Status: APPROVED | Date: 2026-10-13
 Truy vết: SRS-ST1-005 (ô 11 "Enough labels to train?") · SRS-ST2-004 (ô 15 "Retrain due? — N new labels") · OPN-02 / OPN-03 · CT-009 · LVL-FID-007 v1.3 §3.6 + §3.7b bước 9 · EXP-010 (cùng công thức, cùng phép chia train / train-val) · Andy #394
 Owner: Andy Phan | Author: Claude | Chạy: **chưa** — README **APPROVED** (Andy #398, cổng 3); `config.yaml` + `exp012.py` đã viết (rút mẫu kiểm CPU đạt); còn thử khô, chạy sau khi EXP-010 xong (GPU một việc một lúc)
 
@@ -37,5 +37,7 @@ Theo tốc độ Auto_Label (2.514 khung × 15 epoch ≈ 103 phút, `num_workers
 
 | Version | Date | Thay đổi |
 |---|---|---|
+| v1.2 | 2026-10-15 | Sửa lỗi (Andy #425 "tiếp", lượt 1 EXP-012 dừng mã 1 ở k50_s1): (a) ở mức nhỏ rfdetr lưu `checkpoint_best_total` = **EMA epoch 0** (gần như chưa train; V0: k10_s0 / k20_s0 dự đoán y hệt, F1 0,054 = nhau) → chấm **cả** `best_regular` và `best_ema` trên train-val, chọn F1 cao hơn (vẫn chọn trên train-val, không gold; ghi `checkpoint_choice`) · (b) bỏ dự đoán chỉ số lớp = 7 (ô "không có vật", gây `IndexError`), đếm `dropped_no_object_preds`. EXP-010 KHÔNG bị ảnh hưởng (V0: `best_total` = EMA epoch 7–11). Mức đã train không train lại, chỉ chấm lại. Không đổi kế hoạch / tiêu chí |
+| v1.1 | 2026-10-14 | Sửa nhỏ (Andy #425 "tiếp"): `exp012.free_vram()` — `gc.collect(); torch.cuda.empty_cache()` sau mỗi lần train / chấm (bài học EXP-010: VRAM tràn sang RAM → chậm ~6×). Không đổi kế hoạch / tiêu chí |
 | v1.0 | 2026-10-13 | **APPROVED** — Andy #398 "duyệt": kế hoạch + tiêu chí như v0.1; hệ số 0,9 chỉ mô tả; `num_workers: 2` vào `config.yaml` (không viết cứng như `exp010.py:183`) |
 | v0.1 | 2026-10-13 | Bản nháp (Andy #391 / #394, bước B1): mức 10 → 200 ảnh / lớp lồng nhau, rút theo đơn vị, ≥ 2 seed, chỉ train-val, `num_workers` 2. **Chờ Andy duyệt** |

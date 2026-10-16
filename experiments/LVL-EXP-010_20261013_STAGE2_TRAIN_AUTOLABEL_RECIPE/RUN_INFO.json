@@ -1,0 +1,18 @@
+{
+ "exp": "LVL-EXP-010",
+ "command": [
+  "python",
+  "experiments/LVL-EXP-010_20261013_STAGE2_TRAIN_AUTOLABEL_RECIPE/exp010.py",
+  "--stage",
+  "eval"
+ ],
+ "git_commit": "975cfeea8acc07b30095d4d512c7c49c1f372930",
+ "git_dirty": true,
+ "python": "3.11.9",
+ "platform": "Windows-10-10.0.26200-SP0",
+ "gpu": "NVIDIA GeForce RTX 2060, 6144 MiB",
+ "started_utc": "2026-10-14T14:47:41+00:00",
+ "log": "runs/LVL-EXP-010/stdout_20261014T144741Z.log",
+ "exit_code": 0,
+ "ended_utc": "2026-10-14T14:58:42+00:00"
+}

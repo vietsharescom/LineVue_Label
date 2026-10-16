@@ -28,6 +28,25 @@ from lvl import score  # noqa: E402
 
 C = yaml.safe_load((HERE / "config.yaml").read_text(encoding="utf-8"))
 RES = HERE / "results"
+DROPPED = {"n": 0}
+
+
+def _box_preds_guarded(ctx, ckpt, frames, thr, names):
+    """Nhu exp010._box_preds, nhung bo du doan co chi so lop >= so lop (o "khong co vat" cua dau phan lop 7 + 1) — model gan nhu
+    chua hoc tra ve chi so 7 -> IndexError (v1.2, 15/10). Dem so bi bo vao DROPPED. EXP-010 khong gap (model da hoc)."""
+    det = exp010.sm.RFDetrBox(ckpt, threshold=thr)
+    out = []
+    for f in frames:
+        dets = det(exp010.sm.load_rgb(ctx.meta[f][2]))
+        ok = [d for d in dets if d[2] < len(names)]
+        DROPPED["n"] += len(dets) - len(ok)
+        for c in set(d[2] for d in ok):
+            for b, s, k in exp010.sm.nms_boxes([d for d in ok if d[2] == c], exp010.C["box"]["nms_iou"]):
+                out.append({"frame_id": f, "class_id": names[k], "box": list(b), "score": s})
+    return out
+
+
+exp010._box_preds = _box_preds_guarded                       # choose_threshold cua exp010 goi qua ten module -> dung ban co chan
 
 
 def _write(name, obj):
@@ -113,11 +132,37 @@ def train_level(ctx, data_dir, out_dir, seed, epochs):
     m = rfdetr.RFDETRSmall(pretrain_weights=str(ROOT / blk["weights"]))
     m.train(dataset_dir=str(data_dir), output_dir=str(out_dir), epochs=epochs, batch_size=B["batch_size"],
             grad_accum_steps=B["grad_accum_steps"], lr=B["lr"], num_workers=B["num_workers"], tensorboard=False, seed=seed)
-    return {"seconds": round(time.time() - t0, 1), "vram_reserved_mb": round(torch.cuda.max_memory_reserved() / 2**20)}
+    out = {"seconds": round(time.time() - t0, 1), "vram_reserved_mb": round(torch.cuda.max_memory_reserved() / 2**20)}
+    free_vram()
+    return out
+
+
+def free_vram():
+    """Tra VRAM giua cac lan train / cham trong cung tien trinh (bai hoc EXP-010 14/10: VRAM tran sang shared -> cham ~6x; Andy #425)."""
+    import gc
+    import torch
+    gc.collect()
+    torch.cuda.empty_cache()
 
 
 def eval_trainval(ctx, data, ckpt):
+    """v1.2: cham CA HAI checkpoint_best_regular + checkpoint_best_ema tren train-val, chon ban F1 cao hon (van chon tren train-val,
+    khong gold). Ly do (V0 15/10): o muc nho rfdetr luu checkpoint_best_total = EMA epoch 0 (gan nhu chua train) -> k10 = k20 y het."""
+    choice = {}
+    for kind in ("regular", "ema"):
+        p = Path(ckpt).parent / f"checkpoint_best_{kind}.pth"
+        if p.exists():
+            r = _eval_one(ctx, data, p)
+            choice[kind] = r
+    best = max(choice, key=lambda k: (choice[k]["aggregate"]["f1"] or 0, k == "regular"))
+    out = dict(choice[best])
+    out["checkpoint_choice"] = {"chosen": best, **{k: {"f1": v["aggregate"]["f1"], "threshold": v["threshold"]} for k, v in choice.items()}}
+    return out
+
+
+def _eval_one(ctx, data, ckpt):
     """Nguong chon tren train-val (nhu EXP-010) -> F1 co xet lop, gop + theo lop, tai nguong do."""
+    DROPPED["n"] = 0
     names = exp010._names(ckpt)
     t, sweep = exp010.choose_threshold(ctx, data, ckpt, names)
     fr = {f: f for f in data["trainval"]}
@@ -130,7 +175,8 @@ def eval_trainval(ctx, data, ckpt):
         per[c] = exp010._f1_of(exp010._class_aware_counts(fr, [p for p in P if p.label == c], g_c, [c], exp010.C["score"]["iou"]))
         per[c]["n_gold_trainval"] = len(g_c)
     agg = exp010._f1_of(exp010._class_aware_counts(fr, P, gts, ctx.classes, exp010.C["score"]["iou"]))
-    return {"threshold": t, "aggregate": agg, "per_class": per,
+    free_vram()
+    return {"threshold": t, "aggregate": agg, "per_class": per, "dropped_no_object_preds": DROPPED["n"],
             "note": "nguong chon tren chinh train-val (lac quan nhu nhau o moi muc — so sanh giua cac muc, khong phai so tuyet doi)"}
 
 

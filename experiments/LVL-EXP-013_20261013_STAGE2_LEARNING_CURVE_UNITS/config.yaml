@@ -1,0 +1,9 @@
+# LVL-EXP-013 v1.0 — tham so CHOT TRUOC khi chay (README §1–§2). Sua sau APPROVED = ma EXP moi.
+exp: LVL-EXP-013
+levels: [1, 2, 5, 10]                          # loi (don vi) doc lap / lop, long nhau, lay moi khung train cua don vi
+seeds: [0, 1]                                  # Andy #402: 2 seed; seed rut mau = seed train
+exp010_data: ../LVL-EXP-010_20261013_STAGE2_TRAIN_AUTOLABEL_RECIPE/results/data_full.json   # train / train-val cua EXP-010 (V0)
+clean_ratio: 0.356                             # 769 khung sach / 2.162 khung train (V0 data_full), nhu EXP-012
+box: {epochs: 15, batch_size: 2, grad_accum_steps: 8, lr: 1.0e-4, num_workers: 2}             # cong thuc EXP-012
+plateau_ratio: 0.9                             # CHI MO TA (README §2)
+dry: {levels: [1], seeds: [0], epochs: 1}

@@ -1,5 +1,5 @@
 # LVL-EXP-007 — FID-007 bước 0–1: kiểm licence checkpoint + thử khô train RF-DETR (box) / RF-DETR-Seg NANO trên vài chục khung TRAIN v3
-ID: LVL-EXP-007 | Version: v1.1 | Status: DONE | Date: 2026-10-13
+ID: LVL-EXP-007 | Version: v1.2 | Status: DONE | Date: 2026-10-13
 Truy vết: SRS-ST2-001 / 002 (SL2-2a *"Train model v1 — On all verified labels"*, SL2-2b *"boxes and masks"*) · **LVL-FID-007 v1.0 §3.7 bước 0–1** + §3.2 (hai nhánh box / mask) · PA-015 (pretrain chỉ trọng số công khai) · Andy #339 (soạn đêm) · **Andy #352 duyệt cổng 2 + 3**, #353 cho chạy
 Owner: Andy Phan | Author: Claude | Chạy: `python scripts/run_exp.py LVL-EXP-007 -- python experiments/LVL-EXP-007_20261013_STAGE2_RFDETR_DRYRUN/exp007.py` (tham số chốt: [config.yaml](config.yaml))
 
@@ -63,6 +63,8 @@ Owner: Andy Phan | Author: Claude | Chạy: `python scripts/run_exp.py LVL-EXP-0
 
 Ghi thêm (không tính đạt): dự đoán của model **trong bộ nhớ** sau `train()` **khác** checkpoint nạp lại trên cả 2 khung (khác danh sách lớp top 20) — khả năng do `checkpoint_best_total` là bản tốt nhất (EMA / regular) chứ không phải trọng số cuối (V3, chưa kiểm). Bước 2: **luôn nạp lại checkpoint** để dự đoán / chấm, không dùng model trong bộ nhớ. Mỗi nhánh lưu 3 tệp: `checkpoint_best_ema / _regular / _total.pth`.
 
+**Báo cáo Word:** [report_v1.2.docx](report_v1.2.docx) — hình [fig_exp007.py](fig_exp007.py) → [figs/fig1_resources.png](figs/fig1_resources.png) (thời gian + VRAM, C1) · [figs/fig2_data.png](figs/fig2_data.png) (khung / nhãn mỗi nhánh, C2) · [figs/fig3_examples.png](figs/fig3_examples.png) (3 loại khung); Word [make_report.py](make_report.py), số đọc từ `results/`.
+
 ## 5. Kết luận
 Bước 1 FID-007 **ĐẠT**: `rfdetr` 1.8.3 train được cả hai nhánh trên RTX 2060 với dữ liệu COCO xuất từ hydro_sim; nhánh mask chỉ nhận khung đủ mask; checkpoint khôi phục ổn định. Chỉ số mAP trong log (2 epoch, 8 khung valid) **không có nghĩa chất lượng** — không dùng.
 
@@ -74,6 +76,7 @@ README bước 2 (FID-007 §3.7): adapter `src/lvl/train_rfdetr.py` + test khôn
 
 | Version | Date | Thay đổi |
 |---|---|---|
+| v1.2 | 2026-10-14 | Sửa nhỏ sau DONE (Andy #411 "báo cáo chưa thấy gì"): thêm hình + báo cáo Word v1.2; ghi chú Mask2Former sau đó Q15 = A (Andy #364) và bài học EXP-010 (num_workers, VRAM tràn). Không đổi số / kết luận |
 | v1.1 | 2026-10-13 | **DONE** — chạy GPU mã 0: C0–C3 ĐẠT; §3–§7 điền (V0 `results/dryrun.json`) |
 | v1.0 | 2026-10-13 | **APPROVED** (Andy #352 cổng 2 + 3, #353 cho chạy): trọng số NANO đã tải; `exp007.py` + `config.yaml`; C0 manifest = kiểm rò trực tiếp (build_manifest từ chối đúng FID); adapter để bước 2; C3 = 2 lần nạp độc lập; thử khô CPU ĐẠT |
 | v0.1 | 2026-10-13 | Bản nháp đêm (Andy #339): bước 0 licence đọc nguồn chính (RF-DETR Seg / Detection N–L Apache 2.0; Mask2Former "License: other" → chưa dùng) + kế hoạch bước 1. **Chờ Andy duyệt cổng 2 + 3** |

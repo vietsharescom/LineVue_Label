@@ -1,5 +1,5 @@
 # LVL-EXP-006 — SAM 3 tầng (a) trên đủ 644 mask chuyên gia TRAIN v3 (mở rộng EXP-003, cùng luật)
-ID: LVL-EXP-006 | Version: v1.1 | Status: DONE | Date: 2026-10-13
+ID: LVL-EXP-006 | Version: v1.2 | Status: DONE | Date: 2026-10-13
 Truy vết: SRS-CS-007 (SL1-4 *"SAM 3 makes masks — Box prompt → mask → OBB"*) · LVL-FID-004 v1.0 · LVL-EXP-003 v1.3 (tầng a ≤ 60 mask / lớp, 379 mask) · Andy #330–#331 hỏi "tại sao không chạy cho dứt điểm" · **Andy #340 duyệt chạy GPU đêm nay ("A rồi B")** · config EXP-003 *"Sửa sau APPROVED = mã EXP mới (AIMS §13.1 E4)"* → mã mới
 Owner: Andy Phan | Author: Claude | Chạy (PowerShell, `$env:PYTHONPATH='src'`): `python scripts/run_exp.py LVL-EXP-006 -- python experiments/LVL-EXP-006_20261013_SAM3_TIER_A_ALL_MASKS/exp006.py` · thử khô `… exp006.py --fake` | Phần nặng: nháp `projects/hydro_sim/preds/<lớp>/sam3_exp006_a_*.jsonl` (ngoài git)
 
@@ -30,7 +30,7 @@ Xác nhận kết luận C1 của EXP-003 trên đủ mask. **Biết trước (t
 `exp003.select_reference(cap = 10⁶)` (mọi mask TRAIN, xếp vòng theo lỗi vật lý, seed 0) → `sam3_run.run` → chấm như `exp003.tier_a`. Thử khô 2026-10-13 (`--fake`, SAM giả — **không phải kết quả**, `results/tier_a_fake.json`): 644 mask, 7 lớp, chạy hết.
 
 ## 4. Kết quả
-**Báo cáo Word:** [report_v1.1.docx](report_v1.1.docx) — 2 trang, tóm tắt 8 câu ([fig_exp006.py](fig_exp006.py), Word [make_report.py](make_report.py), số đọc từ `results/`).
+**Báo cáo Word:** [report_v1.2.docx](report_v1.2.docx) — tóm tắt 8 câu + mục **Bằng chứng** ([fig_exp006.py](fig_exp006.py), [fig_evidence_exp006.py](fig_evidence_exp006.py), Word [make_report.py](make_report.py), số đọc từ `results/`). Bản trước: [report_v1.1.docx](report_v1.1.docx).
 
 ![IoU mask theo lớp: EXP-003 (379 mask) vs EXP-006 (644 mask)](figs/fig1_compare.png)
 
@@ -48,6 +48,13 @@ Chạy 2026-10-13 00:32 → 00:48 (log `runs/LVL-EXP-006/stdout_20261013T043217Z
 
 - Số lỗi vật lý độc lập **không đổi** (7 · 15 · 16 · 25 · 15 · 37 · 9) → KTC không hẹp hơn đáng kể.
 
+**Bằng chứng theo từng mask (v1.2, Andy #410 — V0 [results/per_mask.json](results/per_mask.json), tính lại từ nháp SAM 3 đã lưu + mask chuyên gia TRAIN, không chạy lại SAM 3, không gold; trung bình tính lại khớp `tier_a_all.json`, lệch 3e-16):**
+- [figs/fig2_paired_diff.png](figs/fig2_paired_diff.png) — hiệu ghép cặp + KTC: SAM 3 > tô kín box rõ ở 5 / 7 lớp; 1 điểm < box rõ ở 4 / 7.
+- [figs/fig3_distribution.png](figs/fig3_distribution.png) — phân bố từng mask: mọi lớp có mask ≥ 0,85; 6 / 7 lớp có mask < 0,1 (spaced 29, long scratch 25).
+- [figs/fig4_shape.png](figs/fig4_shape.png) — **độ phủ mask / box** giải thích tốt hơn độ dài: IoU trung vị 0,21 (< 0,2, n 182) → 0,50 → 0,69 → 0,73 (0,6–1, n 94); tỉ lệ cạnh OBB **không** giải thích (Spearman −0,17). 61 mask tràn ra ngoài box chuyên gia: trung vị 0,22.
+- **207 / 644 mask (32 %) box chuyên gia không khớp box bao sát mask (IoU < 0,5)**: SAM 3 trung vị 0,32 (nhóm khớp 0,57); dùng box bao sát → 0,53 → một phần điểm thấp do **gợi ý**, không phải SAM 3.
+- [figs/fig5_examples.png](figs/fig5_examples.png) — tốt nhất / trung vị / tệ nhất ở welded, broken, long scratch, spaced: ca tệ welded / broken do box lệch mask (box bao sát → 0,83 / 0,76); long scratch / spaced hỏng cả với box đúng (giới hạn thật với vật mảnh / đứt đoạn).
+
 ## 5. Kết luận
 | Kết luận | Kết quả |
 |---|---|
@@ -60,5 +67,6 @@ Chạy 2026-10-13 00:32 → 00:48 (log `runs/LVL-EXP-006/stdout_20261013T043217Z
 ## 7. Lịch sử
 | Version | Date | Thay đổi |
 |---|---|---|
+| v1.2 | 2026-10-14 | Sửa nhỏ sau DONE (Andy #410 "thêm hình và chứng minh"): ``fig_evidence_exp006.py`` → ``results/per_mask.json`` + 4 hình (hiệu ghép cặp, phân bố, độ phủ mask / box, ví dụ); phát hiện thêm: 32 % mask box chuyên gia không khớp mask; báo cáo Word v1.2. Không đổi số / kết luận C0–C1 |
 | v1.1 | 2026-10-13 | **DONE** — chạy 00:32–00:48, mã 0; §0 / §4 / §5 điền; spaced SAM 3 − lấp đầy KTC chứa 0 (EXP-003 trước: > 0) |
 | v1.0 | 2026-10-13 | Kế hoạch + **APPROVED** — Andy #340 "A rồi B"; thử khô `--fake` OK (644 mask, số lỗi độc lập không tăng) |

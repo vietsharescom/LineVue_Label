@@ -1,0 +1,420 @@
+{
+ "levels": {
+  "u1_s0": {
+   "u": 1,
+   "seed": 0,
+   "n_frames": 113,
+   "n_clean": 40,
+   "per_class_sample": {
+    "bent_strand": {
+     "units_target": 1,
+     "capped": false,
+     "units": 1,
+     "frames": 10
+    },
+    "broken_strand": {
+     "units_target": 1,
+     "capped": false,
+     "units": 1,
+     "frames": 10
+    },
+    "crushed": {
+     "units_target": 1,
+     "capped": false,
+     "units": 2,
+     "frames": 11
+    },
+    "deposit": {
+     "units_target": 1,
+     "capped": false,
+     "units": 1,
+     "frames": 10
+    },
+    "long_scratch": {
+     "units_target": 1,
+     "capped": false,
+     "units": 1,
+     "frames": 26
+    },
+    "spaced_strand": {
+     "units_target": 1,
+     "capped": false,
+     "units": 4,
+     "frames": 22
+    },
+    "welded_strand": {
+     "units_target": 1,
+     "capped": false,
+     "units": 1,
+     "frames": 13
+    }
+   }
+  },
+  "u2_s0": {
+   "u": 2,
+   "seed": 0,
+   "n_frames": 253,
+   "n_clean": 90,
+   "per_class_sample": {
+    "bent_strand": {
+     "units_target": 2,
+     "capped": false,
+     "units": 2,
+     "frames": 14
+    },
+    "broken_strand": {
+     "units_target": 2,
+     "capped": false,
+     "units": 2,
+     "frames": 17
+    },
+    "crushed": {
+     "units_target": 2,
+     "capped": false,
+     "units": 5,
+     "frames": 30
+    },
+    "deposit": {
+     "units_target": 2,
+     "capped": false,
+     "units": 2,
+     "frames": 26
+    },
+    "long_scratch": {
+     "units_target": 2,
+     "capped": false,
+     "units": 2,
+     "frames": 52
+    },
+    "spaced_strand": {
+     "units_target": 2,
+     "capped": false,
+     "units": 11,
+     "frames": 61
+    },
+    "welded_strand": {
+     "units_target": 2,
+     "capped": false,
+     "units": 4,
+     "frames": 37
+    }
+   }
+  },
+  "u5_s0": {
+   "u": 5,
+   "seed": 0,
+   "n_frames": 589,
+   "n_clean": 210,
+   "per_class_sample": {
+    "bent_strand": {
+     "units_target": 5,
+     "capped": false,
+     "units": 7,
+     "frames": 62
+    },
+    "broken_strand": {
+     "units_target": 5,
+     "capped": false,
+     "units": 9,
+     "frames": 74
+    },
+    "crushed": {
+     "units_target": 5,
+     "capped": false,
+     "units": 6,
+     "frames": 65
+    },
+    "deposit": {
+     "units_target": 5,
+     "capped": false,
+     "units": 8,
+     "frames": 76
+    },
+    "long_scratch": {
+     "units_target": 5,
+     "capped": false,
+     "units": 7,
+     "frames": 85
+    },
+    "spaced_strand": {
+     "units_target": 5,
+     "capped": false,
+     "units": 19,
+     "frames": 143
+    },
+    "welded_strand": {
+     "units_target": 5,
+     "capped": false,
+     "units": 6,
+     "frames": 83
+    }
+   }
+  },
+  "u10_s0": {
+   "u": 10,
+   "seed": 0,
+   "n_frames": 1217,
+   "n_clean": 433,
+   "per_class_sample": {
+    "bent_strand": {
+     "units_target": 10,
+     "capped": false,
+     "units": 10,
+     "frames": 99
+    },
+    "broken_strand": {
+     "units_target": 10,
+     "capped": false,
+     "units": 14,
+     "frames": 173
+    },
+    "crushed": {
+     "units_target": 10,
+     "capped": false,
+     "units": 13,
+     "frames": 127
+    },
+    "deposit": {
+     "units_target": 10,
+     "capped": false,
+     "units": 13,
+     "frames": 147
+    },
+    "long_scratch": {
+     "units_target": 10,
+     "capped": false,
+     "units": 12,
+     "frames": 168
+    },
+    "spaced_strand": {
+     "units_target": 10,
+     "capped": false,
+     "units": 30,
+     "frames": 294
+    },
+    "welded_strand": {
+     "units_target": 9,
+     "capped": true,
+     "units": 9,
+     "frames": 149
+    }
+   }
+  },
+  "u1_s1": {
+   "u": 1,
+   "seed": 1,
+   "n_frames": 186,
+   "n_clean": 66,
+   "per_class_sample": {
+    "bent_strand": {
+     "units_target": 1,
+     "capped": false,
+     "units": 1,
+     "frames": 15
+    },
+    "broken_strand": {
+     "units_target": 1,
+     "capped": false,
+     "units": 2,
+     "frames": 26
+    },
+    "crushed": {
+     "units_target": 1,
+     "capped": false,
+     "units": 2,
+     "frames": 35
+    },
+    "deposit": {
+     "units_target": 1,
+     "capped": false,
+     "units": 2,
+     "frames": 27
+    },
+    "long_scratch": {
+     "units_target": 1,
+     "capped": false,
+     "units": 1,
+     "frames": 15
+    },
+    "spaced_strand": {
+     "units_target": 1,
+     "capped": false,
+     "units": 4,
+     "frames": 53
+    },
+    "welded_strand": {
+     "units_target": 1,
+     "capped": false,
+     "units": 1,
+     "frames": 19
+    }
+   }
+  },
+  "u2_s1": {
+   "u": 2,
+   "seed": 1,
+   "n_frames": 292,
+   "n_clean": 104,
+   "per_class_sample": {
+    "bent_strand": {
+     "units_target": 2,
+     "capped": false,
+     "units": 2,
+     "frames": 19
+    },
+    "broken_strand": {
+     "units_target": 2,
+     "capped": false,
+     "units": 3,
+     "frames": 44
+    },
+    "crushed": {
+     "units_target": 2,
+     "capped": false,
+     "units": 5,
+     "frames": 61
+    },
+    "deposit": {
+     "units_target": 2,
+     "capped": false,
+     "units": 3,
+     "frames": 43
+    },
+    "long_scratch": {
+     "units_target": 2,
+     "capped": false,
+     "units": 2,
+     "frames": 26
+    },
+    "spaced_strand": {
+     "units_target": 2,
+     "capped": false,
+     "units": 7,
+     "frames": 85
+    },
+    "welded_strand": {
+     "units_target": 2,
+     "capped": false,
+     "units": 3,
+     "frames": 42
+    }
+   }
+  },
+  "u5_s1": {
+   "u": 5,
+   "seed": 1,
+   "n_frames": 705,
+   "n_clean": 251,
+   "per_class_sample": {
+    "bent_strand": {
+     "units_target": 5,
+     "capped": false,
+     "units": 5,
+     "frames": 59
+    },
+    "broken_strand": {
+     "units_target": 5,
+     "capped": false,
+     "units": 10,
+     "frames": 126
+    },
+    "crushed": {
+     "units_target": 5,
+     "capped": false,
+     "units": 7,
+     "frames": 91
+    },
+    "deposit": {
+     "units_target": 5,
+     "capped": false,
+     "units": 7,
+     "frames": 83
+    },
+    "long_scratch": {
+     "units_target": 5,
+     "capped": false,
+     "units": 5,
+     "frames": 90
+    },
+    "spaced_strand": {
+     "units_target": 5,
+     "capped": false,
+     "units": 18,
+     "frames": 169
+    },
+    "welded_strand": {
+     "units_target": 5,
+     "capped": false,
+     "units": 6,
+     "frames": 89
+    }
+   }
+  },
+  "u10_s1": {
+   "u": 10,
+   "seed": 1,
+   "n_frames": 1301,
+   "n_clean": 463,
+   "per_class_sample": {
+    "bent_strand": {
+     "units_target": 10,
+     "capped": false,
+     "units": 10,
+     "frames": 99
+    },
+    "broken_strand": {
+     "units_target": 10,
+     "capped": false,
+     "units": 15,
+     "frames": 223
+    },
+    "crushed": {
+     "units_target": 10,
+     "capped": false,
+     "units": 12,
+     "frames": 148
+    },
+    "deposit": {
+     "units_target": 10,
+     "capped": false,
+     "units": 13,
+     "frames": 160
+    },
+    "long_scratch": {
+     "units_target": 10,
+     "capped": false,
+     "units": 12,
+     "frames": 180
+    },
+    "spaced_strand": {
+     "units_target": 10,
+     "capped": false,
+     "units": 28,
+     "frames": 288
+    },
+    "welded_strand": {
+     "units_target": 9,
+     "capped": true,
+     "units": 9,
+     "frames": 149
+    }
+   }
+  }
+ },
+ "c0": {
+  "0": {
+   "subset_of_exp010_train": true,
+   "x_trainval": 0,
+   "x_gold": 0,
+   "nested": true,
+   "units_reach_target": true
+  },
+  "1": {
+   "subset_of_exp010_train": true,
+   "x_trainval": 0,
+   "x_gold": 0,
+   "nested": true,
+   "units_reach_target": true
+  }
+ }
+}

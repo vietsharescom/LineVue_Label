@@ -1,0 +1,8 @@
+{
+ "fig4_frames": {
+  "welded: điểm Qwen trúng lỗi → mask vẫn là cả sợi cáp": "C01_A03_frame_000011",
+  "long scratch: điểm trong box chuyên gia → mask cả sợi cáp": "C01_B01_frame_000456",
+  "khung có nhiều thao tác nhất (24)": "C02_A02_frame_000354",
+  "khung SẠCH vẫn có nháp (20 thao tác xoá)": "C02_B02_frame_000128"
+ }
+}

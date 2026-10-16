@@ -18,6 +18,7 @@ A = json.loads((HERE / "results" / "tier_a_all.json").read_text(encoding="utf-8"
 B = json.loads((ROOT / "experiments" / "LVL-EXP-003_20261012_SAM3_MASK_OBB_HYDRO" / "results" / "tier_a.json")
                .read_text(encoding="utf-8"))
 RUN = json.loads((HERE / "RUN_INFO.json").read_text(encoding="utf-8"))
+EV = json.loads((HERE / "results" / "per_mask.json").read_text(encoding="utf-8"))   # fig_evidence_exp006.py
 NAVY = RGBColor(0x1F, 0x3A, 0x5F)
 NAME = {"bent_strand": "bent strand", "broken_strand": "broken strand", "crushed": "crushed", "deposit": "deposit",
         "long_scratch": "long scratch", "spaced_strand": "spaced strand", "welded_strand": "welded strand"}
@@ -69,6 +70,18 @@ def table(doc, head, rows, widths):
         for i, w in enumerate(widths):
             row.cells[i].width = Cm(w)
     doc.add_paragraph()
+
+
+def para(doc, text, size=10.5):
+    runs(doc.add_paragraph(), text, size=size)
+
+
+def fig(doc, name, caption, width=16.5):
+    doc.add_picture(str(HERE / "figs" / name), width=Cm(width))
+    doc.paragraphs[-1].alignment = WD_ALIGN_PARAGRAPH.CENTER
+    p = doc.add_paragraph(caption)
+    p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    p.runs[0].italic, p.runs[0].font.size = True, Pt(9)
 
 
 def bullets(doc, items):
@@ -140,11 +153,67 @@ for c in sorted(P, key=lambda c: -mean[c]):
 table(doc, ["Lớp (mask · lỗi)", "box chuyên gia (EXP-003)", "box bao sát (EXP-003)", "1 điểm (EXP-003)", "SAM 3 − lấp đầy box [KTC]"],
       rows, [3.6, 3.0, 3.0, 2.9, 4.0])
 
-doc.add_heading("2. Kết luận", 1)
+doc.add_heading("2. Bằng chứng", 1)
+para(doc, f"Tính lại IoU **theo từng mask** từ nháp SAM 3 đã lưu + mask chuyên gia TRAIN (không chạy lại SAM 3, không gold) — "
+          f"trung bình tính lại khớp `tier_a_all.json` (lệch tối đa {EV['check_vs_tier_a_all_max_abs_diff']:.0e}). Script "
+          "`fig_evidence_exp006.py`, số ở `results/per_mask.json`.")
+doc.add_heading("2.1 SAM 3 có thật sự hơn “lấp đầy box” không?", 2)
+fig(doc, "fig2_paired_diff.png", "Hình 2 — Hiệu ghép cặp trên cùng mask, KTC 95 % bootstrap theo lỗi vật lý. Chấm đặc = KTC không chứa 0.")
+bullets(doc, [
+    f"SAM 3 hơn mốc “tô kín box” rõ ở **{len(sam_ok)} / 7 lớp**; {', '.join(NAME[c] for c in P if c not in sam_ok)} chưa đủ bằng chứng.",
+    f"Gợi ý 1 điểm (oracle) kém box rõ ở **{len(pt_bad)} / 7 lớp** → với SAM 3 hiện hành, box là gợi ý tốt hơn điểm.",
+])
+doc.add_heading("2.2 Phân bố từng mask", 2)
+fig(doc, "fig3_distribution.png", "Hình 3 — Mỗi chấm một mask (gợi ý box chuyên gia). Vạch đen = trung vị SAM 3, vạch cam = trung vị mốc tô kín box; "
+    "bên phải = tỉ lệ mask đạt IoU ≥ 0,5.")
+PM = EV["per_mask"].values()
+hi = {c: sum(r["iou_box"] >= 0.85 for r in PM if r["class"] == c) for c in P}
+lo = {c: sum(r["iou_box"] < 0.1 for r in PM if r["class"] == c) for c in P}
+para(doc, f"Trung bình che mất độ phân tán: **mọi lớp** đều có mask rất tốt (IoU ≥ 0,85) và **{sum(v > 0 for v in lo.values())} / 7 lớp** có mask hỏng "
+          f"(< 0,1; nhiều nhất spaced {lo['spaced_strand']}, long scratch {lo['long_scratch']}). Lớp gọn (welded, broken, deposit) phần lớn ≥ 0,5.")
+doc.add_heading("2.3 Vì sao lỗi dài / mảnh kém: độ phủ của lỗi trong box", 2)
+fig(doc, "fig4_shape.png", "Hình 4 — Trục ngang: diện tích mask chuyên gia / diện tích box của nó (vết chéo, mảnh, đứt đoạn → thấp). "
+    "Cột xám: mask tràn ra ngoài box chuyên gia (> 1).")
+SH = EV["shape"]
+table(doc, ["Độ phủ mask / box", "Số mask", "IoU SAM 3 trung vị", "Tỉ lệ ≥ 0,5"],
+      [[s["bin"].replace("\n", " "), str(s["n"]), d2(s["median_iou"]), f"{s['share_ge_0_5'] * 100:.0f} %"] for s in SH["by_fill_bin"]],
+      [5.2, 2.6, 4.2, 3.0])
+bullets(doc, [
+    "**Độ phủ giải thích rõ hơn “độ dài”:** trong box, IoU tăng đều theo độ phủ "
+    f"({' → '.join(d2(s['median_iou']) for s in SH['by_fill_bin'][:4])}). Tỉ lệ cạnh OBB (dài / ngắn) thì **không** giải thích được "
+    f"(Spearman {d2(SH['spearman_obb_aspect_vs_iou_box'])}; broken rất dài nhưng tốt). Chính xác hơn: SAM 3 kém khi **lỗi chiếm ít diện tích "
+    "trong box** — vết chéo mảnh, đứt đoạn (long scratch độ phủ trung vị "
+    f"{d2(SH['per_class']['long_scratch']['median_fill'])}, welded {d2(SH['per_class']['welded_strand']['median_fill'])}).",
+    f"Tương quan chung chỉ vừa phải (Spearman {d2(SH['spearman_fill_vs_iou_box'])}): phần lớn khác biệt là **giữa các lớp**; trong cùng một lớp "
+    "chiều tương quan không nhất quán → đây là mô tả, không phải quy luật.",
+])
+doc.add_heading("2.4 Một phần “SAM 3 kém” là do box gợi ý không khớp mask", 2)
+LM = EV["label_mismatch"]
+bullets(doc, [
+    f"**{LM['n']} / {EV['n_masks']} mask** ({LM['n'] / EV['n_masks'] * 100:.0f} %) có box chuyên gia **không khớp** box bao sát mask chuyên gia "
+    f"(IoU < 0,5) — nhiều nhất ở spaced ({LM['by_class']['spaced_strand']}) và broken ({LM['by_class']['broken_strand']}). "
+    "Nguyên nhân có thể là box xoay quy về box thẳng (to hơn vật chéo) hoặc box vẽ lệch chỗ — chưa tách được hai loại.",
+    f"Ở nhóm này SAM 3 đạt IoU trung vị **{d2(LM['median_iou_box_mismatch'])}** (nhóm khớp: {d2(LM['median_iou_box_ok'])}); đổi sang box bao sát "
+    f"mask thì lên **{d2(LM['median_iou_tight_mismatch'])}** → một phần điểm thấp đến từ **gợi ý**, không phải SAM 3.",
+    "Hệ quả: khi người vẽ box cho SAM 3 (Stage 1) cần box **bao sát vật**; box xoay quy về box thẳng làm SAM 3 tô thừa.",
+])
+doc.add_heading("2.5 Ví dụ trên ảnh", 2)
+fig(doc, "fig5_examples.png", "Hình 5 — Tốt nhất / trung vị / tệ nhất (gợi ý box chuyên gia) ở 2 lớp gọn (welded, broken) và 2 lớp mảnh "
+    "(long scratch, spaced). Viền xanh lá = mask chuyên gia, tô xanh dương = SAM 3, nét đứt cam = box gợi ý.", width=17)
+bullets(doc, [
+    *[f"{NAME[c]} tệ nhất: box gợi ý khớp box bao sát mask chỉ {d2(EV['per_mask'][EV['fig5_examples'][c]['tệ nhất']]['box_vs_maskbox_iou'])} "
+      f"(lệch chỗ / phủ một phần); gợi ý bằng box bao sát → IoU {d2(EV['per_mask'][EV['fig5_examples'][c]['tệ nhất']]['iou_tight_box'])}"
+      for c in ("welded_strand", "broken_strand", "long_scratch")],
+    "→ welded / broken: lỗi ở **gợi ý**, SAM 3 làm tốt khi box đúng. Long scratch: kể cả box bao sát vẫn hỏng (vết đứt đoạn nhiều mảnh) — giới hạn thật.",
+    "Spaced tệ nhất: box đúng nhưng lỗi là **một đường mảnh**, SAM 3 tô cả mảng sợi trong box — giới hạn thật của SAM 3 với vật mảnh.",
+])
+
+doc.add_heading("3. Kết luận", 1)
 bullets(doc, [
     f"**Chạy đủ mask không đổi kết quả.** Số lỗi vật lý độc lập giữ nguyên ({' · '.join(str(A['selection'][c]['n_units']) for c in sorted(P))}) "
     "— phần thêm chỉ là nhiều khung của cùng lỗi, nên khoảng tin cậy không hẹp lại.",
-    "**SAM 3 làm tốt lỗi gọn, kém lỗi dài / mảnh** — kể cả khi gợi ý lấy từ nhãn chuyên gia.",
+    "**SAM 3 làm tốt lỗi gọn, kém lỗi dài / mảnh** — kể cả khi gợi ý lấy từ nhãn chuyên gia. Chính xác hơn (mục 2.3): kém khi lỗi "
+    "**chiếm ít diện tích trong box**; và ~1 / 3 mask có box gợi ý không khớp mask, kéo điểm xuống (mục 2.4).",
     f"**Sửa một chi tiết so với EXP-003:** SAM 3 hơn mốc “lấp đầy box” rõ ở **{len(sam_ok)} / 7 lớp** "
     f"({', '.join(NAME[c] for c in P if c not in sam_ok)} có KTC chứa 0); 1 điểm kém box rõ ở **{len(pt_bad)} / 7 lớp**.",
     "**Giới hạn:** vẫn là TRAIN và gợi ý oracle — mức trần của SAM 3, không phải chất lượng nháp thật (nháp thật: EXP-003 tầng b, EXP-005).",
