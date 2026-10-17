@@ -1,7 +1,7 @@
 # LVL-EXP-012 — FID-007 §3.7 bước 3: đường học Stage 2 (box RF-DETR Small 7 lớp) — bao nhiêu nhãn đã duyệt thì model đủ dùng → đề xuất N (OPN-02 / OPN-03)
-ID: LVL-EXP-012 | Version: v1.2 | Status: APPROVED | Date: 2026-10-13
+ID: LVL-EXP-012 | Version: v1.3 | Status: DONE | Date: 2026-10-16
 Truy vết: SRS-ST1-005 (ô 11 "Enough labels to train?") · SRS-ST2-004 (ô 15 "Retrain due? — N new labels") · OPN-02 / OPN-03 · CT-009 · LVL-FID-007 v1.3 §3.6 + §3.7b bước 9 · EXP-010 (cùng công thức, cùng phép chia train / train-val) · Andy #394
-Owner: Andy Phan | Author: Claude | Chạy: **chưa** — README **APPROVED** (Andy #398, cổng 3); `config.yaml` + `exp012.py` đã viết (rút mẫu kiểm CPU đạt); còn thử khô, chạy sau khi EXP-010 xong (GPU một việc một lúc)
+Owner: Andy Phan | Author: Claude | Chạy: `python scripts/run_exp.py LVL-EXP-012 -- python experiments/LVL-EXP-012_20261014_STAGE2_LEARNING_CURVE/exp012.py` ([exp012.py](exp012.py), [config.yaml](config.yaml)) → hình + tóm tắt `python` [fig_exp012.py](fig_exp012.py) → Word `python` [make_report.py](make_report.py) | Phần nặng: `runs/LVL-EXP-012/` (ngoài git)
 
 > **Thăm dò, không quyết định.** Chỉ dùng TRAIN v3 (train + train-val của EXP-010); **không đọc gold**, không TEST. Nhãn = nhãn chuyên gia (trần, chưa qua người sửa).
 
@@ -32,11 +32,54 @@ Owner: Andy Phan | Author: Claude | Chạy: **chưa** — README **APPROVED** (A
 ## 3. Ước GPU (V3 — chưa đo)
 Theo tốc độ Auto_Label (2.514 khung × 15 epoch ≈ 103 phút, `num_workers` 2): mức 10 / 20 / 50 / 100 / 200 ≈ 70 / 140 / 350 / 700 / ≤ 1.400 khung có lỗi + khung sạch → ~1,8 giờ / seed cho cả 5 mức → **~3,5–4 giờ cho 2 seed** (qua đêm). Nếu `num_workers` 2 không nhanh hơn → ~6 giờ. **Cập nhật theo số khung thật (V0 rút mẫu):** ~3.400 khung / seed → ~2,3 giờ / seed → **~4,5–5 giờ cho 2 seed** (nếu `num_workers` 2 không giúp → ~7 giờ).
 
-## 4–7
-(điền sau khi duyệt / chạy)
+## 4. Kết quả
+**Chạy:** lượt 1 (2026-10-14 15:40 → 21:20 UTC, mã **1** ở k50_s1 — `IndexError` chỉ số lớp 7; và phát hiện chọn nhầm checkpoint EMA epoch 0 ở mức nhỏ) → sửa v1.2 → lượt 2 (2026-10-16 15:33 → 18:34 UTC, **mã 0**; mức đã train chỉ chấm lại). [RUN_INFO.json](RUN_INFO.json) (lượt 2), [RUN_HISTORY.jsonl](RUN_HISTORY.jsonl). `git_dirty: true` — sửa v1.2 của `exp012.py` chưa commit lúc chạy (commit sau ở `de40c67`). Số liệu: [results/curve_full.json](results/curve_full.json) → [results/summary.json](results/summary.json) (sinh bằng `fig_exp012.py`, V0).
 
+**C0** ĐẠT (V0 `curve_full.json` `c0`): cả 2 seed — mọi khung ⊂ train EXP-010, 0 khung train-val, 0 khung gold, các mức lồng nhau. **C1** ĐẠT: đủ 5 mức × 2 seed, lượt 2 mã 0.
+
+![Đường học gộp](figs/fig1_curve_aggregate.png)
+
+| Mức (ảnh / lớp) | 10 | 20 | 50 | 100 | 200 |
+|---|---|---|---|---|---|
+| Tổng khung s0 / s1 (gồm ~36 % khung sạch) | 98 / 109 | 194 / 217 | 514 / 492 | 963 / 899 | 1.641 / 1.576 |
+| **F1 gộp 7 lớp** s0 / s1 (train-val) | 0,31 / 0,31 | 0,42 / 0,29 | 0,52 / 0,53 | 0,60 / 0,61 | **0,66 / 0,68** |
+| Checkpoint chọn trên train-val | regular / regular | regular / regular | regular / ema | regular / regular | ema / ema |
+
+Điểm cuối EXP-010 (toàn bộ train 2.162 khung, cùng train-val, 3 seed): F1 gộp **0,72 / 0,69 / 0,72** → 0,9 × trung vị = **0,64** (V0 `eval_full.json` `threshold_sweep_trainval`).
+
+![Đường học theo lớp](figs/fig2_curve_per_class.png)
+
+F1 theo lớp s0 / s1 (ngoặc: số **lỗi độc lập** của lớp trong tập train ở mức đó, thấp nhất–cao nhất 2 seed); cột cuối: mức nhỏ nhất mà **cả 2 seed** ≥ 0,9 × trung vị k200 của lớp:
+
+| Lớp (nhãn train-val) | 10 | 20 | 50 | 100 | 200 | Mức "đủ" |
+|---|---|---|---|---|---|---|
+| broken strand (60) | 0,05 / 0,03 (1) | 0,44 / 0,26 (2–3) | 0,52 / 0,47 (4–7) | 0,57 / 0,61 (8–10) | 0,62 / 0,66 (12–14) | k200 |
+| welded strand (27) | 0,46 / 0,48 (1) | 0,52 / 0,44 (2) | 0,56 / 0,67 (3–4) | 0,67 / 0,74 (7) | 0,78 / 0,82 (9) | k200 (= toàn bộ, `capped`) |
+| deposit (99) | 0,00 / 0,33 (1) | 0,25 / 0,04 (2) | 0,62 / 0,63 (5–6) | 0,54 / 0,66 (8–10) | 0,77 / 0,81 (16) | k200 |
+| spaced strand (151) | 0,39 / 0,25 (1–2) | 0,52 / 0,32 (1–2) | 0,54 / 0,56 (5–7) | 0,69 / 0,61 (9–13) | 0,67 / 0,61 (15–17) | **k100** |
+| crushed (55) | 0,31 / 0,32 (1–2) | 0,33 / 0,19 (2–3) | 0,33 / 0,21 (3–5) | 0,41 / 0,25 (8–10) | 0,37 / 0,62 (17) | chưa đạt (2 seed lệch 0,25 ở k200) |
+| long scratch (14) | 0,64 / 0,44 (1) | 0,48 / 0,73 (1–2) | 0,90 / 0,96 (2–4) | 0,97 / 1,00 (7) | 0,93 / 0,97 (12–13) | không đủ bằng chứng (k50 < 5 lỗi) |
+| bent strand (5) | 0 / 0 (1) | 0 / 0 (3–4) | 0 / 0 (5–7) | 0 / 0 (10) | 0 / 0 (10) | không học được (F1 = 0 mọi mức) |
+
+## 5. Kết luận
+**ĐẠT** — C0, C1 (phép đo hợp lệ). Đề xuất (chỉ mô tả, hệ số 0,9 do Claude đặt, README §2):
+1. **Gộp 7 lớp:** đạt 0,9 × EXP-010 ở **k200** (~1.600 khung, mỗi lớp ≤ 200 ảnh / 9–17 lỗi độc lập); k100 (0,60–0,61) chưa đạt. Đường còn đi lên ở k200 → chưa bão hoà.
+2. **Theo lớp** (ô 11 "đủ nhãn"): spaced strand đủ ở **~100 ảnh / 9–13 lỗi**; broken, welded, deposit cần **~200 ảnh / 9–16 lỗi**; crushed chưa ổn định; long scratch và bent **không kết luận được** trên train-val (14 và 5 nhãn).
+3. **N train lại (ô 15):** trong khoảng đo, thêm nhãn vẫn tăng F1 ở mọi lớp học được → chưa thấy điểm dừng; đề xuất N theo lớp cần thêm mức > 200 hoặc dữ liệu LineVue thật — **chưa đề xuất số N**.
+
+## 6. Đánh giá, bài học
+- **Lệch kế hoạch:** README §2 so mỗi lớp với F1 lớp của EXP-010 trên train-val, nhưng EXP-010 chỉ lưu F1 train-val **gộp** (theo lớp chỉ có trên gold) → gộp so với EXP-010, theo lớp so với k200 của chính EXP-012 (ghi trong `summary.json` `rule`).
+- **Train-val nhỏ ở vài lớp:** long scratch 14 nhãn, bent 5, welded 27 → số theo lớp này dao động mạnh; long scratch train-val 0,93–0,97 trái ngược gold 0,16–0,20 (EXP-010) → train-val không đại diện cho lớp này.
+- **Trục "ảnh" che trục "lỗi":** 10–20 ảnh / lớp chỉ là 1–3 lỗi độc lập (khung liền nhau cùng video) — EXP-013 đo theo số lỗi.
+- Ngưỡng chọn trên chính train-val → số **lạc quan như nhau ở mọi mức**: so giữa các mức được, không phải số tuyệt đối. Nhãn = chuyên gia (trần).
+- Lượt 1 dừng mã 1 + chọn nhầm checkpoint EMA epoch 0 ở mức nhỏ → sửa v1.2 chấm cả regular + EMA (bài học ghi ở PROJECT_STATUS).
+
+**Báo cáo Word:** [report_v1.3.docx](report_v1.3.docx) ([make_report.py](make_report.py), số đọc từ `results/summary.json`).
+
+## 7. Lịch sử
 | Version | Date | Thay đổi |
 |---|---|---|
+| v1.3 | 2026-10-16 | **DONE** — lượt 2 mã 0; §4–§7 điền (Andy #480); `fig_exp012.py` (2 hình + `summary.json`) + `make_report.py` → `report_v1.3.docx` |
 | v1.2 | 2026-10-15 | Sửa lỗi (Andy #425 "tiếp", lượt 1 EXP-012 dừng mã 1 ở k50_s1): (a) ở mức nhỏ rfdetr lưu `checkpoint_best_total` = **EMA epoch 0** (gần như chưa train; V0: k10_s0 / k20_s0 dự đoán y hệt, F1 0,054 = nhau) → chấm **cả** `best_regular` và `best_ema` trên train-val, chọn F1 cao hơn (vẫn chọn trên train-val, không gold; ghi `checkpoint_choice`) · (b) bỏ dự đoán chỉ số lớp = 7 (ô "không có vật", gây `IndexError`), đếm `dropped_no_object_preds`. EXP-010 KHÔNG bị ảnh hưởng (V0: `best_total` = EMA epoch 7–11). Mức đã train không train lại, chỉ chấm lại. Không đổi kế hoạch / tiêu chí |
 | v1.1 | 2026-10-14 | Sửa nhỏ (Andy #425 "tiếp"): `exp012.free_vram()` — `gc.collect(); torch.cuda.empty_cache()` sau mỗi lần train / chấm (bài học EXP-010: VRAM tràn sang RAM → chậm ~6×). Không đổi kế hoạch / tiêu chí |
 | v1.0 | 2026-10-13 | **APPROVED** — Andy #398 "duyệt": kế hoạch + tiêu chí như v0.1; hệ số 0,9 chỉ mô tả; `num_workers: 2` vào `config.yaml` (không viết cứng như `exp010.py:183`) |

@@ -3,6 +3,8 @@ Quy tắc: docs/iso/AIMS_MANUAL.md §5. Mỗi lần đổi tên / chuyển chỗ
 
 | Ngày | Tên / vị trí cũ | Tên / vị trí mới | Lý do | Commit |
 |---|---|---|---|---|
+| 2026-10-16 | `experiments/LVL-EXP-002_*/Meetingreport_v1.1_EN_Oct1426.docx` (chưa vào git) | `docs/records/reports/LVL-RPT-010_20261014_MEETING_COLD_START_GOOD_ENOUGH/Meetingreport_v1.1_EN_Oct1426.docx` | báo cáo họp → reports (AIMS v2.2 E8, Andy #444) | `9b47b55` |
+| 2026-10-16 | `experiments/LVL-EXP-003_*/report_v1.2.docx`, `LVL-EXP-004_*/report_v1.0.docx`, `LVL-EXP-005_*/report_v1.1.docx` + `report_v1.2.docx`, `LVL-EXP-006_*/report_v1.1.docx` | **xoá** (bản Word cũ; git giữ: `704ab17`, `3bbc7ec`, `c809e5a`) | chỉ giữ Word mới nhất (CA-015 R2, Andy #445) | `9b47b55` |
 | 2026-10-11 | `docs/records/cal_inputs/` (CAL-RPT-023, 024, 025 + `_v0.7.docx`), `docs/iso/fig/` (7 hình), `docs/iso/CAL_REFERENCES.md`, `docs/features/LVL-FID-001_20261011_CLASS_CONTRACT_PROJECT_CONFIG.md`, `docs/records/source/261007_NEWPIPELINE.md` | **đã xoá** — mốc trước khi xoá: git `3947906` | Andy: "làm lại từ đầu xoá hết những phần của claude từ auto lable thiết kế trên dự án này. Làm mới hoàn toàn để không bị nhiễm confused sau này" (CA-004) | (commit làm lại) |
 | 2026-10-11 | `docs/iso/SRS.md` v2.0, `docs/iso/SOFTWARE_ARCHITECTURE.md` v1.0 (dựng từ dự án cũ) | viết mới cùng tên: SRS v0.1, SOFTWARE_ARCHITECTURE v0.1 (chỉ từ `docs/records/source/`); mã yêu cầu mới SRS-CS / ST1 / ST2 / P1 — **mã cũ SRS-G0 / S1 / S2 / OUT / NFR bỏ, không dùng lại** | như trên | (commit làm lại) |
 | 2026-10-10 | `docs/cl04_context/source/`, `cal_inputs/`, `consultation/`, `COPY_MANIFEST.md` | `docs/records/source/`, `cal_inputs/`, `consultation/`, `COPY_MANIFEST.md` | tổ chức theo khuôn Euka (Andy) | (commit tổ chức lại) |

@@ -1,0 +1,33 @@
+{
+ "model": "qwen3vl_2b",
+ "calls": 19,
+ "scales": {
+  "rel1000": {
+   "median_best_iou": 1.0,
+   "n_gt": 20,
+   "hit_iou03": 11
+  },
+  "pixel_resized": {
+   "median_best_iou": 0.0,
+   "n_gt": 20,
+   "hit_iou03": 0
+  },
+  "pixel_orig": {
+   "median_best_iou": 0.0,
+   "n_gt": 20,
+   "hit_iou03": 4
+  }
+ },
+ "chosen": "rel1000",
+ "t3_ok": true,
+ "unparsed": 4,
+ "t3_rule": {
+  "chosen": "rel1000",
+  "t3_ok": false
+ },
+ "t3_override": {
+  "scale": "rel1000",
+  "andy_ok": "ch\u1ea1y a"
+ },
+ "copied_from": "experiments/LVL-EXP-004_20261012_QWEN_POINT_HYDRO_GOLD/results/coord_check_qwen3vl_2b.json"
+}

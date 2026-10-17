@@ -1,0 +1,16 @@
+{
+ "exp": "LVL-EXP-014",
+ "command": [
+  "python",
+  "experiments/LVL-EXP-014_20261016_QWEN_NO_CLASS_HYDRO_GOLD/exp014.py"
+ ],
+ "git_commit": "105876429e02b0e18c62232a7d6c813fafd30988",
+ "git_dirty": true,
+ "python": "3.11.9",
+ "platform": "Windows-10-10.0.26200-SP0",
+ "gpu": "NVIDIA GeForce RTX 2060, 6144 MiB",
+ "started_utc": "2026-10-17T00:48:08+00:00",
+ "log": "runs/LVL-EXP-014/stdout_20261017T004808Z.log",
+ "exit_code": 0,
+ "ended_utc": "2026-10-17T01:45:03+00:00"
+}

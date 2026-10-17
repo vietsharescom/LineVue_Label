@@ -1,0 +1,50 @@
+# LVL-EXP-014 v1.0 — tham so CHOT TRUOC khi chay (README §2). Sua sau APPROVED = ma EXP moi (AIMS §13.1 E4).
+# Chi khac EXP-002 (box) / EXP-004 (point) o CAU HOI: 1 lan / khung, KHONG NEU LOP ("defect on the cable"); cham KHONG xet lop.
+exp: LVL-EXP-014
+seed: 0
+
+data:
+  dataset_card: LVL-DS-001
+  root: data/raw/cableinspect_ad      # ngoai git
+  gt: rotation_correct
+  split: projects/hydro_sim/split/v3
+gold:                                 # o 2 slide 1 — chi cham; TEST khong mo
+  gold_v1: {frames: results/frames_gold_v1.txt, aggregate: true, expect: {frames: 289, boxes: 494}}   # = EXP-002 / 004
+gold_store:                           # gold da dong bang, doc qua read_for_scoring (FID-003 §3.5)
+  root: projects
+  project_id: hydro_sim
+  versions: {bent_strand: 1, broken_strand: 1, crushed: 1, deposit: 1, long_scratch: 1, spaced_strand: 1, welded_strand: 1}
+dev: {frames: results/frames_dev20.txt}   # chi de kiem gold khong giao dev (validate); KHONG chay B4 — thang toa do lay tu EXP-002 / 004
+independence_unit: physical_defect
+
+class_prompts:                        # MOT "lop" duy nhat = khong chia lop (Andy #455–#457)
+  defect: defect on the cable
+forms:                                # cung khuon cau hoi EXP-002 (box) / EXP-004 (point), chi thay ten lop bang "defect on the cable"
+  box:
+    prompt_template: >-
+      Locate every {prompt} in this image. Output a JSON list only:
+      [{"bbox_2d": [x1, y1, x2, y2], "label": "{name}"}]. If there is none, output [].
+    coord_from: LVL-EXP-002_20261011_QWEN_ZEROSHOT_HYDRO_VAL_V03     # coord_check_<model>.json (cung model, cung dang bbox_2d)
+  point:
+    prompt_template: >-
+      Point to every {prompt} in this image. Output a JSON list only:
+      [{"point_2d": [x, y], "label": "{name}"}]. If there is none, output [].
+    coord_from: LVL-EXP-004_20261012_QWEN_POINT_HYDRO_GOLD           # cung model, cung dang point_2d
+
+scoring:                              # FID-001 §3.4 / FID-005: KHONG xet lop = moi nhan gold doi thanh "defect"
+  per_class: false
+  aggregate: {nms_iou: 0.5}
+  match: hungarian
+  iou_main: 0.3                       # box: IoU >= 0,3 · point: nam trong box gold
+  iou_extra: [0.5, 0.7]
+  bootstrap: {n: 2000, seed: 0, cluster: independence_unit}
+
+models:                               # 289 khung x 1 cau / khung x 2 dang = 578 luot / model
+  - {key: qwen3vl_2b, hf_id: Qwen/Qwen3-VL-2B-Instruct, dtype: fp16, quant: none, licence: Apache-2.0}
+  - {key: qwen3vl_4b, hf_id: Qwen/Qwen3-VL-4B-Instruct, dtype: fp16, quant: nf4_4bit, licence: Apache-2.0}
+generation: {do_sample: false, max_new_tokens: 512}
+max_pixels: 1016064
+
+criteria:                             # README §2
+  C0_valid: {runs: "289 frames x 1 question x 2 forms / model", gold_boxes: 494}
+  C1_report: "P / R / F1 khong xet lop, box + point, 2B + 4B; so voi cung model hoi theo lop (EXP-002 / 004, so gop) — khong dat nguong"

@@ -1,0 +1,136 @@
+{
+ "levels": {
+  "k10_s0": {
+   "k": 10,
+   "seed": 0,
+   "n_frames": 98,
+   "n_clean": 35,
+   "per_class_sample": {
+    "bent_strand": {
+     "frames": 10,
+     "capped": false,
+     "units": 1
+    },
+    "broken_strand": {
+     "frames": 10,
+     "capped": false,
+     "units": 1
+    },
+    "crushed": {
+     "frames": 10,
+     "capped": false,
+     "units": 2
+    },
+    "deposit": {
+     "frames": 10,
+     "capped": false,
+     "units": 1
+    },
+    "long_scratch": {
+     "frames": 10,
+     "capped": false,
+     "units": 1
+    },
+    "spaced_strand": {
+     "frames": 10,
+     "capped": false,
+     "units": 2
+    },
+    "welded_strand": {
+     "frames": 10,
+     "capped": false,
+     "units": 1
+    }
+   },
+   "train": {
+    "seconds": 40.5,
+    "vram_reserved_mb": 3712
+   },
+   "trainval": {
+    "threshold": 0.1,
+    "aggregate": {
+     "tp": 0,
+     "fp": 0,
+     "fn": 7,
+     "precision": null,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "per_class": {
+     "bent_strand": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "precision": null,
+      "recall": null,
+      "f1": null,
+      "n_gold_trainval": 0
+     },
+     "broken_strand": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "precision": null,
+      "recall": null,
+      "f1": null,
+      "n_gold_trainval": 0
+     },
+     "crushed": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "precision": null,
+      "recall": null,
+      "f1": null,
+      "n_gold_trainval": 0
+     },
+     "deposit": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 7,
+      "precision": null,
+      "recall": 0.0,
+      "f1": 0.0,
+      "n_gold_trainval": 7
+     },
+     "long_scratch": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "precision": null,
+      "recall": null,
+      "f1": null,
+      "n_gold_trainval": 0
+     },
+     "spaced_strand": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "precision": null,
+      "recall": null,
+      "f1": null,
+      "n_gold_trainval": 0
+     },
+     "welded_strand": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "precision": null,
+      "recall": null,
+      "f1": null,
+      "n_gold_trainval": 0
+     }
+    },
+    "note": "nguong chon tren chinh train-val (lac quan nhu nhau o moi muc — so sanh giua cac muc, khong phai so tuyet doi)"
+   }
+  }
+ },
+ "c0": {
+  "0": {
+   "subset_of_exp010_train": true,
+   "x_trainval": 0,
+   "x_gold": 0,
+   "nested": true
+  }
+ }
+}
