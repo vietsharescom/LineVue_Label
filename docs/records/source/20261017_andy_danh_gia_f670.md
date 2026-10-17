@@ -1,0 +1,13 @@
+# Đánh giá của Andy (chủ dự án) — nguyên văn, phiên LVL 2026-10-17: vết trên ảnh lỗi LineVue `inspection_05` f670
+> Nguồn đầu vào chỉ đọc (AIMS_MANUAL §6). Claude chép **nguyên văn** lời Andy trong chat (hàng đợi #539), không sửa câu chữ.
+
+## 1. Bối cảnh
+Claude hỏi Andy chỉ chỗ lỗi trên ảnh `anomaly/val_anomaly_new_inspection_05_unspecified_f00000670_000027.jpg` (ảnh phóng to dải cáp `figs/linevue_good_suspect_zoom_insp05_f686.jpg` của LVL-RPT-012). Andy gửi lại ảnh có khoanh đỏ dải bên phải của cáp: [andy_markup_insp05_f670_light_scratch.png](../reports/LVL-RPT-012_20261017_LINEVUE_DATASET_PIPELINE_DE_XUAT/figs/andy_markup_insp05_f670_light_scratch.png).
+
+## 2. Lời Andy
+- (#539) "ý là hỏi phần này ? đây là light sước nhẹ rất tnhẹ không ảnh hưởng chất lượng tốt"
+- (#604, khoanh **đỏ** trên ảnh ghép `linevue_lowcontrast_24.jpg` của LVL-RPT-014 — 24 ảnh lượt `inspection_14`, 6 `anomaly` + 18 `good`; tô xanh nhãn + một mảng trên ảnh `good` f81744: [andy_markup_lowcontrast_24_discoloration.png](../reports/LVL-RPT-014_20261017_LINEVUE_KHAO_SAT_DATASET_TRIEN_KHAI/figs/andy_markup_lowcontrast_24_discoloration.png)) "docs/records/reports/LVL-RPT-014_20261017_LINEVUE_KHAO_SAT_DATASET_TRIEN_KHAI/figs/linevue_lowcontrast_24.jpg hình này chính ra rõ hơn sáng hơn. có thể là back ground ánh sáng hơn là hình bluriest. và hình này màu đỏ là lỗi nhưng lổi defect màu metal bị ố chứ không phải là crack hay rỗ bề mặt. ố màu này khó nhận dạng hơn"
+- (#605, về ảnh `good` insp_14 f81744 Andy tô xanh) "ống màu xanh khg phải làcable mà là ống steel"
+- (#603, khoanh **đỏ** trên ảnh ghép `linevue_blurriest_24.jpg` của LVL-RPT-014 — 24 ảnh mờ nhất, 23 ảnh `anomaly` lượt `inspection_22` + 1 ảnh `good` `inspection_14` f822: [andy_markup_blurriest_24_defects.png](../reports/LVL-RPT-014_20261017_LINEVUE_KHAO_SAT_DATASET_TRIEN_KHAI/figs/andy_markup_blurriest_24_defects.png)) "tôi review bằng mắt thì vòng đỏ là lỗi."
+- (#597, khoanh **xanh** trên Hình 3 LVL-EXP-017 — 6 ảnh: insp_04 f76893 lỗi, insp_29 f11935 lỗi, insp_15 f7589 **tốt**, insp_04 f8796 **tốt**: [andy_markup_fig3_slight_marks.png](../../../experiments/LVL-EXP-017_20261017_QWEN_ZEROSHOT_LINEVUE_IMAGE_LEVEL/figs/andy_markup_fig3_slight_marks.png)) "trong báo cáo thì vòng xanh theo mắt tôi thấy có slght scatch hay dirty nhẹ"
+- (#540, kèm ảnh khoanh đỏ 4 ảnh lỗi bên phải tấm `figs/linevue_good_suspects_3.jpg` — `inspection_04` f4396, `inspection_09` f5317 / f5326 / f5326: [andy_markup_good_suspects_3_clear_anomaly.png](../reports/LVL-RPT-012_20261017_LINEVUE_DATASET_PIPELINE_DE_XUAT/figs/andy_markup_good_suspects_3_clear_anomaly.png)) "hình này phân biệt rõ anomaly chứ khg phải nghi ngờ. còn hình này thì khó phân biệt hơn "…linevue_good_suspect_zoom_insp05_f686.jpg""

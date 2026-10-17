@@ -1,0 +1,174 @@
+[
+ {
+  "model": "qwen3vl_2b",
+  "form": "point",
+  "image_level": {
+   "n": 50,
+   "tp": 17,
+   "fp": 8,
+   "fn": 8,
+   "tn": 17,
+   "precision": 0.68,
+   "recall": 0.68,
+   "f1": 0.68,
+   "false_alarm_rate_good": 0.32
+  },
+  "group_level": {
+   "n": 45,
+   "tp": 16,
+   "fp": 8,
+   "fn": 4,
+   "tn": 17,
+   "precision": 0.6667,
+   "recall": 0.8,
+   "f1": 0.7273,
+   "false_alarm_rate_good": 0.32
+  },
+  "ci95_group_bootstrap": {
+   "f1": [
+    0.5333,
+    0.8
+   ],
+   "recall": [
+    0.5217,
+    0.8261
+   ],
+   "false_alarm_rate_good": [
+    0.1429,
+    0.5
+   ]
+  },
+  "unreadable": 0,
+  "sec_median": 1.579,
+  "vram_peak_mb_max": 4436
+ },
+ {
+  "model": "qwen3vl_2b",
+  "form": "box",
+  "image_level": {
+   "n": 50,
+   "tp": 25,
+   "fp": 24,
+   "fn": 0,
+   "tn": 1,
+   "precision": 0.5102,
+   "recall": 1.0,
+   "f1": 0.6757,
+   "false_alarm_rate_good": 0.96
+  },
+  "group_level": {
+   "n": 45,
+   "tp": 20,
+   "fp": 24,
+   "fn": 0,
+   "tn": 1,
+   "precision": 0.4545,
+   "recall": 1.0,
+   "f1": 0.625,
+   "false_alarm_rate_good": 0.96
+  },
+  "ci95_group_bootstrap": {
+   "f1": [
+    0.5172,
+    0.7961
+   ],
+   "recall": [
+    1.0,
+    1.0
+   ],
+   "false_alarm_rate_good": [
+    0.8696,
+    1.0
+   ]
+  },
+  "unreadable": 0,
+  "sec_median": 1.93,
+  "vram_peak_mb_max": 4437
+ },
+ {
+  "model": "qwen3vl_4b",
+  "form": "point",
+  "image_level": {
+   "n": 50,
+   "tp": 13,
+   "fp": 8,
+   "fn": 12,
+   "tn": 17,
+   "precision": 0.619,
+   "recall": 0.52,
+   "f1": 0.5652,
+   "false_alarm_rate_good": 0.32
+  },
+  "group_level": {
+   "n": 45,
+   "tp": 13,
+   "fp": 8,
+   "fn": 7,
+   "tn": 17,
+   "precision": 0.619,
+   "recall": 0.65,
+   "f1": 0.6341,
+   "false_alarm_rate_good": 0.32
+  },
+  "ci95_group_bootstrap": {
+   "f1": [
+    0.3902,
+    0.717
+   ],
+   "recall": [
+    0.3462,
+    0.7143
+   ],
+   "false_alarm_rate_good": [
+    0.1481,
+    0.5161
+   ]
+  },
+  "unreadable": 0,
+  "sec_median": 1.049,
+  "vram_peak_mb_max": 3573
+ },
+ {
+  "model": "qwen3vl_4b",
+  "form": "box",
+  "image_level": {
+   "n": 50,
+   "tp": 23,
+   "fp": 16,
+   "fn": 2,
+   "tn": 9,
+   "precision": 0.5897,
+   "recall": 0.92,
+   "f1": 0.7188,
+   "false_alarm_rate_good": 0.64
+  },
+  "group_level": {
+   "n": 45,
+   "tp": 19,
+   "fp": 16,
+   "fn": 1,
+   "tn": 9,
+   "precision": 0.5429,
+   "recall": 0.95,
+   "f1": 0.6909,
+   "false_alarm_rate_good": 0.64
+  },
+  "ci95_group_bootstrap": {
+   "f1": [
+    0.5667,
+    0.8406
+   ],
+   "recall": [
+    0.8,
+    1.0
+   ],
+   "false_alarm_rate_good": [
+    0.4444,
+    0.8182
+   ]
+  },
+  "unreadable": 0,
+  "sec_median": 2.815,
+  "vram_peak_mb_max": 3564
+ }
+]

@@ -1,406 +1,504 @@
-toàn bộ Q1–Q10 + FID‑007 v0.1 + kết quả EXP‑002/003/004, tôi thấy có một kết luận rất mạnh:
+tôi nghĩ điểm mạnh là nhóm đã làm rất nhiều thực nghiệm. Điểm yếu là đang có nguy cơ tối ưu cho Hydro trong khi mục tiêu thực tế là Cold Start cho dataset chưa biết taxonomy. Tôi trả lời ngắn gọn theo từng Q.
 
-FID‑007 hiện tại hợp lý hơn nhiều so với hướng Auto_Label cũ, nhưng có 3 giả định nền tảng đang lung lay sau EXP‑003 và EXP‑004.
+Q1 – Tìm lỗi khi chỉ có good/anomaly
+Quan điểm
 
-Tôi tóm tắt trước rồi đi vào từng ý.
-
-Kết luận lớn nhất
-
-Nếu nhìn các số hiện tại:
-
-Nguồn nháp	F1 gộpQwen Box 2B	33.3
-Qwen Box 4B	30.5
-Qwen Point 2B	26.0
-Qwen Point 4B	21.4
-RF‑DETR (Auto Label)	~80.5
-
-thì:
-
-Stage 1 hiện nay
-Plain Text
-Không đủ mạnh để trở thành nguồn nháp chính
-
-cho 6/7 lớp.
-
-Ngược lại.
-
-Stage 2
-
-mới là nơi tạo giá trị.
-
-Chính FID‑007 cũng đang đi tới kết luận này:
-
-"With nearly all classes, Stage 1 becomes label from scratch."
-
-Cho nên:
+(c) Kết hợp là tốt nhất
 
 Plain Text
-Stage 1
-``
-
-không phải:
-
-Plain Text
-Production Engine
-
-Nó là:
-
-Plain Text
-Bootstrapping Engine
-
-để sinh dữ liệu train.
-
-Q1 – Luật giữ model
-
-Tôi đồng ý khá mạnh với:
-
-Plain Text
-gộp tốt hơn
-AND
-không lớp nào giảm quá δ
-``
-
-Nhưng điều tôi thấy thiếu là:
-
-Plain Text
-δ không nên cố định
-
-Ví dụ:
-
-Plain Text
-Welded
-1 đơn vị
- 
-
-giảm:
-
-Plain Text
-5%
-
-không có ý nghĩa thống kê.
-
-Trong khi:
-
-Plain Text
-Deposit
-12 đơn vị
-
-giảm:
-
-Plain Text
-5%
-
-lại đáng quan tâm.
-
-Tôi sẽ sửa:
-
-Plain Text
-δ
-
-thành:
-
-Plain Text
-bootstrap CI overlap
-
-Tức là:
-
-Plain Text
-Model mới chỉ thắng
-
-nếu:
-
-Plain Text
-CI_new
-
-tách khỏi:
-
-Plain Text
-CI_old
-
-Đây là thứ tôi thấy thiếu nhất trong ô 16.
-
-Q2 – So model với gì?
-
-Sau EXP‑004:
-
-Câu trả lời không còn đơn giản.
-
-FID viết:
-
-Plain Text
-Model v1
-VS
-VLM+SAM3
-
-Nhưng hiện giờ chúng ta có:
-
-Plain Text
-Qwen Box
-
-và
-
-Plain Text
-Qwen Point
-
-và
-
-Plain Text
-Qwen Point → SAM3
-
-(đang hình thành)
-
-Thực tế:
-
-Stage 1 không còn một baseline nữa.
-
-Tôi sẽ đề xuất:
-
-Plain Text
-Best Stage 1 baseline
-
-không phải:
-
-Plain Text
-Qwen Box
-Q3 – Một model hay nhiều model
-
-Tôi đồng ý với FID.
-
-Một model.
-
-Lý do:
-
-Hydro hiện chỉ:
-
-Plain Text
-193 lỗi vật lý
-
-LineVue còn ít hơn.
-
-Per‑class model:
-
-Plain Text
-overfit
- 
-
-rất dễ xảy ra.
-
-Tôi sẽ giữ:
-
-Plain Text
-multi-class RF-DETR-Seg
-Q4 – Mask thiếu
-
-Đây là chỗ tôi nghĩ FID‑007 đang yếu nhất.
-
-TRAIN:
-
-Plain Text
-3296 frames
-
-Mask:
-
-Plain Text
-454 frames
-
-Đó là:
-
-Plain Text
-13.8%
-
-Tôi sẽ không:
-
-Plain Text
-pseudo-mask toàn bộ
-
-Sau EXP‑003.
-
-Đặc biệt:
-
-Plain Text
-long scratch
-spaced
-
-SAM3 còn rất yếu.
-
-Nếu dùng pseudo-mask đó train segmentation
-
-rất có thể:
-
-Plain Text
-làm hỏng model
-
-Tôi nghiêng về:
-
-Plain Text
-Detection on all
-Mask loss only where mask exists
-``
-Q5 – N new labels
-
-Điều này tôi đồng ý mạnh với FID.
-
-Không đếm:
-
-Plain Text
-frames
-
-Mà đếm:
-
-Plain Text
-independent units
- 
-
-50 frame của cùng lỗi:
-
-Plain Text
-≈ 1 ví dụ
-
-FID‑009 đã đúng ở điểm này.
-
-Q6 – RF‑DETR‑Seg vs SAM
-
-EXP‑003 đã cho một thông điệp rất nguy hiểm:
-
-Plain Text
-Long Scratch
-Spaced Strand
- 
-
-Ngay cả:
-
-Plain Text
-Oracle Box
-
-SAM3 vẫn:
-
-Plain Text
-IoU ~0.28
-0.40
-
-Tức là:
-
-vấn đề không nằm ở detector.
-
-Mà nằm ở segmentation.
-
-Đây chính là bài học Auto_Label:
-
-Plain Text
-Mask2Former
-
-cũng thất bại trên:
-
-Plain Text
-long defects
-
-Cho nên:
-
-Tôi sẽ không kỳ vọng:
-
-Plain Text
-RF-DETR-Seg
-
-tự nhiên giải được.
-
-Đây là lý do CONS‑022 rất quan trọng.
-
-Điều tôi nghĩ đang sai nhất
-
-Nếu bắt tôi chọn một chỗ.
-
-Tôi chọn:
-
-Giả định:
-Plain Text
-Mask tốt
-=
-Stage 2 tốt
-
-Auto_Label đã cho thấy:
-
-Plain Text
-Mask2Former
+Good images
 ↓
-Long defect
+Anomaly Detection
 ↓
-Không cải thiện
+Heatmap / suspicious regions
+↓
+Qwen/GPT đặt tên
+↓
+Human review
+
+không nên bắt đầu từ Qwen.
+
+Lý do
+
+E2 cho thấy:
+
+Plain Text
+Qwen point
+P=0.66
+R=0.38
+F1=0.49
+
+Nghĩa là:
+
+Plain Text
+62% lỗi bị bỏ sót.
+
+Cho Stage 0 discovery thì hơi nguy hiểm.
+
+Trong khi dataset mới có:
+
+Plain Text
+991 good
+1250 anomaly
+
+Đây là điều kiện rất hợp cho:
+
+Plain Text
+PatchCore
+PaDiM
+EfficientAD
+
+học Normal Condition trước.
+
+Chỗ có thể đang sai
+
+Nhóm đang giả định:
+
+Plain Text
+Qwen tìm anomaly
+↓
+Review
+↓
+Taxonomy
+
+Nhưng anomaly detection đôi khi sẽ tìm được các lỗi hiếm mà Qwen bỏ sót.
+
+Độ tin cậy
+
+Cao
+
+Q2 – Tự đặt tên lớp
+Quan điểm
+
+Không gom theo tên trước.
+
+Nên:
+
+Plain Text
+Image Embedding
+↓
+Cluster
+↓
+Human đặt tên
+Lý do
+
+Qwen có thể trả:
+
+Plain Text
+deposit
  
-
-EXP‑003 cũng bắt đầu cho thấy điều tương tự.
-
-Tức là.
-
-Có khả năng:
-
-Plain Text
-Box
-
-đã là biểu diễn tốt hơn
-
-Plain Text
-Mask
-
-đối với:
-
-Plain Text
-Spaced Strand
-Long Scratch
+dirty spot
  
+surface residue
+ 
+contamination
 
-và:
+thực chất cùng một lỗi.
 
-Plain Text
-Stage 2
-
-nên tối ưu:
-
-Plain Text
-Detection quality
-
-trước
+Nếu gom theo text:
 
 Plain Text
-Segmentation quality
-Điều tích cực nhất
+Tên khác
+→ cụm khác
 
-EXP‑004 làm tôi thay đổi suy nghĩ.
+rất dễ sai.
 
-Tôi không còn xem:
+Đề xuất
+Plain Text
+DINOv2 Embedding
+↓
+Cluster
+ 
+sau đó
+ 
+Qwen mô tả
+Có thể đang sai
+
+Stage 0 hiện tại:
+
+Plain Text
+Qwen
+↓
+Tên
+↓
+Nhóm
+
+có nguy cơ tạo taxonomy sai ngay từ đầu.
+
+Độ tin cậy
+
+Cao
+
+Q3 – Point để tìm, Box để vẽ
+Quan điểm
+
+Đồng ý.
+
+Đây là phát hiện giá trị nhất của báo cáo.
+
+Lý do
+
+Hydro:
+
+Plain Text
+Point Recall ≈ 69%
+ 
+Box Recall ≈ 36%
+
+Qwen biết:
+
+Plain Text
+Lỗi nằm đâu
+
+nhiều hơn:
+
+Plain Text
+Lỗi lớn bao nhiêu
+``
+Đề xuất
+
+Không nên:
 
 Plain Text
 Point
-
-là thất bại.
-
-Mà là:
-
-Plain Text
-Location Signal
-
-và tôi nghĩ:
-
-Plain Text
-Qwen Point
 ↓
-RF-DETR-Seg
+SAM score cao nhất
+ 
+
+Mà:
+
+Plain Text
+Point
+↓
+3 masks
+↓
+Chọn mask nhỏ nhất chứa point
 
 hoặc
 
 Plain Text
-Qwen Point
-↓
-Geometry Reconstruction
+chứa point + diện tích hợp lý
+``
+Có thể đang sai
 
-có thể là nhánh đáng thử hơn:
+Luật:
 
 Plain Text
-Qwen Box
+Highest SAM Score
+
+đang sinh:
+
+Plain Text
+Mask cả sợi cáp.
+
+Báo cáo đã thấy hiện tượng này.
+
+Độ tin cậy
+
+Cao
+
+Q4 – Mask là nguồn duy nhất?
+Quan điểm
+
+Không.
+
+Đây là rủi ro lớn.
+
+Đề xuất
+
+Lưu độc lập:
+
+Plain Text
+Point
+Box
+Mask
+OBB
+`
+
+Không nên:
+
+Plain Text
+Mask
 ↓
+sinh tất cả
+Lý do
+
+Hydro chứng minh:
+
+Plain Text
+Long Scratch
+Bent Strand
+Spaced Strand
+ 
+
+Mask rất yếu.
+
+Fallback
+
+Nếu:
+
+Plain Text
+Mask quality bad
+ 
+
+thì:
+
+Plain Text
+Dùng Box + Point gốc
+Độ tin cậy
+
+Cao
+
+Q5 – Lỗi dài, mảnh, dạng sợi
+Quan điểm
+
+Đừng ép segmentation.
+
+Đề xuất
+
+Ưu tiên:
+
+Plain Text
+Point
++
+OBB
++
+Box
+
+trước.
+
+Lý do
+
+Ngay cả:
+
+Plain Text
 SAM3
+Mask2Former
 
-đối với nhóm lỗi dài/mảnh.
+đều rất yếu trên:
 
-Nếu phải tóm gọn FID‑007 bằng một câu:
+Plain Text
+Long Scratch
+Bent Strand
+Nên thử
+Plain Text
+clDice
+ 
+Boundary IoU
+ 
+Polyline
+Có thể đang sai
 
-Thiết kế Stage 2 hiện tại đúng hướng, nhưng nguy cơ lớn nhất là đang giả định segmentation sẽ cứu được các lỗi dài/mảnh, trong khi cả Auto_Label và EXP‑003 đều cho tín hiệu ngược lại. Detection và localization có thể quan trọng hơn mask đối với nhóm lỗi này.
+Đang giả định:
+
+Plain Text
+Mọi lớp đều cần mask.
+
+Tôi không nghĩ vậy.
+
+Độ tin cậy
+
+Cao
+
+Q6 – Train trên nháp chưa sửa
+Quan điểm
+
+Không nên là đường chính.
+
+Lý do
+
+E2:
+
+Plain Text
+Precision 0.4–0.66
+ 
+Recall 0.3–0.4
+
+Pseudo-label mức này khá rủi ro.
+
+Đề xuất
+Plain Text
+Human correction first
+ 
+
+rồi train.
+
+Pseudo-label chỉ nên:
+
+Plain Text
+lọc confidence cao
+Độ tin cậy
+
+Vừa - Cao
+
+Q7 – Chia Gold
+Quan điểm
+
+Theo lỗi độc lập.
+
+Không theo ảnh.
+
+Đề xuất
+Plain Text
+~100 defects
+
+↓
+
+Plain Text
+Train: 60
+ 
+Validation/Gold: 20
+ 
+Test: 20
+
+chia theo:
+
+Plain Text
+inspection run
+
+hoặc:
+
+Plain Text
+defect cluster
+Có thể đang sai
+
+Nếu chia random frame:
+
+Plain Text
+train frame A
+ 
+test frame A+1
+
+sẽ bị leakage.
+
+Độ tin cậy
+
+Cao
+
+Q8 – Good Enough
+Quan điểm
+
+Không dùng F1 duy nhất.
+
+Đề xuất
+Cold Start
+Plain Text
+Precision
+Recall
+F1
+Point
+Plain Text
+Point ∈ Gold Mask
+
+tốt hơn:
+
+Plain Text
+Point ∈ Gold Box
+
+nếu có mask.
+
+Product KPI
+
+Quan trọng nhất:
+
+Plain Text
+Annotation Time Saved
+Mốc tạm
+Plain Text
+Precision ≥ 0.5
+
+là hợp lý để bắt đầu pilot.
+
+Nhưng phải đo thật.
+
+Độ tin cậy
+
+Vừa
+
+Q9 – Thứ tự thử nghiệm
+
+Tôi sẽ đổi thành:
+
+Plain Text
+P0 Dataset Audit
+↓
+P1 Anomaly Detection Baseline
+↓
+P2 Stage 0 Discovery
+↓
+P3 Gold Set
+↓
+P4 Point Workflow
+↓
+P5 CVAT Pilot
+↓
+P6 RF-DETR
+Điều nên thêm
+
+Thử ngay:
+
+Plain Text
+PatchCore / EfficientAD
+
+trên dataset LineVue.
+
+Đây là thí nghiệm nhiều thông tin nhất với ít công nhất.
+
+Q10 – Chỗ dễ sai nhất
+Sai số 1
+
+Qwen có thể không phải công cụ Stage 0 tốt nhất.
+
+Anomaly Detection có thể tốt hơn.
+
+Sai số 2
+
+Hydro không đại diện cho mọi project.
+
+Hydro:
+
+Plain Text
+7 lớp rõ ràng
+
+Dataset thật:
+
+Plain Text
+Good / Anomaly
+Sai số 3
+
+Mask được xem quá quan trọng.
+
+Hydro đang cho thấy:
+
+Plain Text
+Point + Box + OBB
+
+có thể thực dụng hơn.
+
+Sai số 4
+
+100 lỗi độc lập không nhiều.
+
+Đặc biệt nếu:
+
+Plain Text
+4-5 lớp
+
+thì mỗi lớp chỉ còn vài chục ví dụ.
+
+Kết luận lớn nhất
+
+Nếu chỉ được chọn 1 việc làm tiếp theo, tôi sẽ làm:
+
+Plain Text
+PatchCore/EfficientAD
+vs
+Qwen E2
+
+trên dataset LineVue mới.
+
+Vì đây là thí nghiệm trả lời trực tiếp:
+
+"Khi khách chỉ có Good/Anomaly và chưa có taxonomy, công cụ tìm lỗi đầu tiên của LineVue nên là gì?"
+
+Đó là câu hỏi có giá trị kiến trúc cao nhất hiện nay.

@@ -1,0 +1,50 @@
+# project.yaml — du an LineVue (LVL-FID-011 v1.0 S0-A + LVL-FID-009 v1.0 §3.1). Andy #528 duyet FID-011.
+# Du lieu khach: data/raw/LineVue data (ngoai git — QD 36 / #533: duoc dung tat ca, de o data/, chua len git).
+# Chi co nhan cap anh anomaly / good, chua co lop (Stage 0 — SRS §5b D-06).
+schema_version: 1
+project_id: linevue
+created_by: Claude (FID-011 S0-A, #534)
+data_dir: data/clean/LineVue_v1           # v4 (FID-011 v2.2 P0'): bo sach — scripts/linevue_clean.py, clean_map.csv; raw giu nguyen
+raw_dir: data/raw/LineVue data
+independence_unit: group_id            # UNG VIEN: luot kiem tra + cum khung lien nhau (khoang cach > 30 khung -> cum moi); CHUA xac nhan (D-04, cau hoi James)
+classes: []                            # chua co lop — Stage 0 de xuat, nguoi quyet (FID-011 S0-C)
+good_pool: train                       # FID-011 v1.3 (Andy #552): nhom chi gom anh good -> train; bi thay boi good_hold_frac khi co
+no_run_frame_pool: train               # FID-011 v2.2: anh ten tep khong luot / khung (old_defect_folder) -> chi train
+good_hold_frac: 0.15                   # FID-011 v2.0 §8 diem 1 — Andy xac nhan #566 (doi y #552; FID-003 v2.2): ~15 % don vi good vao be hold
+                                       # (val + test chi so: do bao nham), con lai train; luot de thi giu nguyen good cua luot do
+model_licences:                        # FID-011 buoc 0-ii (CONS-024 #16) — kiem 2026-10-17; Andy CHAP NHAN #571 cho THU NGHIEM NOI BO (khong ket luan phap ly, chua cho ban giao khach)
+  anomalib:
+    accepted_by: Andy Phan   # 2026-10-17 #571 "ok aprove" — thu nghiem noi bo; allowed_for_client: false
+    version: 2.7.0                     # PyPI (V1 doc pypi.org/pypi/anomalib/json 2026-10-17); chua cai
+    code_license: Apache-2.0           # V1: LICENSE goc github.com/open-edge-platform/anomalib (Copyright 2020-2021 Intel) + classifier PyPI
+    deps_core: [docstring-parser, einops, freia, imagecodecs, jsonargparse, kornia, lightning, lightning-utilities, matplotlib,
+                omegaconf, opencv-python-headless, pandas, pillow, platformdirs, rich-argparse, rich, scikit-image, scikit-learn,
+                tifffile, timm, torchmetrics]   # licence tung dependency CHUA kiem
+  efficientad_teacher:
+    accepted_by: Andy Phan   # 2026-10-17 #571 "ok aprove" — thu nghiem noi bo; allowed_for_client: false
+    weights_url: https://github.com/open-edge-platform/anomalib/releases/download/efficientad_pretrained_weights/efficientad_pretrained_weights.zip
+    weights_sha256: c09aeaa2b33f244b3261a5efdaeae8f8284a949470a4c5a526c61275fe62684a   # theo ma nguon anomalib (V1), chua tai
+    weights_license: "KHONG GHI (code file chi SPDX Apache-2.0 cho ma nguon; release khong co tep licence trong so — chua kiem trang release)"
+    training_data: "teacher chung cat tu backbone ImageNet; luc train EfficientAD tai them imagenette2 (fast.ai, tap con ImageNet) — dieu khoan ImageNet: nghien cuu phi thuong mai (V2)"
+  patchcore_padim_backbone:
+    accepted_by: Andy Phan   # 2026-10-17 #571 "ok aprove" — thu nghiem noi bo; allowed_for_client: false
+    model_id: timm/wide_resnet50_2.tv_in1k   # backbone mac dinh PatchCore anomalib (V2 — chua doc ma nguon patchcore), PaDiM mac dinh resnet18 (V2)
+    weights_license: bsd-3-clause      # V1 model card HF timm; goc torchvision
+    training_data: ImageNet-1k         # dieu khoan ImageNet chua ro cho thuong mai (V2)
+split:                                 # FID-009 v1.0 — tao 1 lan, co dinh TRUOC khi xem ket qua model
+  split_version: 4                     # v1 (don vi = group_id, salt ...-v1-20261017) giu lam ho so: 73 cap dev-train dHash 0 bit cung luot
+                                       # v2 (FID-011 v1.1, Andy #537): don vi = physical_unit_id tam (gop nhom co anh dHash trung 0 bit); giu lam ho so
+                                       # v3 (FID-011 v1.2, Andy #546): MOI anh vao phep chia (bo group_unknown); dev trong TRAIN (CA-018)
+  mode: customer                       # buoc A: mien giu lai -> TEST; con lai hash -> train / hold. hold = BE GOLD (FID-009 dong 16 / 81), KHONG lam dev;
+                                       # dev = ~20 % don vi TRONG train (lvl.manifest.train_roles, FID-009 dong 36)
+  unit_field: physical_unit_id
+  domain_fields: [run]
+  domain_field: run                    # 13 luot kiem tra >= 4 mien -> giu 1 luot lam TEST (quy tac mac dinh: luot nhieu don vi thu hai)
+  holdout_domain: inspection_14        # FID-011 v2.0: DE THI = tron luot inspection_14 (8 nhom loi, 0 cap gan trung voi luot khac);
+                                       # chon TRUOC khi co ket qua model (luat mac dinh se chon inspection_05: 6 don vi, co cap gan trung)
+  salt: linevue-split-v4-20261017
+  pool_ratio: {train: 0.70, hold: 0.30}
+  val_test_ratio: {val: 0.5, test: 0.5}
+  buffer_frames: 30                    # bang nguong cum khung — anh 2 tap khac nhau cach <= 30 khung trong cung luot bi loai
+  similarity: {model: dinov2, threshold: null, calibrated: false}   # chua hieu chinh -> tat (S9); dHash gan trung chi bao cao
+  stratify_seed: 0

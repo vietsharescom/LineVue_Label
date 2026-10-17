@@ -1,6 +1,6 @@
 """LVL-RPT-012 — xuat README.md thanh Word (noi dung y nguyen README, khong go lai so).
   python docs/records/reports/LVL-RPT-012_20261017_LINEVUE_DATASET_PIPELINE_DE_XUAT/make_report.py  -> LVL-RPT-012_..._v<VERSION>.docx
-Ho tro: tieu de #, ##, ###; bang | … |; danh sach - / 1.; trich dan >; **dam**; `ma`; [chu](link) -> chu.
+Ho tro: tieu de #, ##, ###; bang | … |; danh sach - / 1.; trich dan >; **dam**; `ma`; [chu](link) -> chu; ![chu thich](anh) -> chen anh.
 Dung chung cho tai lieu md khac: python make_report.py <tep.md> <tep.docx> "<dong dau trang>" (vd LVL-CONS-024)."""
 import re
 import sys
@@ -89,7 +89,16 @@ def main():
                 block.append(lines[i]); i += 1
             table(doc, block)
             continue
-        if ln.startswith("# "):
+        img = re.match(r"^!\[([^\]]*)\]\(([^)]+)\)\s*$", ln.strip())
+        if img:                                                  # ![chu thich](duong/dan) -> anh, tuong doi theo tep md
+            p_img = (SRC.parent / img.group(2)).resolve()
+            if p_img.exists():
+                doc.add_picture(str(p_img), width=Cm(24))
+                if img.group(1):
+                    cap = doc.add_paragraph(); runs(cap, img.group(1), size=8.5)
+            else:
+                runs(doc.add_paragraph(), f"[thiếu ảnh: {img.group(2)}]")
+        elif ln.startswith("# "):
             doc.add_heading(clean(ln[2:]), 0)
         elif ln.startswith("## "):
             doc.add_heading(clean(ln[3:]), 1)

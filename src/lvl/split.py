@@ -296,6 +296,8 @@ class Splitter:
                 self.warnings.append(f"{iid}: khong co don vi doc lap -> lui ve {units[0]} (quyet dinh 19)")
             meta = {"sha": img.get("image_sha256", ""), "units": units, "domain": self._domain(img),
                     "video": str(img.get("video_or_pass") or ""), "seq": img.get("seq_index")}
+            if img.get("force_pool"):
+                meta["force_pool"] = str(img["force_pool"])
             sha = meta["sha"]
             if sha and sha in self.s.sha_owner:
                 self._emit("excluded", image_id=iid, reason="duplicate", ref_image_id=self.s.sha_owner[sha], batch_id=batch_id, meta=meta)
@@ -322,6 +324,15 @@ class Splitter:
 
         unit_target = {}
         holdout_units = {u for _, m in prepared if m["domain"] and (m["domain"] == hold_dom or m["domain"] in late_holdout) for u in m["units"]}
+        # luat theo nhan (FID-003 v2.1, Andy #552: gold chi gom khung co loi): nhom MA MOI anh deu mang force_pool -> be do;
+        # nhom tron (vd loi vat ly tam gop anh good + anh loi) -> hash nhu thuong
+        forced, unforced = {}, set()
+        for _, m in prepared:
+            for u in m["units"]:
+                if m.get("force_pool"):
+                    forced.setdefault(u, set()).add(m["force_pool"])
+                else:
+                    unforced.add(u)
         for members in comp.values():
             old = {self.s.unit_split[u] for u in members if u in self.s.unit_split}
             new = [u for u in members if u not in self.s.unit_split]
@@ -331,6 +342,8 @@ class Splitter:
                 tgt, by = "test", "domain_holdout"
             elif len(old) == 1:
                 tgt, by = next(iter(old)), "group_join"            # don vi moi noi vao nhom da gan -> nhan be cua nhom
+            elif members <= set(forced) and not (members & unforced) and len(set().union(*(forced[u] for u in members))) == 1:
+                tgt, by = next(iter(forced[next(iter(members))])), "label_rule"
             elif self.cfg.mode == "dataset":
                 tgt, by = "hold", "dataset"                         # da co nhan: chua chia, cho buoc B tren toan bo (FID-009 §3.5)
             else:

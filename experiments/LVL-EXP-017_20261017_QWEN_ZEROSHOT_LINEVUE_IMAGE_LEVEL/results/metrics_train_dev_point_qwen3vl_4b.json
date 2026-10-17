@@ -1,0 +1,203 @@
+{
+ "exp": "LVL-EXP-017",
+ "set": "train_dev",
+ "model": "qwen3vl_4b",
+ "form": "point",
+ "scale": "rel1000",
+ "image_level": {
+  "n": 296,
+  "tp": 86,
+  "fp": 39,
+  "fn": 71,
+  "tn": 100,
+  "precision": 0.688,
+  "recall": 0.5478,
+  "f1": 0.6099,
+  "false_alarm_rate_good": 0.2806
+ },
+ "group_level": {
+  "n": 127,
+  "tp": 18,
+  "fp": 39,
+  "fn": 2,
+  "tn": 68,
+  "precision": 0.3158,
+  "recall": 0.9,
+  "f1": 0.4675,
+  "false_alarm_rate_good": 0.3645
+ },
+ "ci95_group_bootstrap": {
+  "f1": [
+   0.4918,
+   0.702
+  ],
+  "recall": [
+   0.4359,
+   0.6867
+  ],
+  "false_alarm_rate_good": [
+   0.2071,
+   0.3615
+  ]
+ },
+ "unreadable": 0,
+ "sec_median": 1.072,
+ "vram_peak_mb_max": 3573,
+ "by_run": {
+  "inspection_04": {
+   "n": 27,
+   "tp": 10,
+   "fp": 4,
+   "fn": 3,
+   "tn": 10,
+   "precision": 0.7143,
+   "recall": 0.7692,
+   "f1": 0.7407,
+   "false_alarm_rate_good": 0.2857
+  },
+  "inspection_05": {
+   "n": 35,
+   "tp": 9,
+   "fp": 6,
+   "fn": 8,
+   "tn": 12,
+   "precision": 0.6,
+   "recall": 0.5294,
+   "f1": 0.5625,
+   "false_alarm_rate_good": 0.3333
+  },
+  "inspection_09": {
+   "n": 6,
+   "tp": 0,
+   "fp": 3,
+   "fn": 0,
+   "tn": 3,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "false_alarm_rate_good": 0.5
+  },
+  "inspection_15": {
+   "n": 18,
+   "tp": 0,
+   "fp": 5,
+   "fn": 0,
+   "tn": 13,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "false_alarm_rate_good": 0.2778
+  },
+  "inspection_19": {
+   "n": 65,
+   "tp": 23,
+   "fp": 0,
+   "fn": 24,
+   "tn": 18,
+   "precision": 1.0,
+   "recall": 0.4894,
+   "f1": 0.6571,
+   "false_alarm_rate_good": 0.0
+  },
+  "inspection_20": {
+   "n": 17,
+   "tp": 12,
+   "fp": 0,
+   "fn": 5,
+   "tn": 0,
+   "precision": 1.0,
+   "recall": 0.7059,
+   "f1": 0.8276,
+   "false_alarm_rate_good": null
+  },
+  "inspection_29": {
+   "n": 43,
+   "tp": 8,
+   "fp": 6,
+   "fn": 16,
+   "tn": 13,
+   "precision": 0.5714,
+   "recall": 0.3333,
+   "f1": 0.4211,
+   "false_alarm_rate_good": 0.3158
+  },
+  "inspection_40": {
+   "n": 6,
+   "tp": 1,
+   "fp": 0,
+   "fn": 0,
+   "tn": 5,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "false_alarm_rate_good": 0.0
+  },
+  "inspection_47": {
+   "n": 31,
+   "tp": 18,
+   "fp": 0,
+   "fn": 13,
+   "tn": 0,
+   "precision": 1.0,
+   "recall": 0.5806,
+   "f1": 0.7347,
+   "false_alarm_rate_good": null
+  },
+  "old_defect_folder": {
+   "n": 7,
+   "tp": 5,
+   "fp": 0,
+   "fn": 2,
+   "tn": 0,
+   "precision": 1.0,
+   "recall": 0.7143,
+   "f1": 0.8333,
+   "false_alarm_rate_good": null
+  },
+  "old_video_1_20240617": {
+   "n": 14,
+   "tp": 0,
+   "fp": 12,
+   "fn": 0,
+   "tn": 2,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "false_alarm_rate_good": 0.8571
+  },
+  "old_video_2_20240617": {
+   "n": 16,
+   "tp": 0,
+   "fp": 1,
+   "fn": 0,
+   "tn": 15,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "false_alarm_rate_good": 0.0625
+  },
+  "old_video_3_20240617": {
+   "n": 5,
+   "tp": 0,
+   "fp": 1,
+   "fn": 0,
+   "tn": 4,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "false_alarm_rate_good": 0.2
+  },
+  "old_video_4_20240617": {
+   "n": 6,
+   "tp": 0,
+   "fp": 1,
+   "fn": 0,
+   "tn": 5,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "false_alarm_rate_good": 0.1667
+  }
+ },
+ "note": "cham theo nhan khach (anomaly / good), chua dien giai nghiep vu (FID-011 §3)"
+}

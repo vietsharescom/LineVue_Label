@@ -1,5 +1,7 @@
-# AIMS_MANUAL.md — Sổ tay quản lý dự án LineVue_Label (LVL) | ISO/IEC 42001 + ISO 9001 Cl.7.5 + ISO/IEC/IEEE 29148 | v2.2 DRAFT
+# AIMS_MANUAL.md — Sổ tay quản lý dự án LineVue_Label (LVL) | ISO/IEC 42001 + ISO 9001 Cl.7.5 + ISO/IEC/IEEE 29148 | v2.3 DRAFT
 # Version History:
+# v2.3  2026-10-17  DRAFT — §8 L3 / §12 C2 / §13 dữ liệu: **ngoại lệ dataset LineVue** (QĐ 36, Andy #523 / #524: "được toàn quyền dùng data này. kể cả đưa ra ngoài. đây đang thử nghiệm" · "được phép lên gpt git hub..."):
+#                    LineVue được gửi dịch vụ AI ngoài và được đưa lên GitHub; đưa ảnh vào git vẫn hỏi Andy trước (~1 GB, L4). Dữ liệu khách khác giữ luật cũ.
 # v2.2  2026-10-16  DRAFT — §4 / §13.1 nơi lưu báo cáo (Andy #442 / #443: "báo cáo hằng ngày hay báo cáo dự án lưu trong report; exp là kế hoạch và báo cáo trên từng thí nghiệm" · "daily thì cứ vậy, tôi đang nói exp và meeting"):
 #                    EXP = kế hoạch + báo cáo của TỪNG thí nghiệm, Word bắt buộc khi DONE (Andy #437 "tất cả thử nghiệm đều phải báo cáo đúng quy định"); báo cáo họp / dự án → reports; luật E7–E9; check_docs kiểm (CA-015).
 # v2.1  2026-10-11  DRAFT — §11c HAI MÁY (desktop chính / laptop) đồng bộ qua GitHub (M1–M6); `start` thêm `git fetch` + báo lệch origin; `end` thêm cập nhật Jira + hỏi push; §5 commit mang mã issue Jira `LVL-NN`; §14 J3 bỏ tầng dự án cũ, J8 GitHub for Jira, trạng thái thật; `.gitattributes` (LF) — kiểm laptop 2026-10-11 (#44) → Andy: "đồng ý" → "Làm S1–S6".
@@ -135,6 +137,14 @@ Andy 2026-10-10: *"folder hay file nào giữ lại đều có ý nghĩa và có
 | `scripts/session_digest.py` · `scripts/hook_guard.py` · `tests/test_hooks.py` | nhắc (thẻ §8.1, trạng thái) + chặn (ghi ngoài dự án, commit đỏ) + test | §8.4 | Claude · khi §8 / §11 đổi |
 | `scripts/cvat_roundtrip.py` | FID-006 bước 1 / T4: kiểm CVAT nhập / xuất lại trên ảnh tổng hợp (org `linevue`), kết quả `projects/_cvat_test/` ngoài git | FID-006 §5 | Claude · khi định dạng CVAT đổi |
 | `scripts/fetch_rfdetr_weights.py` | FID-007 bước 0 (cổng 2, Andy #352): tải checkpoint RF-DETR NANO (box + Seg) theo URL / md5 của `rfdetr` đã cài, ghi sha256 + LICENSE + `fetch_record.json` vào `projects/<id>/models/pretrain/` ngoài git | FID-007 §3.2 · LVL-EXP-007 | Claude · khi đổi checkpoint / bản `rfdetr` |
+| `scripts/linevue_contact_sheets.py` | ảnh ghép 2 nhóm phụ LineVue (`old_defect_folder` 39, `old_video` 200) cho người xem → `figs/` của LVL-RPT-012 (Andy #531 / #532) | FID-011 S0-A · RPT-012 §2.2 | Claude · khi đổi nhóm ảnh |
+| `scripts/linevue_manifest.py` · `src/lvl/manifest.py` · `configs/projects/linevue.project.yaml` · `tests/test_lvl_manifest.py` | S0-A LineVue: manifest (sha256, dHash, lượt, khung) + nhóm ứng viên + phép chia v1 bằng `Splitter` FID-009 → `projects/linevue/` (ngoài git); không chạy lại khi `split/v1/events.jsonl` đã có | FID-011 S0-A · LVL-DS-002 | Claude · khi đổi luật nhóm / split_version |
+| `scripts/linevue_s0a_check.py` | kiểm thêm S0-A: bộ ảnh trùng tuyệt đối + cặp dHash gần trùng theo cặp tập | FID-011 S0-A · LVL-DS-002 | Claude |
+| `scripts/linevue_frame_quality.py` | khung chồng lấp (khoảng cách khung + dHash giữa khung kề) + khung trống / tối / mờ trên bộ sạch LineVue → `projects/linevue/frame_quality.csv` + 2 ảnh ghép figs RPT-014 (Andy #602) | LVL-RPT-014 §1.4 | Claude |
+| `scripts/linevue_clean.py` | P0' làm sạch LineVue → `data/clean/LineVue_v1/` (ngoài git): bỏ ảnh trùng (giữ 1), PNG → JPEG RGB giữ cỡ, còn lại hardlink; `clean_map.csv`; không sửa `data/raw/` | FID-011 v2.2 · LVL-DS-002 · LVL-RPT-014 | Claude · không sinh lại v1 |
+| `scripts/linevue_inventory.py` | kiểm kê từng ảnh LineVue (định dạng thật, mode, cỡ, đọc hỏng, trùng, nguồn, lượt, khung, nhãn, vai trò split v3) → `projects/linevue/inventory.csv` + bảng vấn đề (Andy #573) | FID-011 · LVL-DS-002 | Claude |
+| `scripts/linevue_image_meta.py` | in metadata bên trong tệp ảnh LineVue (định dạng thật, mode, EXIF, info) — kiểm ảnh có ghi lượt / khung không (Andy #545) | FID-011 S0-A · LVL-DS-002 | Claude |
+| `scripts/linevue_good_suspects.py` · `scripts/linevue_pair_zoom.py` | ảnh `good` nghi có lỗi (khung sát ảnh lỗi cùng lượt / dHash gần ảnh lỗi) → ảnh ghép cặp + phóng to dải cáp, cho người xem → `figs/` RPT-012 (Andy #538) | FID-011 §6 · LVL-DS-002 | Claude |
 | `scripts/ct018_dv2_hydro_sim.py` | CT-018 (#298, Andy #385): hydro_sim sang `definition_version` 2 (`type` [box, point]) — gold v2 từ cùng nhãn (kiểm hash = v1) + sổ dv 2 kế thừa E6 #336 qua `e6_record_hydro_sim.run`; `--dry-run` trên bản sao | FID-002 §3.2 · FID-007 v1.3 §3.7b bước 4 | Claude · chạy một lần |
 | `scripts/e6_record_hydro_sim.py` | E6 hydro_sim: ghi quyết định "Good enough?" của Andy (DRAFTED → SCORED → `decide.record`) từ kết quả EXP-002 / 003 / 004, có `--dry-run` trên bản sao; ghi vào `projects/hydro_sim/` ngoài git | FID-005 §3.7 · Andy #336 | Claude · khi Andy quyết lại E6 |
 | `.claude/settings.json` | cấu hình hook §8.4 + quyền | §8.4 | Claude · Andy duyệt khi đổi |
@@ -164,7 +174,7 @@ Truy ngược: commit → CHANGELOG → FID / EXP → SRS → ô slide / tệp t
 LVL — 5 LỚP KIỂM SOÁT AI (docs/iso/AIMS_MANUAL.md §8)
 L1 OUTPUT: chỉ nói số / nội dung tệp / "đã làm" khi đã đọc hoặc chạy TRONG PHIÊN NÀY; ghi nguồn + mức V0 đã kiểm · V1 nguồn chính · V2 thứ cấp · V3 giả thuyết; không bịa đường dẫn, lệnh, URL, số, ngưỡng; không chắc → nói "chưa kiểm".
 L2 VALIDATION: trước khi làm — việc có trong SRS (truy về `docs/records/source/`) và FID đã APPROVED chưa? sau khi làm — kiểm lại bằng cách độc lập (chạy lại / đọc lại). Fail → dừng, báo Andy.
-L3 GOVERNANCE: chỉ làm trong D:\LineVue_Label; dự án khác chỉ ĐỌC; yêu cầu / thiết kế chỉ dựa vào `docs/records/source/`; không secrets; dữ liệu khách ngoài git, không gộp; GPT chỉ dữ liệu công khai; tóm tắt ngữ cảnh = CHƯA KIỂM → đọc tệp thật.
+L3 GOVERNANCE: chỉ làm trong D:\LineVue_Label; dự án khác chỉ ĐỌC; yêu cầu / thiết kế chỉ dựa vào `docs/records/source/`; không secrets; dữ liệu khách ngoài git, không gộp; GPT chỉ dữ liệu công khai (**ngoại lệ LineVue — QĐ 36:** được gửi AI ngoài + lên GitHub; đưa ảnh vào git vẫn hỏi Andy); tóm tắt ngữ cảnh = CHƯA KIỂM → đọc tệp thật.
 L4 HUMAN GATE: HỎI ANDY TRƯỚC commit · push · xoá / di chuyển tệp · gửi ngoài · tải > 1 GB · tiêu tiền · licence · đổi quyết định; câu ngắn hai nghĩa → hỏi lại.
 L5 AUDIT: ghi NGAY vào PROJECT_STATUS (WORKING_ON trước mỗi việc, việc mở, quyết định, sai sót CA); cuối phiên `end` (LVL-SES).
 HÀNG ĐỢI (§11b): mọi việc Andy giao → ghi ngay 1 dòng; chỉ 1 việc ĐANG LÀM; việc mới chen vào → CHỜ; cuối mỗi câu trả lời 1 dòng "Hàng đợi: …"; cuối phiên việc chưa xong → PA / CT.
@@ -290,7 +300,7 @@ tên không thống nhất, kết luận rải rác, AI tư vấn từng trích 
 | Luật | Nội dung |
 |---|---|
 | C1 Khi nào hỏi | Chỉ cho quyết định tốn kém / khó đảo ngược, hoặc thiết kế còn mơ hồ. Điều **đo được / đọc được** → Claude tự kiểm (chạy, đọc nguồn gốc), không hỏi AI |
-| C2 Câu hỏi | Claude soạn: bối cảnh + bằng chứng (mã CLM / EXP / SRS), câu hỏi đánh số Q1…, khuôn trả lời (quan điểm · lý do · nguồn có link · độ tin cậy) + câu bắt buộc "chỉ ra chỗ chúng tôi có thể sai". **Không** đưa dữ liệu khách không công khai ra ngoài (L3) |
+| C2 Câu hỏi | Claude soạn: bối cảnh + bằng chứng (mã CLM / EXP / SRS), câu hỏi đánh số Q1…, khuôn trả lời (quan điểm · lý do · nguồn có link · độ tin cậy) + câu bắt buộc "chỉ ra chỗ chúng tôi có thể sai". **Không** đưa dữ liệu khách không công khai ra ngoài (L3; ngoại lệ LineVue — QĐ 36) |
 | C3 Nguyên văn | Andy dán trả lời vào chat + "lưu CONS-NNN <nguồn>" → Claude lưu nguyên văn vào thư mục `LVL-CONS-NNN/`, ghi tên nguồn đúng (O05) |
 | C4 Kiểm chứng | Mỗi ý một dòng bảng đối chiếu; **cột kiểm chứng bắt buộc** (V0 đo lại / V1 đọc nguồn gốc / SAI / V3 chưa kiểm). **Hai AI cùng ý ≠ đúng.** Ý V3 không được đưa vào SRS / FID |
 | C5 Đóng vòng | Ý nhận → vào SRS / FID / DEC **kèm mã CONS**; ý không nhận → mục 4 "vì sao"; việc mới → PA / CT. Status: DRAFT (đã soạn câu hỏi) → DONE (đã đối chiếu xong) |
@@ -328,7 +338,7 @@ Báo cáo tổng hợp (LVL-RPT) cùng kiểu: thư mục `docs/records/reports/
 
 ### 13.2 Dataset
 Dữ liệu (ảnh, nhãn) ở `data/raw/<tên_nguồn>/` — **không bao giờ vào git**. Mỗi bộ có **thẻ** `docs/records/datasets/LVL-DS-NNN_…md` (nguồn, licence, số ảnh / nhãn,
-sha256 tệp nhãn, đường dẫn, dùng cho FID / EXP nào). Dữ liệu khách không gộp giữa dự án; không công khai → không ra dịch vụ ngoài.
+sha256 tệp nhãn, đường dẫn, dùng cho FID / EXP nào). Dữ liệu khách không gộp giữa dự án; không công khai → không ra dịch vụ ngoài. **Ngoại lệ LineVue (QĐ 36, 2026-10-17):** được gửi dịch vụ AI ngoài và được đưa lên GitHub; việc đưa ảnh vào git (sửa `.gitignore` `data/`, ~1 GB) vẫn hỏi Andy trước.
 
 ### 13.3 Tài liệu tham khảo + cửa vào duy nhất
 - **Cửa vào:** Andy thả **mọi thứ** (ảnh, dataset, PDF, trang web, ảnh chụp màn hình, trả lời AI) vào `_inbox/` (ngoài git) — hoặc dán vào chat + `lưu tham khảo: <chủ đề>`.

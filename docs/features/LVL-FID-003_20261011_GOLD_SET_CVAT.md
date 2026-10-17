@@ -1,5 +1,5 @@
 # LVL-FID-003 — Gold set + CVAT: người gán gold, kiểm, đóng băng, xác nhận GOLD_READY (slide 1 ô 2)
-ID: LVL-FID-003 | Version: v2.0 | Status: APPROVED | Date: 2026-10-11
+ID: LVL-FID-003 | Version: v2.2 | Status: APPROVED | Date: 2026-10-11
 Truy vết: SRS-CS-002, SRS-CS-003, SRS-CS-004 (SL1-2 *"Build gold set — People label a small set; it is never trained on"*, SL1-b) · CVAT (SL1-N, SL2-1d) · OPN-05 (cỡ gold) · OPN-06 (đơn vị độc lập) · ADD-05 (tách gold) · FID-002 (GOLD_READY), FID-005 (`annotation_hash`, `gold_role`)
 Owner: Andy Phan | Author: Claude | Làm ở: `src/lvl/gold.py` (mới) + CVAT tại chỗ (một người dùng, SL3-3) — mọi đọc / ghi qua `ProjectStore` (FID-002)
 
@@ -53,7 +53,9 @@ Gold là chuẩn **khi có đủ chuỗi bằng chứng**:
 - **Nhóm liên thông:** một khung chứa 2 đơn vị thì 2 đơn vị đó (và mọi đơn vị nối với chúng qua khung chung) **đi cùng nhau** thành một nhóm; chọn theo nhóm, không theo đơn vị lẻ (LVL-CONS-011 2.2; như cách chia của Auto_Label, CAL-RPT-022 §2.2 bước 1).
 - Xuất **`gold_units.json`** = danh sách nhóm → đơn vị → mọi khung. Đây là bằng chứng bất biến của lần chọn.
 - **Cỡ:** OPN-05 (James). Trong lúc chờ, luật tối thiểu là **≥ 5 đơn vị độc lập có lớp đó** (Andy #70); ít hơn thì chỉ báo mô tả (FID-005). Lấy rải đều qua các đơn vị (seed cố định), ghi lại seed.
-- Có khung **không có lớp** (âm tính) để đo báo nhầm. Âm tính chọn **theo đơn vị độc lập**, từ đơn vị **không có lớp đó**. Tỉ lệ khai trong cấu hình (không đặt sẵn số) và **số / tỉ lệ âm tính thật được ghi** trong `gold_manifest.json` (ví dụ Hydro G-cân: 60 / 442 khung sạch).
+- **v2.2 (Andy #566 đổi ý, [nguồn](../records/source/20261017_andy_gold_chi_loi.md) §3 — "data hiện nay là thật và chưa có box hay frame từ chuyên gia"): gold = khung có lỗi (phần chính) + một nhóm nhỏ ảnh tốt do người xác nhận "đã xem, sạch" (không vẽ) để đo báo nhầm trên cáp bình thường.** Số ảnh tốt khai trong cấu hình dự án (LineVue: `good_hold_frac` FID-011 v2.0); số thật ghi trong `gold_manifest.json`. Khung lỗi lớp khác vẫn là âm tính của lớp *c*.
+  - ~~v2.1 (Andy #552): gold chỉ gồm khung CÓ LỖI~~ — bỏ ở v2.2: — "validation gold thì phải có lỗi mới làm mẫu. good thì không cần". **Không** chọn thêm khung sạch / ảnh `good` vào gold. Khi chấm lớp *c*, khung gold có lỗi lớp khác (không có *c*) vẫn được tính là âm tính của *c* (đếm báo nhầm của *c* trên lỗi lớp khác) — không cần khung riêng. Báo trong `gold_manifest.json` số khung gold có / không có từng lớp.
+  - ~~Có khung không có lớp (âm tính) để đo báo nhầm … tỉ lệ khai trong cấu hình … (ví dụ Hydro G-cân: 60 / 442 khung sạch)~~ — luật v0.2–v2.0, bỏ ở v2.1; gold Hydro đã đóng băng (có 60 khung sạch) giữ nguyên làm hồ sơ, không làm lại.
 - **ADD-05 đã duyệt (quyết định 20 / D1):** chia gold thành `gold_role = decision` và `gold_role = holdout`, **theo nhóm đơn vị**.
 - **Báo trong `gold_manifest.json`** (không đặt thêm ngưỡng mới, LVL-CONS-012 §4): số đơn vị đã xem xét / được chọn / có lớp; số ảnh có lớp / không có lớp; số vật gold; **điều kiện dữ liệu đã đại diện và chưa có** (vd lượt chụp, ánh sáng, nguồn). ≥ 5 đơn vị chỉ là **luật báo cáo tạm** (Andy #70).
 
@@ -144,4 +146,6 @@ GOLD_READY **không** bảo đảm nhãn hoàn hảo hay đại diện mọi d�
 | v1.0 | 2026-10-11 | **APPROVED** — Andy: "FID-003 v0.4 đ approve" (#95). Nội dung như v0.4 (đã gộp LVL-CONS-010…012 + D1–D5). §6: Q1 theo D3 (≥ 5 đơn vị / lớp, chờ James OPN-05); Q3 theo D5 (có mask); **Q2 cài CVAT tại chỗ vẫn cần Andy cho phép riêng** (Docker, dung lượng — AIMS §8 L4), duyệt FID không bao gồm việc cài |
 | v1.1 | 2026-10-11 | Andy #118 (quyết định 21): §3.1 nguồn gold = chỉ tập `val`, holdout = chỉ tập `test` (FID-009 chia lúc nhận dữ liệu). **DRAFT chờ Andy duyệt lại** (v1.0 vẫn hiệu lực) |
 | v1.2 | 2026-10-11 | Andy #135 (rà từng dòng): §3.1 sửa cho khớp FID-009 v0.4 chia 2 bước — gold lấy từ **bể ĐÁNH GIÁ**; tách val / test theo lớp khi gán gold (bản v1.1 viết 'tập val đã gán lúc nhận dữ liệu' là sai, khách mới chưa có lớp lúc nhận). DRAFT chờ Andy duyệt lại |
+| v2.2 | 2026-10-17 | **APPROVED** — Andy #566 đổi ý v2.1 ("data hiện nay là thật và chưa có box hay frame từ chuyên gia"): gold = khung có lỗi + nhóm nhỏ ảnh tốt người xác nhận sạch (không vẽ) để đo báo nhầm; số ảnh tốt khai theo dự án |
+| v2.1 | 2026-10-17 | **APPROVED** — Andy #552 "luật hay rule trong dự án đặt ra phi lý thì phải sửa lại. validation gold thì phải có lỗi mới làm mẫu. good thì không cần": §3.1 bỏ luật bắt buộc khung âm tính trong gold (thêm ở v0.2 theo LVL-CONS-010); gold = khung có lỗi; âm tính lớp *c* = khung gold có lỗi lớp khác. Gold Hydro cũ giữ nguyên |
 | v2.0 | 2026-10-11 | **APPROVED** — Andy #169 "duyệt FID-003 v1.2 + FID-005 v1.1" (trước đó #167 "003 Gold set cũng vậy"). Nội dung như v1.2: §3.1 nguồn gold = bể ĐÁNH GIÁ, tách val (decision) / test (holdout) theo lớp khi gán gold (FID-009 v1.0). PA-014 phần FID-003 đóng |

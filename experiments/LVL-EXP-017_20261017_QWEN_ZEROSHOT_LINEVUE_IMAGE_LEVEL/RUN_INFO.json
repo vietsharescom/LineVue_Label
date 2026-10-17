@@ -1,0 +1,18 @@
+{
+ "exp": "LVL-EXP-017",
+ "command": [
+  "python",
+  "experiments/LVL-EXP-017_20261017_QWEN_ZEROSHOT_LINEVUE_IMAGE_LEVEL/exp017.py",
+  "--set",
+  "train_dev"
+ ],
+ "git_commit": "fff21291b83657c8e8a75c1678400352e3dcf8e8",
+ "git_dirty": true,
+ "python": "3.11.9",
+ "platform": "Windows-10-10.0.26200-SP0",
+ "gpu": "NVIDIA GeForce RTX 2060, 6144 MiB",
+ "started_utc": "2026-10-17T16:34:10+00:00",
+ "log": "runs/LVL-EXP-017/stdout_20261017T163410Z.log",
+ "exit_code": 0,
+ "ended_utc": "2026-10-17T17:05:57+00:00"
+}

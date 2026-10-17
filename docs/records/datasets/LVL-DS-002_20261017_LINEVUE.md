@@ -1,0 +1,84 @@
+# LVL-DS-002 — LineVue (dữ liệu khách, chỉ nhãn cấp ảnh)
+ID: LVL-DS-002 | Version: v0.3 | Status: DRAFT | Date: 2026-10-17
+Đường dẫn: `data/raw/LineVue data/` (ngoài git — QĐ 36 / Andy #533 "để ở thư mục data dự án. git lên nặng chưa cần")
+
+| Mục | Giá trị |
+|---|---|
+| Nguồn (ai cung cấp, URL / email, ngày nhận) | Khách LineVue qua Andy; thư mục `anomaly/` + `good/`; tên tệp có tiền tố `val_` (có thể chỉ là phần validation — chưa xác nhận, câu hỏi James #530) |
+| Licence (tệp licence, cho thương mại không) | Không có tệp licence. **Andy cho toàn quyền** (QĐ 36, [nguồn](../source/20261017_andy_quyen_du_lieu_linevue.md)): train / fit, dev, test, gửi AI ngoài, GitHub; ảnh vẫn để `data/` |
+| Công khai / riêng của khách (data_policy) | riêng của khách — ngoại lệ LineVue (AIMS v2.3 §8 L3) |
+| Số ảnh / số nhãn / số lớp / đơn vị độc lập | **2.241** JPG (V0, `scripts/linevue_manifest.py` 2026-10-17): `anomaly` 1.250 = 1.211 `new_inspection` (2 ghi `cable_deform`, còn lại `unspecified`) + 39 `old_defect_folder`; `good` 991 = 791 `new_inspection` + 200 `old_video` (4 video cùng ngày 2024-06-17: 73 / 65 / 40 / 22). **0 lớp.** **13 lượt kiểm tra** (`inspection_04 … 49`). Đơn vị độc lập **ứng viên** (lượt + cụm khung cách ≤ 30 khung): **107 nhóm lỗi**, 543 nhóm `good`, `independence_status = estimated` — **chưa xác nhận** (0 nhóm `confirmed`). 39 + 200 ảnh nhóm phụ: `group_unknown` (43 nhóm), ngoài phép chia chính |
+| sha256 các tệp nhãn chính | Không có tệp nhãn (nhãn = thư mục). Manifest `projects/linevue/manifest.json` sha256 `658db819d033a12a…` (1.349.154 B) · sổ chia `split/v1/events.jsonl` `4cac6a5f4c25d097…`, snapshot `6143ce5948e4315d…`, config_hash `011d1321335740b2…` |
+| Dùng cho (FID / EXP) | LVL-FID-011 S0-A (P0) → S0-B EXP-017 / S0-C EXP-018 |
+| Ghi chú chất lượng | Xem dưới |
+
+## Phép chia v1 (FID-009 `Splitter`, `configs/projects/linevue.project.yaml`, chế độ `customer`, đệm 30 khung)
+| Tập | Ảnh lỗi (nhóm) | Ảnh `good` (nhóm) | Ghi chú |
+|---|---|---|---|
+| train | 861 (77) | 473 (328) | AD chỉ fit 473 ảnh `good` này |
+| hold (bể gold — **không** phải dev, CA-018) | 230 (22) | 211 (134) | ~~chọn ngưỡng~~ chỉ để gán gold (P3) |
+| test (khoá) | 120 (8) | 106 (80) | **cả lượt `inspection_14`** (≥ 4 lượt → giữ lượt có số đơn vị nhiều thứ hai) |
+| loại (đệm thời gian) | — | 1 | |
+| `group_unknown` | 39 | 200 | báo riêng, không fit / chấm chính |
+Kiểm rò `check_leaks` = 0 vi phạm (không nhóm, không sha256 nào ở 2 tập; đệm ≤ 30 khung). **Giới hạn:** test chỉ 1 lượt, **8 nhóm lỗi** → KTC rất rộng; chỉ nói được "tổng quát sang lượt mới" cho 1 lượt (FID-009 S6).
+
+## Phép chia v2 (FID-011 v1.1, Andy #537) — đơn vị = lỗi vật lý tạm `physical_unit_id`
+Gộp (union-find) các nhóm có cặp ảnh dHash trùng 0 bit (279 cặp, kể cả khác lượt) → **94 đơn vị lỗi** (từ 107 nhóm), 493 đơn vị `good`; `physical_status = unverified`. Salt `linevue-split-v2-20261017`; `split/v2/manifest.json` sha256 `6de4627884aac731…`, `events.jsonl` `31f5323a794c6f22…`, snapshot `019117495f2c81a1…`, config_hash `a42c57bccbedb275…`. v1 giữ làm hồ sơ.
+
+| Tập | Ảnh lỗi (đơn vị) | Ảnh `good` (đơn vị) | Ghi chú |
+|---|---|---|---|
+| train | 828 (62) | 464 (277) | AD fit 464 ảnh `good` |
+| hold (bể gold — **không** phải dev, CA-018) | 345 (30) | 217 (136) | |
+| test (khoá) | 38 (**6**) | 110 (80) | cả lượt **`inspection_05`** (quy tắc mặc định đổi lượt vì số đơn vị đổi) |
+| `group_unknown` | 39 | 200 | |
+
+**So v1 / v2 (dHash, `linevue_s0a_check.py`):** v2 — hold–train dHash 0 bit: **0 cặp** (v1: 73). Nhưng test v2 (`inspection_05`) có cặp gần trùng với train / hold ở ≤ 4 bit (21 test–train, 9 hold–test; ≤ 2 bit: 1 hold–test), trong khi test v1 (`inspection_14`) **0 cặp** ở mọi ngưỡng; test v2 chỉ 6 đơn vị lỗi / 38 ảnh. → Chưa chọn bản dùng cho S0-B — xem PROJECT_STATUS (câu hỏi Andy).
+
+## Kiểm kê từng ảnh (Andy #573, `scripts/linevue_inventory.py` → `projects/linevue/inventory.csv` ngoài git, V0 2026-10-17)
+| Nhóm (theo tên tệp) | Nhãn | Số ảnh | Lượt | Định dạng thật | Cỡ | Số khung | Ghi chú |
+|---|---|---|---|---|---|---|---|
+| `new_inspection_NN` | anomaly | 1.211 | 13 | JPEG RGB | 1920 × 1080 (1 cỡ) | có | 1.209 `unspecified`, 2 `cable_deform` |
+| `new_inspection_NN` | good | 791 | **8** (lượt 20, 22, 46, 47, 49 không có ảnh tốt) | JPEG RGB | 1920 × 1080 | có | |
+| `old_old_video_1…4` (2024-06-17) | good | 200 | 4 video | JPEG RGB | 1920 × 1080 | có | như lượt mới |
+| `old_old_defect_folder` | anomaly | 39 | — | **PNG RGBA** (đuôi `.jpg`) | **35 cỡ khác nhau**, ~1653–1797 × 927–945 (bị cắt) | **không** | 3 cặp trùng tuyệt đối |
+| **Tổng** | 1.250 / 991 | **2.241** | | | | | |
+- **Ảnh đọc hỏng: 0.** Ảnh có ít nhất một vấn đề: **53 / 2.241** = 39 `old_defect_folder` (định dạng + mode + cỡ + không số khung) + 14 ảnh `new_inspection` trùng tuyệt đối (6 bộ, khung lặp trong cùng cụm — vô hại cho phép chia).
+- Không lệch nhãn / thư mục (0); mọi tên tệp đọc được (0 `unparsed`).
+
+## Bộ sạch + phép chia v4 — BẢN DÙNG (FID-011 v2.2 P0', 2026-10-17)
+- **Bộ sạch** `data/clean/LineVue_v1/` (`scripts/linevue_clean.py`; `clean_map.csv` sha256 `d7c51edadaeb1477…`): **2.230** ảnh = 1.239 lỗi / 991 tốt; 2.194 hardlink (byte giống gốc), 36 PNG → JPEG RGB q95 giữ cỡ, 11 ảnh trùng bỏ. `data/raw/` không sửa.
+- **Phép chia v4** (salt `linevue-split-v4-20261017`, `split/v4/manifest.json` `bd8159bee6be5846…`, `events.jsonl` `be7c02b1306c8e1a…`, snapshot `095750d79cd1cfeb…`, config_hash `b16192f1f588951e…`; check_leaks 0): đề thi `inspection_14`; ảnh tốt 15 % vào hold; 36 ảnh không lượt / khung chỉ vào train.
+
+| Vai trò | Ảnh lỗi (nhóm) | Ảnh tốt (nhóm) |
+|---|---|---|
+| train_fit | 697 (84) | 586 (405) |
+| train_dev | 157 (20) | 139 (107) |
+| hold (val + test chỉ số) | 265 (22) | 159 (101) |
+| đề thi `inspection_14` | 120 (8) | 106 (75) |
+| loại (đệm khung) | — | 1 |
+Ghi chú: hold còn 22 nhóm lỗi (v3: 41) do 36 ảnh không lượt / khung bắt buộc vào train + salt mới chia lại ngẫu nhiên — đánh giá chính theo §1b FID-011 (gold cấp ảnh), không chờ gold người gán.
+
+## Phép chia v3 (hồ sơ) (FID-011 v2.0, P0 ghi sổ 2026-10-17, Andy #564 / #566)
+Mọi ảnh vào phép chia (18 miền: 13 lượt + 4 `old_video` + `old_defect_folder`); đơn vị = `physical_unit_id` (130 đơn vị lỗi, 689 đơn vị tốt; 287 cặp dHash 0 bit gộp); **đề thi = trọn `inspection_14`**; ảnh tốt vào bể hold `good_hold_frac` 0,15; dev = 20 % đơn vị train. Salt `linevue-split-v3-20261017`; `split/v3/manifest.json` sha256 `914ec86376057eff…`, `events.jsonl` `d1f388870a07c397…`, snapshot `f993e657e30acb14…`, config_hash `5583d55150092b05…`; `check_leaks` 0; loại 1 ảnh tốt (đệm khung).
+
+| Vai trò | Ảnh lỗi (đơn vị) | Ảnh tốt (đơn vị) |
+|---|---|---|
+| train_fit | 587 (62) | 598 (414) |
+| train_dev | 195 (23) | 143 (102) |
+| hold → val + test chỉ số (½ / ½ theo lớp ở P3) | 348 (41) | 143 (97) |
+| đề thi `inspection_14` | 120 (8) | 106 (75) |
+| loại (đệm khung) | — | 1 |
+
+## Ghi chú chất lượng (V0, `scripts/linevue_s0a_check.py`)
+- **Trùng tuyệt đối:** 9 bộ (11 ảnh thừa). 6 bộ trong cùng một cụm `new_inspection` (khung cách 12, video lặp khung — vô hại cho phép chia) · 3 bộ trong `old_defect_folder` (`idx532 = 823`, `636 = 849`, `651 = 837`) → 39 ảnh chỉ 36 ảnh khác nhau. 0 bộ trùng vắt qua 2 tập.
+- **Gần trùng (dHash 64 bit, chỉ báo cáo — chưa hiệu chỉnh, không đổi phép chia):** test (`inspection_14`) **không có** cặp gần trùng với train / hold ở ngưỡng 0, 2, 4 bit. hold–train: 73 cặp dHash 0 bit, **tất cả cùng lượt** (41 lỗi–lỗi, 31 good–good, 1 lỗi–good), khung cách 36–… (trung vị 729) → **dev không độc lập hẳn với train trong cùng lượt**: số trên dev chỉ là "trong các lượt đã thấy". dHash thô với cảnh cáp + thanh kẹp giống nhau → nhiều cặp có thể chỉ là cùng bố cục, chưa chắc cùng lỗi vật lý.
+- 39 ảnh `old_defect_folder` cỡ khác (~1.650 × 930), 2 ảnh có viền đen; 200 ảnh `old_video` nền đất / xe / cây bụi khác lượt mới → hình ở [RPT-012 §2.2](../reports/LVL-RPT-012_20261017_LINEVUE_DATASET_PIPELINE_DE_XUAT/README.md).
+- `good` thưa hơn lỗi: 791 ảnh thành 543 nhóm (ít khung liền nhau).
+- **Ảnh `good` nghi có lỗi** (FID-011 §6, Andy #538 — `scripts/linevue_good_suspects.py`, split v2): 71 / 791 ứng viên — **70** chỉ vì dHash ≤ 2 bit với một ảnh lỗi (dHash thô, phản ánh cùng bố cục cáp + thanh kẹp, **không** phải bằng chứng lỗi); **1** vì khung sát cụm lỗi cùng lượt (`inspection_05` f686 cách ảnh lỗi f670 16 khung, thuộc test). Ảnh ghép cặp: [figs/linevue_good_suspects_1…9.jpg](../reports/LVL-RPT-012_20261017_LINEVUE_DATASET_PIPELINE_DE_XUAT/figs/) + danh sách `linevue_good_suspects.json`; phóng to dải cáp cặp f686 / f670: [linevue_good_suspect_zoom_insp05_f686.jpg](../reports/LVL-RPT-012_20261017_LINEVUE_DATASET_PIPELINE_DE_XUAT/figs/linevue_good_suspect_zoom_insp05_f686.jpg). Claude xem 2 / 9 tấm + ảnh phóng to (V0 bằng mắt, không chuyên gia): **không thấy vết rõ** trên ảnh `good`; nhưng ảnh lỗi tham chiếu f670 cũng không thấy lỗi rõ ở dải cáp → lỗi LineVue có thể rất nhỏ / mờ, mắt thường trên ảnh thu nhỏ không đủ. Kiểm thật: S0-B — xem tay ảnh `good` có điểm bất thường cao nhất. **Andy #539:** vết trên ảnh **lỗi** f670 (dải phải cáp) là "sước nhẹ rất nhẹ, không ảnh hưởng chất lượng" → **ít nhất 1 ảnh `anomaly` mà theo Andy là đạt**; nhãn khách có thể là "khác thường" chứ không phải "lỗi chất lượng" — chờ James câu 1; chưa đổi nhãn nào. **Andy #540:** 4 ảnh lỗi ở tấm 3 (`inspection_04` f4396, `inspection_09` f5317 / f5326) "phân biệt rõ anomaly", f670 "khó phân biệt hơn" → ảnh `good` cặp với chúng **không đáng nghi**; độ rõ của lỗi trong nhãn `anomaly` trải từ rõ tới rất nhẹ (chấp nhận được) — cần ghi mức này khi người xem cụm (P2).
+
+## Lịch sử
+| Version | Date | Thay đổi |
+|---|---|---|
+| v0.1 | 2026-10-17 | Bản đầu — FID-011 S0-A (Andy #528 duyệt, #534): manifest + nhóm ứng viên + phép chia v1 + kiểm trùng / gần trùng |
+| v0.3 | 2026-10-17 | Phép chia v3 = bản dùng (FID-011 v2.0 P0): mọi ảnh, đề thi `inspection_14`, ảnh tốt 15 % vào hold, dev trong train |
+| v0.2 | 2026-10-17 | Phép chia v2 (FID-011 v1.1, Andy #537): đơn vị lỗi vật lý tạm, 94 đơn vị lỗi; so v1 / v2 |
