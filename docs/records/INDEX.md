@@ -21,6 +21,7 @@ Sinh bằng `python scripts/check_docs.py --index` (docs/iso/AIMS_MANUAL.md §4,
 | SES | LVL-SES-20261011-04 — Desktop: FID-003 duyệt, FID-004 cross-check 3 AI, FID-009 chia dữ liệu, lưu đồ dự án RPT-004 |  |  |  | 2026-10-11 | [LVL-SES-20261011-04.md](sessions/2026-10/LVL-SES-20261011-04.md) |
 | SES | LVL-SES-20261011-05 — Desktop: FID-009 qua 4 lượt phản biện → APPROVED; duyệt FID-003 / 004 / 005; code 4 FID; kế hoạch thử nghiệm RPT-005; EXP-001 DONE; gold Hydro + xem mẫu D4 (RPT-006) |  |  |  | 2026-10-11 | [LVL-SES-20261011-05.md](sessions/2026-10/LVL-SES-20261011-05.md) |
 | SES | LVL-SES-20261017-01 — Phiên 16 → 17/10: chuỗi GPU EXP-012 / 013 / 014, quy định báo cáo, RPT-011 v0.9, dataset LineVue, RPT-012 + CONS-024 |  |  |  | 2026-10-17 | [LVL-SES-20261017-01.md](sessions/2026-10/LVL-SES-20261017-01.md) |
+| SES | LVL-SES-20261017-02 — Phiên LVL 2026-10-17 (02) |  |  |  | 2026-10-17 | [LVL-SES-20261017-02.md](sessions/2026-10/LVL-SES-20261017-02.md) |
 | DAY | LVL-DAY-20261010 — Báo cáo ngày |  |  |  | 2026-10-10 | [LVL-DAY-20261010.md](daily/2026-10/LVL-DAY-20261010.md) |
 | DAY | LVL-DAY-20261011 — Báo cáo ngày |  |  |  | 2026-10-11 | [LVL-DAY-20261011.md](daily/2026-10/LVL-DAY-20261011.md) |
 | DAY | LVL-DAY-20261017 — Báo cáo ngày 16 – 17/10/2026 |  |  |  | 2026-10-17 | [LVL-DAY-20261017.md](daily/2026-10/LVL-DAY-20261017.md) |

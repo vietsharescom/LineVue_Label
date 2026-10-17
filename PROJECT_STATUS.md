@@ -31,7 +31,8 @@ Trước đó (#587): (none) — GPU rảnh. EXP-017 DONE: Qwen 2B / 4B zero-sho
 | # | Việc (lời Andy, rút gọn) | Giao lúc | Trạng thái |
 |---|---|---|---|
 | 564 | "vậy chốt lại phương án thử, cách chia dataset, cách tạo gold và test toàn hệ thống, test chỉ số... viết lại file cuối cùng cho chạy" | 2026-10-17 | XONG — FID-011 v2.0 APPROVED viết lại toàn văn (5 tập: train_fit / train_dev / val / test chỉ số / đề thi `inspection_14`; P0–P6 + P1h Hydro giấu lớp EXP-019; gold gán mù 7 bước; chỉ số; cổng; §8 3 điểm Claude chốt thay — `good_hold_frac` 0,15 khác #552); code `good_pool_of` + `--dry --holdout --good-hold-frac`, sửa `train_roles` bỏ ảnh bị loại; yaml `holdout_domain: inspection_14`, `good_hold_frac: 0.15`; 196 test xanh. **P0 chưa ghi sổ** — chờ Andy phản hồi §8 |
-| 608 | "commit push" | 2026-10-17 | ĐANG LÀM — commit toàn bộ thay đổi từ `fff2129` + push origin/master |
+| 609 | "end" | 2026-10-17 | XONG — LVL-SES-20261017-02, LVL-DAY bổ sung, CHANGELOG, VIỆC MỞ (CT-021 / 023 DONE; CT-024, PA-023 / 024 mới); Jira không cập nhật (connector atlassian chưa xác thực) |
+| 608 | "commit push" | 2026-10-17 | XONG — `f621b23` (117 tệp) push origin/master, đồng bộ 0 / 0 |
 | 607 | "còn 9% compact. chuyển phiên làm thí nghiệm tiếp" | 2026-10-17 | XONG — WORKING_ON ghi bàn giao (việc phiên mới: EXP-018, commit, email, Word cũ, luật rút ra, phát hiện dữ liệu); chưa commit, chưa `end` |
 | 606 | "sửa email. cập nhật lại báo cáo. có hình ảnh đính kèm trong báo cáo" | 2026-10-17 | XONG — RPT-013 v0.2: email số chia v4 + 9 câu (thêm nhãn theo khung / đoạn, ố màu, ống thép) + 6 hình nhúng, Word v0.2; RPT-014 v0.5: số chia v4, 5 hình nhúng, §0 / §4 / §6 cập nhật, Word v0.5 (14 bảng); `make_figs.py` vẽ chia từ v4; check_docs 0, 197 test |
 | 605 | "ống màu xanh không phải là cable mà là ống steel" (f81744) | 2026-10-17 | XONG (ghi) — RPT-014 §1.4: f81744 ngoài phạm vi D-09, đề xuất cờ `no_cable` + tìm ảnh tương tự |
@@ -540,29 +541,32 @@ aw\LineVue data" | 2026-10-16 | XONG khảo sát (V0, chỉ đọc, data/ đã g
 | 35 | "Claude viết nhiều tài liệu chưa đúng, bị lẫn qua Hydro nhiều quá …" + nguồn gốc ở đâu + "ĐỌC LẠI RẤT KỸ VÀ BÁO CÁO" | 2026-10-11 | XONG — đọc V0 3 slide + PIPELINE LINEVUE.md, báo cáo; Andy trả lời Q-A…Q-D (quyết định 12) |
 Các dòng #1–#34 (phiên 2026-10-10 / 11): xem [LVL-SES-20261010-03](docs/records/sessions/2026-10/LVL-SES-20261010-03.md) và git `3947906`.
 
-## TRẠNG THÁI HIỆN TẠI (cập nhật: 2026-10-17, end — V0)
-- **Tài liệu nền:** SRS v0.3 + SOFTWARE_ARCHITECTURE DRAFT (PA-009) · **AIMS_MANUAL v2.2 DRAFT** (§4 / §13.1 E7–E9 nơi lưu báo cáo, Andy #437–#443; PA-008).
-- **FID APPROVED:** 001 v2.0 · 002 v1.1 · 003 v2.0 · 004 v1.0 · 005 v2.0 · 006 v1.2 · 007 v1.3 · 009 v1.0. Chưa viết: 008, 010; đề xuất mới: FID Stage 0 khám phá (nguồn `20261017_andy_stage0_kham_pha.md`).
-- **Thí nghiệm DONE:** EXP-001…012, 014 (EXP-012 v1.3, EXP-014 v1.1 phiên này). **EXP-013** chạy xong mã 0, chưa báo cáo (CT-022). **EXP-015** v0.1 DRAFT (CT-020).
-- **Kết quả chính (hydro_sim gold 289):** Qwen theo lớp F1 ≤ 0,13 · Qwen **không lớp** point P 0,66 / F1 0,49 · SAM 3 box > point (IoU 0,47 vs 0,31) · James (Qwen → SAM 3) mask F1 0,02–0,04 · Stage 2 trên nhãn chuyên gia (trần) box 0,64–0,65 (7 lớp) / 0,70 (1 lớp), mask 0,16–0,45, lỗi mảnh mask 0. Chuỗi nối đầy đủ **chưa đo** (CA-017).
-- **Báo cáo:** RPT-011 **v0.9** (bảng 1–6 theo quy trình, Key finding box > point, Design note "mask là gốc") · **RPT-012 v0.1** (dataset LineVue + pipeline đề xuất + kế hoạch, Word) · **CONS-024 v0.1** request (Word).
-- **Dataset LineVue mới:** `data/raw/LineVue data/` (ngoài git, dữ liệu khách) — 2.241 ảnh, chỉ nhãn cấp ảnh; chưa có thẻ DS / phép chia (CT-021).
-- **Code:** `scripts/check_docs.py` kiểm E7 / E8; test **186 xanh**, check_docs 0. GPU **rảnh**, không tiến trình nền.
-- **Git:** xem LỊCH SỬ dòng end 2026-10-17 (commit + push cuối phiên).
+## TRẠNG THÁI HIỆN TẠI (cập nhật: 2026-10-17, end SES-20261017-02 — V0)
+- **Tài liệu nền:** SRS **v0.7** DRAFT (§5b D-06…D-10) · AIMS_MANUAL **v2.3** DRAFT (ngoại lệ LineVue QĐ 36) · SOFTWARE_ARCHITECTURE DRAFT (PA-008 / 009).
+- **FID APPROVED:** 001 v2.0 · 002 v1.1 · 003 **v2.2** · 004 v1.0 · 005 v2.0 · 006 v1.2 · 007 v1.3 · 009 **v1.1** · **011 v3.1** (LineVue Stage 0 zero-shot, chỉ Qwen, chấm cấp ảnh theo nhãn khách). Chưa viết: 008, 010.
+- **Dataset LineVue:** bộ sạch `data/clean/LineVue_v1/` **2.230 ảnh** (bỏ 11 trùng, 36 PNG → JPEG); phép chia **v4** ghi sổ (đề thi `inspection_14`); thẻ LVL-DS-002 v0.3. Dữ liệu ngoài git.
+- **Thí nghiệm:** EXP-001…012, 014, **017 (v1.7 DONE)**; EXP-013 chạy xong chưa báo cáo (CT-022); EXP-015 DRAFT (CT-020).
+- **Kết quả mới (EXP-017, LineVue train_dev 296 ảnh, nhãn khách):** Qwen 2B / 4B point bắt 55–61 % ảnh lỗi, báo nhầm 28–33 % ảnh tốt (TPR − FPR 0,27); box gần như báo lỗi mọi ảnh (2B 0,00; 4B 0,17).
+- **Báo cáo:** RPT-013 v0.2 (email James 9 câu, 6 hình — chưa gửi) · RPT-014 v0.5 (khảo sát dataset, 5 hình) · CONS-024 v0.9 (Pilot / Grok / GPT 4 vòng).
+- **Code:** `src/lvl/manifest.py`, `split.py` (force_pool), 9 script `scripts/linevue_*.py`; test **197 xanh**, check_docs 0. `.venv-ad` có anomalib (ngoài git). GPU **rảnh**.
+- **Git:** `f621b23` đã push (đồng bộ origin) + commit end phiên.
 
-## VIỆC CẦN LÀM TIẾP (đọc ở mỗi SESSION START) — theo RPT-012 §6 / §9
-1. **Đọc RPT-012** §0 / §6 / §7 / §9 + RPT-011 v0.9 → hỏi Andy **PA-022** điểm 1–3 (licence LineVue, nhóm `old`, đơn vị độc lập) → **CT-021** P0 (DS-002 + phép chia LineVue) → P1 EXP-017 thử cấp ảnh.
-2. **CT-022** (CPU, làm ngay được): H6 báo cáo EXP-013 · H1 chấm EXP-010 chế độ 1 lớp · H2 luật dự phòng mask / chọn mask point (README EXP trước).
-3. **CT-023** CONS-024: Andy gửi → Claude đối chiếu. Chờ Andy: PA-018…022, CT-020 (EXP-015), FID Stage 0, PA-008 / 009 / 016.
-4. `end` phiên sau: LVL-SES / LVL-DAY cho 12 → 15 / 10 vẫn **chưa có** (mất hồ sơ phiên; chỉ còn hàng đợi + LỊCH SỬ + git).
+## VIỆC CẦN LÀM TIẾP (đọc ở mỗi SESSION START)
+1. **CT-024 EXP-018 cải thiện Qwen** (chỉ Qwen 2B / 4B, point, train_dev; mẫu 50 trước): A yes / no · B crop quanh cáp · C1 prompt liệt kê loại lỗi · C2 C1 + mức độ — mốc EXP-017 TPR − FPR 0,27; báo cáo đủ chuẩn ngay bản đầu. Viết README → hỏi Andy "ok" một lần.
+2. **PA-023** Andy gửi email James (RPT-013 v0.2) → chép `sent/` + SENT_LOG; câu trả lời quyết nghĩa nhãn, ố màu, nhãn theo đoạn.
+3. **CT-022** việc CPU hydro_sim (H1 / H2 / H6) — làm được khi rảnh GPU.
+4. **PA-024** Word cũ chưa dọn (EXP-017 report_v1.1–v1.6, RPT-014 v0.1–v0.4, RPT-013 fig cũ) — Andy cho xoá? EXP-017 report_v1.7 xuất lại khi Andy đóng Word.
 
 ## VIỆC MỞ
 | ID | Việc | Ai | Trạng thái |
 |---|---|---|---|
 | CT-020 | **EXP-015** mức sàn cả pipeline (zero-shot Qwen → SAM 3 → train RF-DETR + Mask2Former trên nháp, không người sửa) — README v0.1 DRAFT, biến thể A (1 lớp, Qwen 2B box) / C (point lọc box) | Claude | OPEN — chờ Andy chọn biến thể + duyệt (#498) |
-| CT-021 | **Dataset LineVue P0**: thẻ LVL-DS-002 (mẫu chung, không chép quy ước Hydro) + `configs/projects/linevue.project.yaml` + phép chia theo lượt kiểm tra / cụm khung, khoảng đệm, TEST khoá (FID-009) → rồi P1 EXP-017 thử cấp ảnh (Qwen point vs baseline bất thường) | Claude | OPEN — chờ PA-022 điểm 1–3 (licence, nhóm `old`, đơn vị) |
+| CT-021 | **Dataset LineVue P0**: thẻ LVL-DS-002 (mẫu chung, không chép quy ước Hydro) + `configs/projects/linevue.project.yaml` + phép chia theo lượt kiểm tra / cụm khung, khoảng đệm, TEST khoá (FID-009) → rồi P1 EXP-017 thử cấp ảnh (Qwen point vs baseline bất thường) | Claude | **DONE 2026-10-17** — LVL-DS-002 v0.3, `linevue.project.yaml`, bộ sạch v1, phép chia v4 (check_leaks 0) |
 | CT-022 | Việc CPU hydro_sim (RPT-012 §6): **H1** chấm EXP-010 chế độ 1 lớp (point / mask / OBB, IoU đầu–cuối) · **H2** luật dự phòng mask xấu + luật chọn mask cho point (dữ liệu EXP-011 / 006) · **H6** báo cáo EXP-013 (README §4–§7 + fig + Word; số thô: 5 lỗi / lớp 0,54–0,64, 10 lỗi / lớp 0,60–0,63) | Claude | OPEN — làm được ngay (H2 cần README EXP) |
-| CT-023 | **CONS-024** (phản biện pipeline + dataset LineVue, Q1–Q10): Andy gửi GPT / Grok / Copilot (dán §1, không ảnh khách) → lưu nguyên văn `LVL-CONS-024/` → Claude điền §2–§4 | Andy → Claude | OPEN |
+| CT-023 | **CONS-024** (phản biện pipeline + dataset LineVue, Q1–Q10): Andy gửi GPT / Grok / Copilot (dán §1, không ảnh khách) → lưu nguyên văn `LVL-CONS-024/` → Claude điền §2–§4 | Andy → Claude | **DONE 2026-10-17** — CONS-024 v0.9 (pilot / grok / gpt / gpt_r2–r4) |
+| CT-024 | **EXP-018** cải thiện Qwen zero-shot trên LineVue (A yes / no · B crop cáp · C1 / C2 prompt) — CHUYỂN từ #595 | Claude | OPEN — chờ Andy "ok" |
+| PA-023 | Gửi email James [RPT-013 v0.2](docs/records/reports/LVL-RPT-013_20261017_EMAIL_JAMES_LINEVUE_SPLIT/README.md) (9 câu, 6 hình) → báo Claude chép `sent/` — CHUYỂN từ #606 | Andy | OPEN |
+| PA-024 | Dọn Word cũ (EXP-017 v1.1–v1.6, RPT-014 v0.1–v0.4) + xuất lại EXP-017 report_v1.7 (bị khoá khi Andy mở) — CHUYỂN từ #600 / #601 | Andy → Claude | OPEN |
 | PA-018 | RPT-011: câu kết Q1 (A theo lớp: point > box cả 3 chỉ số, 4B nhỉnh ở box / B gộp) · giữ bản nào (v0.1 commit; v0.2–v0.8 chưa commit — đề xuất giữ v0.9) · thêm "Lessons" / hàng Auto_Label vào Bảng 4 · FID-005 giao thức chấm thống nhất (7 lớp / 1 lớp, IoU 0,3 + 0,5, IoU đầu–cuối kèm F1) | Andy | OPEN |
 | PA-019 | `Meetingreport_v1.1_EN_Oct1426.docx` (nay ở RPT-010) đã trình bày cho ai → chép `docs/records/sent/20261014_LVL-RPT-010/` + 1 dòng SENT_LOG | Andy | OPEN |
 | PA-020 | #421 Mask2Former vs RF-DETR-Seg: trả lời V0 đã có (FID-007 A2 / A4) — Andy chọn hướng tiếp | Andy | OPEN |
@@ -671,6 +675,7 @@ Các dòng #1–#34 (phiên 2026-10-10 / 11): xem [LVL-SES-20261010-03](docs/rec
 | CA-002 | 2026-10-10 | Hook chặn commit đỏ **lọt** với `git -C D:\LineVue_Label commit` (thử thật, `--dry-run`, không tạo commit): `"if": "PowerShell(git commit*)"` / `"Bash(git commit*)"` trong `.claude/settings.json` chỉ khớp lệnh con bắt đầu bằng `git commit`; tùy chọn chen giữa (`-C`, `-c`, `--no-pager`) không khớp. Lần thử trước Claude kết luận "không có lỗ" chỉ từ 3 kiểu lệnh — kết luận quá rộng. | Bỏ `if`; một hook `Bash\|PowerShell` gọi `hook_guard.py commit`, script tự đọc `tool_input.command` và nhận `git [tùy chọn toàn cục] commit\|push` (regex `GIT_COMMIT_RE`, không phân biệt hoa thường, có `git.exe`); lệnh khác cho qua ngay; JSON lỗi → vẫn chạy pytest. Test `test_guard_detects_git_commit_variants` (8 khớp / 6 không). | CLOSED 2026-10-10 — 18 passed; thử thật với tệp mồ côi: chặn `git -C … commit` (PowerShell + Bash) và `$x = 1; git commit`; `git status` vẫn chạy khi đỏ |
 
 ## LỊCH SỬ (mới nhất trên đầu)
+- **2026-10-17 (end SES-20261017-02):** #518–#609: CONS-024 4 vòng (Pilot / Grok / GPT r1–r4) → v0.9; QĐ 36 quyền dữ liệu LineVue (AIMS v2.3); FID-011 v1.0 → **v3.1** (zero-shot chỉ Qwen, không chuyên gia — Andy #579 / #580 / #586); FID-003 v2.2, FID-009 v1.1, SRS v0.7; bộ sạch LineVue 2.230 ảnh + phép chia v4; **EXP-017 DONE** (Qwen point TPR − FPR 0,27); RPT-013 email 9 câu, RPT-014 khảo sát; Andy review bằng mắt (nhãn theo đoạn khung, ố màu, ống thép); CA-018 / 019; commit `f621b23`. Chi tiết: [LVL-SES-20261017-02](docs/records/sessions/2026-10/LVL-SES-20261017-02.md).
 - **2026-10-17 (end SES-20261017-01):** phiên 16 → 17 / 10 (#433–#517): chuỗi GPU EXP-012 / 013 / 014 xong mã 0; EXP-012 v1.3 DONE + EXP-014 v1.1 DONE (Qwen không lớp point F1 0,49); AIMS v2.2 nơi lưu báo cáo (E7–E9) + check_docs; RPT-011 v0.2 → v0.9 (bảng theo quy trình, Key finding, Design note; CA-016 / 017); dataset LineVue khảo sát; RPT-012 + CONS-024 (Word); 3 tệp nguồn Andy mới; EXP-015 DRAFT. Chi tiết: [LVL-SES-20261017-01](docs/records/sessions/2026-10/LVL-SES-20261017-01.md).
 - **2026-10-12 (end SES-05, ~01:xx):** FID-009 qua CONS-016…019 → v1.0 APPROVED; FID-003 / 005 v2.0, FID-004 v1.0 APPROVED; licence SAM 3 hydro_sim; code FID-002 / 003 / 005 / 009 + 118 test; commit `61f4cb9`, `e445727`; kế hoạch thử nghiệm LVL-RPT-005 v1.0 (sau CA-009); chép đủ dữ liệu Hydro; phép chia v3; EXP-001 DONE; gold ứng viên + Andy xem mẫu D4 → LVL-RPT-006, LVL-REF-002; CA-009…011; việc dở → PA-017, CT-016, CT-017. Chi tiết: [LVL-SES-20261011-05](docs/records/sessions/2026-10/LVL-SES-20261011-05.md).
 - **2026-10-11 (end SES-04, 21:3x):** FID-003 v1.0 APPROVED rồi v1.2 DRAFT; FID-004 v0.8 (cross-check 3 AI, sửa lớp model SAM 3, box + điểm, segmenter linh động, OBB bắt buộc); FID-005 v1.1; FID-009 v0.4 mới (chia 2 bước, theo miền); LVL-RPT-004 v0.1 → v0.3 (viết lại, CA-008); quyết định 21–31; CA-006…008; việc dở → PA-012…016, CT-012…014. Chi tiết: [LVL-SES-20261011-04](docs/records/sessions/2026-10/LVL-SES-20261011-04.md).
