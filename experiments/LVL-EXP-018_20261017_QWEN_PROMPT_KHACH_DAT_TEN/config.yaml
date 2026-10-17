@@ -1,0 +1,45 @@
+# LVL-EXP-018 v1.0 — tham so CHOT TRUOC khi chay (README §2). Sua sau APPROVED = ma EXP moi (AIMS §13.1 E4).
+# Prompt kieu khach (Andy #512 / #623): Qwen tim + TU DAT TEN loi; cham cap anh theo nhan khach + thong ke ten.
+exp: LVL-EXP-018
+seed: 0
+
+data:
+  dataset_card: LVL-DS-002
+  root: data/clean/LineVue_v1                    # bo sach (ngoai git)
+  manifest: projects/linevue/split/v4/manifest.json
+  role: train_dev                                # hold / de thi KHONG mo
+  sample50_from: experiments/LVL-EXP-017_20261017_QWEN_ZEROSHOT_LINEVUE_IMAGE_LEVEL/results/images_sample50.txt   # cung 50 anh EXP-017
+
+baseline:                                        # P0 = EXP-017 point (prompt "defect on the cable", ep nhan "defect") — KHONG chay lai
+  raw_dir: runs/LVL-EXP-017
+  metrics: experiments/LVL-EXP-017_20261017_QWEN_ZEROSHOT_LINEVUE_IMAGE_LEVEL/results
+
+prompts:
+  P1_khach:                                      # cau vi du Andy #512 "loi day cap bi do ban, bam plastic hay son gi set" (dich)
+    text: >-
+      This is an inspection image of a cable. The defects can be dirt on the cable, plastic stuck on the cable,
+      or paint or rust. Point to every defect on the cable and name each one in 1-3 words. Output a JSON list only:
+      [{"point_2d": [x, y], "label": "<defect name>"}]. If there is no defect, output [].
+  P2_mo:                                         # mau khac (Andy #623): KHONG goi y loai loi, Qwen tu mo ta
+    text: >-
+      Look carefully at the cable in this inspection image. If any part of the cable looks damaged or abnormal,
+      point to each problem and describe it in 1-3 words of your own. Output a JSON list only:
+      [{"point_2d": [x, y], "label": "<short name>"}]. If the cable looks normal, output [].
+scale: rel1000                                   # nhu EXP-014 / 017 (coord_check)
+
+models:
+  - {key: qwen3vl_2b, hf_id: Qwen/Qwen3-VL-2B-Instruct, dtype: fp16, quant: none, licence: Apache-2.0}
+  - {key: qwen3vl_4b, hf_id: Qwen/Qwen3-VL-4B-Instruct, dtype: fp16, quant: nf4_4bit, licence: Apache-2.0}
+generation: {do_sample: false, max_new_tokens: 512}
+max_pixels: 1016064
+
+scoring:
+  positive: anomaly                              # anh "co loi" = >= 1 diem doc duoc
+  unreadable: count_as_no_detection
+  bootstrap: {n: 2000, seed: 0, cluster: physical_unit_id}
+  names: {lower: true, strip: " .,:;!-_\"'", top: 15}
+
+criteria:
+  C0_valid: "moi anh cua tap chay xong 2 prompt x 2 model; ghi so tra loi hong; VRAM dinh <= 6 GB"
+  C1_report: "E10 cap anh chi co / khong: P / R / F1 + TPR / FPR / Youden + TP/FN/FP/TN + KTC nhom; so voi P0 (EXP-017 point)"
+  C2_names: "bang tan suat ten (anh loi vs anh tot) theo prompt x model; anh vi du ghi ten tep goc"

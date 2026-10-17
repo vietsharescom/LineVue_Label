@@ -91,7 +91,7 @@ def main():
             continue
         img = re.match(r"^!\[([^\]]*)\]\(([^)]+)\)\s*$", ln.strip())
         if img:                                                  # ![chu thich](duong/dan) -> anh, tuong doi theo tep md
-            p_img = (SRC.parent / img.group(2)).resolve()
+            p_img = (SRC.parent / img.group(2).strip("<>")).resolve()   # <duong dan co dau cach> (Markdown)
             if p_img.exists():
                 doc.add_picture(str(p_img), width=Cm(24))
                 if img.group(1):

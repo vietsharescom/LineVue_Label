@@ -1,0 +1,56 @@
+# LVL-EXP-021 v1.0 — Phuong an B (LVL-RPT-014 §5.1) CHI DUNG model Stage 0: Qwen3-VL + SAM 3 (Andy tin #634). Thay LVL-EXP-020 (DINOv2, chua chay).
+# Tham so CHOT TRUOC khi chay (README §2). Sua sau APPROVED = ma EXP moi (AIMS §13.1 E4).
+exp: LVL-EXP-021
+seed: 0
+uses_code: experiments/LVL-EXP-020_20261017_PHUONG_AN_B_AD_POINT_OBB/exp020.py   # dung lai ham cham (evaluate) + vung (regions)
+
+data:
+  dataset_card: LVL-DS-002
+  root: data/clean/LineVue_v1
+  manifest: projects/linevue/split/v4/manifest.json
+  fit_role: train_fit                  # chi anh good -> bo nho kNN
+  eval_role: train_dev                 # hold / de thi KHONG mo
+  sample50_from: experiments/LVL-EXP-017_20261017_QWEN_ZEROSHOT_LINEVUE_IMAGE_LEVEL/results/images_sample50.txt
+
+models:                                # vlm_run.load doc khoi nay (nhu EXP-017)
+  - {key: qwen3vl_2b, hf_id: Qwen/Qwen3-VL-2B-Instruct, dtype: fp16, quant: none, licence: Apache-2.0}
+max_pixels: 1016064                    # nhu EXP-014 / 017 -> anh 1344 x 736 -> luoi token gop 42 x 23 = 966 o / anh
+generation: {do_sample: false, max_new_tokens: 32}
+
+features:                              # S1: "mat" cua Qwen (vision encoder) — pooler_output = token sau gop 2 x 2 (dim 2048)
+  source: qwen_visual_pooler
+
+knn:                                   # S1 — kieu PatchCore: 1 - cos toi o gan nhat trong bo nho anh good
+  bank_frac: 0.10
+  image_score: top1pct_mean
+  chunk: 512
+
+regions:                               # vung tu heatmap (giong EXP-020): point = dinh, OBB = geometry.mask_obb
+  blur_sigma_px: 12                    # o Qwen 32 px (thay 14 px DINO) -> lam mo gap doi
+  pixel_thr_pct_good: 99.5
+  min_area_px: 400
+  top_k: 3
+
+segmenter:                             # S3: SAM 3 nhan BOX bao vung -> mask -> point + OBB (FID-004; cong licence sam3 Andy #172)
+  name: sam3_tracker
+  model_id: facebook/sam3
+  model_dir: D:/Auto_Label/models/sam3   # CHI DOC, khong tai (nhu EXP-003)
+  precision: fp16
+  box_margin_frac: 0.25                # noi box vung them 25 % moi phia
+
+naming:                                # S2: Qwen dat ten vung (Andy #512) — prompt mo, anh crop quanh vung
+  crop_margin_frac: 1.0                # crop = box vung noi them 100 % moi phia, toi thieu 256 px
+  crop_min_px: 256
+  prompt: >-
+    This is a close-up crop of a cable from an inspection image. If something on the cable looks damaged or abnormal,
+    name it in 1-3 words of your own. If the cable looks normal, answer "normal". Answer with the name only.
+
+scoring:
+  positive: anomaly
+  threshold: youden_on_train_dev       # LAC QUAN + so cheo theo nhom (giong EXP-020)
+  bootstrap: {n: 2000, seed: 0, cluster: physical_unit_id}
+
+criteria:
+  C0_valid: "moi anh train_fit good + train_dev trich dac trung xong; SAM 3 + dat ten chay xong; VRAM dinh <= 6 GB"
+  C1_report: "E10 cap anh co diem: AUROC (chinh) + AP + P / R / F1 tai nguong + TP/FN/FP/TN + KTC nhom; rieng luot co ca 2 nhan; so EXP-017 / 018"
+  C2_location: "moi anh: point + OBB tu heatmap va tu mask SAM 3 + ten Qwen; anh ghep Andy xem (khong co gold vi tri LineVue)"

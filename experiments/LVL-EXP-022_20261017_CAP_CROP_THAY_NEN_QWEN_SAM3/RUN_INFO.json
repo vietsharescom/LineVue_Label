@@ -1,0 +1,18 @@
+{
+ "exp": "LVL-EXP-022",
+ "command": [
+  "python",
+  "experiments/LVL-EXP-022_20261017_CAP_CROP_THAY_NEN_QWEN_SAM3/exp022.py",
+  "--variant",
+  "bgfill"
+ ],
+ "git_commit": "3b083010d558fd182ff0c283668b8782e99adf0e",
+ "git_dirty": true,
+ "python": "3.11.9",
+ "platform": "Windows-10-10.0.26200-SP0",
+ "gpu": "NVIDIA GeForce RTX 2060, 6144 MiB",
+ "started_utc": "2026-10-17T22:45:43+00:00",
+ "log": "runs/LVL-EXP-022/stdout_20261017T224543Z.log",
+ "exit_code": 0,
+ "ended_utc": "2026-10-17T22:50:56+00:00"
+}

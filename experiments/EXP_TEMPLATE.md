@@ -10,7 +10,7 @@ Owner: Andy Phan | Author: Claude | Chạy: `python scripts/run_exp.py LVL-EXP-N
 | Câu hỏi | Trả lời |
 |---|---|
 | Mục đích | Đánh giá model nào, trên gold set nào, để quyết gì |
-| Chỉ số | F1 / P / R @ IoU … (vì sao không AUROC …) |
+| Chỉ số | Chỉ số **chính chuẩn** theo loại đầu ra (AIMS_MANUAL §13.1 **bảng E10**: detect có điểm → mAP@[.5:.95] + AP50; VLM box → P / R / F1 @ IoU 0,5; mask → mask AP hoặc mIoU + Dice; cấp ảnh → AUROC hoặc P / R / F1) + số phụ nếu có (ghi "phụ"); không tính được chỉ số chuẩn → vì sao |
 | Đầu vào | Ảnh từ dataset nào, hay output của model trước (model nào) |
 | Đầu ra | Box / điểm / mask / OBB … |
 | Độ chính xác | Số chính + KTC |
@@ -20,8 +20,9 @@ Owner: Andy Phan | Author: Claude | Chạy: `python scripts/run_exp.py LVL-EXP-N
 
 ## 1. Mục tiêu
 ## 2. Kế hoạch + tiêu chí đạt (chốt TRƯỚC khi chạy — không sửa sau)
-| Tiêu chí | Ngưỡng | Đơn vị đếm |
-|---|---|---|
+Chỉ số chính lấy theo **bảng E10** (AIMS_MANUAL §13.1) cho đúng loại đầu ra; ghi lớp dương, đơn vị đếm, KTC 95 % bootstrap theo nhóm.
+| Tiêu chí | Chỉ số (bảng E10, chính / phụ) | Ngưỡng | Đơn vị đếm |
+|---|---|---|---|
 ## 3. Cách chạy (dữ liệu + thẻ LVL-DS, model, config.yaml, seed)
 ## 4. Kết quả (số ghi mức V0–V3; hình chèn tại chỗ: `![mô tả](figs/ten.png)`)
 ## 5. Kết luận: ĐẠT / KHÔNG ĐẠT

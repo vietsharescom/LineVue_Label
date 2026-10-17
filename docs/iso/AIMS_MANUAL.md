@@ -1,5 +1,8 @@
-# AIMS_MANUAL.md — Sổ tay quản lý dự án LineVue_Label (LVL) | ISO/IEC 42001 + ISO 9001 Cl.7.5 + ISO/IEC/IEEE 29148 | v2.3 DRAFT
+# AIMS_MANUAL.md — Sổ tay quản lý dự án LineVue_Label (LVL) | ISO/IEC 42001 + ISO 9001 Cl.7.5 + ISO/IEC/IEEE 29148 | v2.4 DRAFT
 # Version History:
+# v2.5  2026-10-17  **APPROVED** — §11b luật **Q4b**: đầu mỗi câu trả lời ghi `Tin #NNN` (Andy #627 "ở mỗi tin nhắn của andy andy có thể xem biết mã số mấy?" → #628 "ok").
+# v2.4  2026-10-17  **APPROVED phần E10** — Andy #613 "duyệt" (các phần DRAFT v2.1–v2.3 giữ nguyên trạng thái) — §13.1 luật **E10 + bảng chỉ tiêu chuẩn theo loại đầu ra** (box có / không điểm, OBB, mask, điểm, cấp ảnh, anomaly; COCO / VOC / DOTA / MVTec AD)
+#                    (Andy #612: "hãy bổ sung bộ tiêu chuẩn này vào tương ứng ví dụ detect cần bộ nào và mask dùng loại nào theo chuẩn" — `docs/records/source/20261017_andy_chuan_chi_so.md`); EXP_TEMPLATE §0 / §2 trỏ E10.
 # v2.3  2026-10-17  DRAFT — §8 L3 / §12 C2 / §13 dữ liệu: **ngoại lệ dataset LineVue** (QĐ 36, Andy #523 / #524: "được toàn quyền dùng data này. kể cả đưa ra ngoài. đây đang thử nghiệm" · "được phép lên gpt git hub..."):
 #                    LineVue được gửi dịch vụ AI ngoài và được đưa lên GitHub; đưa ảnh vào git vẫn hỏi Andy trước (~1 GB, L4). Dữ liệu khách khác giữ luật cũ.
 # v2.2  2026-10-16  DRAFT — §4 / §13.1 nơi lưu báo cáo (Andy #442 / #443: "báo cáo hằng ngày hay báo cáo dự án lưu trong report; exp là kế hoạch và báo cáo trên từng thí nghiệm" · "daily thì cứ vậy, tôi đang nói exp và meeting"):
@@ -141,6 +144,8 @@ Andy 2026-10-10: *"folder hay file nào giữ lại đều có ý nghĩa và có
 | `scripts/linevue_manifest.py` · `src/lvl/manifest.py` · `configs/projects/linevue.project.yaml` · `tests/test_lvl_manifest.py` | S0-A LineVue: manifest (sha256, dHash, lượt, khung) + nhóm ứng viên + phép chia v1 bằng `Splitter` FID-009 → `projects/linevue/` (ngoài git); không chạy lại khi `split/v1/events.jsonl` đã có | FID-011 S0-A · LVL-DS-002 | Claude · khi đổi luật nhóm / split_version |
 | `scripts/linevue_s0a_check.py` | kiểm thêm S0-A: bộ ảnh trùng tuyệt đối + cặp dHash gần trùng theo cặp tập | FID-011 S0-A · LVL-DS-002 | Claude |
 | `scripts/linevue_frame_quality.py` | khung chồng lấp (khoảng cách khung + dHash giữa khung kề) + khung trống / tối / mờ trên bộ sạch LineVue → `projects/linevue/frame_quality.csv` + 2 ảnh ghép figs RPT-014 (Andy #602) | LVL-RPT-014 §1.4 | Claude |
+| `scripts/linevue_cable_mask.py` | bộ LineVue **chỉ dây cáp** → `data/clean/LineVue_v1_cable/{crop, bgfill, mask}/` (ngoài git): Qwen 2B box "the cable" → SAM 3 mask nới 12 px → crop xoay 90° không nội suy + thay nền xám; PNG không nén mất; nguồn chất lượng cao nhất (PNG gốc cho `old_defect_folder`); `cable_map_*.csv` sha256 + cờ; ảnh ghép kiểm 20 ảnh; không sửa `data/raw` / `LineVue_v1` (Andy #658 / #662) | LVL-EXP-022 · LVL-RPT-015 §7.2 · LVL-DS-002 | Claude |
+| `scripts/linevue_split_similarity.py` | kiểm "~12 khung giống hệt" + rò giữa các tập của phép chia LineVue: cỡ nhóm, dHash khung kề trong nhóm, cặp gần giống khác tập, khung kề khác tập (Andy #615); chỉ đọc manifest | LVL-RPT-014 §2.3 | Claude |
 | `scripts/linevue_clean.py` | P0' làm sạch LineVue → `data/clean/LineVue_v1/` (ngoài git): bỏ ảnh trùng (giữ 1), PNG → JPEG RGB giữ cỡ, còn lại hardlink; `clean_map.csv`; không sửa `data/raw/` | FID-011 v2.2 · LVL-DS-002 · LVL-RPT-014 | Claude · không sinh lại v1 |
 | `scripts/linevue_inventory.py` | kiểm kê từng ảnh LineVue (định dạng thật, mode, cỡ, đọc hỏng, trùng, nguồn, lượt, khung, nhãn, vai trò split v3) → `projects/linevue/inventory.csv` + bảng vấn đề (Andy #573) | FID-011 · LVL-DS-002 | Claude |
 | `scripts/linevue_image_meta.py` | in metadata bên trong tệp ảnh LineVue (định dạng thật, mode, EXIF, info) — kiểm ảnh có ghi lượt / khung không (Andy #545) | FID-011 S0-A · LVL-DS-002 | Claude |
@@ -268,6 +273,7 @@ mới vừa làm 1 việc thì việc khác nhảy tới thế là toàn bộ vi
 | Q2 Một việc | Tối đa **1** dòng `ĐANG LÀM`. Việc mới chen vào → `CHỜ`, làm tiếp việc đang dở; chỉ chuyển ngay khi Andy nói "gấp / làm ngay" — khi đó việc đang dở về `CHỜ` và ghi **làm tới đâu** vào WORKING_ON |
 | Q3 Câu hỏi nhanh | Câu hỏi trả lời được ngay (giải thích, "file này làm gì") → trả lời luôn, không cần dòng hàng đợi, rồi quay lại việc đang làm |
 | Q4 Dòng tình trạng | **Cuối mỗi câu trả lời** có 1 dòng: `Hàng đợi: đang làm #K · chờ #… · xong #…` |
+| Q4b Số tin hiển thị | **Đầu mỗi câu trả lời** ghi số tin của Andy vừa nhận: `Tin #NNN` (cùng số dòng hàng đợi; Andy nhắc lại bằng "#NNN"). Mọi tin của Andy đều được cấp số, kể cả câu hỏi nhanh (Q3). Không gọi phương án / việc bằng số tin — ghi vào tài liệu có mã rồi gọi bằng mã (Andy #626–#628) |
 | Q5 Xong việc | Đánh `XONG` + bằng chứng ngắn, lấy việc `CHỜ` kế tiếp (theo thứ tự, trừ khi Andy đổi) |
 | Q6 Cuối phiên | Việc chưa xong **không được mất**: chuyển thành PA / CT trong VIỆC MỞ (`CHUYỂN → CT-NNN`); `end` báo danh sách này cho Andy |
 **Máy nhắc:** hook `UserPromptSubmit` in **hàng đợi hiện tại** (đang làm + các việc chờ) cùng dòng nhắc §8.1 ở **mỗi lượt** → việc chờ luôn nằm trước mắt Claude; `SessionStart` (kể cả sau compact) nạp cả hàng đợi.
@@ -334,6 +340,24 @@ runs/LVL-EXP-001/  NGOÀI GIT: checkpoint, dự đoán đầy đủ, log (stdout
 | E7 | **DONE ⇒ đủ bộ** (Andy #437, CA-015 R1): `config.yaml` (EXP dùng lại cấu hình EXP khác → `config.yaml` trỏ `uses_config` + hằng số trong mã) · `RUN_INFO.json` · `results/` (chỉ tiêu) · `figs/` (hình, README liên kết) · **`report_vX.Y.docx` đúng version README** (bản tiếng Anh thêm `_EN`). check_docs kiểm |
 | E8 | Tệp Word trong thư mục EXP chỉ được tên `report_vX.Y[_EN].docx` (CA-015 R3). Báo cáo **họp / dự án** → `docs/records/reports/` (LVL-RPT); bản đã gửi / trình bày → `docs/records/sent/` (§4). check_docs kiểm |
 | E9 | Một thí nghiệm **chỉ một nơi** báo cáo: không chép số / hình của một EXP ra RPT riêng; RPT chỉ tổng hợp ≥ 2 EXP hoặc cho buổi họp và **trỏ bằng mã** (E1) |
+| E10 | **Chỉ tiêu theo chuẩn, chọn theo loại đầu ra** (Andy #612): mọi EXP / RPT có số đo ghi **chỉ số chính chuẩn** ở bảng E10 dưới đây cho đúng loại đầu ra; chỉ số riêng LVL (vd F1 @ IoU 0,3 thang cũ) chỉ là **số phụ**, ghi rõ "phụ". Không tính được chỉ số chuẩn → ghi vì sao (vd "VLM không có điểm tin cậy") |
+
+**Bảng E10 — chỉ tiêu chuẩn theo loại đầu ra** (mức V2: chuẩn công khai COCO / PASCAL VOC / DOTA / MVTec AD; công cụ đã có trong dự án: `pycocotools`, `anomalib`)
+| Loại đầu ra (ví dụ model) | Chỉ số chính (chuẩn) | Bắt buộc kèm | Cách tính |
+|---|---|---|---|
+| **Box có điểm tin cậy** — detect (RF-DETR, YOLO, SAM 3 khi tìm bằng chữ) | **mAP@[.5:.95]** (chuẩn COCO) | **AP50** (chuẩn VOC) · AP75 · AP từng lớp · AR@100 · P / R / F1 tại ngưỡng vận hành (ngưỡng chọn trên dev, không chọn trên test) | `pycocotools` `COCOeval(iouType="bbox")` |
+| **Box không có điểm** — VLM zero-shot (Qwen, GPT) | **P / R / F1 @ IoU 0,5** (ghép 1-1) | P / R / F1 @ IoU 0,3 (phụ, so số cũ) · số box / ảnh · tỉ lệ ảnh không có box · báo nhầm trên ảnh tốt. **Không dựng mAP bằng điểm tự đặt**; lấy được xác suất token → coi là điểm → dòng trên | `src/lvl` chấm Hungarian 1-1 |
+| **Box xoay (OBB)** | **mAP@0.5** theo IoU đa giác (chuẩn DOTA) | P / R / F1 @ IoU 0,5 | IoU đa giác |
+| **Mask instance có điểm** — segment + detect (SAM 3, RF-DETR seg) | **mask AP@[.5:.95]** (chuẩn COCO) | mask AP50 · AP75 · AR@100 | `COCOeval(iouType="segm")` |
+| **Mask từ prompt cho trước** — SAM 3 nhận box / điểm gold (không có bài toán tìm vật) | **mIoU** (IoU mask trung bình theo vật) | **Dice** trung bình · tỉ lệ vật IoU ≥ 0,5 / ≥ 0,75 · vật mảnh (cáp, vết nứt): clDice tuỳ chọn | IoU / Dice từng mask với gold |
+| **Phân vùng ngữ nghĩa (pixel)** | **mIoU theo lớp** | Dice / F1 pixel từng lớp | ma trận nhầm lẫn pixel |
+| **Điểm (point)** — VLM chỉ điểm | **P / R / F1 point-in-box** (ghép 1-1) | point-in-mask (khi có mask gold) · số điểm / ảnh. Không có chuẩn công khai → ghi "chuẩn nội bộ LVL" | điểm nằm trong box / mask gold |
+| **Cấp ảnh, có điểm** — ảnh lỗi / tốt | **AUROC cấp ảnh** | AP (AUPR) · Recall @ FPR cố định (vd FPR 5 %) · P / R / F1 tại ngưỡng vận hành · ma trận TP / FN / FP / TN | `sklearn.metrics` |
+| **Cấp ảnh, chỉ có / không** — VLM trả lời yes / no | **P / R / F1** (lớp dương = lỗi) | TPR · FPR · TPR − FPR (chỉ số Youden J) · ma trận TP / FN / FP / TN | đếm |
+| **Phát hiện bất thường** (anomalib) | **AUROC cấp ảnh** + **AUPRO** (FPR ≤ 0,3; chuẩn MVTec AD) | AUROC pixel · F1 cấp ảnh tại ngưỡng vận hành | `anomalib` metrics |
+
+Luật chung bảng E10: (a) **KTC 95 % bootstrap theo nhóm** (khung / lượt; FID-011) cho chỉ số chính; (b) ghi **đơn vị đếm** (box / vật / ảnh / pixel) và **lớp dương**; (c) báo **theo lớp** khi có lớp, kèm bản gộp; (d) báo cáo gửi James vẫn chỉ P / R / F1 + 1 câu kết (#451), chỉ số chuẩn đầy đủ nằm ở README / Word của EXP; (e) EXP đã DONE không sửa (E4) — chấm lại theo E10 → mã EXP mới.
+
 Báo cáo tổng hợp (LVL-RPT) cùng kiểu: thư mục `docs/records/reports/LVL-RPT-NNN_YYYYMMDD_TEN/` (README + figs + docx). Bản đã gửi → chép thêm vào `sent/` (§4).
 
 ### 13.2 Dataset

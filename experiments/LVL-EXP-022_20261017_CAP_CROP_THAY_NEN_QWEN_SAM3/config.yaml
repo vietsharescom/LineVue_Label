@@ -1,0 +1,12 @@
+# LVL-EXP-022 — cau hinh. Buoc S0 = hang so trong scripts/linevue_cable_mask.py (PROMPT, SEG, DILATE_PX 12, PAD_PX 16, BG 128, co iou < 0,9);
+# buoc S1 / S2 = dung lai cau hinh EXP-021 (AIMS §13.1 E7 uses_config) — exp022.py doc EXP-021/config.yaml, chi doi data.root theo bien the.
+exp: LVL-EXP-022
+seed: 0
+uses_config: experiments/LVL-EXP-021_20261017_PHUONG_AN_B_QWEN_SAM3_POINT_OBB/config.yaml
+s0_script: scripts/linevue_cable_mask.py
+data:
+  dataset_card: LVL-DS-002
+  cable_set: data/clean/LineVue_v1_cable      # crop / bgfill / mask (ngoai git)
+  roles: {bank: train_fit good, eval: train_dev}
+variants: [crop, bgfill]                      # B2a / B2b
+bank_rule: "anh co co (sam3_iou_lt_0.9 / mask_lt_1pct / mask_gt_40pct / empty_mask / no_box) khong vao bo nho; cham bao rieng"

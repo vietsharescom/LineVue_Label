@@ -1,0 +1,11 @@
+# LVL-EXP-024 — lam sach bo nho anh tot + gom vung. Chot TRUOC khi chay (README §2).
+exp: LVL-EXP-024
+seed: 0
+uses_config: experiments/LVL-EXP-021_20261017_PHUONG_AN_B_QWEN_SAM3_POINT_OBB/config.yaml   # S1 giong EXP-021 / 022 (bo nho 10 % o / anh, diem anh top 1 %)
+data: {cable_set: data/clean/LineVue_v1_cable, variants: [bgfill, crop], bank: train_fit good (bo anh co), eval: train_dev}
+removal_pct: [0, 2, 5, 10]          # bo r % o hiem nhat (1 - cos toi o giong nhat cua ANH TOT KHAC); r = 0 = tai lap EXP-022
+regions:
+  sigma_cells: 1.0                  # lam muot heatmap (don vi o)
+  thr_pct_good_cells: 99.0          # nguong vung = phan vi 99 diem o DA LAM MUOT cua anh tot train_dev
+  drop_mask_border: true            # bo o sat vien mask cap (xoi mon 1 o)
+  top_k: 3

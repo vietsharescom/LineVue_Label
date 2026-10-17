@@ -1,0 +1,11 @@
+# LVL-EXP-023 — B2c: crop day cap + to mau ngoai mask (xam / xanh la) + chuan hoa sang. Chot TRUOC khi chay (README §2).
+exp: LVL-EXP-023
+seed: 0
+uses_config: experiments/LVL-EXP-021_20261017_PHUONG_AN_B_QWEN_SAM3_POINT_OBB/config.yaml   # S1 / S2 giong het EXP-021 / 022
+s0_from: data/clean/LineVue_v1_cable          # mask + khung crop + xoay cua EXP-022 (khong tao lai mask)
+variants:
+  crop_gray:        {outside_mask_rgb: [128, 128, 128], clahe: false}   # B2c-1
+  crop_green:       {outside_mask_rgb: [0, 160, 60],   clahe: false}    # B2c-2
+  crop_green_clahe: {outside_mask_rgb: [0, 160, 60],   clahe: {space: Lab-L, clip_limit: 2.0, tile: [8, 8]}}   # B2c-3
+data: {dataset_card: LVL-DS-002, bank: train_fit good (bo anh co), eval: train_dev}
+compare: {baselines: [EXP-022 crop (B2a), EXP-022 bgfill (B2b)], test: paired bootstrap 2000 theo physical_unit_id, seed 0}

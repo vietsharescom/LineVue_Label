@@ -1,5 +1,5 @@
 # LVL-EXP-017 — Qwen3-VL 2B / 4B zero-shot không lớp trên ảnh LineVue thật, chấm cấp ảnh theo nhãn khách
-ID: LVL-EXP-017 | Version: v1.7 | Status: DONE | Date: 2026-10-17
+ID: LVL-EXP-017 | Version: v1.8 | Status: DONE | Date: 2026-10-17
 Truy vết: SRS-P1-002 / 003 (Qwen tại chỗ, đo thực thi) · SRS-CS-005 · SRS §5b D-06 / D-07 / D-08 / D-09 · [LVL-FID-011 v3.1](../../docs/features/LVL-FID-011_20261017_STAGE0_DETECT_DISCOVER.md) bước A · [LVL-DS-002](../../docs/records/datasets/LVL-DS-002_20261017_LINEVUE.md) (bộ sạch + phép chia v4) · cùng prompt [EXP-014](../LVL-EXP-014_20261016_QWEN_NO_CLASS_HYDRO_GOLD/README.md) · Andy #585 "duyệt và chạy ngay" + #586 "chỉ dùng qwen"
 Owner: Andy Phan | Author: Claude | Chạy: `python scripts/run_exp.py LVL-EXP-017 -- python experiments/LVL-EXP-017_20261017_QWEN_ZEROSHOT_LINEVUE_IMAGE_LEVEL/exp017.py --set sample50` rồi `--set train_dev` ([exp017.py](exp017.py), [config.yaml](config.yaml)) | Phần nặng: `runs/LVL-EXP-017/` (ngoài git)
 
@@ -7,6 +7,7 @@ Owner: Andy Phan | Author: Claude | Chạy: `python scripts/run_exp.py LVL-EXP-0
 | Câu hỏi | Trả lời |
 |---|---|
 | Mục đích | Qwen chạy tại máy, chỉ prompt "defect on the cable" (không khai lớp), nhận ra ảnh lỗi LineVue tốt đến đâu |
+| Phương án / biến thể | **Phương án A — biến thể A1** (hỏi Qwen bằng chữ, prompt chung, nhãn ép "defect") · [RPT-015 sơ đồ mã](../../docs/records/reports/LVL-RPT-015_20261017_STAGE0_QWEN_SAM3_LINEVUE/README.md) |
 | Chỉ số | P / R / F1 cấp ảnh + báo nhầm trên ảnh tốt; theo nhóm khung + KTC 95 %; theo lượt |
 | Đầu vào | Bộ sạch LineVue v1, phép chia v4: **mẫu 50 ảnh** (25 lỗi / 25 tốt) của `train_dev` → toàn bộ `train_dev` (157 lỗi / 139 tốt) |
 | Đầu ra | point / box mỗi ảnh (lưu thô); ảnh "có lỗi" = ≥ 1 đề xuất đọc được |
@@ -228,6 +229,7 @@ EXP-014 chạy trên **Hydro** (không phải LineVue); EXP-017 là lần đầu
 ## 7. Lịch sử
 | Version | Date | Thay đổi |
 |---|---|---|
+| v1.8 | 2026-10-17 | Sửa nhỏ (Andy tin #666): dòng §0 "Phương án / biến thể" theo sơ đồ mã RPT-015; Word `report_v1.8.docx`; không đổi số / kết luận |
 | v1.0 | 2026-10-17 | Kế hoạch APPROVED (Andy #585 "viết lại fid cập nhật tôi duyệt và chạy ngay" + #586 "chỉ dùng qwen") |
 | v1.1 | 2026-10-17 | DONE — chạy sample50 + train_dev (2 model × 2 dạng, 1.184 lượt); kết quả §0 / §4–6; Word `report_v1.1.docx` |
 | v1.7 | 2026-10-17 | Andy #600 (insp 40 trông rất cao; insp là gì; cần master table): §4.0 **bảng tổng** (insp NN ghi rõ là suy luận từ tên tệp, #601; sửa dòng chèn bị mất backtick) TP / FN / FP / TN / P / R / F1 / FPR / TPR − FPR — tổng + theo lượt cho 4 cấu hình (`summary_table.py`), ⚠ lượt < 5 ảnh; Hình 2 ghi đúng / tổng trên cột + làm mờ lượt < 5 ảnh; giải thích "insp NN"; Word `report_v1.7.docx` |

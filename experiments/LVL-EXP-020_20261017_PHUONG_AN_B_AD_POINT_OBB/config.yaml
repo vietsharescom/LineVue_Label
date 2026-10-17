@@ -1,0 +1,44 @@
+# LVL-EXP-020 v1.0 — Phuong an B (LVL-RPT-014 §5.1) buoc B2 + B3: model tim loi hoc tu du lieu khach -> diem cap anh + heatmap -> POINT + OBB.
+# Tham so CHOT TRUOC khi chay (README §2). Sua sau APPROVED = ma EXP moi (AIMS §13.1 E4).
+exp: LVL-EXP-020
+seed: 0
+
+data:
+  dataset_card: LVL-DS-002
+  root: data/clean/LineVue_v1
+  manifest: projects/linevue/split/v4/manifest.json
+  fit_role: train_fit                  # hoc: anh good (bo nho kNN) + ca anomaly / good (probe)
+  eval_role: train_dev                 # cham; hold / de thi KHONG mo
+  sample50_from: experiments/LVL-EXP-017_20261017_QWEN_ZEROSHOT_LINEVUE_IMAGE_LEVEL/results/images_sample50.txt
+
+features:
+  model: facebook/dinov2-small         # Apache-2.0 (V2, model card cong khai); co san trong HF cache, local_files_only
+  input_wh: [896, 504]                 # boi so 14 (patch), giu ti le 16:9 cua 1920 x 1080 -> luoi 64 x 36 = 2.304 o
+  dtype: fp16
+
+knn:                                   # B2 — kieu PatchCore / AnomalyDINO: khoang cach cosin toi o gan nhat trong bo nho anh good
+  bank_frac: 0.10                      # lay ngau nhien 10 % o cua anh good train_fit (seed 0) — khong dung coreset tham lam
+  image_score: top1pct_mean            # diem anh = trung binh 1 % o co khoang cach lon nhat
+  chunk: 512
+
+probe:                                 # B3 — hoi quy logistic tren dac trung anh (CLS + trung binh o), hoc nhan anomaly / good cua train_fit
+  C: 1.0
+  class_weight: balanced
+  max_iter: 2000
+
+regions:                               # dau ra vi tri tu heatmap kNN (Andy tin #631 "point va obb")
+  blur_sigma_px: 6
+  pixel_thr_pct_good: 99.5             # nguong o = phan vi 99,5 cua diem o tren anh good train_dev
+  min_area_px: 400
+  top_k: 3                             # moi anh toi da 3 vung; point = dinh vung, OBB = geometry.mask_obb(vung)
+
+scoring:
+  positive: anomaly
+  threshold: youden_on_train_dev       # P / R / F1 tai nguong J lon nhat tren chinh train_dev (LAC QUAN — ghi ro) + so cheo theo nhom (crossfit)
+  bootstrap: {n: 2000, seed: 0, cluster: physical_unit_id}
+  report_by: [image, group, run, runs_with_both_labels]
+
+criteria:
+  C0_valid: "moi anh train_fit / train_dev doc + trich dac trung xong; VRAM dinh <= 6 GB; ghi so anh loi"
+  C1_report: "E10 cap anh co diem: AUROC (chinh) + AP + P / R / F1 tai nguong + TP/FN/FP/TN + KTC nhom; rieng cac luot co ca 2 nhan; so EXP-017 / 018"
+  C2_location: "moi anh: point + OBB + diem vung; anh ghep cho Andy xem (khong co gold vi tri LineVue)"

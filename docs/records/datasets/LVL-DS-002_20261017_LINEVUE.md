@@ -1,5 +1,5 @@
 # LVL-DS-002 — LineVue (dữ liệu khách, chỉ nhãn cấp ảnh)
-ID: LVL-DS-002 | Version: v0.3 | Status: DRAFT | Date: 2026-10-17
+ID: LVL-DS-002 | Version: v0.4 | Status: DRAFT | Date: 2026-10-17
 Đường dẫn: `data/raw/LineVue data/` (ngoài git — QĐ 36 / Andy #533 "để ở thư mục data dự án. git lên nặng chưa cần")
 
 | Mục | Giá trị |
@@ -58,6 +58,17 @@ Gộp (union-find) các nhóm có cặp ảnh dHash trùng 0 bit (279 cặp, k�
 | loại (đệm khung) | — | 1 |
 Ghi chú: hold còn 22 nhóm lỗi (v3: 41) do 36 ảnh không lượt / khung bắt buộc vào train + salt mới chia lại ngẫu nhiên — đánh giá chính theo §1b FID-011 (gold cấp ảnh), không chờ gold người gán.
 
+## Bộ chỉ dây cáp `LineVue_v1_cable` (LVL-EXP-022 bước S0, Andy #658 / #662 — V0 2026-10-17)
+Tạo bằng [`scripts/linevue_cable_mask.py`](../../../scripts/linevue_cable_mask.py); **không sửa** `data/raw` / `data/clean/LineVue_v1`. Đường dẫn `data/clean/LineVue_v1_cable/` (ngoài git, 681 MB).
+| Mục | Giá trị |
+|---|---|
+| Phạm vi | **882 ảnh** = 586 `good` `train_fit` + 296 `train_dev` (phép chia v4) · thêm 1 ảnh đề thi f81744 do kiểm 20 ảnh (**CA-021** — không dùng chấm / bộ nhớ) |
+| Nguồn | JPEG gốc khách (bộ sạch hardlink, giống từng byte); `old_defect_folder` = **PNG gốc** `data/raw/LineVue data` (`source_kind = raw_png`) |
+| Cách làm | Qwen3-VL 2B box *"the power cable (the thick braided metal wire)"* → SAM 3 (`Sam3TrackerModel`) nhận box → mask nới 12 px |
+| Tệp | `crop/` (khung bao mask + lề 16 px, xoay đúng 90° bằng `np.rot90` — không nội suy, độ phân giải gốc) · `bgfill/` (ngoài mask = xám 128) · `mask/` (8 bit) — **PNG không nén mất**, đường dẫn như gốc, đuôi `.png` · `boxes_qwen.json` · `cable_map_full.csv` (sha256 nguồn + 3 tệp mới, box, điểm SAM 3, diện tích, khung, cờ) · `cable_map_qa20.csv` |
+| Kết quả | **882 / 882 có mask**; mask trung vị **15,9 %** ảnh (7,6–25,3 %); cờ `sam3_iou_lt_0.9`: **3** ảnh (đều `old_video_1` — cáp xa, iou 0,84–0,87; 2 `train_fit` → không vào bộ nhớ, 1 `train_dev` → báo riêng) |
+| Kiểm mắt 20 ảnh | 19 / 20 đúng dây cáp; sai: ống thép f81744 (iou 0,70) — [ảnh ghép](../../../experiments/LVL-EXP-022_20261017_CAP_CROP_THAY_NEN_QWEN_SAM3/figs/qa20_cable_mask.png) |
+
 ## Phép chia v3 (hồ sơ) (FID-011 v2.0, P0 ghi sổ 2026-10-17, Andy #564 / #566)
 Mọi ảnh vào phép chia (18 miền: 13 lượt + 4 `old_video` + `old_defect_folder`); đơn vị = `physical_unit_id` (130 đơn vị lỗi, 689 đơn vị tốt; 287 cặp dHash 0 bit gộp); **đề thi = trọn `inspection_14`**; ảnh tốt vào bể hold `good_hold_frac` 0,15; dev = 20 % đơn vị train. Salt `linevue-split-v3-20261017`; `split/v3/manifest.json` sha256 `914ec86376057eff…`, `events.jsonl` `d1f388870a07c397…`, snapshot `f993e657e30acb14…`, config_hash `5583d55150092b05…`; `check_leaks` 0; loại 1 ảnh tốt (đệm khung).
 
@@ -79,6 +90,7 @@ Mọi ảnh vào phép chia (18 miền: 13 lượt + 4 `old_video` + `old_defect
 ## Lịch sử
 | Version | Date | Thay đổi |
 |---|---|---|
+| v0.4 | 2026-10-17 | Bộ chỉ dây cáp `LineVue_v1_cable` (EXP-022 S0, Andy #658 / #662): 882 ảnh, crop + thay nền + mask PNG không nén mất, sổ sha256, 3 ảnh cờ; CA-021 |
 | v0.1 | 2026-10-17 | Bản đầu — FID-011 S0-A (Andy #528 duyệt, #534): manifest + nhóm ứng viên + phép chia v1 + kiểm trùng / gần trùng |
 | v0.3 | 2026-10-17 | Phép chia v3 = bản dùng (FID-011 v2.0 P0): mọi ảnh, đề thi `inspection_14`, ảnh tốt 15 % vào hold, dev trong train |
 | v0.2 | 2026-10-17 | Phép chia v2 (FID-011 v1.1, Andy #537): đơn vị lỗi vật lý tạm, 94 đơn vị lỗi; so v1 / v2 |

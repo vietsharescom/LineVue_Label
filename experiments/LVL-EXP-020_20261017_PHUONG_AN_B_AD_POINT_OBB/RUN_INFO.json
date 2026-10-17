@@ -1,0 +1,18 @@
+{
+ "exp": "LVL-EXP-020",
+ "command": [
+  "python",
+  "experiments/LVL-EXP-020_20261017_PHUONG_AN_B_AD_POINT_OBB/exp020.py",
+  "--limit",
+  "5"
+ ],
+ "git_commit": "3b083010d558fd182ff0c283668b8782e99adf0e",
+ "git_dirty": true,
+ "python": "3.11.9",
+ "platform": "Windows-10-10.0.26200-SP0",
+ "gpu": "NVIDIA GeForce RTX 2060, 6144 MiB",
+ "started_utc": "2026-10-17T19:51:36+00:00",
+ "log": "runs/LVL-EXP-020/stdout_20261017T195136Z.log",
+ "exit_code": 0,
+ "ended_utc": "2026-10-17T19:53:59+00:00"
+}

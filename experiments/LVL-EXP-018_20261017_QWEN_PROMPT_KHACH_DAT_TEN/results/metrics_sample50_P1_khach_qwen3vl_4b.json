@@ -1,0 +1,700 @@
+{
+ "exp": "LVL-EXP-018",
+ "set": "sample50",
+ "model": "qwen3vl_4b",
+ "prompt": "P1_khach",
+ "image_level": {
+  "n": 50,
+  "tp": 24,
+  "fn": 1,
+  "fp": 24,
+  "tn": 1,
+  "precision": 0.5,
+  "recall": 0.96,
+  "f1": 0.6575,
+  "tpr": 0.96,
+  "fpr": 0.96,
+  "youden": 0.0
+ },
+ "group_level": {
+  "n": 45,
+  "tp": 19,
+  "fn": 1,
+  "fp": 24,
+  "tn": 1,
+  "precision": 0.4419,
+  "recall": 0.95,
+  "f1": 0.6032,
+  "tpr": 0.95,
+  "fpr": 0.96,
+  "youden": -0.01
+ },
+ "ci95_group_bootstrap": {
+  "f1": [
+   0.5,
+   0.7816
+  ],
+  "youden": [
+   -0.1154,
+   0.1111
+  ]
+ },
+ "unreadable": 0,
+ "sec_median": 2.578,
+ "vram_peak_mb_max": 3589,
+ "by_run": {
+  "inspection_04": {
+   "n": 5,
+   "tp": 2,
+   "fn": 0,
+   "fp": 3,
+   "tn": 0,
+   "precision": 0.4,
+   "recall": 1.0,
+   "f1": 0.5714,
+   "tpr": 1.0,
+   "fpr": 1.0,
+   "youden": 0.0
+  },
+  "inspection_05": {
+   "n": 5,
+   "tp": 2,
+   "fn": 0,
+   "fp": 3,
+   "tn": 0,
+   "precision": 0.4,
+   "recall": 1.0,
+   "f1": 0.5714,
+   "tpr": 1.0,
+   "fpr": 1.0,
+   "youden": 0.0
+  },
+  "inspection_09": {
+   "n": 3,
+   "tp": 0,
+   "fn": 0,
+   "fp": 3,
+   "tn": 0,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "tpr": null,
+   "fpr": 1.0,
+   "youden": null
+  },
+  "inspection_15": {
+   "n": 2,
+   "tp": 0,
+   "fn": 0,
+   "fp": 2,
+   "tn": 0,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "tpr": null,
+   "fpr": 1.0,
+   "youden": null
+  },
+  "inspection_19": {
+   "n": 6,
+   "tp": 3,
+   "fn": 1,
+   "fp": 1,
+   "tn": 1,
+   "precision": 0.75,
+   "recall": 0.75,
+   "f1": 0.75,
+   "tpr": 0.75,
+   "fpr": 0.5,
+   "youden": 0.25
+  },
+  "inspection_20": {
+   "n": 3,
+   "tp": 3,
+   "fn": 0,
+   "fp": 0,
+   "tn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "tpr": 1.0,
+   "fpr": null,
+   "youden": null
+  },
+  "inspection_29": {
+   "n": 3,
+   "tp": 1,
+   "fn": 0,
+   "fp": 2,
+   "tn": 0,
+   "precision": 0.3333,
+   "recall": 1.0,
+   "f1": 0.5,
+   "tpr": 1.0,
+   "fpr": 1.0,
+   "youden": 0.0
+  },
+  "inspection_40": {
+   "n": 3,
+   "tp": 1,
+   "fn": 0,
+   "fp": 2,
+   "tn": 0,
+   "precision": 0.3333,
+   "recall": 1.0,
+   "f1": 0.5,
+   "tpr": 1.0,
+   "fpr": 1.0,
+   "youden": 0.0
+  },
+  "inspection_47": {
+   "n": 5,
+   "tp": 5,
+   "fn": 0,
+   "fp": 0,
+   "tn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "tpr": 1.0,
+   "fpr": null,
+   "youden": null
+  },
+  "old_defect_folder": {
+   "n": 7,
+   "tp": 7,
+   "fn": 0,
+   "fp": 0,
+   "tn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "tpr": 1.0,
+   "fpr": null,
+   "youden": null
+  },
+  "old_video_1_20240617": {
+   "n": 2,
+   "tp": 0,
+   "fn": 0,
+   "fp": 2,
+   "tn": 0,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "tpr": null,
+   "fpr": 1.0,
+   "youden": null
+  },
+  "old_video_2_20240617": {
+   "n": 2,
+   "tp": 0,
+   "fn": 0,
+   "fp": 2,
+   "tn": 0,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "tpr": null,
+   "fpr": 1.0,
+   "youden": null
+  },
+  "old_video_3_20240617": {
+   "n": 2,
+   "tp": 0,
+   "fn": 0,
+   "fp": 2,
+   "tn": 0,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "tpr": null,
+   "fpr": 1.0,
+   "youden": null
+  },
+  "old_video_4_20240617": {
+   "n": 2,
+   "tp": 0,
+   "fn": 0,
+   "fp": 2,
+   "tn": 0,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "tpr": null,
+   "fpr": 1.0,
+   "youden": null
+  }
+ },
+ "names_top": {
+  "anomaly": [
+   [
+    "dirt on cable",
+    23
+   ],
+   [
+    "black tape",
+    1
+   ]
+  ],
+  "good": [
+   [
+    "dirt on cable",
+    24
+   ]
+  ]
+ },
+ "names_distinct": {
+  "anomaly": 2,
+  "good": 1
+ },
+ "per_image": [
+  {
+   "image_id": "val_anomaly_new_inspection_04_unspecified_f00076893_001160",
+   "gt": true,
+   "pred": true,
+   "n_det": 1,
+   "names": [
+    "dirt on cable"
+   ]
+  },
+  {
+   "image_id": "val_anomaly_new_inspection_05_unspecified_f00096534_000981",
+   "gt": true,
+   "pred": true,
+   "n_det": 1,
+   "names": [
+    "dirt on cable"
+   ]
+  },
+  {
+   "image_id": "val_anomaly_new_inspection_19_unspecified_f00014250_000433",
+   "gt": true,
+   "pred": true,
+   "n_det": 1,
+   "names": [
+    "dirt on cable"
+   ]
+  },
+  {
+   "image_id": "val_anomaly_new_inspection_20_unspecified_f00008556_001159",
+   "gt": true,
+   "pred": true,
+   "n_det": 1,
+   "names": [
+    "dirt on cable"
+   ]
+  },
+  {
+   "image_id": "val_anomaly_new_inspection_29_unspecified_f00011935_000142",
+   "gt": true,
+   "pred": true,
+   "n_det": 1,
+   "names": [
+    "dirt on cable"
+   ]
+  },
+  {
+   "image_id": "val_anomaly_new_inspection_40_unspecified_f00009106_000804",
+   "gt": true,
+   "pred": true,
+   "n_det": 1,
+   "names": [
+    "black tape"
+   ]
+  },
+  {
+   "image_id": "val_anomaly_new_inspection_47_unspecified_f00030308_000188",
+   "gt": true,
+   "pred": true,
+   "n_det": 1,
+   "names": [
+    "dirt on cable"
+   ]
+  },
+  {
+   "image_id": "val_anomaly_old_old_defect_folder_unspecified_idx000651_000651",
+   "gt": true,
+   "pred": true,
+   "n_det": 1,
+   "names": [
+    "dirt on cable"
+   ]
+  },
+  {
+   "image_id": "val_anomaly_new_inspection_04_unspecified_f00012352_000936",
+   "gt": true,
+   "pred": true,
+   "n_det": 1,
+   "names": [
+    "dirt on cable"
+   ]
+  },
+  {
+   "image_id": "val_anomaly_new_inspection_05_unspecified_f00022035_000105",
+   "gt": true,
+   "pred": true,
+   "n_det": 1,
+   "names": [
+    "dirt on cable"
+   ]
+  },
+  {
+   "image_id": "val_anomaly_new_inspection_19_unspecified_f00065245_001137",
+   "gt": true,
+   "pred": false,
+   "n_det": 0,
+   "names": []
+  },
+  {
+   "image_id": "val_anomaly_new_inspection_20_unspecified_f00060342_000860",
+   "gt": true,
+   "pred": true,
+   "n_det": 1,
+   "names": [
+    "dirt on cable"
+   ]
+  },
+  {
+   "image_id": "val_anomaly_new_inspection_47_unspecified_f00026987_000958",
+   "gt": true,
+   "pred": true,
+   "n_det": 1,
+   "names": [
+    "dirt on cable"
+   ]
+  },
+  {
+   "image_id": "val_anomaly_old_old_defect_folder_unspecified_idx001134_001134",
+   "gt": true,
+   "pred": true,
+   "n_det": 1,
+   "names": [
+    "dirt on cable"
+   ]
+  },
+  {
+   "image_id": "val_anomaly_new_inspection_19_unspecified_f00063349_000834",
+   "gt": true,
+   "pred": true,
+   "n_det": 1,
+   "names": [
+    "dirt on cable"
+   ]
+  },
+  {
+   "image_id": "val_anomaly_old_old_defect_folder_unspecified_idx001228_001228",
+   "gt": true,
+   "pred": true,
+   "n_det": 1,
+   "names": [
+    "dirt on cable"
+   ]
+  },
+  {
+   "image_id": "val_anomaly_old_old_defect_folder_unspecified_idx000431_000431",
+   "gt": true,
+   "pred": true,
+   "n_det": 1,
+   "names": [
+    "dirt on cable"
+   ]
+  },
+  {
+   "image_id": "val_anomaly_old_old_defect_folder_unspecified_idx000526_000526",
+   "gt": true,
+   "pred": true,
+   "n_det": 1,
+   "names": [
+    "dirt on cable"
+   ]
+  },
+  {
+   "image_id": "val_anomaly_old_old_defect_folder_unspecified_idx000175_000175",
+   "gt": true,
+   "pred": true,
+   "n_det": 1,
+   "names": [
+    "dirt on cable"
+   ]
+  },
+  {
+   "image_id": "val_anomaly_old_old_defect_folder_unspecified_idx000791_000791",
+   "gt": true,
+   "pred": true,
+   "n_det": 1,
+   "names": [
+    "dirt on cable"
+   ]
+  },
+  {
+   "image_id": "val_anomaly_new_inspection_19_unspecified_f00063334_000217",
+   "gt": true,
+   "pred": true,
+   "n_det": 1,
+   "names": [
+    "dirt on cable"
+   ]
+  },
+  {
+   "image_id": "val_anomaly_new_inspection_47_unspecified_f00026981_001120",
+   "gt": true,
+   "pred": true,
+   "n_det": 1,
+   "names": [
+    "dirt on cable"
+   ]
+  },
+  {
+   "image_id": "val_anomaly_new_inspection_20_unspecified_f00060354_001152",
+   "gt": true,
+   "pred": true,
+   "n_det": 1,
+   "names": [
+    "dirt on cable"
+   ]
+  },
+  {
+   "image_id": "val_anomaly_new_inspection_47_unspecified_f00030299_000111",
+   "gt": true,
+   "pred": true,
+   "n_det": 1,
+   "names": [
+    "dirt on cable"
+   ]
+  },
+  {
+   "image_id": "val_anomaly_new_inspection_47_unspecified_f00030269_000544",
+   "gt": true,
+   "pred": true,
+   "n_det": 1,
+   "names": [
+    "dirt on cable"
+   ]
+  },
+  {
+   "image_id": "val_normal_new_inspection_04_unspecified_f00008796_000978",
+   "gt": false,
+   "pred": true,
+   "n_det": 1,
+   "names": [
+    "dirt on cable"
+   ]
+  },
+  {
+   "image_id": "val_normal_new_inspection_05_unspecified_f00089304_000475",
+   "gt": false,
+   "pred": true,
+   "n_det": 1,
+   "names": [
+    "dirt on cable"
+   ]
+  },
+  {
+   "image_id": "val_normal_new_inspection_09_unspecified_f00009676_000943",
+   "gt": false,
+   "pred": true,
+   "n_det": 1,
+   "names": [
+    "dirt on cable"
+   ]
+  },
+  {
+   "image_id": "val_normal_new_inspection_15_unspecified_f00007589_000908",
+   "gt": false,
+   "pred": true,
+   "n_det": 1,
+   "names": [
+    "dirt on cable"
+   ]
+  },
+  {
+   "image_id": "val_normal_new_inspection_19_unspecified_f00001588_000387",
+   "gt": false,
+   "pred": false,
+   "n_det": 0,
+   "names": []
+  },
+  {
+   "image_id": "val_normal_new_inspection_29_unspecified_f00002748_000510",
+   "gt": false,
+   "pred": true,
+   "n_det": 1,
+   "names": [
+    "dirt on cable"
+   ]
+  },
+  {
+   "image_id": "val_normal_new_inspection_40_unspecified_f00001602_000432",
+   "gt": false,
+   "pred": true,
+   "n_det": 1,
+   "names": [
+    "dirt on cable"
+   ]
+  },
+  {
+   "image_id": "val_normal_old_old_video_1_k_655xxx_win_20240617_10_06_12_pro_unspecified_f00020220_000442",
+   "gt": false,
+   "pred": true,
+   "n_det": 1,
+   "names": [
+    "dirt on cable"
+   ]
+  },
+  {
+   "image_id": "val_normal_old_old_video_2_k_655xxx_win_20240617_10_34_48_pro_unspecified_f00005760_000947",
+   "gt": false,
+   "pred": true,
+   "n_det": 1,
+   "names": [
+    "dirt on cable"
+   ]
+  },
+  {
+   "image_id": "val_normal_old_old_video_3_k_655xxx_win_20240617_10_48_28_pro_unspecified_f00007260_000173",
+   "gt": false,
+   "pred": true,
+   "n_det": 1,
+   "names": [
+    "dirt on cable"
+   ]
+  },
+  {
+   "image_id": "val_normal_old_old_video_4_k_655xxx_win_20240617_13_43_40_pro_unspecified_f00001320_000841",
+   "gt": false,
+   "pred": true,
+   "n_det": 1,
+   "names": [
+    "dirt on cable"
+   ]
+  },
+  {
+   "image_id": "val_normal_new_inspection_04_unspecified_f00013662_000572",
+   "gt": false,
+   "pred": true,
+   "n_det": 1,
+   "names": [
+    "dirt on cable"
+   ]
+  },
+  {
+   "image_id": "val_normal_new_inspection_05_unspecified_f00090150_000676",
+   "gt": false,
+   "pred": true,
+   "n_det": 1,
+   "names": [
+    "dirt on cable"
+   ]
+  },
+  {
+   "image_id": "val_normal_new_inspection_09_unspecified_f00000072_000346",
+   "gt": false,
+   "pred": true,
+   "n_det": 1,
+   "names": [
+    "dirt on cable"
+   ]
+  },
+  {
+   "image_id": "val_normal_new_inspection_15_unspecified_f00003016_000737",
+   "gt": false,
+   "pred": true,
+   "n_det": 1,
+   "names": [
+    "dirt on cable"
+   ]
+  },
+  {
+   "image_id": "val_normal_new_inspection_19_unspecified_f00089516_000113",
+   "gt": false,
+   "pred": true,
+   "n_det": 1,
+   "names": [
+    "dirt on cable"
+   ]
+  },
+  {
+   "image_id": "val_normal_new_inspection_29_unspecified_f00002424_000054",
+   "gt": false,
+   "pred": true,
+   "n_det": 1,
+   "names": [
+    "dirt on cable"
+   ]
+  },
+  {
+   "image_id": "val_normal_new_inspection_40_unspecified_f00000648_000416",
+   "gt": false,
+   "pred": true,
+   "n_det": 1,
+   "names": [
+    "dirt on cable"
+   ]
+  },
+  {
+   "image_id": "val_normal_old_old_video_1_k_655xxx_win_20240617_10_06_12_pro_unspecified_f00036120_000084",
+   "gt": false,
+   "pred": true,
+   "n_det": 1,
+   "names": [
+    "dirt on cable"
+   ]
+  },
+  {
+   "image_id": "val_normal_old_old_video_2_k_655xxx_win_20240617_10_34_48_pro_unspecified_f00010980_000162",
+   "gt": false,
+   "pred": true,
+   "n_det": 1,
+   "names": [
+    "dirt on cable"
+   ]
+  },
+  {
+   "image_id": "val_normal_old_old_video_3_k_655xxx_win_20240617_10_48_28_pro_unspecified_f00010620_000463",
+   "gt": false,
+   "pred": true,
+   "n_det": 1,
+   "names": [
+    "dirt on cable"
+   ]
+  },
+  {
+   "image_id": "val_normal_old_old_video_4_k_655xxx_win_20240617_13_43_40_pro_unspecified_f00011580_000005",
+   "gt": false,
+   "pred": true,
+   "n_det": 1,
+   "names": [
+    "dirt on cable"
+   ]
+  },
+  {
+   "image_id": "val_normal_new_inspection_04_unspecified_f00006466_000470",
+   "gt": false,
+   "pred": true,
+   "n_det": 1,
+   "names": [
+    "dirt on cable"
+   ]
+  },
+  {
+   "image_id": "val_normal_new_inspection_05_unspecified_f00002978_000985",
+   "gt": false,
+   "pred": true,
+   "n_det": 1,
+   "names": [
+    "dirt on cable"
+   ]
+  },
+  {
+   "image_id": "val_normal_new_inspection_09_unspecified_f00071894_000321",
+   "gt": false,
+   "pred": true,
+   "n_det": 1,
+   "names": [
+    "dirt on cable"
+   ]
+  }
+ ],
+ "note": "cham theo nhan khach (anomaly / good), chua dien giai nghiep vu"
+}
