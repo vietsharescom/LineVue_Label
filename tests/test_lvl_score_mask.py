@@ -142,3 +142,45 @@ def test_t3_eval_hashes_and_compare(tmp_path):
                                 draft_path=d, unit_fallback=False, box_results={"f1": 0.5})
     rec = st.read_json("scores", f"crack/{box_only['evaluation_id']}.json")
     assert rec["mask"].startswith("chua co") and rec["box"] == {"f1": 0.5}
+
+
+# ----------------------------------------------------------------------------- Dice + clDice (FID-012 v1.3 §4, EXP-025)
+def test_dice_and_cldice_known_values():
+    g = np.zeros((40, 40), np.uint8)
+    g[10:12, 5:35] = 1                                   # vet dai manh ngang
+    assert masks.dice(g, g) == 1.0 and masks.cldice(g, g) == 1.0
+    half = np.zeros_like(g)
+    half[10:12, 5:20] = 1                                # phu nua chieu dai
+    assert abs(masks.dice(half, g) - 2 * 30 / 90) < 1e-9
+    c = masks.cldice(half, g)
+    assert 0.5 < c < 0.8                                 # Tprec = 1, Tsens ~ 0,5
+    blob = np.zeros_like(g)
+    blob[0:40, 0:40] = 1                                 # mask phinh ca khung: Tsens 1, Tprec thap
+    assert masks.cldice(blob, g) < 0.3
+    assert masks.cldice(np.zeros_like(g), g) == 0.0 and masks.dice(np.zeros_like(g), np.zeros_like(g)) == 0.0
+
+
+def test_skeleton_thin_and_inside():
+    m = np.zeros((30, 30), np.uint8)
+    m[5:25, 10:16] = 1
+    sk = masks.skeleton(m)
+    assert sk.any() and not (sk & ~m.astype(bool)).any() and sk.sum() < m.sum() / 2   # rong 6 px -> duong giua 2 px + nhanh goc
+    full = np.ones((10, 10), np.uint8)                   # mask cham bien anh: van dung (vien = 0), khong lap vo han
+    assert masks.skeleton(full).any()
+
+
+def test_crop_union_scores_identical():
+    """Cham nhanh (Andy #876): cat ve hop bao chung khong doi IoU / Dice / clDice / so manh."""
+    from lvl import geometry
+    rng = np.random.default_rng(1)
+    for _ in range(20):
+        g = np.zeros((60, 90), bool)
+        y, x = rng.integers(0, 50), rng.integers(0, 80)
+        g[y:y + rng.integers(2, 10), x:x + rng.integers(2, 10)] = True
+        p = np.roll(g, int(rng.integers(-5, 6)), axis=1) | (rng.random((60, 90)) > 0.995)
+        pc, gc = masks.crop_union(p, g)
+        assert pc.shape == gc.shape and pc.size <= p.size
+        assert masks.mask_iou(p, g) == masks.mask_iou(pc, gc) and masks.dice(p, g) == masks.dice(pc, gc)
+        assert masks.cldice(p, g) == masks.cldice(pc, gc) and geometry.n_parts(p) == geometry.n_parts(pc)
+    z = np.zeros((5, 5), bool)
+    assert masks.crop_union(z, z)[0].shape == (5, 5)

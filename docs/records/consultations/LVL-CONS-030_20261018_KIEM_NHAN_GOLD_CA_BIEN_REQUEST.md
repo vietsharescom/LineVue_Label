@@ -1,5 +1,5 @@
 # LVL-CONS-030 — Quét kiểm nhãn Good / Anomaly bằng 2–3 model + người xác nhận: xây Gold, giữ tập ca biên, không làm hỏng đánh giá — xin tư vấn thiết kế
-ID: LVL-CONS-030 | Version: v0.7 | Status: DRAFT | Date: 2026-10-18
+ID: LVL-CONS-030 | Version: v0.8 | Status: DRAFT | Date: 2026-10-18
 Liên quan: nguồn [20261018_andy_kiem_nhan_gold_ca_bien.md](../source/20261018_andy_kiem_nhan_gold_ca_bien.md) (#772–#784) · [LVL-FID-012](../../features/LVL-FID-012_20261017_STAGE0_PIPELINE_CHINH_QWEN_SAM3.md) v1.1 · [LVL-FID-013](../../features/LVL-FID-013_20261017_STAGE0_THU_NGHIEM_THEM_DOI_CHUNG.md) v0.7 · [LVL-EXP-030](../../../experiments/LVL-EXP-030_20261017_P0_AUDIT_AUROC_TACH_CAP/README.md) · [LVL-EXP-031](../../../experiments/LVL-EXP-031_20261017_FID013_VONG1_DINOV2_PATCHCORE_ANOMALYCLIP/README.md) · [LVL-EXP-032](../../../experiments/LVL-EXP-032_20261017_FID012_P1_QWEN_KNN_HINH_HOC/README.md) · [LVL-RPT-017](../reports/LVL-RPT-017_20261018_KIEM_NHAN_CA_BIEN_TONG_HOP/README.md) v0.2 · [LVL-FID-014](../../features/LVL-FID-014_20261018_KIEM_NHAN_CA_BIEN_GOLD.md) v0.1 · SRS-CS-002 / 003 · QĐ 39 · QĐ 40 · QĐ 42
 Nguồn được hỏi: (Andy gửi) Pilot · Grok · GPT — nguyên văn lưu ở `LVL-CONS-030/` (không sửa)
 
@@ -204,6 +204,97 @@ Hệ thống gán nhãn bán tự động cho **ảnh kiểm tra cáp điện c�
 | F7 | Nguyên tắc: không mở rộng kết luận cấp ảnh sang vị trí (xác nhận "có lỗi" không tạo polygon / mask) | đúng; FID-012 §3.4 đã tách pointing / mask | đúng, nhỏ | 1 câu §3.1a |
 **Claude bổ sung (tự rà #805, GPT không nêu):** (C1) §2.1 ghi "DINOv2 / PatchCore chỉ ở FID-013" → thêm "và bước kiểm nhãn FID-014 (QĐ 42, ngoài pipeline)" · (C2) dòng "Làm ở" + §3.6 còn **EXP-028** → EXP-032 · (C3) §3.4 `image_score` nhiều ô: ghi đúng cách đã chạy (lưới 23 × 42, top 1 % ô lưới trong mask cáp — EXP-031 / 032) · (C4) 2 bộ số (nhãn khách / nhãn đã kiểm) — quy tắc (1)(2) giữ trên nhãn khách, V chỉ nhãn khách.
 
+### 2f. Vòng phản biện FID-014 v0.2 (Andy #811 / #812 / #819 — SES-20261018-01)
+Andy gửi [FID-014 v0.2](../../features/LVL-FID-014_20261018_KIEM_NHAN_CA_BIEN_GOLD.md) cho 3 nguồn. Nguyên văn lưu không sửa (chép từ `Andy_Note/`, sha256 giống bản gốc): Pilot `LVL-CONS-030/pilot_r2_fid014.md` (11:04:15, `BB68B928…`) · GPT `LVL-CONS-030/gpt_r3_fid014.md` (11:04:41, `2E245AAE…`) · Grok `LVL-CONS-030/grok_r2_fid014.md` (11:14:13, `5ECC0153…`). Số trong bảng do Claude kiểm lại (V0) trên `projects/linevue/split/v4/manifest.json`, FID-012 và EXP-030 / 031.
+
+**Phán quyết 3 nguồn:** Pilot *"duyệt về hướng tiếp cận, nhưng trước khi APPROVED nên bổ sung"* 5 mục · GPT *"chưa khuyến nghị đưa v0.2 sang APPROVED nguyên trạng"*, sửa có trọng điểm · Grok *"đủ chất lượng để tiến tới APPROVED sau khi Andy trả lời 6 câu §12 và chốt rubric"*. Không nguồn nào đề nghị đổi pipeline FID-012 hay mở `hold`.
+
+**Kiểm số V0 (Claude):**
+| Nguồn nói | Thực tế (V0) | Kết luận |
+|---|---|---|
+| GPT: `train_fit` có 84 nhóm, tách 10–15 % thì còn 8–13 nhóm | 84 nhóm là **nhóm ảnh lỗi** (697 ảnh, trung vị 4,5 ảnh / nhóm, **có nhóm 79 ảnh**); ảnh good có **405 nhóm** (586 ảnh, trung vị 1) | GPT đọc nhầm phạm vi, nhưng hạn chế **đúng ở phía anomaly** |
+| GPT: FID-012 để riêng 10 % good `train_fit` hiệu chỉnh ngưỡng (`heldout_good.txt`) | Đúng: FID-012 §3.4 bước 3; `EXP-030/results/heldout_good.txt` 58 ảnh | Gold phải loại các nhóm này |
+| GPT: FID-012 có "Hydro gold" | Đúng: FID-012 P2a | Tách tên Gold cấp ảnh ↔ Gold mask Hydro |
+| GPT: DINOv2 0,845 (cả khung) và AnomalyCLIP 0,757 (ô cáp) không so trực tiếp | EXP-031: DINOv2 **trên ô cáp** 0,746 < AnomalyCLIP 0,757 | Đúng — không xếp hạng chất lượng |
+
+#### Pilot vòng 2 (7 ý)
+| # | Ý Pilot | Claude kiểm với v0.2 | Đánh giá | Vào v0.3 |
+|---|---|---|---|---|
+| PL1 | Tiêu chí thành công SC-1 enrichment ≥ 2,0 · SC-2 tỉ lệ good bị chuyển sang anomaly < 1 % · SC-3 κ > 0,7 / raw > 85 % | v0.2 có luật dừng (§6) + κ (§7), chưa có "đạt / không đạt". Ngưỡng 2,0 / 0,7 / 85 % **Pilot tự đặt, không nguồn**. **SC-2 sai thước đo**: chuyển nhiều = tìm được nhiều lỗi, không phải bộ nhớ bẩn; độ sạch phải là tỉ lệ lỗi **còn sót** trên mẫu ngẫu nhiên mù / Gold + KTC; khẳng định < 1 % cần ~300 quan sát độc lập | nhận ý, sửa thước đo | §7a tiêu chí thành công; ngưỡng Andy chốt |
+| PL2 | Rủi ro: RR-011 lỗi tinh vi bị chuyển thành Good → Move → Good bắt buộc lý do · RR-012 khách đổi tiêu chuẩn · RR-013 mệt mỏi người xem (200–300 ảnh) | RR-012 **đã có** (§9 "trôi định nghĩa", rubric có phiên bản, `v5rN`). RR-011 **mới, đúng**: Move → Good đưa ảnh lỗi vào bộ nhớ good. RR-013 hợp lý; mốc 200–300 không nguồn | nhận RR-011, RR-013 | lý do bắt buộc khi Move → Good; theo dõi tỉ lệ Move / Uncertain theo vị trí ảnh trong đợt |
+| PL3 | Hard cases tách Hard-A (người chắc, model sai — "test quan trọng nhất") / B / C | v0.2 **đã có** 3 thẻ (`label-ambiguous` · `visually-hard` · `model-hard`) — Pilot đọc sót. "Hard-A" định nghĩa bằng lỗi của model → **thiên lệch chọn** (model định nghĩa tập thì chắc chắn thua trên tập đó) | **không nhận** cách chia; nhận 1 lỗ hổng | luật: ảnh Gold bị Uncertain không vào số chính nhưng **báo số lượng** |
+| PL4 | Gold-Lite (~100, có sớm, **dùng chọn cấu hình**) + Gold-Final | trái §10 FID-014 và SRS-CS-003 / 004; chọn cấu hình đã có `train_dev` (`dev-select`) | **không nhận** | — |
+| PL5 | Báo cáo sức khoẻ detector: số cờ / Move / precision theo từng model | v0.2 có tỉ lệ Move theo tầng, chưa theo model. Số ví dụ (120 / 41 / 34 %…) là minh hoạ Pilot tự đặt, tự mâu thuẫn với top-q % cố định; PatchCore chỉ vòng 2; precision đơn lẻ chưa đủ | nhận, sửa | theo từng model: số cờ · Move · precision · **recall ước lượng từ mẫu ngẫu nhiên mù** + KTC |
+| PL6 | Thêm "Silver set" (xem 1 lần, train được, không chấm cuối) | **đã có** = tập đã kiểm (`audit-train`) | không nhận tập mới | §1: ghi "≈ Silver" cho người đọc |
+| PL7 | Câu triết lý: không sửa nhãn để làm đẹp AUROC; mục tiêu là dữ liệu tin cậy, Gold, bộ nhớ good sạch, ca biên thật | §0 có ý, chưa nói thẳng | nhận | 1 câu đầu §0 |
+
+#### GPT vòng 3 (11 mục)
+| # | Ý GPT | Claude kiểm | Đánh giá | Vào v0.3 |
+|---|---|---|---|---|
+| GT1 | Gold phải tránh 4 dạng nhiễm (train · hiệu chỉnh · chọn · người); **nhóm Gold không giao nhóm `heldout_good`** hiệu chỉnh ngưỡng FID-012, giao nhau → dừng, chia lại có truy vết | v0.2 **thiếu** kiểm với `heldout_good` (V0: 58 ảnh) | **đúng, quan trọng** | §2 / §5 + assert trong code |
+| GT2 | **§5 tự mâu thuẫn**: "không lấy Gold từ hàng model" nhưng phân tầng theo tầng ưu tiên (điểm model) + ca biên (biết sau khi xem). Thiết kế A (chỉ biến biết trước) / B (theo điểm + trọng số); GPT chọn A | đúng — Claude sót ở v0.2 | **đúng, quan trọng** | **Thiết kế A** — đã thành **QĐ 45** (#818) |
+| GT3 | Cỡ mẫu tính theo **nhóm**; mốc 59 / 100 / 300 ảnh giả định ảnh độc lập; chọn nhóm trước, quy định số ảnh mỗi nhóm; KTC theo thiết kế cụm; không suy rộng sang `hold` | đúng; V0: 84 nhóm lỗi → 10–15 % = 8–13 nhóm | **đúng** | Claude thêm: nhóm anomaly **không nằm trong bộ nhớ good** → có thể tách tỉ lệ nhóm lỗi cao hơn (đề xuất 20–25 %, Andy chốt); **giới hạn ảnh / nhóm**; KTC bootstrap theo nhóm |
+| GT4 | Gold 1 người = "xác nhận bởi một người duyệt", κ nội-người đo nhất quán, không đo độ đúng; ảnh chưa phân xử báo riêng | đúng; trùng PL3 (Gold-Uncertain) | đúng | §4 / §5 + mọi báo cáo |
+| GT5 | "2–3 model độc lập" dễ hiểu quá mức; ghi artefact (checkpoint, preprocessing, commit, hash); không xếp hạng model khi thiết lập khác nhau | đúng (V0 EXP-031 ô cáp) | đúng | bỏ chữ "độc lập" → "khác cơ chế"; ghi artefact từng model |
+| GT6 | OOF: ghi truy vết fold; **AnomalyCLIP zero-shot không cần OOF** (không học từ LineVue), vẫn khoá checkpoint / tiền xử lý | đúng, đơn giản hơn | đúng | §3 |
+| GT7 | Thứ hạng gộp = `priority_rank`, không phải xác suất; khoá q trước đợt; ghi kích thước hợp các hàng (q 10 % × 2–3 model ≠ 10 % tổng) | đúng | đúng | §3 |
+| GT8 | Bảng 4 loại báo cáo (nhãn gốc `train_dev` · nhãn audit trên tập đã xem · Gold · `hold`) + được / không được dùng chọn cấu hình; artefact mới không ghi đè | rõ hơn "2 estimand" của v0.2 | đúng | §7 thay bằng bảng |
+| GT9 | `hold` = **benchmark theo nhãn khách**, không phải ground truth đã xác minh; không mở `hold` vì số thấp; audit `hold` sau này cần protocol riêng | đúng; khớp #778 | **đúng, quan trọng cho báo cáo James** | §7 / §8 cách gọi |
+| GT10 | Kiểm quyền theo vai trò ở cấp đầu vào + nhật ký mọi lần đọc / xuất / cache; lệch → dừng | khớp CA-021, F5 (§2e) | đúng | §2 / §10 + test `label_audit.py` |
+| GT11 | DQ-001 hiện tại hiểu được là "mọi ảnh phải được kiểm" → viết lại 7 điều | đúng; từng điều phải truy về `source/` | đúng | §11 (dùng bản GPT, Claude đối chiếu nguồn) |
+| GT12 | Đợt 0 làm khi rubric chưa khoá → không gộp vào Gold | đúng | đúng | §2 |
+| GT13 | Dừng: báo riêng yield nhãn sai / yield ca biên / Uncertain; dừng vì ngân sách ≠ kết luận sạch | đúng; thay SC-2 của Pilot | đúng | §6 |
+| GT14 | Thứ tự 6 câu §12: Gold (mục tiêu thống kê) → ngân sách → rubric (Claude soạn) → CVAT → q → DQ-001 | hợp lý | đúng | bảng §12 bên dưới |
+| — | "Gold chỉ từ `train_fit` có thể thiếu đại diện" | Andy đã chọn nguồn (b) — QĐ 43 | ghi giới hạn, không đổi | §5 giới hạn |
+
+#### Grok vòng 2 (rủi ro + 6 câu §12)
+| # | Ý Grok | Claude kiểm | Đánh giá | Vào v0.3 |
+|---|---|---|---|---|
+| GK1 | Kích thước Gold mơ hồ (nhóm hay ảnh) — rủi ro cao; ghi rõ "lấy cả nhóm" hay "mẫu ảnh trong nhóm" | trùng GT3; V0 có nhóm 79 ảnh → lấy cả nhóm không được | đúng | chọn nhóm → giới hạn ảnh / nhóm |
+| GK2 | **Rubric chưa khoá = rủi ro rất cao**; là bước số 0, không mở đợt 0 khi chưa có rubric v1.0 | đúng; ghép với GT12: rubric **v1.0 nháp** trước đợt 0 → đợt 0 thử → **khoá v1.1** trước đợt 1 và trước Gold | đúng | §2 / §8 bước 0 |
+| GK3 | Ghi cách tính xác suất chọn của mẫu ngẫu nhiên | **đã có** (§4 GPT T4) | xác nhận | — |
+| GK4 | Chỉ 1 người xem → ghi giới hạn trong mọi báo cáo | trùng GT4 | đúng | — |
+| GK5 | Queue-selection: nhấn mạnh hơn trong báo cáo | đã có; GT8 làm rõ hơn | xác nhận | — |
+| GK6 | Kiểm soát chất lượng người: **Uncertain > 25 % → dừng xem lại rubric**; theo dõi thời gian / ảnh | mới, rẻ, có ích; 25 % **tự đặt** | nhận, ngưỡng Andy chốt | §4 |
+| GK7 | §12-1 q 10 %, tăng 15 % ở vòng 2 nếu yield thấp | trái GT7 "khoá q trước đợt"; tăng q sau khi thấy yield = chỉnh theo kết quả | nhận 10 %; **không nhận** tăng sau | — |
+| GK8 | §12-2 đợt 50; ngân sách đợt 0 30–40 phút, đợt chính 60–75 phút, **tổng 4–5 giờ** | số tự đặt, không nguồn. Hệ quả cần thấy: theo chính nhịp Grok (50 ảnh / 60–75 phút ≈ 1,2–1,5 phút / ảnh), 4–5 giờ ≈ 160–250 ảnh gồm cả Gold → chỉ xem ~10–16 % trong ~1.580 ảnh | gợi ý | ngân sách lấy từ thời gian thật của đợt 0 (GPT GT14) |
+| GK9 | §12-3 Gold 12–15 % nhóm + 90–120 ảnh | không xét cụm (V0: 12–15 % = 10–13 nhóm lỗi); 90–120 ảnh không có cơ sở thống kê theo nhóm | **không nhận nguyên** | theo GT3 |
+| GK10 | §12-4 CVAT (cần polygon) | khớp | đúng | — |
+| GK11 | §12-5 thêm DQ-001 vào SRS | đúng hướng, nhưng **không thấy lỗi câu chữ** GPT nêu | nhận theo bản GPT | — |
+| GK12 | §12-6 Claude soạn rubric nháp → Andy sửa / khoá | trùng GPT | đúng | — |
+| — | Kết luận: đủ chất lượng để APPROVED sau 6 câu + rubric; điểm 8,5 / 10 | **lạc quan**: bỏ sót cả 3 lỗi thật GPT tìm ra (§5 mâu thuẫn, `heldout_good`, cỡ mẫu cụm); không có nguồn ngoài nào | — | — |
+
+#### 2g. Tổng hợp vòng FID-014 v0.2 (Claude)
+**Xếp hạng:** **GPT** (3 lỗi thật: §5 mâu thuẫn, Gold ∩ `heldout_good`, cỡ mẫu theo cụm; cách gọi `hold`; DQ-001) > **Grok** (trả lời cụ thể 6 câu §12; rubric bước 0; trần Uncertain; nhưng bỏ sót lỗi và số tự đặt) ≈ **Pilot** (Move → Good có lý do, báo cáo theo detector; 1 thước đo sai, 1 đề xuất trái luật, đọc sót 3 thẻ khó). Phán quyết chặt nhất (GPT) được theo: **giữ DRAFT, sửa v0.3 rồi xin APPROVED.**
+
+**Bổ sung từ trao đổi Andy (#813–#817 → QĐ 45):** Gold 3 giai đoạn (nhóm dự trữ → Gold nháp → Gold v1); "tự động" = code rút ngẫu nhiên, không do model chọn; gán Gold không dùng nháp model; 5 hàng rào rò rỉ, trong đó **mới**: loại nhóm có ảnh đã lộ ở thí nghiệm trước (hình báo cáo, `p0s_review.csv`, ảnh Andy khoanh, `heldout_good`) **trước khi rút**.
+
+**Danh sách sửa FID-014 v0.2 → v0.3 (V1–V12):**
+| # | Sửa | Mục | Nguồn |
+|---|---|---|---|
+| V1 | Gold **Thiết kế A** + 3 giai đoạn + thuật ngữ (nhóm dự trữ / Gold nháp / Gold v1; tách "Gold mask Hydro") | §1, §5 | QĐ 45, GT2 |
+| V2 | Hàng rào: Gold ∩ (`heldout_good` ∪ bộ nhớ mọi fold ∪ ảnh đã lộ) = ∅ trước khi rút; giao → dừng | §2, §5 | GT1, QĐ 45 |
+| V3 | Cỡ Gold theo **nhóm**: tách tỉ lệ nhóm lỗi riêng (đề xuất 20–25 %) và nhóm good; giới hạn ảnh / nhóm; KTC bootstrap theo nhóm; bỏ mốc ảnh độc lập; ghi giới hạn đại diện | §5 | GT3, GK1, GK9 |
+| V4 | Gold 1 người duyệt: ghi giới hạn; Gold-Uncertain không vào số chính, **báo số lượng**; đề xuất James / khách đối chiếu mẫu nhỏ | §4, §5 | GT4, PL3, QĐ 45 |
+| V5 | Rubric v1.0 nháp (Claude soạn, ảnh ví dụ ngoài nhóm Gold) → đợt 0 → khoá v1.1 trước đợt 1 và Gold; đợt 0 không vào Gold | §2, §8 | GK2, GT12, QĐ 45 |
+| V6 | Người xem: lý do bắt buộc khi **Move → Good**; trần Uncertain (đề xuất 25 %) → dừng xem rubric; theo dõi thời gian / ảnh và tỉ lệ Move theo vị trí trong đợt | §4 | PL2, GK6 |
+| V7 | Quét: "khác cơ chế" thay "độc lập"; artefact từng model; AnomalyCLIP không OOF; `priority_rank`; q khoá trước đợt; ghi kích thước hợp | §3 | GT5–GT7 |
+| V8 | Báo cáo: bảng 4 loại (được / không được chọn cấu hình); `hold` = benchmark theo nhãn khách; theo từng detector (precision + recall ước lượng) | §7 | GT8, GT9, PL5 |
+| V9 | Tiêu chí thành công / dừng: yield nhãn sai · yield ca biên · Uncertain riêng, KTC; độ sạch = tỉ lệ lỗi **còn sót**; dừng vì ngân sách ≠ kết luận sạch; ngưỡng Andy chốt | §6, §7a | PL1, GT13 |
+| V10 | Kiểm quyền theo vai trò + nhật ký trong `label_audit.py` (test) | §2, §10 | GT10 |
+| V11 | DQ-001 viết lại (bản GPT, truy nguồn từng điều) | §11 | GT11 |
+| V12 | Câu triết lý đầu §0 | §0 | PL7 |
+
+**6 câu §12 — 3 nguồn + Claude đề xuất (Andy chốt):**
+| Câu | Pilot | GPT | Grok | Claude đề xuất |
+|---|---|---|---|---|
+| 1 q | — | thử 10 %, ghi kích thước hợp | 10 % (tăng 15 % vòng 2) | **10 %, khoá trước đợt**, không tăng theo kết quả |
+| 2 đợt / ngân sách | đợt 50 (RR-013) | đợt 0 ~50 làm mốc, ngân sách từ thời gian thật | 50; 30–40 phút / 60–75 phút / tổng 4–5 giờ | **đợt 50; ngân sách chốt sau đợt 0** |
+| 3 Gold | — | chốt mục tiêu thống kê trước, tính theo nhóm | 12–15 % nhóm, 90–120 ảnh | **nhóm lỗi 20–25 %, nhóm good 10–15 %, giới hạn ảnh / nhóm** |
+| 4 công cụ | — | CVAT nếu ghi quyết định + truy vết | CVAT | **CVAT** |
+| 5 DQ-001 | — | thêm sau khi sửa câu chữ | thêm | **thêm bản sửa (V11)** |
+| 6 rubric | — | Claude nháp, Andy xác nhận | Claude nháp, Andy chốt | **Claude nháp, Andy chốt** |
+
 ## 3. Kết luận + việc (chờ Andy)
 - Sau tư vấn: Claude viết **FID-014 DRAFT** (quét kiểm nhãn + Gold + tập ca biên) theo các ý Andy chọn → Andy duyệt.
 - Ghi chú cho FID-014: SRS-CS-003 "Gold không bao giờ train" → tách **tập đã kiểm** (train) khỏi **Gold** (chỉ chấm).
@@ -214,6 +305,7 @@ Hệ thống gán nhãn bán tự động cho **ảnh kiểm tra cáp điện c�
 ## 5. Lịch sử
 | Version | Date | Thay đổi |
 |---|---|---|
+| v0.8 | 2026-10-18 | Andy #811 / #812 / #819 (SES-20261018-01): §2f vòng phản biện FID-014 v0.2 — Pilot r2 (7 ý), GPT r3 (14 ý), Grok r2 (12 ý), kiểm số V0 (84 nhóm lỗi / 405 nhóm good, `heldout_good` 58 ảnh, DINOv2 ô cáp 0,746); §2g tổng hợp: GPT > Grok ≈ Pilot, giữ DRAFT, 12 sửa V1–V12 cho v0.3, bảng 6 câu §12; QĐ 45 (Gold 3 giai đoạn, Thiết kế A, hàng rào rò rỉ) |
 | v0.7 | 2026-10-18 | Andy #806: §2e GPT rà FID-012 v1.2 (7 ý guardrail → v1.3) + 4 điểm Claude |
 | v0.6 | 2026-10-18 | Andy #801: §2b GPT (20 ý — sâu nhất, nguồn cụ thể: Gold độc lập + bảng nhóm → vai trò, rubric khách, pilot ngẫu nhiên trước, P0b độc lập hàng, 3 loại khó) + §2d tổng hợp 3 nguồn, 15 sửa S1–S15 cho FID-014 v0.2 + vấn đề mở nguồn Gold |
 | v0.5 | 2026-10-18 | Andy #800: §2b Grok (16 ý: mới đúng — khoá quy tắc Gold trước, tối đa 2 vòng, thiên lệch theo thứ tự, mẫu mù 15 %; sai một phần — cỡ mẫu 150–250, loại lượt 1 nhãn, hold 20–30 ảnh) + §2c tổng hợp Pilot + Grok |

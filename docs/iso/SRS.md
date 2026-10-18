@@ -1,5 +1,7 @@
-# SRS.md — System Requirements Specification, LineVue_Label (LVL) | ISO/IEC/IEEE 29148:2018 | v0.7 DRAFT
+# SRS.md — System Requirements Specification, LineVue_Label (LVL) | ISO/IEC/IEEE 29148:2018 | v0.9 DRAFT
 # Version History:
+# v0.9  2026-10-18  §5b thêm D-12 anchors = ảnh mẫu (Andy #849, trả lời một phần OPN-09) → LVL-FID-015.
+# v0.8  2026-10-18  §5b thêm D-11 kiểm soát chất lượng nhãn cấp ảnh (DQ-001, LVL-FID-014 §11) — Andy #826 QĐ 46.
 # v0.7  2026-10-17  D-10 sửa theo Andy #566 đổi ý: gold = khung lỗi + ảnh tốt người xác nhận sạch.
 # v0.6  2026-10-17  §5b thêm D-10 gold chỉ gồm khung có lỗi (Andy #552).
 # v0.5  2026-10-17  §5b thêm D-09 vùng kiểm tra LineVue = chỉ dây cáp (Andy #536).
@@ -159,6 +161,8 @@ Nguồn: lời Andy nguyên văn [20261011_andy_yeu_cau.md](../records/source/20
 | D-07 | **Quyền dataset LineVue** (QĐ 36): được train / fit, dev, test; được gửi AI ngoài (GPT…) và lên GitHub; ảnh vẫn ngoài git, chỉ commit thẻ DS + sha256. Với LineVue, điều kiện "GPT chỉ khi dữ liệu công khai" (SRS-CS-006) coi như thoả do chủ dữ liệu cho phép. Nguồn: [20261017_andy_quyen_du_lieu_linevue.md](../records/source/20261017_andy_quyen_du_lieu_linevue.md) | "được toàn quyền dùng data này. kể cả đưa ra ngoài" · "được phép lên gpt git hub..." |
 | D-08 | **Kế hoạch sau tư vấn LVL-CONS-024 v0.7** (§3.1, 17 dòng + thứ tự 8 bước) được duyệt làm **khung nghiên cứu**: gồm baseline **phát hiện bất thường học trên ảnh `good`** (ngoài slide James) so với Qwen point; mỗi dòng vẫn là giả thuyết, chạy qua FID / EXP. Nguồn: [20261017_andy_duyet_ke_hoach.md](../records/source/20261017_andy_duyet_ke_hoach.md) | "đồng ý all" · "approve cho kế hoạch chạy" · "viết fid nhanh" |
 | D-09 | **Vùng kiểm tra LineVue = chỉ dây cáp** (không gồm kẹp, thanh đỡ, nền). Lỗi ngoài cáp không phải đối tượng gán nhãn; crop / ROI quanh cáp là hợp lệ. Nguồn: [20261017_andy_vung_kiem_tra.md](../records/source/20261017_andy_vung_kiem_tra.md) | "chỉ cáp cable only" |
+| D-12 | **Anchors = ảnh mẫu của lớp** (trả lời OPN-09 phần anchors — Andy, chưa phải James): mỗi lớp khai một bộ ảnh mẫu (vùng lỗi điển hình, kèm mẫu âm khó — PA-015 "3–5 dương / 1–3 âm khó từ TRAIN"); dùng để **gợi ý nhãn lớp** cho người duyệt ([LVL-FID-015](../features/LVL-FID-015_20261018_GOI_Y_NHAN_ANCHORS.md)); đổi anchors = `definition_version` + 1 (FID-002). Nguồn: [20261018_andy_anchors_goi_y_nhan.md](../records/source/20261018_andy_anchors_goi_y_nhan.md) | "SRS OPN-09 ảnh mẫu đã có rồi . viết ngay" |
+| D-11 | **Kiểm soát chất lượng nhãn cấp ảnh (DQ-001)** — 7 điều ở [LVL-FID-014 §11](../features/LVL-FID-014_20261018_KIEM_NHAN_CA_BIEN_GOLD.md): bảo toàn nhãn gốc + quyết định audit có phiên bản; ≥ 2 phương pháp **khác cơ chế** chỉ **hỗ trợ ưu tiên** người xem, không tự đổi nhãn; người quyết Keep / Move / Uncertain theo rubric có phiên bản; tách mẫu ngẫu nhiên / mẫu ưu tiên / tập ca biên; Gold cấp ảnh lấy theo thiết kế xác suất đã khoá, tách khỏi bộ nhớ / train / chọn cấu hình; bảo vệ tập đánh giá khoá bằng vai trò dữ liệu; tập ca biên lưu riêng. Nguồn: [20261018_andy_kiem_nhan_gold_ca_bien.md](../records/source/20261018_andy_kiem_nhan_gold_ca_bien.md), [20261018_andy_gold_quy_trinh.md](../records/source/20261018_andy_gold_quy_trinh.md) (QĐ 43, 45, 46) | "tập anamally và good có thể lẫn một số hình vào nhau … human verify chuyển qua good, ngược lại qua anomally" · "OK CHỐT" |
 | D-10 | **Gold (validation): phần chính là khung có lỗi; kèm nhóm nhỏ ảnh tốt người xác nhận sạch (không vẽ) để đo báo nhầm** — dữ liệu khách thật chưa có box / khung chuyên gia (FID-003 v2.2). Lịch sử: #552 "good không cần" → #566 đổi ý. Nguồn: [20261017_andy_gold_chi_loi.md](../records/source/20261017_andy_gold_chi_loi.md) | "validation gold thì phải có lỗi mới làm mẫu" · "phần này andy đã đổi ý. data hiện nay là thật và chưa có box hay frame từ chuyên gia" |
 
 ## 6. RỦI RO
@@ -181,6 +185,6 @@ Nguồn: lời Andy nguyên văn [20261011_andy_yeu_cau.md](../records/source/20
 | OPN-06 | Khách có đơn vị độc lập (mã lỗi, số serial, vị trí; ảnh từ video hay chụp rời) không? Không có thì chia gold / train / lô theo gì? | James / khách |
 | OPN-07 | Hạn Phase 1, ngân sách GPT / GPU? | Andy / James |
 | OPN-08 | OBB có là đầu ra bắt buộc không (slide có *"mask → OBB"*)? | James |
-| OPN-09 | *Define class — "Type, anchors, prompts"*: mỗi mục cụ thể là gì (vd anchors = ảnh mẫu? prompts = câu lệnh cho VLM? type = tên lớp hay loại hình học?) | James |
+| OPN-09 | *Define class — "Type, anchors, prompts"*: mỗi mục cụ thể là gì (vd anchors = ảnh mẫu? prompts = câu lệnh cho VLM? type = tên lớp hay loại hình học?) — **một phần đã trả lời bởi Andy:** type = box + point (FID-002 v1.1, #268 / #273); **anchors = ảnh mẫu** (§5b D-12, #849); prompts vẫn chờ James | James |
 
 *SRS v0.3 DRAFT | ISO/IEC/IEEE 29148:2018 | LineVue_Label | 2026-10-11 — viết từ 3 slide James 09/10*

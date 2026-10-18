@@ -54,6 +54,49 @@ def mask_iou(a: np.ndarray, b: np.ndarray) -> float:
     return float(inter / union) if union else 0.0
 
 
+def dice(a: np.ndarray, b: np.ndarray) -> float:
+    s = int(a.astype(bool).sum() + b.astype(bool).sum())
+    return float(2 * np.logical_and(a, b).sum() / s) if s else 0.0
+
+
+def crop_union(a: np.ndarray, b: np.ndarray, pad: int = 1):
+    """Cat cap mask ve hop bao CHUNG (+ le `pad` pixel 0) — de cham nhanh. IoU / Dice / clDice / so manh khong doi vi
+    ngoai hop bao ca hai mask deu 0 va skeleton dung vien = 0 (bat bien tinh tien). Ca hai rong -> tra nguyen."""
+    a, b = np.asarray(a) > 0, np.asarray(b) > 0
+    u = a | b
+    if not u.any():
+        return a, b
+    ys, xs = np.nonzero(u)
+    y0, y1 = max(0, ys.min() - pad), min(u.shape[0], ys.max() + 1 + pad)
+    x0, x1 = max(0, xs.min() - pad), min(u.shape[1], xs.max() + 1 + pad)
+    return a[y0:y1, x0:x1], b[y0:y1, x0:x1]
+
+
+def skeleton(m: np.ndarray) -> np.ndarray:
+    """Khung xuong hinh thai hoc (Lantuejoul, phan tu cau truc chu thap 3x3) bang OpenCV — khong co skimage trong moi
+    truong (V0 2026-10-18). Khong bao toan topo hoan toan nhu thinning; du cho clDice so sanh tuong doi giua cau hinh."""
+    img = (np.asarray(m) > 0).astype(np.uint8)
+    k = cv2.getStructuringElement(cv2.MORPH_CROSS, (3, 3))
+    sk = np.zeros_like(img)
+    while img.any():                                   # vien = 0: mask cham bien anh van co dan (khong lap vo han)
+        er = cv2.erode(img, k, borderType=cv2.BORDER_CONSTANT, borderValue=0)
+        sk |= img & (1 - cv2.dilate(er, k, borderType=cv2.BORDER_CONSTANT, borderValue=0))
+        img = er
+    return sk.astype(bool)
+
+
+def cldice(pred: np.ndarray, gold: np.ndarray) -> float:
+    """clDice (Shit et al., CVPR 2021) = 2 Tprec Tsens / (Tprec + Tsens); Tprec = |S(P) ∩ G| / |S(P)|,
+    Tsens = |S(G) ∩ P| / |S(G)|. Do do phu theo duong tam — hop loi dai / manh (FID-012 v1.3 §4). Mask rong -> 0."""
+    p, g = np.asarray(pred) > 0, np.asarray(gold) > 0
+    sp, sg = skeleton(p), skeleton(g)
+    if not sp.any() or not sg.any():
+        return 0.0
+    tprec = np.logical_and(sp, g).sum() / sp.sum()
+    tsens = np.logical_and(sg, p).sum() / sg.sum()
+    return float(2 * tprec * tsens / (tprec + tsens)) if tprec + tsens else 0.0
+
+
 def obb_from_mask(m: np.ndarray):
     """4 dinh OBB (geometry.mask_obb). Mask rong -> None."""
     o = geometry.mask_obb(m)

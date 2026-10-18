@@ -1,0 +1,650 @@
+{
+ "exp": "LVL-EXP-025",
+ "part": "dev",
+ "fake": true,
+ "limit": 0,
+ "seed": 20261018,
+ "params": {
+  "noise_sigma_x_short_side": 0.25,
+  "repeats": 3,
+  "box_jitter": 0.1,
+  "g_sizes_x_short_image_side": [
+   0.05,
+   0.1,
+   0.2
+  ],
+  "G3": "khong chay o P2a (README v1.0 §8 cau 1)"
+ },
+ "hints": {
+  "path": "runs\\LVL-EXP-025\\fake_hints_dev.jsonl",
+  "sha256": "a9b26551fc5190cdd40dfc723861922105fb0e87aafead3f7d700bb48eba2ca3",
+  "n_by_hint": {
+   "B-n": 8,
+   "B0": 8,
+   "P-n": 56,
+   "P-out": 112,
+   "P0": 8
+  }
+ },
+ "n_defects": 8,
+ "n_frames": 6,
+ "n_units": 8,
+ "env": {
+  "vram_peak_mb": null,
+  "sec": 100.0,
+  "images": 6,
+  "prompts": 192
+ },
+ "licence": "model_licences.sam3 qua (exp003._seg)",
+ "warnings_note": "too_large / outside_cable can mask cap — Hydro khong co -> chi do disconnected",
+ "summary": {
+  "B-n|B-n": {
+   "n_defects": 8,
+   "n_units": 8,
+   "n_prompts": 8,
+   "miou": 0.24447378055060154,
+   "mdice": 0.3591744760658183,
+   "mcldice": 0.4278903533025411,
+   "mbox_iou": 0.8360326009199647,
+   "mobb_iou": 0.40353157722203625,
+   "miou_ci95": [
+    0.12148139674554946,
+    0.3825138774956444
+   ],
+   "box_from_mask_f1_iou05": null,
+   "point_from_mask_in_gold": 0.625,
+   "empty": 0,
+   "warn_disconnected": {
+    "n": 0,
+    "precision_vs_iou_lt_0.3": null,
+    "recall_vs_iou_lt_0.3": 0.0
+   },
+   "area_ratio_median": 3.3955415063231924,
+   "per_class_miou": {
+    "crushed": 0.17123184228164273,
+    "deposit": 0.4146334913954535,
+    "long_scratch": 0.12426638950027413,
+    "spaced_strand": 0.12089330665461821
+   },
+   "box_from_mask_hit_iou05": 1.0,
+   "box_from_mask_hit_iou03": 1.0
+  },
+  "B0|B0": {
+   "n_defects": 8,
+   "n_units": 8,
+   "n_prompts": 8,
+   "miou": 0.2619761322864201,
+   "mdice": 0.37719876932412333,
+   "mcldice": 0.39831049443496047,
+   "mbox_iou": 0.9935375542995319,
+   "mobb_iou": 0.4096957319784643,
+   "miou_ci95": [
+    0.12813289793204966,
+    0.41097905549533004
+   ],
+   "box_from_mask_f1_iou05": null,
+   "point_from_mask_in_gold": 0.625,
+   "empty": 0,
+   "warn_disconnected": {
+    "n": 0,
+    "precision_vs_iou_lt_0.3": null,
+    "recall_vs_iou_lt_0.3": 0.0
+   },
+   "area_ratio_median": 3.1610701581208542,
+   "per_class_miou": {
+    "crushed": 0.1898364563854591,
+    "deposit": 0.44987157688428997,
+    "long_scratch": 0.12089905943431498,
+    "spaced_strand": 0.12472329599894275
+   },
+   "box_from_mask_hit_iou05": 1.0,
+   "box_from_mask_hit_iou03": 1.0
+  },
+  "P-n|G0": {
+   "n_defects": 5,
+   "n_units": 5,
+   "n_prompts": 8,
+   "miou": 0.016951438824446906,
+   "mdice": 0.03239447775784721,
+   "mcldice": 0.016138005138560986,
+   "mbox_iou": 0.008486357177944184,
+   "mobb_iou": 0.01288219682594689,
+   "miou_ci95": [
+    0.004290502222255325,
+    0.04003516644177004
+   ],
+   "box_from_mask_f1_iou05": null,
+   "point_from_mask_in_gold": 1.0,
+   "empty": 0,
+   "warn_disconnected": {
+    "n": 0,
+    "precision_vs_iou_lt_0.3": null,
+    "recall_vs_iou_lt_0.3": 0.0
+   },
+   "area_ratio_median": 0.0050878224631196785,
+   "per_class_miou": {
+    "crushed": 0.06202723146747353,
+    "deposit": 0.004861082200993232,
+    "long_scratch": 0.006503899126387273
+   },
+   "box_from_mask_hit_iou05": 0.0,
+   "box_from_mask_hit_iou03": 0.0
+  },
+  "P-n|G1_10": {
+   "n_defects": 5,
+   "n_units": 5,
+   "n_prompts": 8,
+   "miou": 0.17212552011845061,
+   "mdice": 0.2859061068405112,
+   "mcldice": 0.2176978684018894,
+   "mbox_iou": 0.22546641135207665,
+   "mobb_iou": 0.15051721138994384,
+   "miou_ci95": [
+    0.10576834967621748,
+    0.23848269056068375
+   ],
+   "box_from_mask_f1_iou05": null,
+   "point_from_mask_in_gold": 1.0,
+   "empty": 0,
+   "warn_disconnected": {
+    "n": 0,
+    "precision_vs_iou_lt_0.3": null,
+    "recall_vs_iou_lt_0.3": 0.0
+   },
+   "area_ratio_median": 0.2982128704011454,
+   "per_class_miou": {
+    "crushed": 0.21364177581221297,
+    "deposit": 0.2446929192478014,
+    "long_scratch": 0.07879999314221861
+   },
+   "box_from_mask_hit_iou05": 0.125,
+   "box_from_mask_hit_iou03": 0.125,
+   "diff_vs_G0": {
+    "mean": 0.1551740812940037,
+    "ci95": [
+     0.08815978408161297,
+     0.22218837850639445
+    ]
+   }
+  },
+  "P-n|G1_20": {
+   "n_defects": 5,
+   "n_units": 5,
+   "n_prompts": 8,
+   "miou": 0.21127484902886015,
+   "mdice": 0.31441263258295793,
+   "mcldice": 0.2683158452442837,
+   "mbox_iou": 0.2888858667905169,
+   "mobb_iou": 0.19883252083002212,
+   "miou_ci95": [
+    0.06409672449377643,
+    0.36373630921315486
+   ],
+   "box_from_mask_f1_iou05": null,
+   "point_from_mask_in_gold": 1.0,
+   "empty": 0,
+   "warn_disconnected": {
+    "n": 0,
+    "precision_vs_iou_lt_0.3": null,
+    "recall_vs_iou_lt_0.3": 0.0
+   },
+   "area_ratio_median": 1.1928514816045817,
+   "per_class_miou": {
+    "crushed": 0.05585562414266118,
+    "deposit": 0.4289641196541466,
+    "long_scratch": 0.07129519084667324
+   },
+   "box_from_mask_hit_iou05": 0.25,
+   "box_from_mask_hit_iou03": 0.625,
+   "diff_vs_G0": {
+    "mean": 0.19432341020441327,
+    "ci95": [
+     0.03479231308271954,
+     0.3580461803836983
+    ]
+   }
+  },
+  "P-n|G1_5": {
+   "n_defects": 5,
+   "n_units": 5,
+   "n_prompts": 8,
+   "miou": 0.14306000357374354,
+   "mdice": 0.2187607308563581,
+   "mcldice": 0.1813857708150231,
+   "mbox_iou": 0.0960256619992514,
+   "mobb_iou": 0.1195410392192221,
+   "miou_ci95": [
+    0.05179199558102838,
+    0.3138133464530187
+   ],
+   "box_from_mask_f1_iou05": null,
+   "point_from_mask_in_gold": 1.0,
+   "empty": 0,
+   "warn_disconnected": {
+    "n": 0,
+    "precision_vs_iou_lt_0.3": null,
+    "recall_vs_iou_lt_0.3": 0.0
+   },
+   "area_ratio_median": 0.07455321760028635,
+   "per_class_miou": {
+    "crushed": 0.47805139186295503,
+    "deposit": 0.07100474796920027,
+    "long_scratch": 0.04761956503368113
+   },
+   "box_from_mask_hit_iou05": 0.0,
+   "box_from_mask_hit_iou03": 0.125,
+   "diff_vs_G0": {
+    "mean": 0.12610856474929666,
+    "ci95": [
+     0.045483602611432715,
+     0.27474327079698785
+    ]
+   }
+  },
+  "P-n|G2_10": {
+   "n_defects": 5,
+   "n_units": 5,
+   "n_prompts": 8,
+   "miou": 0.17212552011845061,
+   "mdice": 0.2859061068405112,
+   "mcldice": 0.2176978684018894,
+   "mbox_iou": 0.22546641135207665,
+   "mobb_iou": 0.15051721138994384,
+   "miou_ci95": [
+    0.10576834967621748,
+    0.23848269056068375
+   ],
+   "box_from_mask_f1_iou05": null,
+   "point_from_mask_in_gold": 1.0,
+   "empty": 0,
+   "warn_disconnected": {
+    "n": 0,
+    "precision_vs_iou_lt_0.3": null,
+    "recall_vs_iou_lt_0.3": 0.0
+   },
+   "area_ratio_median": 0.2982128704011454,
+   "per_class_miou": {
+    "crushed": 0.21364177581221297,
+    "deposit": 0.2446929192478014,
+    "long_scratch": 0.07879999314221861
+   },
+   "box_from_mask_hit_iou05": 0.125,
+   "box_from_mask_hit_iou03": 0.125,
+   "diff_vs_G0": {
+    "mean": 0.1551740812940037,
+    "ci95": [
+     0.08815978408161297,
+     0.22218837850639445
+    ]
+   }
+  },
+  "P-n|G2_20": {
+   "n_defects": 5,
+   "n_units": 5,
+   "n_prompts": 8,
+   "miou": 0.21127484902886015,
+   "mdice": 0.31441263258295793,
+   "mcldice": 0.2683158452442837,
+   "mbox_iou": 0.2888858667905169,
+   "mobb_iou": 0.19883252083002212,
+   "miou_ci95": [
+    0.06409672449377643,
+    0.36373630921315486
+   ],
+   "box_from_mask_f1_iou05": null,
+   "point_from_mask_in_gold": 1.0,
+   "empty": 0,
+   "warn_disconnected": {
+    "n": 0,
+    "precision_vs_iou_lt_0.3": null,
+    "recall_vs_iou_lt_0.3": 0.0
+   },
+   "area_ratio_median": 1.1928514816045817,
+   "per_class_miou": {
+    "crushed": 0.05585562414266118,
+    "deposit": 0.4289641196541466,
+    "long_scratch": 0.07129519084667324
+   },
+   "box_from_mask_hit_iou05": 0.25,
+   "box_from_mask_hit_iou03": 0.625,
+   "diff_vs_G0": {
+    "mean": 0.19432341020441327,
+    "ci95": [
+     0.03479231308271954,
+     0.3580461803836983
+    ]
+   }
+  },
+  "P-n|G2_5": {
+   "n_defects": 5,
+   "n_units": 5,
+   "n_prompts": 8,
+   "miou": 0.14306000357374354,
+   "mdice": 0.2187607308563581,
+   "mcldice": 0.1813857708150231,
+   "mbox_iou": 0.0960256619992514,
+   "mobb_iou": 0.1195410392192221,
+   "miou_ci95": [
+    0.05179199558102838,
+    0.3138133464530187
+   ],
+   "box_from_mask_f1_iou05": null,
+   "point_from_mask_in_gold": 1.0,
+   "empty": 0,
+   "warn_disconnected": {
+    "n": 0,
+    "precision_vs_iou_lt_0.3": null,
+    "recall_vs_iou_lt_0.3": 0.0
+   },
+   "area_ratio_median": 0.07455321760028635,
+   "per_class_miou": {
+    "crushed": 0.47805139186295503,
+    "deposit": 0.07100474796920027,
+    "long_scratch": 0.04761956503368113
+   },
+   "box_from_mask_hit_iou05": 0.0,
+   "box_from_mask_hit_iou03": 0.125,
+   "diff_vs_G0": {
+    "mean": 0.12610856474929666,
+    "ci95": [
+     0.045483602611432715,
+     0.27474327079698785
+    ]
+   }
+  },
+  "P-out|G0": {
+   "n_defects": 7,
+   "n_units": 7,
+   "n_prompts": 16,
+   "miou": 0.008048535624928842,
+   "mdice": 0.015344059768761938,
+   "mcldice": 0.011472133816889942,
+   "mbox_iou": 0.009737214398148956,
+   "mobb_iou": 0.016688723057940603,
+   "miou_ci95": [
+    0.0,
+    0.019288765735104508
+   ],
+   "box_from_mask_f1_iou05": null,
+   "point_from_mask_in_gold": 0.0,
+   "empty": 0,
+   "warn_disconnected": {
+    "n": 0,
+    "precision_vs_iou_lt_0.3": null,
+    "recall_vs_iou_lt_0.3": 0.0
+   },
+   "area_ratio_median": 0.015339060783658941,
+   "per_class_miou": {
+    "crushed": 0.028169874687250948,
+    "deposit": 0.0,
+    "long_scratch": 0.0,
+    "spaced_strand": 0.0
+   },
+   "box_from_mask_hit_iou05": 0.0,
+   "box_from_mask_hit_iou03": 0.0
+  },
+  "P-out|G1_10": {
+   "n_defects": 7,
+   "n_units": 7,
+   "n_prompts": 16,
+   "miou": 0.07973779460571083,
+   "mdice": 0.14058992710368448,
+   "mcldice": 0.12181466290953136,
+   "mbox_iou": 0.20253908253181546,
+   "mobb_iou": 0.13615876779248431,
+   "miou_ci95": [
+    0.0369538103780929,
+    0.13365927081395124
+   ],
+   "box_from_mask_f1_iou05": null,
+   "point_from_mask_in_gold": 0.0,
+   "empty": 0,
+   "warn_disconnected": {
+    "n": 0,
+    "precision_vs_iou_lt_0.3": null,
+    "recall_vs_iou_lt_0.3": 0.0
+   },
+   "area_ratio_median": 0.8883398496282927,
+   "per_class_miou": {
+    "crushed": 0.14344343783785335,
+    "deposit": 0.06050835570644203,
+    "long_scratch": 0.03359553082729462,
+    "spaced_strand": 0.08306991349679581
+   },
+   "box_from_mask_hit_iou05": 0.25,
+   "box_from_mask_hit_iou03": 0.3125,
+   "diff_vs_G0": {
+    "mean": 0.07168925898078198,
+    "ci95": [
+     0.02980217753948863,
+     0.12323961367102733
+    ]
+   }
+  },
+  "P-out|G1_20": {
+   "n_defects": 7,
+   "n_units": 7,
+   "n_prompts": 16,
+   "miou": 0.07462511026626224,
+   "mdice": 0.13677031310889448,
+   "mcldice": 0.12215903658822871,
+   "mbox_iou": 0.1831398965902261,
+   "mobb_iou": 0.12147249495101854,
+   "miou_ci95": [
+    0.0493172023357119,
+    0.10135523596401826
+   ],
+   "box_from_mask_f1_iou05": null,
+   "point_from_mask_in_gold": 0.0,
+   "empty": 0,
+   "warn_disconnected": {
+    "n": 0,
+    "precision_vs_iou_lt_0.3": null,
+    "recall_vs_iou_lt_0.3": 0.0
+   },
+   "area_ratio_median": 3.553359398513171,
+   "per_class_miou": {
+    "crushed": 0.037233101731577414,
+    "deposit": 0.12305651163758302,
+    "long_scratch": 0.06546054200510966,
+    "spaced_strand": 0.07087546111529552
+   },
+   "box_from_mask_hit_iou05": 0.0,
+   "box_from_mask_hit_iou03": 0.1875,
+   "diff_vs_G0": {
+    "mean": 0.0665765746413334,
+    "ci95": [
+     0.030031452481672,
+     0.09915263418313733
+    ]
+   }
+  },
+  "P-out|G1_5": {
+   "n_defects": 7,
+   "n_units": 7,
+   "n_prompts": 16,
+   "miou": 0.08007766893896827,
+   "mdice": 0.13029210853091602,
+   "mcldice": 0.1223271125564285,
+   "mbox_iou": 0.09273438417359305,
+   "mobb_iou": 0.10049336839561507,
+   "miou_ci95": [
+    0.018242362368950302,
+    0.17649973319160003
+   ],
+   "box_from_mask_f1_iou05": null,
+   "point_from_mask_in_gold": 0.0,
+   "empty": 0,
+   "warn_disconnected": {
+    "n": 0,
+    "precision_vs_iou_lt_0.3": null,
+    "recall_vs_iou_lt_0.3": 0.0
+   },
+   "area_ratio_median": 0.22208496240707318,
+   "per_class_miou": {
+    "crushed": 0.22509424115533147,
+    "deposit": 0.020275303709584535,
+    "long_scratch": 0.011690146876070307,
+    "spaced_strand": 0.0464242990908053
+   },
+   "box_from_mask_hit_iou05": 0.0,
+   "box_from_mask_hit_iou03": 0.1875,
+   "diff_vs_G0": {
+    "mean": 0.07202913331403944,
+    "ci95": [
+     0.01673735342797482,
+     0.16136519029807367
+    ]
+   }
+  },
+  "P-out|G2_10": {
+   "n_defects": 7,
+   "n_units": 7,
+   "n_prompts": 16,
+   "miou": 0.07973779460571083,
+   "mdice": 0.14058992710368448,
+   "mcldice": 0.12181466290953136,
+   "mbox_iou": 0.20253908253181546,
+   "mobb_iou": 0.13615876779248431,
+   "miou_ci95": [
+    0.0369538103780929,
+    0.13365927081395124
+   ],
+   "box_from_mask_f1_iou05": null,
+   "point_from_mask_in_gold": 0.0,
+   "empty": 0,
+   "warn_disconnected": {
+    "n": 0,
+    "precision_vs_iou_lt_0.3": null,
+    "recall_vs_iou_lt_0.3": 0.0
+   },
+   "area_ratio_median": 0.8883398496282927,
+   "per_class_miou": {
+    "crushed": 0.14344343783785335,
+    "deposit": 0.06050835570644203,
+    "long_scratch": 0.03359553082729462,
+    "spaced_strand": 0.08306991349679581
+   },
+   "box_from_mask_hit_iou05": 0.25,
+   "box_from_mask_hit_iou03": 0.3125,
+   "diff_vs_G0": {
+    "mean": 0.07168925898078198,
+    "ci95": [
+     0.02980217753948863,
+     0.12323961367102733
+    ]
+   }
+  },
+  "P-out|G2_20": {
+   "n_defects": 7,
+   "n_units": 7,
+   "n_prompts": 16,
+   "miou": 0.07462511026626224,
+   "mdice": 0.13677031310889448,
+   "mcldice": 0.12215903658822871,
+   "mbox_iou": 0.1831398965902261,
+   "mobb_iou": 0.12147249495101854,
+   "miou_ci95": [
+    0.0493172023357119,
+    0.10135523596401826
+   ],
+   "box_from_mask_f1_iou05": null,
+   "point_from_mask_in_gold": 0.0,
+   "empty": 0,
+   "warn_disconnected": {
+    "n": 0,
+    "precision_vs_iou_lt_0.3": null,
+    "recall_vs_iou_lt_0.3": 0.0
+   },
+   "area_ratio_median": 3.553359398513171,
+   "per_class_miou": {
+    "crushed": 0.037233101731577414,
+    "deposit": 0.12305651163758302,
+    "long_scratch": 0.06546054200510966,
+    "spaced_strand": 0.07087546111529552
+   },
+   "box_from_mask_hit_iou05": 0.0,
+   "box_from_mask_hit_iou03": 0.1875,
+   "diff_vs_G0": {
+    "mean": 0.0665765746413334,
+    "ci95": [
+     0.030031452481672,
+     0.09915263418313733
+    ]
+   }
+  },
+  "P-out|G2_5": {
+   "n_defects": 7,
+   "n_units": 7,
+   "n_prompts": 16,
+   "miou": 0.08007766893896827,
+   "mdice": 0.13029210853091602,
+   "mcldice": 0.1223271125564285,
+   "mbox_iou": 0.09273438417359305,
+   "mobb_iou": 0.10049336839561507,
+   "miou_ci95": [
+    0.018242362368950302,
+    0.17649973319160003
+   ],
+   "box_from_mask_f1_iou05": null,
+   "point_from_mask_in_gold": 0.0,
+   "empty": 0,
+   "warn_disconnected": {
+    "n": 0,
+    "precision_vs_iou_lt_0.3": null,
+    "recall_vs_iou_lt_0.3": 0.0
+   },
+   "area_ratio_median": 0.22208496240707318,
+   "per_class_miou": {
+    "crushed": 0.22509424115533147,
+    "deposit": 0.020275303709584535,
+    "long_scratch": 0.011690146876070307,
+    "spaced_strand": 0.0464242990908053
+   },
+   "box_from_mask_hit_iou05": 0.0,
+   "box_from_mask_hit_iou03": 0.1875,
+   "diff_vs_G0": {
+    "mean": 0.07202913331403944,
+    "ci95": [
+     0.01673735342797482,
+     0.16136519029807367
+    ]
+   }
+  },
+  "P0|P0": {
+   "n_defects": 8,
+   "n_units": 8,
+   "n_prompts": 8,
+   "miou": 0.03435317921706277,
+   "mdice": 0.06168844833152656,
+   "mcldice": 0.05841832623944398,
+   "mbox_iou": 0.00988682958621933,
+   "mobb_iou": 0.02944967135830221,
+   "miou_ci95": [
+    0.007610639857501203,
+    0.07574398468184977
+   ],
+   "box_from_mask_f1_iou05": null,
+   "point_from_mask_in_gold": 1.0,
+   "empty": 0,
+   "warn_disconnected": {
+    "n": 0,
+    "precision_vs_iou_lt_0.3": null,
+    "recall_vs_iou_lt_0.3": 0.0
+   },
+   "area_ratio_median": 0.011574523914409232,
+   "per_class_miou": {
+    "crushed": 0.11178116153240532,
+    "deposit": 0.007742695142479061,
+    "long_scratch": 0.007749076043956065,
+    "spaced_strand": 0.012536873156342183
+   },
+   "box_from_mask_hit_iou05": 0.0,
+   "box_from_mask_hit_iou03": 0.0
+  }
+ },
+ "chosen": {
+  "config": "G1_20",
+  "rule": "6 cach co KTC chenh > 0; chon mIoU cao nhat"
+ }
+}

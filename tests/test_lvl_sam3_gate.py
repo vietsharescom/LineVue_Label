@@ -285,6 +285,58 @@ def test_t10_unsupported_point_and_missing_licence(tmp_path):
     assert seg.loaded == 0
 
 
+# ----------------------------------------------------------------------------- combo (FID-012 v1.3 §3.7 / §5)
+class FakeCombo(FakeSeg):
+    """combo: co box -> 1 mask (lap day box); khong box -> 2 mask, diem so (0,3, 0,7)."""
+    supports = frozenset({"box", "point", "combo"})
+
+    def _predict(self, state, kind, coords):
+        if kind != "combo":
+            return super()._predict(state, kind, coords)
+        self.calls.append(("combo", [dict(c) for c in coords]))
+        ms, ss = [], []
+        for c in coords:
+            if c.get("xyxy"):
+                m = np.zeros((1, H, W), bool)
+                x1, y1, x2, y2 = (int(v) for v in c["xyxy"])
+                m[0, y1:y2, x1:x2] = True
+                ms.append(m), ss.append([0.8])
+            else:
+                m = np.zeros((2, H, W), bool)
+                x, y = (int(v) for v in c["points"][0])
+                m[0, y, x], m[1, y:y + 3, x:x + 3] = True, True
+                ms.append(m), ss.append([0.3, 0.7])
+        return ms, ss
+
+
+def test_combo_routes_each_prompt_and_keeps_box_point():
+    seg = FakeCombo()
+    img = Image.new("RGB", (W, H))
+    out = seg.segment(img, [{"type": "point", "xy": [30, 25]},
+                            {"type": "combo", "points": [[30, 25], [30, 10], [30, 40]], "labels": [1, 0, 0]},
+                            {"type": "combo", "points": [[30, 25]], "labels": [1], "xyxy": [20, 20, 40, 30]},
+                            {"type": "box", "xyxy": [10, 10, 20, 20]}])
+    kinds = [k for k, _ in seg.calls]
+    assert kinds == ["box", "point", "combo"]                       # box / point cu khong doi, combo gop mot luot goi
+    assert out[0]["chosen_index"] == 1 and out[1]["chosen_index"] == 1 and out[1]["note"] is None
+    assert out[2]["mask"].sum() == 200 and out[3]["mask"].sum() == 100
+    assert seg.calls[2][1][0]["labels"] == [1, 0, 0]               # nhan 1 / 0 di nguyen toi adapter
+
+
+@pytest.mark.parametrize("bad", [{"points": [[1, 2]], "labels": []}, {"points": [], "labels": []},
+                                 {"points": [[1, 2]], "labels": [2]}])
+def test_combo_bad_input_raises_before_embed(bad):
+    seg = FakeCombo()
+    with pytest.raises(SegmenterError):
+        seg.segment(Image.new("RGB", (W, H)), [{"type": "combo", **bad}])
+    assert seg.calls == []
+
+
+def test_combo_unsupported_by_old_segmenter():
+    with pytest.raises(SegmenterError):
+        FakeSeg().segment(Image.new("RGB", (W, H)), [{"type": "combo", "points": [[1, 2]], "labels": [1]}])
+
+
 def test_build_by_config():
     assert isinstance(sam3_run.build({"name": "sam3_tracker", "model_dir": "x"}), sam3_run.Sam3TrackerSegmenter)
     with pytest.raises(SegmenterError):

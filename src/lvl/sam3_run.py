@@ -121,17 +121,24 @@ class Segmenter:
         raise NotImplementedError
 
     def segment(self, image, prompts):
-        """prompts: [{"type": "box", "xyxy": [...]}, {"type": "point", "xy": [...]}] pixel anh goc."""
+        """prompts: [{"type": "box", "xyxy": [...]}, {"type": "point", "xy": [...]},
+        {"type": "combo", "points": [[x, y], ...], "labels": [1, 0, ...], "xyxy": [...] | None}] pixel anh goc.
+        combo (FID-012 v1.3 §3.7): nhieu diem nhan 1 / 0 + box tuy chon trong MOT prompt; co box -> 1 mask,
+        khong box -> nhieu mask, chon iou_scores cao nhat (cung luat point)."""
         for p in prompts:
             if p["type"] not in self.supports:
                 raise SegmenterError(f"{self.name} khong ho tro prompt {p['type']!r}")
+            if p["type"] == "combo":
+                pts, lab = p.get("points") or [], p.get("labels") or []
+                if len(pts) != len(lab) or not (pts or p.get("xyxy")) or any(v not in (0, 1) for v in lab):
+                    raise SegmenterError(f"combo sai: {len(pts)} diem / {len(lab)} nhan, box {p.get('xyxy')}")
         state = self._embed(image)
         out = [None] * len(prompts)
-        for kind, key in (("box", "xyxy"), ("point", "xy")):
+        for kind, key in (("box", "xyxy"), ("point", "xy"), ("combo", None)):
             idx = [i for i, p in enumerate(prompts) if p["type"] == kind]
             if not idx:
                 continue
-            masks, scores = self._predict(state, kind, [prompts[i][key] for i in idx])
+            masks, scores = self._predict(state, kind, [prompts[i][key] if key else prompts[i] for i in idx])
             if len(masks) != len(idx) or len(scores) != len(idx):
                 raise SegmenterError(f"{self.name}: {len(idx)} prompt {kind} nhung tra {len(masks)} mask / "
                                      f"{len(scores)} bo diem — khong doan thu tu")
@@ -145,16 +152,19 @@ class Segmenter:
                 note = None
                 if kind == "box" and len(sc) > 1:
                     note = "api_tra_nhieu_mask_cho_box: chon iou_scores cao nhat"
+                elif kind == "combo" and prompts[i].get("xyxy") and len(sc) > 1:
+                    note = "api_tra_nhieu_mask_cho_combo_co_box: chon iou_scores cao nhat"
                 out[i] = {"mask": mk[j].astype(bool), "scores": sc, "chosen_index": j, "note": note}
         return out
 
 
 class Sam3TrackerSegmenter(Segmenter):
     """Adapter SAM 3 nhanh prompt hinh anh (`Sam3TrackerModel` + `Sam3TrackerProcessor`, transformers). FID-004 §3.2.
-    Box: multimask_output=False (1 mask / box). Diem: multimask_output=True, nhan 1 (diem nam tren vat)."""
+    Box: multimask_output=False (1 mask / box). Diem: multimask_output=True, nhan 1 (diem nam tren vat).
+    Combo (FID-012 §3.7): moi prompt goi rieng (so diem khac nhau khong gop lo duoc); co box -> multimask False."""
     name = "sam3_tracker"
     licence_key = "sam3"
-    supports = frozenset({"box", "point"})
+    supports = frozenset({"box", "point", "combo"})
     file_prefix = "sam3"
 
     def load(self):
@@ -203,6 +213,30 @@ class Sam3TrackerSegmenter(Segmenter):
 
     def _predict(self, state, kind, coords):
         torch = self._torch
+        if kind == "combo":
+            ms, ss = [], []
+            for p in coords:
+                args = {"original_sizes": state["orig"], "return_tensors": "pt"}
+                if p.get("points"):
+                    args["input_points"] = [[[list(map(float, q)) for q in p["points"]]]]
+                    args["input_labels"] = [[[int(v) for v in p["labels"]]]]
+                if p.get("xyxy"):
+                    args["input_boxes"] = [[list(map(float, p["xyxy"]))]]
+                inp = self.proc(**args)
+                kw = {"multimask_output": not p.get("xyxy")}
+                if p.get("points"):
+                    kw["input_points"] = inp["input_points"].to(self.device, self.dtype)
+                    kw["input_labels"] = inp["input_labels"].to(self.device)
+                if p.get("xyxy"):
+                    kw["input_boxes"] = inp["input_boxes"].to(self.device, self.dtype)
+                with torch.no_grad():
+                    out = self.model(image_embeddings=state["emb"], **kw)
+                m = self.proc.post_process_masks(out.pred_masks.float().cpu(), state["orig"],
+                                                 mask_threshold=POSTPROCESS["mask_threshold"],
+                                                 binarize=POSTPROCESS["binarize"])[0]    # (1, k, H, W)
+                ms.append(m[0].numpy().astype(bool))
+                ss.append(out.iou_scores[0, 0].float().cpu().numpy())
+            return ms, ss
         if kind == "box":
             inp = self.proc(input_boxes=[[list(map(float, b)) for b in coords]], original_sizes=state["orig"],
                             return_tensors="pt")
