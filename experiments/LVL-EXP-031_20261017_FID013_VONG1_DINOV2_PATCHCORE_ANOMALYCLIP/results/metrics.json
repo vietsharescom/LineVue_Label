@@ -1,0 +1,289 @@
+{
+ "exp": "LVL-EXP-031",
+ "n_dev": 296,
+ "n_held": 58,
+ "grid": [
+  23,
+  42
+ ],
+ "baseline_qwen_knn": {
+  "auroc_within": 0.6120455363674487,
+  "ci95": [
+   0.5137062277128157,
+   0.7356256332320161
+  ],
+  "n_runs_both": 5,
+  "macro": 0.6679924113097158,
+  "per_run": {
+   "inspection_04": 0.6098901098901099,
+   "inspection_05": 0.5196078431372548,
+   "inspection_19": 0.6885342789598108,
+   "inspection_20": "undefined",
+   "inspection_29": 0.5219298245614036,
+   "inspection_40": 1.0,
+   "inspection_47": "undefined",
+   "old_defect_folder": "undefined",
+   "inspection_09": "undefined",
+   "inspection_15": "undefined",
+   "old_video_1_20240617": "undefined",
+   "old_video_2_20240617": "undefined",
+   "old_video_3_20240617": "undefined",
+   "old_video_4_20240617": "undefined"
+  }
+ },
+ "branches": {
+  "dinov2_tile": {
+   "auroc_within": 0.746192628779258,
+   "ci95": [
+    0.6626380766731643,
+    0.9092496573097323
+   ],
+   "n_runs_both": 5,
+   "macro": 0.7849193560905571,
+   "delta_vs_qwen_knn": 0.13414709241180922,
+   "delta_ci95": [
+    0.07215620613678875,
+    0.2400000000000001
+   ],
+   "per_run": {
+    "inspection_04": 0.8021978021978022,
+    "inspection_05": 0.6601307189542484,
+    "inspection_19": 0.8877068557919622,
+    "inspection_20": "undefined",
+    "inspection_29": 0.574561403508772,
+    "inspection_40": 1.0,
+    "inspection_47": "undefined",
+    "old_defect_folder": "undefined",
+    "inspection_09": "undefined",
+    "inspection_15": "undefined",
+    "old_video_1_20240617": "undefined",
+    "old_video_2_20240617": "undefined",
+    "old_video_3_20240617": "undefined",
+    "old_video_4_20240617": "undefined"
+   },
+   "auroc_pooled": 0.8274297759244833,
+   "spearman_vs_qwen_knn": 0.2906447916128037,
+   "status": {
+    "scored": 296,
+    "cable_not_found": 0,
+    "cable_mask_invalid": 0,
+    "scoring_failed": 0
+   },
+   "region_threshold": 0.12318617105484009,
+   "fp_good": {
+    "n_good": 139,
+    "n_fp": 25,
+    "fp_rate": 0.17985611510791366,
+    "n_not_scored": 0
+   },
+   "maps_sha256": "676eee8da6b8d3ee4f4b0da14fe909926ffbf44360984e5331d36ec1a563720a",
+   "resources": {
+    "n_bank_patches": 232158,
+    "t_bank_s": 41.624990701675415,
+    "t_total_s": 88.94647789001465,
+    "model": "facebook/dinov2-small",
+    "revision": "ed25f3a31f01632728cabb09d1542f84ab7b0056",
+    "weights": "model.safetensors",
+    "weights_sha256": "ae1e99fcefd534ed978cdeb8326f08030c96e28b7a81ffcbc98a857c84d14be1",
+    "branch": "dinov2_tile",
+    "vram_peak_mb": 851.3427734375,
+    "torch": "2.13.0+cu130",
+    "n_eval": 354,
+    "seed": 0,
+    "s_per_eval_image": 0.2512612369774425
+   }
+  },
+  "dinov2_full": {
+   "auroc_within": 0.8451966768847832,
+   "ci95": [
+    0.78411306042885,
+    0.9592858645441588
+   ],
+   "n_runs_both": 5,
+   "macro": 0.872208979494402,
+   "delta_vs_qwen_knn": 0.23315114051733443,
+   "delta_ci95": [
+    0.16648351648351645,
+    0.32517730356683006
+   ],
+   "per_run": {
+    "inspection_04": 0.9395604395604396,
+    "inspection_05": 0.7712418300653594,
+    "inspection_19": 0.9397163120567377,
+    "inspection_20": "undefined",
+    "inspection_29": 0.7105263157894737,
+    "inspection_40": 1.0,
+    "inspection_47": "undefined",
+    "old_defect_folder": "undefined",
+    "inspection_09": "undefined",
+    "inspection_15": "undefined",
+    "old_video_1_20240617": "undefined",
+    "old_video_2_20240617": "undefined",
+    "old_video_3_20240617": "undefined",
+    "old_video_4_20240617": "undefined"
+   },
+   "auroc_pooled": 0.8569399257663933,
+   "spearman_vs_qwen_knn": 0.3701692859043905,
+   "status": {
+    "scored": 296,
+    "cable_not_found": 0,
+    "cable_mask_invalid": 0,
+    "scoring_failed": 0
+   },
+   "region_threshold": 0.08231492340564728,
+   "fp_good": {
+    "n_good": 139,
+    "n_fp": 10,
+    "fp_rate": 0.07194244604316546,
+    "n_not_scored": 0
+   },
+   "maps_sha256": "fc0faa7c2df3907232464e1b30fc30a0bcf1eb03886c090fbf101ef4061f766d",
+   "resources": {
+    "n_bank_patches": 272468,
+    "t_bank_s": 62.23714089393616,
+    "t_total_s": 129.1644299030304,
+    "model": "facebook/dinov2-small",
+    "revision": "ed25f3a31f01632728cabb09d1542f84ab7b0056",
+    "weights": "model.safetensors",
+    "weights_sha256": "ae1e99fcefd534ed978cdeb8326f08030c96e28b7a81ffcbc98a857c84d14be1",
+    "branch": "dinov2_full",
+    "vram_peak_mb": 990.5625,
+    "torch": "2.13.0+cu130",
+    "n_eval": 354,
+    "seed": 0,
+    "s_per_eval_image": 0.36487127091251526
+   }
+  },
+  "patchcore": {
+   "auroc_within": 0.7782650354003643,
+   "ci95": [
+    0.6997471648503185,
+    0.8872586583082845
+   ],
+   "n_runs_both": 5,
+   "macro": 0.8089670177658451,
+   "delta_vs_qwen_knn": 0.16621949903291555,
+   "delta_ci95": [
+    0.07700888022525454,
+    0.2570330588375703
+   ],
+   "per_run": {
+    "inspection_04": 0.7802197802197801,
+    "inspection_05": 0.6862745098039216,
+    "inspection_19": 0.900709219858156,
+    "inspection_20": "undefined",
+    "inspection_29": 0.6776315789473685,
+    "inspection_40": 1.0,
+    "inspection_47": "undefined",
+    "old_defect_folder": "undefined",
+    "inspection_09": "undefined",
+    "inspection_15": "undefined",
+    "old_video_1_20240617": "undefined",
+    "old_video_2_20240617": "undefined",
+    "old_video_3_20240617": "undefined",
+    "old_video_4_20240617": "undefined"
+   },
+   "auroc_pooled": 0.8618888328827383,
+   "spearman_vs_qwen_knn": 0.2507542563909833,
+   "status": {
+    "scored": 296,
+    "cable_not_found": 0,
+    "cable_mask_invalid": 0,
+    "scoring_failed": 0
+   },
+   "region_threshold": 31.911273956298828,
+   "fp_good": {
+    "n_good": 139,
+    "n_fp": 31,
+    "fp_rate": 0.22302158273381295,
+    "n_not_scored": 0
+   },
+   "maps_sha256": "51b4fc66e1e5b9ee3cab2e002ca959a574f30e7015722df08de2d5a30d07fb44",
+   "resources": {
+    "n_bank_patches": 2320384,
+    "n_coreset": 232038,
+    "proj_dims": 361,
+    "t_bank_s": 1564.469131231308,
+    "t_total_s": 1819.3025448322296,
+    "anomalib": "2.7.0",
+    "timm": "1.0.30",
+    "backbone": "wide_resnet50_2",
+    "branch": "patchcore",
+    "vram_peak_mb": 8008.0,
+    "torch": "2.13.0+cu130",
+    "n_eval": 354,
+    "seed": 0,
+    "s_per_eval_image": 5.139272725514773
+   }
+  },
+  "anomalyclip": {
+   "auroc_within": 0.7571372483935495,
+   "ci95": [
+    0.6620159038886464,
+    0.8667067809748732
+   ],
+   "n_runs_both": 5,
+   "macro": 0.7949800550765573,
+   "delta_vs_qwen_knn": 0.14509171202610072,
+   "delta_ci95": [
+    0.019819453565583567,
+    0.25702205595822625
+   ],
+   "per_run": {
+    "inspection_04": 0.7967032967032968,
+    "inspection_05": 0.7320261437908496,
+    "inspection_19": 0.8167848699763594,
+    "inspection_20": "undefined",
+    "inspection_29": 0.6293859649122807,
+    "inspection_40": 1.0,
+    "inspection_47": "undefined",
+    "old_defect_folder": "undefined",
+    "inspection_09": "undefined",
+    "inspection_15": "undefined",
+    "old_video_1_20240617": "undefined",
+    "old_video_2_20240617": "undefined",
+    "old_video_3_20240617": "undefined",
+    "old_video_4_20240617": "undefined"
+   },
+   "auroc_pooled": 0.7453603995784264,
+   "spearman_vs_qwen_knn": 0.1963820911766758,
+   "status": {
+    "scored": 296,
+    "cable_not_found": 0,
+    "cable_mask_invalid": 0,
+    "scoring_failed": 0
+   },
+   "region_threshold": 0.731063723564148,
+   "fp_good": {
+    "n_good": 139,
+    "n_fp": 10,
+    "fp_rate": 0.07194244604316546,
+    "n_not_scored": 0
+   },
+   "maps_sha256": "9fe75feb7c7cef3babb7058007518ecea39f0d55b667ec267331dff2d584e44c",
+   "resources": {
+    "branch": "anomalyclip",
+    "repo_commit": "3911738c0867544f545a076ad78f3f11d9ecbfdf",
+    "checkpoint": "checkpoints/9_12_4_multiscale_visa/epoch_15.pth",
+    "checkpoint_sha256": "415c5dcb52668b8c33fb9c1a351c686d632b919df5b384d63fa9ce7a2338ced4",
+    "clip_weights": "ViT-L-14-336px.pt",
+    "clip_sha256": "3035c92b350959924f9f00213499208652fc7ea050643e8b385c2dac08641f02",
+    "features_list": [
+     6,
+     12,
+     18,
+     24
+    ],
+    "image_size": 518,
+    "dpam_layer": 20,
+    "sigma": 4,
+    "vram_peak_mb": 5047.68798828125,
+    "torch": "2.13.0+cu130",
+    "n_eval": 354,
+    "t_total_s": 1084.0163950920105,
+    "s_per_eval_image": 3.062193206474606,
+    "uses_linevue_images_to_build": false
+   }
+  }
+ }
+}

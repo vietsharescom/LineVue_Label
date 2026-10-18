@@ -1,0 +1,32 @@
+# LVL-EXP-031 — FID-013 v0.7 vong 1 (detector-only tren o cap, LineVue train_dev). Tham so CHOT TRUOC khi chay.
+exp: LVL-EXP-031
+seed: 0
+data:
+  dataset_card: LVL-DS-002
+  manifest: projects/linevue/split/v4/manifest.json
+  cable_root: data/clean/LineVue_v1_cable            # bgfill/ (ngoai mask noi 12 px = xam 128) · mask/ · cable_map_full.csv (crop_xyxy, rot90)
+  fit_role: train_fit
+  eval_role: train_dev                                 # hold / de thi KHONG cham
+baseline:                                              # moc E1-A (FID-013 §3) — kiem sha256 truoc khi cham, lech -> dung
+  exp030_dir: experiments/LVL-EXP-030_20261017_P0_AUDIT_AUROC_TACH_CAP
+  drafts: results/drafts_A_train_dev.jsonl
+  drafts_sha256: 141cfa1cb92b4d5df55c12eb30b5d299850f286531202c8c9f17f3273e6cafff
+  heldout: results/heldout_good.txt
+  heldout_sha256_list: a1136fc7c2f545fbd008d79c55ea1203df217ba9d8fd419451bab79fc74a4493
+  n_bank_images: 526
+  n_heldout: 58
+  n_dev: 296
+tiles: {overlap: 0.25}                                 # o vuong canh = be rong dai (canh ngan dai cap sau xoay) — stage0.tile_boxes
+grid: [23, 42]                                         # luoi chung tren khung goc = luoi token bien the A (EXP-030: 1344 x 736 / 32)
+knn: {bank_frac: 0.10, chunk: 1024}                    # E1-B: bo nho 10 % patch / anh (nhu E1-A)
+branches:
+  dinov2_tile:   {model: facebook/dinov2-small, input: 448, interp: bicubic, norm: imagenet, licence: Apache-2.0}
+  dinov2_full:   {model: facebook/dinov2-small, input_wh: [1344, 756], interp: bicubic, norm: imagenet, licence: Apache-2.0,
+                  note: "PHU — ngoai FID-013: ca khung bgfill nhu bien the A, de doc RQ1 khong lan dau vao"}
+  patchcore:     {backbone: wide_resnet50_2, layers: [layer2, layer3], coreset: 0.1, input: 256, norm: imagenet, num_neighbors_patch: 1,
+                  impl: "anomalib 2.7.0 PatchcoreModel (feature + pooler 3x3 + embedding) + KCenterGreedy / SparseRandomProjection(eps 0.9); greedy chay fp16 GPU theo khuc"}
+  anomalyclip:   {repo: https://github.com/zqhang/AnomalyCLIP, checkpoint: checkpoints/9_12_4_multiscale_visa/epoch_15.pth, input: 518,
+                  note: "zero-shot detector tren ROI cap LineVue; checkpoint chon theo README (ban _visa = ban train MVTec dung de test VisA — CHUA XAC NHAN)"}
+score: {frac: 0.01, min_k: 3}                          # stage0.image_score — giong E1-A
+regions: {sigma_tokens: 1.0, q: 99.0, top_k: 3, min_tokens: 1}   # FID-012 §3.6 / FID-013 §3.1
+bootstrap: {n: 1000, seed: 0}

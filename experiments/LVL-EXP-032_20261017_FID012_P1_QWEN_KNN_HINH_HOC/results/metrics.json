@@ -1,0 +1,298 @@
+{
+ "exp": "LVL-EXP-032",
+ "n_dev": 296,
+ "grid": [
+  23,
+  42
+ ],
+ "A": {
+  "source": "EXP-030",
+  "auroc_within": 0.6120455363674487,
+  "ci95": [
+   0.5137062277128157,
+   0.7356256332320161
+  ],
+  "macro": 0.6679924113097158,
+  "per_run": {
+   "inspection_04": 0.6098901098901099,
+   "inspection_05": 0.5196078431372548,
+   "inspection_19": 0.6885342789598108,
+   "inspection_20": "undefined",
+   "inspection_29": 0.5219298245614036,
+   "inspection_40": 1.0,
+   "inspection_47": "undefined",
+   "old_defect_folder": "undefined",
+   "inspection_09": "undefined",
+   "inspection_15": "undefined",
+   "old_video_1_20240617": "undefined",
+   "old_video_2_20240617": "undefined",
+   "old_video_3_20240617": "undefined",
+   "old_video_4_20240617": "undefined"
+  },
+  "auroc_pooled": 0.6044540164047106,
+  "fp_good": {
+   "n_good": 139,
+   "n_fp": 34,
+   "fp_rate": 0.2446043165467626,
+   "n_not_scored": 0
+  }
+ },
+ "variants": {
+  "B1": {
+   "auroc_within": 0.5861804866215141,
+   "ci95": [
+    0.4376465559704094,
+    0.7399527186761229
+   ],
+   "macro": 0.6391129173982741,
+   "per_run": {
+    "inspection_04": 0.5274725274725275,
+    "inspection_05": 0.3235294117647059,
+    "inspection_19": 0.7612293144208038,
+    "inspection_20": "undefined",
+    "inspection_29": 0.5833333333333334,
+    "inspection_40": 1.0,
+    "inspection_47": "undefined",
+    "old_defect_folder": "undefined",
+    "inspection_09": "undefined",
+    "inspection_15": "undefined",
+    "old_video_1_20240617": "undefined",
+    "old_video_2_20240617": "undefined",
+    "old_video_3_20240617": "undefined",
+    "old_video_4_20240617": "undefined"
+   },
+   "delta_vs_A": -0.02586504974593462,
+   "delta_ci95": [
+    -0.1482023124439047,
+    0.08871223712309473
+   ],
+   "auroc_pooled": 0.6941300462814461,
+   "status": {
+    "scored": 296,
+    "cable_not_found": 0,
+    "cable_mask_invalid": 0,
+    "scoring_failed": 0
+   },
+   "region_threshold": 0.11388039588928223,
+   "fp_good": {
+    "n_good": 139,
+    "n_fp": 15,
+    "fp_rate": 0.1079136690647482,
+    "n_not_scored": 0
+   },
+   "rule_1_fp_ok": true,
+   "rule_2_auroc_ok": true,
+   "rule_3_pointing": "CHO P0b (Andy khoanh) — chua chon bien the",
+   "maps_sha256": "65a3135e12306da6d398ca4c69f3abe6203e1f3ed7090f9c5e0494dc1ced92b5",
+   "resources": {
+    "variant": "B1",
+    "strip": "dilated",
+    "tiles": false,
+    "zoom": 1,
+    "n_bank_tokens": 19705,
+    "t_bank_s": 60.80577278137207,
+    "t_total_s": 109.92646718025208,
+    "vram_peak_mb": 4327.6923828125,
+    "model": {
+     "key": "qwen3vl_2b",
+     "hf_id": "Qwen/Qwen3-VL-2B-Instruct",
+     "dtype": "fp16",
+     "quant": "none",
+     "licence": "Apache-2.0"
+    }
+   }
+  },
+  "B1_sat": {
+   "auroc_within": 0.6802662962116666,
+   "ci95": [
+    0.5295300444236615,
+    0.8296225937183384
+   ],
+   "macro": 0.7299189495191076,
+   "per_run": {
+    "inspection_04": 0.7692307692307693,
+    "inspection_05": 0.4411764705882353,
+    "inspection_19": 0.7505910165484633,
+    "inspection_20": "undefined",
+    "inspection_29": 0.6885964912280702,
+    "inspection_40": 1.0,
+    "inspection_47": "undefined",
+    "old_defect_folder": "undefined",
+    "inspection_09": "undefined",
+    "inspection_15": "undefined",
+    "old_video_1_20240617": "undefined",
+    "old_video_2_20240617": "undefined",
+    "old_video_3_20240617": "undefined",
+    "old_video_4_20240617": "undefined"
+   },
+   "delta_vs_A": 0.06822075984421783,
+   "delta_ci95": [
+    -0.06388786230927612,
+    0.17960737179487185
+   ],
+   "auroc_pooled": 0.7512257709755762,
+   "status": {
+    "scored": 296,
+    "cable_not_found": 0,
+    "cable_mask_invalid": 0,
+    "scoring_failed": 0
+   },
+   "region_threshold": 0.11944509297609329,
+   "fp_good": {
+    "n_good": 139,
+    "n_fp": 7,
+    "fp_rate": 0.050359712230215826,
+    "n_not_scored": 0
+   },
+   "rule_1_fp_ok": true,
+   "rule_2_auroc_ok": true,
+   "rule_3_pointing": "CHO P0b (Andy khoanh) — chua chon bien the",
+   "maps_sha256": "9da379536636339d0e467f2d97d6a03a32db0a0cf6bfc72b70a502cf8e1d4bf0",
+   "resources": {
+    "variant": "B1_sat",
+    "strip": "tight",
+    "tiles": false,
+    "zoom": 1,
+    "n_bank_tokens": 16681,
+    "t_bank_s": 79.18229413032532,
+    "t_total_s": 140.31045484542847,
+    "vram_peak_mb": 4292.48193359375,
+    "model": {
+     "key": "qwen3vl_2b",
+     "hf_id": "Qwen/Qwen3-VL-2B-Instruct",
+     "dtype": "fp16",
+     "quant": "none",
+     "licence": "Apache-2.0"
+    }
+   }
+  },
+  "C1": {
+   "auroc_within": 0.6439649535091521,
+   "ci95": [
+    0.509077927376581,
+    0.7485683177262693
+   ],
+   "macro": 0.6938042230990653,
+   "per_run": {
+    "inspection_04": 0.631868131868132,
+    "inspection_05": 0.4607843137254902,
+    "inspection_19": 0.6855791962174942,
+    "inspection_20": "undefined",
+    "inspection_29": 0.6907894736842106,
+    "inspection_40": 1.0,
+    "inspection_47": "undefined",
+    "old_defect_folder": "undefined",
+    "inspection_09": "undefined",
+    "inspection_15": "undefined",
+    "old_video_1_20240617": "undefined",
+    "old_video_2_20240617": "undefined",
+    "old_video_3_20240617": "undefined",
+    "old_video_4_20240617": "undefined"
+   },
+   "delta_vs_A": 0.03191941714170332,
+   "delta_ci95": [
+    -0.08810572976954656,
+    0.10817987897784165
+   ],
+   "auroc_pooled": 0.64564908582688,
+   "status": {
+    "scored": 296,
+    "cable_not_found": 0,
+    "cable_mask_invalid": 0,
+    "scoring_failed": 0
+   },
+   "region_threshold": 0.11652619391679764,
+   "fp_good": {
+    "n_good": 139,
+    "n_fp": 4,
+    "fp_rate": 0.02877697841726619,
+    "n_not_scored": 0
+   },
+   "rule_1_fp_ok": true,
+   "rule_2_auroc_ok": true,
+   "rule_3_pointing": "CHO P0b (Andy khoanh) — chua chon bien the",
+   "maps_sha256": "f1308c3303a655ecc514085bf93ff921895a172903f1df9cfdb4b773e13d0d55",
+   "resources": {
+    "variant": "C1",
+    "strip": "dilated",
+    "tiles": true,
+    "zoom": 1,
+    "n_bank_tokens": 27436,
+    "t_bank_s": 73.67042469978333,
+    "t_total_s": 132.76837539672852,
+    "vram_peak_mb": 4440.68994140625,
+    "model": {
+     "key": "qwen3vl_2b",
+     "hf_id": "Qwen/Qwen3-VL-2B-Instruct",
+     "dtype": "fp16",
+     "quant": "none",
+     "licence": "Apache-2.0"
+    }
+   }
+  },
+  "C2": {
+   "auroc_within": 0.7210471111744946,
+   "ci95": [
+    0.6363639495149912,
+    0.8077115531885268
+   ],
+   "macro": 0.7690737767527833,
+   "per_run": {
+    "inspection_04": 0.8626373626373627,
+    "inspection_05": 0.5196078431372549,
+    "inspection_19": 0.7328605200945626,
+    "inspection_20": "undefined",
+    "inspection_29": 0.7302631578947368,
+    "inspection_40": 1.0,
+    "inspection_47": "undefined",
+    "old_defect_folder": "undefined",
+    "inspection_09": "undefined",
+    "inspection_15": "undefined",
+    "old_video_1_20240617": "undefined",
+    "old_video_2_20240617": "undefined",
+    "old_video_3_20240617": "undefined",
+    "old_video_4_20240617": "undefined"
+   },
+   "delta_vs_A": 0.10900157480704586,
+   "delta_ci95": [
+    -0.026283240568954702,
+    0.20466720801381
+   ],
+   "auroc_pooled": 0.7144755533153095,
+   "status": {
+    "scored": 296,
+    "cable_not_found": 0,
+    "cable_mask_invalid": 0,
+    "scoring_failed": 0
+   },
+   "region_threshold": 0.10175378620624542,
+   "fp_good": {
+    "n_good": 139,
+    "n_fp": 11,
+    "fp_rate": 0.07913669064748201,
+    "n_not_scored": 0
+   },
+   "rule_1_fp_ok": true,
+   "rule_2_auroc_ok": true,
+   "rule_3_pointing": "CHO P0b (Andy khoanh) — chua chon bien the",
+   "maps_sha256": "c5ff0b01dfc0b0e51697bea6a5ca8aeaa529ae79c93d9c42a00cd3acfbdca692",
+   "resources": {
+    "variant": "C2",
+    "strip": "dilated",
+    "tiles": true,
+    "zoom": 2,
+    "n_bank_tokens": 104793,
+    "t_bank_s": 526.8761565685272,
+    "t_total_s": 1029.1628029346466,
+    "vram_peak_mb": 5425.55126953125,
+    "model": {
+     "key": "qwen3vl_2b",
+     "hf_id": "Qwen/Qwen3-VL-2B-Instruct",
+     "dtype": "fp16",
+     "quant": "none",
+     "licence": "Apache-2.0"
+    }
+   }
+  }
+ }
+}

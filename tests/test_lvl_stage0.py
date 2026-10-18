@@ -44,6 +44,47 @@ def test_tile_boxes_cover_and_overlap():
     assert all(b - a <= 225 + 1e-6 for a, b in zip(xs, xs[1:]))
 
 
+@pytest.mark.parametrize("rot", [False, True])
+def test_cable_strip_matches_frame(rot):
+    """Pixel dai cap (crop + rot90) chieu ve dung pixel anh goc qua Frame."""
+    img = np.arange(40 * 30).reshape(30, 40)
+    strip, f = s0.cable_strip(img, [10, 2, 18, 27], rot)
+    assert strip.shape == ((8, 25) if rot else (25, 8))
+    for i in range(0, strip.shape[0], 3):
+        for j in range(0, strip.shape[1], 2):
+            x, y = f.to_orig(j + 0.5, i + 0.5)
+            assert img[int(y), int(x)] == strip[i, j]
+
+
+@pytest.mark.parametrize("rot", [False, True])
+def test_tiles_to_pixel_map_hotspot_and_max(rot):
+    """Diem nong trong o -> dung vi tri goc (Frame); vung chong lay max; ngoai crop = nan."""
+    img = np.zeros((300, 400, 3), np.uint8)
+    strip, f = s0.cable_strip(img, [100, 0, 160, 300], rot)
+    h, w = strip.shape[:2]
+    tiles = s0.tile_boxes(w, h, min(w, h), 0.25)
+    maps = []
+    for k, (tx, ty, s, _) in enumerate(tiles):
+        m = np.full((6, 6), 0.1 * (k + 1), np.float32)
+        if k == 1:
+            m[2, 3] = 5.0
+        maps.append(m)
+    pm = s0.tiles_to_pixel_map(maps, tiles, f)
+    assert pm.shape == (300, 400) and np.isnan(pm[:, :100]).all() and np.isnan(pm[:, 160:]).all()
+    tx, ty, s, _ = tiles[1]
+    cx, cy = f.to_orig(tx + (3 + 0.5) * s / 6, ty + (2 + 0.5) * s / 6)
+    py, px = np.unravel_index(np.nanargmax(pm), pm.shape)
+    assert abs(px + 0.5 - cx) <= s / 6 and abs(py + 0.5 - cy) <= s / 6          # dinh nam trong o token goc
+    assert 4.0 < np.nanmax(pm) <= 5.0 and np.isfinite(pm[:, 100:160]).all()   # bilinear: dinh hoi thap hon gia tri o
+    g = s0.pixel_to_grid(pm, (6, 8))
+    assert g.shape == (6, 8) and (g[:, 0] == 0).all() and g.max() > 0
+    whole = np.zeros((3, 9), np.float32); whole[1, 7] = 2.0                 # B1: ca dai = mot o chu nhat
+    pw = s0.tiles_to_pixel_map([whole], [[0, 0, w, h]], f)
+    py, px = np.unravel_index(np.nanargmax(pw), pw.shape)
+    cx, cy = f.to_orig((7 + 0.5) * w / 9, (1 + 0.5) * h / 3)
+    assert abs(px + 0.5 - cx) <= w / 9 + 1 and abs(py + 0.5 - cy) <= h / 3 + 1
+
+
 # ---------------------------------------------------------------- §3.3 / §3.4 diem anh
 def test_image_score_top_frac_in_mask_and_status():
     m = np.zeros((10, 10)); cab = np.zeros((10, 10), bool)

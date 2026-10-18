@@ -203,6 +203,48 @@ def cover_and_bloat(mask, anns_mask, cable_mask):
             "bloat_vs_cable": float(m.sum() / c.sum()) if c.sum() else None}
 
 
+# ----------------------------------------------------------------------------- o cap (FID-012 P1 B1 / C1, FID-013 §3)
+def cable_strip(img, crop_xyxy, rot90):
+    """Anh da to xam ngoai mask (bgfill) -> dai cap: crop [x1, y1, x2, y2] goc, xoay np.rot90(k=1) neu rot90.
+    -> (dai, Frame khung dai) — Frame.to_orig chieu toa do dai ve goc."""
+    x1, y1, x2, y2 = (int(round(v)) for v in crop_xyxy)
+    H, W = np.asarray(img).shape[:2]
+    strip = np.asarray(img)[y1:y2, x1:x2]
+    if rot90:
+        strip = np.rot90(strip, 1)
+    return np.ascontiguousarray(strip), Frame((W, H), [x1, y1, x2 - x1, y2 - y1], rot90)
+
+
+def tiles_to_pixel_map(tile_maps, tiles, strip_frame):
+    """Ban do diem tung o (luoi bat ky) -> ban do pixel khung goc: phong bilinear len co o, gop o chong bang max,
+    xoay nguoc + dat vao vi tri crop. Pixel khong o nao phu = nan. (FID-012 §3.4 'gop o bang max', FID-013 §3a)"""
+    rw, rh = (int(round(v)) for v in strip_frame.rot_wh)
+    canvas = np.full((rh, rw), -np.inf, np.float32)
+    for m, (tx, ty, tw, th) in zip(tile_maps, tiles):                 # o vuong (C1) hoac ca dai (B1: [0, 0, w, h])
+        tx, ty, tw, th = (int(round(v)) for v in (tx, ty, tw, th))
+        up = cv2.resize(np.asarray(m, np.float32), (tw, th), interpolation=cv2.INTER_LINEAR)
+        sub = canvas[ty:ty + th, tx:tx + tw]
+        np.maximum(sub, up[:sub.shape[0], :sub.shape[1]], out=sub)
+    if strip_frame.rot90:
+        canvas = np.rot90(canvas, -1)
+    W, H = strip_frame.orig_wh
+    out = np.full((H, W), np.nan, np.float32)
+    x1, y1, cw, ch = (int(round(v)) for v in strip_frame.crop)
+    c = np.where(np.isfinite(canvas), canvas, np.nan)
+    out[y1:y1 + ch, x1:x1 + cw] = c[:ch, :cw]
+    return out
+
+
+def pixel_to_grid(pixel_map, grid):
+    """Ban do pixel (nan = khong phu) -> luoi token (gh, gw): trung binh pixel duoc phu trong moi o; o khong phu = 0."""
+    gh, gw = grid
+    v = np.nan_to_num(np.asarray(pixel_map, np.float32), nan=0.0)
+    c = np.isfinite(np.asarray(pixel_map, np.float32)).astype(np.float32)
+    sv = cv2.resize(v, (gw, gh), interpolation=cv2.INTER_AREA)
+    sc = cv2.resize(c, (gw, gh), interpolation=cv2.INTER_AREA)
+    return np.where(sc > 0, sv / np.maximum(sc, 1e-9), 0.0).astype(np.float32)
+
+
 # ----------------------------------------------------------------------------- §3.5 anh baseline P0a
 def background_only(img, cable_mask_dilated, gray=128):
     """Giu nen, to xam cap (mask noi)."""

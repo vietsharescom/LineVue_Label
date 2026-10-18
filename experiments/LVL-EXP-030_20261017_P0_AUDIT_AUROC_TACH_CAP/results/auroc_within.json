@@ -1,0 +1,32 @@
+{
+ "exp": "LVL-EXP-030",
+ "variant": "A",
+ "metric": "auroc_within_runs (QĐ 39)",
+ "definition": "trung binh AUROC cac luot co du 2 nhan, trong so = so nhom cua luot; luot 1 nhan -> undefined (loai); KTC 95 % bootstrap lay lai nhom trong tung luot, n=1000, seed=0",
+ "source": "drafts_A_train_dev.jsonl",
+ "source_sha256": "141cfa1cb92b4d5df55c12eb30b5d299850f286531202c8c9f17f3273e6cafff",
+ "n_images": 296,
+ "n_runs": 14,
+ "n_runs_both": 5,
+ "auroc_within": 0.6120455363674487,
+ "ci95": [
+  0.5137062277128157,
+  0.7356256332320161
+ ],
+ "per_run": {
+  "inspection_04": 0.6098901098901099,
+  "inspection_05": 0.5196078431372548,
+  "inspection_19": 0.6885342789598108,
+  "inspection_20": "undefined",
+  "inspection_29": 0.5219298245614036,
+  "inspection_40": 1.0,
+  "inspection_47": "undefined",
+  "old_defect_folder": "undefined",
+  "inspection_09": "undefined",
+  "inspection_15": "undefined",
+  "old_video_1_20240617": "undefined",
+  "old_video_2_20240617": "undefined",
+  "old_video_3_20240617": "undefined",
+  "old_video_4_20240617": "undefined"
+ }
+}
