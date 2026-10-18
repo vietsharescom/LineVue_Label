@@ -27,9 +27,11 @@ Sinh bằng `python scripts/check_docs.py --index` (docs/iso/AIMS_MANUAL.md §4,
 | SES | LVL-SES-20261017-02 — Phiên LVL 2026-10-17 (02) |  |  |  | 2026-10-17 | [LVL-SES-20261017-02.md](sessions/2026-10/LVL-SES-20261017-02.md) |
 | SES | LVL-SES-20261017-03 — Phiên LVL 2026-10-17 (03) |  |  |  | 2026-10-17 | [LVL-SES-20261017-03.md](sessions/2026-10/LVL-SES-20261017-03.md) |
 | SES | LVL-SES-20261017-04 — Phiên LVL 2026-10-17 (04) |  |  |  | 2026-10-17 | [LVL-SES-20261017-04.md](sessions/2026-10/LVL-SES-20261017-04.md) |
+| SES | LVL-SES-20261017-05 — Phiên LVL 2026-10-17 → 18 (05) |  |  |  | 2026-10-18 | [LVL-SES-20261017-05.md](sessions/2026-10/LVL-SES-20261017-05.md) |
 | DAY | LVL-DAY-20261010 — Báo cáo ngày |  |  |  | 2026-10-10 | [LVL-DAY-20261010.md](daily/2026-10/LVL-DAY-20261010.md) |
 | DAY | LVL-DAY-20261011 — Báo cáo ngày |  |  |  | 2026-10-11 | [LVL-DAY-20261011.md](daily/2026-10/LVL-DAY-20261011.md) |
 | DAY | LVL-DAY-20261017 — Báo cáo ngày 16 – 17/10/2026 |  |  |  | 2026-10-17 | [LVL-DAY-20261017.md](daily/2026-10/LVL-DAY-20261017.md) |
+| DAY | LVL-DAY-20261018 — Báo cáo ngày 17 → 18/10/2026 |  |  |  | 2026-10-18 | [LVL-DAY-20261018.md](daily/2026-10/LVL-DAY-20261018.md) |
 | CONS | LVL-CONS-001 — Cross-check LVL-FID-001 (Pilot): còn sót gì so với đề bài LineVue | v1.0 | DONE |  | 2026-10-11 | [LVL-CONS-001_20261011_FID001_CROSSCHECK.md](consultations/LVL-CONS-001_20261011_FID001_CROSSCHECK.md) |
 | CONS | LVL-CONS-002 — Cross-check LVL-FID-001 v1.0 (GPT): rủi ro phương pháp đo | v1.0 | DONE |  | 2026-10-11 | [LVL-CONS-002_20261011_FID001_CROSSCHECK_GPT.md](consultations/LVL-CONS-002_20261011_FID001_CROSSCHECK_GPT.md) |
 | CONS | LVL-CONS-003 — Cross-check LVL-FID-001 v1.1 (Grok) | v1.0 | DONE |  | 2026-10-11 | [LVL-CONS-003_20261011_FID001_CROSSCHECK_GROK.md](consultations/LVL-CONS-003_20261011_FID001_CROSSCHECK_GROK.md) |
