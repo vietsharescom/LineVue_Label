@@ -1,5 +1,5 @@
 # LVL-CONS-030 — Quét kiểm nhãn Good / Anomaly bằng 2–3 model + người xác nhận: xây Gold, giữ tập ca biên, không làm hỏng đánh giá — xin tư vấn thiết kế
-ID: LVL-CONS-030 | Version: v0.6 | Status: DRAFT | Date: 2026-10-18
+ID: LVL-CONS-030 | Version: v0.7 | Status: DRAFT | Date: 2026-10-18
 Liên quan: nguồn [20261018_andy_kiem_nhan_gold_ca_bien.md](../source/20261018_andy_kiem_nhan_gold_ca_bien.md) (#772–#784) · [LVL-FID-012](../../features/LVL-FID-012_20261017_STAGE0_PIPELINE_CHINH_QWEN_SAM3.md) v1.1 · [LVL-FID-013](../../features/LVL-FID-013_20261017_STAGE0_THU_NGHIEM_THEM_DOI_CHUNG.md) v0.7 · [LVL-EXP-030](../../../experiments/LVL-EXP-030_20261017_P0_AUDIT_AUROC_TACH_CAP/README.md) · [LVL-EXP-031](../../../experiments/LVL-EXP-031_20261017_FID013_VONG1_DINOV2_PATCHCORE_ANOMALYCLIP/README.md) · [LVL-EXP-032](../../../experiments/LVL-EXP-032_20261017_FID012_P1_QWEN_KNN_HINH_HOC/README.md) · [LVL-RPT-017](../reports/LVL-RPT-017_20261018_KIEM_NHAN_CA_BIEN_TONG_HOP/README.md) v0.2 · [LVL-FID-014](../../features/LVL-FID-014_20261018_KIEM_NHAN_CA_BIEN_GOLD.md) v0.1 · SRS-CS-002 / 003 · QĐ 39 · QĐ 40 · QĐ 42
 Nguồn được hỏi: (Andy gửi) Pilot · Grok · GPT — nguyên văn lưu ở `LVL-CONS-030/` (không sửa)
 
@@ -191,6 +191,19 @@ Hệ thống gán nhãn bán tự động cho **ảnh kiểm tra cáp điện c�
 | S15 | FID-012 phương án B: cấu hình chọn tạm ghi trạng thái **"tạm — chưa xác nhận vị trí"**, không gọi winner | GPT T18, Pilot P17, Grok G15 (3 / 3) |
 **Vấn đề mở cần Andy (mới từ GPT T2):** Gold lấy từ đâu mà không rò? `train_fit` (nhóm đưa vào bộ nhớ) không được; `train_dev` (nhóm tách khỏi `train_fit`) hợp lý nhưng `train_dev` cũng là tập chọn cấu hình → chọn trên Gold = lạc quan. Phương án: **chia nhóm `train_dev` thành 2 phần (dev-chọn / Gold)** hoặc **tách một phần nhóm `train_fit` ra khỏi bộ nhớ làm Gold** — Andy chọn.
 
+### 2e. GPT rà FID-012 v1.2 (Andy #805 / #806, nguyên văn `LVL-CONS-030/gpt_r2_fid012.md`, chép từ `Andy_Note/GPT.md` 10:46:41)
+**Phán quyết GPT:** giữ v1.2 APPROVED cho phạm vi đã duyệt; nếu đưa phần kiểm nhãn vào thì phát hành **v1.3 sửa đổi có kiểm soát** — FID-012 chỉ thêm **hàng rào (guardrail)**, chi tiết kiểm nhãn để ở FID-014; **không đổi** P1 / C2 tạm / prompt / chỉ số / cổng P2 / P3 / V.
+| # | Ý GPT | Claude kiểm | Đánh giá | Vào v1.3 |
+|---|---|---|---|---|
+| F1 | §3.1a mới "Audit nhãn và bảo toàn vai trò tập": model chỉ đề xuất ca; người quyết; tách mẫu ngẫu nhiên / challenge / Gold; giữ nhãn gốc + phiên bản + hash | khớp QĐ 43 / FID-014; FID-012 chưa có hàng rào này | đúng | thêm §3.1a (rút gọn, trỏ FID-014) |
+| F2 | §3.5 P0b: mẫu ngẫu nhiên **không** chọn theo điểm / thứ hạng / bất đồng model; ca model gợi ý = challenge, báo riêng | v1.2 đã có "độc lập hàng điểm model"; thêm "bất đồng model" + "challenge báo riêng" | đúng, nhỏ | bổ sung 1 câu |
+| F3 | §3.6: nhãn sửa sau audit chỉ vào bộ nhớ / ngưỡng **sau khi duyệt**, tạo artefact mới + hash; không âm thầm dùng lại kết quả cũ | trùng điểm Claude #2 (bộ nhớ sau FID-014) | đúng | thêm |
+| F4 | §3.9 V: audit / xem ca `hold` không dùng chọn model / prompt / tiền xử lý / ngưỡng / biến thể; nếu có protocol audit `hold` riêng → giữ số theo nhãn gốc, báo nhãn adjudicate riêng | khớp #778 / QĐ 43 | đúng | thêm |
+| F5 | §5 Test: kiểm quản trị dữ liệu (nhãn gốc bất biến · audit không tự sửa · mẫu ngẫu nhiên không phụ thuộc điểm · Gold không giao bộ nhớ / ngưỡng · thay đổi nhãn → phiên bản + hash · `hold` không dùng chọn cấu hình) | thiếu trong v1.2; test được bằng code (`gold.check_no_gold_in_train` đã có một phần) | **đúng, có giá trị** | thêm 6 kiểm thử |
+| F6 | §6 Rủi ro: thiên lệch kiểm chứng / chọn — tỉ lệ lỗi trong ca bị nghi ≠ tỉ lệ toàn dataset | khớp GPT T15 | đúng | thêm |
+| F7 | Nguyên tắc: không mở rộng kết luận cấp ảnh sang vị trí (xác nhận "có lỗi" không tạo polygon / mask) | đúng; FID-012 §3.4 đã tách pointing / mask | đúng, nhỏ | 1 câu §3.1a |
+**Claude bổ sung (tự rà #805, GPT không nêu):** (C1) §2.1 ghi "DINOv2 / PatchCore chỉ ở FID-013" → thêm "và bước kiểm nhãn FID-014 (QĐ 42, ngoài pipeline)" · (C2) dòng "Làm ở" + §3.6 còn **EXP-028** → EXP-032 · (C3) §3.4 `image_score` nhiều ô: ghi đúng cách đã chạy (lưới 23 × 42, top 1 % ô lưới trong mask cáp — EXP-031 / 032) · (C4) 2 bộ số (nhãn khách / nhãn đã kiểm) — quy tắc (1)(2) giữ trên nhãn khách, V chỉ nhãn khách.
+
 ## 3. Kết luận + việc (chờ Andy)
 - Sau tư vấn: Claude viết **FID-014 DRAFT** (quét kiểm nhãn + Gold + tập ca biên) theo các ý Andy chọn → Andy duyệt.
 - Ghi chú cho FID-014: SRS-CS-003 "Gold không bao giờ train" → tách **tập đã kiểm** (train) khỏi **Gold** (chỉ chấm).
@@ -201,6 +214,7 @@ Hệ thống gán nhãn bán tự động cho **ảnh kiểm tra cáp điện c�
 ## 5. Lịch sử
 | Version | Date | Thay đổi |
 |---|---|---|
+| v0.7 | 2026-10-18 | Andy #806: §2e GPT rà FID-012 v1.2 (7 ý guardrail → v1.3) + 4 điểm Claude |
 | v0.6 | 2026-10-18 | Andy #801: §2b GPT (20 ý — sâu nhất, nguồn cụ thể: Gold độc lập + bảng nhóm → vai trò, rubric khách, pilot ngẫu nhiên trước, P0b độc lập hàng, 3 loại khó) + §2d tổng hợp 3 nguồn, 15 sửa S1–S15 cho FID-014 v0.2 + vấn đề mở nguồn Gold |
 | v0.5 | 2026-10-18 | Andy #800: §2b Grok (16 ý: mới đúng — khoá quy tắc Gold trước, tối đa 2 vòng, thiên lệch theo thứ tự, mẫu mù 15 %; sai một phần — cỡ mẫu 150–250, loại lượt 1 nhãn, hold 20–30 ảnh) + §2c tổng hợp Pilot + Grok |
 | v0.4 | 2026-10-18 | Andy #799: §2b đối chiếu Pilot (17 ý: 3 thiếu thật — đồng thuận người xem, dừng định lượng, cỡ mẫu; 1 mâu thuẫn nội tại; 1 lạc quan) |
