@@ -1,0 +1,28 @@
+{
+ "prompt": "You are writing a reference corpus for visual inspection of overhead power line cables (stranded aluminium conductors) photographed close-up by an inspection robot. Write 20 different short descriptions (15-30 words each) of what a {type} looks like in such a photo. Each description must mention visible shape, colour or brightness, position on the strands, and approximate size, and say how it differs from harmless dirt, stains or reflections. Vary the wording; do not repeat sentences. Output a JSON list of 20 strings only.",
+ "gen": {
+  "do_sample": false,
+  "max_new_tokens": 2048
+ },
+ "types": [
+  "broken strand"
+ ],
+ "models": {
+  "qwen3vl_2b": {
+   "metrics": {
+    "per_type": {
+     "broken strand": {
+      "n": 20,
+      "n_unique": 8,
+      "mean_words": 40.4,
+      "distinct2": 0.156,
+      "jaccard_within": 0.565
+     }
+    },
+    "jaccard_within_all": 0.565,
+    "jaccard_between_all": null
+   },
+   "parse_fail": []
+  }
+ }
+}

@@ -1,6 +1,6 @@
 # LVL-RPT-015 — Stage 0 LineVue chỉ với Qwen + SAM 3: Phương án A (hỏi bằng chữ) và B (so với ảnh tốt)
-ID: LVL-RPT-015 | Version: v0.8 | Status: DRAFT | Date: 2026-10-17
-Truy vết: SRS-P1-002 / 003 · SRS-CS-005 / 007 · SRS §5b D-06 / D-08 / D-09 · [LVL-EXP-017](../../../../experiments/LVL-EXP-017_20261017_QWEN_ZEROSHOT_LINEVUE_IMAGE_LEVEL/README.md) v1.7 · [LVL-EXP-018](../../../../experiments/LVL-EXP-018_20261017_QWEN_PROMPT_KHACH_DAT_TEN/README.md) v1.1 · [LVL-EXP-021](../../../../experiments/LVL-EXP-021_20261017_PHUONG_AN_B_QWEN_SAM3_POINT_OBB/README.md) v1.4 · Andy tin #634 (Stage 0 = Qwen + SAM 3 — [nguồn](../../source/20261017_andy_phuong_an_b_qwen_sam3.md)) · [LVL-RPT-014 §5.1](../LVL-RPT-014_20261017_LINEVUE_KHAO_SAT_DATASET_TRIEN_KHAI/README.md) (Phương án A / B) · Andy tin #512 · #646 · AIMS §13.1 E9 (RPT tổng hợp ≥ 2 EXP, trỏ bằng mã) / E10 (chỉ tiêu chuẩn)
+ID: LVL-RPT-015 | Version: v0.14 | Status: DRAFT | Date: 2026-10-17
+Truy vết: Andy tin #696–#699 ([nguồn](../../source/20261017_andy_review_pipeline_ke_hoach.md) — review toàn pipeline + kế hoạch, §8–§9) · [3 slide James](../../source/20261009_james_slides/all.jpg) · SRS-P1-002 / 003 · SRS-CS-005 / 007 · SRS §5b D-06 / D-08 / D-09 · [LVL-EXP-017](../../../../experiments/LVL-EXP-017_20261017_QWEN_ZEROSHOT_LINEVUE_IMAGE_LEVEL/README.md) v1.7 · [LVL-EXP-018](../../../../experiments/LVL-EXP-018_20261017_QWEN_PROMPT_KHACH_DAT_TEN/README.md) v1.1 · [LVL-EXP-021](../../../../experiments/LVL-EXP-021_20261017_PHUONG_AN_B_QWEN_SAM3_POINT_OBB/README.md) v1.4 · Andy tin #634 (Stage 0 = Qwen + SAM 3 — [nguồn](../../source/20261017_andy_phuong_an_b_qwen_sam3.md)) · [LVL-RPT-014 §5.1](../LVL-RPT-014_20261017_LINEVUE_KHAO_SAT_DATASET_TRIEN_KHAI/README.md) (Phương án A / B) · Andy tin #512 · #646 · AIMS §13.1 E9 (RPT tổng hợp ≥ 2 EXP, trỏ bằng mã) / E10 (chỉ tiêu chuẩn)
 Người đọc: Andy (nội bộ). Mọi số V0 — đọc từ `results/` của từng EXP (`EXP-017/results/summary_train_dev.json`, `EXP-018/results/metrics_*.json`, `EXP-021/results/metrics_train_dev.json`); chi tiết theo lượt, ảnh ví dụ, lịch sử nằm ở README từng EXP. Hình tổng hợp: [fig_rpt015.py](fig_rpt015.py).
 
 ## Sơ đồ mã (v0.5 — Andy tin #665 / #666; dùng thống nhất trong RPT-014 §5.1, RPT-015, EXP-017 / 018 / 021 / 022)
@@ -23,6 +23,8 @@ Người đọc: Andy (nội bộ). Mọi số V0 — đọc từ `results/` c�
 
 **Bước trong Phương án B:** **S0** tách cáp (Qwen box + SAM 3 mask; chỉ B2) → **S1** tìm (kNN → điểm ảnh + heatmap → point + OBB) → **S2** Qwen đặt tên vùng → **S3** SAM 3 mask vùng lỗi → **S4** người duyệt.
 **Dữ liệu (phép chia v4 bộ sạch 2.230 ảnh):** bộ nhớ "bình thường" = **586 ảnh `good` `train_fit`**; chấm = **296 ảnh `train_dev`** (157 lỗi / 139 tốt) — cùng tập cho mọi biến thể; không dùng 697 ảnh lỗi `train_fit` (B không cần), `hold` 424, đề thi 226.
+
+> **v0.9 — đọc §8 trước:** trạng thái **toàn pipeline** (slide James) trên LineVue + nhận xét; **§9** cái tốt nhất giữ lại từ các EXP lẻ + kế hoạch tiếp (EXP-025 point → box → SAM 3 · EXP-026 gold · EXP-027 tìm + đặt tên lỗi).
 
 ## 0. Tóm tắt toàn bộ (4 thí nghiệm đã xong, chỉ Qwen + SAM 3 — v0.6)
 **Kết quả chính (v0.6):** **tách cáp (S0) rồi so với ảnh tốt trên ảnh thay nền (B2b, EXP-022): AUROC 0,71** (KTC 0,59–0,83), Youden chéo **0,36** — **lần đầu vượt Qwen hỏi bằng chữ (A1, 0,27)**; từ 0,48 khi so cả ảnh (B1). ⚠ Đây là số **dev** (`train_dev`, đã thử 6 cách trên cùng tập → lạc quan); **chưa chấm validation (`hold`)**. Vị trí (point / OBB) và tên lỗi **chưa dùng được**: vùng rơi vào nền xám, Qwen gọi "normal" 55 / 55.
@@ -114,6 +116,81 @@ Quy trình Stage 0 Andy mô tả (#512): khách mới chỉ đưa ảnh + một 
 3. **Tự đặt tên lỗi không dùng được** ở dạng này — tên lặp gợi ý hoặc chỉ một từ.
 4. **Điểm giữ lại:** P2 mở (2B) báo nhầm rất ít — FPR 0,05, P 0,79 — nhưng bắt ít (R 0,17) → hợp làm bước **xác nhận** sau một bước tìm khác, không làm bước tìm.
 
+## 5a. Vì sao hỏi Qwen bằng chữ (Phương án A) chưa đạt — cơ chế Qwen3-VL, so GPT (v0.10 — Andy tin #704–#707)
+**Mức tin:** số cấu hình đọc từ `models/hf/models--Qwen--Qwen3-VL-2B-Instruct/…/config.json` (**V0**); cơ chế Qwen3-VL theo tài liệu công khai (**V2**, chưa đọc từng dòng code transformers); về GPT — kiến trúc **không công bố** → chỉ **V3**.
+
+### 5a.1 "Thuật toán" của Phương án A
+Không có thuật toán riêng — **hỏi thẳng Qwen 1 lần / ảnh** rồi đọc chữ trả về: ảnh 1920 × 1080 → thu nhỏ **1344 × 736** (`max_pixels` 1.016.064) → Qwen3-VL 2B fp16 / 4B nf4 sinh trả lời greedy (`do_sample = false`) → đọc JSON `point_2d` / `bbox_2d` (thang 0–1000) → ≥ 1 điểm đọc được = ảnh "có lỗi" → chấm theo nhãn khách.
+
+### 5a.2 Qwen3-VL xử lý ảnh và prompt thế nào (2B)
+```
+ẢNH 1344×736 → patch 16×16 px → 84×46 = 3.864 patch
+  → VISION ENCODER (ViT 24 lớp, 1024 chiều) — KHÔNG thấy prompt
+  → gộp 2×2 patch (MLP) → 42×23 = 966 token ảnh, 2048 chiều (+ DeepStack lớp 5 / 11 / 17)
+PROMPT → tokenizer BPE (151.936 từ) → mã số → bảng embedding → token chữ 2048 chiều
+  → [token hệ thống][<vision_start> 966 token ảnh <vision_end>][token prompt]
+  → LLM DECODER (28 lớp, 2048 chiều, MRoPE) — token chữ "nhìn" token ảnh qua self-attention
+  → sinh từng token chữ: '[{"point_2d": [512, 340], "label": "defect"}]'
+```
+| Điểm | ViT thường (CLIP / DINO) | Qwen3-VL |
+|---|---|---|
+| Cỡ ảnh | ép cố định (224 / 518) | giữ tỉ lệ, độ phân giải động, chỉ giới hạn tổng pixel |
+| Gộp token | không | 2 × 2 patch → 1 token: mỗi token ≈ 32 px ảnh vào ≈ **46 px ảnh gốc** |
+| Vị trí | 1D học được | RoPE 2D trong ViT; MRoPE (thời gian / hàng / cột) trong LLM |
+| Nhiều tầng | lớp cuối | DeepStack: lớp 5 / 11 / 17 bơm vào các lớp đầu LLM |
+| Video | không | `temporal_patch_size` 2 — ảnh tĩnh nhân đôi thành 2 "khung" |
+
+**Prompt:** tokenizer (thuật toán BPE, không phải mạng) cắt chữ → bảng embedding của LLM → **cùng một LLM** đọc chung token chữ + token ảnh; đầu ra là **chữ** (toạ độ cũng là chữ số), không có đầu ra hình học riêng. **Khác phần ảnh:** ảnh qua ViT (mã hoá hình), chữ chỉ tra bảng rồi vào thẳng LLM (đoán token tiếp theo).
+
+### 5a.3 Vì sao chưa đạt (V3, khớp số V0 ở §3–§4)
+1. **Vết nhỏ hơn 1 token** (~46 px gốc; cáp rộng ~1/6 khung → vài token) → bị trộn ngay lúc mã hoá; **vision encoder chạy trước, không thấy prompt** → đổi prompt ("dirt" / "crack") **không lấy lại được** chi tiết đã mất → A1 / A2a / A2b đều kém.
+2. **Không có điểm tin cậy** — chỉ có / không → không chỉnh ngưỡng, không AUROC; độ nhạy và báo nhầm do câu chữ quyết định.
+3. **LLM nhỏ chiều theo chữ trong prompt** hơn bằng chứng ảnh (P1: "dirt" cả ảnh tốt; 131 / 296 trả lời lặp tới cắt cụt).
+4. **Zero-shot không thấy ảnh tốt của khách** → không biết "bình thường" trông thế nào, trong khi ảnh `good` cũng có ố / phản quang / xước nhẹ.
+
+### 5a.4 GPT-6 Astra: nguyên lý có giống Qwen? vì sao làm được trên Hydro?
+| Điểm | Qwen3-VL (LVL) | GPT-6 Astra (dự án trước) |
+|---|---|---|
+| Nguyên lý | ảnh → token + LLM sinh chữ (V0 / V2) | cùng họ VLM (V2) — chi tiết không công bố |
+| Cách dùng | tại máy, zero-shot, 1 lần / ảnh (LineVue) hoặc 7 lần theo lớp (Hydro) | API, zero-shot, 1 lần, không lớp (RPT-002 / RPT-004, V0 đọc tệp) |
+| Ảnh vào | **966 token ảnh** (V0) | **~2.600 token vào / khung** gồm prompt (RPT-002, V0 đọc tệp) → có thể nhiều token ảnh hơn (V3) |
+| Cỡ model | 2B / 4B (GPU 6 GB) | không công bố, lớn hơn nhiều (V3) |
+| Hydro | 2B F1 30,6 | F1 **72,1** (P 84,2 / R 63,0) — V2, tập / ngưỡng khác, chỉ tham khảo |
+- Hơn ở **quy mô + cách nhìn ảnh**, không phải thuật toán khác bản chất (V3): model lớn, dữ liệu nhiều → ít chiều theo prompt; nhiều token ảnh → vết nhỏ ít mất; có thể có suy luận / chia ô (không biết chắc).
+- **GPT chưa chạy trên LineVue** (bỏ theo Andy #586) → chưa biết GPT làm được ở đây; Hydro dễ hơn (phông xanh, cáp to). Muốn biết → chạy GPT trên `train_dev` (QĐ 36 cho phép; tốn tiền + ngược #586 → Andy quyết).
+
+### 5a.5 Hướng mới bù đúng chỗ thiếu
+| Chỗ thiếu của A | Bù bằng | Ở đâu |
+|---|---|---|
+| Không biết "bình thường" + không có điểm tin cậy | dùng chính 966 token ảnh, **bỏ LLM**, so kNN với ảnh tốt khách → điểm liên tục | Phương án B (B2b 0,71) |
+| Nền lấn vết | tách cáp + thay nền | S0, EXP-022 |
+| Vết < 1 token | **tăng token trên cáp**: ô cáp phóng to độ phân giải gốc / cắt dải cáp thành ô | EXP-027 N1, §7.3 điểm 5 |
+| Qwen chiều theo prompt / tên lặp | prompt mở + **2 ảnh** (A bình thường, B khác chỗ nào); Qwen chỉ xác nhận / đặt tên | EXP-027 N1, EXP-018 P2 |
+| Không có điểm tin cậy ở A + vết < 1 token + không biết "bình thường" | **A3**: ô cáp phóng to ×2, xác suất token "yes" (A3a), point + tên trên ô (A3b), so 2 ảnh với ô ảnh tốt gần nhất (A3c) | [EXP-028](../../../../experiments/LVL-EXP-028_20261017_A3_QWEN_O_CAP_PHONG_TO_YESNO/README.md) v0.1 DRAFT (Andy #708) |
+
+### 5a.6 Tăng token trên cáp (v0.11 — Andy tin #709–#713; kế hoạch ở EXP-028 v0.3)
+**Vì sao token cáp, không phải token khác** (số V3 tính từ cỡ ảnh × patch 16 × gộp 2 × 2, trừ chỗ ghi V0):
+| Loại token | Thêm vào thì | Bằng chứng |
+|---|---|---|
+| **Token ảnh trên cáp** | mỗi token phủ diện tích nhỏ hơn → vết nhỏ chiếm phần lớn token → nổi lên | phạm vi kiểm tra chỉ cáp (D-09, Andy #536) |
+| Token ảnh trên nền | **có hại** — thêm "lạ" không phải lỗi | B1 0,48 → bỏ nền 0,71 (V0) |
+| Token chữ (prompt dài, nhiều gợi ý) | không thêm điểm ảnh — ViT không thấy prompt (§5a.2) | A2a có gợi ý J 0,05 (V0) |
+| Token sinh ("suy nghĩ" dài) | không thêm điểm ảnh — LLM suy luận lại trên token đã trộn | chưa thử |
+- **Ngân sách có hạn** (`max_pixels`, GPU 6 GB): cả khung 966 token, chỉ **~180 trên cáp (~19 %)**; phóng cả khung thì nền tăng theo. Crop / ô cáp dồn gần hết ngân sách vào cáp: B2a crop ~370 · **ô ×2 ~1.900** (~10× B2b).
+- Ví dụ vết 20 × 20 px: cả ảnh 1 token ≈ 46 px → vết **~19 %** token (bị loãng); ô ×2 1 token ≈ 16 px → vết **phủ trọn 1–2 token**. Vết mảnh còn loãng hơn.
+- **Giới hạn:** phóng to không tạo chi tiết mới, chỉ giữ chi tiết đã có khỏi bị trộn; vết vốn mờ (f670 "rất nhẹ") không cứu được. **Phản chứng:** B2a đã có ~2× token B2b mà AUROC thấp hơn (0,61 vs 0,71) → thêm token chưa chắc đủ → EXP-028 **B2d** (kNN trên ô ×2) đo riêng tác dụng thêm token.
+
+**Token cáp của chính ảnh vs token cáp ngoài** (cả hai dùng được, vai trò khác):
+| | Của chính ảnh | Từ ảnh khác |
+|---|---|---|
+| Vai trò | **nơi chứa vết** | **mẫu "bình thường"** để so |
+| "Tăng" là | tăng độ phân giải (ô phóng to) | tăng số / độ đa dạng mẫu so |
+| Đang dùng | B2b, EXP-028 | bộ nhớ B (586 ảnh tốt `train_fit`), A3c (ô ảnh tốt gần nhất) |
+- ViT mã hoá **từng ảnh riêng** → token ngoài đi vào bằng **kNN** (so với kho) hoặc **nhiều ảnh trong một lượt hỏi** (A3c).
+- Nguồn token ngoài: ảnh `good` khách ✅ đang dùng (có lẫn ố / xước nhẹ) · **khung kề cùng lượt** 💡 chưa thử (cùng cáp / ánh sáng / nền; lấy cách > 30 khung để không trùng vết; có thể thành biến thể B2e) · ảnh lỗi `train_fit` ⚠️ không biết token nào là lỗi · cáp Hydro ❌ khác miền.
+
+**Cắt sát biên (Andy #712):** crop hiện tại để 2 dải lề **nền thật** = mask nới 12 px + lề 16 px + phần nghiêng (V0 đọc `scripts/linevue_cable_mask.py`); ví dụ crop 357 px / cáp ~289 px → lề **~34 px mỗi bên (~19 %)**. EXP-028 v0.3 dùng **S1 sát biên** (mask SAM 3 gốc không nới, lề 0, nêm nền tô xám; chạy lại SAM 3 từ `boxes_qwen.json` vì mask gốc không lưu) làm nguồn chính, **S0 có lề** làm đối chứng — rủi ro cắt mất lỗi ở mép (sợi bung / tách) và mép mask lệch vài px; EXP-022: chỉ ô trên cáp 0,67 < 0,71 → vùng sát mép có mang thông tin.
+
 ## 5b. Phương án B — EXP-021: "mắt" Qwen so với ảnh tốt → Qwen đặt tên → SAM 3 point + OBB (Andy tin #631 / #634)
 **Cách làm:** S1 — vision encoder Qwen3-VL 2B (ảnh 1344 × 736 → lưới 42 × 23 ô, mỗi ô ~46 px ảnh gốc); bộ nhớ = 10 % ô của **586 ảnh `good` `train_fit`** (56.842 ô); điểm ô = 1 − cos tới ô gần nhất; điểm ảnh = trung bình 1 % ô cao nhất → heatmap → ≤ 3 vùng / ảnh (point + OBB). S2 — Qwen 2B đặt tên vùng mạnh nhất trên ảnh crop (*"…name it in 1-3 words of your own. If the cable looks normal, answer "normal"…"*). S3 — SAM 3 nhận box vùng → mask → point + OBB. **Chưa crop cáp.** Chấm trên `train_dev` (không trùng `train_fit`).
 
@@ -203,9 +280,119 @@ Quy trình Stage 0 Andy mô tả (#512): khách mới chỉ đưa ảnh + một 
 4. S3 SAM 3 mask vùng lỗi sau bước 3.
 5. Nếu cần thêm độ nhạy: cắt dải cáp thành ô độ phân giải cao hơn trước khi vào "mắt" Qwen.
 
-## 8. Lịch sử
+## 8. Toàn pipeline LineVue — đã tới đâu, nhận xét (v0.9 — Andy tin #696 / #698 / #699 ý 1)
+Pipeline theo 3 slide James (cold start → Stage 1 → Stage 2). Số V0 từ README / `results/` các EXP; nhận xét ghi V3 khi là suy luận. **Mọi số LineVue là dev (`train_dev`)**.
+
+| Bước (slide James) | LineVue đã làm | Kết quả tốt nhất | Nhận xét |
+|---|---|---|---|
+| Dữ liệu + phép chia | ✅ bộ sạch 2.230 ảnh, phép chia v4 theo nhóm khung, `check_leaks` 0 (LVL-DS-002) | dev 157 / 139 ảnh (20 nhóm lỗi) · `hold` 265 / 159 (22) · đề thi `inspection_14` 120 / 106 (**8**) | Đúng cách; **mỏng** (KTC rộng); `hold` / dev cùng lượt với train → chỉ đo "lượt đã thấy"; chỉ đề thi đo lượt mới. Giữ v4, không chia lại |
+| Định nghĩa lớp | ❌ | **0 lớp** | Qwen đặt tên chưa dùng được (§4); câu James về nghĩa `anomaly` (RPT-013) chưa trả lời |
+| Gold set | ❌ | cấp ảnh = **nhãn khách** (nhiễu: f670, ố lượt 14); vị trí = **5 ảnh** Andy khoanh | FID-011 v3.1 §6 "không gold người gán" → muốn có gold phải đổi QĐ (§9, EXP-026) |
+| S0 tách cáp (Qwen box → SAM 3) | ✅ EXP-022 | **882 / 882** mask, kiểm mắt 19 / 20 | **Việc Qwen + SAM 3 làm tốt nhất** (vật lớn). Mới làm cho `train_fit` tốt + `train_dev`; `hold` / đề thi chưa |
+| S1 tìm lỗi — cấp ảnh | ✅ A1 / A2 / B1 / B2 (EXP-017 → 024) | **B2b AUROC 0,71** (KTC 0,59–0,83), J chéo 0,36 · A1 Youden 0,27 | Lần đầu có tín hiệu; số dev, đã thử ~10 cấu hình → lạc quan. **Rủi ro (V3):** điểm có thể một phần do **hình mask cáp / viền xám** (chỉ ô trên cáp → 0,67) → cần kiểm "chỉ mask" (EXP-025 bước A0) |
+| S1 tìm lỗi — vị trí (point / OBB) | ⚠️ EXP-022 / 024 | gom vùng phủ đúng vết **3 / 5 + 1 phần** (V3, nhìn ảnh); **72 / 139 ảnh tốt** cũng có vùng | Chưa có số đo vị trí (cần ~30 ảnh khoanh, PA-025). Point / OBB đến từ heatmap kNN, **không** từ Qwen chỉ điểm |
+| S2 đặt tên vùng | ⚠️ EXP-021 / 022 | Qwen gọi **"normal"** 55 / 55 vùng | Đúng một phần (nhiều vùng trên nền); nhưng **chưa ra được tên lỗi nào** |
+| S3 SAM 3 vẽ mask lỗi | ⚠️ EXP-021 (vùng sai, trên nền) | — | Chưa chạy trên vùng gom. Hydro (EXP-011): Qwen point → SAM 3 chỉ tốt lớp gọn (welded 4B mask 0,54), lớp dài / mảnh ≤ 0,07 |
+| Score "good enough?" | ❌ | — | Cần gold |
+| Stage 1 (VLM + SAM 3 nháp → người sửa CVAT) | ❌ trên LineVue | Hydro (EXP-005): sửa nháp ~6–8× thao tác so gán từ đầu | Nháp chưa đủ tốt để người sửa nhanh hơn gán |
+| Stage 2 (model pre-label riêng, train lại) | ❌ trên LineVue | Hydro (EXP-010): box F1 có lớp 0,64–0,66 vs zero-shot 0,07 / 0,09 | Cần nhãn đã duyệt (Stage 1) trước |
+| Validation `hold` / đề thi | ❌ | — | Chưa mở; PA-026 |
+
+**Nhận xét toàn pipeline:**
+1. **Nút thắt là bước tìm vết nhỏ trên cáp** (S1 vị trí + S2 tên). Qwen 2B / 4B làm tốt với **vật lớn** (tìm dây cáp) và **xác nhận** (P2 mở FPR 0,05), kém với vết nhỏ; 4B không hơn 2B.
+2. **Cách tốt nhất hiện có là "so với ảnh tốt" trên ảnh đã bỏ nền** (B2b) — dùng được ảnh `good` của khách mà không cần khai lớp; đúng hướng zero-shot (FID-011).
+3. **Chưa đi hết Stage 0:** S3 / S4 chưa chạy trên vùng đúng; chưa có lớp, chưa có gold → chưa trả lời được "good enough?" của slide 1.
+4. **Mọi kết luận dựa trên nhãn khách cấp ảnh** — nhãn có vết "rất nhẹ, đạt" (f670) và ảnh tốt có ố → trần chỉ số thấp hơn 1; cần James trả lời nghĩa `anomaly`.
+5. Bài học Hydro dùng được: **point để tìm, box để vẽ** (RPT-011) — áp vào EXP-025.
+
+## 9. Cái tốt nhất từ các EXP lẻ + kế hoạch tiếp (v0.9 — Andy tin #699 ý 2–5; **đề xuất, chờ Andy duyệt**)
+### 9.1 Giữ lại / bỏ
+| Giữ lại | Bằng chứng (V0) | Dùng ở |
+|---|---|---|
+| **S0 tách cáp** Qwen 2B box "the power cable…" → SAM 3 mask nới 12 px | 882 / 882, 19 / 20 (EXP-022) | mọi bước sau |
+| **B2b thay nền xám + "mắt" Qwen 2B + kNN 586 ảnh tốt**, bộ nhớ không lọc (r = 0) | AUROC 0,71 (EXP-022); r 0 tốt nhất (EXP-024) | chấm ảnh |
+| **Gom vùng** (Gauss σ 1 ô, bỏ viền mask, xếp theo tổng điểm) | 3 / 5 + 1 phần vs ô lẻ 0 / 5 (EXP-024, V3) | vị trí |
+| **Qwen point > Qwen box khi TÌM** | LineVue 2B Youden 0,27 vs 0,00 (EXP-017); Hydro không lớp 2B F1 0,49 vs 0,33 (EXP-014); Hydro theo lớp Recall 61,5 / 69,4 vs 42,7 / 36,2 (EXP-004) | nguồn point |
+| **SAM 3 box > point khi VẼ**; SAM 3 **không làm lệch vị trí điểm**, chỉ làm hỏng hình | RPT-011 Key finding; EXP-011 (point gốc vs point suy từ mask gần bằng) | S3 |
+| **Qwen prompt mở làm bước xác nhận** | P2 2B FPR 0,05, P 0,79 (EXP-018) | lọc báo nhầm |
+
+**Bỏ:** prompt kiểu khách có gợi ý loại lỗi (A2a, J 0,05) · Qwen box để tìm lỗi (báo mọi ảnh) · so cả ảnh (B1 0,48) · làm sạch bộ nhớ (EXP-024) · đổi màu nền / CLAHE (EXP-023) · 4B (không hơn 2B, chậm hơn).
+
+> **Andy #714:** ghi tranh luận + hỏi tư vấn trước — **[LVL-CONS-025](../../consultations/LVL-CONS-025_20261017_STAGE0_DO_TRUOC_THU_SAU_REQUEST.md)** (7 ý tranh luận, Q1–Q9: đo trước / thử sau, nhiễu B2b, token cáp, bộ nhớ, A3, point → box, đặt tên, gold, GPT làm trần). **Không chạy K1–K7 tới khi chốt phương án cuối.**
+
+### 9.2 Kế hoạch (thứ tự đề xuất)
+| # | Việc | Câu Andy | Cần gì trước | GPU |
+|---|---|---|---|---|
+| K1 | **EXP-025 bước A0** — kiểm "chỉ mask": chấm B2b với ảnh chỉ có mask cáp (cáp tô xám đều) → nếu AUROC cao thì 0,71 có phần do hình mask | #696 | Andy "ok" README EXP-025 | ~15 phút |
+| K2 | **EXP-025 phần H (Hydro gold)** — point Qwen → **box** → SAM 3: dùng lại điểm Qwen **đã lưu** (EXP-014 không lớp, `runs/LVL-EXP-014/point/`), không gọi lại Qwen; so 5 cách đưa vào SAM 3 (§9.3) | #699 ý 4 | như K1 | ~1–2 h (V3) |
+| K3 | **PA-025** Andy khoanh ~30 ảnh `train_dev` (vết + mức rõ + tên tự gọi) → thước đo vị trí CT-025 | #696 | Andy | — |
+| K4 | **EXP-025 phần L (LineVue)** — pipeline tới SAM 3: S0 → S1 (B2b + gom vùng; và Qwen point trên **ảnh crop cáp**) → cách point → box thắng ở K2 → SAM 3 → mask → point + OBB; chấm trên ảnh Andy khoanh | #699 ý 4 | K2 + K3 | ~1 h |
+| K4b | **EXP-028 (A3)** — Qwen hỏi bằng chữ trên ô cáp phóng to: yes / no có điểm (A3a), point + tên (A3b), so 2 ảnh (A3c); so B2b 0,71 | #704–#708 | Andy duyệt README; thêm hàm logit + 2 ảnh vào `vlm_run` | ~1–2 h |
+| K5 | **EXP-027** — tìm + đặt tên lỗi (§9.5); phần Hydro chạy được ngay (box gold, giấu 7 lớp) | #699 ý 5 | Andy duyệt README | ~1–2 h |
+| K6 | **EXP-026** — gold LineVue theo kế hoạch ban đầu (§9.4) | #699 ý 3 | **Andy đổi QĐ FID-011 §6** + danh sách lớp nháp (K5) | — (người gán) |
+| K7 | Validation một lần trên `hold` (PA-026) / gold EXP-026 với cấu hình chốt | — | K1–K6 | ~1 h |
+
+### 9.3 EXP-025 — point Qwen → box → SAM 3 (trả lời #699 ý 4)
+**Có — nên đổi point sang box trước SAM 3**, nhưng box **không lấy từ Qwen box** (kém nhất) mà **dựng quanh point**. So trên cùng gold Hydro, cùng SAM 3, cùng bộ chấm như EXP-011:
+| Mã | Đưa vào SAM 3 | Ý |
+|---|---|---|
+| G0 | 1 point (như EXP-011) | mốc |
+| G1 | box vuông cố định tâm point, cạnh = {5, 10, 20} % cạnh ngắn ảnh | point → box đơn giản nhất |
+| G2 | point + box G1 cùng lúc | giữ vị trí point, box giới hạn mask |
+| G3 | point dương + 2 point âm trên cáp, cách point ± d dọc cáp | chặn mask "cả sợi cáp" (EXP-006) |
+| G4 | point → SAM 3 nhiều mask → chọn mask nhỏ nhất trong mask cáp, rồi box mask đó → SAM 3 lần 2 | box do SAM 3 tự đề xuất |
+Chọn cách + cỡ trên **DEV20 Hydro**, báo trên gold v1 289 khung: mask IoU / Dice, box suy từ mask F1 @ 0,3 / 0,5, point trong mask gold, OBB IoU, theo lớp + KTC. Rồi áp cách thắng cho LineVue (K4), box quanh point gom vùng **cắt theo mask cáp**.
+
+### 9.4 EXP-026 — gold LineVue theo kế hoạch ban đầu (trả lời #699 ý 3)
+Kế hoạch ban đầu = slide 1 James ô 2 *"People label a small set; it is never trained on"* + RPT-014 P3 (người gán mù `hold` nửa val + test chỉ số trong CVAT). **Vướng:** FID-011 v3.1 §6 "không gold người gán" và Andy #579 (Andy không phải chuyên gia; James: tự đề xuất, không verify) → **cần Andy quyết định đổi** trước khi làm. Thiết kế đề xuất (V3):
+- ~**50 ảnh lỗi** từ `hold` (rải theo 22 nhóm, ≥ 1 ảnh / nhóm), chọn ngẫu nhiên có seed, **không nháp máy** (gán mù); ảnh tốt `hold` không gán (chỉ đo báo nhầm cấp ảnh).
+- Mỗi vết: **box + point** (bắt buộc, QĐ 35), mask tuỳ chọn; **tên tự gọi**; **mức rõ** rõ / nhẹ / rất nhẹ; ảnh không thấy vết → cờ "không thấy" (đo nhiễu nhãn khách).
+- Đóng băng sha256 (`GOLD_READY`), ghi sổ đọc; ghi rõ **"gold người gán không chuyên gia"**.
+- Từ lúc có gold: `hold` chỉ để chấm, không chỉnh tham số.
+
+### 9.5 EXP-027 — tìm + đặt tên lỗi (trả lời #699 ý 5)
+Vì sao chưa có tên: Qwen nhìn **cả ảnh thu nhỏ** (1344 × 736) nên vết nhỏ mất; vùng đưa cho Qwen lại thường rơi trên nền. Đề xuất 3 nhánh:
+| Nhánh | Làm gì | Chấm |
+|---|---|---|
+| N1 đặt tên trên **ô phóng to** | crop độ phân giải gốc quanh vùng / mask (không thu nhỏ) → Qwen prompt mở; thêm dạng **2 ảnh**: "ảnh A bình thường (ô cùng chỗ ở ảnh tốt gần nhất), ảnh B khác chỗ nào, gọi tên 1–3 từ" | Hydro: box gold → tên trùng nghĩa lớp gold (7 lớp giấu) · LineVue: Andy duyệt |
+| N2 **gom tên → đề xuất lớp** (Andy #512) | chuẩn hoá tên (gộp đồng nghĩa "dirty / deposit…"), thống kê tần suất → top-k lớp đề xuất cho người duyệt | số tên khác nhau, độ ổn định khi đổi mẫu |
+| N3 **gom hình** (không cần tên) | đặc trưng "mắt" Qwen của từng vùng → gom cụm → Qwen đặt tên 5 ô đại diện mỗi cụm | Hydro: độ tinh khiết / NMI so 7 lớp gold · LineVue: Andy duyệt cụm |
+Chạy Hydro trước (box gold → tách bài toán **đặt tên** khỏi bài toán **tìm**); LineVue sau K4 (cần vùng đúng).
+
+### 9.6 Phương án dự phòng (v0.12 — Andy tin #717 / #718)
+**Phương án chính giữ nguyên: Stage 0 = Qwen + SAM 3** (Andy #634). Dự phòng chỉ **ghi sẵn**, không chạy; muốn chạy phải Andy đổi quyết định.
+
+Phân biệt trước: **Grounding DINO** = phát hiện theo prompt chữ (Hydro P 9,4 % / R 8,6 %, RPT-002 — V0 đọc tệp) ≠ **DINOv2** = "mắt" chỉ nhìn ảnh. B2b thực chất là **PatchCore với "mắt" Qwen** → dự phòng chủ yếu là **đổi "mắt" của bước tìm**, Qwen giữ vai đặt tên.
+
+| Mã | Dự phòng | Thay bước | Sẵn có (V0) | Lý do (V3) |
+|---|---|---|---|---|
+| **D1** | **DINOv2-small + kNN** (kiểu AnomalyDINO) trên ảnh S0 thay nền | S1 tìm (thay "mắt" Qwen) | EXP-020 đã viết code, thử khô `--limit 5` mã 0, SUPERSEDED (#634); DINOv2 Apache-2.0 (V2) | huấn luyện tự giám sát giữ chi tiết cục bộ ô — hợp vết bề mặt hơn "mắt" Qwen (thiên về nghĩa) |
+| **D2** | **PatchCore** (anomalib, đặc trưng CNN ImageNet + coreset) | S1 tìm | `.venv-ad` anomalib 2.7.0, licence chấp nhận cho thử nội bộ (#571) | chuẩn công nghiệp cho "chỉ có ảnh tốt"; so trực tiếp với B2b |
+| **D3** | **EfficientAD / PaDiM** (học "bình thường" vài phút trên ảnh tốt) | S1 tìm | như D2 | thêm một họ khác kNN, heatmap mượt hơn |
+| **D4** | **CLIP zero-shot có chữ** (WinCLIP / AnomalyCLIP) | S1 tìm + S2 tên | chưa cài; licence chưa kiểm | dùng corpus chữ (#715) trực tiếp; CLIP căn ảnh–chữ sẵn |
+- **Ghép chia vai (khi kích hoạt):** D1 / D2 / D3 **tìm** → **SAM 3 vẽ** (box từ vùng, EXP-025) → **Qwen đặt tên** (chấm khả năng corpus, cách ii — CONS-025 v0.7 N2). SAM 3 và Qwen vẫn trong pipeline.
+- **Bắt buộc như nhánh chính:** chạy **sau S0** (bỏ nền — B1 0,48 cho thấy kNN nào cũng bị nền lấn), cùng bộ nhớ 586 ảnh tốt `train_fit`, cùng 296 ảnh `train_dev`, cùng chỉ số E10 + bootstrap ghép cặp với B2b.
+- **Điều kiện kích hoạt (đề xuất, Andy quyết):** (a) sau EXP-028 (tăng token cáp) Qwen + kNN vẫn không vượt B2b có ý nghĩa; hoặc (b) kiểm "chỉ mask" (EXP-025 A0) cho thấy 0,71 có phần ảo; hoặc (c) CONS-025 v0.7 Q6 đa số khuyên đổi "mắt".
+- **Đảo thứ tự (Andy #719) — vẫn chỉ Qwen + SAM 3:**
+  | Mã | Thứ tự | Cách | Ưu / nhược (V3, trừ chỗ ghi V0) |
+  |---|---|---|---|
+  | (chính) | **tìm trước → vẽ sau** | heatmap kNN → vùng → box → SAM 3 | vùng theo điểm "lạ"; mép mask phụ thuộc box |
+  | **D5** | **mask trước → chấm sau** | SAM 3 nhận **lưới điểm** trong mask cáp (S0) → nhiều mảnh → bỏ trùng → chấm **từng mảnh**: điểm kNN trung bình trong mảnh / Qwen yes-no trên ô mảnh / Qwen đặt tên | ✅ vùng theo **biên thật** của vật, chấm theo mảnh ít nhiễu hơn ô lẻ; ❌ SAM 3 tách **vật / phần vật** (sợi, kẹp), vết bề mặt mờ có thể **không thành mảnh nào**; Hydro (V0): 1 point → thường ra **cả sợi cáp**, lỗi dài / mảnh IoU 0,29–0,36 kể cả box chuyên gia; nhiều mảnh → tốn lượt Qwen |
+  | **D6** | **kết hợp** | heatmap chọn **điểm hạt** (đỉnh vùng) → SAM 3 nhiều mask / điểm → giữ mảnh có điểm kNN trung bình cao + nằm trong mask cáp | lấy biên của SAM 3 và vị trí của heatmap; = G4 của EXP-025 mở rộng |
+  - **Đo rẻ trước (đề xuất, chưa chạy):** trên **gold Hydro** (có mask chuyên gia), SAM 3 lưới điểm → **tỉ lệ lỗi gold có ít nhất 1 mảnh phủ IoU ≥ 0,3** ("độ phủ đề xuất"). Thấp → D5 không khả thi, giữ thứ tự chính / D6.
+  - SAM 3 còn chế độ **prompt chữ** ("concept", V2) — cùng điểm yếu hỏi bằng chữ với lỗi không tên; adapter hiện chỉ có box / point (V0, `src/lvl/sam3_run.py`).
+- **D7 — mask có tên lớp (Andy #720 / #721):** Mask2Former có lớp nhưng **chỉ lớp đã train** → Stage 2 (Hydro E5 mask F1 0,16–0,45 trên nhãn chuyên gia vs Qwen → SAM 3 0,02–0,04 — khác điều kiện; SAM 3 nhận box chuyên gia IoU 0,47 → lỗi chính là **tìm**, không phải vẽ — V0 CONS-024). Không cần train: **phân đoạn từ vựng mở** — SAM 3 prompt chữ ("concept"; adapter hiện chưa có — V0), Grounded-SAM, X-Decoder / SEEM, ODISE, Florence-2, LISA (V2; licence chưa kiểm) — **đều cần tên lỗi trước** → chỉ thử sau khi có lớp nháp / corpus mô tả (CONS-025 v0.7 N2), trước trên Hydro. CONS-025 v0.7 N5 / Q10.
+- **Không dự phòng bằng:** Grounding DINO / OWL-ViT (cùng điểm yếu "hỏi bằng chữ" với A); train detector có giám sát (cần box — Stage 2).
+
+## 10. Lịch sử
 | Version | Date | Thay đổi |
 |---|---|---|
+| v0.14 | 2026-10-17 | Andy tin #720 / #721: §9.6 thêm **D7 mask có tên lớp** (Mask2Former chỉ lớp đã train → Stage 2; phân đoạn từ vựng mở cần tên lỗi trước) |
+| v0.13 | 2026-10-17 | Andy tin #719: §9.6 thêm **đảo thứ tự** — D5 mask trước (SAM 3 lưới điểm → chấm mảnh), D6 kết hợp; phản chứng Hydro; đo độ phủ đề xuất trên gold Hydro |
+| v0.12 | 2026-10-17 | Andy tin #717 / #718: **§9.6 phương án dự phòng** D1 DINOv2 kNN · D2 PatchCore · D3 EfficientAD / PaDiM · D4 CLIP có chữ; chia vai tìm / vẽ / đặt tên; điều kiện kích hoạt; chính vẫn Qwen + SAM 3 (#634) |
+| v0.11 | 2026-10-17 | Andy tin #709–#713: **§5a.6 tăng token trên cáp** — vì sao token cáp (bảng 4 loại token, ngân sách ~180 / 966, ví dụ vết 20 px, phản chứng B2a), token của chính ảnh vs token ngoài (khung kề cùng lượt — ý mới), cắt sát biên S1 / đối chứng S0 (EXP-028 v0.3) |
+| v0.10 | 2026-10-17 | Andy tin #704–#707: **§5a** vì sao Phương án A chưa đạt — "thuật toán" A, cơ chế Qwen3-VL (patch 16, gộp 2 × 2 → 966 token, ViT không thấy prompt, LLM 28 lớp sinh chữ; số từ `config.json` V0), so ViT thường, 4 lý do, so GPT-6 Astra (cùng họ, khác quy mô / token ảnh; GPT chưa chạy LineVue), hướng mới bù chỗ thiếu; Andy #708 → kế hoạch mới **EXP-028 (A3)** (§5a.5, §9.2 K4b) |
+| v0.9 | 2026-10-17 | Andy tin #696–#699: **§8 toàn pipeline LineVue** (bảng 12 bước theo slide James: đã làm / kết quả / nhận xét) + **§9** giữ lại / bỏ từ các EXP lẻ, kế hoạch K1–K7, thiết kế **EXP-025** (point → box → SAM 3, G0–G4), **EXP-026** (gold — cần Andy đổi FID-011 §6), **EXP-027** (đặt tên lỗi N1–N3); Lịch sử đổi số §10 |
 | v0.8 | 2026-10-17 | Andy tin #694: kết quả **EXP-024** vào sơ đồ mã (làm sạch bộ nhớ không giúp; gom vùng cải thiện vị trí 3 / 5 + 1 phần) |
 | v0.7 | 2026-10-17 | Andy tin #694: thêm **EXP-023** (B2c-1 / 2 / 3: 0,65 / 0,63 / 0,61 < B2b) vào sơ đồ mã + §5d; vị trí so vết Andy khoanh (top-1 chưa trúng, top-3 1 / 5); dòng EXP-024 (đang chạy) |
 | v0.6 | 2026-10-17 | Andy tin #674 "đã có báo cáo chưa?": thêm **EXP-022** (S0 tách cáp 882 / 882; B2a AUROC 0,61; **B2b 0,71**, J chéo 0,36 > A1) — §0 kết quả chính + bảng 5 biến thể, §5c bảng + 2 hình, §7.3 việc tiếp (validation `hold`, vùng trong mask cáp, S3); ghi rõ số là **dev**, chưa validation |

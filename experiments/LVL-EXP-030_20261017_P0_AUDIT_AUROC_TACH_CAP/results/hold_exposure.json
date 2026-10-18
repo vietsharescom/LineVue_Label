@@ -1,0 +1,63 @@
+{
+ "n_hold_images": 424,
+ "n_hold_groups": 122,
+ "n_images_found": 16,
+ "groups_by_class": {
+  "unseen": 111,
+  "seen_image": 11,
+  "seen_group": 0,
+  "used_for_decision": 0,
+  "unknown": 0
+ },
+ "note": "seen_group = cung nhom voi anh seen_image (gop vao seen_image vi phan loai theo nhom); used_for_decision: V0 khong EXP nao cham hold (config eval_role train_dev)",
+ "found": {
+  "val_normal_new_inspection_09_unspecified_f00072014_000176": [
+   "docs\\records\\reports\\LVL-RPT-012_20261017_LINEVUE_DATASET_PIPELINE_DE_XUAT\\figs\\linevue_good_suspects.json"
+  ],
+  "val_normal_new_inspection_09_unspecified_f00071534_000705": [
+   "docs\\records\\reports\\LVL-RPT-012_20261017_LINEVUE_DATASET_PIPELINE_DE_XUAT\\figs\\linevue_good_suspects.json"
+  ],
+  "val_normal_new_inspection_09_unspecified_f00071576_000837": [
+   "docs\\records\\reports\\LVL-RPT-012_20261017_LINEVUE_DATASET_PIPELINE_DE_XUAT\\figs\\linevue_good_suspects.json"
+  ],
+  "val_anomaly_new_inspection_15_unspecified_f00006941_000128": [
+   "docs\\records\\reports\\LVL-RPT-012_20261017_LINEVUE_DATASET_PIPELINE_DE_XUAT\\figs\\linevue_good_suspects.json"
+  ],
+  "val_normal_new_inspection_29_unspecified_f00084200_000467": [
+   "docs\\records\\reports\\LVL-RPT-012_20261017_LINEVUE_DATASET_PIPELINE_DE_XUAT\\figs\\linevue_good_suspects.json"
+  ],
+  "val_normal_new_inspection_29_unspecified_f00022006_000264": [
+   "docs\\records\\reports\\LVL-RPT-012_20261017_LINEVUE_DATASET_PIPELINE_DE_XUAT\\figs\\linevue_good_suspects.json"
+  ],
+  "val_anomaly_new_inspection_29_unspecified_f00017011_000357": [
+   "docs\\records\\reports\\LVL-RPT-012_20261017_LINEVUE_DATASET_PIPELINE_DE_XUAT\\figs\\linevue_good_suspects.json"
+  ],
+  "val_normal_new_inspection_29_unspecified_f00022162_000771": [
+   "docs\\records\\reports\\LVL-RPT-012_20261017_LINEVUE_DATASET_PIPELINE_DE_XUAT\\figs\\linevue_good_suspects.json"
+  ],
+  "val_anomaly_new_inspection_29_unspecified_f00017005_000785": [
+   "docs\\records\\reports\\LVL-RPT-012_20261017_LINEVUE_DATASET_PIPELINE_DE_XUAT\\figs\\linevue_good_suspects.json"
+  ],
+  "val_anomaly_new_inspection_40_unspecified_f00014431_000859": [
+   "docs\\records\\reports\\LVL-RPT-012_20261017_LINEVUE_DATASET_PIPELINE_DE_XUAT\\figs\\linevue_good_suspects.json"
+  ],
+  "val_anomaly_new_inspection_29_unspecified_f00016945_001097": [
+   "docs\\records\\reports\\LVL-RPT-012_20261017_LINEVUE_DATASET_PIPELINE_DE_XUAT\\figs\\linevue_good_suspects.json"
+  ],
+  "val_normal_new_inspection_04_unspecified_f00014124_000478": [
+   "docs\\records\\reports\\LVL-RPT-012_20261017_LINEVUE_DATASET_PIPELINE_DE_XUAT\\figs\\linevue_good_suspects.json"
+  ],
+  "val_normal_new_inspection_09_unspecified_f00071522_000606": [
+   "docs\\records\\reports\\LVL-RPT-012_20261017_LINEVUE_DATASET_PIPELINE_DE_XUAT\\figs\\linevue_good_suspects.json"
+  ],
+  "val_normal_new_inspection_29_unspecified_f00016470_000802": [
+   "docs\\records\\reports\\LVL-RPT-012_20261017_LINEVUE_DATASET_PIPELINE_DE_XUAT\\figs\\linevue_good_suspects.json"
+  ],
+  "val_anomaly_new_inspection_15_unspecified_f00006972_000711": [
+   "docs\\records\\reports\\LVL-RPT-012_20261017_LINEVUE_DATASET_PIPELINE_DE_XUAT\\figs\\linevue_good_suspects.json"
+  ],
+  "val_normal_new_inspection_29_unspecified_f00000120_000812": [
+   "docs\\records\\reports\\LVL-RPT-014_20261017_LINEVUE_KHAO_SAT_DATASET_TRIEN_KHAI\\README.md"
+  ]
+ }
+}

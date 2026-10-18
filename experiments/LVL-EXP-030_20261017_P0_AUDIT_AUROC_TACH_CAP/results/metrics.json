@@ -1,0 +1,232 @@
+{
+ "exp": "LVL-EXP-030",
+ "n_dev": 296,
+ "n_dev_no_file": 0,
+ "n_bank_images": 526,
+ "heldout_good": {
+  "n": 58,
+  "sha256_list": "a1136fc7c2f545fbd008d79c55ea1203df217ba9d8fd419451bab79fc74a4493"
+ },
+ "variants": {
+  "A": {
+   "auroc": 0.6044540164047106,
+   "ci95_group": [
+    0.5201817868527612,
+    0.6905428473881872
+   ],
+   "status": {
+    "scored": 296,
+    "cable_not_found": 0,
+    "cable_mask_invalid": 0,
+    "scoring_failed": 0
+   }
+  },
+  "A_legacy": {
+   "auroc": 0.7082894194198781,
+   "ci95_group": [
+    0.5793075684380032,
+    0.8324475794762779
+   ],
+   "status": {
+    "scored": 296,
+    "cable_not_found": 0,
+    "cable_mask_invalid": 0,
+    "scoring_failed": 0
+   }
+  },
+  "bg_only": {
+   "auroc": 0.4109196719057875,
+   "ci95_group": [
+    0.33360159984391763,
+    0.49493493049393666
+   ],
+   "status": {
+    "scored": 296,
+    "cable_not_found": 0,
+    "cable_mask_invalid": 0,
+    "scoring_failed": 0
+   }
+  },
+  "mask_only": {
+   "auroc": 0.383448655088668,
+   "ci95_group": [
+    0.2908577267536214,
+    0.48900933453778983
+   ],
+   "status": {
+    "scored": 296,
+    "cable_not_found": 0,
+    "cable_mask_invalid": 0,
+    "scoring_failed": 0
+   }
+  },
+  "run_rate": {
+   "auroc": 0.8430325803051827,
+   "ci95_group": [
+    0.7391316310807836,
+    0.9271099257001334
+   ],
+   "status": {
+    "scored": 296,
+    "cable_not_found": 0,
+    "cable_mask_invalid": 0,
+    "scoring_failed": 0
+   }
+  }
+ },
+ "delta_vs_A": {
+  "A_legacy": {
+   "delta": -0.10383540301516747,
+   "n_boot": 1000,
+   "ci95": [
+    -0.17450961445550306,
+    -0.024271844660194164
+   ]
+  },
+  "bg_only": {
+   "delta": 0.19353434449892315,
+   "n_boot": 1000,
+   "ci95": [
+    0.06450166112956812,
+    0.3166763886188346
+   ]
+  },
+  "mask_only": {
+   "delta": 0.22100536131604265,
+   "n_boot": 1000,
+   "ci95": [
+    0.11546231546231533,
+    0.3252622673434856
+   ]
+  },
+  "run_rate": {
+   "delta": -0.23857856390047205,
+   "n_boot": 1000,
+   "ci95": [
+    -0.336650824713447,
+    -0.12330202917994293
+   ]
+  }
+ },
+ "spearman_vs_A": {
+  "A_legacy": 0.6254801846196676,
+  "bg_only": -0.021464363546154056,
+  "mask_only": 0.03326455033475607,
+  "run_rate": 0.1540620073009479
+ },
+ "dev_single_label_runs": {
+  "inspection_20": {
+   "label": "anomaly",
+   "n_images": 17
+  },
+  "inspection_47": {
+   "label": "anomaly",
+   "n_images": 31
+  },
+  "old_defect_folder": {
+   "label": "anomaly",
+   "n_images": 7
+  },
+  "inspection_09": {
+   "label": "good",
+   "n_images": 6
+  },
+  "inspection_15": {
+   "label": "good",
+   "n_images": 18
+  },
+  "old_video_1_20240617": {
+   "label": "good",
+   "n_images": 14
+  },
+  "old_video_2_20240617": {
+   "label": "good",
+   "n_images": 16
+  },
+  "old_video_3_20240617": {
+   "label": "good",
+   "n_images": 5
+  },
+  "old_video_4_20240617": {
+   "label": "good",
+   "n_images": 6
+  }
+ },
+ "auroc_within_run": {
+  "inspection_04": {
+   "n": 27,
+   "A": 0.6098901098901099,
+   "bg_only": 0.7032967032967032,
+   "mask_only": 0.554945054945055
+  },
+  "inspection_05": {
+   "n": 35,
+   "A": 0.5196078431372548,
+   "bg_only": 0.3464052287581699,
+   "mask_only": 0.49999999999999994
+  },
+  "inspection_09": {
+   "n": 6,
+   "A": "undefined"
+  },
+  "inspection_15": {
+   "n": 18,
+   "A": "undefined"
+  },
+  "inspection_19": {
+   "n": 65,
+   "A": 0.6885342789598108,
+   "bg_only": 0.458628841607565,
+   "mask_only": 0.4686761229314421
+  },
+  "inspection_20": {
+   "n": 17,
+   "A": "undefined"
+  },
+  "inspection_29": {
+   "n": 43,
+   "A": 0.5219298245614036,
+   "bg_only": 0.4835526315789474,
+   "mask_only": 0.611842105263158
+  },
+  "inspection_40": {
+   "n": 6,
+   "A": 1.0,
+   "bg_only": 0.0,
+   "mask_only": 0.19999999999999996
+  },
+  "inspection_47": {
+   "n": 31,
+   "A": "undefined"
+  },
+  "old_defect_folder": {
+   "n": 7,
+   "A": "undefined"
+  },
+  "old_video_1_20240617": {
+   "n": 14,
+   "A": "undefined"
+  },
+  "old_video_2_20240617": {
+   "n": 16,
+   "A": "undefined"
+  },
+  "old_video_3_20240617": {
+   "n": 5,
+   "A": "undefined"
+  },
+  "old_video_4_20240617": {
+   "n": 6,
+   "A": "undefined"
+  }
+ },
+ "regions_A": {
+  "threshold": 0.10253382474184036,
+  "fp_good": {
+   "n_good": 139,
+   "n_fp": 34,
+   "fp_rate": 0.2446043165467626,
+   "n_not_scored": 0
+  }
+ }
+}

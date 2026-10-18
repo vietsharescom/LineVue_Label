@@ -1,504 +1,437 @@
-tôi nghĩ điểm mạnh là nhóm đã làm rất nhiều thực nghiệm. Điểm yếu là đang có nguy cơ tối ưu cho Hydro trong khi mục tiêu thực tế là Cold Start cho dataset chưa biết taxonomy. Tôi trả lời ngắn gọn theo từng Q.
+Mình đã đọc kỹ toàn bộ FID-013 v0.5 dưới góc nhìn:
 
-Q1 – Tìm lỗi khi chỉ có good/anomaly
-Quan điểm
+Logic nghiên cứu.
+Tính nhất quán với FID-012.
+Khả năng triển khai thật.
+Khả năng trả lời các RQ.
+Rủi ro thống kê.
+Rủi ro "benchmark rồi vẫn không ra quyết định".
+Kết luận ngắn
 
-(c) Kết hợp là tốt nhất
+FID-013 v0.5 đã ở mức APPROVE về mặt kỹ thuật.
 
-Plain Text
-Good images
-↓
-Anomaly Detection
-↓
-Heatmap / suspicious regions
-↓
-Qwen/GPT đặt tên
-↓
-Human review
+So với v0.1 và v0.2:
 
-không nên bắt đầu từ Qwen.
+rõ mục tiêu hơn nhiều;
+tách được benchmark khỏi product;
+tránh tranh luận vô tận giữa Qwen/DINO/PatchCore;
+có RQ rõ ràng;
+có vòng 1 / vòng 2;
+có detector-only trước end-to-end.
 
-Lý do
-
-E2 cho thấy:
-
-Plain Text
-Qwen point
-P=0.66
-R=0.38
-F1=0.49
-
-Nghĩa là:
+Nếu mình là reviewer kỹ thuật:
 
 Plain Text
-62% lỗi bị bỏ sót.
+APPROVE WITH MINOR COMMENTS
 
-Cho Stage 0 discovery thì hơi nguy hiểm.
+không block triển khai.
 
-Trong khi dataset mới có:
+Cross-check RQ
+RQ1
+
+Qwen kém vì encoder?
+
+Hiện tại:
 
 Plain Text
-991 good
-1250 anomaly
+E1-A Qwen-kNN
+vs
+E1-B DINOv2-kNN
 
-Đây là điều kiện rất hợp cho:
+Giữ nguyên:
+
+cùng crop
+cùng input
+cùng kNN
+cùng memory
+
+khác duy nhất:
+
+Plain Text
+encoder
+
+=> Trả lời được RQ1.
+
+✅ đạt
+
+RQ2
+
+Kém vì thuật toán AD?
+
+Hiện tại:
+
+Plain Text
+DINOv2-kNN
+vs
+PatchCore
+
+Khác:
+
+Plain Text
+AD algorithm
+
+Gần giữ nguyên representation.
+
+=> RQ2 hợp lệ.
+
+✅ đạt
+
+RQ3
+
+Ảnh good đáng giá bao nhiêu?
+
+Hiện tại:
 
 Plain Text
 PatchCore
-PaDiM
-EfficientAD
 
-học Normal Condition trước.
-
-Chỗ có thể đang sai
-
-Nhóm đang giả định:
+so với
 
 Plain Text
-Qwen tìm anomaly
-↓
-Review
-↓
-Taxonomy
+AnomalyCLIP
 
-Nhưng anomaly detection đôi khi sẽ tìm được các lỗi hiếm mà Qwen bỏ sót.
-
-Độ tin cậy
-
-Cao
-
-Q2 – Tự đặt tên lớp
-Quan điểm
-
-Không gom theo tên trước.
-
-Nên:
+Là:
 
 Plain Text
-Image Embedding
-↓
-Cluster
-↓
-Human đặt tên
-Lý do
+normal-reference
+vs
+zero-shot
 
-Qwen có thể trả:
+Đúng bản chất.
 
-Plain Text
-deposit
- 
-dirty spot
- 
-surface residue
- 
-contamination
+✅ đạt
 
-thực chất cùng một lỗi.
+Điểm mình thích nhất
+Detector-only
 
-Nếu gom theo text:
+Đây là quyết định cực đúng.
+
+Nếu để:
 
 Plain Text
-Tên khác
-→ cụm khác
-
-rất dễ sai.
-
-Đề xuất
-Plain Text
-DINOv2 Embedding
-↓
-Cluster
- 
-sau đó
- 
-Qwen mô tả
-Có thể đang sai
-
-Stage 0 hiện tại:
-
-Plain Text
-Qwen
-↓
-Tên
-↓
-Nhóm
-
-có nguy cơ tạo taxonomy sai ngay từ đầu.
-
-Độ tin cậy
-
-Cao
-
-Q3 – Point để tìm, Box để vẽ
-Quan điểm
-
-Đồng ý.
-
-Đây là phát hiện giá trị nhất của báo cáo.
-
-Lý do
-
-Hydro:
-
-Plain Text
-Point Recall ≈ 69%
- 
-Box Recall ≈ 36%
-
-Qwen biết:
-
-Plain Text
-Lỗi nằm đâu
-
-nhiều hơn:
-
-Plain Text
-Lỗi lớn bao nhiêu
-``
-Đề xuất
-
-Không nên:
-
-Plain Text
-Point
-↓
-SAM score cao nhất
- 
-
-Mà:
-
-Plain Text
-Point
-↓
-3 masks
-↓
-Chọn mask nhỏ nhất chứa point
-
-hoặc
-
-Plain Text
-chứa point + diện tích hợp lý
-``
-Có thể đang sai
-
-Luật:
-
-Plain Text
-Highest SAM Score
-
-đang sinh:
-
-Plain Text
-Mask cả sợi cáp.
-
-Báo cáo đã thấy hiện tượng này.
-
-Độ tin cậy
-
-Cao
-
-Q4 – Mask là nguồn duy nhất?
-Quan điểm
-
-Không.
-
-Đây là rủi ro lớn.
-
-Đề xuất
-
-Lưu độc lập:
-
-Plain Text
-Point
-Box
-Mask
-OBB
-`
-
-Không nên:
-
-Plain Text
-Mask
-↓
-sinh tất cả
-Lý do
-
-Hydro chứng minh:
-
-Plain Text
-Long Scratch
-Bent Strand
-Spaced Strand
- 
-
-Mask rất yếu.
-
-Fallback
-
-Nếu:
-
-Plain Text
-Mask quality bad
- 
-
-thì:
-
-Plain Text
-Dùng Box + Point gốc
-Độ tin cậy
-
-Cao
-
-Q5 – Lỗi dài, mảnh, dạng sợi
-Quan điểm
-
-Đừng ép segmentation.
-
-Đề xuất
-
-Ưu tiên:
-
-Plain Text
-Point
+Grounding
 +
-OBB
+Detect
 +
-Box
+SAM
++
+...
 
-trước.
+thì không biết lỗi ở đâu.
 
-Lý do
-
-Ngay cả:
-
-Plain Text
-SAM3
-Mask2Former
-
-đều rất yếu trên:
+Hiện tại:
 
 Plain Text
-Long Scratch
-Bent Strand
-Nên thử
-Plain Text
-clDice
- 
-Boundary IoU
- 
-Polyline
-Có thể đang sai
-
-Đang giả định:
-
-Plain Text
-Mọi lớp đều cần mask.
-
-Tôi không nghĩ vậy.
-
-Độ tin cậy
-
-Cao
-
-Q6 – Train trên nháp chưa sửa
-Quan điểm
-
-Không nên là đường chính.
-
-Lý do
-
-E2:
-
-Plain Text
-Precision 0.4–0.66
- 
-Recall 0.3–0.4
-
-Pseudo-label mức này khá rủi ro.
-
-Đề xuất
-Plain Text
-Human correction first
- 
-
-rồi train.
-
-Pseudo-label chỉ nên:
-
-Plain Text
-lọc confidence cao
-Độ tin cậy
-
-Vừa - Cao
-
-Q7 – Chia Gold
-Quan điểm
-
-Theo lỗi độc lập.
-
-Không theo ảnh.
-
-Đề xuất
-Plain Text
-~100 defects
-
+mọi nhánh
 ↓
+cùng cable crop
+↓
+cùng anomaly map
+
+=> so được detector.
+
+✅
+
+AUROC trong lượt
+
+Đây là thay đổi quan trọng nhất.
+
+Mình đồng ý với QĐ39.
+
+Trước đây:
 
 Plain Text
-Train: 60
- 
-Validation/Gold: 20
- 
-Test: 20
+AUROC 0.71
 
-chia theo:
+có thể bị:
 
 Plain Text
 inspection run
 
-hoặc:
+chi phối.
+
+Bây giờ:
 
 Plain Text
-defect cluster
-Có thể đang sai
+Within-run AUROC
++
+Pointing Hit
 
-Nếu chia random frame:
+gần mục tiêu thực hơn.
 
-Plain Text
-train frame A
- 
-test frame A+1
+✅
 
-sẽ bị leakage.
+Tuy nhiên có 5 điểm nên sửa
+1. Pointing Hit hiện còn thiếu định nghĩa
 
-Độ tin cậy
-
-Cao
-
-Q8 – Good Enough
-Quan điểm
-
-Không dùng F1 duy nhất.
-
-Đề xuất
-Cold Start
-Plain Text
-Precision
-Recall
-F1
-Point
-Plain Text
-Point ∈ Gold Mask
-
-tốt hơn:
+Hiện chỉ ghi:
 
 Plain Text
-Point ∈ Gold Box
+pointing hit theo nhóm
 
-nếu có mask.
+Nhưng chưa khóa.
 
-Product KPI
-
-Quan trọng nhất:
+Nên ghi rõ:
 
 Plain Text
-Annotation Time Saved
-Mốc tạm
-Plain Text
-Precision ≥ 0.5
+Hit = point có điểm cao nhất
+nằm trong polygon P0b.
 
-là hợp lý để bắt đầu pilot.
-
-Nhưng phải đo thật.
-
-Độ tin cậy
-
-Vừa
-
-Q9 – Thứ tự thử nghiệm
-
-Tôi sẽ đổi thành:
+Top-3:
 
 Plain Text
-P0 Dataset Audit
-↓
-P1 Anomaly Detection Baseline
-↓
-P2 Stage 0 Discovery
-↓
-P3 Gold Set
-↓
-P4 Point Workflow
-↓
-P5 CVAT Pilot
-↓
-P6 RF-DETR
-Điều nên thêm
+Hit = ít nhất 1 trong 3 point
+nằm trong polygon.
 
-Thử ngay:
+Group metric:
 
 Plain Text
-PatchCore / EfficientAD
+1 nhóm defect
+= max(hit các ảnh trong nhóm)
 
-trên dataset LineVue.
+nếu đúng như bạn định làm.
 
-Đây là thí nghiệm nhiều thông tin nhất với ít công nhất.
+Phải khóa.
 
-Q10 – Chỗ dễ sai nhất
-Sai số 1
+Hiện còn hơi mơ hồ.
 
-Qwen có thể không phải công cụ Stage 0 tốt nhất.
+⚠️ nên sửa.
 
-Anomaly Detection có thể tốt hơn.
+2. Mốc E1-A chưa ổn định
 
-Sai số 2
-
-Hydro không đại diện cho mọi project.
-
-Hydro:
+Hiện ghi:
 
 Plain Text
-7 lớp rõ ràng
+mốc EXP-030 A = 0.612
 
-Dataset thật:
-
-Plain Text
-Good / Anomaly
-Sai số 3
-
-Mask được xem quá quan trọng.
-
-Hydro đang cho thấy:
+nhưng các tài liệu trước có:
 
 Plain Text
-Point + Box + OBB
+0.71
+0.72
+0.84
+0.61
 
-có thể thực dụng hơn.
+ở các điều kiện khác nhau.
 
-Sai số 4
+Dễ gây nhầm.
 
-100 lỗi độc lập không nhiều.
-
-Đặc biệt nếu:
-
-Plain Text
-4-5 lớp
-
-thì mỗi lớp chỉ còn vài chục ví dụ.
-
-Kết luận lớn nhất
-
-Nếu chỉ được chọn 1 việc làm tiếp theo, tôi sẽ làm:
+Nên ghi riêng:
 
 Plain Text
-PatchCore/EfficientAD
+Within-run AUROC = 0.612
+
+và:
+
+Plain Text
+AUROC pooled = xxx
+
+Không dùng ký hiệu:
+
+Plain Text
+A = 0.612
+
+vì 6 tháng nữa không ai nhớ A là gì.
+
+⚠️
+
+3. RQ2 chưa hoàn toàn sạch
+
+Hiện:
+
+Plain Text
+DINOv2-kNN
 vs
-Qwen E2
+PatchCore
 
-trên dataset LineVue mới.
+PatchCore:
 
-Vì đây là thí nghiệm trả lời trực tiếp:
+Plain Text
+wide_resnet50_2
 
-"Khi khách chỉ có Good/Anomaly và chưa có taxonomy, công cụ tìm lỗi đầu tiên của LineVue nên là gì?"
+DINO:
 
-Đó là câu hỏi có giá trị kiến trúc cao nhất hiện nay.
+Plain Text
+DINOv2
+
+Thực tế:
+
+Plain Text
+khác encoder
++
+khác AD
+
+cùng lúc.
+
+Nghĩa là:
+
+Plain Text
+E1-C1 ≫ E1-B
+
+chưa chứng minh được:
+
+Plain Text
+AD hơn
+
+hay:
+
+Plain Text
+Encoder hơn.
+
+RQ2 hiện chỉ trả lời tương đối.
+
+Không phải sai.
+
+Nhưng nên ghi chú:
+
+Plain Text
+RQ2 là bằng chứng gián tiếp.
+
+⚠️
+
+4. AnomalyCLIP ngưỡng
+
+Hiện ghi:
+
+Plain Text
+99 percentile trên 10% good
+
+Về mặt học thuật:
+
+AnomalyCLIP vẫn là:
+
+Plain Text
+zero-shot detector
+
+nhưng:
+
+Plain Text
+thresholded bằng dữ liệu khách.
+
+Nên phân biệt:
+
+Plain Text
+Zero-shot detector
+
+và
+
+Plain Text
+Zero-shot pipeline
+
+để tránh tranh cãi sau này.
+
+⚠️
+
+5. E3 nên xuống phụ lục
+
+Thẳng thắn:
+
+Mình không tin E3 sẽ thắng.
+
+Hiện dữ liệu nói:
+
+Plain Text
+SAM mạnh khi có prompt tốt.
+
+Không có bằng chứng:
+
+Plain Text
+SAM tự sinh candidate defect tốt.
+
+E3 có giá trị nghiên cứu.
+
+Nhưng không phải blocker cho RQ1-RQ3.
+
+Nếu thiếu thời gian mình sẽ:
+
+Plain Text
+E1
+↓
+E2
+↓
+E4
+↓
+E3 cuối cùng
+Phần mạnh nhất của FID
+
+Theo mình là:
+
+Phụ lục A
+
+Lần đầu tiên kiến trúc được nhìn rõ:
+
+Plain Text
+A1
+Qwen-kNN
+ 
+A2
+PatchCore
+ 
+A3
+EfficientAD
+ 
+A4
+AnomalyCLIP
+ 
+A5
+VLM lớn
+
+Đây thực chất là roadmap Stage-0.
+
+Mình sẽ giữ nguyên.
+
+✅
+
+Thứ tự thực thi mình khuyên
+Bắt buộc
+EXP-A
+Plain Text
+E1-B
+DINOv2-kNN
+EXP-B
+Plain Text
+E1-C1
+PatchCore
+EXP-C
+Plain Text
+E1-ZS1
+AnomalyCLIP
+
+Sau đó mới đọc:
+
+Plain Text
+RQ1
+RQ2
+RQ3
+Chỉ khi E1 có tín hiệu
+
+mới chạy:
+
+Plain Text
+E2
+E4
+
+sau khi biết:
+
+Plain Text
+PatchCore thắng hay không.
+Quyết định cuối cùng
+
+Nếu Andy hỏi:
+
+"FID-013 v0.5 đã chốt được chưa?"
+
+Ý kiến của mình:
+
+Plain Text
+YES
+
+với 3 chỉnh sửa nhỏ:
+
+Khóa định nghĩa Pointing Hit.
+Ghi rõ Within-run AUROC baseline thay vì "A=0.612".
+Thêm note rằng RQ2 là bằng chứng gián tiếp vì PatchCore và DINOv2 khác cả encoder lẫn thuật toán.
+
+Ngoài 3 điểm này, FID-013 v0.5 đã đủ chặt để code và chạy benchmark thực tế. Quan trọng hơn, sau vòng 1 nó sẽ thực sự trả lời được câu hỏi lớn nhất của toàn bộ dự án:
+
+"Giới hạn hiện nay nằm ở Vision Encoder của Qwen, ở thuật toán kNN, hay ở chính dữ liệu LineVue?"

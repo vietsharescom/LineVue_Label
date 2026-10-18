@@ -1,0 +1,24 @@
+# LVL-EXP-030 — P0a audit AUROC 0,71 + P0s audit tach cap (LVL-FID-012 v1.0 §3.5). Tham so CHOT TRUOC khi chay.
+exp: LVL-EXP-030
+seed: 0
+data:
+  dataset_card: LVL-DS-002
+  manifest: projects/linevue/split/v4/manifest.json
+  cable_root: data/clean/LineVue_v1_cable           # bgfill/ mask/ cable_map_full.csv (EXP-022, cache — khong tao lai)
+  fit_role: train_fit
+  eval_role: train_dev                               # hold / de thi KHONG cham
+  heldout_good_frac: 0.10                            # good train_fit de rieng -> nguong vung (FID-012 §3.1), khong vao bo nho
+models:
+  - {key: qwen3vl_2b, hf_id: Qwen/Qwen3-VL-2B-Instruct, dtype: fp16, quant: none, licence: Apache-2.0}
+max_pixels: 1016064                                  # nhu EXP-021 / 022 -> 1344 x 736 -> luoi 42 x 23
+knn: {bank_frac: 0.10, chunk: 512}
+variants:                                            # anh vao "mat" Qwen + vung tinh diem anh
+  A:         {image: bgfill,     score_region: cable}      # FID-012 §3.4 (top 1 % token TRONG mask cap)
+  A_legacy:  {image: bgfill,     score_region: all}        # nhu EXP-022 (top 1 % moi token) — de noi voi 0,71
+  bg_only:   {image: background, score_region: outside}    # to xam cap (mask noi), giu nen; diem tren token NGOAI mask
+  mask_only: {image: mask,       score_region: all}        # cap xam 160 deu tren nen 128 — chi hinh / vi tri mask
+score: {frac: 0.01, min_k: 3}
+regions: {sigma_tokens: 1.0, q: 99.0, top_k: 3, min_tokens: 1}   # FID-012 §3.6 — chi cho bien the A
+bootstrap: {n: 1000, seed: 0}                         # theo nhom physical_unit_id
+p0s: {n_random: 40, seed: 0}
+exposure_search: [docs, experiments]                  # tim image_id / "insp_NN fNNN" cua anh hold trong tep chu (md, py, json, csv, txt, yaml)
