@@ -161,6 +161,14 @@ def test_p5_linevue_blocked_and_stored_source(tmp_path):
     d, meta = src.drafts({"images": {"t0": "tsha0", "t1": "tsha1"}}, ["crack"])
     assert [x["image_id"] for x in d] == ["t0"] and d[0]["image_sha256"] == "tsha0" and d[0]["source_run_id"] == "exp008_qwen3vl_4b"
     assert d[0]["score_kind"] == "sam3_iou_pred" and meta["evidence_level"] == "experiment_dev20"
+    # P3: doi tep du doan (cung lop) -> lan chay moi, khong bo qua nham
+    w, pl = ready(tmp_path / "w")
+    pl.batch("b001", BATCH_IMGS, PROT, BY)
+    assert not pl.draft("b001", pipeline.StoredSam3Source({"crack": str(p)}, META), BY)["skipped"]
+    p2 = tmp_path / "sam3_khac.jsonl"
+    p2.write_text("\n".join(json.dumps(r) for r in rows[:2]) + "\n", encoding="utf-8")
+    assert not pl.draft("b001", pipeline.StoredSam3Source({"crack": str(p2)}, META), BY)["skipped"]
+    assert pl.draft("b001", pipeline.StoredSam3Source({"crack": str(p2)}, META), BY)["skipped"]
 
 
 # ---------------------------------------------------------------- P7 tron vong + P6 status

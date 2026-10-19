@@ -257,8 +257,9 @@ class Pipeline:
                                       {"drafts": d, "dropped": out["dropped"], "meta": meta, "inject_rate": inject_rate, "seed": seed,
                                        "n_injected": sum(x["injected_error"] for x in d)})
             return {"n_drafts": len(d), "n_injected": sum(x["injected_error"] for x in d), "_outputs": [p]}
-        return self.run("draft", f, inputs={"batch_id": batch_id, "src": type(source).__name__, "rate": inject_rate, "seed": seed},
-                        by=by)
+        spec = {"type": type(source).__name__, "meta": getattr(source, "meta", None),          # khoa gom ca NOI DUNG tep nguon (P3)
+                "files": {k: (v, sha256_file(v) if Path(v).exists() else None) for k, v in (getattr(source, "files", None) or {}).items()}}
+        return self.run("draft", f, inputs={"batch_id": batch_id, "src": _h(spec), "rate": inject_rate, "seed": seed}, by=by)
 
     def _drafts(self, batch_id):
         rel = f"drafts/{batch_id}.json"
@@ -269,15 +270,20 @@ class Pipeline:
     def task_name(self, batch_id):
         return f"{self.store.project_id}-{batch_id}"
 
-    def push(self, batch_id, client, image_paths: dict, by):
-        """image_paths {image_id: duong dan}. Ten task <project>-<batch>; co task trung ten -> dung lai (chong tao trung khi timeout)."""
+    def push(self, batch_id, client, image_paths: dict, by, classes=None):
+        """image_paths {image_id: duong dan}. Ten task <project>-<batch>; co task trung ten -> dung lai (chong tao trung khi timeout).
+        classes = pham vi lop cua lo (mac dinh moi lop du an; pilot 1 lop — Q1 = A); checklist chi gom cac lop nay."""
         def f():
             b, d = self._batch(batch_id), self._drafts(batch_id)
             order = sorted(b["images"])
             frame_of = {i: k for k, i in enumerate(order)}
             name = self.task_name(batch_id)
             found = [t for t in client.tasks.list() if getattr(t, "name", None) == name]
-            cls = [c["class_id"] for c in self.cfg["classes"]]
+            allc = [c["class_id"] for c in self.cfg["classes"]]
+            cls = list(classes) if classes else allc
+            if set(cls) - set(allc):
+                raise PipelineError(f"lop ngoai du an: {sorted(set(cls) - set(allc))}")
+            d = [x for x in d if x["class_id"] in cls]
             if found:
                 rec = {"task_id": found[0].id, "reused": True}
             else:
@@ -286,7 +292,8 @@ class Pipeline:
             rec.update(task_name=name, frame_of=frame_of, classes=cls)
             p = self.store.write_json("reports", f"pipeline/cvat/{batch_id}.json", rec)
             return {"task_id": rec["task_id"], "reused": rec["reused"], "_outputs": [p]}
-        return self.run("push", f, inputs={"batch_id": batch_id, "drafts": self._sha("data", f"drafts/{batch_id}.json")}, by=by)
+        return self.run("push", f, inputs={"batch_id": batch_id, "drafts": self._sha("data", f"drafts/{batch_id}.json"),
+                                           "classes": sorted(classes or [])}, by=by)
 
     def _sha(self, kind, rel):
         p = self.store.path(kind, rel)
@@ -302,6 +309,7 @@ class Pipeline:
             got = stage1.pull_task(client, rec["task_id"])
             image_of = {v: k for k, v in rec["frame_of"].items()}
             dv = {c["class_id"]: c["definition_version"] for c in self.cfg["classes"]}
+            d = [x for x in d if x["class_id"] in rec["classes"]]
             out = stage1.from_cvat(b, d, got["shapes"], image_of, sizes, dv, by)
             cl = stage1.Checklist(list(b["images"]), rec["classes"])
             cl.from_tags(got["tags"], image_of, by)
@@ -464,9 +472,10 @@ class Pipeline:
         if st == "SCORED":
             return "decide (Andy YES / NO)"
         if st in STAGE1_STATES:
-            open_tasks = [p.stem for p in (self.store.path("reports", "pipeline/cvat").glob("*.json")
-                                           if self.store.path("reports", "pipeline/cvat").exists() else [])
-                          if not self.store.path("data", f"{stage1.REVIEWED_DIR}/{p.stem}.json").exists()]
+            cdir = self.store.path("reports", "pipeline/cvat")
+            open_tasks = [p.stem for p in (sorted(cdir.glob("*.json")) if cdir.exists() else [])
+                          if not self.store.path("data", f"{stage1.REVIEWED_DIR}/{p.stem}.json").exists()
+                          and class_id in self.store.read_json("reports", f"pipeline/cvat/{p.name}").get("classes", [])]
             if open_tasks:
                 return f"Andy sua CVAT + checklist lo {open_tasks[0]} roi pull"
             if any(l["class_id"] == class_id for l in reviewed):
@@ -510,12 +519,30 @@ def _print_status(s):
         print(f"CVAT lo {t['batch_id']}: task {t['task_id']} — {'da pull' if t['pulled'] else 'CHO Andy sua'}")
 
 
+def make_source(spec):
+    """Tham so JSON -> nguon nhap: {"type": "stored_sam3", "files": {lop: tep}, "meta": {...}} | {"type": "linevue_stage0"}."""
+    if spec["type"] == "stored_sam3":
+        return StoredSam3Source(spec["files"], spec["meta"])
+    if spec["type"] == "linevue_stage0":
+        return LineVueStage0Source()
+    raise PipelineError(f"nguon nhap la: {spec['type']}")
+
+
+def _sets(protected):
+    return {k: set(v) if isinstance(v, list) else v for k, v in protected.items()}
+
+
+STEPS = ("status", "init", "decide", "batch", "draft", "push", "pull", "import_expert", "enough", "enable", "import_experiment", "due")
+
+
 def main(argv=None):
-    ap = argparse.ArgumentParser(prog="python -m lvl.pipeline", description="Pipeline mot nguoi dung LVL (FID-008)")
+    ap = argparse.ArgumentParser(prog="python -m lvl.pipeline", description="Pipeline mot nguoi dung LVL (FID-008). train / keep "
+                                 "goi qua Python (adapter GPU + bang cham gold — README EXP P12).")
     ap.add_argument("project")
-    ap.add_argument("step", choices=["status", "init", "import_experiment"])
+    ap.add_argument("step", choices=STEPS)
     ap.add_argument("--args", help="tep JSON tham so buoc")
     ap.add_argument("--by", default="")
+    ap.add_argument("--recover", action="store_true", help="chay lai buoc co started khong ended (sau khi kiem dau ra)")
     ap.add_argument("--json", action="store_true")
     a = ap.parse_args(argv)
     pl = open_project(a.project)
@@ -523,11 +550,43 @@ def main(argv=None):
         s = pl.status()
         print(json.dumps(s, ensure_ascii=False, indent=1, default=str)) if a.json else _print_status(s)
         return 0
-    args = json.loads(Path(a.args).read_text(encoding="utf-8")) if a.args else {}
-    if a.step == "init":
-        print(pl.init(a.by))
-    elif a.step == "import_experiment":
-        print(pl.import_experiment(args["exp_id"], args["kind"], args["payload"], a.by, args["reason"]))
+    g = json.loads(Path(a.args).read_text(encoding="utf-8")) if a.args else {}
+    sizes = {k: tuple(v) for k, v in g.get("sizes", {}).items()}
+    try:
+        if a.step == "init":
+            r = pl.init(a.by)
+        elif a.step == "decide":
+            r = pl.decide(g["class_id"], g["decision"], a.by, g["reason"], g["basis"], g["evaluation_id"])
+        elif a.step == "batch":
+            r = pl.batch(g["batch_id"], g["images"], _sets(g["protected"]), a.by, g.get("unit_roles"))
+        elif a.step == "draft":
+            r = pl.draft(g["batch_id"], make_source(g["source"]), a.by, inject_rate=g.get("inject_rate", 0.0), seed=g.get("seed", 0),
+                         sizes=sizes)
+        elif a.step in ("push", "pull"):
+            from .cvat_client import connect
+            client, org, ver = connect()
+            if a.step == "push":
+                r = pl.push(g["batch_id"], client, g["image_paths"], a.by, classes=g.get("classes"))
+            else:
+                r = pl.pull(g["batch_id"], client, sizes, a.by, timing=g.get("timing"), recover=a.recover)
+            r = {**r, "cvat_org": org, "cvat_server": ver}
+        elif a.step == "import_expert":
+            r = pl.import_expert(g["name"], g["labels"], a.by, g["reason"])
+        elif a.step == "enough":
+            r = pl.enough(g["class_id"], a.by, g["reason"], g["basis"])
+        elif a.step == "enable":
+            r = pl.enable(g["class_id"], g["model_id"], g["timing"], a.by, g["reason"])
+        elif a.step == "import_experiment":
+            r = pl.import_experiment(g["exp_id"], g["kind"], g["payload"], a.by, g["reason"])
+        else:
+            r = pl.due(g.get("triggers", {}))
+    except Blocked as e:
+        print(f"BLOCKED: {e}")
+        return 2
+    except ValueError as e:                                   # PipelineError + loi cong cua module (Stage1Error, Stage2Error, CardError…)
+        print(f"LOI ({type(e).__name__}): {e}")
+        return 1
+    print(json.dumps(r, ensure_ascii=False, indent=1, default=str))
     return 0
 
 

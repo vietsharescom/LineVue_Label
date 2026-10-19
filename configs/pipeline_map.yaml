@@ -27,7 +27,7 @@ tang:
       - {id: h_nohuman, ten: "Pipeline không người sửa (mức sàn)", fid: [], exp: [EXP-015], trang_thai: chua,
          thieu: "README DRAFT, chưa chạy"}
       - {id: h_pipeline, ten: "Lệnh nối bước — pipeline một người dùng (P1-005 / 006)", fid: [FID-008, FID-006], exp: [], trang_thai: chua,
-         thieu: "FID-008 v1.0 APPROVED (QĐ 63); pipeline.py + stage1.py xong (36 test, P1–P9 / P10 a-b / P11); status chạy trên hydro_sim; còn P10 c thử CVAT 3 khung thật + P12 pilot Hydro (welded → 7 lớp); chưa lớp nào ENOUGH_LABELS / STAGE2 trong sổ"}
+         thieu: "FID-008 v1.0 APPROVED (QĐ 63); pipeline.py + stage1.py xong (36 test, P1–P9 / P10 a-b / P11); status chạy trên hydro_sim; P10 c: lô p10c 3 khung → task CVAT 28, khứ hồi đạt; Andy sửa 30 phút → pull: 2 nhãn welded verified + 1 khung sạch xác nhận, checklist chặn đúng khi thiếu tag (P10c ĐẠT); P12 lô b001 17 khung DEV (nháp EXP-008 2B point, 1 cài sai) → task CVAT 29 chờ Andy sửa; còn P12 pilot Hydro (welded → 7 lớp); chưa lớp nào ENOUGH_LABELS / STAGE2 trong sổ"}
   - id: linevue
     ten: "LineVue (khách thật) — Stage 0 (số dev train_dev, nhãn khách cấp ảnh; chưa mở hold / đề thi)"
     buoc:
