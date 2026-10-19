@@ -1,0 +1,16 @@
+{
+ "exp": "LVL-EXP-035",
+ "command": [
+  "python",
+  "experiments/LVL-EXP-035_20261018_NHAT_QUAN_GRADATION_GOM_CUM_HYDRO/exp035.py"
+ ],
+ "git_commit": "620f02767aa492e02e22f825b43e9190e8331cf7",
+ "git_dirty": true,
+ "python": "3.11.9",
+ "platform": "Windows-10-10.0.26200-SP0",
+ "gpu": "NVIDIA GeForce RTX 2060, 6144 MiB",
+ "started_utc": "2026-10-19T00:58:54+00:00",
+ "log": "runs/LVL-EXP-035/stdout_20261019T005854Z.log",
+ "exit_code": 0,
+ "ended_utc": "2026-10-19T00:59:19+00:00"
+}

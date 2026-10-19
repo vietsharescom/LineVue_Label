@@ -99,6 +99,9 @@ python scripts/run_exp.py LVL-EXP-033 -- python experiments/LVL-EXP-033_20261018
 python scripts/run_exp.py LVL-EXP-033 -- python experiments/LVL-EXP-033_20261018_QUET_KIEM_NHAN_CA_BIEN/score033.py --roles projects/linevue/label_review/group_role.csv --model dinov2 --version v1             # 3b DINOv2 (LOGO)
 python scripts/run_exp.py LVL-EXP-033 -- .venv-aclip/Scripts/python.exe experiments/LVL-EXP-033_20261018_QUET_KIEM_NHAN_CA_BIEN/score033.py --roles projects/linevue/label_review/group_role.csv --model anomalyclip --version v1   # 3b AnomalyCLIP → tự niêm phong
 python experiments/LVL-EXP-033_20261018_QUET_KIEM_NHAN_CA_BIEN/exp033.py batch0           # 50 ảnh + 2 task CVAT mã trung tính (sau khi Andy sửa rubric)
+python experiments/LVL-EXP-033_20261018_QUET_KIEM_NHAN_CA_BIEN/exp033.py upload0 --mode dry    # QĐ 56: dựng 2 task + kiểm lộ nhãn, không mạng (V0 2026-10-18: 25 hiện / 25 ẩn, 100 khung, 0 lỗi, map ac7c74662e8a)
+python experiments/LVL-EXP-033_20261018_QUET_KIEM_NHAN_CA_BIEN/exp033.py upload0 --mode trial  # task thử 3 ảnh (ẩn nhãn) → Andy mở kiểm
+python experiments/LVL-EXP-033_20261018_QUET_KIEM_NHAN_CA_BIEN/exp033.py upload0 --mode full   # 2 task (hiện / ẩn); chỉ chạy sau trial đạt
 python experiments/LVL-EXP-033_20261018_QUET_KIEM_NHAN_CA_BIEN/exp033.py collect0         # kéo quyết định CVAT -> decisions_v5r1.jsonl + số đợt 0
 ```
 Tái dùng: `lvl.label_audit` (vai trò, Gold, RoleGuard), `lvl.cvat_client` (task + kéo kết quả), `scripts/linevue_cable_mask.py` (S0), mã EXP-031 (DINOv2, AnomalyCLIP). GPU **đang bận EXP-025** → bước 3 chạy sau EXP-025 dev + gold.

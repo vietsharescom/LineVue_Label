@@ -274,9 +274,135 @@ def batch0():
           f"{len({x[5] for x in rows}) == len(rows)} · map sha256 {sha[:12]} (NGOAI CVAT) · {out_dir}")
 
 
+# ----------------------------------------------------------------------------- dot 0 -> CVAT (README §2.7, QD 56)
+DOT0_DIR = LOCK_DIR / "batch_00_v2"
+DOT0_MAP = LOCK_DIR / "cvat_map_batch_00_v2.csv"
+DOT0_REC = ROOT / "runs/LVL-EXP-033"
+RUBRIC_VERSION = "v1.0 r2 (provisional)"
+FRAME_NAME_RE = re.compile(r"^LV0-[0-9a-f]{6}(_cap)?\.jpg$")
+TASK_NAMES = {"show": "LVL-EXP033-dot0-hien", "hide": "LVL-EXP033-dot0-an", "trial": "LVL-EXP033-dot0-thu"}
+
+
+def _map_sha():
+    """sha256 nhu luc batch0 ghi (_write_new bam chuoi LF; Windows ghi CRLF ra dia)."""
+    return hashlib.sha256(DOT0_MAP.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+
+
+def dot0_labels(show):
+    """Nhan CVAT theo rubric r2 §2 / §4 / §5: tag quyet dinh moi anh + polygon vet; task 'hien' them tag nhan goc khach."""
+    dec = [("quyet_dinh", "select", ["chua_chon", "Good", "Anomaly", "Uncertain"]),
+           ("ma_uncertain", "select", ["-", "U1_mo", "U2_chua_ro_tieu_chuan", "U3_qua_nho", "U5_khac"]),   # U4 do he thong ghi
+           ("the_loai_vet", "select", ["-", "scratch-light", "dirt-light", "discolor", "partial", "khac"]),
+           ("the_ca_bien", "select", ["-", "visually-hard", "label-ambiguous"]),
+           ("ly_do", "text", [""]),
+           ("rubric", "text", [RUBRIC_VERSION])]
+    labels = [{"name": "quyet_dinh_anh", "type": "tag", "attributes": dec},
+              {"name": "vet", "type": "polygon", "attributes": []}]
+    if show:
+        labels.append({"name": "nhan_goc_khach", "type": "tag", "attributes": [("nhan_goc", "select", ["anomaly", "good"])]})
+    return labels
+
+
+def dot0_plan(arm):
+    """Khung theo `thu_tu` (da xao, seed): anh goc roi dai cap phong to. Tra [(path, ma, la_cap, nhan_goc)]."""
+    rows = [r for r in csv.DictReader(DOT0_MAP.open(encoding="utf-8")) if r["nhanh"] == arm]
+    rows.sort(key=lambda r: int(r["thu_tu"]))
+    out = []
+    for r in rows:
+        d = DOT0_DIR / arm
+        out.append((d / f"{r['ma']}.jpg", r["ma"], False, r["nhan_goc"]))
+        cap = d / f"{r['ma']}_cap.jpg"
+        if cap.exists():
+            out.append((cap, r["ma"], True, r["nhan_goc"]))
+    return out
+
+
+def dot0_leak_check(plan):
+    """C0 README §2.9: ten tep chi ma trung tinh; anh khong con EXIF; moi tep ton tai. Tra danh sach loi."""
+    from PIL import Image
+    errs = []
+    for p, _, _, _ in plan:
+        if not p.exists():
+            errs.append(f"thieu {p}")
+            continue
+        if not FRAME_NAME_RE.match(p.name):
+            errs.append(f"ten lo / sai mau: {p.name}")
+        with Image.open(p) as im:
+            if len(im.getexif()):
+                errs.append(f"con EXIF: {p.name}")
+    return errs
+
+
+def _cvat_task(client, name, plan, show):
+    from cvat_sdk.api_client import models
+    from cvat_sdk.core.proxies.tasks import ResourceType
+    labs = [models.PatchedLabelRequest(name=l["name"], type=l["type"], attributes=[
+        models.AttributeRequest(name=n, mutable=True, input_type=t, default_value=v[0], values=v) for n, t, v in l["attributes"]])
+        for l in dot0_labels(show)]
+    task = client.tasks.create_from_data(spec=models.TaskWriteRequest(name=name, labels=labs), resource_type=ResourceType.LOCAL,
+                                         resources=[str(p) for p, _, _, _ in plan],
+                                         data_params={"image_quality": 100, "sorting_method": "predefined"})
+    names = [f.name for f in task.get_frames_info()]
+    want = [p.name for p, _, _, _ in plan]
+    bad = [n for n in names if not FRAME_NAME_RE.match(Path(n).name)]
+    if [Path(n).name for n in names] != want or bad:
+        raise la.AuditError(f"task {task.id}: khung server lech ke hoach / lo ten ({bad[:3]})")
+    if show:                                                       # nhan goc khach chi o task 'hien', tren anh goc (khong o dai cap)
+        lab = {l.name: l for l in task.get_labels()}["nhan_goc_khach"]
+        aid = {a.name: a.id for a in lab.attributes}["nhan_goc"]
+        tags = [models.LabeledImageRequest(frame=i, label_id=lab.id, attributes=[models.AttributeValRequest(spec_id=aid, value=g)])
+                for i, (_, _, is_cap, g) in enumerate(plan) if not is_cap]
+        task.set_annotations(models.LabeledDataRequest(tags=tags))
+    return task, names
+
+
+def upload0(mode):
+    """README §2.7: dry = dung + kiem lo nhan (khong mang) · trial = 1 task 3 anh an nhan, doc lai ten khung tu server ·
+    full = 2 task (hien / an) sau khi trial dat; ghi runs/LVL-EXP-033/cvat_dot0_{trial,tasks}.json. Khong xoa task nao."""
+    plans = {arm: dot0_plan(arm) for arm in ("show", "hide")}
+    errs = [e for p in plans.values() for e in dot0_leak_check(p)]
+    n_img = {arm: sum(not c for _, _, c, _ in p) for arm, p in plans.items()}
+    print(f"dot 0: anh hien {n_img['show']} / an {n_img['hide']} · khung {sum(len(p) for p in plans.values())} · "
+          f"loi kiem lo nhan {len(errs)} · map sha256 {_map_sha()[:12]}")
+    if errs:
+        raise la.AuditError(f"DUNG — {errs[:5]}")
+    if mode == "dry":
+        return
+    sys.path.insert(0, str(ROOT / "src"))
+    from lvl.cvat_client import connect
+    client, org, ver = connect()
+    DOT0_REC.mkdir(parents=True, exist_ok=True)
+    stamp = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    if mode == "trial":
+        first3 = [x for x in plans["hide"] if not x[2]][:3]
+        codes = {x[1] for x in first3}
+        plan = [x for x in plans["hide"] if x[1] in codes]
+        task, names = _cvat_task(client, TASK_NAMES["trial"], plan, show=False)
+        rec = {"utc": stamp, "org": org, "server_version": ver, "task_id": task.id, "task_name": task.name, "frames": names, "ok": True,
+               "kiem": "ten khung server = ma trung tinh; khong tag nhan goc; khong EXIF"}
+        (DOT0_REC / "cvat_dot0_trial.json").write_text(json.dumps(rec, ensure_ascii=False, indent=1), encoding="utf-8")
+        print(f"thu: task {task.id} '{task.name}' {len(names)} khung — Andy mo kiem truoc khi chay --mode full")
+        return
+    trial = DOT0_REC / "cvat_dot0_trial.json"
+    if not trial.exists() or not json.loads(trial.read_text(encoding="utf-8")).get("ok"):
+        raise la.AuditError("chua co task thu dat (--mode trial truoc)")
+    out = DOT0_REC / "cvat_dot0_tasks.json"
+    if out.exists():
+        raise la.AuditError(f"{out} da co — 2 task da tao, khong tao lai")
+    rec = {"utc": stamp, "org": org, "server_version": ver, "rubric": RUBRIC_VERSION,
+           "map_sha256": _map_sha(), "tasks": {}}
+    for arm in ("show", "hide"):
+        task, names = _cvat_task(client, TASK_NAMES[arm], plans[arm], show=arm == "show")
+        rec["tasks"][arm] = {"task_id": task.id, "task_name": task.name, "n_frames": len(names), "n_images": n_img[arm], "frames": names}
+        print(f"{arm}: task {task.id} '{task.name}' {len(names)} khung")
+    out.write_text(json.dumps(rec, ensure_ascii=False, indent=1), encoding="utf-8")
+
+
 def main():
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
+    u = sub.add_parser("upload0", help="dot 0 -> CVAT: --mode dry (khong mang) | trial (1 task 3 anh) | full (2 task)")
+    u.add_argument("--mode", choices=("dry", "trial", "full"), required=True)
     p = sub.add_parser("roles")
     g = p.add_mutually_exclusive_group(required=True)
     g.add_argument("--dry", action="store_true", help="chi in so, khong ghi")
@@ -287,6 +413,8 @@ def main():
         roles_lock() if a.lock else roles_dry()
     elif a.cmd == "batch0":
         batch0()
+    elif a.cmd == "upload0":
+        upload0(a.mode)
 
 
 if __name__ == "__main__":

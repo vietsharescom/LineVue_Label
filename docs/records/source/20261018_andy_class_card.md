@@ -14,5 +14,17 @@
 ## 4. Bối cảnh (Claude ghi, không phải lời Andy)
 `Andy_Note/Pilot.md` (sha256 96e168542efc, 753 dòng) = trả lời của AI Pilot (Copilot) — Class Card, GPT vs LineVue, Hydro làm từ điển; là **tham khảo**, không phải yêu cầu. → LVL-CONS-034 request.
 
+## 6. Dùng nhiều LLM làm "chuyên gia giả định" (#933, SES-20261018-03 — trao đổi, chưa phải quyết định)
+- "chuyên gia định nghĩa rất dễ dùng llm đinh nghĩ promt hàng loạt khác nhau. ví dụ lỗi defect lon scratch nhiều model llm khác nhau ra hàng loạt cho vào thay giả địnhg chuện gia. và thực tế sau này cho chuyên gia làm"
+
+## 7. Duyệt nguyên tắc → viết FID-016 (#935, SES-20261018-03)
+- Claude hỏi: "Andy có thể trả lời 'ok 13 + D1–D10' (sửa điểm nào thì nói), kèm 'chốt #933' nếu muốn. Tôi sẽ viết FID-016 v0.1 DRAFT ngay." → Andy: "ok" (không kèm "chốt #933").
+
+## 8. Duyệt §2i.9 + chạy (#937, SES-20261018-03)
+- Andy chọn dòng CONS-034 §2i.9 câu 6 ("Thứ tự W3–W6: Claude đề xuất W3 → W4 → W5 (CPU, có sẵn dữ liệu) trong lúc chờ James (W2) và đợt 0 (W6)") và gõ: "duyệt hết chạy đi"
+
+## 9. Duyệt 4 việc chờ (#938, SES-20261018-03)
+- Claude liệt kê "Chờ Andy: 1. Đọc và duyệt FID-016: 7 câu ở §13, trong đó có câu chốt #933. 2. Ngưỡng bỏ phiếu (đề xuất 0,6). 3. Rubric r2 → upload đợt 0. 4. Commit" → Andy: "andy ok 1,2,3,4 code đi nhanh"
+
 ## 5. Request bổ sung (#922)
 - "viết thêm requset bổ sung. tôi remind lại yêu cầu khi khách mới thì chỉ biết thông tin dataset cơ bản và mô tả bằng promt model là qwen sẽ không được như gpt thì cần giải pháp gì mà vẫn hiểu. hơn nữa, defect công nghiệp mà zeroshot thì cầ hiểu loại defect thống nhất chứ không phải mỗ lúc 1 từ khác nhau.  cvì ít data từ khách thì khả năng học rất kém, hơn nữa model không phải llm nên cần phải tận dụng nguồn data cùng ngành, cần trích xuất metadata thế nào đề nâng copus có giá trị lên để tăng khả năng nhận dạng.."

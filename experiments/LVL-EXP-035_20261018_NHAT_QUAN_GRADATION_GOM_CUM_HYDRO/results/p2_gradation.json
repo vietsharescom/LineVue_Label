@@ -1,0 +1,173 @@
+{
+ "c0_b0_reproduces_exp034_top1": 1.0,
+ "anchors_per_fold_mean": {
+  "G3": 131.2,
+  "G4": 389.6,
+  "all": 1961.6
+ },
+ "configs": {
+  "B0": {
+   "top1_main": 0.7011,
+   "top3_main": 0.8973,
+   "ci95": [
+    0.6421,
+    0.7562
+   ],
+   "recall_frame": {
+    "bent_strand": 0.5093,
+    "broken_strand": 0.7428,
+    "crushed": 0.6113,
+    "deposit": 0.6281,
+    "long_scratch": 0.8082,
+    "spaced_strand": 0.9699,
+    "welded_strand": 0.6742
+   }
+  },
+  "B1": {
+   "top1_main": 0.622,
+   "top3_main": 0.8601,
+   "ci95": [
+    0.5624,
+    0.6778
+   ],
+   "recall_frame": {
+    "bent_strand": 0.4352,
+    "broken_strand": 0.6299,
+    "crushed": 0.7585,
+    "deposit": 0.5829,
+    "long_scratch": 0.6473,
+    "spaced_strand": 0.8494,
+    "welded_strand": 0.6742
+   }
+  },
+  "G1": {
+   "top1_main": 0.6597,
+   "top3_main": 0.8932,
+   "ci95": [
+    0.6035,
+    0.7121
+   ],
+   "recall_frame": {
+    "bent_strand": 0.4537,
+    "broken_strand": 0.7822,
+    "crushed": 0.6943,
+    "deposit": 0.5101,
+    "long_scratch": 0.7021,
+    "spaced_strand": 0.8783,
+    "welded_strand": 0.6629
+   }
+  },
+  "G2": {
+   "top1_main": 0.6412,
+   "top3_main": 0.888,
+   "ci95": [
+    0.584,
+    0.6936
+   ],
+   "recall_frame": {
+    "bent_strand": 0.4352,
+    "broken_strand": 0.5223,
+    "crushed": 0.7887,
+    "deposit": 0.5327,
+    "long_scratch": 0.661,
+    "spaced_strand": 0.8639,
+    "welded_strand": 0.6742
+   }
+  },
+  "G3": {
+   "top1_main": {
+    "mean": 0.6039,
+    "std": 0.0136
+   },
+   "top3_main": {
+    "mean": 0.8658
+   },
+   "ci95_mean_draws": [
+    0.5553,
+    0.6468
+   ]
+  },
+  "G4": {
+   "top1_main": {
+    "mean": 0.6471,
+    "std": 0.0153
+   },
+   "top3_main": {
+    "mean": 0.875
+   },
+   "ci95_mean_draws": [
+    0.5911,
+    0.6969
+   ]
+  }
+ },
+ "paired_diffs": {
+  "G1-B1": {
+   "mean": 0.0377,
+   "ci95": [
+    0.0059,
+    0.0689
+   ],
+   "better": true
+  },
+  "G2-B1": {
+   "mean": 0.0189,
+   "ci95": [
+    -0.0096,
+    0.0464
+   ],
+   "better": false
+  },
+  "G1-B0": {
+   "mean": -0.0417,
+   "ci95": [
+    -0.0804,
+    -0.0024
+   ],
+   "better": false
+  },
+  "G3-B0": {
+   "mean": -0.0977,
+   "ci95": [
+    -0.133,
+    -0.064
+   ],
+   "better": false
+  },
+  "G4-B0": {
+   "mean": -0.0543,
+   "ci95": [
+    -0.0759,
+    -0.0316
+   ],
+   "better": false
+  },
+  "B1-B0": {
+   "mean": -0.0794,
+   "ci95": [
+    -0.1226,
+    -0.035
+   ],
+   "better": false
+  }
+ },
+ "exp": "LVL-EXP-035",
+ "classes": [
+  "bent_strand",
+  "broken_strand",
+  "crushed",
+  "deposit",
+  "long_scratch",
+  "spaced_strand",
+  "welded_strand"
+ ],
+ "gradation_counts": {
+  "light": 1308,
+  "important": 585,
+  "partial": 132,
+  "superficial": 58,
+  "extracted": 244,
+  "deep": 77,
+  "complete": 48
+ }
+}

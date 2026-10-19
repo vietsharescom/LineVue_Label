@@ -1,0 +1,26 @@
+# LVL-EXP-035 v1.0 — CONS-034 W3 / W4 / W5 tren du lieu EXP-034 (Hydro TRAIN, noi bo). Tham so CHOT TRUOC khi chay (README §2).
+exp: LVL-EXP-035
+seed: 20261018
+src_exp: LVL-EXP-034                       # dung lai: runs/LVL-EXP-034/{regions.json, embeddings.npy, oof_predictions.npz}, results/folds.json
+data:
+  hydro_root: data/raw/cableinspect_ad     # chi doc attributes.gradation (cable_{1,2,3}.json) — noi theo (frame, k) nhu hydro_gold._labels
+  hydro_project: configs/projects/hydro_sim.project.yaml
+embedding: E-crop0                         # cau hinh EXP-034 da chon (E-crop0 | S-knn, diem 0,567)
+method: S-knn
+p1:
+  k_settings: [[5, [0, 1, 2, 3, 4]], [all, [0]]]   # K = 5 (5 lan rut) va K = tat ca
+  cross_draw_k: [1, 3, 5]                  # on dinh qua lan rut anchors (cung vung, 5 lan rut)
+  vote_threshold_main: 0.6                 # GPT U12: ti le phieu lop dau >= 0.6 -> gan, nguoc lai `uncertain`
+  vote_thresholds_sens: [0.5, 0.75, 1.0]   # do nhay (1.0 = moi khung phai dong y)
+p2:
+  k: all
+  cap_per_defect: [1, 3]                   # S-knn gioi han khung / loi vat ly trong bo anchors (5 lan rut)
+  n_draws: 5
+p3:
+  hdbscan_min_cluster_size: [3, 5, 8]
+  agglo_n_clusters: [7, 10, 14]
+  frames_cap: 3                            # bien the diem = khung (toi da 3 / loi vat ly)
+  mixed_majority: 0.7                      # cum co lop chiem da so < 0.7 -> mixed_cluster
+  stability_subsamples: 10
+  stability_frac: 0.8
+bootstrap: {n: 2000, seed: 20261018}       # cum phan tang theo loi vat ly (exp034.boot_weights)
