@@ -116,7 +116,7 @@ Mỗi dòng truy về **một ô slide** (§0). Khi một FID làm xong yêu c�
 ### P1 — Việc Phase 1 (SL3)
 | ID | Yêu cầu | Ô slide | BO | Ưu tiên | FID | Trạng thái |
 |---|---|---|---|---|---|---|
-| SRS-P1-001 | SHALL thử **GPT** trên **dữ liệu LineVue**, mẫu nhỏ **~50 ảnh**, **kiểm bằng mắt** chất lượng kết quả | SL3-1 | BO-01 | Must | — | chưa làm |
+| SRS-P1-001 | SHALL thử **GPT** trên **dữ liệu LineVue**, mẫu nhỏ **~50 ảnh**, **kiểm bằng mắt** chất lượng kết quả | SL3-1 | BO-01 | Must | — | **BỎ — QĐ 59** (Andy #967, 2026-10-18; báo James) |
 | SRS-P1-002 | SHALL đánh giá **VLM mở họ Qwen** chạy **tại chỗ** | SL3-2 | BO-06 | Must | — | chưa làm |
 | SRS-P1-003 | SHALL **đo hiệu năng thực thi tại chỗ** (*benchmark local execution performance*) | SL3-2 | BO-06 | Must | — | chưa làm |
 | SRS-P1-004 | SHALL **so độ chính xác bounding box** của Qwen với **model độc quyền** | SL3-2 | BO-06 | Must | — | chưa làm |

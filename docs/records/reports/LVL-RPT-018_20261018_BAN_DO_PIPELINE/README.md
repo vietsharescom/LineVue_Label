@@ -55,6 +55,20 @@ FID: **14 / 14 APPROVED** · EXP: **27 DONE** · 1 APPROVED (đang chạy) · 2 
 2. **LineVue chưa có lớp và ảnh mẫu**: tên lỗi chưa đề xuất được; Qwen gọi "normal"; anchors cần Class Card `candidate` + polygon có `loai_vet`.
 3. **Nháp Stage 1 (Hydro) chưa giúp người sửa nhanh hơn**: ACCEPT 0, chủ yếu xoá nháp thừa (EXP-005 / 008); bước 2b pilot CVAT chưa làm.
 
+## 2b. Kiểm deploy theo SRS Phase 1 (Andy #965, 2026-10-18 23:xx — V0 từ SRS, FID, `src/lvl/`, README EXP, PROJECT_STATUS)
+**"Deploy" theo đề bài = Phase 1 (slide 3):** SRS-P1-001…007; nghiệm thu đề xuất ADD-09 / 10 / 11 — ADD-11: *pipeline một người dùng chạy trọn cold start → Stage 1 → Stage 2 cho ≥ 1 lớp* (**không** ghi phải là LineVue).
+| Yêu cầu | Đã có (V0) | Còn thiếu |
+|---|---|---|
+| P1-001 GPT trên LineVue ~50 ảnh, xem bằng mắt | **BỎ — QĐ 59** (Andy #967; ~50 là "small initial sample" trên slide SL3-1) | không làm; báo James trong báo cáo Phase 1 |
+| P1-002 đánh giá Qwen tại chỗ | ✅ EXP-001 / 002 / 004 / 014 (Hydro) · 017 / 018 (LineVue) | — |
+| P1-003 đo hiệu năng tại chỗ | ⚠️ VRAM / thời gian rải trong từng README (vd EXP-017 VRAM ≤ 4,4 GB; EXP-007 15,7 s / epoch; EXP-031 PatchCore 8 GB) | **bảng tổng hợp một chỗ** (s / ảnh, VRAM đỉnh từng model) |
+| P1-004 box Qwen vs model độc quyền cùng ảnh | ✅ EXP-001 (Hydro G-579: Qwen 2B 30,6 vs GPT-6 Astra 72,1, dự đoán GPT lưu sẵn) | trên LineVue chưa (gắn với P1-001) |
+| P1-005 pipeline một người dùng | ⚠️ có **module rời** đã test: `project` · `store` · `gold` · `vlm_run` · `sam3_run` · `score` / `score_mask` · `decide` · `stage2` · `cvat_client` · `class_card` | **FID-008 chưa viết** (mục C8 QĐ 12) · **không có lệnh / script nối các bước** · `src/lvl/stage1.py` (FID-006 "dự kiến") **chưa có** |
+| P1-006 tích hợp vòng gán nhãn lõi | ⚠️ Hydro: cold start chạy (gold v1, VLM + SAM 3, chấm, **E6 YES ghi sổ** #336) · Stage 1 nháp đo thao tác (EXP-005 / 008 / 011) · Stage 2 train + luật giữ (EXP-010 **KEPT 3 seed**) | **FID-006 bước 2b–5**: nhập nháp vào CVAT → người sửa → lưu kho nhãn → "đủ nhãn?" · **`record_keep` ô 16 chưa ghi sổ** (chờ Andy từ 14/10) · **FID-007 bước 5** mô phỏng vòng Stage 2 chưa chạy |
+| P1-007 hạ tầng thử nghiệm | ✅ máy RTX 2060 + CVAT (Docker) + `run_exp.py` (RUN_INFO) + `check_docs` / `progress.py` + 312 test | — |
+| LineVue (khách thật) | Stage 0: S0 tách cáp · DINOv2 0,845 · đợt 0 sẵn (task thử 26 / 27) | **0 lớp, 0 Gold, vị trí chưa đo** → ADD-11 trên LineVue **không kịp** |
+**Phụ:** cột "Trạng thái" + "FID" của 32 yêu cầu SRS §3 vẫn ghi "chưa làm" / "—" (không cập nhật từ 11/10) · EXP-015 (pipeline không người sửa) DRAFT · `RPT-015 …_v0.9.docx` sửa ngoài Claude chưa quyết.
+
 ## 3. Đường đi tới "khách đưa ảnh + prompt → máy đề xuất box / mask / tên → người chỉ sửa" (Andy #947)
 | # | Việc | Dựa trên | Cần trước |
 |---|---|---|---|

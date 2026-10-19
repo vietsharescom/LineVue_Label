@@ -32,6 +32,7 @@ Sinh bằng `python scripts/check_docs.py --index` (docs/iso/AIMS_MANUAL.md §4,
 | SES | LVL-SES-20261017-05 — Phiên LVL 2026-10-17 → 18 (05) |  |  |  | 2026-10-18 | [LVL-SES-20261017-05.md](sessions/2026-10/LVL-SES-20261017-05.md) |
 | SES | LVL-SES-20261018-01 — Phiên LVL 2026-10-18 (01) |  |  |  | 2026-10-18 | [LVL-SES-20261018-01.md](sessions/2026-10/LVL-SES-20261018-01.md) |
 | SES | LVL-SES-20261018-02 — Phiên LVL 2026-10-18 (02) |  |  |  | 2026-10-18 | [LVL-SES-20261018-02.md](sessions/2026-10/LVL-SES-20261018-02.md) |
+| SES | LVL-SES-20261018-03 — Phiên LVL 2026-10-18 (03) |  |  |  | 2026-10-18 | [LVL-SES-20261018-03.md](sessions/2026-10/LVL-SES-20261018-03.md) |
 | DAY | LVL-DAY-20261010 — Báo cáo ngày |  |  |  | 2026-10-10 | [LVL-DAY-20261010.md](daily/2026-10/LVL-DAY-20261010.md) |
 | DAY | LVL-DAY-20261011 — Báo cáo ngày |  |  |  | 2026-10-11 | [LVL-DAY-20261011.md](daily/2026-10/LVL-DAY-20261011.md) |
 | DAY | LVL-DAY-20261017 — Báo cáo ngày 16 – 17/10/2026 |  |  |  | 2026-10-17 | [LVL-DAY-20261017.md](daily/2026-10/LVL-DAY-20261017.md) |
