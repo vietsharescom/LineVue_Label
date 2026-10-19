@@ -1,0 +1,24 @@
+# LVL-EXP-025 — FID-012 v1.3 P2a (README v1.2 APPROVED, QD 47). Ghi lai tham so DA CHAY (dev + gold) — exp025.py giu
+# tham so trong code (hang so dau tep); tep nay de truy vet theo AIMS §13.1 E7, gia tri chep tu results/dev.json + gold.json.
+exp: LVL-EXP-025
+seed: 20261018
+data:
+  dataset_card: LVL-DS-001                # Hydro CableInspect-AD, CC BY-NC-SA 4.0 — chi do noi bo
+  exp003_config: experiments/LVL-EXP-003_20261012_SAM3_MASK_OBB_HYDRO/config.yaml   # Ctx hydro_sim, TRAIN v3
+  dev: TRAIN v3 — 454 khung / 644 loi co mask / 105 unit
+  gold: 58 khung / 105 loi co mask / 9 unit (389 loi chi co box bo qua)
+hints:                                    # runs/LVL-EXP-025/hints_dev.jsonl sha256 85e661d4cff0…
+  Pb_sigma_x_short_box_side: 0.25
+  Pt_sigma_x_mask_thickness: 0.5
+  repeats: 3
+  box_jitter: 0.1
+point_to_prompt:
+  configs: [G0, G1_5, G1_10, G1_20, G2_5, G2_10, G2_20]
+  g_sizes_x_short_image_side: [0.05, 0.1, 0.2]
+  G3: khong chay o P2a (README v1.0 §8 cau 1)
+selection_C1: "G1 / G2 phai co KTC chenh so G0 > 0 o CA HAI nhanh Pb va Pt; khong -> giu G0"   # ket qua: G0
+q_hit:                                    # diem Qwen tu EXP-014 (chi phan gold)
+  qwen3vl_2b: runs/LVL-EXP-014/point/pred_qwen3vl_2b.jsonl   # sha256 d9f769bb52e7…
+  qwen3vl_4b: runs/LVL-EXP-014/point/pred_qwen3vl_4b.jsonl   # sha256 1f327e125a15…
+segmenter: SAM 3 (exp003._seg, model_licences.sam3)
+metrics: [miou, mdice, mcldice, mbox_iou, mobb_iou]      # bootstrap KTC 95 % theo loi vat ly

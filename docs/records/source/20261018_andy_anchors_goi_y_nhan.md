@@ -25,3 +25,6 @@
 
 ## 4. OPN-09 + cho viết (#849)
 - "SRS OPN-09 ảnh mẫu đã có rồi . viết ngay"
+
+## (#908) Quy tắc gần trùng EXP-034 — sau khi `split` theo dHash ≤ 2 bit cả khung hỏng (11 / 137 unit có OOF)
+- "EXP-034. Tôi đề xuất 0 bi ok" → **QĐ 53**: dHash 0 bit (trùng tuyệt đối), chỉ cặp cùng lớp.

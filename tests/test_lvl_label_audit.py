@@ -147,3 +147,27 @@ def test_guard_denies_locked_and_gold_review_and_logs(tmp_path):
             guard.check(img, op)
     recs = [json.loads(line) for line in log.read_text(encoding="utf-8").splitlines()]
     assert len(recs) == 9 and sum(x["allowed"] for x in recs) == 2
+
+
+def test_systematic_no_eligible_group_has_zero_probability():
+    """v1.1 R8 / phan bien #896 C3: rut he thong — moi nhom du dieu kien cung pi = k / n > 0."""
+    r = _roles()
+    elig = [g for g, x in r.items() if x["role"] == "gold" or x["reason"] == "quan the Gold, khong duoc rut"]
+    by_side = {s: [r[g]["p_select"] for g in elig if r[g]["side"] == s] for s in ("anomaly", "good")}
+    assert all(p > 0 for ps in by_side.values() for p in ps)
+    assert all(len(set(ps)) == 1 for ps in by_side.values())
+
+
+def test_gold_images_carry_two_stage_probabilities():
+    m = _manifest()
+    r = _roles(m)
+    out = la.gold_images(m, r, max_per_group=2, seed=1)
+    for x in out:
+        assert x["m_g"] == min(2, x["N_g"]) and abs(x["p_image"] - x["pi_g"] * x["m_g"] / x["N_g"]) < 1e-12
+
+
+def test_exposed_flag_set_for_any_split_role():
+    m = _manifest()
+    r = _roles(m, exposed=["pu:r4:d0_anomaly_0", "pu:r1:a0_anomaly_0"])
+    assert r["pu:r4:d0"]["exposed"] and r["pu:r1:a0"]["exposed"] and not r["pu:r2:a0"]["exposed"]
+    assert la.roles_csv(r).splitlines()[0].endswith(",exposed")

@@ -1,0 +1,41 @@
+# LVL-EXP-034 v0.2 — FID-015 dot A1 (README v0.2 APPROVED, QD 52; §8 = khuyen nghi in dam). Tham so CHOT TRUOC khi chay.
+exp: LVL-EXP-034
+seed: 20261018                      # README §2.1 — xao loi vat ly moi lop
+data:
+  exp003_config: experiments/LVL-EXP-003_20261012_SAM3_MASK_OBB_HYDRO/config.yaml   # Ctx hydro_sim, TRAIN v3 (exp003.Ctx)
+  gold_frames: experiments/LVL-EXP-002_20261011_QWEN_ZEROSHOT_HYDRO_VAL_V03/frames_gold_v1.txt   # CHI danh sach id -> rao chan, khong doc nhan / anh gold
+split:
+  n_folds: 5
+  dhash_bits: 0                     # QD 53 (Andy #908): chi trung tuyet doi — dHash ca khung Hydro ≤ 2 bit cho 3.024 cap (khung gan giong nhau ca video) → hong phep chia
+  group_same_class: true            # gom loi CUNG LOP co cap trung tuyet doi vao cung fold
+  fix_scope: same_class             # QD 53: chi xet cap cung lop (tach theo loi vat ly da chan ro ri); cap khac lop khong chuyen
+patches:
+  input: 448
+  grid: 32                          # 448 / 14 (DINOv2 patch 14 px)
+  margin: 0.25                      # E-mask / E-early
+  min_patches: 3                    # = anchors.MIN_PATCHES
+  stop_frac: 0.40                   # §8 cau 1: o lop x che do co ti le fallback >= 40 % -> DUNG truoc GPU
+  bins: [[0, 0], [1, 1], [2, 2], [3, 3], [4, 9], [10, 49], [50, 100000]]
+encoder:
+  model: facebook/dinov2-small      # Apache-2.0, noi bo (QD 40); tai san o models/hf (EXP-031), HF offline
+  input: 448
+  interp: bicubic
+  norm: imagenet
+  precision: fp16                   # embedding fp16; cosine tinh fp32 (README §2.3)
+  batch: 32
+  flush_regions: 64                 # ghi dan moi ~64 vung (CA-027)
+  dry_repeat: 3                     # thu kho: so vung chay lai (tai lap) + so vung so fp32
+score:
+  k_values: [1, 3, 5, all]
+  n_draws: 5
+  select_k: [3, 5, all]             # §8 cau 2: K = 1 chi bao
+  modes: [mask, box]                # §8 cau 4: diem chon = trung binh hai che do
+  macro5_exclude: [bent_strand, welded_strand]
+  bootstrap: {n: 2000, seed: 20261018}
+  coverage:
+    tau_percentiles: [0, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50]
+    deltas: [0.0, 0.01, 0.02, 0.05, 0.1]
+    k: all                          # duong cong tren bo anchors day du (bo se dung that)
+    target_coverage: [0.5, 0.7, 0.9]   # diem lam viec: coverage thap / vua / cao
+    target_accuracy: [0.8, 0.9]        # "accuracy >= muc" voi coverage lon nhat — Andy dat muc khi xem ket qua (§8 cau 6)
+  shuffle_seed: 7

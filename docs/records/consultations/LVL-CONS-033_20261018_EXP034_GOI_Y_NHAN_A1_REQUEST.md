@@ -1,5 +1,5 @@
 # LVL-CONS-033 — Kế hoạch thí nghiệm A1: gợi ý nhãn lớp bằng ảnh mẫu trên vùng lỗi oracle (DINOv2-small, lưới 15 cấu hình × K, coverage–accuracy) — xin phản biện kế hoạch
-ID: LVL-CONS-033 | Version: v0.1 | Status: DRAFT | Date: 2026-10-18
+ID: LVL-CONS-033 | Version: v0.4 | Status: DRAFT | Date: 2026-10-18
 Liên quan: [LVL-EXP-034](../../../experiments/LVL-EXP-034_20261018_GOI_Y_NHAN_ANCHORS_A1/README.md) v0.1 DRAFT (kế hoạch được hỏi) · [LVL-FID-015](../../features/LVL-FID-015_20261018_GOI_Y_NHAN_ANCHORS.md) v1.0 APPROVED (thiết kế — không hỏi lại) · [LVL-CONS-031](LVL-CONS-031_20261018_GOI_Y_NHAN_ANCHORS_REQUEST.md) v0.7 (2 vòng tư vấn thiết kế FID-015) · `src/lvl/anchors.py` (hàm đã code)
 Nguồn được hỏi: (Andy gửi) Pilot · Grok · GPT — nguyên văn lưu ở `LVL-CONS-033/` (không sửa)
 
@@ -94,6 +94,78 @@ Vòng này thử trên **dataset công khai về cáp, 7 lớp lỗi** (giấy p
 ## 2. Bảng đối chiếu
 (điền sau khi có trả lời Pilot · Grok · GPT — nguyên văn lưu `LVL-CONS-033/`)
 
+### 2a. Pilot (Andy #898 — nguyên văn [pilot.md](LVL-CONS-033/pilot.md), sha256 `c295b0a22eae`)
+**Nhận định chung (Claude): Pilot trả lời SAI CÂU HỎI.** Bài mở đầu bằng *"Nếu câu hỏi là: Phản biện của AI trước đó mạnh đến đâu?"* — tức là **chấm điểm các phản biện CONS-032 (EXP-033 kiểm nhãn)** rồi nhận xét chúng "chưa đụng tới A1". **Không** có bảng phản biện §1.4 / §1.5, **không** trả lời từng câu Q1–Q10 §1.6, **không** có nguồn, **không** có khuyến nghị cuối theo §1.0 mục 3. Có lẽ Pilot nhận cả trả lời CONS-032 lẫn câu hỏi CONS-033 trong cùng cuộc chat (V3 — đoán, Andy xác nhận).
+**4 "rủi ro A1 chưa ai nói" của Pilot = 4 lo ngại chính chúng ta đã viết trong §1.5** (chọn 1 / 15 cấu hình trên A-dev nhỏ · K = tất cả vs K thực tế · box làm mask làm E-mask ≈ E-crop · patch thưa / fallback < 3 patch) → **không có thông tin mới**, chỉ xác nhận mức ưu tiên.
+
+| # | Ý Pilot | Đối chiếu V0 | Claude đề xuất |
+|---|---|---|---|
+| P1 | Rủi ro số 1: chọn best trong 15 cấu hình trên A-dev nhỏ (bent / welded ~2 lỗi vật lý) → thắng do nhiễu | = §1.5 lo ngại 1 + 6, Q4 / Q6 / Q7 — Pilot **không** trả lời cách sửa (chia lặp, one-SE, bootstrap ghép cặp, macro 5 lớp) | xác nhận ưu tiên; chờ Grok / GPT trả lời Q4 / Q6 / Q7 |
+| P2 | K = tất cả ≠ khách 5–10 anchors → lựa chọn không phản ánh triển khai | = §1.5 lo ngại 2, Q5 — không đề xuất cách chọn | xác nhận; chờ Q5 |
+| P3 | 1.808 / 2.452 = 74 % là box → E-mask gần thành crop, "E-mask tốt hơn E-crop" bị loãng | số đúng (V0 §1.2: 2.452 lỗi, 644 mask → 1.808 box = 73,7 %); = §1.5 lo ngại 8, Q9; README đã báo **tách** Q-oracle-mask / Q-oracle-box | xác nhận; chờ Q9 (chọn trên mask hay cả hai) |
+| P4 | 448 / 14 = 32 → 1.024 patch; vết mảnh chỉ phủ 1–2 patch → fallback nhiều → E-mask / E-early mất ý nghĩa | số đúng; = §1.5 lo ngại 4–5, Q1 / Q3 | xác nhận |
+| P5 | **Trước GPU: báo tỉ lệ fallback < 3 patch theo lớp × mask / box × embedding; ≥ 40–50 % → dừng** | README §2.2 chỉ có cờ `low_patch_count`, **chưa có ngưỡng dừng** | **nhận (ý mới duy nhất có số)** — tính được **trên CPU** từ mask + lưới 32 × 32 trước khi chạy encoder; ngưỡng dừng do Andy chốt (40–50 % là ý kiến Pilot, không nguồn) |
+| P6 | Histogram số patch phủ (1, 2, 3, …) | gắn với P5 | nhận — cùng bước CPU với P5 |
+| P7 | Xáo nhãn anchors → top-1 ≈ 1 / 7 ≈ 14 %; cao hơn → nghi rò | **đã có trong Q10 của chính request** | nhận (đưa vào thử khô) |
+| P8 | So fp16 / fp32 cosine vài vùng | **đã có trong Q10** | nhận |
+| P9 | Kiểm dHash ≤ 2 không vắt A-anchor / A-dev | **đã là tiêu chí C0** (§1.4 mục 10) | đã có |
+| P10 | (về CONS-032) ảnh lặp quan trọng nhưng không phải ưu tiên hàng đầu; κ nhạy với tỉ lệ → báo thêm agreement % + ma trận nhầm | FID-014 v1.1 SC-3 đã ghi "κ phụ thuộc tỉ lệ — không dùng một mình"; tự mâu thuẫn với chính mục 1A của Pilot ("ưu tiên cao") | thuộc CONS-032, không đổi FID-014; ghi chú cho báo cáo SC-3: kèm agreement % + ma trận nhầm |
+
+**Kết luận §2a (giữ nguyên):** dùng được **P5 + P6** (kiểm fallback / số patch trên CPU trước GPU, có ngưỡng dừng) và xác nhận P7 / P8 vào thử khô. Q1–Q10 **chưa được Pilot trả lời** → đề xuất Andy **gửi lại nguyên §1 cho Pilot trong một cuộc chat mới** (không kèm trả lời CONS-032), hoặc bỏ Pilot vòng này và dựa vào Grok / GPT.
+
+### 2b. Grok (Andy #899 — nguyên văn [grok.md](LVL-CONS-033/grok.md), sha256 `f40188e183ef`)
+**Nhận định chung (Claude):** đúng câu hỏi, đủ bảng phản biện + 10 câu + khuyến nghị cuối; ngắn, thực dụng. **Nguồn:** chỉ có tên chung (DINOv2 — Oquab et al. 2023, "nested CV / repeated grouped split", "selective classification / risk-coverage"), **không link**, không bài cụ thể cho số nào → V3. Ý "DINOv2 native 518" khớp hiểu biết của Claude về bài DINOv2 (pha cuối huấn luyện độ phân giải cao 518) — chưa tra lại. Câu Q10 phần lớn **lặp lại danh sách kiểm có sẵn trong câu hỏi**.
+
+| # | Ý Grok | Đối chiếu V0 / V2 | Claude đề xuất |
+|---|---|---|---|
+| G1 | Q7: chọn theo **macro 5 lớp** (loại bent + welded), vẫn báo 7 lớp | **V2 (20 % × số lỗi vật lý §1.2):** A-dev ≈ bent 2 · broken 4 · crushed 4 · deposit 5 · long scratch 3 · spaced 11 · welded 2 → chỉ **2 / 7 lớp** đạt ngưỡng "≥ 5 lỗi vật lý" của chính thiết kế (§1.3); chuyển lỗi do dHash còn đẩy thêm về A-anchor → **5 lớp còn lại vẫn 3–4 lỗi** | nhận hướng nhưng **chưa đủ**: một lần chia quá mỏng cho mọi lớp → xem G3 |
+| G2 | Q5: không chọn chỉ ở K = tất cả; chọn theo **trung bình top-1 macro trên K ∈ {3, 5, tất cả}** hoặc ưu tiên K nhỏ | = lo ngại §1.5 mục 2; khách thật 5–10 anchors / lớp | **nhận** — trung bình K ∈ {3, 5, tất cả} (K = 3 / 5 lấy trung bình 5 lần rút) |
+| G3 | Q4: một lần chia 80 / 20 chấp nhận được; nếu lặp → 3–5 lần chia, anchors đổi theo lần chia, báo phân bố thứ hạng | với A-dev 2–5 lỗi / lớp (G1), một lần chia = thứ hạng cấu hình gần như ngẫu nhiên; chi phí lặp **thấp** vì embedding tính một lần, mọi cấu hình so lớp chạy lại trên CPU (§1.4 mục 4) | **Claude đề xuất mạnh hơn Grok:** **5 lần chia lặp theo lỗi vật lý** (seed khoá), anchors đổi theo lần chia, chọn theo trung bình + báo phân bố thứ hạng — gần như không tốn thêm GPU |
+| G4 | Q6: cluster bootstrap theo lỗi vật lý + **bootstrap ghép cặp** + quy tắc one-SE ("trong KTC cái tốt nhất → chọn cái đơn giản hơn"); độ đúng theo khung, KTC theo lỗi | thiết kế đã có thứ tự "đơn giản hơn" + bootstrap theo lỗi | **nhận** ghép cặp + one-SE |
+| G5 | Q9: chọn trên **cả hai** (mask + box), báo tách; chỉ mask = lạc quan | 1.808 / 2.452 = 74 % là box | **nhận** |
+| G6 | Q8: δ cố định + τ phân vị hợp lý; báo thêm **top-3 đúng trong `uncertain_known`**; trình bày **đường cong** + 2–3 điểm ứng viên (vd "accuracy ≥ 0,6 với coverage lớn nhất") | ngưỡng 0,6 là ví dụ, không nguồn | **nhận** đường cong + điểm ứng viên + top-3 trong `uncertain_known`; Andy đặt mức accuracy mục tiêu |
+| G7 | Q1 / Q3: giữ 448 + quy tắc ≥ 50 % / < 3 patch cho A1; **bắt buộc báo tỉ lệ fallback theo lớp × mask / box** (+ kích thước vết theo lớp); cao → thử 518 ở A2 | = Pilot P5 / P6 (Pilot thêm ngưỡng dừng 40–50 %) | **nhận** — kiểm trên CPU trước GPU; Andy chốt ngưỡng dừng |
+| G8 | Q2: CLS giữ; trung bình patch chỉ **báo phụ**, không vào lưới | FID-015 khoá lưới 15 cấu hình | **không nhận lúc này** — thêm số phụ dễ thành "cấu hình lén" khi đọc kết quả; để A2 nếu E-crop yếu |
+| G9 | Dùng chung lượt encoder E-crop25 / E-mask chấp nhận được; E-early lượt riêng → so sánh công bằng | = §1.4 mục 4 | xác nhận |
+| G10 | Q10: fp16 ≈ fp32, mask khớp lưới sau đệm, tỉ lệ fallback, phân bố s1, xáo nhãn anchors → ngẫu nhiên | **đã liệt kê trong câu hỏi Q10** | nhận (đưa vào thử khô) |
+
+**Kết luận §2b:** Grok cho 4 sửa (macro 5 lớp, chọn trung bình theo K, đường cong coverage–accuracy, báo fallback) — nhận cả 4, riêng mục 1 Claude đề xuất **thêm chia lặp 5 lần** (G3) vì số lỗi vật lý A-dev quá ít cho mọi lớp, không chỉ bent / welded.
+
+### 2c. GPT (Andy #900 — Andy ghi "tư vấn 3 grok", tệp là `GPT.md`; nguyên văn [gpt.md](LVL-CONS-033/gpt.md), sha256 `ebb1d914ddf4`)
+**Nhận định chung (Claude):** **kỹ nhất** trong 3 nguồn — đủ bảng phản biện, 10 câu, 4 điều kiện bổ sung, quyết định cuối có thứ tự P0 / P1; tách rõ "lỗi thiết kế" / "rủi ro" / "lựa chọn kỹ thuật", tự ghi chỗ nào không có nguồn. **Kiểm nguồn (V1, WebSearch 2026-10-18):** Krstajic et al., *Cross-validation pitfalls…*, J Cheminform 6:10 (2014) — có thật, đúng ý (biến thiên theo cách chia phải tính khi chọn / đánh giá model) · Traub et al., arXiv 2407.01032, NeurIPS 2024 (AUGRC, risk–coverage) — có thật, đúng ý · DINOv2 arXiv 2304.07193 + model card (CLS cho k-NN, CLS ‖ trung bình patch cho linear probe) — khớp hiểu biết Claude · **PyTorch issue #69512 — không tìm thấy** đúng số; có commit benchmark PyTorch ghi fp16 vs fp32 lệch khi so `allclose` → ý "tính cosine ở fp32" vẫn hợp lý, số issue chưa xác minh.
+
+| # | Ý GPT | Đối chiếu | Claude đề xuất |
+|---|---|---|---|
+| T1 | **P0: chốt đơn vị chính** — độ đúng theo **khung** hay theo **lỗi vật lý**; không gọi chung "accuracy"; lỗi 50 khung nặng hơn lỗi 2 khung | Pilot / Grok bỏ qua; Grok nói "theo khung" | **nhận** — chỉ số chính = **cấp lỗi vật lý** (điểm lỗi = tỉ lệ khung đúng của lỗi đó → trung bình trong lớp → macro), phụ = cấp khung; không cần luật bỏ phiếu |
+| T2 | **P0: khoá quy tắc chọn trước khi xem kết quả**; tách 3 loại kết quả: khám phá (15 × mọi K) / chọn cấu hình / xác nhận (chỉ Gold, sau khoá) | = FID-015 (Gold một lần) | nhận — ghi quy tắc chọn vào README v0.2 trước khi code chấm |
+| T3 | Q7: **giữ macro 7 lớp** làm chỉ số định trước, **macro 5 lớp chỉ là phân tích phụ**; bent / welded báo từng lỗi; leave-one-defect-out chỉ đo độ nhạy | **ngược Grok** (chọn theo macro 5) | xem §2d — giải bằng chia lặp |
+| T4 | Q4: một lần chia đủ để thử pipeline, **yếu để chọn**; ~5 phép chia nhóm lặp, anchors lấy từ A-anchor của chính lần chia, báo phân bố; chia lặp **không tạo thêm lỗi độc lập** | khớp G3 + đề xuất Claude | **nhận** |
+| T5 | Q5: K = tất cả chỉ tham chiếu; chọn theo K triển khai (vd K = 5) hoặc quy tắc kết hợp các K **định trước** | Grok: trung bình {3, 5, tất cả} | xem §2d |
+| T6 | Q6: bootstrap ghép cặp theo lỗi vật lý; báo KTC chênh so với cấu hình tham chiếu; **"tương đương" phải định nghĩa trước** — KTC chồng nhau không phải bằng chứng tương đương | Grok: one-SE đủ | nhận ghép cặp; định nghĩa "tương đương" = KTC 95 % của chênh (ghép cặp) chứa 0 |
+| T7 | Q9: báo tách mask / box, **định trước nhóm mục tiêu chính**; nếu triển khai chủ yếu có box → box là chính | Grok: chọn trên cả hai | xem §2d — Stage 0 sinh **mask SAM 3** (FID-012), không phải box |
+| T8 | Q8: không bắt người không chuyên chọn trong 55 ô → **3–5 điểm làm việc** (coverage thấp / vừa / cao) kèm số mẫu + số lỗi; top-3 trong `uncertain_known` báo riêng; **s1 là cosine, không phải xác suất** | = G6, rõ hơn | **nhận** |
+| T9 | Q1 / Q3: giữ 448 + quy tắc 50 %; 518 / 672 = thí nghiệm phụ có phiên bản (672 → 2,25 × patch); không diễn giải E-mask / E-early ở mẫu đã fallback | = G7 / Pilot P5 | nhận |
+| T10 | Q2: CLS giữ; trung bình patch chỉ phân tích phụ **công bố trước**, không thay cấu hình thắng | = G8 | không thêm ở A1 (như G8) |
+| T11 | Q10: checklist 12 mục (tái lập, fp16 vs fp32 cả thứ hạng top-k, lưới 32 × 32, mask khớp sau đệm, fallback theo lớp, NaN / chuẩn hoá, hoà điểm, xáo nhãn, VRAM sau warm-up, chạy tiếp, hash, rò rỉ); **tính cosine ở fp32** sau embedding fp16 | rộng hơn Q10 | **nhận** làm checklist thử khô |
+| T12 | §4.2: **K = tất cả** = mọi khung của mọi lỗi A-anchor → lỗi nhiều khung chi phối prototype / kNN; K nhỏ = 1 anchor / lỗi → hai chế độ khác cấu trúc, không so thẳng | **ý mới**, đúng (FID-015 §1.3) | nhận — báo số khung + số lỗi vật lý anchors riêng; ghi chú khi so K |
+| T13 | §4.1: thứ tự chia → tìm gần trùng → chuyển cả nhóm → lặp tới hết; lớp không đạt mà không làm A-dev quá nhỏ → báo rõ | = §1.3 (đã code `anchors`) | xác nhận |
+| T14 | §4.4: hai trục báo cáo — chất lượng phân lớp (top-1 / top-3 / nhầm / recall) và chất lượng chọn lọc (coverage, đúng trong `suggest`, số vùng sang người duyệt, số `possible_new_class`) | bổ sung trình bày | nhận |
+
+### 2d. Tổng hợp 3 nguồn (Claude — chờ Andy duyệt)
+**Thứ tự tin cậy:** GPT > Grok > Pilot (Pilot trả lời sai câu hỏi — §2a).
+**Ba nguồn cùng ý (nhận):** rủi ro số 1 = chọn 1 / 15 cấu hình trên A-dev quá nhỏ · không chỉ chọn ở K = tất cả · báo tách Q-oracle-mask / Q-oracle-box · **báo tỉ lệ fallback < 3 patch theo lớp × mask / box trước khi diễn giải** (Pilot thêm ngưỡng dừng 40–50 %) · giữ 448, quy tắc 50 %, dùng chung lượt encoder · thử khô có xáo nhãn anchors + fp16 / fp32.
+**Phát hiện của Claude (V2):** A-dev một lần chia 80 / 20 ≈ bent 2 · broken 4 · crushed 4 · deposit 5 · long scratch 3 · spaced 11 · welded 2 lỗi vật lý → chỉ 2 / 7 lớp đạt "≥ 5" → vấn đề là **mọi lớp**, không chỉ bent / welded.
+**Đề xuất sửa README EXP-034 v0.1 → v0.2 (Claude):**
+1. **Chia lặp 5 lần theo lỗi vật lý dạng 5-fold nhóm** (mỗi lớp, seed khoá; mỗi lần 80 / 20 như FID-015; chuyển gần trùng theo §1.3): mỗi lỗi vật lý vào A-dev **đúng một lần** → gộp dự đoán out-of-fold, A-dev hiệu dụng = **toàn bộ TRAIN** (bent / welded 11 lỗi thay vì 2). Embedding tính một lần → chi phí thêm chỉ là CPU. Giải bất đồng T3 vs G1: **giữ macro 7 lớp** (GPT) vì mỗi lớp giờ đủ ≥ 11 lỗi; macro 5 lớp báo phụ.
+2. **Chỉ số chính = top-1 macro cấp lỗi vật lý** (T1), phụ = cấp khung.
+3. **Chọn theo K:** trung bình top-1 macro trên K ∈ {3, 5, tất cả} (Grok G2 — đã định trước, có K gần khách 5–10), báo mọi K; ghi chú K = tất cả khác cấu trúc (T12).
+4. **Mask / box:** chỉ số chọn = **trung bình** macro của Q-oracle-mask và Q-oracle-box (Grok G5) — vì Stage 0 thật đưa vào **mask SAM 3** (gần mask) nhưng mask máy có nhiễu (gần box); báo tách cả hai. (GPT T7 muốn chọn một nhóm chính — Andy có thể chọn.)
+5. **So sánh + hoà:** bootstrap ghép cặp theo lỗi vật lý; "tương đương" = KTC 95 % chênh ghép cặp chứa 0 → chọn cấu hình đơn giản hơn theo thứ tự §1.4 mục 7.
+6. **Trước GPU (CPU):** tỉ lệ fallback + histogram số patch theo lớp × mask / box (Pilot P5 / P6, Grok G7); **ngưỡng dừng do Andy chốt** (đề xuất 40 %).
+7. **Thử khô GPU:** checklist T11 (cosine tính fp32).
+8. **Coverage–accuracy:** đường cong + **3–5 điểm làm việc** có số mẫu / số lỗi; s1 không phải xác suất (T8); báo 2 trục (T14).
+**Không nhận:** thêm trung bình patch (G8 / T10) · 518 / 672 trong A1 (để A2) · macro 5 lớp làm tiêu chí chọn (thay bằng chia lặp).
+
 ## 3. Kết luận + việc (chờ Andy)
 - Sau tư vấn: Claude đối chiếu từng ý → đề xuất sửa README EXP-034 v0.2 → Andy duyệt rồi mới viết `exp034.py` + chạy GPU.
 
@@ -103,4 +175,7 @@ Vòng này thử trên **dataset công khai về cáp, 7 lớp lỗi** (giấy p
 ## 5. Lịch sử
 | Version | Date | Thay đổi |
 |---|---|---|
+| v0.4 | 2026-10-18 | §2c GPT (Andy #900): 14 ý, nguồn V1 (Krstajic 2014, Traub 2024 đúng; PyTorch #69512 không tìm thấy); §2d tổng hợp 3 nguồn — 8 sửa đề xuất (chia lặp 5-fold theo lỗi vật lý, chỉ số cấp lỗi vật lý, chọn trung bình K, mask / box trung bình, ghép cặp, fallback CPU, checklist thử khô, 3–5 điểm làm việc) |
+| v0.3 | 2026-10-18 | §2b Grok (Andy #899): đúng câu hỏi, 10 ý; nhận 4 sửa; V2: A-dev chỉ 2 / 7 lớp ≥ 5 lỗi vật lý → đề xuất chia lặp 5 lần |
+| v0.2 | 2026-10-18 | §2a Pilot (Andy #898): trả lời sai câu hỏi (chấm phản biện CONS-032), không trả lời Q1–Q10, không nguồn; 4 rủi ro = lo ngại §1.5 đã có; ý mới: kiểm tỉ lệ fallback + histogram patch trên CPU có ngưỡng dừng |
 | v0.1 | 2026-10-18 | Request — Andy #878; viết bởi agent theo README EXP-034 v0.1 + FID-015 v1.0; số V0 từ các tệp |

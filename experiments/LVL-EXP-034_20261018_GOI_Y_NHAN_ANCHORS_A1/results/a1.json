@@ -1,0 +1,7628 @@
+{
+ "exp": "LVL-EXP-034",
+ "version": "v0.2",
+ "classes": [
+  "bent_strand",
+  "broken_strand",
+  "crushed",
+  "deposit",
+  "long_scratch",
+  "spaced_strand",
+  "welded_strand"
+ ],
+ "modes": [
+  "mask",
+  "box"
+ ],
+ "k_values": [
+  1,
+  3,
+  5,
+  "all"
+ ],
+ "select_k": [
+  3,
+  5,
+  "all"
+ ],
+ "n_oof_regions": 2452,
+ "n_oof_defects": 164,
+ "n_regions": 2452,
+ "n_defects_total": 164,
+ "c0": {
+  "oof_unique": true,
+  "configs_x_K_x_draw": 240,
+  "expected": 240
+ },
+ "selection": {
+  "rule": "trung binh top-1 macro 7 lop cap loi vat ly (OOF) o K {3, 5, all} x {mask, box}; tuong duong = KTC 95 % chenh ghep cap chua 0 -> cau hinh don gian nhat (S-proto < S-knn < S-multi; E-crop < E-mask < E-early; le nho)",
+  "point": {
+   "E-crop0|S-proto": 0.5480402438777188,
+   "E-crop0|S-knn": 0.5668790249371133,
+   "E-crop0|S-multi": 0.5767879168335256,
+   "E-crop25|S-proto": 0.48936858529925936,
+   "E-crop25|S-knn": 0.526222811745565,
+   "E-crop25|S-multi": 0.5262151164384758,
+   "E-crop50|S-proto": 0.4567514689435515,
+   "E-crop50|S-knn": 0.5047467672157624,
+   "E-crop50|S-multi": 0.48901934365970723,
+   "E-mask|S-proto": 0.54457883964506,
+   "E-mask|S-knn": 0.5598447358861591,
+   "E-mask|S-multi": 0.5611907805012888,
+   "E-early|S-proto": 0.48152871037785944,
+   "E-early|S-knn": 0.5336863258700886,
+   "E-early|S-multi": 0.5259637098878829
+  },
+  "boot_ci95": {
+   "E-crop0|S-proto": [
+    0.5000865968840954,
+    0.5917753420365756
+   ],
+   "E-crop0|S-knn": [
+    0.5227488819409915,
+    0.607035563427427
+   ],
+   "E-crop0|S-multi": [
+    0.5321130133921645,
+    0.6195131051243398
+   ],
+   "E-crop25|S-proto": [
+    0.441329950378767,
+    0.5337296704596862
+   ],
+   "E-crop25|S-knn": [
+    0.48407284862732847,
+    0.5655571221635863
+   ],
+   "E-crop25|S-multi": [
+    0.4826440209404941,
+    0.5676065999272056
+   ],
+   "E-crop50|S-proto": [
+    0.41274752489921795,
+    0.497658128447107
+   ],
+   "E-crop50|S-knn": [
+    0.46293940087322394,
+    0.542177558547389
+   ],
+   "E-crop50|S-multi": [
+    0.4479919977843714,
+    0.5293337996360837
+   ],
+   "E-mask|S-proto": [
+    0.4972944270200739,
+    0.5869331959046634
+   ],
+   "E-mask|S-knn": [
+    0.5187679896083904,
+    0.5981486453532369
+   ],
+   "E-mask|S-multi": [
+    0.5176642828854515,
+    0.6019558604761751
+   ],
+   "E-early|S-proto": [
+    0.4481485355110904,
+    0.509045810824197
+   ],
+   "E-early|S-knn": [
+    0.501895125398705,
+    0.5622746058126814
+   ],
+   "E-early|S-multi": [
+    0.4928345320476027,
+    0.5548771402141723
+   ]
+  },
+  "diff_vs_best_ci95": {
+   "E-crop0|S-proto": [
+    -0.04321625165782813,
+    -0.015567818461432582
+   ],
+   "E-crop0|S-knn": [
+    -0.025786190578478523,
+    0.0065904095854752865
+   ],
+   "E-crop0|S-multi": [
+    0.0,
+    0.0
+   ],
+   "E-crop25|S-proto": [
+    -0.10845253807163437,
+    -0.06708548508609577
+   ],
+   "E-crop25|S-knn": [
+    -0.06969649844131803,
+    -0.03286675709717546
+   ],
+   "E-crop25|S-multi": [
+    -0.0688213578761641,
+    -0.033807123713564494
+   ],
+   "E-crop50|S-proto": [
+    -0.1421081609616593,
+    -0.09886018853856324
+   ],
+   "E-crop50|S-knn": [
+    -0.09394081106121491,
+    -0.051431425462058394
+   ],
+   "E-crop50|S-multi": [
+    -0.10629518295772518,
+    -0.06943172669937692
+   ],
+   "E-mask|S-proto": [
+    -0.05509496254965173,
+    -0.010195052896839363
+   ],
+   "E-mask|S-knn": [
+    -0.037546233474001885,
+    0.003356330051647264
+   ],
+   "E-mask|S-multi": [
+    -0.03735798361851532,
+    0.004667452218661518
+   ],
+   "E-early|S-proto": [
+    -0.12756627016291916,
+    -0.06245065484685487
+   ],
+   "E-early|S-knn": [
+    -0.07158571831972346,
+    -0.013684840081818092
+   ],
+   "E-early|S-multi": [
+    -0.07966042247969228,
+    -0.021495794199207864
+   ]
+  },
+  "best": "E-crop0|S-multi",
+  "equivalent": [
+   "E-crop0|S-knn",
+   "E-crop0|S-multi",
+   "E-mask|S-knn",
+   "E-mask|S-multi"
+  ],
+  "chosen": "E-crop0|S-knn"
+ },
+ "rank_per_fold": {
+  "E-crop0|S-knn": [
+   1,
+   1,
+   1,
+   3,
+   5
+  ],
+  "E-crop0|S-multi": [
+   2,
+   2,
+   2,
+   1,
+   1
+  ],
+  "E-mask|S-knn": [
+   3,
+   5,
+   3,
+   4,
+   7
+  ],
+  "E-mask|S-multi": [
+   4,
+   3,
+   4,
+   5,
+   2
+  ],
+  "E-mask|S-proto": [
+   5,
+   4,
+   9,
+   6,
+   4
+  ],
+  "E-crop25|S-knn": [
+   6,
+   10,
+   7,
+   8,
+   10
+  ],
+  "E-crop0|S-proto": [
+   7,
+   9,
+   6,
+   2,
+   3
+  ],
+  "E-early|S-multi": [
+   8,
+   7,
+   10,
+   13,
+   9
+  ],
+  "E-early|S-knn": [
+   9,
+   6,
+   8,
+   9,
+   8
+  ],
+  "E-crop50|S-knn": [
+   10,
+   13,
+   11,
+   10,
+   11
+  ],
+  "E-crop25|S-multi": [
+   11,
+   8,
+   5,
+   7,
+   6
+  ],
+  "E-crop25|S-proto": [
+   12,
+   15,
+   13,
+   12,
+   12
+  ],
+  "E-crop50|S-multi": [
+   13,
+   12,
+   12,
+   11,
+   13
+  ],
+  "E-early|S-proto": [
+   14,
+   11,
+   14,
+   14,
+   15
+  ],
+  "E-crop50|S-proto": [
+   15,
+   14,
+   15,
+   15,
+   14
+  ]
+ },
+ "baselines": {
+  "majority_top1": {
+   "by_mode": {
+    "mask": 0.14285714285714285,
+    "box": 0.14285714285714285
+   },
+   "score_mean_modes": 0.14285714285714285,
+   "chosen_minus_baseline_ci95": [
+    0.3798917390838486,
+    0.4641784205702842
+   ]
+  },
+  "majority_top3": {
+   "by_mode": {
+    "mask": 0.42857142857142855,
+    "box": 0.42678571428571427
+   },
+   "score_mean_modes": 0.4276785714285714
+  },
+  "random_prop_top1_expected": {
+   "by_mode": {
+    "mask": 0.142565725136369,
+    "box": 0.14257129140374655
+   },
+   "score_mean_modes": 0.1425685082700578,
+   "chosen_minus_baseline_ci95": [
+    0.37992870509230225,
+    0.46450615440617954
+   ]
+  }
+ },
+ "chosen_detail_k_all": {
+  "mask": {
+   "confusion_true_x_pred": [
+    [
+     16,
+     5,
+     4,
+     2,
+     0,
+     3,
+     0
+    ],
+    [
+     4,
+     89,
+     4,
+     4,
+     3,
+     7,
+     5
+    ],
+    [
+     2,
+     9,
+     40,
+     10,
+     1,
+     6,
+     2
+    ],
+    [
+     2,
+     6,
+     12,
+     58,
+     7,
+     24,
+     2
+    ],
+    [
+     1,
+     1,
+     0,
+     1,
+     70,
+     15,
+     1
+    ],
+    [
+     2,
+     2,
+     0,
+     0,
+     0,
+     175,
+     0
+    ],
+    [
+     0,
+     2,
+     2,
+     4,
+     1,
+     1,
+     39
+    ]
+   ],
+   "recall_region": {
+    "bent_strand": 0.5333333333333333,
+    "broken_strand": 0.7672413793103449,
+    "crushed": 0.5714285714285714,
+    "deposit": 0.5225225225225225,
+    "long_scratch": 0.7865168539325843,
+    "spaced_strand": 0.9776536312849162,
+    "welded_strand": 0.7959183673469388
+   },
+   "balanced_accuracy": 0.7078020941656017,
+   "by_video": {
+    "C01_A01": {
+     "n": 31,
+     "top1": 0.8709677419354839
+    },
+    "C01_B01": {
+     "n": 105,
+     "top1": 0.638095238095238
+    },
+    "C02_A01": {
+     "n": 146,
+     "top1": 0.7328767123287672
+    },
+    "C02_B01": {
+     "n": 111,
+     "top1": 0.9009009009009009
+    },
+    "C03_A01": {
+     "n": 178,
+     "top1": 0.8089887640449438
+    },
+    "C03_B01": {
+     "n": 73,
+     "top1": 0.5753424657534246
+    }
+   }
+  },
+  "box": {
+   "confusion_true_x_pred": [
+    [
+     39,
+     14,
+     1,
+     6,
+     2,
+     13,
+     3
+    ],
+    [
+     32,
+     194,
+     16,
+     8,
+     3,
+     6,
+     6
+    ],
+    [
+     6,
+     9,
+     122,
+     26,
+     7,
+     11,
+     14
+    ],
+    [
+     5,
+     16,
+     24,
+     192,
+     9,
+     28,
+     13
+    ],
+    [
+     4,
+     3,
+     3,
+     9,
+     166,
+     18,
+     0
+    ],
+    [
+     11,
+     0,
+     4,
+     5,
+     1,
+     630,
+     0
+    ],
+    [
+     9,
+     8,
+     10,
+     20,
+     0,
+     1,
+     81
+    ]
+   ],
+   "recall_region": {
+    "bent_strand": 0.5,
+    "broken_strand": 0.7320754716981132,
+    "crushed": 0.6256410256410256,
+    "deposit": 0.6689895470383276,
+    "long_scratch": 0.8177339901477833,
+    "spaced_strand": 0.967741935483871,
+    "welded_strand": 0.627906976744186
+   },
+   "balanced_accuracy": 0.7057269923933296,
+   "by_video": {
+    "C01_A02": {
+     "n": 93,
+     "top1": 0.8602150537634409
+    },
+    "C01_A03": {
+     "n": 209,
+     "top1": 0.7894736842105263
+    },
+    "C01_B02": {
+     "n": 123,
+     "top1": 0.7804878048780488
+    },
+    "C01_B03": {
+     "n": 317,
+     "top1": 0.832807570977918
+    },
+    "C02_A02": {
+     "n": 133,
+     "top1": 0.8045112781954887
+    },
+    "C02_A03": {
+     "n": 185,
+     "top1": 0.7297297297297297
+    },
+    "C02_B02": {
+     "n": 152,
+     "top1": 0.8092105263157895
+    },
+    "C02_B03": {
+     "n": 150,
+     "top1": 0.8266666666666667
+    },
+    "C03_A02": {
+     "n": 158,
+     "top1": 0.7848101265822784
+    },
+    "C03_A03": {
+     "n": 131,
+     "top1": 0.7099236641221374
+    },
+    "C03_B02": {
+     "n": 69,
+     "top1": 0.7391304347826086
+    },
+    "C03_B03": {
+     "n": 88,
+     "top1": 0.7045454545454546
+    }
+   }
+  }
+ },
+ "shuffled_anchor_labels_k_all": {
+  "E-crop0|S-proto": {
+   "mask": 0.10924314327885755,
+   "box": 0.1363288815874246
+  },
+  "E-crop0|S-knn": {
+   "mask": 0.1730786136053993,
+   "box": 0.1566339121922127
+  },
+  "E-crop0|S-multi": {
+   "mask": 0.16177480193551622,
+   "box": 0.12497454907906415
+  },
+  "E-crop25|S-proto": {
+   "mask": 0.13179761690475975,
+   "box": 0.14562956514993178
+  },
+  "E-crop25|S-knn": {
+   "mask": 0.1701813741813742,
+   "box": 0.16855434958599033
+  },
+  "E-crop25|S-multi": {
+   "mask": 0.12414838052338051,
+   "box": 0.08553530451590688
+  },
+  "E-crop50|S-proto": {
+   "mask": 0.13966223876938164,
+   "box": 0.11060073003476203
+  },
+  "E-crop50|S-knn": {
+   "mask": 0.15964307233950087,
+   "box": 0.15600905230164433
+  },
+  "E-crop50|S-multi": {
+   "mask": 0.1257230419194705,
+   "box": 0.11719199766724611
+  },
+  "E-mask|S-proto": {
+   "mask": 0.1179789695503981,
+   "box": 0.1468473786139673
+  },
+  "E-mask|S-knn": {
+   "mask": 0.12636331461331463,
+   "box": 0.16625427868573064
+  },
+  "E-mask|S-multi": {
+   "mask": 0.1220171570707285,
+   "box": 0.13195497884104515
+  },
+  "E-early|S-proto": {
+   "mask": 0.11267803517803518,
+   "box": 0.14368331859387531
+  },
+  "E-early|S-knn": {
+   "mask": 0.10254803586053586,
+   "box": 0.1306453996387092
+  },
+  "E-early|S-multi": {
+   "mask": 0.16922833076404503,
+   "box": 0.1624702035086218
+  }
+ },
+ "anchors_sets": [
+  {
+   "fold": 0,
+   "K": 1,
+   "draw": 0,
+   "anchors_version": "a6fbe087eff1b78ea5fc0eb0a7713aa34707ac91b1adad11d9bf7a7e4d528fc3",
+   "per_class": {
+    "bent_strand": {
+     "frames": 1,
+     "defects": 1
+    },
+    "broken_strand": {
+     "frames": 1,
+     "defects": 1
+    },
+    "crushed": {
+     "frames": 1,
+     "defects": 1
+    },
+    "deposit": {
+     "frames": 1,
+     "defects": 1
+    },
+    "long_scratch": {
+     "frames": 1,
+     "defects": 1
+    },
+    "spaced_strand": {
+     "frames": 1,
+     "defects": 1
+    },
+    "welded_strand": {
+     "frames": 1,
+     "defects": 1
+    }
+   }
+  },
+  {
+   "fold": 0,
+   "K": 1,
+   "draw": 1,
+   "anchors_version": "bb29c1e75efc543ad4cb3de1742ad000db66198fe31a63cd1a53a1d27582c090",
+   "per_class": {
+    "bent_strand": {
+     "frames": 1,
+     "defects": 1
+    },
+    "broken_strand": {
+     "frames": 1,
+     "defects": 1
+    },
+    "crushed": {
+     "frames": 1,
+     "defects": 1
+    },
+    "deposit": {
+     "frames": 1,
+     "defects": 1
+    },
+    "long_scratch": {
+     "frames": 1,
+     "defects": 1
+    },
+    "spaced_strand": {
+     "frames": 1,
+     "defects": 1
+    },
+    "welded_strand": {
+     "frames": 1,
+     "defects": 1
+    }
+   }
+  },
+  {
+   "fold": 0,
+   "K": 1,
+   "draw": 2,
+   "anchors_version": "d5a4d8f1ec2b5b4e02426185f7f6f49e2d66e0787cb175cf224c80c82afe1085",
+   "per_class": {
+    "bent_strand": {
+     "frames": 1,
+     "defects": 1
+    },
+    "broken_strand": {
+     "frames": 1,
+     "defects": 1
+    },
+    "crushed": {
+     "frames": 1,
+     "defects": 1
+    },
+    "deposit": {
+     "frames": 1,
+     "defects": 1
+    },
+    "long_scratch": {
+     "frames": 1,
+     "defects": 1
+    },
+    "spaced_strand": {
+     "frames": 1,
+     "defects": 1
+    },
+    "welded_strand": {
+     "frames": 1,
+     "defects": 1
+    }
+   }
+  },
+  {
+   "fold": 0,
+   "K": 1,
+   "draw": 3,
+   "anchors_version": "3405f03459d0bc940b9064e22ebb7cb1756cde7f140f5c246bb3222967177e2e",
+   "per_class": {
+    "bent_strand": {
+     "frames": 1,
+     "defects": 1
+    },
+    "broken_strand": {
+     "frames": 1,
+     "defects": 1
+    },
+    "crushed": {
+     "frames": 1,
+     "defects": 1
+    },
+    "deposit": {
+     "frames": 1,
+     "defects": 1
+    },
+    "long_scratch": {
+     "frames": 1,
+     "defects": 1
+    },
+    "spaced_strand": {
+     "frames": 1,
+     "defects": 1
+    },
+    "welded_strand": {
+     "frames": 1,
+     "defects": 1
+    }
+   }
+  },
+  {
+   "fold": 0,
+   "K": 1,
+   "draw": 4,
+   "anchors_version": "c044eebc9c8b5bd5a181576c990e2c4142024c72ba9b4dfc939e7195dd766a8f",
+   "per_class": {
+    "bent_strand": {
+     "frames": 1,
+     "defects": 1
+    },
+    "broken_strand": {
+     "frames": 1,
+     "defects": 1
+    },
+    "crushed": {
+     "frames": 1,
+     "defects": 1
+    },
+    "deposit": {
+     "frames": 1,
+     "defects": 1
+    },
+    "long_scratch": {
+     "frames": 1,
+     "defects": 1
+    },
+    "spaced_strand": {
+     "frames": 1,
+     "defects": 1
+    },
+    "welded_strand": {
+     "frames": 1,
+     "defects": 1
+    }
+   }
+  },
+  {
+   "fold": 0,
+   "K": 3,
+   "draw": 0,
+   "anchors_version": "7534cc16f22bc444c63361e1b5a20f5a885e800c517dc0cc617ef1b9a93ff785",
+   "per_class": {
+    "bent_strand": {
+     "frames": 3,
+     "defects": 3
+    },
+    "broken_strand": {
+     "frames": 3,
+     "defects": 3
+    },
+    "crushed": {
+     "frames": 3,
+     "defects": 3
+    },
+    "deposit": {
+     "frames": 3,
+     "defects": 3
+    },
+    "long_scratch": {
+     "frames": 3,
+     "defects": 3
+    },
+    "spaced_strand": {
+     "frames": 3,
+     "defects": 3
+    },
+    "welded_strand": {
+     "frames": 3,
+     "defects": 3
+    }
+   }
+  },
+  {
+   "fold": 0,
+   "K": 3,
+   "draw": 1,
+   "anchors_version": "863661e553646ae1ae69727e57ac0281e52e7a6820abaffdf6a7bef2b4e4f718",
+   "per_class": {
+    "bent_strand": {
+     "frames": 3,
+     "defects": 3
+    },
+    "broken_strand": {
+     "frames": 3,
+     "defects": 3
+    },
+    "crushed": {
+     "frames": 3,
+     "defects": 3
+    },
+    "deposit": {
+     "frames": 3,
+     "defects": 3
+    },
+    "long_scratch": {
+     "frames": 3,
+     "defects": 3
+    },
+    "spaced_strand": {
+     "frames": 3,
+     "defects": 3
+    },
+    "welded_strand": {
+     "frames": 3,
+     "defects": 3
+    }
+   }
+  },
+  {
+   "fold": 0,
+   "K": 3,
+   "draw": 2,
+   "anchors_version": "d9e2cf9c382e5fb264c2a4873664de822999946f40e2f5aa7e874806907507df",
+   "per_class": {
+    "bent_strand": {
+     "frames": 3,
+     "defects": 3
+    },
+    "broken_strand": {
+     "frames": 3,
+     "defects": 3
+    },
+    "crushed": {
+     "frames": 3,
+     "defects": 3
+    },
+    "deposit": {
+     "frames": 3,
+     "defects": 3
+    },
+    "long_scratch": {
+     "frames": 3,
+     "defects": 3
+    },
+    "spaced_strand": {
+     "frames": 3,
+     "defects": 3
+    },
+    "welded_strand": {
+     "frames": 3,
+     "defects": 3
+    }
+   }
+  },
+  {
+   "fold": 0,
+   "K": 3,
+   "draw": 3,
+   "anchors_version": "e10078f6375b12f897bfb93807f63ece62c52ed3870f70f812a0a0636d748966",
+   "per_class": {
+    "bent_strand": {
+     "frames": 3,
+     "defects": 3
+    },
+    "broken_strand": {
+     "frames": 3,
+     "defects": 3
+    },
+    "crushed": {
+     "frames": 3,
+     "defects": 3
+    },
+    "deposit": {
+     "frames": 3,
+     "defects": 3
+    },
+    "long_scratch": {
+     "frames": 3,
+     "defects": 3
+    },
+    "spaced_strand": {
+     "frames": 3,
+     "defects": 3
+    },
+    "welded_strand": {
+     "frames": 3,
+     "defects": 3
+    }
+   }
+  },
+  {
+   "fold": 0,
+   "K": 3,
+   "draw": 4,
+   "anchors_version": "9a53156bb31c0b52980152ee402f58336ef3f2c4db1bc80fd6ddff417ce743be",
+   "per_class": {
+    "bent_strand": {
+     "frames": 3,
+     "defects": 3
+    },
+    "broken_strand": {
+     "frames": 3,
+     "defects": 3
+    },
+    "crushed": {
+     "frames": 3,
+     "defects": 3
+    },
+    "deposit": {
+     "frames": 3,
+     "defects": 3
+    },
+    "long_scratch": {
+     "frames": 3,
+     "defects": 3
+    },
+    "spaced_strand": {
+     "frames": 3,
+     "defects": 3
+    },
+    "welded_strand": {
+     "frames": 3,
+     "defects": 3
+    }
+   }
+  },
+  {
+   "fold": 0,
+   "K": 5,
+   "draw": 0,
+   "anchors_version": "3746cf3cabfd933ee29dd22a2c69724f361b434ac9c6011ffac95f19c82df35b",
+   "per_class": {
+    "bent_strand": {
+     "frames": 5,
+     "defects": 5
+    },
+    "broken_strand": {
+     "frames": 5,
+     "defects": 5
+    },
+    "crushed": {
+     "frames": 5,
+     "defects": 5
+    },
+    "deposit": {
+     "frames": 5,
+     "defects": 5
+    },
+    "long_scratch": {
+     "frames": 5,
+     "defects": 5
+    },
+    "spaced_strand": {
+     "frames": 5,
+     "defects": 5
+    },
+    "welded_strand": {
+     "frames": 5,
+     "defects": 5
+    }
+   }
+  },
+  {
+   "fold": 0,
+   "K": 5,
+   "draw": 1,
+   "anchors_version": "0a8ac82bff96dd6fc218b78c7873f5cbb9f479f1250f94cf2cc1d542103b30d3",
+   "per_class": {
+    "bent_strand": {
+     "frames": 5,
+     "defects": 5
+    },
+    "broken_strand": {
+     "frames": 5,
+     "defects": 5
+    },
+    "crushed": {
+     "frames": 5,
+     "defects": 5
+    },
+    "deposit": {
+     "frames": 5,
+     "defects": 5
+    },
+    "long_scratch": {
+     "frames": 5,
+     "defects": 5
+    },
+    "spaced_strand": {
+     "frames": 5,
+     "defects": 5
+    },
+    "welded_strand": {
+     "frames": 5,
+     "defects": 5
+    }
+   }
+  },
+  {
+   "fold": 0,
+   "K": 5,
+   "draw": 2,
+   "anchors_version": "6ae0e3124159cd10ae0ed62a400b9ad7a18de61fb07c0cee24e86c0a4c8c17f6",
+   "per_class": {
+    "bent_strand": {
+     "frames": 5,
+     "defects": 5
+    },
+    "broken_strand": {
+     "frames": 5,
+     "defects": 5
+    },
+    "crushed": {
+     "frames": 5,
+     "defects": 5
+    },
+    "deposit": {
+     "frames": 5,
+     "defects": 5
+    },
+    "long_scratch": {
+     "frames": 5,
+     "defects": 5
+    },
+    "spaced_strand": {
+     "frames": 5,
+     "defects": 5
+    },
+    "welded_strand": {
+     "frames": 5,
+     "defects": 5
+    }
+   }
+  },
+  {
+   "fold": 0,
+   "K": 5,
+   "draw": 3,
+   "anchors_version": "9f317a2d2831e98a9ff58cad2ba7598fd78a432d772413d7e7630e84c3d73843",
+   "per_class": {
+    "bent_strand": {
+     "frames": 5,
+     "defects": 5
+    },
+    "broken_strand": {
+     "frames": 5,
+     "defects": 5
+    },
+    "crushed": {
+     "frames": 5,
+     "defects": 5
+    },
+    "deposit": {
+     "frames": 5,
+     "defects": 5
+    },
+    "long_scratch": {
+     "frames": 5,
+     "defects": 5
+    },
+    "spaced_strand": {
+     "frames": 5,
+     "defects": 5
+    },
+    "welded_strand": {
+     "frames": 5,
+     "defects": 5
+    }
+   }
+  },
+  {
+   "fold": 0,
+   "K": 5,
+   "draw": 4,
+   "anchors_version": "f3e4cb043aecb1441089a3f6ff42e0c13c2c98f97ec1a24a9fca30a90571c06f",
+   "per_class": {
+    "bent_strand": {
+     "frames": 5,
+     "defects": 5
+    },
+    "broken_strand": {
+     "frames": 5,
+     "defects": 5
+    },
+    "crushed": {
+     "frames": 5,
+     "defects": 5
+    },
+    "deposit": {
+     "frames": 5,
+     "defects": 5
+    },
+    "long_scratch": {
+     "frames": 5,
+     "defects": 5
+    },
+    "spaced_strand": {
+     "frames": 5,
+     "defects": 5
+    },
+    "welded_strand": {
+     "frames": 5,
+     "defects": 5
+    }
+   }
+  },
+  {
+   "fold": 0,
+   "K": "all",
+   "draw": 0,
+   "anchors_version": "22d071db2c3ddcd431f376a7b1b7d40fd1f07f64cd1b0cb209c79d4507b96ae2",
+   "per_class": {
+    "bent_strand": {
+     "frames": 73,
+     "defects": 8
+    },
+    "broken_strand": {
+     "frames": 323,
+     "defects": 16
+    },
+    "crushed": {
+     "frames": 204,
+     "defects": 16
+    },
+    "deposit": {
+     "frames": 308,
+     "defects": 21
+    },
+    "long_scratch": {
+     "frames": 196,
+     "defects": 12
+    },
+    "spaced_strand": {
+     "frames": 683,
+     "defects": 45
+    },
+    "welded_strand": {
+     "frames": 134,
+     "defects": 8
+    }
+   }
+  },
+  {
+   "fold": 1,
+   "K": 1,
+   "draw": 0,
+   "anchors_version": "40714b89b834a3f2596851dd99d95897ff6371c72362ead147276f97a297a902",
+   "per_class": {
+    "bent_strand": {
+     "frames": 1,
+     "defects": 1
+    },
+    "broken_strand": {
+     "frames": 1,
+     "defects": 1
+    },
+    "crushed": {
+     "frames": 1,
+     "defects": 1
+    },
+    "deposit": {
+     "frames": 1,
+     "defects": 1
+    },
+    "long_scratch": {
+     "frames": 1,
+     "defects": 1
+    },
+    "spaced_strand": {
+     "frames": 1,
+     "defects": 1
+    },
+    "welded_strand": {
+     "frames": 1,
+     "defects": 1
+    }
+   }
+  },
+  {
+   "fold": 1,
+   "K": 1,
+   "draw": 1,
+   "anchors_version": "ed9c289c76b7137b4133de1f1789743ca9e5205c3fbe59fea5bd1db30bb6dc39",
+   "per_class": {
+    "bent_strand": {
+     "frames": 1,
+     "defects": 1
+    },
+    "broken_strand": {
+     "frames": 1,
+     "defects": 1
+    },
+    "crushed": {
+     "frames": 1,
+     "defects": 1
+    },
+    "deposit": {
+     "frames": 1,
+     "defects": 1
+    },
+    "long_scratch": {
+     "frames": 1,
+     "defects": 1
+    },
+    "spaced_strand": {
+     "frames": 1,
+     "defects": 1
+    },
+    "welded_strand": {
+     "frames": 1,
+     "defects": 1
+    }
+   }
+  },
+  {
+   "fold": 1,
+   "K": 1,
+   "draw": 2,
+   "anchors_version": "0c64cfd5aab9db925da715a5d12702746954e0230d71ad3667782c4b76605e16",
+   "per_class": {
+    "bent_strand": {
+     "frames": 1,
+     "defects": 1
+    },
+    "broken_strand": {
+     "frames": 1,
+     "defects": 1
+    },
+    "crushed": {
+     "frames": 1,
+     "defects": 1
+    },
+    "deposit": {
+     "frames": 1,
+     "defects": 1
+    },
+    "long_scratch": {
+     "frames": 1,
+     "defects": 1
+    },
+    "spaced_strand": {
+     "frames": 1,
+     "defects": 1
+    },
+    "welded_strand": {
+     "frames": 1,
+     "defects": 1
+    }
+   }
+  },
+  {
+   "fold": 1,
+   "K": 1,
+   "draw": 3,
+   "anchors_version": "bc4b8d964c09bfa39a7e98b2131435a8660f4b3a6f03fb79ac9426d90c144540",
+   "per_class": {
+    "bent_strand": {
+     "frames": 1,
+     "defects": 1
+    },
+    "broken_strand": {
+     "frames": 1,
+     "defects": 1
+    },
+    "crushed": {
+     "frames": 1,
+     "defects": 1
+    },
+    "deposit": {
+     "frames": 1,
+     "defects": 1
+    },
+    "long_scratch": {
+     "frames": 1,
+     "defects": 1
+    },
+    "spaced_strand": {
+     "frames": 1,
+     "defects": 1
+    },
+    "welded_strand": {
+     "frames": 1,
+     "defects": 1
+    }
+   }
+  },
+  {
+   "fold": 1,
+   "K": 1,
+   "draw": 4,
+   "anchors_version": "3cbf3c6b525f6b7f0d97a02ef610d835793cdca37c04fba060012ad137a897cd",
+   "per_class": {
+    "bent_strand": {
+     "frames": 1,
+     "defects": 1
+    },
+    "broken_strand": {
+     "frames": 1,
+     "defects": 1
+    },
+    "crushed": {
+     "frames": 1,
+     "defects": 1
+    },
+    "deposit": {
+     "frames": 1,
+     "defects": 1
+    },
+    "long_scratch": {
+     "frames": 1,
+     "defects": 1
+    },
+    "spaced_strand": {
+     "frames": 1,
+     "defects": 1
+    },
+    "welded_strand": {
+     "frames": 1,
+     "defects": 1
+    }
+   }
+  },
+  {
+   "fold": 1,
+   "K": 3,
+   "draw": 0,
+   "anchors_version": "315ce54d0973b8e4c2e56f230312de4532d809b84806ea6b75dd8aae5016ed8e",
+   "per_class": {
+    "bent_strand": {
+     "frames": 3,
+     "defects": 3
+    },
+    "broken_strand": {
+     "frames": 3,
+     "defects": 3
+    },
+    "crushed": {
+     "frames": 3,
+     "defects": 3
+    },
+    "deposit": {
+     "frames": 3,
+     "defects": 3
+    },
+    "long_scratch": {
+     "frames": 3,
+     "defects": 3
+    },
+    "spaced_strand": {
+     "frames": 3,
+     "defects": 3
+    },
+    "welded_strand": {
+     "frames": 3,
+     "defects": 3
+    }
+   }
+  },
+  {
+   "fold": 1,
+   "K": 3,
+   "draw": 1,
+   "anchors_version": "97c60265a40380953f65ba48594346ef45323d29dcd85f9ed8cf52cde266a594",
+   "per_class": {
+    "bent_strand": {
+     "frames": 3,
+     "defects": 3
+    },
+    "broken_strand": {
+     "frames": 3,
+     "defects": 3
+    },
+    "crushed": {
+     "frames": 3,
+     "defects": 3
+    },
+    "deposit": {
+     "frames": 3,
+     "defects": 3
+    },
+    "long_scratch": {
+     "frames": 3,
+     "defects": 3
+    },
+    "spaced_strand": {
+     "frames": 3,
+     "defects": 3
+    },
+    "welded_strand": {
+     "frames": 3,
+     "defects": 3
+    }
+   }
+  },
+  {
+   "fold": 1,
+   "K": 3,
+   "draw": 2,
+   "anchors_version": "648beb3785018ad19abd4f412ab54a444e9692526860bbe05f635ef5e27c1b26",
+   "per_class": {
+    "bent_strand": {
+     "frames": 3,
+     "defects": 3
+    },
+    "broken_strand": {
+     "frames": 3,
+     "defects": 3
+    },
+    "crushed": {
+     "frames": 3,
+     "defects": 3
+    },
+    "deposit": {
+     "frames": 3,
+     "defects": 3
+    },
+    "long_scratch": {
+     "frames": 3,
+     "defects": 3
+    },
+    "spaced_strand": {
+     "frames": 3,
+     "defects": 3
+    },
+    "welded_strand": {
+     "frames": 3,
+     "defects": 3
+    }
+   }
+  },
+  {
+   "fold": 1,
+   "K": 3,
+   "draw": 3,
+   "anchors_version": "78f85c38bb500b47d9b57694309ff7108d4022925c46e68c5624825488c21ec4",
+   "per_class": {
+    "bent_strand": {
+     "frames": 3,
+     "defects": 3
+    },
+    "broken_strand": {
+     "frames": 3,
+     "defects": 3
+    },
+    "crushed": {
+     "frames": 3,
+     "defects": 3
+    },
+    "deposit": {
+     "frames": 3,
+     "defects": 3
+    },
+    "long_scratch": {
+     "frames": 3,
+     "defects": 3
+    },
+    "spaced_strand": {
+     "frames": 3,
+     "defects": 3
+    },
+    "welded_strand": {
+     "frames": 3,
+     "defects": 3
+    }
+   }
+  },
+  {
+   "fold": 1,
+   "K": 3,
+   "draw": 4,
+   "anchors_version": "390a4026641e8e8015b07b222c2df47285e56e045a927f1f8d42f20fdd381ed5",
+   "per_class": {
+    "bent_strand": {
+     "frames": 3,
+     "defects": 3
+    },
+    "broken_strand": {
+     "frames": 3,
+     "defects": 3
+    },
+    "crushed": {
+     "frames": 3,
+     "defects": 3
+    },
+    "deposit": {
+     "frames": 3,
+     "defects": 3
+    },
+    "long_scratch": {
+     "frames": 3,
+     "defects": 3
+    },
+    "spaced_strand": {
+     "frames": 3,
+     "defects": 3
+    },
+    "welded_strand": {
+     "frames": 3,
+     "defects": 3
+    }
+   }
+  },
+  {
+   "fold": 1,
+   "K": 5,
+   "draw": 0,
+   "anchors_version": "bba6f786cef1bfbfc0d1a0c7d576f41f3a0c64dce7b66d4382a6c0592a81f70b",
+   "per_class": {
+    "bent_strand": {
+     "frames": 5,
+     "defects": 5
+    },
+    "broken_strand": {
+     "frames": 5,
+     "defects": 5
+    },
+    "crushed": {
+     "frames": 5,
+     "defects": 5
+    },
+    "deposit": {
+     "frames": 5,
+     "defects": 5
+    },
+    "long_scratch": {
+     "frames": 5,
+     "defects": 5
+    },
+    "spaced_strand": {
+     "frames": 5,
+     "defects": 5
+    },
+    "welded_strand": {
+     "frames": 5,
+     "defects": 5
+    }
+   }
+  },
+  {
+   "fold": 1,
+   "K": 5,
+   "draw": 1,
+   "anchors_version": "aa3b0c8dfc13217ac65e1ff590479c210cb4da4fc4fc69849808d96136be409a",
+   "per_class": {
+    "bent_strand": {
+     "frames": 5,
+     "defects": 5
+    },
+    "broken_strand": {
+     "frames": 5,
+     "defects": 5
+    },
+    "crushed": {
+     "frames": 5,
+     "defects": 5
+    },
+    "deposit": {
+     "frames": 5,
+     "defects": 5
+    },
+    "long_scratch": {
+     "frames": 5,
+     "defects": 5
+    },
+    "spaced_strand": {
+     "frames": 5,
+     "defects": 5
+    },
+    "welded_strand": {
+     "frames": 5,
+     "defects": 5
+    }
+   }
+  },
+  {
+   "fold": 1,
+   "K": 5,
+   "draw": 2,
+   "anchors_version": "e16350c1175fcd79dd2bb2ada2d20cb0794d76f944d916445fd572368a62dd2f",
+   "per_class": {
+    "bent_strand": {
+     "frames": 5,
+     "defects": 5
+    },
+    "broken_strand": {
+     "frames": 5,
+     "defects": 5
+    },
+    "crushed": {
+     "frames": 5,
+     "defects": 5
+    },
+    "deposit": {
+     "frames": 5,
+     "defects": 5
+    },
+    "long_scratch": {
+     "frames": 5,
+     "defects": 5
+    },
+    "spaced_strand": {
+     "frames": 5,
+     "defects": 5
+    },
+    "welded_strand": {
+     "frames": 5,
+     "defects": 5
+    }
+   }
+  },
+  {
+   "fold": 1,
+   "K": 5,
+   "draw": 3,
+   "anchors_version": "66f6f64d1d76089faa9de0f7ec9def7d4bcae349c37d3f173b2b90015b21caf8",
+   "per_class": {
+    "bent_strand": {
+     "frames": 5,
+     "defects": 5
+    },
+    "broken_strand": {
+     "frames": 5,
+     "defects": 5
+    },
+    "crushed": {
+     "frames": 5,
+     "defects": 5
+    },
+    "deposit": {
+     "frames": 5,
+     "defects": 5
+    },
+    "long_scratch": {
+     "frames": 5,
+     "defects": 5
+    },
+    "spaced_strand": {
+     "frames": 5,
+     "defects": 5
+    },
+    "welded_strand": {
+     "frames": 5,
+     "defects": 5
+    }
+   }
+  },
+  {
+   "fold": 1,
+   "K": 5,
+   "draw": 4,
+   "anchors_version": "82cfbc57e7481cf8bf1f3e23832cb8810dfe348f915493ee9f9bede4724ddd07",
+   "per_class": {
+    "bent_strand": {
+     "frames": 5,
+     "defects": 5
+    },
+    "broken_strand": {
+     "frames": 5,
+     "defects": 5
+    },
+    "crushed": {
+     "frames": 5,
+     "defects": 5
+    },
+    "deposit": {
+     "frames": 5,
+     "defects": 5
+    },
+    "long_scratch": {
+     "frames": 5,
+     "defects": 5
+    },
+    "spaced_strand": {
+     "frames": 5,
+     "defects": 5
+    },
+    "welded_strand": {
+     "frames": 5,
+     "defects": 5
+    }
+   }
+  },
+  {
+   "fold": 1,
+   "K": "all",
+   "draw": 0,
+   "anchors_version": "6e8f317aa11f06b169eb96f46720ca7b9c8415167760b32ba93ff852c7ebb124",
+   "per_class": {
+    "bent_strand": {
+     "frames": 93,
+     "defects": 9
+    },
+    "broken_strand": {
+     "frames": 303,
+     "defects": 17
+    },
+    "crushed": {
+     "frames": 221,
+     "defects": 17
+    },
+    "deposit": {
+     "frames": 308,
+     "defects": 21
+    },
+    "long_scratch": {
+     "frames": 239,
+     "defects": 13
+    },
+    "spaced_strand": {
+     "frames": 617,
+     "defects": 46
+    },
+    "welded_strand": {
+     "frames": 142,
+     "defects": 9
+    }
+   }
+  },
+  {
+   "fold": 2,
+   "K": 1,
+   "draw": 0,
+   "anchors_version": "f29e8c638b87c68148b050ea396b872aacaafc10d9f9a06f3140fe8f5d53f1bf",
+   "per_class": {
+    "bent_strand": {
+     "frames": 1,
+     "defects": 1
+    },
+    "broken_strand": {
+     "frames": 1,
+     "defects": 1
+    },
+    "crushed": {
+     "frames": 1,
+     "defects": 1
+    },
+    "deposit": {
+     "frames": 1,
+     "defects": 1
+    },
+    "long_scratch": {
+     "frames": 1,
+     "defects": 1
+    },
+    "spaced_strand": {
+     "frames": 1,
+     "defects": 1
+    },
+    "welded_strand": {
+     "frames": 1,
+     "defects": 1
+    }
+   }
+  },
+  {
+   "fold": 2,
+   "K": 1,
+   "draw": 1,
+   "anchors_version": "655f35af7825c74e43471feacf01c9ae4358db28c803349e56adc5c76fd98021",
+   "per_class": {
+    "bent_strand": {
+     "frames": 1,
+     "defects": 1
+    },
+    "broken_strand": {
+     "frames": 1,
+     "defects": 1
+    },
+    "crushed": {
+     "frames": 1,
+     "defects": 1
+    },
+    "deposit": {
+     "frames": 1,
+     "defects": 1
+    },
+    "long_scratch": {
+     "frames": 1,
+     "defects": 1
+    },
+    "spaced_strand": {
+     "frames": 1,
+     "defects": 1
+    },
+    "welded_strand": {
+     "frames": 1,
+     "defects": 1
+    }
+   }
+  },
+  {
+   "fold": 2,
+   "K": 1,
+   "draw": 2,
+   "anchors_version": "f207b1e6ac1d49ca58ca823ba97aa5b78b27a73c84bfae287076e84eae6f9268",
+   "per_class": {
+    "bent_strand": {
+     "frames": 1,
+     "defects": 1
+    },
+    "broken_strand": {
+     "frames": 1,
+     "defects": 1
+    },
+    "crushed": {
+     "frames": 1,
+     "defects": 1
+    },
+    "deposit": {
+     "frames": 1,
+     "defects": 1
+    },
+    "long_scratch": {
+     "frames": 1,
+     "defects": 1
+    },
+    "spaced_strand": {
+     "frames": 1,
+     "defects": 1
+    },
+    "welded_strand": {
+     "frames": 1,
+     "defects": 1
+    }
+   }
+  },
+  {
+   "fold": 2,
+   "K": 1,
+   "draw": 3,
+   "anchors_version": "bf3687330b56be518ec689ac970e68fc02d777a8edfcd699ffdf124d70b9f6cf",
+   "per_class": {
+    "bent_strand": {
+     "frames": 1,
+     "defects": 1
+    },
+    "broken_strand": {
+     "frames": 1,
+     "defects": 1
+    },
+    "crushed": {
+     "frames": 1,
+     "defects": 1
+    },
+    "deposit": {
+     "frames": 1,
+     "defects": 1
+    },
+    "long_scratch": {
+     "frames": 1,
+     "defects": 1
+    },
+    "spaced_strand": {
+     "frames": 1,
+     "defects": 1
+    },
+    "welded_strand": {
+     "frames": 1,
+     "defects": 1
+    }
+   }
+  },
+  {
+   "fold": 2,
+   "K": 1,
+   "draw": 4,
+   "anchors_version": "9050d6aa5b95f57d577d0c5bd57e7589f8e632bd99b610b845b04c561af6635a",
+   "per_class": {
+    "bent_strand": {
+     "frames": 1,
+     "defects": 1
+    },
+    "broken_strand": {
+     "frames": 1,
+     "defects": 1
+    },
+    "crushed": {
+     "frames": 1,
+     "defects": 1
+    },
+    "deposit": {
+     "frames": 1,
+     "defects": 1
+    },
+    "long_scratch": {
+     "frames": 1,
+     "defects": 1
+    },
+    "spaced_strand": {
+     "frames": 1,
+     "defects": 1
+    },
+    "welded_strand": {
+     "frames": 1,
+     "defects": 1
+    }
+   }
+  },
+  {
+   "fold": 2,
+   "K": 3,
+   "draw": 0,
+   "anchors_version": "589aa51697695149ed82dd3f81536e0e07e8a4b3cc07961886e537566305d390",
+   "per_class": {
+    "bent_strand": {
+     "frames": 3,
+     "defects": 3
+    },
+    "broken_strand": {
+     "frames": 3,
+     "defects": 3
+    },
+    "crushed": {
+     "frames": 3,
+     "defects": 3
+    },
+    "deposit": {
+     "frames": 3,
+     "defects": 3
+    },
+    "long_scratch": {
+     "frames": 3,
+     "defects": 3
+    },
+    "spaced_strand": {
+     "frames": 3,
+     "defects": 3
+    },
+    "welded_strand": {
+     "frames": 3,
+     "defects": 3
+    }
+   }
+  },
+  {
+   "fold": 2,
+   "K": 3,
+   "draw": 1,
+   "anchors_version": "3c8de7b609a9c24d7b30d5c917f60e96fca411a33e47da83b45cb93e468cbaa9",
+   "per_class": {
+    "bent_strand": {
+     "frames": 3,
+     "defects": 3
+    },
+    "broken_strand": {
+     "frames": 3,
+     "defects": 3
+    },
+    "crushed": {
+     "frames": 3,
+     "defects": 3
+    },
+    "deposit": {
+     "frames": 3,
+     "defects": 3
+    },
+    "long_scratch": {
+     "frames": 3,
+     "defects": 3
+    },
+    "spaced_strand": {
+     "frames": 3,
+     "defects": 3
+    },
+    "welded_strand": {
+     "frames": 3,
+     "defects": 3
+    }
+   }
+  },
+  {
+   "fold": 2,
+   "K": 3,
+   "draw": 2,
+   "anchors_version": "56d2ca6b4c06aba9384410a030ae6cb0b86ec7bc267c29a6e028bca5c85060d0",
+   "per_class": {
+    "bent_strand": {
+     "frames": 3,
+     "defects": 3
+    },
+    "broken_strand": {
+     "frames": 3,
+     "defects": 3
+    },
+    "crushed": {
+     "frames": 3,
+     "defects": 3
+    },
+    "deposit": {
+     "frames": 3,
+     "defects": 3
+    },
+    "long_scratch": {
+     "frames": 3,
+     "defects": 3
+    },
+    "spaced_strand": {
+     "frames": 3,
+     "defects": 3
+    },
+    "welded_strand": {
+     "frames": 3,
+     "defects": 3
+    }
+   }
+  },
+  {
+   "fold": 2,
+   "K": 3,
+   "draw": 3,
+   "anchors_version": "d1f7e5dac39934208b23a0a506f4056ae4e68ded538f57ab1b8e2eabd9bd8429",
+   "per_class": {
+    "bent_strand": {
+     "frames": 3,
+     "defects": 3
+    },
+    "broken_strand": {
+     "frames": 3,
+     "defects": 3
+    },
+    "crushed": {
+     "frames": 3,
+     "defects": 3
+    },
+    "deposit": {
+     "frames": 3,
+     "defects": 3
+    },
+    "long_scratch": {
+     "frames": 3,
+     "defects": 3
+    },
+    "spaced_strand": {
+     "frames": 3,
+     "defects": 3
+    },
+    "welded_strand": {
+     "frames": 3,
+     "defects": 3
+    }
+   }
+  },
+  {
+   "fold": 2,
+   "K": 3,
+   "draw": 4,
+   "anchors_version": "311293bd4eadc205192ef4edafbd0be104583f258451011d0426668337ff00ec",
+   "per_class": {
+    "bent_strand": {
+     "frames": 3,
+     "defects": 3
+    },
+    "broken_strand": {
+     "frames": 3,
+     "defects": 3
+    },
+    "crushed": {
+     "frames": 3,
+     "defects": 3
+    },
+    "deposit": {
+     "frames": 3,
+     "defects": 3
+    },
+    "long_scratch": {
+     "frames": 3,
+     "defects": 3
+    },
+    "spaced_strand": {
+     "frames": 3,
+     "defects": 3
+    },
+    "welded_strand": {
+     "frames": 3,
+     "defects": 3
+    }
+   }
+  },
+  {
+   "fold": 2,
+   "K": 5,
+   "draw": 0,
+   "anchors_version": "a78513f44f8e580b83e5c633b898d7789d7fbc11c6ad1e461b9326729289819a",
+   "per_class": {
+    "bent_strand": {
+     "frames": 5,
+     "defects": 5
+    },
+    "broken_strand": {
+     "frames": 5,
+     "defects": 5
+    },
+    "crushed": {
+     "frames": 5,
+     "defects": 5
+    },
+    "deposit": {
+     "frames": 5,
+     "defects": 5
+    },
+    "long_scratch": {
+     "frames": 5,
+     "defects": 5
+    },
+    "spaced_strand": {
+     "frames": 5,
+     "defects": 5
+    },
+    "welded_strand": {
+     "frames": 5,
+     "defects": 5
+    }
+   }
+  },
+  {
+   "fold": 2,
+   "K": 5,
+   "draw": 1,
+   "anchors_version": "7f4519eb3c60da6d9130cb4dcb2ac4b367f73a16e7903bd11474d719ecee5729",
+   "per_class": {
+    "bent_strand": {
+     "frames": 5,
+     "defects": 5
+    },
+    "broken_strand": {
+     "frames": 5,
+     "defects": 5
+    },
+    "crushed": {
+     "frames": 5,
+     "defects": 5
+    },
+    "deposit": {
+     "frames": 5,
+     "defects": 5
+    },
+    "long_scratch": {
+     "frames": 5,
+     "defects": 5
+    },
+    "spaced_strand": {
+     "frames": 5,
+     "defects": 5
+    },
+    "welded_strand": {
+     "frames": 5,
+     "defects": 5
+    }
+   }
+  },
+  {
+   "fold": 2,
+   "K": 5,
+   "draw": 2,
+   "anchors_version": "f3b1fea86fbbf288f084ae15167729e48696d2d35a8fafc0645d99fe73e9c2d4",
+   "per_class": {
+    "bent_strand": {
+     "frames": 5,
+     "defects": 5
+    },
+    "broken_strand": {
+     "frames": 5,
+     "defects": 5
+    },
+    "crushed": {
+     "frames": 5,
+     "defects": 5
+    },
+    "deposit": {
+     "frames": 5,
+     "defects": 5
+    },
+    "long_scratch": {
+     "frames": 5,
+     "defects": 5
+    },
+    "spaced_strand": {
+     "frames": 5,
+     "defects": 5
+    },
+    "welded_strand": {
+     "frames": 5,
+     "defects": 5
+    }
+   }
+  },
+  {
+   "fold": 2,
+   "K": 5,
+   "draw": 3,
+   "anchors_version": "6c3ef36d8385905398fc16db6e12cd14ca356f7dc8793e9e9ff79cf075674933",
+   "per_class": {
+    "bent_strand": {
+     "frames": 5,
+     "defects": 5
+    },
+    "broken_strand": {
+     "frames": 5,
+     "defects": 5
+    },
+    "crushed": {
+     "frames": 5,
+     "defects": 5
+    },
+    "deposit": {
+     "frames": 5,
+     "defects": 5
+    },
+    "long_scratch": {
+     "frames": 5,
+     "defects": 5
+    },
+    "spaced_strand": {
+     "frames": 5,
+     "defects": 5
+    },
+    "welded_strand": {
+     "frames": 5,
+     "defects": 5
+    }
+   }
+  },
+  {
+   "fold": 2,
+   "K": 5,
+   "draw": 4,
+   "anchors_version": "8a3783f9e45f811077c7d013d283745ddc82c6e0974de9f6ed1bb3837115f53c",
+   "per_class": {
+    "bent_strand": {
+     "frames": 5,
+     "defects": 5
+    },
+    "broken_strand": {
+     "frames": 5,
+     "defects": 5
+    },
+    "crushed": {
+     "frames": 5,
+     "defects": 5
+    },
+    "deposit": {
+     "frames": 5,
+     "defects": 5
+    },
+    "long_scratch": {
+     "frames": 5,
+     "defects": 5
+    },
+    "spaced_strand": {
+     "frames": 5,
+     "defects": 5
+    },
+    "welded_strand": {
+     "frames": 5,
+     "defects": 5
+    }
+   }
+  },
+  {
+   "fold": 2,
+   "K": "all",
+   "draw": 0,
+   "anchors_version": "ca1b8318c2e950f61e25be7d90db2e968690dbecd2d5a29e850ddabe1b4924ed",
+   "per_class": {
+    "bent_strand": {
+     "frames": 94,
+     "defects": 9
+    },
+    "broken_strand": {
+     "frames": 342,
+     "defects": 17
+    },
+    "crushed": {
+     "frames": 216,
+     "defects": 17
+    },
+    "deposit": {
+     "frames": 329,
+     "defects": 22
+    },
+    "long_scratch": {
+     "frames": 252,
+     "defects": 13
+    },
+    "spaced_strand": {
+     "frames": 691,
+     "defects": 46
+    },
+    "welded_strand": {
+     "frames": 143,
+     "defects": 9
+    }
+   }
+  },
+  {
+   "fold": 3,
+   "K": 1,
+   "draw": 0,
+   "anchors_version": "57a269f6890f42446ec12ba7208d15c793593a40cc9bb4aeac3f248be0e67392",
+   "per_class": {
+    "bent_strand": {
+     "frames": 1,
+     "defects": 1
+    },
+    "broken_strand": {
+     "frames": 1,
+     "defects": 1
+    },
+    "crushed": {
+     "frames": 1,
+     "defects": 1
+    },
+    "deposit": {
+     "frames": 1,
+     "defects": 1
+    },
+    "long_scratch": {
+     "frames": 1,
+     "defects": 1
+    },
+    "spaced_strand": {
+     "frames": 1,
+     "defects": 1
+    },
+    "welded_strand": {
+     "frames": 1,
+     "defects": 1
+    }
+   }
+  },
+  {
+   "fold": 3,
+   "K": 1,
+   "draw": 1,
+   "anchors_version": "a6612c46017472f4a126bf67f22e54a0bfd6c299059664cb3413d5a5a371a903",
+   "per_class": {
+    "bent_strand": {
+     "frames": 1,
+     "defects": 1
+    },
+    "broken_strand": {
+     "frames": 1,
+     "defects": 1
+    },
+    "crushed": {
+     "frames": 1,
+     "defects": 1
+    },
+    "deposit": {
+     "frames": 1,
+     "defects": 1
+    },
+    "long_scratch": {
+     "frames": 1,
+     "defects": 1
+    },
+    "spaced_strand": {
+     "frames": 1,
+     "defects": 1
+    },
+    "welded_strand": {
+     "frames": 1,
+     "defects": 1
+    }
+   }
+  },
+  {
+   "fold": 3,
+   "K": 1,
+   "draw": 2,
+   "anchors_version": "3fee609bf2790fab5e4a57483a37e1199b466a299c20cb585342b80c4ad735a9",
+   "per_class": {
+    "bent_strand": {
+     "frames": 1,
+     "defects": 1
+    },
+    "broken_strand": {
+     "frames": 1,
+     "defects": 1
+    },
+    "crushed": {
+     "frames": 1,
+     "defects": 1
+    },
+    "deposit": {
+     "frames": 1,
+     "defects": 1
+    },
+    "long_scratch": {
+     "frames": 1,
+     "defects": 1
+    },
+    "spaced_strand": {
+     "frames": 1,
+     "defects": 1
+    },
+    "welded_strand": {
+     "frames": 1,
+     "defects": 1
+    }
+   }
+  },
+  {
+   "fold": 3,
+   "K": 1,
+   "draw": 3,
+   "anchors_version": "7b2baa912d4864359afd7dd6a97e63cebca65e057659611a44936bef9d623002",
+   "per_class": {
+    "bent_strand": {
+     "frames": 1,
+     "defects": 1
+    },
+    "broken_strand": {
+     "frames": 1,
+     "defects": 1
+    },
+    "crushed": {
+     "frames": 1,
+     "defects": 1
+    },
+    "deposit": {
+     "frames": 1,
+     "defects": 1
+    },
+    "long_scratch": {
+     "frames": 1,
+     "defects": 1
+    },
+    "spaced_strand": {
+     "frames": 1,
+     "defects": 1
+    },
+    "welded_strand": {
+     "frames": 1,
+     "defects": 1
+    }
+   }
+  },
+  {
+   "fold": 3,
+   "K": 1,
+   "draw": 4,
+   "anchors_version": "23b1c35f93ad74a118ccccfcef705d702aa566a89509aef9ff03a100f2ae8c8c",
+   "per_class": {
+    "bent_strand": {
+     "frames": 1,
+     "defects": 1
+    },
+    "broken_strand": {
+     "frames": 1,
+     "defects": 1
+    },
+    "crushed": {
+     "frames": 1,
+     "defects": 1
+    },
+    "deposit": {
+     "frames": 1,
+     "defects": 1
+    },
+    "long_scratch": {
+     "frames": 1,
+     "defects": 1
+    },
+    "spaced_strand": {
+     "frames": 1,
+     "defects": 1
+    },
+    "welded_strand": {
+     "frames": 1,
+     "defects": 1
+    }
+   }
+  },
+  {
+   "fold": 3,
+   "K": 3,
+   "draw": 0,
+   "anchors_version": "45d6ca06afd4aa3c668a9fb8c554e00d0d514f23d07915912f9a6b1635727c6a",
+   "per_class": {
+    "bent_strand": {
+     "frames": 3,
+     "defects": 3
+    },
+    "broken_strand": {
+     "frames": 3,
+     "defects": 3
+    },
+    "crushed": {
+     "frames": 3,
+     "defects": 3
+    },
+    "deposit": {
+     "frames": 3,
+     "defects": 3
+    },
+    "long_scratch": {
+     "frames": 3,
+     "defects": 3
+    },
+    "spaced_strand": {
+     "frames": 3,
+     "defects": 3
+    },
+    "welded_strand": {
+     "frames": 3,
+     "defects": 3
+    }
+   }
+  },
+  {
+   "fold": 3,
+   "K": 3,
+   "draw": 1,
+   "anchors_version": "cd51a8a214981737d23bad4cc13077723539c94bd6d10ee0d0c16efb9780e824",
+   "per_class": {
+    "bent_strand": {
+     "frames": 3,
+     "defects": 3
+    },
+    "broken_strand": {
+     "frames": 3,
+     "defects": 3
+    },
+    "crushed": {
+     "frames": 3,
+     "defects": 3
+    },
+    "deposit": {
+     "frames": 3,
+     "defects": 3
+    },
+    "long_scratch": {
+     "frames": 3,
+     "defects": 3
+    },
+    "spaced_strand": {
+     "frames": 3,
+     "defects": 3
+    },
+    "welded_strand": {
+     "frames": 3,
+     "defects": 3
+    }
+   }
+  },
+  {
+   "fold": 3,
+   "K": 3,
+   "draw": 2,
+   "anchors_version": "963db7c6dcb0dc235c82ffcc0f01af48aa72f7683a27c89826f0392f70c4bf1b",
+   "per_class": {
+    "bent_strand": {
+     "frames": 3,
+     "defects": 3
+    },
+    "broken_strand": {
+     "frames": 3,
+     "defects": 3
+    },
+    "crushed": {
+     "frames": 3,
+     "defects": 3
+    },
+    "deposit": {
+     "frames": 3,
+     "defects": 3
+    },
+    "long_scratch": {
+     "frames": 3,
+     "defects": 3
+    },
+    "spaced_strand": {
+     "frames": 3,
+     "defects": 3
+    },
+    "welded_strand": {
+     "frames": 3,
+     "defects": 3
+    }
+   }
+  },
+  {
+   "fold": 3,
+   "K": 3,
+   "draw": 3,
+   "anchors_version": "f3b2931c7af77b6e13f06a0f314bc3f972fb9e20029b3fe71bbf39d7c1f77f78",
+   "per_class": {
+    "bent_strand": {
+     "frames": 3,
+     "defects": 3
+    },
+    "broken_strand": {
+     "frames": 3,
+     "defects": 3
+    },
+    "crushed": {
+     "frames": 3,
+     "defects": 3
+    },
+    "deposit": {
+     "frames": 3,
+     "defects": 3
+    },
+    "long_scratch": {
+     "frames": 3,
+     "defects": 3
+    },
+    "spaced_strand": {
+     "frames": 3,
+     "defects": 3
+    },
+    "welded_strand": {
+     "frames": 3,
+     "defects": 3
+    }
+   }
+  },
+  {
+   "fold": 3,
+   "K": 3,
+   "draw": 4,
+   "anchors_version": "c4d0836c4a99d872a4d0bdb5c7edb4331fc762467ca3fc420123cb90a7f31e64",
+   "per_class": {
+    "bent_strand": {
+     "frames": 3,
+     "defects": 3
+    },
+    "broken_strand": {
+     "frames": 3,
+     "defects": 3
+    },
+    "crushed": {
+     "frames": 3,
+     "defects": 3
+    },
+    "deposit": {
+     "frames": 3,
+     "defects": 3
+    },
+    "long_scratch": {
+     "frames": 3,
+     "defects": 3
+    },
+    "spaced_strand": {
+     "frames": 3,
+     "defects": 3
+    },
+    "welded_strand": {
+     "frames": 3,
+     "defects": 3
+    }
+   }
+  },
+  {
+   "fold": 3,
+   "K": 5,
+   "draw": 0,
+   "anchors_version": "dea203ad3f5a89ffe44f2001070002e98e9a195c01912f358d7693e339871321",
+   "per_class": {
+    "bent_strand": {
+     "frames": 5,
+     "defects": 5
+    },
+    "broken_strand": {
+     "frames": 5,
+     "defects": 5
+    },
+    "crushed": {
+     "frames": 5,
+     "defects": 5
+    },
+    "deposit": {
+     "frames": 5,
+     "defects": 5
+    },
+    "long_scratch": {
+     "frames": 5,
+     "defects": 5
+    },
+    "spaced_strand": {
+     "frames": 5,
+     "defects": 5
+    },
+    "welded_strand": {
+     "frames": 5,
+     "defects": 5
+    }
+   }
+  },
+  {
+   "fold": 3,
+   "K": 5,
+   "draw": 1,
+   "anchors_version": "02db0be548ecfb79c2e085f228a31c3021a29d6f84494c801f207f0c9c74127d",
+   "per_class": {
+    "bent_strand": {
+     "frames": 5,
+     "defects": 5
+    },
+    "broken_strand": {
+     "frames": 5,
+     "defects": 5
+    },
+    "crushed": {
+     "frames": 5,
+     "defects": 5
+    },
+    "deposit": {
+     "frames": 5,
+     "defects": 5
+    },
+    "long_scratch": {
+     "frames": 5,
+     "defects": 5
+    },
+    "spaced_strand": {
+     "frames": 5,
+     "defects": 5
+    },
+    "welded_strand": {
+     "frames": 5,
+     "defects": 5
+    }
+   }
+  },
+  {
+   "fold": 3,
+   "K": 5,
+   "draw": 2,
+   "anchors_version": "d030164a1ab53795c13f87055885d4c5fd2906d63eab5e8612f27c2bb3a452eb",
+   "per_class": {
+    "bent_strand": {
+     "frames": 5,
+     "defects": 5
+    },
+    "broken_strand": {
+     "frames": 5,
+     "defects": 5
+    },
+    "crushed": {
+     "frames": 5,
+     "defects": 5
+    },
+    "deposit": {
+     "frames": 5,
+     "defects": 5
+    },
+    "long_scratch": {
+     "frames": 5,
+     "defects": 5
+    },
+    "spaced_strand": {
+     "frames": 5,
+     "defects": 5
+    },
+    "welded_strand": {
+     "frames": 5,
+     "defects": 5
+    }
+   }
+  },
+  {
+   "fold": 3,
+   "K": 5,
+   "draw": 3,
+   "anchors_version": "d019966e90805aec54d0b7c53bbe9b1530c949e8ebc67c5b91ac471ac81d25fe",
+   "per_class": {
+    "bent_strand": {
+     "frames": 5,
+     "defects": 5
+    },
+    "broken_strand": {
+     "frames": 5,
+     "defects": 5
+    },
+    "crushed": {
+     "frames": 5,
+     "defects": 5
+    },
+    "deposit": {
+     "frames": 5,
+     "defects": 5
+    },
+    "long_scratch": {
+     "frames": 5,
+     "defects": 5
+    },
+    "spaced_strand": {
+     "frames": 5,
+     "defects": 5
+    },
+    "welded_strand": {
+     "frames": 5,
+     "defects": 5
+    }
+   }
+  },
+  {
+   "fold": 3,
+   "K": 5,
+   "draw": 4,
+   "anchors_version": "a90e6dcc85df3a90c2eaa2964c352d22d36c216e2c83d0683d4f19288f1b055c",
+   "per_class": {
+    "bent_strand": {
+     "frames": 5,
+     "defects": 5
+    },
+    "broken_strand": {
+     "frames": 5,
+     "defects": 5
+    },
+    "crushed": {
+     "frames": 5,
+     "defects": 5
+    },
+    "deposit": {
+     "frames": 5,
+     "defects": 5
+    },
+    "long_scratch": {
+     "frames": 5,
+     "defects": 5
+    },
+    "spaced_strand": {
+     "frames": 5,
+     "defects": 5
+    },
+    "welded_strand": {
+     "frames": 5,
+     "defects": 5
+    }
+   }
+  },
+  {
+   "fold": 3,
+   "K": "all",
+   "draw": 0,
+   "anchors_version": "be1a8bff94a752a8492b30f53bcc09bb4e778c33a1343323ee7a6530019f6673",
+   "per_class": {
+    "bent_strand": {
+     "frames": 88,
+     "defects": 9
+    },
+    "broken_strand": {
+     "frames": 320,
+     "defects": 17
+    },
+    "crushed": {
+     "frames": 225,
+     "defects": 17
+    },
+    "deposit": {
+     "frames": 331,
+     "defects": 22
+    },
+    "long_scratch": {
+     "frames": 238,
+     "defects": 13
+    },
+    "spaced_strand": {
+     "frames": 709,
+     "defects": 46
+    },
+    "welded_strand": {
+     "frames": 151,
+     "defects": 9
+    }
+   }
+  },
+  {
+   "fold": 4,
+   "K": 1,
+   "draw": 0,
+   "anchors_version": "b98d5618808d2cced2f942e1e6945254c2ba4616154a6ec6347fe2a367721a44",
+   "per_class": {
+    "bent_strand": {
+     "frames": 1,
+     "defects": 1
+    },
+    "broken_strand": {
+     "frames": 1,
+     "defects": 1
+    },
+    "crushed": {
+     "frames": 1,
+     "defects": 1
+    },
+    "deposit": {
+     "frames": 1,
+     "defects": 1
+    },
+    "long_scratch": {
+     "frames": 1,
+     "defects": 1
+    },
+    "spaced_strand": {
+     "frames": 1,
+     "defects": 1
+    },
+    "welded_strand": {
+     "frames": 1,
+     "defects": 1
+    }
+   }
+  },
+  {
+   "fold": 4,
+   "K": 1,
+   "draw": 1,
+   "anchors_version": "b405d64e94235d973af340bcdc7fef06ebc24ae740caf6e708e0191038d2cf2e",
+   "per_class": {
+    "bent_strand": {
+     "frames": 1,
+     "defects": 1
+    },
+    "broken_strand": {
+     "frames": 1,
+     "defects": 1
+    },
+    "crushed": {
+     "frames": 1,
+     "defects": 1
+    },
+    "deposit": {
+     "frames": 1,
+     "defects": 1
+    },
+    "long_scratch": {
+     "frames": 1,
+     "defects": 1
+    },
+    "spaced_strand": {
+     "frames": 1,
+     "defects": 1
+    },
+    "welded_strand": {
+     "frames": 1,
+     "defects": 1
+    }
+   }
+  },
+  {
+   "fold": 4,
+   "K": 1,
+   "draw": 2,
+   "anchors_version": "0057cbe1db519dd1c4c560d933a4d1a0e61c0b61b384e125af0da8ddf539885b",
+   "per_class": {
+    "bent_strand": {
+     "frames": 1,
+     "defects": 1
+    },
+    "broken_strand": {
+     "frames": 1,
+     "defects": 1
+    },
+    "crushed": {
+     "frames": 1,
+     "defects": 1
+    },
+    "deposit": {
+     "frames": 1,
+     "defects": 1
+    },
+    "long_scratch": {
+     "frames": 1,
+     "defects": 1
+    },
+    "spaced_strand": {
+     "frames": 1,
+     "defects": 1
+    },
+    "welded_strand": {
+     "frames": 1,
+     "defects": 1
+    }
+   }
+  },
+  {
+   "fold": 4,
+   "K": 1,
+   "draw": 3,
+   "anchors_version": "3706562428a08b6aee5c7cde69c0728dad6b4316766132e38588b89461f7ab08",
+   "per_class": {
+    "bent_strand": {
+     "frames": 1,
+     "defects": 1
+    },
+    "broken_strand": {
+     "frames": 1,
+     "defects": 1
+    },
+    "crushed": {
+     "frames": 1,
+     "defects": 1
+    },
+    "deposit": {
+     "frames": 1,
+     "defects": 1
+    },
+    "long_scratch": {
+     "frames": 1,
+     "defects": 1
+    },
+    "spaced_strand": {
+     "frames": 1,
+     "defects": 1
+    },
+    "welded_strand": {
+     "frames": 1,
+     "defects": 1
+    }
+   }
+  },
+  {
+   "fold": 4,
+   "K": 1,
+   "draw": 4,
+   "anchors_version": "2a11b1aed593d1ecd3c911bb814baba7e274edc733f29f6a2dcbd77326b57450",
+   "per_class": {
+    "bent_strand": {
+     "frames": 1,
+     "defects": 1
+    },
+    "broken_strand": {
+     "frames": 1,
+     "defects": 1
+    },
+    "crushed": {
+     "frames": 1,
+     "defects": 1
+    },
+    "deposit": {
+     "frames": 1,
+     "defects": 1
+    },
+    "long_scratch": {
+     "frames": 1,
+     "defects": 1
+    },
+    "spaced_strand": {
+     "frames": 1,
+     "defects": 1
+    },
+    "welded_strand": {
+     "frames": 1,
+     "defects": 1
+    }
+   }
+  },
+  {
+   "fold": 4,
+   "K": 3,
+   "draw": 0,
+   "anchors_version": "6f81b18e43330d4dcd0321b9d15085b716c554bd98b0214474f6c59b9fe1f298",
+   "per_class": {
+    "bent_strand": {
+     "frames": 3,
+     "defects": 3
+    },
+    "broken_strand": {
+     "frames": 3,
+     "defects": 3
+    },
+    "crushed": {
+     "frames": 3,
+     "defects": 3
+    },
+    "deposit": {
+     "frames": 3,
+     "defects": 3
+    },
+    "long_scratch": {
+     "frames": 3,
+     "defects": 3
+    },
+    "spaced_strand": {
+     "frames": 3,
+     "defects": 3
+    },
+    "welded_strand": {
+     "frames": 3,
+     "defects": 3
+    }
+   }
+  },
+  {
+   "fold": 4,
+   "K": 3,
+   "draw": 1,
+   "anchors_version": "233cd1528387da43895f3da68b3a7d825ab05a63594b2d9e068a31ef05a49dfd",
+   "per_class": {
+    "bent_strand": {
+     "frames": 3,
+     "defects": 3
+    },
+    "broken_strand": {
+     "frames": 3,
+     "defects": 3
+    },
+    "crushed": {
+     "frames": 3,
+     "defects": 3
+    },
+    "deposit": {
+     "frames": 3,
+     "defects": 3
+    },
+    "long_scratch": {
+     "frames": 3,
+     "defects": 3
+    },
+    "spaced_strand": {
+     "frames": 3,
+     "defects": 3
+    },
+    "welded_strand": {
+     "frames": 3,
+     "defects": 3
+    }
+   }
+  },
+  {
+   "fold": 4,
+   "K": 3,
+   "draw": 2,
+   "anchors_version": "d5d44d157f3cffb7d0b0044d738c626ed4cf1b115e054b82a58c1fa3a54225a1",
+   "per_class": {
+    "bent_strand": {
+     "frames": 3,
+     "defects": 3
+    },
+    "broken_strand": {
+     "frames": 3,
+     "defects": 3
+    },
+    "crushed": {
+     "frames": 3,
+     "defects": 3
+    },
+    "deposit": {
+     "frames": 3,
+     "defects": 3
+    },
+    "long_scratch": {
+     "frames": 3,
+     "defects": 3
+    },
+    "spaced_strand": {
+     "frames": 3,
+     "defects": 3
+    },
+    "welded_strand": {
+     "frames": 3,
+     "defects": 3
+    }
+   }
+  },
+  {
+   "fold": 4,
+   "K": 3,
+   "draw": 3,
+   "anchors_version": "3773afe1517f6b163d14a644eb4dcae54a22d7a3860fa0f1896f54576b5b4a8c",
+   "per_class": {
+    "bent_strand": {
+     "frames": 3,
+     "defects": 3
+    },
+    "broken_strand": {
+     "frames": 3,
+     "defects": 3
+    },
+    "crushed": {
+     "frames": 3,
+     "defects": 3
+    },
+    "deposit": {
+     "frames": 3,
+     "defects": 3
+    },
+    "long_scratch": {
+     "frames": 3,
+     "defects": 3
+    },
+    "spaced_strand": {
+     "frames": 3,
+     "defects": 3
+    },
+    "welded_strand": {
+     "frames": 3,
+     "defects": 3
+    }
+   }
+  },
+  {
+   "fold": 4,
+   "K": 3,
+   "draw": 4,
+   "anchors_version": "cf8ef36be83eb310ba0b53f07c2cbe9233cd5055d33697456b44b61668b7924e",
+   "per_class": {
+    "bent_strand": {
+     "frames": 3,
+     "defects": 3
+    },
+    "broken_strand": {
+     "frames": 3,
+     "defects": 3
+    },
+    "crushed": {
+     "frames": 3,
+     "defects": 3
+    },
+    "deposit": {
+     "frames": 3,
+     "defects": 3
+    },
+    "long_scratch": {
+     "frames": 3,
+     "defects": 3
+    },
+    "spaced_strand": {
+     "frames": 3,
+     "defects": 3
+    },
+    "welded_strand": {
+     "frames": 3,
+     "defects": 3
+    }
+   }
+  },
+  {
+   "fold": 4,
+   "K": 5,
+   "draw": 0,
+   "anchors_version": "14d393c61e51ab11bc99c5aa4d9549c2b3c07aac52a6140751f784b4dc32e1f0",
+   "per_class": {
+    "bent_strand": {
+     "frames": 5,
+     "defects": 5
+    },
+    "broken_strand": {
+     "frames": 5,
+     "defects": 5
+    },
+    "crushed": {
+     "frames": 5,
+     "defects": 5
+    },
+    "deposit": {
+     "frames": 5,
+     "defects": 5
+    },
+    "long_scratch": {
+     "frames": 5,
+     "defects": 5
+    },
+    "spaced_strand": {
+     "frames": 5,
+     "defects": 5
+    },
+    "welded_strand": {
+     "frames": 5,
+     "defects": 5
+    }
+   }
+  },
+  {
+   "fold": 4,
+   "K": 5,
+   "draw": 1,
+   "anchors_version": "dac0b87874cd0e48308a673fa5b929b52aff591eae4f27b48ffbb88688dff711",
+   "per_class": {
+    "bent_strand": {
+     "frames": 5,
+     "defects": 5
+    },
+    "broken_strand": {
+     "frames": 5,
+     "defects": 5
+    },
+    "crushed": {
+     "frames": 5,
+     "defects": 5
+    },
+    "deposit": {
+     "frames": 5,
+     "defects": 5
+    },
+    "long_scratch": {
+     "frames": 5,
+     "defects": 5
+    },
+    "spaced_strand": {
+     "frames": 5,
+     "defects": 5
+    },
+    "welded_strand": {
+     "frames": 5,
+     "defects": 5
+    }
+   }
+  },
+  {
+   "fold": 4,
+   "K": 5,
+   "draw": 2,
+   "anchors_version": "089c4710bc2725bce819c54cc890541b68368ec7877a4eb667acd5427a4e573a",
+   "per_class": {
+    "bent_strand": {
+     "frames": 5,
+     "defects": 5
+    },
+    "broken_strand": {
+     "frames": 5,
+     "defects": 5
+    },
+    "crushed": {
+     "frames": 5,
+     "defects": 5
+    },
+    "deposit": {
+     "frames": 5,
+     "defects": 5
+    },
+    "long_scratch": {
+     "frames": 5,
+     "defects": 5
+    },
+    "spaced_strand": {
+     "frames": 5,
+     "defects": 5
+    },
+    "welded_strand": {
+     "frames": 5,
+     "defects": 5
+    }
+   }
+  },
+  {
+   "fold": 4,
+   "K": 5,
+   "draw": 3,
+   "anchors_version": "a97efb2c49c12550bbbbbb564008b5e18a2c44ce70c538674d64ad970a4ee9a8",
+   "per_class": {
+    "bent_strand": {
+     "frames": 5,
+     "defects": 5
+    },
+    "broken_strand": {
+     "frames": 5,
+     "defects": 5
+    },
+    "crushed": {
+     "frames": 5,
+     "defects": 5
+    },
+    "deposit": {
+     "frames": 5,
+     "defects": 5
+    },
+    "long_scratch": {
+     "frames": 5,
+     "defects": 5
+    },
+    "spaced_strand": {
+     "frames": 5,
+     "defects": 5
+    },
+    "welded_strand": {
+     "frames": 5,
+     "defects": 5
+    }
+   }
+  },
+  {
+   "fold": 4,
+   "K": 5,
+   "draw": 4,
+   "anchors_version": "341f515901cf1de6d238485137593d594a41aaec9bf8a208f11de4a3ffcaa05d",
+   "per_class": {
+    "bent_strand": {
+     "frames": 5,
+     "defects": 5
+    },
+    "broken_strand": {
+     "frames": 5,
+     "defects": 5
+    },
+    "crushed": {
+     "frames": 5,
+     "defects": 5
+    },
+    "deposit": {
+     "frames": 5,
+     "defects": 5
+    },
+    "long_scratch": {
+     "frames": 5,
+     "defects": 5
+    },
+    "spaced_strand": {
+     "frames": 5,
+     "defects": 5
+    },
+    "welded_strand": {
+     "frames": 5,
+     "defects": 5
+    }
+   }
+  },
+  {
+   "fold": 4,
+   "K": "all",
+   "draw": 0,
+   "anchors_version": "40bad076bdcbc548758bf61ce0b875b69f9c8ac1830f288992feaa49cde32851",
+   "per_class": {
+    "bent_strand": {
+     "frames": 84,
+     "defects": 9
+    },
+    "broken_strand": {
+     "frames": 236,
+     "defects": 17
+    },
+    "crushed": {
+     "frames": 194,
+     "defects": 17
+    },
+    "deposit": {
+     "frames": 316,
+     "defects": 22
+    },
+    "long_scratch": {
+     "frames": 243,
+     "defects": 13
+    },
+    "spaced_strand": {
+     "frames": 620,
+     "defects": 45
+    },
+    "welded_strand": {
+     "frames": 142,
+     "defects": 9
+    }
+   }
+  }
+ ],
+ "s_multi_not_applicable_k_all": {},
+ "per_config": {
+  "E-crop0|S-proto": {
+   "1|mask": {
+    "cfg": "E-crop0|S-proto",
+    "K": 1,
+    "mode": "mask",
+    "n_draws": 5,
+    "top1_defect_macro7": 0.3568682643039786,
+    "top1_defect_macro7_std": 0.038137952820554856,
+    "top1_defect_macro7_ci95": [
+     0.31439796415372184,
+     0.3972464351277106
+    ],
+    "top3_defect_macro7": 0.6796264805604091,
+    "top3_defect_macro7_std": 0.035637494160475076,
+    "top1_region_macro7": 0.35563082049158856,
+    "top1_defect_macro5": 0.3362716546816547,
+    "top1_defect_per_fold": [
+     0.3714720332577475,
+     0.24487770053076177,
+     0.3212840136054422,
+     0.4536956297670583,
+     0.37389225589225594
+    ],
+    "top1_defect_per_class": {
+     "bent_strand": 0.39999999999999997,
+     "broken_strand": 0.20313419913419914,
+     "crushed": 0.35208333333333325,
+     "deposit": 0.1823428571428572,
+     "long_scratch": 0.4253235653235653,
+     "spaced_strand": 0.5184743184743185,
+     "welded_strand": 0.41671957671957677
+    }
+   },
+   "1|box": {
+    "cfg": "E-crop0|S-proto",
+    "K": 1,
+    "mode": "box",
+    "n_draws": 5,
+    "top1_defect_macro7": 0.35336501663027076,
+    "top1_defect_macro7_std": 0.024121271248179418,
+    "top1_defect_macro7_ci95": [
+     0.3226705293953136,
+     0.38229434788391076
+    ],
+    "top3_defect_macro7": 0.6962402600974479,
+    "top3_defect_macro7_std": 0.026812090680461944,
+    "top1_region_macro7": 0.3621722837745125,
+    "top1_defect_macro5": 0.34555417003461664,
+    "top1_defect_per_fold": [
+     0.371036025051553,
+     0.3339275136634972,
+     0.3054493720565149,
+     0.35982780711352136,
+     0.37900801684310087
+    ],
+    "top1_defect_per_class": {
+     "bent_strand": 0.29840659340659337,
+     "broken_strand": 0.31540484809308333,
+     "crushed": 0.3020247113997114,
+     "deposit": 0.20592185592185594,
+     "long_scratch": 0.3728330169226908,
+     "spaced_strand": 0.5315864178357419,
+     "welded_strand": 0.44737767283221824
+    }
+   },
+   "3|mask": {
+    "cfg": "E-crop0|S-proto",
+    "K": 3,
+    "mode": "mask",
+    "n_draws": 5,
+    "top1_defect_macro7": 0.5039990758687187,
+    "top1_defect_macro7_std": 0.029460989852206475,
+    "top1_defect_macro7_ci95": [
+     0.4442553413839593,
+     0.5605288679395991
+    ],
+    "top3_defect_macro7": 0.7930172951583666,
+    "top3_defect_macro7_std": 0.008425803996594601,
+    "top1_region_macro7": 0.4907923352567618,
+    "top1_defect_macro5": 0.4948791294966295,
+    "top1_defect_per_fold": [
+     0.555844671201814,
+     0.32580907527846303,
+     0.5634438775510204,
+     0.5950097917955061,
+     0.4780291005291006
+    ],
+    "top1_defect_per_class": {
+     "bent_strand": 0.46190476190476193,
+     "broken_strand": 0.3875555555555555,
+     "crushed": 0.4803125,
+     "deposit": 0.2756952380952381,
+     "long_scratch": 0.5604737484737484,
+     "spaced_strand": 0.7703586053586056,
+     "welded_strand": 0.5916931216931217
+    }
+   },
+   "3|box": {
+    "cfg": "E-crop0|S-proto",
+    "K": 3,
+    "mode": "box",
+    "n_draws": 5,
+    "top1_defect_macro7": 0.4707849601544223,
+    "top1_defect_macro7_std": 0.02403901319719417,
+    "top1_defect_macro7_ci95": [
+     0.4271355267132246,
+     0.5134298681811683
+    ],
+    "top3_defect_macro7": 0.7774761818891834,
+    "top3_defect_macro7_std": 0.013640932621758169,
+    "top1_region_macro7": 0.4779879269724393,
+    "top1_defect_macro5": 0.4779412952994515,
+    "top1_defect_per_fold": [
+     0.4912274196932582,
+     0.4013479133754712,
+     0.4894214699175016,
+     0.5133793720709304,
+     0.4332413455281103
+    ],
+    "top1_defect_per_class": {
+     "bent_strand": 0.36877197802197803,
+     "broken_strand": 0.3938243266537384,
+     "crushed": 0.4858181818181818,
+     "deposit": 0.34162990855298553,
+     "long_scratch": 0.48273704933351674,
+     "spaced_strand": 0.6856970101388351,
+     "welded_strand": 0.5370162665617211
+    }
+   },
+   "5|mask": {
+    "cfg": "E-crop0|S-proto",
+    "K": 5,
+    "mode": "mask",
+    "n_draws": 5,
+    "top1_defect_macro7": 0.5469124747178318,
+    "top1_defect_macro7_std": 0.03457638714330527,
+    "top1_defect_macro7_ci95": [
+     0.48706579057292737,
+     0.6047919795875015
+    ],
+    "top3_defect_macro7": 0.8254641458462887,
+    "top3_defect_macro7_std": 0.02921298002317658,
+    "top1_region_macro7": 0.5350523308201272,
+    "top1_defect_macro5": 0.5587356656631657,
+    "top1_defect_per_fold": [
+     0.5766402116402117,
+     0.4024437467294611,
+     0.6051870748299321,
+     0.667346165739023,
+     0.4925562770562771
+    ],
+    "top1_defect_per_class": {
+     "bent_strand": 0.43238095238095237,
+     "broken_strand": 0.4045310245310245,
+     "crushed": 0.5748958333333333,
+     "deposit": 0.3849904761904763,
+     "long_scratch": 0.6152625152625152,
+     "spaced_strand": 0.813998478998479,
+     "welded_strand": 0.6023280423280422
+    }
+   },
+   "5|box": {
+    "cfg": "E-crop0|S-proto",
+    "K": 5,
+    "mode": "box",
+    "n_draws": 5,
+    "top1_defect_macro7": 0.5225913180432107,
+    "top1_defect_macro7_std": 0.022407120945393065,
+    "top1_defect_macro7_ci95": [
+     0.4744884913116107,
+     0.5663772426364161
+    ],
+    "top3_defect_macro7": 0.8164133490791942,
+    "top3_defect_macro7_std": 0.021400180391458305,
+    "top1_region_macro7": 0.5386980273382415,
+    "top1_defect_macro5": 0.5361738285701146,
+    "top1_defect_per_fold": [
+     0.5336478167565124,
+     0.49044609845275033,
+     0.5168960000904445,
+     0.5747015207015208,
+     0.4763157889418394
+    ],
+    "top1_defect_per_class": {
+     "bent_strand": 0.39919780219780227,
+     "broken_strand": 0.37354151763269405,
+     "crushed": 0.574671176046176,
+     "deposit": 0.4365752623444932,
+     "long_scratch": 0.5546572125036799,
+     "spaced_strand": 0.74142397432353,
+     "welded_strand": 0.5780722812540995
+    }
+   },
+   "all|mask": {
+    "cfg": "E-crop0|S-proto",
+    "K": "all",
+    "mode": "mask",
+    "n_draws": 1,
+    "top1_defect_macro7": 0.626995140379069,
+    "top1_defect_macro7_std": 0.0,
+    "top1_defect_macro7_ci95": [
+     0.5523771707746886,
+     0.6973441713650032
+    ],
+    "top3_defect_macro7": 0.8707369950405665,
+    "top3_defect_macro7_std": 0.0,
+    "top1_region_macro7": 0.6365097298067601,
+    "top1_defect_macro5": 0.643295842033342,
+    "top1_defect_per_fold": [
+     0.6143896447467876,
+     0.5233124018838305,
+     0.6911564625850339,
+     0.8248015873015871,
+     0.5322186147186146
+    ],
+    "top1_defect_per_class": {
+     "bent_strand": 0.49523809523809526,
+     "broken_strand": 0.3752813852813853,
+     "crushed": 0.7369791666666665,
+     "deposit": 0.5457619047619048,
+     "long_scratch": 0.6696214896214896,
+     "spaced_strand": 0.8888352638352638,
+     "welded_strand": 0.6772486772486773
+    }
+   },
+   "all|box": {
+    "cfg": "E-crop0|S-proto",
+    "K": "all",
+    "mode": "box",
+    "n_draws": 1,
+    "top1_defect_macro7": 0.6169584941030603,
+    "top1_defect_macro7_std": 0.0,
+    "top1_defect_macro7_ci95": [
+     0.5553393306060139,
+     0.6751633140482481
+    ],
+    "top3_defect_macro7": 0.8495490858322979,
+    "top3_defect_macro7_std": 0.0,
+    "top1_region_macro7": 0.661709332290667,
+    "top1_defect_macro5": 0.6554522647046575,
+    "top1_defect_per_fold": [
+     0.5857612826556925,
+     0.6015309277765724,
+     0.523665983487412,
+     0.7314421689421691,
+     0.639004169849758
+    ],
+    "top1_defect_per_class": {
+     "bent_strand": 0.37932692307692306,
+     "broken_strand": 0.5622252747252746,
+     "crushed": 0.7525820707070706,
+     "deposit": 0.5980660365275748,
+     "long_scratch": 0.5844203313292988,
+     "spaced_strand": 0.7799676102340681,
+     "welded_strand": 0.6621212121212121
+    }
+   }
+  },
+  "E-crop0|S-knn": {
+   "1|mask": {
+    "cfg": "E-crop0|S-knn",
+    "K": 1,
+    "mode": "mask",
+    "n_draws": 5,
+    "top1_defect_macro7": 0.3568682643039786,
+    "top1_defect_macro7_std": 0.038137952820554856,
+    "top1_defect_macro7_ci95": [
+     0.31439796415372184,
+     0.3972464351277106
+    ],
+    "top3_defect_macro7": 0.6796264805604091,
+    "top3_defect_macro7_std": 0.035637494160475076,
+    "top1_region_macro7": 0.35563082049158856,
+    "top1_defect_macro5": 0.3362716546816547,
+    "top1_defect_per_fold": [
+     0.3714720332577475,
+     0.24487770053076177,
+     0.3212840136054422,
+     0.4536956297670583,
+     0.37389225589225594
+    ],
+    "top1_defect_per_class": {
+     "bent_strand": 0.39999999999999997,
+     "broken_strand": 0.20313419913419914,
+     "crushed": 0.35208333333333325,
+     "deposit": 0.1823428571428572,
+     "long_scratch": 0.4253235653235653,
+     "spaced_strand": 0.5184743184743185,
+     "welded_strand": 0.41671957671957677
+    }
+   },
+   "1|box": {
+    "cfg": "E-crop0|S-knn",
+    "K": 1,
+    "mode": "box",
+    "n_draws": 5,
+    "top1_defect_macro7": 0.35336501663027076,
+    "top1_defect_macro7_std": 0.024121271248179418,
+    "top1_defect_macro7_ci95": [
+     0.3226705293953136,
+     0.38229434788391076
+    ],
+    "top3_defect_macro7": 0.6962402600974479,
+    "top3_defect_macro7_std": 0.026812090680461944,
+    "top1_region_macro7": 0.3621722837745125,
+    "top1_defect_macro5": 0.34555417003461664,
+    "top1_defect_per_fold": [
+     0.371036025051553,
+     0.3339275136634972,
+     0.3054493720565149,
+     0.35982780711352136,
+     0.37900801684310087
+    ],
+    "top1_defect_per_class": {
+     "bent_strand": 0.29840659340659337,
+     "broken_strand": 0.31540484809308333,
+     "crushed": 0.3020247113997114,
+     "deposit": 0.20592185592185594,
+     "long_scratch": 0.3728330169226908,
+     "spaced_strand": 0.5315864178357419,
+     "welded_strand": 0.44737767283221824
+    }
+   },
+   "3|mask": {
+    "cfg": "E-crop0|S-knn",
+    "K": 3,
+    "mode": "mask",
+    "n_draws": 5,
+    "top1_defect_macro7": 0.4895243624797196,
+    "top1_defect_macro7_std": 0.030821407337776482,
+    "top1_defect_macro7_ci95": [
+     0.43730075662396334,
+     0.5407655266838532
+    ],
+    "top3_defect_macro7": 0.7741663688985116,
+    "top3_defect_macro7_std": 0.010949108943249533,
+    "top1_region_macro7": 0.47466027043061826,
+    "top1_defect_macro5": 0.4657997159372159,
+    "top1_defect_per_fold": [
+     0.5497694633408919,
+     0.3301098901098901,
+     0.5600085034013605,
+     0.548188260152546,
+     0.44233597883597886
+    ],
+    "top1_defect_per_class": {
+     "bent_strand": 0.5047619047619047,
+     "broken_strand": 0.44190476190476186,
+     "crushed": 0.4253125,
+     "deposit": 0.24738095238095237,
+     "long_scratch": 0.574915750915751,
+     "spaced_strand": 0.6394846144846147,
+     "welded_strand": 0.5929100529100528
+    }
+   },
+   "3|box": {
+    "cfg": "E-crop0|S-knn",
+    "K": 3,
+    "mode": "box",
+    "n_draws": 5,
+    "top1_defect_macro7": 0.45224757193060733,
+    "top1_defect_macro7_std": 0.02607767769330553,
+    "top1_defect_macro7_ci95": [
+     0.4143453606532684,
+     0.49189761026437245
+    ],
+    "top3_defect_macro7": 0.7675116644750124,
+    "top3_defect_macro7_std": 0.022552725426676377,
+    "top1_region_macro7": 0.4574676796421585,
+    "top1_defect_macro5": 0.4400402343419384,
+    "top1_defect_per_fold": [
+     0.49049869276111513,
+     0.40332278795946835,
+     0.47350330445568545,
+     0.4954407223368262,
+     0.3804280636497023
+    ],
+    "top1_defect_per_class": {
+     "bent_strand": 0.4123736263736264,
+     "broken_strand": 0.37057494433670907,
+     "crushed": 0.4292169913419914,
+     "deposit": 0.29199394622471553,
+     "long_scratch": 0.46733262510436424,
+     "spaced_strand": 0.641082664701912,
+     "welded_strand": 0.5531582054309326
+    }
+   },
+   "5|mask": {
+    "cfg": "E-crop0|S-knn",
+    "K": 5,
+    "mode": "mask",
+    "n_draws": 5,
+    "top1_defect_macro7": 0.5365302202998631,
+    "top1_defect_macro7_std": 0.029105591558755334,
+    "top1_defect_macro7_ci95": [
+     0.47590863106469045,
+     0.5938916138000355
+    ],
+    "top3_defect_macro7": 0.8239543772525915,
+    "top3_defect_macro7_std": 0.013561065193386486,
+    "top1_region_macro7": 0.5228434375002883,
+    "top1_defect_macro5": 0.5263486576261577,
+    "top1_defect_per_fold": [
+     0.5510959939531369,
+     0.40287964416535843,
+     0.6134863945578232,
+     0.6596624407338691,
+     0.4893393458393458
+    ],
+    "top1_defect_per_class": {
+     "bent_strand": 0.5590476190476191,
+     "broken_strand": 0.4256103896103896,
+     "crushed": 0.5394791666666667,
+     "deposit": 0.36722857142857146,
+     "long_scratch": 0.6305934065934066,
+     "spaced_strand": 0.668831753831754,
+     "welded_strand": 0.5649206349206349
+    }
+   },
+   "5|box": {
+    "cfg": "E-crop0|S-knn",
+    "K": 5,
+    "mode": "box",
+    "n_draws": 5,
+    "top1_defect_macro7": 0.5206770571738264,
+    "top1_defect_macro7_std": 0.015051666477669999,
+    "top1_defect_macro7_ci95": [
+     0.48436820695916294,
+     0.5553319555346451
+    ],
+    "top3_defect_macro7": 0.8094776824982215,
+    "top3_defect_macro7_std": 0.02072594595040564,
+    "top1_region_macro7": 0.5349086355640363,
+    "top1_defect_macro5": 0.5167323930051426,
+    "top1_defect_per_fold": [
+     0.5387570423595268,
+     0.4854253131809356,
+     0.5309420605849178,
+     0.5721310295044061,
+     0.4456408270378859
+    ],
+    "top1_defect_per_class": {
+     "bent_strand": 0.48384340659340663,
+     "broken_strand": 0.3804619837678661,
+     "crushed": 0.5326780303030303,
+     "deposit": 0.3785016265785498,
+     "long_scratch": 0.5792944887238365,
+     "spaced_strand": 0.7127258356524304,
+     "welded_strand": 0.5772340285976649
+    }
+   },
+   "all|mask": {
+    "cfg": "E-crop0|S-knn",
+    "K": "all",
+    "mode": "mask",
+    "n_draws": 1,
+    "top1_defect_macro7": 0.7077148918756062,
+    "top1_defect_macro7_std": 0.0,
+    "top1_defect_macro7_ci95": [
+     0.6342834094792461,
+     0.7785868939717994
+    ],
+    "top3_defect_macro7": 0.9124358835876692,
+    "top3_defect_macro7_std": 0.0,
+    "top1_region_macro7": 0.7078020941656017,
+    "top1_defect_macro5": 0.7277849756099756,
+    "top1_defect_per_fold": [
+     0.753968253968254,
+     0.6304788069073783,
+     0.793452380952381,
+     0.7584505772005771,
+     0.6457407407407408
+    ],
+    "top1_defect_per_class": {
+     "bent_strand": 0.5523809523809524,
+     "broken_strand": 0.7096825396825397,
+     "crushed": 0.546875,
+     "deposit": 0.5718571428571428,
+     "long_scratch": 0.8276068376068376,
+     "spaced_strand": 0.9829033579033579,
+     "welded_strand": 0.7626984126984128
+    }
+   },
+   "all|box": {
+    "cfg": "E-crop0|S-knn",
+    "K": "all",
+    "mode": "box",
+    "n_draws": 1,
+    "top1_defect_macro7": 0.6945800458630569,
+    "top1_defect_macro7_std": 0.0,
+    "top1_defect_macro7_ci95": [
+     0.6377757892577562,
+     0.7514327953074263
+    ],
+    "top3_defect_macro7": 0.8821605555885613,
+    "top3_defect_macro7_std": 0.0,
+    "top1_region_macro7": 0.7057269923933296,
+    "top1_defect_macro5": 0.7424955640417793,
+    "top1_defect_per_fold": [
+     0.722403194918723,
+     0.6632259407259407,
+     0.7529903628117912,
+     0.7893283105783107,
+     0.5253593230221382
+    ],
+    "top1_defect_per_class": {
+     "bent_strand": 0.46798076923076926,
+     "broken_strand": 0.7278487574516987,
+     "crushed": 0.6145734126984126,
+     "deposit": 0.6304142438757824,
+     "long_scratch": 0.769760395100069,
+     "spaced_strand": 0.9698810110829341,
+     "welded_strand": 0.6816017316017315
+    }
+   }
+  },
+  "E-crop0|S-multi": {
+   "1|mask": {
+    "cfg": "E-crop0|S-multi",
+    "K": 1,
+    "mode": "mask",
+    "n_draws": 5,
+    "top1_defect_macro7": 0.3568682643039786,
+    "top1_defect_macro7_std": 0.038137952820554856,
+    "top1_defect_macro7_ci95": [
+     0.31439796415372184,
+     0.3972464351277106
+    ],
+    "top3_defect_macro7": 0.6796264805604091,
+    "top3_defect_macro7_std": 0.035637494160475076,
+    "top1_region_macro7": 0.35563082049158856,
+    "top1_defect_macro5": 0.3362716546816547,
+    "top1_defect_per_fold": [
+     0.3714720332577475,
+     0.24487770053076177,
+     0.3212840136054422,
+     0.4536956297670583,
+     0.37389225589225594
+    ],
+    "top1_defect_per_class": {
+     "bent_strand": 0.39999999999999997,
+     "broken_strand": 0.20313419913419914,
+     "crushed": 0.35208333333333325,
+     "deposit": 0.1823428571428572,
+     "long_scratch": 0.4253235653235653,
+     "spaced_strand": 0.5184743184743185,
+     "welded_strand": 0.41671957671957677
+    }
+   },
+   "1|box": {
+    "cfg": "E-crop0|S-multi",
+    "K": 1,
+    "mode": "box",
+    "n_draws": 5,
+    "top1_defect_macro7": 0.35336501663027076,
+    "top1_defect_macro7_std": 0.024121271248179418,
+    "top1_defect_macro7_ci95": [
+     0.3226705293953136,
+     0.38229434788391076
+    ],
+    "top3_defect_macro7": 0.6962402600974479,
+    "top3_defect_macro7_std": 0.026812090680461944,
+    "top1_region_macro7": 0.3621722837745125,
+    "top1_defect_macro5": 0.34555417003461664,
+    "top1_defect_per_fold": [
+     0.371036025051553,
+     0.3339275136634972,
+     0.3054493720565149,
+     0.35982780711352136,
+     0.37900801684310087
+    ],
+    "top1_defect_per_class": {
+     "bent_strand": 0.29840659340659337,
+     "broken_strand": 0.31540484809308333,
+     "crushed": 0.3020247113997114,
+     "deposit": 0.20592185592185594,
+     "long_scratch": 0.3728330169226908,
+     "spaced_strand": 0.5315864178357419,
+     "welded_strand": 0.44737767283221824
+    }
+   },
+   "3|mask": {
+    "cfg": "E-crop0|S-multi",
+    "K": 3,
+    "mode": "mask",
+    "n_draws": 5,
+    "top1_defect_macro7": 0.5039990758687187,
+    "top1_defect_macro7_std": 0.029460989852206475,
+    "top1_defect_macro7_ci95": [
+     0.4442553413839593,
+     0.5605288679395991
+    ],
+    "top3_defect_macro7": 0.7930172951583666,
+    "top3_defect_macro7_std": 0.008425803996594601,
+    "top1_region_macro7": 0.4907923352567618,
+    "top1_defect_macro5": 0.4948791294966295,
+    "top1_defect_per_fold": [
+     0.555844671201814,
+     0.32580907527846303,
+     0.5634438775510204,
+     0.5950097917955061,
+     0.4780291005291006
+    ],
+    "top1_defect_per_class": {
+     "bent_strand": 0.46190476190476193,
+     "broken_strand": 0.3875555555555555,
+     "crushed": 0.4803125,
+     "deposit": 0.2756952380952381,
+     "long_scratch": 0.5604737484737484,
+     "spaced_strand": 0.7703586053586056,
+     "welded_strand": 0.5916931216931217
+    }
+   },
+   "3|box": {
+    "cfg": "E-crop0|S-multi",
+    "K": 3,
+    "mode": "box",
+    "n_draws": 5,
+    "top1_defect_macro7": 0.4707849601544223,
+    "top1_defect_macro7_std": 0.02403901319719417,
+    "top1_defect_macro7_ci95": [
+     0.4271355267132246,
+     0.5134298681811683
+    ],
+    "top3_defect_macro7": 0.7774761818891834,
+    "top3_defect_macro7_std": 0.013640932621758169,
+    "top1_region_macro7": 0.4779879269724393,
+    "top1_defect_macro5": 0.4779412952994515,
+    "top1_defect_per_fold": [
+     0.4912274196932582,
+     0.4013479133754712,
+     0.4894214699175016,
+     0.5133793720709304,
+     0.4332413455281103
+    ],
+    "top1_defect_per_class": {
+     "bent_strand": 0.36877197802197803,
+     "broken_strand": 0.3938243266537384,
+     "crushed": 0.4858181818181818,
+     "deposit": 0.34162990855298553,
+     "long_scratch": 0.48273704933351674,
+     "spaced_strand": 0.6856970101388351,
+     "welded_strand": 0.5370162665617211
+    }
+   },
+   "5|mask": {
+    "cfg": "E-crop0|S-multi",
+    "K": 5,
+    "mode": "mask",
+    "n_draws": 5,
+    "top1_defect_macro7": 0.5469124747178318,
+    "top1_defect_macro7_std": 0.03457638714330527,
+    "top1_defect_macro7_ci95": [
+     0.48706579057292737,
+     0.6047919795875015
+    ],
+    "top3_defect_macro7": 0.8254641458462887,
+    "top3_defect_macro7_std": 0.02921298002317658,
+    "top1_region_macro7": 0.5350523308201272,
+    "top1_defect_macro5": 0.5587356656631657,
+    "top1_defect_per_fold": [
+     0.5766402116402117,
+     0.4024437467294611,
+     0.6051870748299321,
+     0.667346165739023,
+     0.4925562770562771
+    ],
+    "top1_defect_per_class": {
+     "bent_strand": 0.43238095238095237,
+     "broken_strand": 0.4045310245310245,
+     "crushed": 0.5748958333333333,
+     "deposit": 0.3849904761904763,
+     "long_scratch": 0.6152625152625152,
+     "spaced_strand": 0.813998478998479,
+     "welded_strand": 0.6023280423280422
+    }
+   },
+   "5|box": {
+    "cfg": "E-crop0|S-multi",
+    "K": 5,
+    "mode": "box",
+    "n_draws": 5,
+    "top1_defect_macro7": 0.5225913180432107,
+    "top1_defect_macro7_std": 0.022407120945393065,
+    "top1_defect_macro7_ci95": [
+     0.4744884913116107,
+     0.5663772426364161
+    ],
+    "top3_defect_macro7": 0.8164133490791942,
+    "top3_defect_macro7_std": 0.021400180391458305,
+    "top1_region_macro7": 0.5386980273382415,
+    "top1_defect_macro5": 0.5361738285701146,
+    "top1_defect_per_fold": [
+     0.5336478167565124,
+     0.49044609845275033,
+     0.5168960000904445,
+     0.5747015207015208,
+     0.4763157889418394
+    ],
+    "top1_defect_per_class": {
+     "bent_strand": 0.39919780219780227,
+     "broken_strand": 0.37354151763269405,
+     "crushed": 0.574671176046176,
+     "deposit": 0.4365752623444932,
+     "long_scratch": 0.5546572125036799,
+     "spaced_strand": 0.74142397432353,
+     "welded_strand": 0.5780722812540995
+    }
+   },
+   "all|mask": {
+    "cfg": "E-crop0|S-multi",
+    "K": "all",
+    "mode": "mask",
+    "n_draws": 1,
+    "top1_defect_macro7": 0.7164012180172893,
+    "top1_defect_macro7_std": 0.0,
+    "top1_defect_macro7_ci95": [
+     0.6492279774945189,
+     0.7846405304604978
+    ],
+    "top3_defect_macro7": 0.9142382496311069,
+    "top3_defect_macro7_std": 0.0,
+    "top1_region_macro7": 0.7100477519603239,
+    "top1_defect_macro5": 0.7559775782400782,
+    "top1_defect_per_fold": [
+     0.6967687074829932,
+     0.6356043956043956,
+     0.8098639455782312,
+     0.8243055555555554,
+     0.6762854737854739
+    ],
+    "top1_defect_per_class": {
+     "bent_strand": 0.5047619047619047,
+     "broken_strand": 0.748066378066378,
+     "crushed": 0.7213541666666666,
+     "deposit": 0.5709047619047619,
+     "long_scratch": 0.7894017094017094,
+     "spaced_strand": 0.9501608751608751,
+     "welded_strand": 0.7301587301587302
+    }
+   },
+   "all|box": {
+    "cfg": "E-crop0|S-multi",
+    "K": "all",
+    "mode": "box",
+    "n_draws": 1,
+    "top1_defect_macro7": 0.7000384541996807,
+    "top1_defect_macro7_std": 0.0,
+    "top1_defect_macro7_ci95": [
+     0.6464283199896991,
+     0.7531959333324421
+    ],
+    "top3_defect_macro7": 0.9050442126599608,
+    "top3_defect_macro7_std": 0.0,
+    "top1_region_macro7": 0.7142331155189099,
+    "top1_defect_macro5": 0.7383623228471309,
+    "top1_defect_per_fold": [
+     0.6943209424575885,
+     0.6527610687802327,
+     0.720004958298609,
+     0.8129352591852592,
+     0.6210387639904447
+    ],
+    "top1_defect_per_class": {
+     "bent_strand": 0.5099038461538461,
+     "broken_strand": 0.7370376176111471,
+     "crushed": 0.7816558441558442,
+     "deposit": 0.562864699403161,
+     "long_scratch": 0.7123749552078356,
+     "spaced_strand": 0.8978784978576667,
+     "welded_strand": 0.6985537190082644
+    }
+   }
+  },
+  "E-crop25|S-proto": {
+   "1|mask": {
+    "cfg": "E-crop25|S-proto",
+    "K": 1,
+    "mode": "mask",
+    "n_draws": 5,
+    "top1_defect_macro7": 0.32407878127520984,
+    "top1_defect_macro7_std": 0.038102539215459266,
+    "top1_defect_macro7_ci95": [
+     0.28154112260191566,
+     0.3637586423491875
+    ],
+    "top3_defect_macro7": 0.6531645773895776,
+    "top3_defect_macro7_std": 0.032764054352996286,
+    "top1_region_macro7": 0.3150022467632834,
+    "top1_defect_macro5": 0.30728701336201336,
+    "top1_defect_per_fold": [
+     0.35331254724111866,
+     0.23019212080436566,
+     0.29111394557823134,
+     0.36152159348587926,
+     0.37068350168350167
+    ],
+    "top1_defect_per_class": {
+     "bent_strand": 0.34190476190476193,
+     "broken_strand": 0.1560836940836941,
+     "crushed": 0.3489583333333333,
+     "deposit": 0.16433333333333336,
+     "long_scratch": 0.42709890109890114,
+     "spaced_strand": 0.439960804960805,
+     "welded_strand": 0.39021164021164023
+    }
+   },
+   "1|box": {
+    "cfg": "E-crop25|S-proto",
+    "K": 1,
+    "mode": "box",
+    "n_draws": 5,
+    "top1_defect_macro7": 0.33223918265321,
+    "top1_defect_macro7_std": 0.037040066288642454,
+    "top1_defect_macro7_ci95": [
+     0.3024615823062975,
+     0.36201208029774523
+    ],
+    "top3_defect_macro7": 0.6593047081204018,
+    "top3_defect_macro7_std": 0.01888835756507829,
+    "top1_region_macro7": 0.3370927252383895,
+    "top1_defect_macro5": 0.32359486741996024,
+    "top1_defect_per_fold": [
+     0.4069329943118763,
+     0.30422579244451275,
+     0.24057125414268274,
+     0.31294540055903697,
+     0.3442205195209397
+    ],
+    "top1_defect_per_class": {
+     "bent_strand": 0.28487362637362634,
+     "broken_strand": 0.25705695970695974,
+     "crushed": 0.3142487373737374,
+     "deposit": 0.17672955249878325,
+     "long_scratch": 0.369190648572442,
+     "spaced_strand": 0.5007484389478789,
+     "welded_strand": 0.4228263150990424
+    }
+   },
+   "3|mask": {
+    "cfg": "E-crop25|S-proto",
+    "K": 3,
+    "mode": "mask",
+    "n_draws": 5,
+    "top1_defect_macro7": 0.456274366854724,
+    "top1_defect_macro7_std": 0.03237411919431329,
+    "top1_defect_macro7_ci95": [
+     0.39888592258207783,
+     0.5127537690234566
+    ],
+    "top3_defect_macro7": 0.7705828840793126,
+    "top3_defect_macro7_std": 0.0146192746697624,
+    "top1_region_macro7": 0.443311772598909,
+    "top1_defect_macro5": 0.4446253834378834,
+    "top1_defect_per_fold": [
+     0.49179516250944827,
+     0.2928944456903641,
+     0.5092389455782314,
+     0.5570719954648526,
+     0.4404624819624819
+    ],
+    "top1_defect_per_class": {
+     "bent_strand": 0.4571428571428572,
+     "broken_strand": 0.3271803751803752,
+     "crushed": 0.5042708333333333,
+     "deposit": 0.26109523809523816,
+     "long_scratch": 0.48854700854700855,
+     "spaced_strand": 0.642033462033462,
+     "welded_strand": 0.5136507936507937
+    }
+   },
+   "3|box": {
+    "cfg": "E-crop25|S-proto",
+    "K": 3,
+    "mode": "box",
+    "n_draws": 5,
+    "top1_defect_macro7": 0.3932228737524371,
+    "top1_defect_macro7_std": 0.036140771670131626,
+    "top1_defect_macro7_ci95": [
+     0.35185122605057506,
+     0.4350057045124317
+    ],
+    "top3_defect_macro7": 0.7441518903285139,
+    "top3_defect_macro7_std": 0.021884034545605568,
+    "top1_region_macro7": 0.3987745500289537,
+    "top1_defect_macro5": 0.40407779384645526,
+    "top1_defect_per_fold": [
+     0.4536594260352024,
+     0.30462020789309363,
+     0.3984168410954125,
+     0.41042025579038566,
+     0.36350487265613324
+    ],
+    "top1_defect_per_class": {
+     "bent_strand": 0.32573076923076927,
+     "broken_strand": 0.30407470372764495,
+     "crushed": 0.4655400432900434,
+     "deposit": 0.2808937216629524,
+     "long_scratch": 0.37371660193671064,
+     "spaced_strand": 0.5961638986149251,
+     "welded_strand": 0.40644037780401415
+    }
+   },
+   "5|mask": {
+    "cfg": "E-crop25|S-proto",
+    "K": 5,
+    "mode": "mask",
+    "n_draws": 5,
+    "top1_defect_macro7": 0.5190627121216408,
+    "top1_defect_macro7_std": 0.018065953610574646,
+    "top1_defect_macro7_ci95": [
+     0.4523788231990815,
+     0.5822108176293314
+    ],
+    "top3_defect_macro7": 0.7973216402698544,
+    "top3_defect_macro7_std": 0.025199464234241967,
+    "top1_region_macro7": 0.4999702490332876,
+    "top1_defect_macro5": 0.5040846223671224,
+    "top1_defect_per_fold": [
+     0.506662887377173,
+     0.3885915377139867,
+     0.6364455782312926,
+     0.6120462275819419,
+     0.5009862914862916
+    ],
+    "top1_defect_per_class": {
+     "bent_strand": 0.6057142857142858,
+     "broken_strand": 0.3613708513708514,
+     "crushed": 0.5205208333333333,
+     "deposit": 0.3529238095238095,
+     "long_scratch": 0.5986227106227106,
+     "spaced_strand": 0.6869849069849069,
+     "welded_strand": 0.5073015873015874
+    }
+   },
+   "5|box": {
+    "cfg": "E-crop25|S-proto",
+    "K": 5,
+    "mode": "box",
+    "n_draws": 5,
+    "top1_defect_macro7": 0.45984906216264515,
+    "top1_defect_macro7_std": 0.034310024527053284,
+    "top1_defect_macro7_ci95": [
+     0.4181793872958088,
+     0.5015832644332733
+    ],
+    "top3_defect_macro7": 0.7776456176470579,
+    "top3_defect_macro7_std": 0.019999275386354442,
+    "top1_region_macro7": 0.4638248420912584,
+    "top1_defect_macro5": 0.4854582729972893,
+    "top1_defect_per_fold": [
+     0.4942036547533442,
+     0.4736420556941622,
+     0.42336810602683617,
+     0.48393079719703097,
+     0.3890298821548822
+    ],
+    "top1_defect_per_class": {
+     "bent_strand": 0.31748901098901106,
+     "broken_strand": 0.32703759965524676,
+     "crushed": 0.5085575396825396,
+     "deposit": 0.40069861762169456,
+     "long_scratch": 0.49696316289386944,
+     "spaced_strand": 0.6940344451330959,
+     "welded_strand": 0.47416305916305923
+    }
+   },
+   "all|mask": {
+    "cfg": "E-crop25|S-proto",
+    "K": "all",
+    "mode": "mask",
+    "n_draws": 1,
+    "top1_defect_macro7": 0.5758126303304875,
+    "top1_defect_macro7_std": 0.0,
+    "top1_defect_macro7_ci95": [
+     0.49434416766196015,
+     0.6554348394129432
+    ],
+    "top3_defect_macro7": 0.8547950661254233,
+    "top3_defect_macro7_std": 0.0,
+    "top1_region_macro7": 0.5750159080266893,
+    "top1_defect_macro5": 0.6093651956901956,
+    "top1_defect_per_fold": [
+     0.5700302343159487,
+     0.5311041339612769,
+     0.6741071428571429,
+     0.7058080808080808,
+     0.4755218855218855
+    ],
+    "top1_defect_per_class": {
+     "bent_strand": 0.4571428571428572,
+     "broken_strand": 0.3548484848484848,
+     "crushed": 0.6927083333333333,
+     "deposit": 0.5492380952380953,
+     "long_scratch": 0.653894993894994,
+     "spaced_strand": 0.7961360711360711,
+     "welded_strand": 0.5267195767195767
+    }
+   },
+   "all|box": {
+    "cfg": "E-crop25|S-proto",
+    "K": "all",
+    "mode": "box",
+    "n_draws": 1,
+    "top1_defect_macro7": 0.5319898665736217,
+    "top1_defect_macro7_std": 0.0,
+    "top1_defect_macro7_ci95": [
+     0.47233556747375993,
+     0.5880104988023482
+    ],
+    "top3_defect_macro7": 0.8362729400497493,
+    "top3_defect_macro7_std": 0.0,
+    "top1_region_macro7": 0.5557564808782197,
+    "top1_defect_macro5": 0.574597213923562,
+    "top1_defect_per_fold": [
+     0.5919647697598008,
+     0.600425825743374,
+     0.39762902074410017,
+     0.5615909090909091,
+     0.45653016509634164
+    ],
+    "top1_defect_per_class": {
+     "bent_strand": 0.3076923076923077,
+     "broken_strand": 0.41244733534439415,
+     "crushed": 0.6909009740259741,
+     "deposit": 0.48645051529666916,
+     "long_scratch": 0.5626203167303712,
+     "spaced_strand": 0.7205669282204018,
+     "welded_strand": 0.5432506887052342
+    }
+   }
+  },
+  "E-crop25|S-knn": {
+   "1|mask": {
+    "cfg": "E-crop25|S-knn",
+    "K": 1,
+    "mode": "mask",
+    "n_draws": 5,
+    "top1_defect_macro7": 0.32407878127520984,
+    "top1_defect_macro7_std": 0.038102539215459266,
+    "top1_defect_macro7_ci95": [
+     0.28154112260191566,
+     0.3637586423491875
+    ],
+    "top3_defect_macro7": 0.6531645773895776,
+    "top3_defect_macro7_std": 0.032764054352996286,
+    "top1_region_macro7": 0.3150022467632834,
+    "top1_defect_macro5": 0.30728701336201336,
+    "top1_defect_per_fold": [
+     0.35331254724111866,
+     0.23019212080436566,
+     0.29111394557823134,
+     0.36152159348587926,
+     0.37068350168350167
+    ],
+    "top1_defect_per_class": {
+     "bent_strand": 0.34190476190476193,
+     "broken_strand": 0.1560836940836941,
+     "crushed": 0.3489583333333333,
+     "deposit": 0.16433333333333336,
+     "long_scratch": 0.42709890109890114,
+     "spaced_strand": 0.439960804960805,
+     "welded_strand": 0.39021164021164023
+    }
+   },
+   "1|box": {
+    "cfg": "E-crop25|S-knn",
+    "K": 1,
+    "mode": "box",
+    "n_draws": 5,
+    "top1_defect_macro7": 0.33223918265321,
+    "top1_defect_macro7_std": 0.037040066288642454,
+    "top1_defect_macro7_ci95": [
+     0.3024615823062975,
+     0.36201208029774523
+    ],
+    "top3_defect_macro7": 0.6593047081204018,
+    "top3_defect_macro7_std": 0.01888835756507829,
+    "top1_region_macro7": 0.3370927252383895,
+    "top1_defect_macro5": 0.32359486741996024,
+    "top1_defect_per_fold": [
+     0.4069329943118763,
+     0.30422579244451275,
+     0.24057125414268274,
+     0.31294540055903697,
+     0.3442205195209397
+    ],
+    "top1_defect_per_class": {
+     "bent_strand": 0.28487362637362634,
+     "broken_strand": 0.25705695970695974,
+     "crushed": 0.3142487373737374,
+     "deposit": 0.17672955249878325,
+     "long_scratch": 0.369190648572442,
+     "spaced_strand": 0.5007484389478789,
+     "welded_strand": 0.4228263150990424
+    }
+   },
+   "3|mask": {
+    "cfg": "E-crop25|S-knn",
+    "K": 3,
+    "mode": "mask",
+    "n_draws": 5,
+    "top1_defect_macro7": 0.4586746772800344,
+    "top1_defect_macro7_std": 0.02430930226220308,
+    "top1_defect_macro7_ci95": [
+     0.4021472400387894,
+     0.5115942766145173
+    ],
+    "top3_defect_macro7": 0.7560772282200854,
+    "top3_defect_macro7_std": 0.03306252634944772,
+    "top1_region_macro7": 0.45236669684492237,
+    "top1_defect_macro5": 0.4442397862872863,
+    "top1_defect_per_fold": [
+     0.5085657596371882,
+     0.2950390222022875,
+     0.47253401360544217,
+     0.5559639764996908,
+     0.4553138528138529
+    ],
+    "top1_defect_per_class": {
+     "bent_strand": 0.49047619047619045,
+     "broken_strand": 0.38531313131313133,
+     "crushed": 0.4915625,
+     "deposit": 0.2412,
+     "long_scratch": 0.5484029304029304,
+     "spaced_strand": 0.5547203697203699,
+     "welded_strand": 0.499047619047619
+    }
+   },
+   "3|box": {
+    "cfg": "E-crop25|S-knn",
+    "K": 3,
+    "mode": "box",
+    "n_draws": 5,
+    "top1_defect_macro7": 0.39104119928314923,
+    "top1_defect_macro7_std": 0.014954667148753237,
+    "top1_defect_macro7_ci95": [
+     0.3511340458473899,
+     0.4314211156622739
+    ],
+    "top3_defect_macro7": 0.7232201329617499,
+    "top3_defect_macro7_std": 0.026530353144315556,
+    "top1_region_macro7": 0.39454324249284484,
+    "top1_defect_macro5": 0.399382839694297,
+    "top1_defect_per_fold": [
+     0.46247589464825495,
+     0.30350959237972225,
+     0.4303824834777216,
+     0.4026088201120669,
+     0.32609900172190087
+    ],
+    "top1_defect_per_class": {
+     "bent_strand": 0.35035714285714287,
+     "broken_strand": 0.3003518638224521,
+     "crushed": 0.4207306998556998,
+     "deposit": 0.2755387774618543,
+     "long_scratch": 0.4134724167740472,
+     "spaced_strand": 0.5868204405574315,
+     "welded_strand": 0.39001705365341716
+    }
+   },
+   "5|mask": {
+    "cfg": "E-crop25|S-knn",
+    "K": 5,
+    "mode": "mask",
+    "n_draws": 5,
+    "top1_defect_macro7": 0.5197538259127545,
+    "top1_defect_macro7_std": 0.014512947364116745,
+    "top1_defect_macro7_ci95": [
+     0.4645433430828078,
+     0.5748694097434757
+    ],
+    "top3_defect_macro7": 0.8048017317606604,
+    "top3_defect_macro7_std": 0.010148415881756577,
+    "top1_region_macro7": 0.5213371417956708,
+    "top1_defect_macro5": 0.4889675255900256,
+    "top1_defect_per_fold": [
+     0.5727645502645503,
+     0.42307961426328766,
+     0.5872789115646259,
+     0.5942099567099566,
+     0.42201130351130356
+    ],
+    "top1_defect_per_class": {
+     "bent_strand": 0.5942857142857142,
+     "broken_strand": 0.36913419913419915,
+     "crushed": 0.49968749999999995,
+     "deposit": 0.33377142857142855,
+     "long_scratch": 0.6183858363858364,
+     "spaced_strand": 0.623858663858664,
+     "welded_strand": 0.5991534391534391
+    }
+   },
+   "5|box": {
+    "cfg": "E-crop25|S-knn",
+    "K": 5,
+    "mode": "box",
+    "n_draws": 5,
+    "top1_defect_macro7": 0.45235288392726547,
+    "top1_defect_macro7_std": 0.021250024044348403,
+    "top1_defect_macro7_ci95": [
+     0.41443613095598353,
+     0.4888886240034055
+    ],
+    "top3_defect_macro7": 0.7667498893419136,
+    "top3_defect_macro7_std": 0.01256586697688398,
+    "top1_region_macro7": 0.4614624022952646,
+    "top1_defect_macro5": 0.45767740362699244,
+    "top1_defect_per_fold": [
+     0.49923231208634933,
+     0.4269131304528834,
+     0.41402067142146504,
+     0.4851121699368453,
+     0.39682255528474014
+    ],
+    "top1_defect_per_class": {
+     "bent_strand": 0.3681428571428572,
+     "broken_strand": 0.31970642821231054,
+     "crushed": 0.43384884559884557,
+     "deposit": 0.35983956214725443,
+     "long_scratch": 0.5156429093249746,
+     "spaced_strand": 0.6593492728515767,
+     "welded_strand": 0.5099403122130396
+    }
+   },
+   "all|mask": {
+    "cfg": "E-crop25|S-knn",
+    "K": "all",
+    "mode": "mask",
+    "n_draws": 1,
+    "top1_defect_macro7": 0.6902889379228665,
+    "top1_defect_macro7_std": 0.0,
+    "top1_defect_macro7_ci95": [
+     0.6152477926161399,
+     0.7617992954323161
+    ],
+    "top3_defect_macro7": 0.8997010479867623,
+    "top3_defect_macro7_std": 0.0,
+    "top1_region_macro7": 0.6891115001388961,
+    "top1_defect_macro5": 0.7314838781713782,
+    "top1_defect_per_fold": [
+     0.6921768707482993,
+     0.5895735217163789,
+     0.7994047619047618,
+     0.7996740362811792,
+     0.6297558922558922
+    ],
+    "top1_defect_per_class": {
+     "bent_strand": 0.42857142857142855,
+     "broken_strand": 0.7315007215007215,
+     "crushed": 0.5432291666666665,
+     "deposit": 0.5854761904761905,
+     "long_scratch": 0.8578632478632479,
+     "spaced_strand": 0.9393500643500643,
+     "welded_strand": 0.746031746031746
+    }
+   },
+   "all|box": {
+    "cfg": "E-crop25|S-knn",
+    "K": "all",
+    "mode": "box",
+    "n_draws": 1,
+    "top1_defect_macro7": 0.6452253461473191,
+    "top1_defect_macro7_std": 0.0,
+    "top1_defect_macro7_ci95": [
+     0.5897397238709348,
+     0.7004408019831379
+    ],
+    "top3_defect_macro7": 0.8677253223813712,
+    "top3_defect_macro7_std": 0.0,
+    "top1_region_macro7": 0.6531243883432205,
+    "top1_defect_macro5": 0.7051979354886976,
+    "top1_defect_per_fold": [
+     0.6565821867918141,
+     0.6712948427234141,
+     0.660151753008896,
+     0.682165750915751,
+     0.5341009686702965
+    ],
+    "top1_defect_per_class": {
+     "bent_strand": 0.3573626373626374,
+     "broken_strand": 0.6247651009121598,
+     "crushed": 0.5478616522366522,
+     "deposit": 0.6289082712159636,
+     "long_scratch": 0.7565772580378558,
+     "spaced_strand": 0.9678773950408565,
+     "welded_strand": 0.6332251082251081
+    }
+   }
+  },
+  "E-crop25|S-multi": {
+   "1|mask": {
+    "cfg": "E-crop25|S-multi",
+    "K": 1,
+    "mode": "mask",
+    "n_draws": 5,
+    "top1_defect_macro7": 0.32407878127520984,
+    "top1_defect_macro7_std": 0.038102539215459266,
+    "top1_defect_macro7_ci95": [
+     0.28154112260191566,
+     0.3637586423491875
+    ],
+    "top3_defect_macro7": 0.6531645773895776,
+    "top3_defect_macro7_std": 0.032764054352996286,
+    "top1_region_macro7": 0.3150022467632834,
+    "top1_defect_macro5": 0.30728701336201336,
+    "top1_defect_per_fold": [
+     0.35331254724111866,
+     0.23019212080436566,
+     0.29111394557823134,
+     0.36152159348587926,
+     0.37068350168350167
+    ],
+    "top1_defect_per_class": {
+     "bent_strand": 0.34190476190476193,
+     "broken_strand": 0.1560836940836941,
+     "crushed": 0.3489583333333333,
+     "deposit": 0.16433333333333336,
+     "long_scratch": 0.42709890109890114,
+     "spaced_strand": 0.439960804960805,
+     "welded_strand": 0.39021164021164023
+    }
+   },
+   "1|box": {
+    "cfg": "E-crop25|S-multi",
+    "K": 1,
+    "mode": "box",
+    "n_draws": 5,
+    "top1_defect_macro7": 0.33223918265321,
+    "top1_defect_macro7_std": 0.037040066288642454,
+    "top1_defect_macro7_ci95": [
+     0.3024615823062975,
+     0.36201208029774523
+    ],
+    "top3_defect_macro7": 0.6593047081204018,
+    "top3_defect_macro7_std": 0.01888835756507829,
+    "top1_region_macro7": 0.3370927252383895,
+    "top1_defect_macro5": 0.32359486741996024,
+    "top1_defect_per_fold": [
+     0.4069329943118763,
+     0.30422579244451275,
+     0.24057125414268274,
+     0.31294540055903697,
+     0.3442205195209397
+    ],
+    "top1_defect_per_class": {
+     "bent_strand": 0.28487362637362634,
+     "broken_strand": 0.25705695970695974,
+     "crushed": 0.3142487373737374,
+     "deposit": 0.17672955249878325,
+     "long_scratch": 0.369190648572442,
+     "spaced_strand": 0.5007484389478789,
+     "welded_strand": 0.4228263150990424
+    }
+   },
+   "3|mask": {
+    "cfg": "E-crop25|S-multi",
+    "K": 3,
+    "mode": "mask",
+    "n_draws": 5,
+    "top1_defect_macro7": 0.456274366854724,
+    "top1_defect_macro7_std": 0.03237411919431329,
+    "top1_defect_macro7_ci95": [
+     0.39888592258207783,
+     0.5127537690234566
+    ],
+    "top3_defect_macro7": 0.7705828840793126,
+    "top3_defect_macro7_std": 0.0146192746697624,
+    "top1_region_macro7": 0.443311772598909,
+    "top1_defect_macro5": 0.4446253834378834,
+    "top1_defect_per_fold": [
+     0.49179516250944827,
+     0.2928944456903641,
+     0.5092389455782314,
+     0.5570719954648526,
+     0.4404624819624819
+    ],
+    "top1_defect_per_class": {
+     "bent_strand": 0.4571428571428572,
+     "broken_strand": 0.3271803751803752,
+     "crushed": 0.5042708333333333,
+     "deposit": 0.26109523809523816,
+     "long_scratch": 0.48854700854700855,
+     "spaced_strand": 0.642033462033462,
+     "welded_strand": 0.5136507936507937
+    }
+   },
+   "3|box": {
+    "cfg": "E-crop25|S-multi",
+    "K": 3,
+    "mode": "box",
+    "n_draws": 5,
+    "top1_defect_macro7": 0.3932228737524371,
+    "top1_defect_macro7_std": 0.036140771670131626,
+    "top1_defect_macro7_ci95": [
+     0.35185122605057506,
+     0.4350057045124317
+    ],
+    "top3_defect_macro7": 0.7441518903285139,
+    "top3_defect_macro7_std": 0.021884034545605568,
+    "top1_region_macro7": 0.3987745500289537,
+    "top1_defect_macro5": 0.40407779384645526,
+    "top1_defect_per_fold": [
+     0.4536594260352024,
+     0.30462020789309363,
+     0.3984168410954125,
+     0.41042025579038566,
+     0.36350487265613324
+    ],
+    "top1_defect_per_class": {
+     "bent_strand": 0.32573076923076927,
+     "broken_strand": 0.30407470372764495,
+     "crushed": 0.4655400432900434,
+     "deposit": 0.2808937216629524,
+     "long_scratch": 0.37371660193671064,
+     "spaced_strand": 0.5961638986149251,
+     "welded_strand": 0.40644037780401415
+    }
+   },
+   "5|mask": {
+    "cfg": "E-crop25|S-multi",
+    "K": 5,
+    "mode": "mask",
+    "n_draws": 5,
+    "top1_defect_macro7": 0.5190627121216408,
+    "top1_defect_macro7_std": 0.018065953610574646,
+    "top1_defect_macro7_ci95": [
+     0.4523788231990815,
+     0.5822108176293314
+    ],
+    "top3_defect_macro7": 0.7973216402698544,
+    "top3_defect_macro7_std": 0.025199464234241967,
+    "top1_region_macro7": 0.4999702490332876,
+    "top1_defect_macro5": 0.5040846223671224,
+    "top1_defect_per_fold": [
+     0.506662887377173,
+     0.3885915377139867,
+     0.6364455782312926,
+     0.6120462275819419,
+     0.5009862914862916
+    ],
+    "top1_defect_per_class": {
+     "bent_strand": 0.6057142857142858,
+     "broken_strand": 0.3613708513708514,
+     "crushed": 0.5205208333333333,
+     "deposit": 0.3529238095238095,
+     "long_scratch": 0.5986227106227106,
+     "spaced_strand": 0.6869849069849069,
+     "welded_strand": 0.5073015873015874
+    }
+   },
+   "5|box": {
+    "cfg": "E-crop25|S-multi",
+    "K": 5,
+    "mode": "box",
+    "n_draws": 5,
+    "top1_defect_macro7": 0.45984906216264515,
+    "top1_defect_macro7_std": 0.034310024527053284,
+    "top1_defect_macro7_ci95": [
+     0.4181793872958088,
+     0.5015832644332733
+    ],
+    "top3_defect_macro7": 0.7776456176470579,
+    "top3_defect_macro7_std": 0.019999275386354442,
+    "top1_region_macro7": 0.4638248420912584,
+    "top1_defect_macro5": 0.4854582729972893,
+    "top1_defect_per_fold": [
+     0.4942036547533442,
+     0.4736420556941622,
+     0.42336810602683617,
+     0.48393079719703097,
+     0.3890298821548822
+    ],
+    "top1_defect_per_class": {
+     "bent_strand": 0.31748901098901106,
+     "broken_strand": 0.32703759965524676,
+     "crushed": 0.5085575396825396,
+     "deposit": 0.40069861762169456,
+     "long_scratch": 0.49696316289386944,
+     "spaced_strand": 0.6940344451330959,
+     "welded_strand": 0.47416305916305923
+    }
+   },
+   "all|mask": {
+    "cfg": "E-crop25|S-multi",
+    "K": "all",
+    "mode": "mask",
+    "n_draws": 1,
+    "top1_defect_macro7": 0.6758952276541563,
+    "top1_defect_macro7_std": 0.0,
+    "top1_defect_macro7_ci95": [
+     0.60725593683569,
+     0.7483579299102258
+    ],
+    "top3_defect_macro7": 0.9104585252263824,
+    "top3_defect_macro7_std": 0.0,
+    "top1_region_macro7": 0.6769379218390041,
+    "top1_defect_macro5": 0.6991104615729615,
+    "top1_defect_per_fold": [
+     0.5761999244142102,
+     0.6543208492188084,
+     0.7699829931972789,
+     0.8390422077922076,
+     0.6578751803751803
+    ],
+    "top1_defect_per_class": {
+     "bent_strand": 0.4571428571428572,
+     "broken_strand": 0.6580375180375181,
+     "crushed": 0.6463541666666667,
+     "deposit": 0.5439523809523811,
+     "long_scratch": 0.7794505494505495,
+     "spaced_strand": 0.8677576927576928,
+     "welded_strand": 0.7785714285714286
+    }
+   },
+   "all|box": {
+    "cfg": "E-crop25|S-multi",
+    "K": "all",
+    "mode": "box",
+    "n_draws": 1,
+    "top1_defect_macro7": 0.6529864560852519,
+    "top1_defect_macro7_std": 0.0,
+    "top1_defect_macro7_ci95": [
+     0.5895291899884959,
+     0.7119173280875556
+    ],
+    "top3_defect_macro7": 0.8786708758016347,
+    "top3_defect_macro7_std": 0.0,
+    "top1_region_macro7": 0.656358873620753,
+    "top1_defect_macro5": 0.700111042858448,
+    "top1_defect_per_fold": [
+     0.662817836350445,
+     0.6308965840586049,
+     0.752074329256869,
+     0.6564300183943041,
+     0.5449396677863064
+    ],
+    "top1_defect_per_class": {
+     "bent_strand": 0.4355769230769231,
+     "broken_strand": 0.6539079939668174,
+     "crushed": 0.6985768398268398,
+     "deposit": 0.5535549920165305,
+     "long_scratch": 0.7160952347773,
+     "spaced_strand": 0.8784201537047525,
+     "welded_strand": 0.6347730552276006
+    }
+   }
+  },
+  "E-crop50|S-proto": {
+   "1|mask": {
+    "cfg": "E-crop50|S-proto",
+    "K": 1,
+    "mode": "mask",
+    "n_draws": 5,
+    "top1_defect_macro7": 0.2800489874525589,
+    "top1_defect_macro7_std": 0.03500319659330668,
+    "top1_defect_macro7_ci95": [
+     0.2416137924987079,
+     0.3185915209891673
+    ],
+    "top3_defect_macro7": 0.6147029799101227,
+    "top3_defect_macro7_std": 0.04163755498733555,
+    "top1_region_macro7": 0.2834193545269031,
+    "top1_defect_macro5": 0.25377228613728614,
+    "top1_defect_per_fold": [
+     0.3121806500377929,
+     0.18486304851610974,
+     0.19578231292517007,
+     0.36167826221397653,
+     0.318039923039923
+    ],
+    "top1_defect_per_class": {
+     "bent_strand": 0.3176190476190476,
+     "broken_strand": 0.143997113997114,
+     "crushed": 0.319375,
+     "deposit": 0.14937142857142857,
+     "long_scratch": 0.29859829059829057,
+     "spaced_strand": 0.35751959751959755,
+     "welded_strand": 0.37386243386243384
+    }
+   },
+   "1|box": {
+    "cfg": "E-crop50|S-proto",
+    "K": 1,
+    "mode": "box",
+    "n_draws": 5,
+    "top1_defect_macro7": 0.3117250050502179,
+    "top1_defect_macro7_std": 0.038410838333998325,
+    "top1_defect_macro7_ci95": [
+     0.2832094415214874,
+     0.3411309549241437
+    ],
+    "top3_defect_macro7": 0.629014000191999,
+    "top3_defect_macro7_std": 0.02683134537613507,
+    "top1_region_macro7": 0.30933637012511966,
+    "top1_defect_macro5": 0.2935064711617691,
+    "top1_defect_per_fold": [
+     0.33592936641228566,
+     0.309218154187112,
+     0.23710359452422944,
+     0.31889303697745247,
+     0.3293530513215387
+    ],
+    "top1_defect_per_class": {
+     "bent_strand": 0.30148351648351646,
+     "broken_strand": 0.20582733965381023,
+     "crushed": 0.33112626262626266,
+     "deposit": 0.1876065814527353,
+     "long_scratch": 0.30343183462069334,
+     "spaced_strand": 0.43954033745534404,
+     "welded_strand": 0.41305916305916307
+    }
+   },
+   "3|mask": {
+    "cfg": "E-crop50|S-proto",
+    "K": 3,
+    "mode": "mask",
+    "n_draws": 5,
+    "top1_defect_macro7": 0.4028693946336803,
+    "top1_defect_macro7_std": 0.0308571505644207,
+    "top1_defect_macro7_ci95": [
+     0.3510510477417496,
+     0.4559286889454955
+    ],
+    "top3_defect_macro7": 0.7477023067290923,
+    "top3_defect_macro7_std": 0.01429119149969133,
+    "top1_region_macro7": 0.40195897032642114,
+    "top1_defect_macro5": 0.387540962010962,
+    "top1_defect_per_fold": [
+     0.4642573696145124,
+     0.2875719518576661,
+     0.4309566326530612,
+     0.4866022469593898,
+     0.3453641173641174
+    ],
+    "top1_defect_per_class": {
+     "bent_strand": 0.4133333333333334,
+     "broken_strand": 0.3396623376623376,
+     "crushed": 0.41958333333333336,
+     "deposit": 0.23406666666666673,
+     "long_scratch": 0.4084102564102564,
+     "spaced_strand": 0.5359822159822161,
+     "welded_strand": 0.46904761904761905
+    }
+   },
+   "3|box": {
+    "cfg": "E-crop50|S-proto",
+    "K": 3,
+    "mode": "box",
+    "n_draws": 5,
+    "top1_defect_macro7": 0.3715969322290629,
+    "top1_defect_macro7_std": 0.025853255468549875,
+    "top1_defect_macro7_ci95": [
+     0.3316391546993435,
+     0.4106382611637975
+    ],
+    "top3_defect_macro7": 0.7128544988407317,
+    "top3_defect_macro7_std": 0.023875526111223955,
+    "top1_region_macro7": 0.3757109356339471,
+    "top1_defect_macro5": 0.3570948348798178,
+    "top1_defect_per_fold": [
+     0.4191530940878767,
+     0.3015965944097081,
+     0.37821674871278044,
+     0.39636026707779953,
+     0.3279430166005796
+    ],
+    "top1_defect_per_class": {
+     "bent_strand": 0.35993956043956044,
+     "broken_strand": 0.28317463549522376,
+     "crushed": 0.48981385281385287,
+     "deposit": 0.22821554513862205,
+     "long_scratch": 0.3017780272263968,
+     "spaced_strand": 0.4824921137249938,
+     "welded_strand": 0.4557647907647908
+    }
+   },
+   "5|mask": {
+    "cfg": "E-crop50|S-proto",
+    "K": 5,
+    "mode": "mask",
+    "n_draws": 5,
+    "top1_defect_macro7": 0.45781251184465466,
+    "top1_defect_macro7_std": 0.030961800482702147,
+    "top1_defect_macro7_ci95": [
+     0.39717337309483414,
+     0.5195876943014639
+    ],
+    "top3_defect_macro7": 0.7783806354663496,
+    "top3_defect_macro7_std": 0.028906041202117913,
+    "top1_region_macro7": 0.45208231852446773,
+    "top1_defect_macro5": 0.4390327546777547,
+    "top1_defect_per_fold": [
+     0.4697543461829177,
+     0.36994184047245277,
+     0.4909183673469388,
+     0.540091475984333,
+     0.4439466089466089
+    ],
+    "top1_defect_per_class": {
+     "bent_strand": 0.52,
+     "broken_strand": 0.3428946608946609,
+     "crushed": 0.42937499999999995,
+     "deposit": 0.304352380952381,
+     "long_scratch": 0.5117680097680097,
+     "spaced_strand": 0.6067737217737218,
+     "welded_strand": 0.4895238095238095
+    }
+   },
+   "5|box": {
+    "cfg": "E-crop50|S-proto",
+    "K": 5,
+    "mode": "box",
+    "n_draws": 5,
+    "top1_defect_macro7": 0.4385142534093,
+    "top1_defect_macro7_std": 0.025040483386223077,
+    "top1_defect_macro7_ci95": [
+     0.39661559683070463,
+     0.47868257342635756
+    ],
+    "top3_defect_macro7": 0.7560172746264207,
+    "top3_defect_macro7_std": 0.027689893121529325,
+    "top1_region_macro7": 0.44305253832349917,
+    "top1_defect_macro5": 0.43700291877871117,
+    "top1_defect_per_fold": [
+     0.4723459007061491,
+     0.47346575753227643,
+     0.3909184400255829,
+     0.44101491618050054,
+     0.3766252586893343
+    ],
+    "top1_defect_per_class": {
+     "bent_strand": 0.409293956043956,
+     "broken_strand": 0.3031940494146377,
+     "crushed": 0.4856881313131313,
+     "deposit": 0.3495100625869857,
+     "long_scratch": 0.44137953004121483,
+     "spaced_strand": 0.6052428205375866,
+     "welded_strand": 0.47529122392758744
+    }
+   },
+   "all|mask": {
+    "cfg": "E-crop50|S-proto",
+    "K": "all",
+    "mode": "mask",
+    "n_draws": 1,
+    "top1_defect_macro7": 0.5677142601606887,
+    "top1_defect_macro7_std": 0.0,
+    "top1_defect_macro7_ci95": [
+     0.48524011521279325,
+     0.6399034681361457
+    ],
+    "top3_defect_macro7": 0.8402401081061794,
+    "top3_defect_macro7_std": 0.0,
+    "top1_region_macro7": 0.573239152359977,
+    "top1_defect_macro5": 0.5479745673995675,
+    "top1_defect_per_fold": [
+     0.5911848072562359,
+     0.5928388278388279,
+     0.55,
+     0.6532287157287158,
+     0.5011063011063012
+    ],
+    "top1_defect_per_class": {
+     "bent_strand": 0.5761904761904761,
+     "broken_strand": 0.2964069264069264,
+     "crushed": 0.671875,
+     "deposit": 0.38695238095238094,
+     "long_scratch": 0.6405616605616605,
+     "spaced_strand": 0.7440768690768691,
+     "welded_strand": 0.6579365079365078
+    }
+   },
+   "all|box": {
+    "cfg": "E-crop50|S-proto",
+    "K": "all",
+    "mode": "box",
+    "n_draws": 1,
+    "top1_defect_macro7": 0.5020014613839223,
+    "top1_defect_macro7_std": 0.0,
+    "top1_defect_macro7_ci95": [
+     0.44542655380294877,
+     0.5552526819194532
+    ],
+    "top3_defect_macro7": 0.8161335133209562,
+    "top3_defect_macro7_std": 0.0,
+    "top1_region_macro7": 0.5219004850147989,
+    "top1_defect_macro5": 0.5172969954324408,
+    "top1_defect_per_fold": [
+     0.5496297741251157,
+     0.5802642595499738,
+     0.3962868480725623,
+     0.5333566902073396,
+     0.4175617317634125
+    ],
+    "top1_defect_per_class": {
+     "bent_strand": 0.32857142857142857,
+     "broken_strand": 0.3247323673058967,
+     "crushed": 0.7384722222222222,
+     "deposit": 0.35823450054219286,
+     "long_scratch": 0.5235415437521416,
+     "spaced_strand": 0.6415043433397506,
+     "welded_strand": 0.598953823953824
+    }
+   }
+  },
+  "E-crop50|S-knn": {
+   "1|mask": {
+    "cfg": "E-crop50|S-knn",
+    "K": 1,
+    "mode": "mask",
+    "n_draws": 5,
+    "top1_defect_macro7": 0.2800489874525589,
+    "top1_defect_macro7_std": 0.03500319659330668,
+    "top1_defect_macro7_ci95": [
+     0.2416137924987079,
+     0.3185915209891673
+    ],
+    "top3_defect_macro7": 0.6147029799101227,
+    "top3_defect_macro7_std": 0.04163755498733555,
+    "top1_region_macro7": 0.2834193545269031,
+    "top1_defect_macro5": 0.25377228613728614,
+    "top1_defect_per_fold": [
+     0.3121806500377929,
+     0.18486304851610974,
+     0.19578231292517007,
+     0.36167826221397653,
+     0.318039923039923
+    ],
+    "top1_defect_per_class": {
+     "bent_strand": 0.3176190476190476,
+     "broken_strand": 0.143997113997114,
+     "crushed": 0.319375,
+     "deposit": 0.14937142857142857,
+     "long_scratch": 0.29859829059829057,
+     "spaced_strand": 0.35751959751959755,
+     "welded_strand": 0.37386243386243384
+    }
+   },
+   "1|box": {
+    "cfg": "E-crop50|S-knn",
+    "K": 1,
+    "mode": "box",
+    "n_draws": 5,
+    "top1_defect_macro7": 0.3117250050502179,
+    "top1_defect_macro7_std": 0.038410838333998325,
+    "top1_defect_macro7_ci95": [
+     0.2832094415214874,
+     0.3411309549241437
+    ],
+    "top3_defect_macro7": 0.629014000191999,
+    "top3_defect_macro7_std": 0.02683134537613507,
+    "top1_region_macro7": 0.30933637012511966,
+    "top1_defect_macro5": 0.2935064711617691,
+    "top1_defect_per_fold": [
+     0.33592936641228566,
+     0.309218154187112,
+     0.23710359452422944,
+     0.31889303697745247,
+     0.3293530513215387
+    ],
+    "top1_defect_per_class": {
+     "bent_strand": 0.30148351648351646,
+     "broken_strand": 0.20582733965381023,
+     "crushed": 0.33112626262626266,
+     "deposit": 0.1876065814527353,
+     "long_scratch": 0.30343183462069334,
+     "spaced_strand": 0.43954033745534404,
+     "welded_strand": 0.41305916305916307
+    }
+   },
+   "3|mask": {
+    "cfg": "E-crop50|S-knn",
+    "K": 3,
+    "mode": "mask",
+    "n_draws": 5,
+    "top1_defect_macro7": 0.4326479829301258,
+    "top1_defect_macro7_std": 0.023585069920117885,
+    "top1_defect_macro7_ci95": [
+     0.38119272931029063,
+     0.4817334337871275
+    ],
+    "top3_defect_macro7": 0.7401237838809267,
+    "top3_defect_macro7_std": 0.022167375583720606,
+    "top1_region_macro7": 0.4364877151637711,
+    "top1_defect_macro5": 0.3974637898587899,
+    "top1_defect_per_fold": [
+     0.4807123960695389,
+     0.3217819391492861,
+     0.4324447278911565,
+     0.5345214904143475,
+     0.36486676286676284
+    ],
+    "top1_defect_per_class": {
+     "bent_strand": 0.4495238095238095,
+     "broken_strand": 0.43058297258297257,
+     "crushed": 0.36729166666666674,
+     "deposit": 0.24006666666666665,
+     "long_scratch": 0.45316727716727717,
+     "spaced_strand": 0.4962103662103661,
+     "welded_strand": 0.5916931216931216
+    }
+   },
+   "3|box": {
+    "cfg": "E-crop50|S-knn",
+    "K": 3,
+    "mode": "box",
+    "n_draws": 5,
+    "top1_defect_macro7": 0.37357820375951845,
+    "top1_defect_macro7_std": 0.019742607626775918,
+    "top1_defect_macro7_ci95": [
+     0.33498535763636506,
+     0.4113366150094761
+    ],
+    "top3_defect_macro7": 0.7052335678590902,
+    "top3_defect_macro7_std": 0.030391336083106114,
+    "top1_region_macro7": 0.3702745307601506,
+    "top1_defect_macro5": 0.3603008050546457,
+    "top1_defect_per_fold": [
+     0.4333124146385016,
+     0.31283770929969856,
+     0.39187689368244927,
+     0.4023701331136396,
+     0.2952812690732859
+    ],
+    "top1_defect_per_class": {
+     "bent_strand": 0.33755494505494504,
+     "broken_strand": 0.30837197083961787,
+     "crushed": 0.3990164141414142,
+     "deposit": 0.26929638737331046,
+     "long_scratch": 0.33352569456509673,
+     "spaced_strand": 0.49129355835378913,
+     "welded_strand": 0.47598845598845596
+    }
+   },
+   "5|mask": {
+    "cfg": "E-crop50|S-knn",
+    "K": 5,
+    "mode": "mask",
+    "n_draws": 5,
+    "top1_defect_macro7": 0.4616294680687538,
+    "top1_defect_macro7_std": 0.024616899027480585,
+    "top1_defect_macro7_ci95": [
+     0.4091553094347962,
+     0.5133502540228202
+    ],
+    "top3_defect_macro7": 0.7680796769296769,
+    "top3_defect_macro7_std": 0.02277879518646046,
+    "top1_region_macro7": 0.4644228395502449,
+    "top1_defect_macro5": 0.42654580556080557,
+    "top1_defect_per_fold": [
+     0.47382086167800447,
+     0.3698982582043806,
+     0.4980399659863946,
+     0.54428983714698,
+     0.4458499278499279
+    ],
+    "top1_defect_per_class": {
+     "bent_strand": 0.5047619047619047,
+     "broken_strand": 0.3122770562770562,
+     "crushed": 0.353125,
+     "deposit": 0.2784666666666667,
+     "long_scratch": 0.5803614163614164,
+     "spaced_strand": 0.6084988884988886,
+     "welded_strand": 0.5939153439153438
+    }
+   },
+   "5|box": {
+    "cfg": "E-crop50|S-knn",
+    "K": 5,
+    "mode": "box",
+    "n_draws": 5,
+    "top1_defect_macro7": 0.4422481415171077,
+    "top1_defect_macro7_std": 0.013537239019468551,
+    "top1_defect_macro7_ci95": [
+     0.4061234637887742,
+     0.4784251948733152
+    ],
+    "top3_defect_macro7": 0.7570090541014288,
+    "top3_defect_macro7_std": 0.01404267161708019,
+    "top1_region_macro7": 0.4516807851191761,
+    "top1_defect_macro5": 0.4238311870622852,
+    "top1_defect_per_fold": [
+     0.47576869513049636,
+     0.45179362742397267,
+     0.40345169454296437,
+     0.43631186886706363,
+     0.4067461914058553
+    ],
+    "top1_defect_per_class": {
+     "bent_strand": 0.3920769230769231,
+     "broken_strand": 0.31116944983121453,
+     "crushed": 0.38062896825396825,
+     "deposit": 0.33193597001289304,
+     "long_scratch": 0.48931740285680503,
+     "spaced_strand": 0.6061041443565447,
+     "welded_strand": 0.584504132231405
+    }
+   },
+   "all|mask": {
+    "cfg": "E-crop50|S-knn",
+    "K": "all",
+    "mode": "mask",
+    "n_draws": 1,
+    "top1_defect_macro7": 0.6787176809944667,
+    "top1_defect_macro7_std": 0.0,
+    "top1_defect_macro7_ci95": [
+     0.6053862472194592,
+     0.7466327237653767
+    ],
+    "top3_defect_macro7": 0.8995216816913246,
+    "top3_defect_macro7_std": 0.0,
+    "top1_region_macro7": 0.6914732827709934,
+    "top1_defect_macro5": 0.679887293074793,
+    "top1_defect_per_fold": [
+     0.6756802721088435,
+     0.5257195185766614,
+     0.7886904761904762,
+     0.8168019480519481,
+     0.5970839345839346
+    ],
+    "top1_defect_per_class": {
+     "bent_strand": 0.49523809523809526,
+     "broken_strand": 0.7118181818181818,
+     "crushed": 0.48072916666666665,
+     "deposit": 0.5130952380952382,
+     "long_scratch": 0.7556898656898656,
+     "spaced_strand": 0.9381040131040131,
+     "welded_strand": 0.8563492063492063
+    }
+   },
+   "all|box": {
+    "cfg": "E-crop50|S-knn",
+    "K": "all",
+    "mode": "box",
+    "n_draws": 1,
+    "top1_defect_macro7": 0.6396591260246021,
+    "top1_defect_macro7_std": 0.0,
+    "top1_defect_macro7_ci95": [
+     0.580207495546554,
+     0.6942482685826855
+    ],
+    "top3_defect_macro7": 0.8717728630500388,
+    "top3_defect_macro7_std": 0.0,
+    "top1_region_macro7": 0.6377427560161619,
+    "top1_defect_macro5": 0.6737662551779214,
+    "top1_defect_per_fold": [
+     0.6836352424318263,
+     0.632209583345947,
+     0.6195054945054945,
+     0.7003375790875791,
+     0.5194238503482201
+    ],
+    "top1_defect_per_class": {
+     "bent_strand": 0.4302472527472528,
+     "broken_strand": 0.6687402140343317,
+     "crushed": 0.48970869408369405,
+     "deposit": 0.5682862009785087,
+     "long_scratch": 0.6837943457508675,
+     "spaced_strand": 0.9583018210422055,
+     "welded_strand": 0.6785353535353535
+    }
+   }
+  },
+  "E-crop50|S-multi": {
+   "1|mask": {
+    "cfg": "E-crop50|S-multi",
+    "K": 1,
+    "mode": "mask",
+    "n_draws": 5,
+    "top1_defect_macro7": 0.2800489874525589,
+    "top1_defect_macro7_std": 0.03500319659330668,
+    "top1_defect_macro7_ci95": [
+     0.2416137924987079,
+     0.3185915209891673
+    ],
+    "top3_defect_macro7": 0.6147029799101227,
+    "top3_defect_macro7_std": 0.04163755498733555,
+    "top1_region_macro7": 0.2834193545269031,
+    "top1_defect_macro5": 0.25377228613728614,
+    "top1_defect_per_fold": [
+     0.3121806500377929,
+     0.18486304851610974,
+     0.19578231292517007,
+     0.36167826221397653,
+     0.318039923039923
+    ],
+    "top1_defect_per_class": {
+     "bent_strand": 0.3176190476190476,
+     "broken_strand": 0.143997113997114,
+     "crushed": 0.319375,
+     "deposit": 0.14937142857142857,
+     "long_scratch": 0.29859829059829057,
+     "spaced_strand": 0.35751959751959755,
+     "welded_strand": 0.37386243386243384
+    }
+   },
+   "1|box": {
+    "cfg": "E-crop50|S-multi",
+    "K": 1,
+    "mode": "box",
+    "n_draws": 5,
+    "top1_defect_macro7": 0.3117250050502179,
+    "top1_defect_macro7_std": 0.038410838333998325,
+    "top1_defect_macro7_ci95": [
+     0.2832094415214874,
+     0.3411309549241437
+    ],
+    "top3_defect_macro7": 0.629014000191999,
+    "top3_defect_macro7_std": 0.02683134537613507,
+    "top1_region_macro7": 0.30933637012511966,
+    "top1_defect_macro5": 0.2935064711617691,
+    "top1_defect_per_fold": [
+     0.33592936641228566,
+     0.309218154187112,
+     0.23710359452422944,
+     0.31889303697745247,
+     0.3293530513215387
+    ],
+    "top1_defect_per_class": {
+     "bent_strand": 0.30148351648351646,
+     "broken_strand": 0.20582733965381023,
+     "crushed": 0.33112626262626266,
+     "deposit": 0.1876065814527353,
+     "long_scratch": 0.30343183462069334,
+     "spaced_strand": 0.43954033745534404,
+     "welded_strand": 0.41305916305916307
+    }
+   },
+   "3|mask": {
+    "cfg": "E-crop50|S-multi",
+    "K": 3,
+    "mode": "mask",
+    "n_draws": 5,
+    "top1_defect_macro7": 0.4028693946336803,
+    "top1_defect_macro7_std": 0.0308571505644207,
+    "top1_defect_macro7_ci95": [
+     0.3510510477417496,
+     0.4559286889454955
+    ],
+    "top3_defect_macro7": 0.7477023067290923,
+    "top3_defect_macro7_std": 0.01429119149969133,
+    "top1_region_macro7": 0.40195897032642114,
+    "top1_defect_macro5": 0.387540962010962,
+    "top1_defect_per_fold": [
+     0.4642573696145124,
+     0.2875719518576661,
+     0.4309566326530612,
+     0.4866022469593898,
+     0.3453641173641174
+    ],
+    "top1_defect_per_class": {
+     "bent_strand": 0.4133333333333334,
+     "broken_strand": 0.3396623376623376,
+     "crushed": 0.41958333333333336,
+     "deposit": 0.23406666666666673,
+     "long_scratch": 0.4084102564102564,
+     "spaced_strand": 0.5359822159822161,
+     "welded_strand": 0.46904761904761905
+    }
+   },
+   "3|box": {
+    "cfg": "E-crop50|S-multi",
+    "K": 3,
+    "mode": "box",
+    "n_draws": 5,
+    "top1_defect_macro7": 0.3715969322290629,
+    "top1_defect_macro7_std": 0.025853255468549875,
+    "top1_defect_macro7_ci95": [
+     0.3316391546993435,
+     0.4106382611637975
+    ],
+    "top3_defect_macro7": 0.7128544988407317,
+    "top3_defect_macro7_std": 0.023875526111223955,
+    "top1_region_macro7": 0.3757109356339471,
+    "top1_defect_macro5": 0.3570948348798178,
+    "top1_defect_per_fold": [
+     0.4191530940878767,
+     0.3015965944097081,
+     0.37821674871278044,
+     0.39636026707779953,
+     0.3279430166005796
+    ],
+    "top1_defect_per_class": {
+     "bent_strand": 0.35993956043956044,
+     "broken_strand": 0.28317463549522376,
+     "crushed": 0.48981385281385287,
+     "deposit": 0.22821554513862205,
+     "long_scratch": 0.3017780272263968,
+     "spaced_strand": 0.4824921137249938,
+     "welded_strand": 0.4557647907647908
+    }
+   },
+   "5|mask": {
+    "cfg": "E-crop50|S-multi",
+    "K": 5,
+    "mode": "mask",
+    "n_draws": 5,
+    "top1_defect_macro7": 0.45781251184465466,
+    "top1_defect_macro7_std": 0.030961800482702147,
+    "top1_defect_macro7_ci95": [
+     0.39717337309483414,
+     0.5195876943014639
+    ],
+    "top3_defect_macro7": 0.7783806354663496,
+    "top3_defect_macro7_std": 0.028906041202117913,
+    "top1_region_macro7": 0.45208231852446773,
+    "top1_defect_macro5": 0.4390327546777547,
+    "top1_defect_per_fold": [
+     0.4697543461829177,
+     0.36994184047245277,
+     0.4909183673469388,
+     0.540091475984333,
+     0.4439466089466089
+    ],
+    "top1_defect_per_class": {
+     "bent_strand": 0.52,
+     "broken_strand": 0.3428946608946609,
+     "crushed": 0.42937499999999995,
+     "deposit": 0.304352380952381,
+     "long_scratch": 0.5117680097680097,
+     "spaced_strand": 0.6067737217737218,
+     "welded_strand": 0.4895238095238095
+    }
+   },
+   "5|box": {
+    "cfg": "E-crop50|S-multi",
+    "K": 5,
+    "mode": "box",
+    "n_draws": 5,
+    "top1_defect_macro7": 0.4385142534093,
+    "top1_defect_macro7_std": 0.025040483386223077,
+    "top1_defect_macro7_ci95": [
+     0.39661559683070463,
+     0.47868257342635756
+    ],
+    "top3_defect_macro7": 0.7560172746264207,
+    "top3_defect_macro7_std": 0.027689893121529325,
+    "top1_region_macro7": 0.44305253832349917,
+    "top1_defect_macro5": 0.43700291877871117,
+    "top1_defect_per_fold": [
+     0.4723459007061491,
+     0.47346575753227643,
+     0.3909184400255829,
+     0.44101491618050054,
+     0.3766252586893343
+    ],
+    "top1_defect_per_class": {
+     "bent_strand": 0.409293956043956,
+     "broken_strand": 0.3031940494146377,
+     "crushed": 0.4856881313131313,
+     "deposit": 0.3495100625869857,
+     "long_scratch": 0.44137953004121483,
+     "spaced_strand": 0.6052428205375866,
+     "welded_strand": 0.47529122392758744
+    }
+   },
+   "all|mask": {
+    "cfg": "E-crop50|S-multi",
+    "K": "all",
+    "mode": "mask",
+    "n_draws": 1,
+    "top1_defect_macro7": 0.6444288491699205,
+    "top1_defect_macro7_std": 0.0,
+    "top1_defect_macro7_ci95": [
+     0.572796861559309,
+     0.7150578314409346
+    ],
+    "top3_defect_macro7": 0.8726155639191353,
+    "top3_defect_macro7_std": 0.0,
+    "top1_region_macro7": 0.6500541298403901,
+    "top1_defect_macro5": 0.6514067380442381,
+    "top1_defect_per_fold": [
+     0.5775699168556312,
+     0.5123626373626374,
+     0.7562925170068028,
+     0.8557088744588744,
+     0.5858670033670034
+    ],
+    "top1_defect_per_class": {
+     "bent_strand": 0.38571428571428573,
+     "broken_strand": 0.6297546897546897,
+     "crushed": 0.5244791666666666,
+     "deposit": 0.4744761904761905,
+     "long_scratch": 0.7602442002442001,
+     "spaced_strand": 0.8680794430794432,
+     "welded_strand": 0.8682539682539682
+    }
+   },
+   "all|box": {
+    "cfg": "E-crop50|S-multi",
+    "K": "all",
+    "mode": "box",
+    "n_draws": 1,
+    "top1_defect_macro7": 0.6188941206716246,
+    "top1_defect_macro7_std": 0.0,
+    "top1_defect_macro7_ci95": [
+     0.5639783171937369,
+     0.6756451718796799
+    ],
+    "top3_defect_macro7": 0.8533126630088931,
+    "top3_defect_macro7_std": 0.0,
+    "top1_region_macro7": 0.6234798793261317,
+    "top1_defect_macro5": 0.6606622806507862,
+    "top1_defect_per_fold": [
+     0.6543481389211203,
+     0.678869969558123,
+     0.6200825629397058,
+     0.6509307755736327,
+     0.4677516764281471
+    ],
+    "top1_defect_per_class": {
+     "bent_strand": 0.3825549450549451,
+     "broken_strand": 0.6595304172951231,
+     "crushed": 0.6295256132756133,
+     "deposit": 0.4804210746518438,
+     "long_scratch": 0.6801947825724999,
+     "spaced_strand": 0.8536395154588509,
+     "welded_strand": 0.6463924963924964
+    }
+   }
+  },
+  "E-mask|S-proto": {
+   "1|mask": {
+    "cfg": "E-mask|S-proto",
+    "K": 1,
+    "mode": "mask",
+    "n_draws": 5,
+    "top1_defect_macro7": 0.38607651371579943,
+    "top1_defect_macro7_std": 0.045956396572163605,
+    "top1_defect_macro7_ci95": [
+     0.3437184449280322,
+     0.4249144697251195
+    ],
+    "top3_defect_macro7": 0.7136276601580174,
+    "top3_defect_macro7_std": 0.030254014850943676,
+    "top1_region_macro7": 0.3838996043565225,
+    "top1_defect_macro5": 0.3349515636465636,
+    "top1_defect_per_fold": [
+     0.387171201814059,
+     0.2965002616431188,
+     0.4114030612244898,
+     0.39370464852607717,
+     0.3882861952861953
+    ],
+    "top1_defect_per_class": {
+     "bent_strand": 0.40761904761904766,
+     "broken_strand": 0.1310735930735931,
+     "crushed": 0.32812500000000006,
+     "deposit": 0.2359714285714286,
+     "long_scratch": 0.48398290598290594,
+     "spaced_strand": 0.49560489060489055,
+     "welded_strand": 0.6201587301587302
+    },
+    "low_patch_count": {
+     "n": 71,
+     "top1_region_acc": 0.5380281690140845,
+     "top1_region_acc_rest": 0.3479930191972077
+    }
+   },
+   "1|box": {
+    "cfg": "E-mask|S-proto",
+    "K": 1,
+    "mode": "box",
+    "n_draws": 5,
+    "top1_defect_macro7": 0.3453122394603888,
+    "top1_defect_macro7_std": 0.034521824669849425,
+    "top1_defect_macro7_ci95": [
+     0.31467030296479537,
+     0.37526307690934396
+    ],
+    "top3_defect_macro7": 0.6743836133928831,
+    "top3_defect_macro7_std": 0.028662931582412496,
+    "top1_region_macro7": 0.35407030208127865,
+    "top1_defect_macro5": 0.3180619896830351,
+    "top1_defect_per_fold": [
+     0.3965218316879807,
+     0.3070155714368575,
+     0.32737903043458605,
+     0.3223520999202818,
+     0.33677116553692177
+    ],
+    "top1_defect_per_class": {
+     "bent_strand": 0.3340631868131868,
+     "broken_strand": 0.2914705666882137,
+     "crushed": 0.2699709595959595,
+     "deposit": 0.167197332581948,
+     "long_scratch": 0.31778886798587885,
+     "spaced_strand": 0.5438822215631756,
+     "welded_strand": 0.49281254099435917
+    },
+    "low_patch_count": {
+     "n": 6,
+     "top1_region_acc": 0.2,
+     "top1_region_acc_rest": 0.38690344062153165
+    }
+   },
+   "3|mask": {
+    "cfg": "E-mask|S-proto",
+    "K": 3,
+    "mode": "mask",
+    "n_draws": 5,
+    "top1_defect_macro7": 0.5244478306621163,
+    "top1_defect_macro7_std": 0.010117516527410978,
+    "top1_defect_macro7_ci95": [
+     0.4692046543408654,
+     0.5755976250447521
+    ],
+    "top3_defect_macro7": 0.8243881814078243,
+    "top3_defect_macro7_std": 0.025763922853753316,
+    "top1_region_macro7": 0.5144952802862766,
+    "top1_defect_macro5": 0.49612114282114284,
+    "top1_defect_per_fold": [
+     0.5778665910808769,
+     0.3873629363833445,
+     0.5627551020408162,
+     0.5756529581529582,
+     0.48421164021164015
+    ],
+    "top1_defect_per_class": {
+     "bent_strand": 0.49619047619047624,
+     "broken_strand": 0.29774603174603176,
+     "crushed": 0.4541666666666667,
+     "deposit": 0.39799999999999996,
+     "long_scratch": 0.6518437118437119,
+     "spaced_strand": 0.6788493038493041,
+     "welded_strand": 0.6943386243386243
+    },
+    "low_patch_count": {
+     "n": 71,
+     "top1_region_acc": 0.6676056338028169,
+     "top1_region_acc_rest": 0.49109947643979057
+    }
+   },
+   "3|box": {
+    "cfg": "E-mask|S-proto",
+    "K": 3,
+    "mode": "box",
+    "n_draws": 5,
+    "top1_defect_macro7": 0.4337865796492104,
+    "top1_defect_macro7_std": 0.03472479554102606,
+    "top1_defect_macro7_ci95": [
+     0.38860025455333147,
+     0.4810992701701137
+    ],
+    "top3_defect_macro7": 0.7872047859068356,
+    "top3_defect_macro7_std": 0.013138062499913509,
+    "top1_region_macro7": 0.4421871523307698,
+    "top1_defect_macro5": 0.430978351036034,
+    "top1_defect_per_fold": [
+     0.4792871813601627,
+     0.3272488253425852,
+     0.44148746535651295,
+     0.4847940072193319,
+     0.39663229938440026
+    ],
+    "top1_defect_per_class": {
+     "bent_strand": 0.4017225274725275,
+     "broken_strand": 0.25815782159017453,
+     "crushed": 0.48388059163059155,
+     "deposit": 0.3221783344860268,
+     "long_scratch": 0.3832075857415531,
+     "spaced_strand": 0.7074674217318242,
+     "welded_strand": 0.47989177489177487
+    },
+    "low_patch_count": {
+     "n": 6,
+     "top1_region_acc": 1.0,
+     "top1_region_acc_rest": 0.5004439511653718
+    }
+   },
+   "5|mask": {
+    "cfg": "E-mask|S-proto",
+    "K": 5,
+    "mode": "mask",
+    "n_draws": 5,
+    "top1_defect_macro7": 0.5741228025156597,
+    "top1_defect_macro7_std": 0.026539306540232892,
+    "top1_defect_macro7_ci95": [
+     0.5157601783248266,
+     0.6305725991257747
+    ],
+    "top3_defect_macro7": 0.8389176355015641,
+    "top3_defect_macro7_std": 0.01739124809581529,
+    "top1_region_macro7": 0.5613455890984665,
+    "top1_defect_macro5": 0.5414756272256271,
+    "top1_defect_per_fold": [
+     0.5672619047619047,
+     0.45562502803319127,
+     0.6645280612244898,
+     0.641756596578025,
+     0.5504232804232804
+    ],
+    "top1_defect_per_class": {
+     "bent_strand": 0.621904761904762,
+     "broken_strand": 0.2917777777777778,
+     "crushed": 0.5279166666666667,
+     "deposit": 0.45933333333333337,
+     "long_scratch": 0.7205616605616606,
+     "spaced_strand": 0.7077886977886978,
+     "welded_strand": 0.6895767195767195
+    },
+    "low_patch_count": {
+     "n": 71,
+     "top1_region_acc": 0.7549295774647887,
+     "top1_region_acc_rest": 0.5232111692844676
+    }
+   },
+   "5|box": {
+    "cfg": "E-mask|S-proto",
+    "K": 5,
+    "mode": "box",
+    "n_draws": 5,
+    "top1_defect_macro7": 0.4919907091996021,
+    "top1_defect_macro7_std": 0.03482529862867107,
+    "top1_defect_macro7_ci95": [
+     0.4462292015511948,
+     0.5352544601484934
+    ],
+    "top3_defect_macro7": 0.8080466219279897,
+    "top3_defect_macro7_std": 0.014329323002274916,
+    "top1_region_macro7": 0.4951991820021758,
+    "top1_defect_macro5": 0.5044664326316098,
+    "top1_defect_per_fold": [
+     0.5143585683352764,
+     0.4900823174057257,
+     0.4577166954151081,
+     0.5270856837967227,
+     0.43616055563639594
+    ],
+    "top1_defect_per_class": {
+     "bent_strand": 0.393945054945055,
+     "broken_strand": 0.32982052718523314,
+     "crushed": 0.5136111111111111,
+     "deposit": 0.42008077392692783,
+     "long_scratch": 0.47671551651850563,
+     "spaced_strand": 0.7821042344162723,
+     "welded_strand": 0.5276577462941099
+    },
+    "low_patch_count": {
+     "n": 6,
+     "top1_region_acc": 1.0,
+     "top1_region_acc_rest": 0.5641509433962264
+    }
+   },
+   "all|mask": {
+    "cfg": "E-mask|S-proto",
+    "K": "all",
+    "mode": "mask",
+    "n_draws": 1,
+    "top1_defect_macro7": 0.6560039959504246,
+    "top1_defect_macro7_std": 0.0,
+    "top1_defect_macro7_ci95": [
+     0.5747239333458083,
+     0.7259344201739831
+    ],
+    "top3_defect_macro7": 0.8740311441025728,
+    "top3_defect_macro7_std": 0.0,
+    "top1_region_macro7": 0.6687349974921474,
+    "top1_defect_macro5": 0.6504690863940864,
+    "top1_defect_per_fold": [
+     0.662792894935752,
+     0.5902724826194214,
+     0.7234693877551022,
+     0.7568542568542568,
+     0.562022607022607
+    ],
+    "top1_defect_per_class": {
+     "bent_strand": 0.6,
+     "broken_strand": 0.3409668109668109,
+     "crushed": 0.734375,
+     "deposit": 0.6643333333333333,
+     "long_scratch": 0.7768009768009769,
+     "spaced_strand": 0.7358693108693111,
+     "welded_strand": 0.7396825396825396
+    },
+    "low_patch_count": {
+     "n": 71,
+     "top1_region_acc": 0.8309859154929577,
+     "top1_region_acc_rest": 0.6544502617801047
+    }
+   },
+   "all|box": {
+    "cfg": "E-mask|S-proto",
+    "K": "all",
+    "mode": "box",
+    "n_draws": 1,
+    "top1_defect_macro7": 0.5871211198933468,
+    "top1_defect_macro7_std": 0.0,
+    "top1_defect_macro7_ci95": [
+     0.5259494900671657,
+     0.6466279818549543
+    ],
+    "top3_defect_macro7": 0.8576657738627917,
+    "top3_defect_macro7_std": 0.0,
+    "top1_region_macro7": 0.6177060704542912,
+    "top1_defect_macro5": 0.6333774276676363,
+    "top1_defect_per_fold": [
+     0.6025444865118778,
+     0.6414046306642124,
+     0.49696275946275953,
+     0.6106135531135531,
+     0.5445026495446663
+    ],
+    "top1_defect_per_class": {
+     "bent_strand": 0.3278846153846154,
+     "broken_strand": 0.44611586942469295,
+     "crushed": 0.7212463924963924,
+     "deposit": 0.558167473552089,
+     "long_scratch": 0.5997806428173276,
+     "spaced_strand": 0.8415767600476793,
+     "welded_strand": 0.615076085530631
+    },
+    "low_patch_count": {
+     "n": 6,
+     "top1_region_acc": 1.0,
+     "top1_region_acc_rest": 0.6958934517203108
+    }
+   }
+  },
+  "E-mask|S-knn": {
+   "1|mask": {
+    "cfg": "E-mask|S-knn",
+    "K": 1,
+    "mode": "mask",
+    "n_draws": 5,
+    "top1_defect_macro7": 0.38607651371579943,
+    "top1_defect_macro7_std": 0.045956396572163605,
+    "top1_defect_macro7_ci95": [
+     0.3437184449280322,
+     0.4249144697251195
+    ],
+    "top3_defect_macro7": 0.7136276601580174,
+    "top3_defect_macro7_std": 0.030254014850943676,
+    "top1_region_macro7": 0.3838996043565225,
+    "top1_defect_macro5": 0.3349515636465636,
+    "top1_defect_per_fold": [
+     0.387171201814059,
+     0.2965002616431188,
+     0.4114030612244898,
+     0.39370464852607717,
+     0.3882861952861953
+    ],
+    "top1_defect_per_class": {
+     "bent_strand": 0.40761904761904766,
+     "broken_strand": 0.1310735930735931,
+     "crushed": 0.32812500000000006,
+     "deposit": 0.2359714285714286,
+     "long_scratch": 0.48398290598290594,
+     "spaced_strand": 0.49560489060489055,
+     "welded_strand": 0.6201587301587302
+    },
+    "low_patch_count": {
+     "n": 71,
+     "top1_region_acc": 0.5380281690140845,
+     "top1_region_acc_rest": 0.3479930191972077
+    }
+   },
+   "1|box": {
+    "cfg": "E-mask|S-knn",
+    "K": 1,
+    "mode": "box",
+    "n_draws": 5,
+    "top1_defect_macro7": 0.3453122394603888,
+    "top1_defect_macro7_std": 0.034521824669849425,
+    "top1_defect_macro7_ci95": [
+     0.31467030296479537,
+     0.37526307690934396
+    ],
+    "top3_defect_macro7": 0.6743836133928831,
+    "top3_defect_macro7_std": 0.028662931582412496,
+    "top1_region_macro7": 0.35407030208127865,
+    "top1_defect_macro5": 0.3180619896830351,
+    "top1_defect_per_fold": [
+     0.3965218316879807,
+     0.3070155714368575,
+     0.32737903043458605,
+     0.3223520999202818,
+     0.33677116553692177
+    ],
+    "top1_defect_per_class": {
+     "bent_strand": 0.3340631868131868,
+     "broken_strand": 0.2914705666882137,
+     "crushed": 0.2699709595959595,
+     "deposit": 0.167197332581948,
+     "long_scratch": 0.31778886798587885,
+     "spaced_strand": 0.5438822215631756,
+     "welded_strand": 0.49281254099435917
+    },
+    "low_patch_count": {
+     "n": 6,
+     "top1_region_acc": 0.2,
+     "top1_region_acc_rest": 0.38690344062153165
+    }
+   },
+   "3|mask": {
+    "cfg": "E-mask|S-knn",
+    "K": 3,
+    "mode": "mask",
+    "n_draws": 5,
+    "top1_defect_macro7": 0.5067470948363806,
+    "top1_defect_macro7_std": 0.018325613710539243,
+    "top1_defect_macro7_ci95": [
+     0.4574643388620419,
+     0.5518879966251015
+    ],
+    "top3_defect_macro7": 0.8070239926579212,
+    "top3_defect_macro7_std": 0.02163650372742288,
+    "top1_region_macro7": 0.5019860805925032,
+    "top1_defect_macro5": 0.47448296980796983,
+    "top1_defect_per_fold": [
+     0.5676738473167044,
+     0.37032466173282497,
+     0.5148809523809523,
+     0.568272778808493,
+     0.4585978835978836
+    ],
+    "top1_defect_per_class": {
+     "bent_strand": 0.4638095238095238,
+     "broken_strand": 0.3455238095238095,
+     "crushed": 0.40770833333333334,
+     "deposit": 0.36042857142857143,
+     "long_scratch": 0.6365030525030525,
+     "spaced_strand": 0.6222510822510823,
+     "welded_strand": 0.711005291005291
+    },
+    "low_patch_count": {
+     "n": 71,
+     "top1_region_acc": 0.628169014084507,
+     "top1_region_acc_rest": 0.47434554973821996
+    }
+   },
+   "3|box": {
+    "cfg": "E-mask|S-knn",
+    "K": 3,
+    "mode": "box",
+    "n_draws": 5,
+    "top1_defect_macro7": 0.41119597676657593,
+    "top1_defect_macro7_std": 0.036555620242666086,
+    "top1_defect_macro7_ci95": [
+     0.3710688044485048,
+     0.4508602648768932
+    ],
+    "top3_defect_macro7": 0.7543470240944794,
+    "top3_defect_macro7_std": 0.03122616234123747,
+    "top1_region_macro7": 0.412761522159468,
+    "top1_defect_macro5": 0.39694849233824026,
+    "top1_defect_per_fold": [
+     0.4668389589476546,
+     0.31513924530285,
+     0.4454024216524216,
+     0.444687049602634,
+     0.3552178416821274
+    ],
+    "top1_defect_per_class": {
+     "bent_strand": 0.3913461538461539,
+     "broken_strand": 0.28705352653882066,
+     "crushed": 0.42063834776334774,
+     "deposit": 0.27876742915204455,
+     "long_scratch": 0.35571889387786126,
+     "spaced_strand": 0.642564264359127,
+     "welded_strand": 0.5022832218286765
+    },
+    "low_patch_count": {
+     "n": 6,
+     "top1_region_acc": 0.8,
+     "top1_region_acc_rest": 0.4578246392896781
+    }
+   },
+   "5|mask": {
+    "cfg": "E-mask|S-knn",
+    "K": 5,
+    "mode": "mask",
+    "n_draws": 5,
+    "top1_defect_macro7": 0.5500585711746425,
+    "top1_defect_macro7_std": 0.016323569352315638,
+    "top1_defect_macro7_ci95": [
+     0.4945297532341909,
+     0.6018868044406891
+    ],
+    "top3_defect_macro7": 0.8421004798611943,
+    "top3_defect_macro7_std": 0.013497545003072603,
+    "top1_region_macro7": 0.5450524350795094,
+    "top1_defect_macro5": 0.4957962853587853,
+    "top1_defect_per_fold": [
+     0.556317082388511,
+     0.4490226508185692,
+     0.6120578231292517,
+     0.6720073180787465,
+     0.43609595959595965
+    ],
+    "top1_defect_per_class": {
+     "bent_strand": 0.6271428571428571,
+     "broken_strand": 0.3374199134199134,
+     "crushed": 0.4321875,
+     "deposit": 0.4230952380952381,
+     "long_scratch": 0.6553772893772895,
+     "spaced_strand": 0.630901485901486,
+     "welded_strand": 0.7442857142857143
+    },
+    "low_patch_count": {
+     "n": 71,
+     "top1_region_acc": 0.7098591549295774,
+     "top1_region_acc_rest": 0.5022687609075044
+    }
+   },
+   "5|box": {
+    "cfg": "E-mask|S-knn",
+    "K": 5,
+    "mode": "box",
+    "n_draws": 5,
+    "top1_defect_macro7": 0.4646166670765742,
+    "top1_defect_macro7_std": 0.010495284192224898,
+    "top1_defect_macro7_ci95": [
+     0.42711771955084077,
+     0.5032937687173824
+    ],
+    "top3_defect_macro7": 0.7684747932033427,
+    "top3_defect_macro7_std": 0.020128815098594044,
+    "top1_region_macro7": 0.46292202137328065,
+    "top1_defect_macro5": 0.4401404905889059,
+    "top1_defect_per_fold": [
+     0.47167031524950775,
+     0.45860948014432334,
+     0.44649682475079305,
+     0.5230742392528107,
+     0.387476575983929
+    ],
+    "top1_defect_per_class": {
+     "bent_strand": 0.448848901098901,
+     "broken_strand": 0.32171590174531356,
+     "crushed": 0.43335984848484843,
+     "deposit": 0.32017597786828556,
+     "long_scratch": 0.4281317723641094,
+     "spaced_strand": 0.6973189524819723,
+     "welded_strand": 0.6027653154925882
+    },
+    "low_patch_count": {
+     "n": 6,
+     "top1_region_acc": 1.0,
+     "top1_region_acc_rest": 0.5079911209766925
+    }
+   },
+   "all|mask": {
+    "cfg": "E-mask|S-knn",
+    "K": "all",
+    "mode": "mask",
+    "n_draws": 1,
+    "top1_defect_macro7": 0.7647623488694918,
+    "top1_defect_macro7_std": 0.0,
+    "top1_defect_macro7_ci95": [
+     0.6895669813463181,
+     0.836873155592172
+    ],
+    "top3_defect_macro7": 0.9499160997732427,
+    "top3_defect_macro7_std": 0.0,
+    "top1_region_macro7": 0.7647425157300233,
+    "top1_defect_macro5": 0.800191097941098,
+    "top1_defect_per_fold": [
+     0.7823979591836735,
+     0.6452564102564102,
+     0.9101190476190476,
+     0.8148809523809524,
+     0.6856637806637806
+    ],
+    "top1_defect_per_class": {
+     "bent_strand": 0.5523809523809524,
+     "broken_strand": 0.7199711399711399,
+     "crushed": 0.63125,
+     "deposit": 0.7166666666666667,
+     "long_scratch": 0.9465811965811965,
+     "spaced_strand": 0.9864864864864865,
+     "welded_strand": 0.8
+    },
+    "low_patch_count": {
+     "n": 71,
+     "top1_region_acc": 0.9295774647887324,
+     "top1_region_acc_rest": 0.7993019197207679
+    }
+   },
+   "all|box": {
+    "cfg": "E-mask|S-knn",
+    "K": "all",
+    "mode": "box",
+    "n_draws": 1,
+    "top1_defect_macro7": 0.6616877565932899,
+    "top1_defect_macro7_std": 0.0,
+    "top1_defect_macro7_ci95": [
+     0.6043420819401069,
+     0.7203755152089997
+    ],
+    "top3_defect_macro7": 0.8838216632582746,
+    "top3_defect_macro7_std": 0.0,
+    "top1_region_macro7": 0.6660691738652433,
+    "top1_defect_macro5": 0.7038896657574124,
+    "top1_defect_per_fold": [
+     0.6578915416881255,
+     0.6228652432223861,
+     0.7265513256584686,
+     0.7377842990342991,
+     0.5502143028928744
+    ],
+    "top1_defect_per_class": {
+     "bent_strand": 0.4161538461538461,
+     "broken_strand": 0.6956315628815629,
+     "crushed": 0.5254365079365079,
+     "deposit": 0.6018372652988039,
+     "long_scratch": 0.7227089901342618,
+     "spaced_strand": 0.9738340025359256,
+     "welded_strand": 0.6962121212121212
+    },
+    "low_patch_count": {
+     "n": 6,
+     "top1_region_acc": 1.0,
+     "top1_region_acc_rest": 0.755826859045505
+    }
+   }
+  },
+  "E-mask|S-multi": {
+   "1|mask": {
+    "cfg": "E-mask|S-multi",
+    "K": 1,
+    "mode": "mask",
+    "n_draws": 5,
+    "top1_defect_macro7": 0.38607651371579943,
+    "top1_defect_macro7_std": 0.045956396572163605,
+    "top1_defect_macro7_ci95": [
+     0.3437184449280322,
+     0.4249144697251195
+    ],
+    "top3_defect_macro7": 0.7136276601580174,
+    "top3_defect_macro7_std": 0.030254014850943676,
+    "top1_region_macro7": 0.3838996043565225,
+    "top1_defect_macro5": 0.3349515636465636,
+    "top1_defect_per_fold": [
+     0.387171201814059,
+     0.2965002616431188,
+     0.4114030612244898,
+     0.39370464852607717,
+     0.3882861952861953
+    ],
+    "top1_defect_per_class": {
+     "bent_strand": 0.40761904761904766,
+     "broken_strand": 0.1310735930735931,
+     "crushed": 0.32812500000000006,
+     "deposit": 0.2359714285714286,
+     "long_scratch": 0.48398290598290594,
+     "spaced_strand": 0.49560489060489055,
+     "welded_strand": 0.6201587301587302
+    },
+    "low_patch_count": {
+     "n": 71,
+     "top1_region_acc": 0.5380281690140845,
+     "top1_region_acc_rest": 0.3479930191972077
+    }
+   },
+   "1|box": {
+    "cfg": "E-mask|S-multi",
+    "K": 1,
+    "mode": "box",
+    "n_draws": 5,
+    "top1_defect_macro7": 0.3453122394603888,
+    "top1_defect_macro7_std": 0.034521824669849425,
+    "top1_defect_macro7_ci95": [
+     0.31467030296479537,
+     0.37526307690934396
+    ],
+    "top3_defect_macro7": 0.6743836133928831,
+    "top3_defect_macro7_std": 0.028662931582412496,
+    "top1_region_macro7": 0.35407030208127865,
+    "top1_defect_macro5": 0.3180619896830351,
+    "top1_defect_per_fold": [
+     0.3965218316879807,
+     0.3070155714368575,
+     0.32737903043458605,
+     0.3223520999202818,
+     0.33677116553692177
+    ],
+    "top1_defect_per_class": {
+     "bent_strand": 0.3340631868131868,
+     "broken_strand": 0.2914705666882137,
+     "crushed": 0.2699709595959595,
+     "deposit": 0.167197332581948,
+     "long_scratch": 0.31778886798587885,
+     "spaced_strand": 0.5438822215631756,
+     "welded_strand": 0.49281254099435917
+    },
+    "low_patch_count": {
+     "n": 6,
+     "top1_region_acc": 0.2,
+     "top1_region_acc_rest": 0.38690344062153165
+    }
+   },
+   "3|mask": {
+    "cfg": "E-mask|S-multi",
+    "K": 3,
+    "mode": "mask",
+    "n_draws": 5,
+    "top1_defect_macro7": 0.5244478306621163,
+    "top1_defect_macro7_std": 0.010117516527410978,
+    "top1_defect_macro7_ci95": [
+     0.4692046543408654,
+     0.5755976250447521
+    ],
+    "top3_defect_macro7": 0.8243881814078243,
+    "top3_defect_macro7_std": 0.025763922853753316,
+    "top1_region_macro7": 0.5144952802862766,
+    "top1_defect_macro5": 0.49612114282114284,
+    "top1_defect_per_fold": [
+     0.5778665910808769,
+     0.3873629363833445,
+     0.5627551020408162,
+     0.5756529581529582,
+     0.48421164021164015
+    ],
+    "top1_defect_per_class": {
+     "bent_strand": 0.49619047619047624,
+     "broken_strand": 0.29774603174603176,
+     "crushed": 0.4541666666666667,
+     "deposit": 0.39799999999999996,
+     "long_scratch": 0.6518437118437119,
+     "spaced_strand": 0.6788493038493041,
+     "welded_strand": 0.6943386243386243
+    },
+    "low_patch_count": {
+     "n": 71,
+     "top1_region_acc": 0.6676056338028169,
+     "top1_region_acc_rest": 0.49109947643979057
+    }
+   },
+   "3|box": {
+    "cfg": "E-mask|S-multi",
+    "K": 3,
+    "mode": "box",
+    "n_draws": 5,
+    "top1_defect_macro7": 0.4337865796492104,
+    "top1_defect_macro7_std": 0.03472479554102606,
+    "top1_defect_macro7_ci95": [
+     0.38860025455333147,
+     0.4810992701701137
+    ],
+    "top3_defect_macro7": 0.7872047859068356,
+    "top3_defect_macro7_std": 0.013138062499913509,
+    "top1_region_macro7": 0.4421871523307698,
+    "top1_defect_macro5": 0.430978351036034,
+    "top1_defect_per_fold": [
+     0.4792871813601627,
+     0.3272488253425852,
+     0.44148746535651295,
+     0.4847940072193319,
+     0.39663229938440026
+    ],
+    "top1_defect_per_class": {
+     "bent_strand": 0.4017225274725275,
+     "broken_strand": 0.25815782159017453,
+     "crushed": 0.48388059163059155,
+     "deposit": 0.3221783344860268,
+     "long_scratch": 0.3832075857415531,
+     "spaced_strand": 0.7074674217318242,
+     "welded_strand": 0.47989177489177487
+    },
+    "low_patch_count": {
+     "n": 6,
+     "top1_region_acc": 1.0,
+     "top1_region_acc_rest": 0.5004439511653718
+    }
+   },
+   "5|mask": {
+    "cfg": "E-mask|S-multi",
+    "K": 5,
+    "mode": "mask",
+    "n_draws": 5,
+    "top1_defect_macro7": 0.5741228025156597,
+    "top1_defect_macro7_std": 0.026539306540232892,
+    "top1_defect_macro7_ci95": [
+     0.5157601783248266,
+     0.6305725991257747
+    ],
+    "top3_defect_macro7": 0.8389176355015641,
+    "top3_defect_macro7_std": 0.01739124809581529,
+    "top1_region_macro7": 0.5613455890984665,
+    "top1_defect_macro5": 0.5414756272256271,
+    "top1_defect_per_fold": [
+     0.5672619047619047,
+     0.45562502803319127,
+     0.6645280612244898,
+     0.641756596578025,
+     0.5504232804232804
+    ],
+    "top1_defect_per_class": {
+     "bent_strand": 0.621904761904762,
+     "broken_strand": 0.2917777777777778,
+     "crushed": 0.5279166666666667,
+     "deposit": 0.45933333333333337,
+     "long_scratch": 0.7205616605616606,
+     "spaced_strand": 0.7077886977886978,
+     "welded_strand": 0.6895767195767195
+    },
+    "low_patch_count": {
+     "n": 71,
+     "top1_region_acc": 0.7549295774647887,
+     "top1_region_acc_rest": 0.5232111692844676
+    }
+   },
+   "5|box": {
+    "cfg": "E-mask|S-multi",
+    "K": 5,
+    "mode": "box",
+    "n_draws": 5,
+    "top1_defect_macro7": 0.4919907091996021,
+    "top1_defect_macro7_std": 0.03482529862867107,
+    "top1_defect_macro7_ci95": [
+     0.4462292015511948,
+     0.5352544601484934
+    ],
+    "top3_defect_macro7": 0.8080466219279897,
+    "top3_defect_macro7_std": 0.014329323002274916,
+    "top1_region_macro7": 0.4951991820021758,
+    "top1_defect_macro5": 0.5044664326316098,
+    "top1_defect_per_fold": [
+     0.5143585683352764,
+     0.4900823174057257,
+     0.4577166954151081,
+     0.5270856837967227,
+     0.43616055563639594
+    ],
+    "top1_defect_per_class": {
+     "bent_strand": 0.393945054945055,
+     "broken_strand": 0.32982052718523314,
+     "crushed": 0.5136111111111111,
+     "deposit": 0.42008077392692783,
+     "long_scratch": 0.47671551651850563,
+     "spaced_strand": 0.7821042344162723,
+     "welded_strand": 0.5276577462941099
+    },
+    "low_patch_count": {
+     "n": 6,
+     "top1_region_acc": 1.0,
+     "top1_region_acc_rest": 0.5641509433962264
+    }
+   },
+   "all|mask": {
+    "cfg": "E-mask|S-multi",
+    "K": "all",
+    "mode": "mask",
+    "n_draws": 1,
+    "top1_defect_macro7": 0.7018707825850683,
+    "top1_defect_macro7_std": 0.0,
+    "top1_defect_macro7_ci95": [
+     0.6265000065862336,
+     0.7753380038079413
+    ],
+    "top3_defect_macro7": 0.9493763698763699,
+    "top3_defect_macro7_std": 0.0,
+    "top1_region_macro7": 0.7121095925313742,
+    "top1_defect_macro5": 0.7235714765714766,
+    "top1_defect_per_fold": [
+     0.7135015117157975,
+     0.6020307243776631,
+     0.7876700680272108,
+     0.7886453823953824,
+     0.6673593073593073
+    ],
+    "top1_defect_per_class": {
+     "bent_strand": 0.5333333333333333,
+     "broken_strand": 0.6570851370851372,
+     "crushed": 0.625,
+     "deposit": 0.6083333333333334,
+     "long_scratch": 0.8758974358974358,
+     "spaced_strand": 0.8515414765414765,
+     "welded_strand": 0.7619047619047619
+    },
+    "low_patch_count": {
+     "n": 71,
+     "top1_region_acc": 0.7746478873239436,
+     "top1_region_acc_rest": 0.7329842931937173
+    }
+   },
+   "all|box": {
+    "cfg": "E-mask|S-multi",
+    "K": "all",
+    "mode": "box",
+    "n_draws": 1,
+    "top1_defect_macro7": 0.6409259783960758,
+    "top1_defect_macro7_std": 0.0,
+    "top1_defect_macro7_ci95": [
+     0.5852891780761283,
+     0.6973193958091085
+    ],
+    "top3_defect_macro7": 0.8900668749492111,
+    "top3_defect_macro7_std": 0.0,
+    "top1_region_macro7": 0.6530160549386751,
+    "top1_defect_macro5": 0.6882555368500369,
+    "top1_defect_per_fold": [
+     0.6143044079224204,
+     0.6343907415335988,
+     0.7185709278963246,
+     0.7026720699934986,
+     0.5288131894171809
+    ],
+    "top1_defect_per_class": {
+     "bent_strand": 0.41826923076923084,
+     "broken_strand": 0.6704795123177476,
+     "crushed": 0.6169363275613275,
+     "deposit": 0.5840947514024438,
+     "long_scratch": 0.6473640226017944,
+     "spaced_strand": 0.9224030703668712,
+     "welded_strand": 0.6269349337531156
+    },
+    "low_patch_count": {
+     "n": 6,
+     "top1_region_acc": 1.0,
+     "top1_region_acc_rest": 0.7391786903440621
+    }
+   }
+  },
+  "E-early|S-proto": {
+   "1|mask": {
+    "cfg": "E-early|S-proto",
+    "K": 1,
+    "mode": "mask",
+    "n_draws": 5,
+    "top1_defect_macro7": 0.31479987536416104,
+    "top1_defect_macro7_std": 0.07305282544667281,
+    "top1_defect_macro7_ci95": [
+     0.279403609472764,
+     0.3475509404579931
+    ],
+    "top3_defect_macro7": 0.6430531790621077,
+    "top3_defect_macro7_std": 0.029297162343686598,
+    "top1_region_macro7": 0.3144955548664749,
+    "top1_defect_macro5": 0.2697780265680266,
+    "top1_defect_per_fold": [
+     0.3271768707482993,
+     0.23882350302758468,
+     0.3567729591836735,
+     0.319165120593692,
+     0.2880779220779221
+    ],
+    "top1_defect_per_class": {
+     "bent_strand": 0.35714285714285715,
+     "broken_strand": 0.11011255411255412,
+     "crushed": 0.28125,
+     "deposit": 0.2690857142857143,
+     "long_scratch": 0.3014358974358975,
+     "spaced_strand": 0.38700596700596696,
+     "welded_strand": 0.4975661375661376
+    },
+    "low_patch_count": {
+     "n": 71,
+     "top1_region_acc": 0.543661971830986,
+     "top1_region_acc_rest": 0.26736474694589873
+    }
+   },
+   "1|box": {
+    "cfg": "E-early|S-proto",
+    "K": 1,
+    "mode": "box",
+    "n_draws": 5,
+    "top1_defect_macro7": 0.3215059581594081,
+    "top1_defect_macro7_std": 0.026035303313640554,
+    "top1_defect_macro7_ci95": [
+     0.29340177558131375,
+     0.3500751850536271
+    ],
+    "top3_defect_macro7": 0.6406978881764976,
+    "top3_defect_macro7_std": 0.01764767774112108,
+    "top1_region_macro7": 0.33446134451682996,
+    "top1_defect_macro5": 0.32153178464661447,
+    "top1_defect_per_fold": [
+     0.33203621775050346,
+     0.3151261286666735,
+     0.3327092821934092,
+     0.31802440993350084,
+     0.3073989813096957
+    ],
+    "top1_defect_per_class": {
+     "bent_strand": 0.24954945054945057,
+     "broken_strand": 0.284557965237377,
+     "crushed": 0.27605555555555555,
+     "deposit": 0.16680682565297952,
+     "long_scratch": 0.3007320630758131,
+     "spaced_strand": 0.5795065137113478,
+     "welded_strand": 0.39333333333333337
+    },
+    "low_patch_count": {
+     "n": 6,
+     "top1_region_acc": 0.2,
+     "top1_region_acc_rest": 0.395338512763596
+    }
+   },
+   "3|mask": {
+    "cfg": "E-early|S-proto",
+    "K": 3,
+    "mode": "mask",
+    "n_draws": 5,
+    "top1_defect_macro7": 0.41056463568963564,
+    "top1_defect_macro7_std": 0.041890031445988234,
+    "top1_defect_macro7_ci95": [
+     0.362555446128462,
+     0.4594453437404487
+    ],
+    "top3_defect_macro7": 0.7331028276563991,
+    "top3_defect_macro7_std": 0.015338020868858762,
+    "top1_region_macro7": 0.4080448001776536,
+    "top1_defect_macro5": 0.4041344053094053,
+    "top1_defect_per_fold": [
+     0.5309580498866213,
+     0.3414083875308365,
+     0.4343622448979591,
+     0.33831400742115025,
+     0.31563395863395866
+    ],
+    "top1_defect_per_class": {
+     "bent_strand": 0.2380952380952381,
+     "broken_strand": 0.3247417027417027,
+     "crushed": 0.28812499999999996,
+     "deposit": 0.42923809523809525,
+     "long_scratch": 0.5092551892551893,
+     "spaced_strand": 0.4693120393120393,
+     "welded_strand": 0.6151851851851853
+    },
+    "low_patch_count": {
+     "n": 71,
+     "top1_region_acc": 0.6450704225352113,
+     "top1_region_acc_rest": 0.3888307155322862
+    }
+   },
+   "3|box": {
+    "cfg": "E-early|S-proto",
+    "K": 3,
+    "mode": "box",
+    "n_draws": 5,
+    "top1_defect_macro7": 0.41850379066602683,
+    "top1_defect_macro7_std": 0.025315633945943574,
+    "top1_defect_macro7_ci95": [
+     0.38004951565851697,
+     0.45515855680903977
+    ],
+    "top3_defect_macro7": 0.7361044324752102,
+    "top3_defect_macro7_std": 0.008419302985427113,
+    "top1_region_macro7": 0.4224452289248042,
+    "top1_defect_macro5": 0.4081092842682332,
+    "top1_defect_per_fold": [
+     0.4022839577032124,
+     0.4325670281864453,
+     0.38712229716197977,
+     0.46278130203130213,
+     0.38064319162008237
+    ],
+    "top1_defect_per_class": {
+     "bent_strand": 0.37183791208791206,
+     "broken_strand": 0.2529562378797673,
+     "crushed": 0.35352417027417027,
+     "deposit": 0.30543059504597964,
+     "long_scratch": 0.4052046881258837,
+     "spaced_strand": 0.7234307300153647,
+     "welded_strand": 0.5171422012331103
+    },
+    "low_patch_count": {
+     "n": 6,
+     "top1_region_acc": 0.8,
+     "top1_region_acc_rest": 0.49489456159822415
+    }
+   },
+   "5|mask": {
+    "cfg": "E-early|S-proto",
+    "K": 5,
+    "mode": "mask",
+    "n_draws": 5,
+    "top1_defect_macro7": 0.44326311002918145,
+    "top1_defect_macro7_std": 0.037534308514211474,
+    "top1_defect_macro7_ci95": [
+     0.3984125141759596,
+     0.48639339116200264
+    ],
+    "top3_defect_macro7": 0.7747641171480458,
+    "top3_defect_macro7_std": 0.03581391609955241,
+    "top1_region_macro7": 0.4357524700375544,
+    "top1_defect_macro5": 0.4558381953106953,
+    "top1_defect_per_fold": [
+     0.5001473922902494,
+     0.3267053150930702,
+     0.43863945578231295,
+     0.5227133580705009,
+     0.3883407888407889
+    ],
+    "top1_defect_per_class": {
+     "bent_strand": 0.3380952380952381,
+     "broken_strand": 0.3614660894660895,
+     "crushed": 0.47843749999999996,
+     "deposit": 0.3989142857142858,
+     "long_scratch": 0.5376019536019536,
+     "spaced_strand": 0.5027711477711478,
+     "welded_strand": 0.4855555555555556
+    },
+    "low_patch_count": {
+     "n": 71,
+     "top1_region_acc": 0.7295774647887324,
+     "top1_region_acc_rest": 0.41221640488656197
+    }
+   },
+   "5|box": {
+    "cfg": "E-early|S-proto",
+    "K": 5,
+    "mode": "box",
+    "n_draws": 5,
+    "top1_defect_macro7": 0.4630192026714063,
+    "top1_defect_macro7_std": 0.030420471296311747,
+    "top1_defect_macro7_ci95": [
+     0.41978380918536234,
+     0.5069230156643341
+    ],
+    "top3_defect_macro7": 0.7775295847603007,
+    "top3_defect_macro7_std": 0.02643985935423748,
+    "top1_region_macro7": 0.47700406030092013,
+    "top1_defect_macro5": 0.4612321602816089,
+    "top1_defect_per_fold": [
+     0.4668139338232506,
+     0.4489377611325664,
+     0.4862228666395333,
+     0.4814571939604408,
+     0.4002972724443312
+    ],
+    "top1_defect_per_class": {
+     "bent_strand": 0.34971978021978023,
+     "broken_strand": 0.28251746749982043,
+     "crushed": 0.3784323593073593,
+     "deposit": 0.46220710913018614,
+     "long_scratch": 0.4213793528331572,
+     "spaced_strand": 0.7616245126375216,
+     "welded_strand": 0.585253837072019
+    },
+    "low_patch_count": {
+     "n": 6,
+     "top1_region_acc": 1.0,
+     "top1_region_acc_rest": 0.5557158712541621
+    }
+   },
+   "all|mask": {
+    "cfg": "E-early|S-proto",
+    "K": "all",
+    "mode": "mask",
+    "n_draws": 1,
+    "top1_defect_macro7": 0.5481638846460275,
+    "top1_defect_macro7_std": 0.0,
+    "top1_defect_macro7_ci95": [
+     0.48874453361233805,
+     0.601455074431858
+    ],
+    "top3_defect_macro7": 0.8525715568751282,
+    "top3_defect_macro7_std": 0.0,
+    "top1_region_macro7": 0.5566794304872036,
+    "top1_defect_macro5": 0.5636199146949148,
+    "top1_defect_per_fold": [
+     0.5503968253968254,
+     0.4321148239515587,
+     0.6212797619047619,
+     0.6392006802721089,
+     0.3951851851851851
+    ],
+    "top1_defect_per_class": {
+     "bent_strand": 0.09523809523809523,
+     "broken_strand": 0.573015873015873,
+     "crushed": 0.690625,
+     "deposit": 0.42971428571428577,
+     "long_scratch": 0.6777045177045177,
+     "spaced_strand": 0.44703989703989705,
+     "welded_strand": 0.9238095238095236
+    },
+    "low_patch_count": {
+     "n": 71,
+     "top1_region_acc": 0.8450704225352113,
+     "top1_region_acc_rest": 0.5235602094240838
+    }
+   },
+   "all|box": {
+    "cfg": "E-early|S-proto",
+    "K": "all",
+    "mode": "box",
+    "n_draws": 1,
+    "top1_defect_macro7": 0.6056576385648791,
+    "top1_defect_macro7_std": 0.0,
+    "top1_defect_macro7_ci95": [
+     0.5403013477383635,
+     0.6688764554799128
+    ],
+    "top3_defect_macro7": 0.8711353198828784,
+    "top3_defect_macro7_std": 0.0,
+    "top1_region_macro7": 0.6378909857238292,
+    "top1_defect_macro5": 0.63153133335147,
+    "top1_defect_per_fold": [
+     0.5870480890744867,
+     0.6558486522510912,
+     0.5292070033141462,
+     0.7071237096237095,
+     0.5053828349521627
+    ],
+    "top1_defect_per_class": {
+     "bent_strand": 0.4825961538461539,
+     "broken_strand": 0.43817325648207994,
+     "crushed": 0.6907756132756133,
+     "deposit": 0.6211743384820306,
+     "long_scratch": 0.5382569310218767,
+     "spaced_strand": 0.86927652749575,
+     "welded_strand": 0.5993506493506494
+    },
+    "low_patch_count": {
+     "n": 6,
+     "top1_region_acc": 1.0,
+     "top1_region_acc_rest": 0.7125416204217536
+    }
+   }
+  },
+  "E-early|S-knn": {
+   "1|mask": {
+    "cfg": "E-early|S-knn",
+    "K": 1,
+    "mode": "mask",
+    "n_draws": 5,
+    "top1_defect_macro7": 0.31479987536416104,
+    "top1_defect_macro7_std": 0.07305282544667281,
+    "top1_defect_macro7_ci95": [
+     0.279403609472764,
+     0.3475509404579931
+    ],
+    "top3_defect_macro7": 0.6430531790621077,
+    "top3_defect_macro7_std": 0.029297162343686598,
+    "top1_region_macro7": 0.3144955548664749,
+    "top1_defect_macro5": 0.2697780265680266,
+    "top1_defect_per_fold": [
+     0.3271768707482993,
+     0.23882350302758468,
+     0.3567729591836735,
+     0.319165120593692,
+     0.2880779220779221
+    ],
+    "top1_defect_per_class": {
+     "bent_strand": 0.35714285714285715,
+     "broken_strand": 0.11011255411255412,
+     "crushed": 0.28125,
+     "deposit": 0.2690857142857143,
+     "long_scratch": 0.3014358974358975,
+     "spaced_strand": 0.38700596700596696,
+     "welded_strand": 0.4975661375661376
+    },
+    "low_patch_count": {
+     "n": 71,
+     "top1_region_acc": 0.543661971830986,
+     "top1_region_acc_rest": 0.26736474694589873
+    }
+   },
+   "1|box": {
+    "cfg": "E-early|S-knn",
+    "K": 1,
+    "mode": "box",
+    "n_draws": 5,
+    "top1_defect_macro7": 0.3215059581594081,
+    "top1_defect_macro7_std": 0.026035303313640554,
+    "top1_defect_macro7_ci95": [
+     0.29340177558131375,
+     0.3500751850536271
+    ],
+    "top3_defect_macro7": 0.6406978881764976,
+    "top3_defect_macro7_std": 0.01764767774112108,
+    "top1_region_macro7": 0.33446134451682996,
+    "top1_defect_macro5": 0.32153178464661447,
+    "top1_defect_per_fold": [
+     0.33203621775050346,
+     0.3151261286666735,
+     0.3327092821934092,
+     0.31802440993350084,
+     0.3073989813096957
+    ],
+    "top1_defect_per_class": {
+     "bent_strand": 0.24954945054945057,
+     "broken_strand": 0.284557965237377,
+     "crushed": 0.27605555555555555,
+     "deposit": 0.16680682565297952,
+     "long_scratch": 0.3007320630758131,
+     "spaced_strand": 0.5795065137113478,
+     "welded_strand": 0.39333333333333337
+    },
+    "low_patch_count": {
+     "n": 6,
+     "top1_region_acc": 0.2,
+     "top1_region_acc_rest": 0.395338512763596
+    }
+   },
+   "3|mask": {
+    "cfg": "E-early|S-knn",
+    "K": 3,
+    "mode": "mask",
+    "n_draws": 5,
+    "top1_defect_macro7": 0.4380173699120128,
+    "top1_defect_macro7_std": 0.03087843379490079,
+    "top1_defect_macro7_ci95": [
+     0.3908334528039672,
+     0.4893135313929342
+    ],
+    "top3_defect_macro7": 0.7197566501745073,
+    "top3_defect_macro7_std": 0.018820523127024116,
+    "top1_region_macro7": 0.45085320630828035,
+    "top1_defect_macro5": 0.41127722792972793,
+    "top1_defect_per_fold": [
+     0.515657596371882,
+     0.39602728563953055,
+     0.4529464285714286,
+     0.3763383838383838,
+     0.3572407407407407
+    ],
+    "top1_defect_per_class": {
+     "bent_strand": 0.35619047619047617,
+     "broken_strand": 0.3054603174603175,
+     "crushed": 0.34093750000000006,
+     "deposit": 0.34175238095238103,
+     "long_scratch": 0.5854554334554334,
+     "spaced_strand": 0.4827805077805077,
+     "welded_strand": 0.6535449735449734
+    },
+    "low_patch_count": {
+     "n": 71,
+     "top1_region_acc": 0.6197183098591549,
+     "top1_region_acc_rest": 0.41151832460732984
+    }
+   },
+   "3|box": {
+    "cfg": "E-early|S-knn",
+    "K": 3,
+    "mode": "box",
+    "n_draws": 5,
+    "top1_defect_macro7": 0.40320477369500096,
+    "top1_defect_macro7_std": 0.03597290786598327,
+    "top1_defect_macro7_ci95": [
+     0.369925682140156,
+     0.43694082746980367
+    ],
+    "top3_defect_macro7": 0.7116369665295826,
+    "top3_defect_macro7_std": 0.038548468426322625,
+    "top1_region_macro7": 0.40626827541141497,
+    "top1_defect_macro5": 0.40113343440157073,
+    "top1_defect_per_fold": [
+     0.4292498521722124,
+     0.39958399389884974,
+     0.41864883940280767,
+     0.42955563123744944,
+     0.31170661294820956
+    ],
+    "top1_defect_per_class": {
+     "bent_strand": 0.3601868131868132,
+     "broken_strand": 0.3071080586080586,
+     "crushed": 0.35695292207792206,
+     "deposit": 0.27236968160045083,
+     "long_scratch": 0.37409604661642704,
+     "spaced_strand": 0.6951404631049952,
+     "welded_strand": 0.45657943067033985
+    },
+    "low_patch_count": {
+     "n": 6,
+     "top1_region_acc": 0.7666666666666667,
+     "top1_region_acc_rest": 0.4819089900110988
+    }
+   },
+   "5|mask": {
+    "cfg": "E-early|S-knn",
+    "K": 5,
+    "mode": "mask",
+    "n_draws": 5,
+    "top1_defect_macro7": 0.4971487793862793,
+    "top1_defect_macro7_std": 0.02622853938487679,
+    "top1_defect_macro7_ci95": [
+     0.4531288284809579,
+     0.5399058474385425
+    ],
+    "top3_defect_macro7": 0.7592884379795095,
+    "top3_defect_macro7_std": 0.03359661327966539,
+    "top1_region_macro7": 0.4861957884217327,
+    "top1_defect_macro5": 0.48301358214608225,
+    "top1_defect_per_fold": [
+     0.5038794406651551,
+     0.3669425132690439,
+     0.5231037414965987,
+     0.5852355184498041,
+     0.47177657527657524
+    ],
+    "top1_defect_per_class": {
+     "bent_strand": 0.4838095238095238,
+     "broken_strand": 0.3542683982683983,
+     "crushed": 0.4609375,
+     "deposit": 0.4416380952380953,
+     "long_scratch": 0.5695653235653235,
+     "spaced_strand": 0.5886585936585936,
+     "welded_strand": 0.5811640211640212
+    },
+    "low_patch_count": {
+     "n": 71,
+     "top1_region_acc": 0.7352112676056338,
+     "top1_region_acc_rest": 0.46108202443280977
+    }
+   },
+   "5|box": {
+    "cfg": "E-early|S-knn",
+    "K": 5,
+    "mode": "box",
+    "n_draws": 5,
+    "top1_defect_macro7": 0.43687302058883776,
+    "top1_defect_macro7_std": 0.010142678669806615,
+    "top1_defect_macro7_ci95": [
+     0.3953733069467882,
+     0.4770925136865021
+    ],
+    "top3_defect_macro7": 0.7501341218479436,
+    "top3_defect_macro7_std": 0.031025227900790937,
+    "top1_region_macro7": 0.4518980815330707,
+    "top1_defect_macro5": 0.4341895539235163,
+    "top1_defect_per_fold": [
+     0.4302020291647621,
+     0.39323860872055366,
+     0.4768731386191703,
+     0.4890596802187712,
+     0.35979852446028915
+    ],
+    "top1_defect_per_class": {
+     "bent_strand": 0.40240934065934064,
+     "broken_strand": 0.3267989441930619,
+     "crushed": 0.3480528499278499,
+     "deposit": 0.3619251688482458,
+     "long_scratch": 0.4309615957713784,
+     "spaced_strand": 0.7032092108770457,
+     "welded_strand": 0.4847540338449429
+    },
+    "low_patch_count": {
+     "n": 6,
+     "top1_region_acc": 1.0,
+     "top1_region_acc_rest": 0.5187569367369589
+    }
+   },
+   "all|mask": {
+    "cfg": "E-early|S-knn",
+    "K": "all",
+    "mode": "mask",
+    "n_draws": 1,
+    "top1_defect_macro7": 0.7826335104370818,
+    "top1_defect_macro7_std": 0.0,
+    "top1_defect_macro7_ci95": [
+     0.7262281951177689,
+     0.8351851813714758
+    ],
+    "top3_defect_macro7": 0.9448025466596894,
+    "top3_defect_macro7_std": 0.0,
+    "top1_region_macro7": 0.7658354071349068,
+    "top1_defect_macro5": 0.8147874437124438,
+    "top1_defect_per_fold": [
+     0.8033730158730158,
+     0.6094027061374001,
+     0.7886904761904763,
+     0.8634108946608946,
+     0.8235209235209234
+    ],
+    "top1_defect_per_class": {
+     "bent_strand": 0.5523809523809523,
+     "broken_strand": 0.8287012987012987,
+     "crushed": 0.659375,
+     "deposit": 0.6971904761904761,
+     "long_scratch": 0.911880341880342,
+     "spaced_strand": 0.9767901017901018,
+     "welded_strand": 0.852116402116402
+    },
+    "low_patch_count": {
+     "n": 71,
+     "top1_region_acc": 0.9295774647887324,
+     "top1_region_acc_rest": 0.8010471204188482
+    }
+   },
+   "all|box": {
+    "cfg": "E-early|S-knn",
+    "K": "all",
+    "mode": "box",
+    "n_draws": 1,
+    "top1_defect_macro7": 0.6442405012013186,
+    "top1_defect_macro7_std": 0.0,
+    "top1_defect_macro7_ci95": [
+     0.5873928496877097,
+     0.7033827972334128
+    ],
+    "top3_defect_macro7": 0.8917385321081993,
+    "top3_defect_macro7_std": 0.0,
+    "top1_region_macro7": 0.655640273436107,
+    "top1_defect_macro5": 0.6807749190200634,
+    "top1_defect_per_fold": [
+     0.6168651009101319,
+     0.679422508708223,
+     0.6935937409151695,
+     0.6919320956820957,
+     0.523276164000954
+    ],
+    "top1_defect_per_class": {
+     "bent_strand": 0.4375549450549451,
+     "broken_strand": 0.6245624685771746,
+     "crushed": 0.57431727994228,
+     "deposit": 0.5397600262984877,
+     "long_scratch": 0.6872670241895786,
+     "spaced_strand": 0.977967796092796,
+     "welded_strand": 0.6682539682539682
+    },
+    "low_patch_count": {
+     "n": 6,
+     "top1_region_acc": 1.0,
+     "top1_region_acc_rest": 0.7469478357380688
+    }
+   }
+  },
+  "E-early|S-multi": {
+   "1|mask": {
+    "cfg": "E-early|S-multi",
+    "K": 1,
+    "mode": "mask",
+    "n_draws": 5,
+    "top1_defect_macro7": 0.31479987536416104,
+    "top1_defect_macro7_std": 0.07305282544667281,
+    "top1_defect_macro7_ci95": [
+     0.279403609472764,
+     0.3475509404579931
+    ],
+    "top3_defect_macro7": 0.6430531790621077,
+    "top3_defect_macro7_std": 0.029297162343686598,
+    "top1_region_macro7": 0.3144955548664749,
+    "top1_defect_macro5": 0.2697780265680266,
+    "top1_defect_per_fold": [
+     0.3271768707482993,
+     0.23882350302758468,
+     0.3567729591836735,
+     0.319165120593692,
+     0.2880779220779221
+    ],
+    "top1_defect_per_class": {
+     "bent_strand": 0.35714285714285715,
+     "broken_strand": 0.11011255411255412,
+     "crushed": 0.28125,
+     "deposit": 0.2690857142857143,
+     "long_scratch": 0.3014358974358975,
+     "spaced_strand": 0.38700596700596696,
+     "welded_strand": 0.4975661375661376
+    },
+    "low_patch_count": {
+     "n": 71,
+     "top1_region_acc": 0.543661971830986,
+     "top1_region_acc_rest": 0.26736474694589873
+    }
+   },
+   "1|box": {
+    "cfg": "E-early|S-multi",
+    "K": 1,
+    "mode": "box",
+    "n_draws": 5,
+    "top1_defect_macro7": 0.3215059581594081,
+    "top1_defect_macro7_std": 0.026035303313640554,
+    "top1_defect_macro7_ci95": [
+     0.29340177558131375,
+     0.3500751850536271
+    ],
+    "top3_defect_macro7": 0.6406978881764976,
+    "top3_defect_macro7_std": 0.01764767774112108,
+    "top1_region_macro7": 0.33446134451682996,
+    "top1_defect_macro5": 0.32153178464661447,
+    "top1_defect_per_fold": [
+     0.33203621775050346,
+     0.3151261286666735,
+     0.3327092821934092,
+     0.31802440993350084,
+     0.3073989813096957
+    ],
+    "top1_defect_per_class": {
+     "bent_strand": 0.24954945054945057,
+     "broken_strand": 0.284557965237377,
+     "crushed": 0.27605555555555555,
+     "deposit": 0.16680682565297952,
+     "long_scratch": 0.3007320630758131,
+     "spaced_strand": 0.5795065137113478,
+     "welded_strand": 0.39333333333333337
+    },
+    "low_patch_count": {
+     "n": 6,
+     "top1_region_acc": 0.2,
+     "top1_region_acc_rest": 0.395338512763596
+    }
+   },
+   "3|mask": {
+    "cfg": "E-early|S-multi",
+    "K": 3,
+    "mode": "mask",
+    "n_draws": 5,
+    "top1_defect_macro7": 0.41056463568963564,
+    "top1_defect_macro7_std": 0.041890031445988234,
+    "top1_defect_macro7_ci95": [
+     0.362555446128462,
+     0.4594453437404487
+    ],
+    "top3_defect_macro7": 0.7331028276563991,
+    "top3_defect_macro7_std": 0.015338020868858762,
+    "top1_region_macro7": 0.4080448001776536,
+    "top1_defect_macro5": 0.4041344053094053,
+    "top1_defect_per_fold": [
+     0.5309580498866213,
+     0.3414083875308365,
+     0.4343622448979591,
+     0.33831400742115025,
+     0.31563395863395866
+    ],
+    "top1_defect_per_class": {
+     "bent_strand": 0.2380952380952381,
+     "broken_strand": 0.3247417027417027,
+     "crushed": 0.28812499999999996,
+     "deposit": 0.42923809523809525,
+     "long_scratch": 0.5092551892551893,
+     "spaced_strand": 0.4693120393120393,
+     "welded_strand": 0.6151851851851853
+    },
+    "low_patch_count": {
+     "n": 71,
+     "top1_region_acc": 0.6450704225352113,
+     "top1_region_acc_rest": 0.3888307155322862
+    }
+   },
+   "3|box": {
+    "cfg": "E-early|S-multi",
+    "K": 3,
+    "mode": "box",
+    "n_draws": 5,
+    "top1_defect_macro7": 0.41850379066602683,
+    "top1_defect_macro7_std": 0.025315633945943574,
+    "top1_defect_macro7_ci95": [
+     0.38004951565851697,
+     0.45515855680903977
+    ],
+    "top3_defect_macro7": 0.7361044324752102,
+    "top3_defect_macro7_std": 0.008419302985427113,
+    "top1_region_macro7": 0.4224452289248042,
+    "top1_defect_macro5": 0.4081092842682332,
+    "top1_defect_per_fold": [
+     0.4022839577032124,
+     0.4325670281864453,
+     0.38712229716197977,
+     0.46278130203130213,
+     0.38064319162008237
+    ],
+    "top1_defect_per_class": {
+     "bent_strand": 0.37183791208791206,
+     "broken_strand": 0.2529562378797673,
+     "crushed": 0.35352417027417027,
+     "deposit": 0.30543059504597964,
+     "long_scratch": 0.4052046881258837,
+     "spaced_strand": 0.7234307300153647,
+     "welded_strand": 0.5171422012331103
+    },
+    "low_patch_count": {
+     "n": 6,
+     "top1_region_acc": 0.8,
+     "top1_region_acc_rest": 0.49489456159822415
+    }
+   },
+   "5|mask": {
+    "cfg": "E-early|S-multi",
+    "K": 5,
+    "mode": "mask",
+    "n_draws": 5,
+    "top1_defect_macro7": 0.44326311002918145,
+    "top1_defect_macro7_std": 0.037534308514211474,
+    "top1_defect_macro7_ci95": [
+     0.3984125141759596,
+     0.48639339116200264
+    ],
+    "top3_defect_macro7": 0.7747641171480458,
+    "top3_defect_macro7_std": 0.03581391609955241,
+    "top1_region_macro7": 0.4357524700375544,
+    "top1_defect_macro5": 0.4558381953106953,
+    "top1_defect_per_fold": [
+     0.5001473922902494,
+     0.3267053150930702,
+     0.43863945578231295,
+     0.5227133580705009,
+     0.3883407888407889
+    ],
+    "top1_defect_per_class": {
+     "bent_strand": 0.3380952380952381,
+     "broken_strand": 0.3614660894660895,
+     "crushed": 0.47843749999999996,
+     "deposit": 0.3989142857142858,
+     "long_scratch": 0.5376019536019536,
+     "spaced_strand": 0.5027711477711478,
+     "welded_strand": 0.4855555555555556
+    },
+    "low_patch_count": {
+     "n": 71,
+     "top1_region_acc": 0.7295774647887324,
+     "top1_region_acc_rest": 0.41221640488656197
+    }
+   },
+   "5|box": {
+    "cfg": "E-early|S-multi",
+    "K": 5,
+    "mode": "box",
+    "n_draws": 5,
+    "top1_defect_macro7": 0.4630192026714063,
+    "top1_defect_macro7_std": 0.030420471296311747,
+    "top1_defect_macro7_ci95": [
+     0.41978380918536234,
+     0.5069230156643341
+    ],
+    "top3_defect_macro7": 0.7775295847603007,
+    "top3_defect_macro7_std": 0.02643985935423748,
+    "top1_region_macro7": 0.47700406030092013,
+    "top1_defect_macro5": 0.4612321602816089,
+    "top1_defect_per_fold": [
+     0.4668139338232506,
+     0.4489377611325664,
+     0.4862228666395333,
+     0.4814571939604408,
+     0.4002972724443312
+    ],
+    "top1_defect_per_class": {
+     "bent_strand": 0.34971978021978023,
+     "broken_strand": 0.28251746749982043,
+     "crushed": 0.3784323593073593,
+     "deposit": 0.46220710913018614,
+     "long_scratch": 0.4213793528331572,
+     "spaced_strand": 0.7616245126375216,
+     "welded_strand": 0.585253837072019
+    },
+    "low_patch_count": {
+     "n": 6,
+     "top1_region_acc": 1.0,
+     "top1_region_acc_rest": 0.5557158712541621
+    }
+   },
+   "all|mask": {
+    "cfg": "E-early|S-multi",
+    "K": "all",
+    "mode": "mask",
+    "n_draws": 1,
+    "top1_defect_macro7": 0.8026227500513213,
+    "top1_defect_macro7_std": 0.0,
+    "top1_defect_macro7_ci95": [
+     0.7381463412579483,
+     0.8585309545266148
+    ],
+    "top3_defect_macro7": 0.9555314208260637,
+    "top3_defect_macro7_std": 0.0,
+    "top1_region_macro7": 0.777514186741603,
+    "top1_defect_macro5": 0.7912908976908978,
+    "top1_defect_per_fold": [
+     0.8151738473167044,
+     0.6265220153995664,
+     0.8280612244897959,
+     0.8785263347763349,
+     0.7943386243386242
+    ],
+    "top1_defect_per_class": {
+     "bent_strand": 0.8095238095238094,
+     "broken_strand": 0.8715873015873016,
+     "crushed": 0.6749999999999999,
+     "deposit": 0.6646666666666667,
+     "long_scratch": 0.8327838827838828,
+     "spaced_strand": 0.9124166374166375,
+     "welded_strand": 0.8523809523809524
+    },
+    "low_patch_count": {
+     "n": 71,
+     "top1_region_acc": 0.8309859154929577,
+     "top1_region_acc_rest": 0.7853403141361257
+    }
+   },
+   "all|box": {
+    "cfg": "E-early|S-multi",
+    "K": "all",
+    "mode": "box",
+    "n_draws": 1,
+    "top1_defect_macro7": 0.6178087702197256,
+    "top1_defect_macro7_std": 0.0,
+    "top1_defect_macro7_ci95": [
+     0.5645219848632369,
+     0.6745314480495405
+    ],
+    "top3_defect_macro7": 0.8935615196673504,
+    "top3_defect_macro7_std": 0.0,
+    "top1_region_macro7": 0.6420867198297727,
+    "top1_defect_macro5": 0.6472793100637386,
+    "top1_defect_per_fold": [
+     0.5844523695765932,
+     0.6333881198166912,
+     0.6945272980987267,
+     0.6060266122766124,
+     0.5563584423668458
+    ],
+    "top1_defect_per_class": {
+     "bent_strand": 0.48343406593406596,
+     "broken_strand": 0.5297329957624075,
+     "crushed": 0.5727362914862915,
+     "deposit": 0.5607565511411665,
+     "long_scratch": 0.6694957065880979,
+     "spaced_strand": 0.9036750053407292,
+     "welded_strand": 0.6048307752853207
+    },
+    "low_patch_count": {
+     "n": 6,
+     "top1_region_acc": 1.0,
+     "top1_region_acc_rest": 0.7197558268590455
+    }
+   }
+  }
+ },
+ "note": "So A-dev gop = ket qua chon lua, khong phai uoc luong doc lap (Gold moi la uoc luong). s1 la cosine, khong phai xac suat.",
+ "embeddings": {
+  "path": "runs\\LVL-EXP-034\\embeddings.npy",
+  "sha256": "fc6cd7644a361c8dc8b32324d9deec6122ba1fbadcce87b7226c662ab5b3d6ae",
+  "encoder": {
+   "model": "facebook/dinov2-small",
+   "revision": "ed25f3a31f01632728cabb09d1542f84ab7b0056",
+   "weights_sha256": "ae1e99fcefd534ed978cdeb8326f08030c96e28b7a81ffcbc98a857c84d14be1",
+   "precision": "fp16",
+   "input": 448
+  }
+ }
+}

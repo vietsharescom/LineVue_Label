@@ -27,3 +27,14 @@
 
 ## 6. Đồng ý (#818)
 - "OK ĐỒNG Ý GHINOTE VÀO VÀ XEM TIẾP CỦA GROK. VIẾT VÁO CÁO TRƯỚC KHI SỬA FID D:\LineVue_Label\docs\records\Andy_Note\GROK.md"
+
+## 9. Sau 3 tư vấn CONS-032 (Pilot · Grok · GPT) — đồng ý hết, viết bản cuối (#881–#890, SES-20261018-02)
+- Bối cảnh: Claude đánh giá Pilot (#881), Grok (#882), GPT (#883) → CONS-032 v0.4 §2e (5 lỗi README EXP-033 v0.2 + 2 bất đồng); #885–#889 Andy hỏi cỡ mẫu, mục đích, Hydro, thuật toán; Claude phát hiện lỗi 6 (mask cáp S0 thiếu 697 ảnh anomaly `train_fit`) và đề xuất FID-014 v1.1 + README v0.3 (#889).
+- #887: "gold này không thề không có cách nào lấy từ hydro validation?"
+- #889: "ghi vào quay trình và dự tính này trong fid chưa?"
+- #890: "các ý kiến cùa ai tư vấn claude ok chưa? tôi đống ý hế và cho cập nhật viết vào ra bản cuối tôi duyệt"
+- #891 (note, sau #890): "ghi note phần nàysẽ làm kế hoạch sau " Nếu anh muốn, tôi ghi cách chia vai trò này vào README EXP-033 v0.3: Hydro dùng để phát triển, LineVue Gold dùng để xác nhận. Đây là ghi nhận trao đổi, chưa phải quyết định; chỉ thành QĐ khi anh nói "chốt"." → CT-032 (kế hoạch sau), **không** thuộc QĐ 49.
+- #894 (duyệt bản cuối): "FID-014 lên v1.1 APPROVED, README v0.3 duyệt." → **QĐ 50** (rubric v1.0 r2 không nằm trong lời duyệt — vẫn DRAFT, Andy sửa trước đợt 0).
+- #901 (sau khi Claude hỏi 4 quyết định: (1) toàn bộ old_video + old_defect vào `exposed` · (2) giữ nhóm lẫn nhãn ở `calib`, ghi cờ FID-012 · (3) fold OOF leave-one-group-out · (4) duyệt 8 sửa EXP-034 CONS-033 §2d): "đồng ý 1 2 3 4" → **QĐ 51**.
+- #902: "và đồng ý và duyệt EXP-033: EXP-034:" · #903: "triễn khai code. và train gpu" · #904: "sao khg thấy gpu chạy" → **QĐ 52**.
+- #905 (EXP-025, sau báo cáo dev): "ok" để chạy EXP-025 → chạy `--part gold` một lần (QĐ 41 / README EXP-025 v1.2 §2.6).

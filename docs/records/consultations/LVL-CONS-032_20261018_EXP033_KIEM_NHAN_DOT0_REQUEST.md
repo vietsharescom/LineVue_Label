@@ -1,5 +1,5 @@
 # LVL-CONS-032 — Kế hoạch chạy bước 0–3 của kiểm nhãn Good / Anomaly: khoá vai trò nhóm, nhóm dự trữ Gold, rubric, đợt 0 ngẫu nhiên mù (hiện / ẩn nhãn gốc), chấm điểm niêm phong — xin phản biện trước khi duyệt
-ID: LVL-CONS-032 | Version: v0.1 | Status: DRAFT | Date: 2026-10-18
+ID: LVL-CONS-032 | Version: v0.5 | Status: DRAFT | Date: 2026-10-18
 Liên quan: [LVL-EXP-033 README](../../../experiments/LVL-EXP-033_20261018_QUET_KIEM_NHAN_CA_BIEN/README.md) v0.2 DRAFT · [rubric](../../../experiments/LVL-EXP-033_20261018_QUET_KIEM_NHAN_CA_BIEN/rubric_v1.0.md) v1.0 DRAFT · [LVL-FID-014](../../features/LVL-FID-014_20261018_KIEM_NHAN_CA_BIEN_GOLD.md) v1.0 APPROVED · [LVL-CONS-030](LVL-CONS-030_20261018_KIEM_NHAN_GOLD_CA_BIEN_REQUEST.md) v0.8 (2 vòng phản biện thiết kế) · cấu trúc theo [LVL-CONS-031](LVL-CONS-031_20261018_GOI_Y_NHAN_ANCHORS_REQUEST.md)
 Nguồn được hỏi: (Andy gửi) Pilot · Grok · GPT — nguyên văn lưu ở `LVL-CONS-032/` (không sửa)
 
@@ -120,13 +120,108 @@ Không cần code. **Không** đề xuất thiết kế lại các nguyên tắc
 ## 2. Bảng đối chiếu
 (điền sau khi có trả lời Pilot / Grok / GPT — nguyên văn lưu `LVL-CONS-032/`, Claude kiểm số V0 + kiểm nguồn)
 
+### 2a. Pilot (Andy #881 — nguyên văn [pilot.md](LVL-CONS-032/pilot.md), sha256 `ffb5336595db`)
+**Nhận định chung (Claude):** trả lời đủ 12 câu, đúng phạm vi (không đề xuất thiết kế lại §1.3), **không có lỗi thực tế nghiêm trọng**; nhưng **không có nguồn kiểm được nào** (yêu cầu §1.0 mục 2) → mọi ý "nghiên cứu cho thấy" / "CVAT lưu ý" = **V3 chưa kiểm**. Phần lớn là xác nhận kế hoạch; ý mới dùng được: 4. Bỏ qua phần khó nhất của 3 câu (Q3 trọng số trong nhóm, Q8 cỡ mẫu κ, Q9 cách cấu hình CVAT).
+
+| # | Ý Pilot | Đối chiếu V0 (README v0.2 / FID-014 v1.0 / §1) | Claude đề xuất |
+|---|---|---|---|
+| P1 | Đợt 0 = pilot quy trình; 25 × 5 % = 1,25 ca Chuyển / nhánh → hiện / ẩn chỉ mô tả; thời gian đo được hơn | trùng lo ngại §1.6; C2 đã là "mô tả" | **nhận** — ghi rõ trong README; chưa trả lời câu "chia trong-người" |
+| P2 | Không ép 31 lượt × 2 nhãn vào 50 ảnh; tầng theo nhãn gốc, lượt phân bổ tỉ lệ cỡ (PPS); KTC bootstrap theo nhóm | KTC theo nhóm đã có (§1.3 mục 5); phân tầng lượt × nhãn → nhiều tầng 0–1 ảnh | **nhận** — tầng chính = nhãn gốc, lượt = phân tầng ngầm (xếp theo lượt rồi rút hệ thống) |
+| P3 | 25 % / 10 % hợp lý → "~20 nhóm anomaly, ~40 nhóm good"; giữ ≤ 5 ảnh / nhóm (lấy mẫu cụm 2 giai đoạn) | **số lệch:** thử khô V0 20 % / 10 % → 17 + **34** nhóm good, 25 % / 15 % → 21 + 52 (đã trừ nhóm hiệu chỉnh + làm tròn tầng) | nhận tỉ lệ; **bổ sung còn thiếu:** ước lượng cấp ảnh phải **có trọng số** (cỡ nhóm / số ảnh rút, theo xác suất chọn đã ghi — FID-014 SHALL 5) — Pilot không trả lời |
+| P4 | Exposed = **cận dưới**; thêm perceptual hash, kiểm hash trên ảnh ghép, log CVAT / công cụ | "giới hạn đã biết" đã ghi; pHash nguyên ảnh **không khớp** ô cắt / thu nhỏ trong hình ghép (cần so khớp mẫu); log CVAT chưa có cho train-fit; không trả lời "loại cả nhóm gần trùng" | nhận chữ "cận dưới"; khớp ảnh ghép = tuỳ chọn, chỉ làm nếu rẻ |
+| P5 | Rubric 4 phần: Good · Anomaly · vùng biên · thư viện ví dụ (defect library, golden samples) | rubric v1.0 đã có 3 phần đầu + 9 ảnh ví dụ; "golden samples" ≠ Gold của dự án (dễ lẫn tên) | nhận — tách mục "thư viện ví dụ" dương / âm / biên, gọi "ảnh mẫu rubric" |
+| P6 | Câu hỏi khách → câu đóng + 2–3 ảnh cùng zoom | 4 câu §1.5 đang là câu mở | **nhận** — viết lại 4 câu dạng ô chọn; không đề xuất câu mới |
+| P7 | Giữ 3 quyết định, thêm thẻ `minor_defect / borderline / hard_case`, không tạo lớp mới | trùng thẻ "khó nhìn" / "mơ hồ" đã có; **chưa nói** ca biên ghi Uncertain hay quyết + thẻ → không giải được trần 25 % | nhận "thẻ, không lớp"; Claude thêm: cho phép **quyết Good / Anomaly + thẻ mức độ** khi nhìn rõ vết, chỉ Uncertain khi không quyết được → giảm Uncertain (Andy quyết) |
+| P8 | 5 ảnh lặp bí mật / 50 → κ nội-người; ≤ 50–100 ảnh / phiên; theo dõi trôi đầu / cuối | FID-014 đã có xem lại 15 % sau ≥ 1 ngày | **nhận một phần** — 5 cặp **không đủ** cho κ (KTC gần như cả khoảng [−1, 1]); đợt 0 rubric chưa khoá → lặp chỉ đo học dần; ảnh gần trùng trong nhóm dễ bị nhận ra. Đề xuất: lặp ẩn ~10 % **từ đợt 1**, gộp với xem lại 15 % để tính κ; giới hạn ảnh / phiên = nhận |
+| P9 | CVAT có log thời gian từ phía trình duyệt, không nên là nguồn duy nhất → ghi thêm thời điểm mở / đóng ảnh | chưa kiểm tài liệu CVAT (V3); **không trả lời** cách ẩn nhãn nửa đợt, xáo thứ tự, bắt buộc lý do | nhận "đối chiếu 2 nguồn thời gian"; Claude tự kiểm tài liệu CVAT trước khi viết task (2 task tách hiện / ẩn) |
+| P10 | Fold theo `physical_group`, không theo lượt; điểm niêm phong giữ, chấm lại sau khi sạch = phiên bản mới; contamination làm giảm kNN | README ghi "theo nhóm (và lượt)" — chia theo lượt sẽ bỏ ảnh good cùng lượt khỏi bộ nhớ → lệch miền | **nhận** — sửa README: fold theo nhóm, **không** theo lượt; thêm "chấm lại sau đợt 1 = phiên bản điểm mới, so với bản niêm phong"; chưa trả lời "bao nhiêu ảnh không có điểm" → Claude đếm khi thử khô |
+| P11 | Chấm trước + niêm phong tốt hơn chấm sau; lưu sha256 + timestamp + commit hash + manifest | README có hash | nhận — thêm commit hash + timestamp vào manifest |
+| P12 | Không đưa nhóm lẫn nhãn vào Gold; tách **mẫu kiểm ngẫu nhiên** và **mẫu điều tra có chủ đích**; thứ tự 1a → … → chấm điểm giữ nguyên | đã có trong FID-014 SHALL 4 / 7 (tách mẫu xác suất / ưu tiên / ca biên) | nhận — đặt 3 nhóm lẫn nhãn train-fit vào danh sách điều tra riêng, báo tách tên |
+
+**4 sửa Pilot đề xuất cuối:** (1) 5 ảnh lặp → **sửa lại** theo P8 · (2) đợt 0 chỉ pilot → nhận · (3) mã lý do Uncertain U1–U5 → nhận (rubric đã có 4 lý do → đánh mã U1–U4, thêm U5 "khác + mô tả") · (4) exposed = cận dưới → nhận.
+
+### 2b. Grok (Andy #882 — nguyên văn [grok.md](LVL-CONS-032/grok.md), sha256 `330eab2a3cf9`)
+**Nhận định chung (Claude):** đúng phạm vi, đủ 12 câu, ngắn hơn Pilot; có tên nguồn ở 5 câu nhưng **không link** và một số không kiểm được. **Kiểm nguồn (V1, WebSearch 2026-10-18):** Berzak et al., *Anchoring and Agreement in Syntactic Annotations*, EMNLP 2016 (arXiv 1605.04481) — **có thật, đúng ý** (sửa nháp parser → neo, thổi phồng đánh giá) · "Bias in the Loop 2024/2025" — **không tìm thấy** đúng tên; gần nhất: *The LLM Effect* (arXiv 2410.04699, EMNLP 2024 — đồng thuận với nhãn LLM 43,9 % → 71,5 % khi hiện gợi ý) và *Just Put a Human in the Loop?* (arXiv 2507.15821) · "MIT study 2025" — mơ hồ, không kiểm được · "Kinova Aesthetic Visual Inspection" — **không tìm thấy** (Kinova là hãng robot) → coi là **bịa / sai tên** · McHugh 2012 (*Biochemia Medica* 22(3):276–282) — có thật nhưng bàn **cách hiểu κ**, **không** phải cỡ mẫu → dẫn sai mục đích · "two-stage cluster sampling", "pollution arXiv 2022–2024" — chung chung, không có bài cụ thể.
+
+| # | Ý Grok | Đối chiếu V0 | Claude đề xuất |
+|---|---|---|---|
+| G1 | Đợt 0 tăng **80–100 ảnh** hoặc bỏ phép thử hiện / ẩn | 40–50 ảnh / nhánh × 5 % = 2–2,5 ca Chuyển → **vẫn không đủ lực**; chỉ tốn thêm giờ Andy | **không nhận tăng cỡ vì lý do thống kê**; giữ 50, C2 mô tả (giống P1); tăng chỉ nếu Andy muốn thêm dữ liệu thời gian |
+| G2 | Gộp lượt "theo miền quay" hoặc phân bổ tỉ lệ; chấp nhận tầng 0–1 ảnh; KTC theo nhóm | không có siêu dữ liệu "miền quay" (V0: chỉ biết lượt) | nhận phần phân bổ tỉ lệ = P2 (phân tầng ngầm theo lượt) |
+| G3 | 25 % / 10 % hợp lý; rút **đều** trong nhóm (không theo cỡ nhóm) + ghi xác suất chọn → ước lượng không lệch | xác suất chọn đã ghi (`gold_reserve.csv`) | nhận — rõ hơn Pilot; README thêm: ước lượng cấp ảnh dùng **trọng số nghịch xác suất** (cỡ nhóm / số ảnh rút) |
+| G4 | Thêm liệt kê tay + so hash hình ghép nếu có; không loại cả nhóm gần trùng trừ khi rất gần | liệt kê tay **đã có** trong README ("chủ dự án bổ sung tay theo trí nhớ"); nhóm vật lý đã gộp dHash | không có gì mới; nhận "không loại thêm nhóm gần trùng" |
+| G5 | Rubric: định nghĩa + ví dụ dương / âm + vùng biên + câu hỏi khách | rubric v1.0 đã có 4 phần này; nguồn Kinova không kiểm được | xác nhận, không sửa |
+| G6 | Câu đóng + cặp ảnh + thang 0–3; **thêm câu** "anomaly gắn theo khung hay theo đoạn?" | câu đó **đã có** ở rubric §1.5 dòng 5 → Grok đọc sót | nhận câu đóng + ảnh (= P6) |
+| G7 | Vùng biên → **thẻ / mức độ 0–3** ngoài Uncertain, không đẩy Uncertain vượt trần | trùng P7 + đề xuất (a) của Claude | **nhận** — đây là điểm Grok và Pilot cùng thống nhất |
+| G8 | Lặp ẩn trong đợt + giới hạn ảnh / phiên + theo dõi thời gian; **κ cần ≥ 30–50 cặp** | **phát hiện quan trọng:** Gold ~97–132 ảnh → xem lại 15 % ≈ **15–20 cặp** < 30 → κ Gold v1 KTC quá rộng | **nhận** — gộp xem lại 15 % + lặp ẩn từ đợt 1 để đủ ≥ 50 cặp (hoặc tăng xem lại Gold lên ~40 %); nguồn McHugh không hỗ trợ con số → ghi "ý kiến" |
+| G9 | 2 task (hiện / ẩn) hoặc attribute; xáo thứ tự; bắt buộc trường lý do; log CVAT + ghi thời gian tay | chưa kiểm CVAT có "bắt buộc thuộc tính" không (V3) | nhận 2 task tách; Claude kiểm tài liệu CVAT trước khi viết task |
+| G10 | Fold theo nhóm; "không có điểm" ở lượt 1 nhãn chấp nhận, báo riêng; chấm lại sau khi sạch | **lẫn 2 khái niệm:** "không có điểm" do fold thiếu ảnh good tham chiếu, không phải do lượt 1 nhãn (lượt 1 nhãn chỉ thiếu **phân vị trong lượt**); không bắt lỗi "(và lượt)" của README | nhận "chấm lại" (= P10); sửa README như P10 |
+| G11 | Chấm trước + niêm phong là đủ, an toàn hơn | = P11 | nhận |
+| G12 | Giữ mẫu ngẫu nhiên; nhóm lẫn nhãn vào hàng ưu tiên riêng ngoài đợt 0; thứ tự giữ | = P12, FID-014 SHALL 4 / 7 | nhận |
+
+### 2c. Tổng hợp Pilot + Grok (Claude — chờ GPT hoặc Andy)
+- **Hai nguồn cùng ý (nhận):** đợt 0 chỉ mô tả hiện / ẩn · vùng biên = **thẻ mức độ**, không lớp mới, không đẩy hết vào Uncertain · exposed không đầy đủ (ghi giới hạn) · fold theo nhóm + chấm lại sau khi sạch (bản điểm mới) · chấm trước + niêm phong · tách mẫu ngẫu nhiên / điều tra · giữ thứ tự 1a → … → chấm điểm.
+- **Bất đồng:** cỡ đợt 0 — Pilot giữ 50, Grok 80–100 → Claude: giữ 50 (tăng không giải được lực thống kê).
+- **Ý mới đáng giá nhất:** cỡ mẫu κ (G8) — xem lại 15 % Gold chỉ ~15–20 cặp → **phải sửa** cách đo nhất quán.
+- **Cả hai bỏ sót:** README ghi fold "theo nhóm (và lượt)" (Claude tự bắt — P10).
+- **Độ tin nguồn:** Pilot 0 nguồn; Grok 1 / 6 nguồn kiểm được đúng (Berzak 2016), 1 bịa (Kinova), 1 dẫn sai mục đích (McHugh).
+
+### 2d. GPT (Andy #883 — nguyên văn [gpt.md](LVL-CONS-032/gpt.md), sha256 `672658da38f5`)
+**Nhận định chung (Claude):** trả lời **kỹ nhất** trong 3 nguồn: đủ 12 câu, đọc đúng số §1.2, tự tách "khuyến nghị phương pháp" với "bằng chứng"; trả lời đúng 3 câu Pilot bỏ (Q3 công thức trọng số, Q8 cỡ mẫu κ không có số cứng, Q9 checklist CVAT). **Kiểm nguồn (V1, WebSearch 2026-10-18):** Sim & Wright 2005, *Physical Therapy* 85(3):257–268 — có thật, có bảng cỡ mẫu κ (đúng mục đích) · Zhou, Elliott, Raghunathan, *Biometrics* 72(1) — có thật, nhưng năm **2016** (GPT ghi 2017) · Yonemura, NBSIR 76-1142 (1976) — có thật, tài liệu nền về chuẩn kiểm tra trực quan (GPT tự ghi "không phải tiêu chuẩn hiện hành") · CVAT Analytics — **đúng**: working time tính từ khoảng giữa các sự kiện (khoảng ≤ 100 s) + thời lượng `change:frame`; Analytics là tính năng **trả phí** (CVAT Online / Enterprise) → bản tự cài có thể không có trang Analytics · Qiu et al., *Latent Outlier Exposure*, ICML 2022 — Claude biết có thật (chưa tra lại) · NIST AI RMF 1.0 (2023) — có thật, chỉ là khung quản trị (GPT tự ghi rõ) · KJA 2021 crossover, Springer survey 2025 — chưa kiểm.
+
+| # | Ý GPT | Đối chiếu V0 | Claude đề xuất |
+|---|---|---|---|
+| T1 | **Đợt 0 phải loại nhóm đã lộ** (mục tiêu là xem mù) | README chỉ loại nhóm đã lộ khỏi **Gold**, không khỏi **đợt 0** → Pilot / Grok bỏ sót | **nhận — lỗi thật**; `batch_00` rút từ kiểm-train + dev **trừ** nhóm đã lộ |
+| T2 | Ước lượng cấp ảnh: π_ig = π_g · m_g / N_g, trọng số 1 / π_ig; không lấy trung bình không trọng số | = G3, rõ nhất | **nhận** — ghi công thức vào README §ước lượng; `gold_reserve.csv` lưu cả π_g và m_g / N_g |
+| T3 | Tách 3 câu hỏi: nhãn sai · khó nhìn · chưa rõ tiêu chuẩn; không cộng thành một tỉ lệ | §1.3 mục 8 đã báo riêng 3 tỉ lệ | đã có; README ghi rõ "chưa rõ tiêu chuẩn" ≠ "khó nhìn" |
+| T4 | **Không** đo trong-người (cùng ảnh hiện rồi ẩn) — nhớ ảnh, 1 ngày không đủ | trả lời câu Pilot / Grok bỏ | nhận — giữ chia ngẫu nhiên giữa ảnh |
+| T5 | Không tầng cứng 31 × 2; lượt 1 nhãn vẫn lấy đo thời gian "nhưng không ước tỉ lệ chuyển trong lượt" | **lẫn nhẹ:** tỉ lệ nhãn sai không tính trong lượt (chỉ AUROC mới cần trong lượt) | nhận phần phân bổ (= P2); bỏ phần "trong lượt" |
+| T6 | Gold: tính lại số nhóm / ảnh **sau khi** trừ nhóm hiệu chỉnh + đã lộ trước khi chốt tỉ lệ; không tăng tỉ lệ chỉ để có nhiều ảnh | thử khô V0 chưa trừ ảnh đã lộ | nhận — 1c báo số còn lại + độ chính xác dự kiến trước khi khoá |
+| T7 | **Manifest ảnh đã lộ tập trung:** image_id, hash tệp + hash chuẩn hoá, nhóm, nguồn, tài liệu / phiên, trạng thái `exposed / near_duplicate_exposed / unknown`, lý do, thời điểm; quy tắc gần trùng khoá trước | README có `exposed.csv` + 4 nguồn, chưa đủ cột | nhận — mở rộng cột `exposed.csv` |
+| T8 | Rubric: thêm "cơ sở quyết định" (giả định chủ dự án / trả lời khách); thay tính từ "rõ / lạ" bằng dấu hiệu quan sát được; gọi là "rubric vận hành tạm" | rubric v1.0 đã ghi giới hạn | nhận — thêm cột nguồn quy tắc + sửa câu chữ định nghĩa |
+| T9 | **Viết sẵn 4 câu hỏi khách dạng câu đóng** (có "phụ thuộc mức độ" + "chưa đủ thông tin") + 2 câu thêm: mục đích nhãn (chất lượng / bảo trì / sàng lọc ảnh) · khách có mẫu chuẩn / người phân xử không | tốt nhất trong 3 nguồn | **nhận nguyên** — dùng làm bản câu hỏi gửi James / khách (Andy duyệt) |
+| T10 | Vùng biên: **giữ Uncertain + thẻ** (vd Uncertain · chưa rõ tiêu chuẩn · thẻ "sước nhẹ" · mô tả); **trần 25 % là ngưỡng kích hoạt xem lại, không phải mục tiêu** — không ép ca mơ hồ thành Good / Anomaly; thang 0–3 chỉ khi khách xác nhận | **ngược** Pilot / Grok (thẻ để giảm Uncertain) | **nhận GPT** — xem §2e |
+| T11 | Ảnh lặp ẩn + xem lại 15 % + chia khối phiên + theo dõi trôi theo thứ tự; cỡ mẫu κ theo độ rộng KTC mong muốn + tỉ lệ nhãn (Sim & Wright 2005), không số cứng | không tính ra con số cho Gold ~100–130 ảnh | nhận; Claude tính cỡ cần theo bảng Sim & Wright khi sửa README (giữ phát hiện G8: 15–20 cặp là quá ít) |
+| T12 | CVAT: **mã ảnh trung tính** — không để good / anomaly lộ qua tên task / ảnh / thuộc tính / đường dẫn / thứ tự; thử 1 task trước; đối chiếu thời gian bằng đồng hồ độc lập trên mẫu nhỏ | **V0 quan trọng:** tên tệp LineVue **lộ nhãn** — ảnh anomaly mang hậu tố loại lỗi (`unspecified`, `cable_deform` — [DS-002](../datasets/LVL-DS-002_20261017_LINEVUE.md) bảng kiểm kê) và thư mục `old_old_defect_folder` | **nhận — bắt buộc**: đổi tên ảnh trong task CVAT sang mã trung tính (bảng ánh xạ ngoài CVAT); kiểm bản CVAT tự cài có Analytics không |
+| T13 | Fold theo nhóm vật lý **trước**, rồi cân bằng theo lượt / nhãn; chấm lại = phiên bản pipeline mới, không ghi đè, không trộn điểm cũ / mới trong một hàng | khớp sửa P10 ("theo nhóm, không theo lượt") | nhận |
+| T14 | **Chấm điểm sau đợt 0** (khoá cấu hình trước; tính điểm sau; mở điểm chỉ khi rubric v1 khoá) — cả hai thứ tự hợp lệ, chấm sau ít rủi ro mở sớm | ngược Pilot / Grok (chấm trước) | xem §2e — Andy chọn |
+| T15 | Nhóm đã lộ → hàng kiểm tra có mục tiêu riêng; không gộp tỉ lệ vào mẫu ngẫu nhiên | = P12 / G12, FID-014 SHALL 4 / 7 | nhận |
+| T16 | Checklist 10 mục (5 P0 + 5 P1) trước khi chạy | P0 gần như trùng C0 + T1 / T2 | dùng làm checklist C0 trong README |
+| T17 | Gọi kết quả là "nhãn đã rà soát theo rubric nội bộ v1", không gọi ground truth chuyên gia | đã có (§1.3 mục 9) | xác nhận |
+
+### 2e. Tổng hợp 3 nguồn (Claude — chờ Andy duyệt)
+**Thứ tự tin cậy lần này:** GPT > Grok > Pilot (GPT: nguồn kiểm được, bắt 2 lỗi thật; Grok: 1 ý mới về κ, 1 nguồn bịa; Pilot: không nguồn).
+**Lỗi thật trong README v0.2 cần sửa (V0):**
+1. Đợt 0 chưa loại nhóm đã lộ (T1).
+2. Tên tệp / thư mục lộ nhãn gốc → task CVAT phải dùng mã trung tính (T12).
+3. Fold ghi "theo nhóm (và lượt)" → chỉ theo nhóm, cân bằng lượt (P10 / T13).
+4. Ước lượng cấp ảnh chưa ghi trọng số hai giai đoạn (T2 / G3).
+5. Xem lại 15 % Gold chỉ ~15–20 cặp → κ không dùng được (G8 / T11).
+**Ba nguồn cùng ý (nhận):** đợt 0 = pilot, hiện / ẩn chỉ mô tả, giữ 50 ảnh (Grok muốn 80–100 — không nhận) · không phân tầng cứng 31 × 2 · danh sách đã lộ = cận dưới · không lớp mới cho vùng biên · tách mẫu ngẫu nhiên / mẫu điều tra · chấm lại sau khi sạch = phiên bản mới · giữ thứ tự 1a → 1b → 1c → rubric → đợt 0.
+**Hai bất đồng — Claude đề xuất:**
+- **Vùng biên (T10 vs P7 / G7):** theo **GPT**. Ca có vết rõ theo định nghĩa → quyết Good / Anomaly (+ thẻ loại vết); ca thuộc loại **chưa có tiêu chuẩn khách** (sước nhẹ, bẩn, ố) → **Uncertain "chưa rõ tiêu chuẩn" + thẻ loại vết + mô tả** (đúng rubric v1.0 hiện tại). Lý do: ép quyết = người duyệt không chuyên tự đặt tiêu chuẩn khách. Trần 25 % = **cờ xem lại**, báo Uncertain **tách theo lý do**; vượt trần do "chưa rõ tiêu chuẩn" → gửi câu hỏi khách (T9), không ép. **→ rút lại đề xuất (a) cũ của Claude** (quyết + thẻ để giảm Uncertain).
+- **Thời điểm chấm (T14 vs P11 / G11):** cả ba nói hai cách đều hợp lệ nếu khoá cấu hình trước. Claude nghiêng **chấm trước, niêm phong** (2 / 3 nguồn): GPU chạy trong lúc Andy xem đợt 0 (không mất thời gian lịch), hash có thời điểm trước khi xem = bằng chứng mạnh hơn. Nếu Andy muốn giảm rủi ro mở sớm → theo GPT. **Andy chọn.**
+**Ảnh lặp (đề xuất (b) cũ):** giữ — không lặp ở đợt 0; từ đợt 1 lặp ẩn + xem lại 15 % gộp lại đủ cỡ theo Sim & Wright (Claude tính khi sửa README).
+
 ## 3. Kết luận + việc (chờ Andy)
-- Sau tư vấn: Claude đối chiếu → đề xuất sửa README EXP-033 v0.2 → v0.3 + rubric v1.0 (trước đợt 0) → Andy duyệt README rồi mới viết `exp033.py` / chạy.
+- **QĐ 49** (Andy #890 "đồng ý hết … ra bản cuối tôi duyệt"): nhận §2e + lỗi 6 (mask cáp S0 thiếu 697 ảnh anomaly `train_fit`, Claude phát hiện #888) + (a) vùng biên theo GPT + (b) chấm trước đợt 0, niêm phong. Vai trò Hydro / LineVue Gold = **kế hoạch sau, chưa QĐ** (Andy #891 → CT-032).
+- Đã viết: [FID-014](../../features/LVL-FID-014_20261018_KIEM_NHAN_CA_BIEN_GOLD.md) **v1.1 DRAFT** (R1–R9) · [README EXP-033](../../../experiments/LVL-EXP-033_20261018_QUET_KIEM_NHAN_CA_BIEN/README.md) **v0.3 DRAFT** · [rubric](../../../experiments/LVL-EXP-033_20261018_QUET_KIEM_NHAN_CA_BIEN/rubric_v1.0.md) **v1.0 r2** (§3a 6 câu hỏi khách) → **Andy duyệt bản cuối** → code `exp033.py` + sửa `linevue_cable_mask.py`.
 
 ## 4. Không nhận — vì sao
-(điền sau khi có trả lời)
+| Ý | Nguồn | Vì sao không nhận |
+|---|---|---|
+| Tăng đợt 0 lên 80–100 ảnh | Grok G1 | 40–50 ảnh / nhánh × vài % vẫn chỉ 2–2,5 ca Move → không giải được lực thống kê; tốn giờ Andy |
+| 5 ảnh lặp bí mật trong đợt 0 để tính κ | Pilot P8 | 5 cặp quá ít cho κ; rubric đợt 0 chưa khoá → chỉ đo học dần → chuyển sang 5 ảnh lặp / đợt **từ đợt 1** + xem lại Gold max(15 %, 50) |
+| Vùng biên quyết Good / Anomaly + thẻ mức độ 0–3 để giảm Uncertain | Pilot P7, Grok G7 | người duyệt không chuyên sẽ tự đặt tiêu chuẩn khách → theo GPT T10 (Uncertain U2 + thẻ); thang 0–3 chỉ khi khách xác nhận |
+| Chấm điểm **sau** đợt 0 | GPT T14 | cả 3 nguồn: hai thứ tự đều hợp lệ khi khoá cấu hình trước; chấm trước = GPU chạy song song, hash có thời điểm trước khi xem (QĐ 49 b) |
+| Gộp lượt "theo miền quay" | Grok G2 | không có siêu dữ liệu miền quay (V0: chỉ biết lượt) → phân tầng ngầm theo lượt |
+| So khớp perceptual hash trên hình ghép | Pilot P4, Grok G4 | pHash ảnh nguyên không khớp ô cắt / thu nhỏ trong hình ghép; tốn công → thay bằng Andy bổ sung tay + ghi "cận dưới" |
+| Nguồn "Kinova Aesthetic Visual Inspection" | Grok G5 | không tìm thấy (V1) — không dùng làm căn cứ |
 
 ## 5. Lịch sử
 | Version | Date | Thay đổi |
 |---|---|---|
+| v0.5 | 2026-10-18 | §3 kết luận (QĐ 49, Andy #890) + §4 không nhận (7 ý); bản cuối: FID-014 v1.1 DRAFT, README EXP-033 v0.3 DRAFT, rubric v1.0 r2 |
+| v0.4 | 2026-10-18 | §2d GPT (Andy #883): 17 ý, kiểm nguồn V1 (Sim & Wright 2005, Zhou 2016 [GPT ghi 2017], Yonemura 1976, CVAT Analytics đúng — tính năng trả phí); 2 lỗi thật mới (đợt 0 chưa loại ảnh đã lộ; tên tệp lộ nhãn); §2e tổng hợp 3 nguồn — 5 lỗi README, 2 bất đồng (vùng biên theo GPT; thời điểm chấm Andy chọn) |
+| v0.3 | 2026-10-18 | §2b Grok (Andy #882): 12 ý; kiểm nguồn V1 (Berzak 2016 đúng; Kinova không tồn tại; McHugh sai mục đích); §2c tổng hợp Pilot + Grok (cỡ mẫu κ phải sửa) |
+| v0.2 | 2026-10-18 | §2a Pilot (Andy #881): 12 ý đối chiếu V0; không nguồn kiểm được; 1 số lệch (P3); 3 câu thiếu (Q3 trọng số, Q8 cỡ κ, Q9 CVAT) |
 | v0.1 | 2026-10-18 | Request — Andy #877; viết bởi agent theo README EXP-033 v0.2 + rubric v1.0; số V0 từ các tệp |

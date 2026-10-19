@@ -1,320 +1,829 @@
-Đánh giá tổng thể: kế hoạch 1a → 1b → 1c → rubric → đợt 0 → điểm niêm phong là hợp lý và đủ chặt để chạy pilot, nhưng có 5 rủi ro lớn cần vá trước khi duyệt: (1) đợt 0 quá nhỏ để kết luận về hiệu ứng hiện/ẩn nhãn, (2) chưa có đo độ nhất quán của chính người duyệt, (3) chưa quy định cách suy rộng từ mẫu nhóm sang cấp ảnh, (4) "ảnh đã lộ" chỉ là lower-bound, và (5) chưa xác định có chấm lại score sau khi làm sạch nhãn hay không.
+Đánh giá nhanh: đây là câu hỏi kiến trúc đúng nhất của toàn bộ dự án.
 
-A. Phản biện §1.4 và §1.5
-Điểm	Đánh giá	Khuyến nghịKhoá vai trò trước khi xem ảnh	Đúng	Giữ nguyên
-Exposed trước khi rút Gold	Đúng	Giữ nguyên
-Seed cố định + hash	Đúng	Giữ nguyên
-Gold tách khỏi dev/calib	Đúng	Giữ nguyên
-Đợt 0 50 ảnh	Thiếu	Chỉ xem là pilot quy trình, không dùng kết luận thống kê mạnh
-Hiện/ẩn nhãn gốc 25/25	Hợp lý nhưng yếu	Đo thời gian là chính, Move-rate chỉ mô tả
-1 người duyệt	Rủi ro lớn	Thêm ảnh lặp ẩn danh để đo intra-rater
-Uncertain có lý do	Đúng	Chuẩn hoá mã lý do U1-U5
-Polygon cho anomaly	Đúng	Giữ nguyên
-Điểm niêm phong	Đúng	Hash + timestamp + nhật ký tạo file
-Rubric	Hợp lý	Bổ sung thư viện ví dụ dương / âm / biên
-B. Trả lời 12 câu
-1. Đợt 0 50 ảnh đủ không?
+Sau khi đọc toàn bộ §1.1–§1.6, mình nghĩ có một kết luận quan trọng:
 
-Trả lời ngắn: Đủ cho pilot quy trình, không đủ để kết luận chắc về tỷ lệ Chuyển.
+Các vòng trước đang tối ưu "tìm lỗi ở đâu", trong khi bài toán sống còn của hệ thống lại là "làm sao tạo ra lớp lỗi ổn định khi khách chưa biết lớp là gì".
 
-Lý do:
+Nếu thiết kế sai phần này thì dù DINO, Qwen hay SAM tốt đến đâu, dataset cuối cùng vẫn bị vỡ taxonomy.
 
-Nếu tỷ lệ sai nhãn thật chỉ 3-5% thì mỗi nhánh 25 ảnh kỳ vọng:
+Phản biện lớn nhất
+Điểm đúng nhất của §1.3
+
+Các bạn đã nhận ra:
 
 Plain Text
-25 × 5% = 1.25 ảnh
+Tên lớp
+≠
+Mức chấp nhận
+≠
+Ý kiến người gán
 
-gần như không đủ để phát hiện khác biệt meaningful.
-
-Ngược lại:
-
-Plain Text
-giây / ảnh
- 
-
-là biến liên tục nên dễ thấy hiệu ứng hơn.
-
-Có nhiều nghiên cứu cho thấy khi người gán nhìn thấy nhãn gợi ý hoặc gợi ý từ AI sẽ bị anchoring bias và automation bias.
-
-Khuyến nghị: coi hiện/ẩn nhãn là phép đo mô tả; chưa nên dùng để ra quyết định lớn nếu chỉ có 50 ảnh.
-
-Mức chắc chắn: Cao.
-
-2. Phân tầng đợt 0 thế nào?
-
-Không nên ép:
-
-Plain Text
-31 lượt × 2 nhãn
-
-vào 50 ảnh.
-
-Nên:
-
-phân tầng theo nhãn gốc
-phân bổ theo lượt theo PPS (proportional to size)
-bootstrap theo nhóm vật lý
-
-vì ảnh trong cùng nhóm không độc lập.
-
-Lấy KTC theo nhóm sẽ hợp lý hơn KTC theo ảnh.
-
-Mức chắc chắn: Cao.
-
-3. Gold 25% anomaly và 10% good?
-
-Tôi thấy hợp lý.
-
-Với:
-
-Plain Text
-84 nhóm anomaly
-405 nhóm good
-
-sẽ cho khoảng 20 anomaly groups và khoảng 40 good groups, đủ để khởi tạo Gold.
-
-Điểm mạnh:
-
-anomaly được lấy đậm hơn
-vẫn bảo tồn phần lớn ảnh good cho memory bank
-
-Nên giữ giới hạn:
-
-Plain Text
-≤5 ảnh/group
-
-để tránh nhóm 79 ảnh thống trị Gold.
-
-Đây thực chất là thiết kế giống lấy mẫu cụm 2 giai đoạn.
-
-Mức chắc chắn: Trung bình-cao.
-
-4. Exposed có thể làm tốt hơn?
-
-Có.
-
-Hiện tại mới phát hiện:
-
-Plain Text
-image_id
-filename
-
-Nên bổ sung:
-
-perceptual hash
-kiểm hash trên ảnh ghép
-log CVAT
-log truy cập công cụ
-
-Tuy nhiên không thể chứng minh tuyệt đối ảnh chưa từng được xem.
-
-Do đó nên ghi:
-
-exposed là lower-bound, không phải bằng chứng chưa từng lộ.
-
-Mức chắc chắn: Cao.
-
-5. Rubric nên cấu trúc thế nào?
-
-Nên có 4 phần:
-
-định nghĩa Good
-định nghĩa Anomaly
-vùng biên
-thư viện ví dụ
-
-Framework công nghiệp thường nhấn mạnh:
-
-defect library
-visual standards
-golden samples
-
-để đảm bảo nhất quán đánh giá.
-
-Mức chắc chắn: Cao.
-
-6. Hỏi khách thế nào?
-
-Nên đổi thành câu đóng.
+Đây là phát hiện rất quan trọng.
 
 Ví dụ:
 
-Vết xước nhẹ nhưng không lộ sợi có được xem là lỗi không?
- □ Good □ Minor defect □ Anomaly
+Plain Text
+deposit
 
-Thay vì:
+là:
 
-"sước nhẹ có phải lỗi không?"
+Tầng 1
+Plain Text
+Tên hiện tượng
+Tầng 2
+Plain Text
+có chấp nhận được không
 
-Nên gửi kèm:
+Ví dụ:
 
-2-3 ảnh đại diện
-cùng mức zoom
+Plain Text
+deposit nhẹ
+→ pass
+ 
+deposit nặng
+→ fail
+Tầng 3
+Plain Text
+người A
+người B
+người C
 
-để khách trả lời nhanh.
+có thể bất đồng.
 
-Mức chắc chắn: Cao.
+Mình đồng ý hoàn toàn với H6.
 
-7. Vùng biên nên làm gì?
+Chỗ mình nghĩ thiết kế hiện tại còn thiếu
+Thiếu một tầng trước Class Card
 
-Khuyến nghị:
+Hiện các bạn đang đi:
 
-Giữ quyết định chính:
+Plain Text
+Class Card
+↓
+Anchors
+↓
+Prompt
+
+Nhưng khách thực tế lại đi:
 
 Plain Text
 Good
 Anomaly
-Uncertain
 
-nhưng thêm tag:
+↓
 
 Plain Text
-minor_defect
-borderline
-hard_case
+Tôi không biết lớp là gì.
 
-không tạo lớp chính mới.
+Theo mình phải có thêm:
 
-Nếu tạo lớp mới sẽ làm thay đổi toàn bộ pipeline đánh giá.
+Plain Text
+Phenomenon Card
 
-Mức chắc chắn: Cao.
-
-8. QC cho 1 người duyệt?
-
-Tôi đề nghị thêm:
-
-Ảnh lặp bí mật
+ở trước.
 
 Ví dụ:
 
 Plain Text
-50 ảnh thật
-+5 ảnh lặp
+Cluster 11
+ 
+mô tả:
+dark material attached
+to outer strand
+
+Lúc đó chưa gọi:
+
+Plain Text
+Deposit
+
+chưa gọi:
+
+Plain Text
+Defect
+
+thậm chí chưa gọi:
+
+Plain Text
+Anomaly
+
+Chỉ là:
+
+Plain Text
+Hiện tượng thị giác
+
+Rồi mới tiến tới:
+
+Plain Text
+Class Card
+
+Vì hiện tại khách đầu tiên của bạn còn chưa biết hệ thống lớp.
+
+Điều Hydro nên làm
+
+Mình phản đối việc:
+
+Plain Text
+Hydro
+↓
+7 class
+↓
+áp sang khách
+
+Nhưng mình cực kỳ ủng hộ:
+
+Plain Text
+Hydro
+↓
+Defect Ontology
+
+Hydro nên tạo:
+
+Plain Text
+Visual Vocabulary
+
+Ví dụ:
+
+Plain Text
+Broken
+Spaced
+Deposit
+Scratch
+...
+
+Không phải:
+
+Plain Text
+Class thật của khách
+
+mà là:
+
+Plain Text
+Từ điển ban đầu
+
+Nói cách khác:
+
+Hydro dùng để trả lời:
+
+"Những loại hiện tượng nào thường gặp trên cáp?"
+
+không phải:
+
+"Khách chắc chắn dùng đúng 7 lớp này."
+
+H1 hay H2?
+
+Nếu khách có chuyên gia:
+
+Plain Text
+H1
+
+Nếu khách giống LineVue:
+
+Plain Text
+No expert
+No classes
  
 
-Người duyệt không biết.
-
-Sau đó tính:
+thì thực tế phải làm:
 
 Plain Text
-Intra-rater agreement
-Cohen kappa
+H2
 
-Đây là cách rất phổ biến để kiểm tra sự ổn định người gán nhãn.
-
-Ngoài ra:
-
-tối đa 50-100 ảnh/phiên
-nghỉ giữa phiên
-theo dõi drift đầu/cuối phiên
-
-Mức chắc chắn: Cao.
-
-9. CVAT có đủ để đo thời gian?
-
-CVAT có analytics và working-time tracking.
-
-Tuy nhiên chính CVAT cũng lưu ý thời gian được tính từ event phía client và không nên xem là nguồn duy nhất cho năng suất.
-
-Khuyến nghị:
-
-dùng log CVAT
-cộng thêm timestamp mở/đóng ảnh riêng
-
-để đối chiếu.
-
-Mức chắc chắn: Cao.
-
-10. OOF K=5 theo nhóm?
-
-Nên chia theo:
+Theo mình quy trình đúng là:
 
 Plain Text
-physical_group
+Detect
+↓
+Cluster
+↓
+Phenomenon Card
+↓
+Người duyệt
+↓
+Class Card
 
-không phải lượt.
-
-Mục tiêu OOF là tránh rò nhóm.
-
-Nếu bộ nhớ good bị nhiễm ảnh lỗi, hiệu năng kNN anomaly detection có thể bị giảm; đây là vấn đề contamination trong anomaly detection đã được ghi nhận rộng rãi.
-
-Tôi khuyến nghị:
-
-điểm niêm phong giữ nguyên
-sau khi dữ liệu sạch hơn thì chấm lại phiên bản mới để so sánh
-
-Mức chắc chắn: Cao.
-
-11. Niêm phong điểm có đủ không?
-
-Có.
-
-Tôi thích:
+Không phải:
 
 Plain Text
-chấm trước
-hash
-niêm phong
-không mở
+Class Card
+↓
+Rồi mới xem dữ liệu
 
-hơn là chờ sau đợt 0.
+vì khách không đủ thông tin để định nghĩa trước.
 
-Vì:
+Prompt thực sự là gì?
 
-chứng minh điểm được tạo trước khi người xem ảnh
-giảm nghi ngờ "đã xem rồi mới chấm"
+Theo mình đây là chỗ mọi người đang hiểu chưa thống nhất.
 
-Nên lưu:
+DINOv2
 
-Plain Text
-sha256
-timestamp
-commit hash
-manifest
-
-để audit.
-
-Mức chắc chắn: Cao.
-
-12. Nhóm lẫn nhãn nên làm gì?
-
-Không đưa vào Gold.
-
-Nhưng nên:
-
-tạo danh sách review ưu tiên riêng
-không trộn vào mẫu ngẫu nhiên dùng để ước lượng tỷ lệ
-
-Tức là tách:
+Prompt gần như:
 
 Plain Text
-Random audit sample
+0 giá trị trực tiếp
 
-và
+DINO không đọc text.
 
-Plain Text
-Targeted investigation sample
-
-Sẽ tránh làm lệch ước lượng.
-
-Về thứ tự:
+Prompt chỉ đóng vai trò:
 
 Plain Text
-1a → 1b → 1c → rubric → đợt 0 → score
+Documentation
+ 
+CLIP
 
-là đúng.
+Prompt là:
 
-Tôi không đổi.
+Plain Text
+Text Prototype
 
-Mức chắc chắn: Cao.
+Ví dụ:
 
-Khuyến nghị cuối
+Plain Text
+"a broken strand"
+ 
+"a deposit"
+ 
+"a spaced strand"
 
-Tôi sẽ duyệt chạy bước 0–3 sau khi bổ sung 4 sửa đổi nhỏ:
+sẽ được encode.
 
-Thêm 5 ảnh lặp bí mật trong đợt 0 để đo intra-rater agreement.
-Ghi rõ đợt 0 chỉ là pilot, không đủ để kết luận mạnh về hiệu ứng hiện/ẩn nhãn.
-Chuẩn hoá lý do Uncertain thành mã (U1–U5).
-Ghi rõ exposed chỉ là lower-bound, không bảo đảm ảnh chưa từng được xem.
+Qwen
 
-Ngoài các điểm trên, thiết kế hiện tại nhìn chung đúng hướng, có kiểm soát rò rỉ dữ liệu tốt, Gold được bảo vệ hợp lý và cách niêm phong điểm đủ thuyết phục cho audit nội bộ.
+Prompt là:
+
+Plain Text
+Reasoning Hint
+
+Nhưng chính dữ liệu của bạn cho thấy:
+
+Plain Text
+Qwen
+
+đang:
+
+Plain Text
+lặp từ trong prompt
+
+hơn là hiểu defect.
+
+Mình đồng ý với kết luận:
+
+Plain Text
+Prompt
+không phải trung tâm.
+Anchors mới là trung tâm.
+Điều mình sẽ đổi trong Class Card
+
+Hiện mô tả:
+
+Plain Text
+Tên chuẩn
+Định nghĩa
+Từ đồng nghĩa
+Anchors
+Ví dụ âm
+
+Mình sẽ thêm:
+
+Provenance
+Plain Text
+Ai tạo?
+Khi nào?
+Phiên bản?
+Acceptance Policy
+Plain Text
+Fail
+Pass
+Need review
+
+tách khỏi tên lớp.
+
+Evidence
+Plain Text
+5 anchor tốt nhất
+
+được khóa.
+
+Về DINOv2 + Anchors
+
+Kết quả các bạn có:
+
+Plain Text
+K=5
+Top1 = 0.53
+ 
+Top3 = 0.82
+
+Đây thực ra là kết quả rất đáng khích lệ.
+
+Mình chú ý hơn tới:
+
+Plain Text
+Top3 = 0.82
+
+chứ không phải:
+
+Plain Text
+Top1 = 0.53
+
+Vì mục tiêu của hệ thống là:
+
+Plain Text
+Suggest
+
+không phải:
+
+Plain Text
+Auto label
+
+0.82 Top-3 nghĩa là:
+
+Plain Text
+4/5 lần
+
+người duyệt thấy đúng lớp nằm trong danh sách.
+
+Đó chính là use case bạn cần.
+
+Thiết kế mình đề xuất
+Stage 0
+Plain Text
+Good / Anomaly
+↓
+Detector (DINO/PatchCore)
+↓
+Region
+↓
+SAM3
+↓
+Mask
+Stage 0.5
+Plain Text
+Mask
+↓
+DINOv2 embedding
+↓
+Clustering
+↓
+Phenomenon Cards
+Stage 1
+
+Người duyệt:
+
+Plain Text
+Gộp cluster
+Đổi tên
+Tách cluster
+
+↓
+
+Plain Text
+Class Cards v1
+Stage 2
+Plain Text
+Anchors
+↓
+DINOv2 kNN
+↓
+Top3 class suggestion
+Stage 3
+Plain Text
+Human review
+
+Tức là:
+
+Đừng bắt khách định nghĩa lớp trước khi hiểu dữ liệu. Hãy khám phá hiện tượng trước, rồi mới đóng băng thành Class Card.
+
+Đó là thay đổi thiết kế quan trọng nhất mình sẽ đề xuất cho tài liệu này.
+
+
+-----------------
+Sau khi đọc toàn bộ phần bổ sung 1.9, mình nghĩ câu hỏi đã thay đổi từ:
+
+"Model nào tốt hơn?"
+
+thành:
+
+"Làm sao để hệ thống hiểu ý khách hàng khi khách chưa có class, VLM yếu, dữ liệu ít và cần tên lớp ổn định nhiều năm?"
+
+Đây là bài toán taxonomy engineering nhiều hơn là bài toán AI.
+
+Kết luận ngắn trước
+
+Mình nghĩ:
+
+H1 đơn thuần sẽ thất bại với khách mới vì không có chuyên gia.
+H2 đơn thuần cũng thất bại vì clustering không tự sinh ra lớp nghiệp vụ.
+H3 + H4 + H6 mới là lõi kiến trúc.
+Hydro nên trở thành:
+Plain Text
+Defect Ontology
++
+Class Card Template
++
+Metadata Corpus
+chứ không phải classifier cho khách.
+Câu 13: Thư viện định nghĩa lỗi do chuyên gia soạn trước khách
+
+Theo mình đây là hướng đúng nhất.
+
+Nhưng không phải:
+
+Plain Text
+7 lớp Hydro
+=
+7 lớp khách
+
+Mà là:
+
+Plain Text
+7 lớp Hydro
+↓
+Defect Library
+↓
+Ontology ban đầu
+
+Ví dụ:
+
+YAML
+Phenomenon:
+Foreign Material
+ 
+Aliases:
+deposit
+contamination
+residue
+ 
+Visual cues:
+attached object
+surface accumulation
+ 
+Customer rule:
+TBD
+
+Quan trọng:
+
+Plain Text
+Ontology ngành
+
+phải tồn tại trước khách.
+
+Còn:
+
+Plain Text
+Class Card của khách
+
+phát sinh sau.
+
+Câu 15: VLM yếu thì hiểu prompt khách bằng cách nào?
+
+Đây là điểm quan trọng nhất.
+
+Mình không nghĩ:
+
+Plain Text
+Prompt khách
+↓
+Qwen
+↓
+Hiểu được
+
+sẽ thành công.
+
+Kết quả bạn đã đo:
+
+Plain Text
+dirt
+dirt
+dirt
+
+gần như xác nhận điều đó.
+
+Mình đề xuất tách thành 2 pipeline.
+
+Pipeline chữ
+Plain Text
+Prompt khách
+↓
+Taxonomy Mapper
+↓
+Defect Ontology
+``
+
+Ví dụ:
+
+Plain Text
+"dơ bẩn"
+"nhựa bám"
+"sơn gỉ"
+ 
+↓
+Foreign Material
+``
+Pipeline ảnh
+Plain Text
+Image
+↓
+DINOv2
+↓
+Detector
+↓
+Anchors
+
+Không dùng text.
+
+Sau đó mới giao nhau ở:
+
+Plain Text
+Class Card
+ 
+
+Ý tưởng này phù hợp với thực tế:
+
+Plain Text
+Qwen yếu
+
+nhưng:
+
+Plain Text
+DINO mạnh
+
+trong số liệu của bạn.
+
+Câu 16: Làm sao giữ tên nhất quán?
+
+Theo mình phải cấm:
+
+Plain Text
+AI sinh tên trực tiếp
+
+làm nhãn cuối.
+
+Kiến trúc nên là:
+
+Plain Text
+Canonical ID
+ 
+DEP_001
+
+↓
+
+Plain Text
+Deposit
+
+↓
+
+Plain Text
+contamination
+residue
+foreign material
+
+AI chỉ trả:
+
+Plain Text
+Top-3 Class IDs
+
+Người duyệt chọn.
+
+Đo ổn định:
+
+Plain Text
+Một anomaly_id
+↓
+Bao nhiêu class khác nhau?
+
+Mục tiêu:
+
+Plain Text
+1 anomaly_id
+≈
+1 class ID
+Câu 17: Tận dụng Hydro hợp lệ nhất
+
+Theo mình có 4 cấp.
+
+Cấp 1
+
+Được làm ngay.
+
+Plain Text
+Tên lớp
+Định nghĩa lớp
+Từ đồng nghĩa
+Gradation
+Cấp 2
+
+Metadata.
+
+Plain Text
+broken
+partial
+complete
+Cấp 3
+
+Class Card template.
+
+Cấp 4
+
+Benchmark nghiên cứu nội bộ.
+
+Không đưa:
+
+Plain Text
+embedding
+prototype
+weights fine-tuned
+
+vào sản phẩm nếu license không cho phép.
+
+Câu 18: Metadata nào đáng giữ?
+
+Đây là phần mình nghĩ thực sự có giá trị.
+
+Không nên chỉ lưu:
+
+Plain Text
+class
+ 
+
+Mà lưu:
+
+YAML
+class:
+severity:
+gradation:
+physical_anomaly_id:
+video_id:
+frame_id:
+cable_id:
+position:
+size:
+orientation:
+contrast:
+accepted:
+reviewer:
+source:
+license:
+version:
+
+Những thuộc tính này sống lâu hơn ảnh.
+
+Câu 19: Corpus giúp gì nếu model chính là DINO?
+
+Đây là hiểu lầm phổ biến.
+
+Đúng là:
+
+Plain Text
+Corpus chữ
+
+không làm:
+
+Plain Text
+DINO mạnh hơn.
+ 
+
+Nhưng corpus giúp:
+
+A
+
+Taxonomy mapping.
+
+Plain Text
+Prompt khách
+→ Class Card
+B
+
+Anchor organization.
+
+Plain Text
+deposit
+├─ light
+├─ moderate
+├─ heavy
+C
+
+Retrieval.
+
+Plain Text
+Prompt
+↓
+Class Card
+↓
+Ảnh mẫu
+D
+
+Open set.
+
+Plain Text
+Cluster mới
+↓
+so ontology
+↓
+lớp mới?
+Điều mình sẽ sửa trong toàn bộ thiết kế
+
+Hiện:
+
+Plain Text
+Class Card
+
+đang là đơn vị nhỏ nhất.
+
+Theo mình chưa đủ.
+
+Nên thêm tầng:
+
+Plain Text
+Industry Defect Ontology
+
+ở phía trên.
+
+Defect Ontology
+
+Ví dụ:
+
+Plain Text
+Foreign Material
+ 
+Deposit
+Oxidation
+Surface Contamination
+Plain Text
+Strand Damage
+ 
+Broken
+Spaced
+Crushed
+Class Card
+
+Là hiện thực của ontology cho khách cụ thể.
+
+Thiết kế cuối mình đề xuất
+Plain Text
+Hydro
+↓
+Industry Ontology
+↓
+Class Card Template
+↓
+ 
+Prompt khách
+↓
+Taxonomy Mapper
+↓
+Candidate Class Cards
+ 
+Image
+↓
+DINOv2 Detector
+↓
+Region
+↓
+SAM3
+↓
+Mask
+ 
+Region
+↓
+DINOv2 Embedding
+↓
+Anchors
+↓
+Top-3 Classes
+ 
+Human Review
+↓
+Approve / New Class
+ 
+Class Card v_next
+Vai trò từng model
+Plain Text
+DINOv2
+= thị giác
+ 
+SAM3
+= hình học
+ 
+Qwen
+= mô tả / giải thích
+ 
+Taxonomy
+= giữ tên ổn định
+
+Không model nào được quyền quyết định class cuối.
+
+Đó là nhiệm vụ của:
+
+Plain Text
+Class Card
++
+Human Review
+
+Theo mình đây là hướng phù hợp nhất với:
+
+khách chưa có chuyên gia,
+dữ liệu ít,
+GPU 6 GB,
+VLM tại chỗ còn yếu,
+và yêu cầu công nghiệp phải truy vết được nhiều năm.

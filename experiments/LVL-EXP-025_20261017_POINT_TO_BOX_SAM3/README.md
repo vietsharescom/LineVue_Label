@@ -1,5 +1,5 @@
 # LVL-EXP-025 — FID-012 P2a: SAM 3 vẽ mask tốt đến đâu khi được chỉ đúng chỗ (gợi ý chuyên gia có nhiễu), và cách đổi 1 điểm → prompt SAM 3 tốt nhất (Hydro)
-ID: LVL-EXP-025 | Version: v1.2 | Status: APPROVED | Date: 2026-10-18
+ID: LVL-EXP-025 | Version: v1.3 | Status: DONE | Date: 2026-10-18
 Truy vết: [LVL-FID-012](../../docs/features/LVL-FID-012_20261017_STAGE0_PIPELINE_CHINH_QWEN_SAM3.md) v1.3 APPROVED §3.7 (P2a / P2b), §3.4, §4, §5 (test `combo`) · QĐ 47 (Andy #854 — E1–E6) · Andy #697 / #699 ý 4 ([nguồn](../../docs/records/source/20261017_andy_review_pipeline_ke_hoach.md)) · Andy #832 / #840 / #841 / #868 (hàng đợi PROJECT_STATUS) · tư vấn [LVL-CONS-031](../../docs/records/consultations/LVL-CONS-031_20261018_GOI_Y_NHAN_ANCHORS_REQUEST.md) §2d (phần B) · FID-004 (SAM 3, OBB từ mask) · SRS-CS-007 · QĐ 35 (box + point) · QĐ 41 (báo cáo ngay theo mẫu ISO) · CA-027 (thử khô GPU đúng bản code trước khi chạy dài)
 Owner: Andy Phan | Author: Claude | Code: [exp025.py](exp025.py) · `src/lvl/sam3_run.py` (prompt `combo`) · `src/lvl/masks.py` (Dice, clDice) | Phần nặng: `runs/LVL-EXP-025/` (ngoài git)
 
@@ -93,18 +93,65 @@ python scripts/run_exp.py LVL-EXP-025 -- python experiments/LVL-EXP-025_20261017
 5. Xong `dev` → báo cáo ngay (QĐ 41) → Andy xem → `gold` một lần → §4–§6 + Word `report_v1.x.docx`.
 
 ## 4. Kết quả
-**Chưa chạy thật.** Chỉ có thử khô (kiểm đường ống, **không phải kết quả**):
+### 4.1 Phần `dev` — XONG (V0 [`results/dev.json`](results/dev.json); log `runs/LVL-EXP-025/stdout_20261018T190845Z.log`; báo ngay theo QĐ 41 + Andy #906)
+**Chạy:** 454 khung TRAIN / **644 lỗi có mask** / 105 lỗi vật lý · 42.504 prompt · 3.795 s (99 ảnh chạy tiếp từ checkpoint) · VRAM đỉnh 3,9 GB · RTX 2060 · torch 2.13 / transformers 5.14 · hints sha256 `85e661d4cff0` · seed 20261018. (Nhãn `version: v1.1` trong `dev.json` = phiên bản code; README v1.2 là bản viết lại sạch cùng nội dung QĐ 47.)
+
+![mIoU dev theo gợi ý](figs/fig_dev_miou.png)
+
+| Gợi ý → SAM 3 | n prompt | mIoU (KTC 95 %, bootstrap theo lỗi vật lý) | clDice |
+|---|---|---|---|
+| **Box chuyên gia (B0)** | 644 | **0,466** (0,418–0,514) | 0,590 |
+| Box nhiễu (B-n; IoU box nhiễu vs box gốc trung vị 0,83) | 644 | 0,456 (0,407–0,503) | 0,575 |
+| Điểm giữa chuyên gia (P0) | 644 | 0,311 (0,259–0,363) | 0,406 |
+| Điểm nhiễu đều (Pu) · G0 | 1.932 | 0,277 (0,227–0,327) | 0,360 |
+| Điểm nhiễu theo bề dày (Pt, 56 % điểm trong mask) · G0 | 1.932 | 0,214 (0,177–0,251) | 0,281 |
+| Điểm nhiễu quanh box (Pb, 50 % điểm trong mask) · G0 | 1.932 | 0,209 (0,170–0,249) | 0,272 |
+
+![C1 — cách đổi point → prompt](figs/fig_dev_c1.png)
+
+**C1 (quy tắc khoá §2.5):** không cách G1 / G2 nào có KTC chênh so với G0 > 0 ở **cả hai** nhánh Pb và Pt → **giữ G0** (`chosen.config = G0`). G2_20 có điểm ước cao nhất (Pb 0,223 / Pt 0,227 vs G0 0,209 / 0,214) nhưng chênh nằm trong nhiễu; G1_5 / G2_5 (vùng nhỏ 5 %) kém rõ (≈ 0,12).
+**Đọc nhanh:** (1) **box > điểm** rõ rệt (B0 0,466 vs P0 0,311 — KTC không chồng); (2) box nhiễu gần như không mất (0,456) → SAM 3 chịu được box lệch vừa; (3) điểm nhiễu mất ~1 / 3 so với điểm chuẩn — nửa số điểm nhiễu rơi ngoài mask vết mảnh; (4) mIoU tuyệt đối thấp (< 0,5 cả khi có box chuyên gia) — vết Hydro mảnh, IoU phạt nặng lệch vài pixel; clDice (theo xương) cao hơn ~0,1. Bảng cân bằng ≤ 60 lỗi / lớp (379 lỗi) cho B-n 0,488 — cùng kết luận.
+**Tiếp:** `--part gold` **một lần** với G0 (Andy #905 "ok") — xếp sau EXP-033 trên GPU.
+
+### 4.2 Phần `gold` — XONG, chấm MỘT LẦN (V0 [`results/gold.json`](results/gold.json); Andy #905; cấu hình G0 chọn từ dev, không đổi gì sau khi xem gold)
+**Chạy:** 58 khung gold / **105 lỗi có mask** / **9 unit** (389 lỗi gold chỉ có box → bỏ qua, ghi `gold_defects_box_only_skipped`) · 1.820 prompt · 421 s · VRAM 2,1 GB.
+
+![gold vs dev](figs/fig_gold_vs_dev.png)
+
+| Gợi ý → SAM 3 | n | mIoU gold (KTC 95 %) | clDice | dev (so) |
+|---|---|---|---|---|
+| **Box chuyên gia (B0)** | 105 | **0,420** (0,351–0,562) | 0,570 | 0,466 |
+| Box nhiễu (B-n) | 105 | 0,409 (0,334–0,556) | 0,544 | 0,456 |
+| Điểm giữa (P0) | 105 | 0,271 (0,198–0,430) | 0,390 | 0,311 |
+| Điểm nhiễu đều (Pu) · G0 | 315 | 0,236 (0,158–0,389) | 0,339 | 0,277 |
+| Điểm nhiễu quanh box (Pb) · G0 | 315 | 0,195 (0,142–0,320) | 0,282 | 0,209 |
+| Điểm nhiễu bề dày (Pt) · G0 | 315 | 0,165 (0,105–0,308) | 0,244 | 0,214 |
+| **Điểm Qwen3-VL 4B trúng lỗi (Q-hit)** · G0 | 42 | 0,293 (0,152–0,495) | 0,424 | — |
+| Điểm Qwen3-VL 2B trúng lỗi (Q-hit) · G0 | 38 | 0,242 (0,154–0,395) | 0,374 | — |
+(Q-hit: điểm Qwen từ EXP-014 nằm trong lỗi — 4B trúng 42 / 105 lỗi, 2B 38 / 105; chỉ chấm lỗi được trúng.)
+
+### 4.3 Tóm tắt kết luận (dev + gold)
+1. **Box > điểm** khi làm prompt cho SAM 3 — thứ tự giống hệt dev và gold (B0 0,420 vs P0 0,271 trên gold); box nhiễu gần như không mất (0,409).
+2. **Cách đổi point → prompt (G1 / G2) không hơn G0** (C1 trên dev) → pipeline giữ G0 (một điểm, không gộp vùng).
+3. **Điểm Qwen thật trúng lỗi** cho mask ≈ điểm nhiễu tốt nhất (4B 0,293 · 2B 0,242), thấp hơn box rõ → hướng cải tiến FID-012: đổi point Qwen → **box** (Qwen box / box quanh điểm) trước SAM 3.
+4. **Giới hạn:** gold chỉ **9 unit / 105 lỗi có mask** → KTC rộng (± 0,1); gold thấp hơn dev ~0,04–0,05 ở mọi gợi ý (nằm trong KTC). mIoU tuyệt đối < 0,5 kể cả box chuyên gia (vết Hydro mảnh); clDice cao hơn ~0,15.
+
+
+### 4.0 Thử khô (trước khi chạy thật)
+Chỉ có thử khô (kiểm đường ống, **không phải kết quả**):
 | Tệp | Bản code | Nội dung | Ghi nhận |
 |---|---|---|---|
 | `results/dry20_dev.json` | v1.0 (GPU) | DEV20: 6 khung / 8 lỗi / 192 prompt | VRAM 1,8 GB, 101 s; lộ 2 vấn đề: (1) 8 lỗi quá ít để chọn; (2) σ theo box → 67 % điểm rơi ngoài mask → sửa ở v1.1 |
 | `results/dry5_dev.json` | v1.1 (GPU) | 5 khung TRAIN / 6 lỗi / 396 prompt | VRAM 2,5 GB, 147 s (0,37 s / prompt); điểm trong mask: Pb 61 %, **Pt 83 %**; B-n IoU trung vị 0,79 |
 | `results/fake_dry8_dev.json`, `fake_dry4_gold.json`, `fake_dry3_dev.json` | v1.1 (giả) | đường ống dev + gold + chạy tiếp | OK |
 ## 5. Kết luận
+**ĐẠT** — C1 (chọn cách, §2.5) hoàn tất: giữ G0; C2 (báo gold một lần, §2.6) hoàn tất, theo lớp + KTC. Xem §4.3: box > điểm (dev + gold), giữ G0, điểm Qwen thật ≈ điểm nhiễu → đề xuất FID-012 đổi point → box trước SAM 3; gold 9 unit → KTC rộng.
 ## 6. Đánh giá, bài học
 
 ## 7. Lịch sử
 | Version | Date | Thay đổi |
 |---|---|---|
+| v1.3 | 2026-10-18 | **DONE** — dev (454 khung / 644 lỗi, chọn G0) + gold một lần (Andy #905; 58 khung / 105 lỗi / 9 unit; B0 0,420 · P0 0,271 · Q-hit 4B 0,293); §4.1–§4.3 + 3 hình (`make_figs_dev.py`); báo ngay theo Andy #906 |
 | v1.2 | 2026-10-18 | Andy #868: **viết lại toàn văn sạch** — nội dung = v1.1 đã duyệt (QĐ 47), không đổi thiết kế; thêm chi tiết phần `dev` (644 lỗi / 454 khung, 66 prompt / lỗi, 42.504 prompt), quy tắc chọn, phần gold, ghi dần + chạy tiếp, số thử khô GPU v1.1 (`dry5_dev.json`, 0,37 s / prompt → ~4,4 h) |
 | v1.1 | 2026-10-18 | **APPROVED** — QĐ 47 (Andy #854): E1–E6 từ CONS-031 §2d (toàn bộ mask TRAIN + bảng con ≤ 60; 2 nhánh nhiễu Pb / Pt; Pu; chọn G thắng cả 2 nhánh; Q-hit kèm tỉ lệ trúng; IoU box nhiễu); thử khô GPU v1.0 lộ 2 vấn đề |
 | v1.0 | 2026-10-18 | **APPROVED** — Andy #841: bỏ G3 ở P2a; nhiễu σ 0,25 × cạnh ngắn box, 3 lần, box ±10 %; G1 {5, 10, 20} %; không CONS riêng |

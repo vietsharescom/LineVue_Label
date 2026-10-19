@@ -1,0 +1,1116 @@
+{
+ "exp": "LVL-EXP-034",
+ "seed": 20261018,
+ "n_folds": 5,
+ "split_version": 3,
+ "dhash_bits": 2,
+ "group_same_class": true,
+ "fix_scope": "all",
+ "regions": {
+  "path": "runs\\LVL-EXP-034\\regions.json",
+  "sha256": "88f5c24fae66802e6f0ff373025420d8cffadd15713666ce113e3509608c7c97",
+  "n": 2452,
+  "n_mask": 644,
+  "skipped_empty_box": []
+ },
+ "n_frames": 1793,
+ "n_defects": 164,
+ "n_units_raw": 137,
+ "units_multi_class": [
+  "C01:001_00",
+  "C01:003_00",
+  "C01:016_00",
+  "C01:017_00",
+  "C01:024_00",
+  "C01:025_00",
+  "C01:026_00",
+  "C01:027_00",
+  "C01:032_00",
+  "C01:033_00",
+  "C02:039_01",
+  "C02:041_00",
+  "C02:045_00",
+  "C02:047_00",
+  "C02:057_00",
+  "C02:075_01",
+  "C03:081_00",
+  "C03:082_00",
+  "C03:083_00",
+  "C03:084_00",
+  "C03:087_01",
+  "C03:105_00",
+  "C03:108_00"
+ ],
+ "dhash": {
+  "frame_pairs": 3024,
+  "unit_pairs_same_class": 248,
+  "unit_pairs_cross_class": 675,
+  "merged_groups": [
+   [
+    "C02:064_00",
+    "C02:065_00",
+    "C02:066_00",
+    "C02:067_00"
+   ],
+   [
+    "C01:000_01",
+    "C01:000_02",
+    "C01:001_00",
+    "C01:001_01",
+    "C01:001_02",
+    "C01:001_03",
+    "C01:001_04",
+    "C01:002_02",
+    "C01:003_00",
+    "C01:003_03",
+    "C01:003_04",
+    "C01:016_00",
+    "C01:017_00",
+    "C01:020_00",
+    "C01:024_00",
+    "C01:024_04",
+    "C01:024_05",
+    "C01:025_00",
+    "C01:025_02",
+    "C01:026_00",
+    "C01:027_00",
+    "C01:032_00",
+    "C01:033_00",
+    "C01:037_00",
+    "C01:038_00",
+    "C01:039_00",
+    "C02:040_00",
+    "C02:041_00",
+    "C02:041_01",
+    "C02:046_00",
+    "C02:046_01",
+    "C02:047_00",
+    "C02:047_01",
+    "C02:054_01",
+    "C02:055_00",
+    "C02:055_01",
+    "C02:056_00",
+    "C02:057_00",
+    "C02:058_00",
+    "C02:058_01",
+    "C02:059_00",
+    "C02:059_02",
+    "C02:060_00",
+    "C02:061_00",
+    "C02:062_00",
+    "C02:063_01",
+    "C02:064_02",
+    "C02:064_03",
+    "C02:068_02",
+    "C02:075_01",
+    "C02:078_00",
+    "C02:079_00",
+    "C02:080_00",
+    "C03:081_00",
+    "C03:084_01",
+    "C03:088_00",
+    "C03:098_00",
+    "C03:105_00",
+    "C03:108_00",
+    "C03:109_00",
+    "C03:110_00"
+   ],
+   [
+    "C03:091_00",
+    "C03:093_00"
+   ],
+   [
+    "C02:057_01",
+    "C02:059_01"
+   ],
+   [
+    "C01:003_01",
+    "C01:007_00",
+    "C01:008_00",
+    "C01:009_00",
+    "C01:010_00",
+    "C01:011_00",
+    "C01:012_00",
+    "C01:026_01",
+    "C01:027_01",
+    "C01:031_01",
+    "C01:038_01",
+    "C02:049_00",
+    "C02:052_00",
+    "C03:080_01",
+    "C03:082_01",
+    "C03:082_02",
+    "C03:083_01",
+    "C03:085_00",
+    "C03:085_01",
+    "C03:085_02",
+    "C03:087_00",
+    "C03:092_02"
+   ],
+   [
+    "C02:040_01",
+    "C02:066_01",
+    "C02:066_02",
+    "C02:069_00",
+    "C02:070_00",
+    "C02:071_00"
+   ],
+   [
+    "C01:028_00",
+    "C01:029_00",
+    "C01:030_00",
+    "C01:031_00",
+    "C03:087_01",
+    "C03:101_00",
+    "C03:102_00",
+    "C03:103_00",
+    "C03:104_00"
+   ],
+   [
+    "C01:032_01",
+    "C03:084_00"
+   ],
+   [
+    "C02:075_00",
+    "C02:076_00",
+    "C02:077_00"
+   ]
+  ]
+ },
+ "c0": {
+  "dev_once": 11,
+  "dev_never": 126
+ },
+ "unit_fold": {
+  "C02:064_00": 0,
+  "C02:065_00": 0,
+  "C02:066_00": 0,
+  "C02:067_00": 0,
+  "C02:045_01": 0,
+  "C02:062_01": 0,
+  "C03:083_00": 1,
+  "C01:000_01": 2,
+  "C01:000_02": 2,
+  "C01:001_00": 2,
+  "C01:001_01": 2,
+  "C01:001_02": 2,
+  "C01:001_03": 2,
+  "C01:001_04": 2,
+  "C01:002_02": 2,
+  "C01:003_00": 2,
+  "C01:003_03": 2,
+  "C01:003_04": 2,
+  "C01:016_00": 2,
+  "C01:017_00": 2,
+  "C01:020_00": 2,
+  "C01:024_00": 2,
+  "C01:024_04": 2,
+  "C01:024_05": 2,
+  "C01:025_00": 2,
+  "C01:025_02": 2,
+  "C01:026_00": 2,
+  "C01:027_00": 2,
+  "C01:032_00": 2,
+  "C01:033_00": 2,
+  "C01:037_00": 2,
+  "C01:038_00": 2,
+  "C01:039_00": 2,
+  "C02:040_00": 2,
+  "C02:041_00": 2,
+  "C02:041_01": 2,
+  "C02:046_00": 2,
+  "C02:046_01": 2,
+  "C02:047_00": 2,
+  "C02:047_01": 2,
+  "C02:054_01": 2,
+  "C02:055_00": 2,
+  "C02:055_01": 2,
+  "C02:056_00": 2,
+  "C02:057_00": 2,
+  "C02:058_00": 2,
+  "C02:058_01": 2,
+  "C02:059_00": 2,
+  "C02:059_02": 2,
+  "C02:060_00": 2,
+  "C02:061_00": 2,
+  "C02:062_00": 2,
+  "C02:063_01": 2,
+  "C02:064_02": 2,
+  "C02:064_03": 2,
+  "C02:068_02": 2,
+  "C02:075_01": 2,
+  "C02:078_00": 2,
+  "C02:079_00": 2,
+  "C02:080_00": 2,
+  "C03:081_00": 2,
+  "C03:084_01": 2,
+  "C03:088_00": 2,
+  "C03:098_00": 2,
+  "C03:105_00": 2,
+  "C03:108_00": 2,
+  "C03:109_00": 2,
+  "C03:110_00": 2,
+  "C02:039_01": 3,
+  "C03:101_02": 0,
+  "C03:105_01": 1,
+  "C03:091_00": 1,
+  "C03:093_00": 1,
+  "C02:051_01": 0,
+  "C02:074_00": 0,
+  "C02:045_02": 4,
+  "C01:025_01": 3,
+  "C03:108_01": 4,
+  "C02:057_01": 1,
+  "C02:059_01": 1,
+  "C03:094_00": 0,
+  "C03:087_02": 1,
+  "C03:097_00": 3,
+  "C03:099_00": 4,
+  "C01:034_00": 1,
+  "C02:068_00": 3,
+  "C03:082_00": 3,
+  "C02:045_00": 4,
+  "C02:073_00": 3,
+  "C01:003_01": 2,
+  "C01:007_00": 2,
+  "C01:008_00": 2,
+  "C01:009_00": 2,
+  "C01:010_00": 2,
+  "C01:011_00": 2,
+  "C01:012_00": 2,
+  "C01:026_01": 2,
+  "C01:027_01": 2,
+  "C01:031_01": 2,
+  "C01:038_01": 2,
+  "C02:049_00": 2,
+  "C02:052_00": 2,
+  "C03:080_01": 2,
+  "C03:082_01": 2,
+  "C03:082_02": 2,
+  "C03:083_01": 2,
+  "C03:085_00": 2,
+  "C03:085_01": 2,
+  "C03:085_02": 2,
+  "C03:087_00": 2,
+  "C03:092_02": 2,
+  "C02:040_01": 1,
+  "C02:066_01": 1,
+  "C02:066_02": 1,
+  "C02:069_00": 1,
+  "C02:070_00": 1,
+  "C02:071_00": 1,
+  "C03:090_01": 4,
+  "C01:028_00": 4,
+  "C01:029_00": 4,
+  "C01:030_00": 4,
+  "C01:031_00": 4,
+  "C03:087_01": 4,
+  "C03:101_00": 4,
+  "C03:102_00": 4,
+  "C03:103_00": 4,
+  "C03:104_00": 4,
+  "C03:090_00": 0,
+  "C02:067_01": 1,
+  "C02:064_04": 0,
+  "C03:095_00": 1,
+  "C01:032_01": 0,
+  "C03:084_00": 0,
+  "C02:075_00": 4,
+  "C02:076_00": 4,
+  "C02:077_00": 4,
+  "C02:053_00": 0
+ },
+ "folds": [
+  {
+   "fold": 0,
+   "dev_units": [
+    "C02:045_01",
+    "C02:051_01",
+    "C02:064_04",
+    "C02:074_00",
+    "C03:094_00"
+   ],
+   "moved": [
+    "C01:032_01",
+    "C02:053_00",
+    "C02:062_01",
+    "C02:064_00",
+    "C02:065_00",
+    "C02:066_00",
+    "C02:067_00",
+    "C03:084_00",
+    "C03:090_00",
+    "C03:101_02"
+   ],
+   "moved_lost": {
+    "defects": {
+     "broken_strand": 4,
+     "welded_strand": 1,
+     "crushed": 4,
+     "deposit": 2,
+     "spaced_strand": 1
+    },
+    "regions": {
+     "broken_strand": 86,
+     "deposit": 19,
+     "crushed": 54,
+     "spaced_strand": 37,
+     "welded_strand": 17
+    }
+   },
+   "counts": {
+    "A-anchor": {
+     "bent_strand": {
+      "defects": 10,
+      "frames": 104,
+      "regions": 104,
+      "videos": 10,
+      "mask": 30
+     },
+     "broken_strand": {
+      "defects": 21,
+      "frames": 340,
+      "regions": 381,
+      "videos": 18,
+      "mask": 116
+     },
+     "crushed": {
+      "defects": 21,
+      "frames": 265,
+      "regions": 265,
+      "videos": 13,
+      "mask": 70
+     },
+     "deposit": {
+      "defects": 27,
+      "frames": 364,
+      "regions": 398,
+      "videos": 14,
+      "mask": 111
+     },
+     "long_scratch": {
+      "defects": 15,
+      "frames": 279,
+      "regions": 288,
+      "videos": 14,
+      "mask": 89
+     },
+     "spaced_strand": {
+      "defects": 54,
+      "frames": 785,
+      "regions": 801,
+      "videos": 18,
+      "mask": 168
+     },
+     "welded_strand": {
+      "defects": 11,
+      "frames": 178,
+      "regions": 178,
+      "videos": 8,
+      "mask": 49
+     }
+    },
+    "A-dev": {
+     "bent_strand": {
+      "defects": 1,
+      "frames": 4,
+      "regions": 4,
+      "videos": 1,
+      "mask": 0
+     },
+     "broken_strand": {
+      "defects": 0,
+      "frames": 0,
+      "regions": 0,
+      "videos": 0,
+      "mask": 0
+     },
+     "crushed": {
+      "defects": 0,
+      "frames": 0,
+      "regions": 0,
+      "videos": 0,
+      "mask": 0
+     },
+     "deposit": {
+      "defects": 0,
+      "frames": 0,
+      "regions": 0,
+      "videos": 0,
+      "mask": 0
+     },
+     "long_scratch": {
+      "defects": 1,
+      "frames": 4,
+      "regions": 4,
+      "videos": 1,
+      "mask": 0
+     },
+     "spaced_strand": {
+      "defects": 3,
+      "frames": 29,
+      "regions": 29,
+      "videos": 5,
+      "mask": 11
+     },
+     "welded_strand": {
+      "defects": 0,
+      "frames": 0,
+      "regions": 0,
+      "videos": 0,
+      "mask": 0
+     }
+    }
+   },
+   "anchors_version_k_all": "198d2bb977670e1e38c90bfff8b75966ba655009059bb18c87810c87514dc473"
+  },
+  {
+   "fold": 1,
+   "dev_units": [
+    "C02:067_01",
+    "C03:105_01"
+   ],
+   "moved": [
+    "C01:034_00",
+    "C02:040_01",
+    "C02:057_01",
+    "C02:059_01",
+    "C02:066_01",
+    "C02:066_02",
+    "C02:069_00",
+    "C02:070_00",
+    "C02:071_00",
+    "C03:083_00",
+    "C03:087_02",
+    "C03:091_00",
+    "C03:093_00",
+    "C03:095_00"
+   ],
+   "moved_lost": {
+    "defects": {
+     "long_scratch": 6,
+     "crushed": 1,
+     "broken_strand": 2,
+     "spaced_strand": 2,
+     "welded_strand": 1,
+     "deposit": 1,
+     "bent_strand": 2
+    },
+    "regions": {
+     "crushed": 12,
+     "long_scratch": 91,
+     "bent_strand": 12,
+     "spaced_strand": 35,
+     "welded_strand": 19,
+     "deposit": 15,
+     "broken_strand": 25
+    }
+   },
+   "counts": {
+    "A-anchor": {
+     "bent_strand": {
+      "defects": 11,
+      "frames": 108,
+      "regions": 108,
+      "videos": 10,
+      "mask": 30
+     },
+     "broken_strand": {
+      "defects": 21,
+      "frames": 340,
+      "regions": 381,
+      "videos": 18,
+      "mask": 116
+     },
+     "crushed": {
+      "defects": 20,
+      "frames": 262,
+      "regions": 262,
+      "videos": 13,
+      "mask": 70
+     },
+     "deposit": {
+      "defects": 27,
+      "frames": 364,
+      "regions": 398,
+      "videos": 14,
+      "mask": 111
+     },
+     "long_scratch": {
+      "defects": 16,
+      "frames": 283,
+      "regions": 292,
+      "videos": 14,
+      "mask": 89
+     },
+     "spaced_strand": {
+      "defects": 56,
+      "frames": 808,
+      "regions": 826,
+      "videos": 18,
+      "mask": 179
+     },
+     "welded_strand": {
+      "defects": 11,
+      "frames": 178,
+      "regions": 178,
+      "videos": 8,
+      "mask": 49
+     }
+    },
+    "A-dev": {
+     "bent_strand": {
+      "defects": 0,
+      "frames": 0,
+      "regions": 0,
+      "videos": 0,
+      "mask": 0
+     },
+     "broken_strand": {
+      "defects": 0,
+      "frames": 0,
+      "regions": 0,
+      "videos": 0,
+      "mask": 0
+     },
+     "crushed": {
+      "defects": 1,
+      "frames": 3,
+      "regions": 3,
+      "videos": 1,
+      "mask": 0
+     },
+     "deposit": {
+      "defects": 0,
+      "frames": 0,
+      "regions": 0,
+      "videos": 0,
+      "mask": 0
+     },
+     "long_scratch": {
+      "defects": 0,
+      "frames": 0,
+      "regions": 0,
+      "videos": 0,
+      "mask": 0
+     },
+     "spaced_strand": {
+      "defects": 1,
+      "frames": 4,
+      "regions": 4,
+      "videos": 1,
+      "mask": 0
+     },
+     "welded_strand": {
+      "defects": 0,
+      "frames": 0,
+      "regions": 0,
+      "videos": 0,
+      "mask": 0
+     }
+    }
+   },
+   "anchors_version_k_all": "a5f71458b17d3a4c60de4521b57654d22902682ce8a2f606f237895cc88980cf"
+  },
+  {
+   "fold": 2,
+   "dev_units": [],
+   "moved": [
+    "C01:000_01",
+    "C01:000_02",
+    "C01:001_00",
+    "C01:001_01",
+    "C01:001_02",
+    "C01:001_03",
+    "C01:001_04",
+    "C01:002_02",
+    "C01:003_00",
+    "C01:003_01",
+    "C01:003_03",
+    "C01:003_04",
+    "C01:007_00",
+    "C01:008_00",
+    "C01:009_00",
+    "C01:010_00",
+    "C01:011_00",
+    "C01:012_00",
+    "C01:016_00",
+    "C01:017_00",
+    "C01:020_00",
+    "C01:024_00",
+    "C01:024_04",
+    "C01:024_05",
+    "C01:025_00",
+    "C01:025_02",
+    "C01:026_00",
+    "C01:026_01",
+    "C01:027_00",
+    "C01:027_01",
+    "C01:031_01",
+    "C01:032_00",
+    "C01:033_00",
+    "C01:037_00",
+    "C01:038_00",
+    "C01:038_01",
+    "C01:039_00",
+    "C02:040_00",
+    "C02:041_00",
+    "C02:041_01",
+    "C02:046_00",
+    "C02:046_01",
+    "C02:047_00",
+    "C02:047_01",
+    "C02:049_00",
+    "C02:052_00",
+    "C02:054_01",
+    "C02:055_00",
+    "C02:055_01",
+    "C02:056_00",
+    "C02:057_00",
+    "C02:058_00",
+    "C02:058_01",
+    "C02:059_00",
+    "C02:059_02",
+    "C02:060_00",
+    "C02:061_00",
+    "C02:062_00",
+    "C02:063_01",
+    "C02:064_02",
+    "C02:064_03",
+    "C02:068_02",
+    "C02:075_01",
+    "C02:078_00",
+    "C02:079_00",
+    "C02:080_00",
+    "C03:080_01",
+    "C03:081_00",
+    "C03:082_01",
+    "C03:082_02",
+    "C03:083_01",
+    "C03:084_01",
+    "C03:085_00",
+    "C03:085_01",
+    "C03:085_02",
+    "C03:087_00",
+    "C03:088_00",
+    "C03:092_02",
+    "C03:098_00",
+    "C03:105_00",
+    "C03:108_00",
+    "C03:109_00",
+    "C03:110_00"
+   ],
+   "moved_lost": {
+    "defects": {
+     "spaced_strand": 46,
+     "bent_strand": 4,
+     "deposit": 22,
+     "crushed": 11,
+     "broken_strand": 13,
+     "welded_strand": 7
+    },
+    "regions": {
+     "deposit": 332,
+     "spaced_strand": 703,
+     "broken_strand": 256,
+     "welded_strand": 111,
+     "crushed": 153,
+     "bent_strand": 36
+    }
+   },
+   "counts": {
+    "A-anchor": {
+     "bent_strand": {
+      "defects": 11,
+      "frames": 108,
+      "regions": 108,
+      "videos": 10,
+      "mask": 30
+     },
+     "broken_strand": {
+      "defects": 21,
+      "frames": 340,
+      "regions": 381,
+      "videos": 18,
+      "mask": 116
+     },
+     "crushed": {
+      "defects": 21,
+      "frames": 265,
+      "regions": 265,
+      "videos": 13,
+      "mask": 70
+     },
+     "deposit": {
+      "defects": 27,
+      "frames": 364,
+      "regions": 398,
+      "videos": 14,
+      "mask": 111
+     },
+     "long_scratch": {
+      "defects": 16,
+      "frames": 283,
+      "regions": 292,
+      "videos": 14,
+      "mask": 89
+     },
+     "spaced_strand": {
+      "defects": 57,
+      "frames": 812,
+      "regions": 830,
+      "videos": 18,
+      "mask": 179
+     },
+     "welded_strand": {
+      "defects": 11,
+      "frames": 178,
+      "regions": 178,
+      "videos": 8,
+      "mask": 49
+     }
+    },
+    "A-dev": {
+     "bent_strand": {
+      "defects": 0,
+      "frames": 0,
+      "regions": 0,
+      "videos": 0,
+      "mask": 0
+     },
+     "broken_strand": {
+      "defects": 0,
+      "frames": 0,
+      "regions": 0,
+      "videos": 0,
+      "mask": 0
+     },
+     "crushed": {
+      "defects": 0,
+      "frames": 0,
+      "regions": 0,
+      "videos": 0,
+      "mask": 0
+     },
+     "deposit": {
+      "defects": 0,
+      "frames": 0,
+      "regions": 0,
+      "videos": 0,
+      "mask": 0
+     },
+     "long_scratch": {
+      "defects": 0,
+      "frames": 0,
+      "regions": 0,
+      "videos": 0,
+      "mask": 0
+     },
+     "spaced_strand": {
+      "defects": 0,
+      "frames": 0,
+      "regions": 0,
+      "videos": 0,
+      "mask": 0
+     },
+     "welded_strand": {
+      "defects": 0,
+      "frames": 0,
+      "regions": 0,
+      "videos": 0,
+      "mask": 0
+     }
+    }
+   },
+   "anchors_version_k_all": "70458aacb1fbfb31253244cdde66e39c1863701b9bfbd3502451ec7bec8fc458"
+  },
+  {
+   "fold": 3,
+   "dev_units": [
+    "C03:097_00"
+   ],
+   "moved": [
+    "C01:025_01",
+    "C02:039_01",
+    "C02:068_00",
+    "C02:073_00",
+    "C03:082_00"
+   ],
+   "moved_lost": {
+    "defects": {
+     "broken_strand": 1,
+     "spaced_strand": 2,
+     "crushed": 1,
+     "deposit": 1,
+     "bent_strand": 1,
+     "welded_strand": 1
+    },
+    "regions": {
+     "broken_strand": 10,
+     "spaced_strand": 14,
+     "deposit": 15,
+     "crushed": 9,
+     "bent_strand": 7,
+     "welded_strand": 17
+    }
+   },
+   "counts": {
+    "A-anchor": {
+     "bent_strand": {
+      "defects": 11,
+      "frames": 108,
+      "regions": 108,
+      "videos": 10,
+      "mask": 30
+     },
+     "broken_strand": {
+      "defects": 21,
+      "frames": 340,
+      "regions": 381,
+      "videos": 18,
+      "mask": 116
+     },
+     "crushed": {
+      "defects": 20,
+      "frames": 254,
+      "regions": 254,
+      "videos": 13,
+      "mask": 66
+     },
+     "deposit": {
+      "defects": 27,
+      "frames": 364,
+      "regions": 398,
+      "videos": 14,
+      "mask": 111
+     },
+     "long_scratch": {
+      "defects": 16,
+      "frames": 283,
+      "regions": 292,
+      "videos": 14,
+      "mask": 89
+     },
+     "spaced_strand": {
+      "defects": 57,
+      "frames": 812,
+      "regions": 830,
+      "videos": 18,
+      "mask": 179
+     },
+     "welded_strand": {
+      "defects": 11,
+      "frames": 178,
+      "regions": 178,
+      "videos": 8,
+      "mask": 49
+     }
+    },
+    "A-dev": {
+     "bent_strand": {
+      "defects": 0,
+      "frames": 0,
+      "regions": 0,
+      "videos": 0,
+      "mask": 0
+     },
+     "broken_strand": {
+      "defects": 0,
+      "frames": 0,
+      "regions": 0,
+      "videos": 0,
+      "mask": 0
+     },
+     "crushed": {
+      "defects": 1,
+      "frames": 11,
+      "regions": 11,
+      "videos": 3,
+      "mask": 4
+     },
+     "deposit": {
+      "defects": 0,
+      "frames": 0,
+      "regions": 0,
+      "videos": 0,
+      "mask": 0
+     },
+     "long_scratch": {
+      "defects": 0,
+      "frames": 0,
+      "regions": 0,
+      "videos": 0,
+      "mask": 0
+     },
+     "spaced_strand": {
+      "defects": 0,
+      "frames": 0,
+      "regions": 0,
+      "videos": 0,
+      "mask": 0
+     },
+     "welded_strand": {
+      "defects": 0,
+      "frames": 0,
+      "regions": 0,
+      "videos": 0,
+      "mask": 0
+     }
+    }
+   },
+   "anchors_version_k_all": "9140492d3f3fc4b700607fc01979ae2ba309ad61f9bea3e3079ca1fbde1ca1e8"
+  },
+  {
+   "fold": 4,
+   "dev_units": [
+    "C02:045_02",
+    "C03:090_01",
+    "C03:099_00"
+   ],
+   "moved": [
+    "C01:028_00",
+    "C01:029_00",
+    "C01:030_00",
+    "C01:031_00",
+    "C02:045_00",
+    "C02:075_00",
+    "C02:076_00",
+    "C02:077_00",
+    "C03:087_01",
+    "C03:101_00",
+    "C03:102_00",
+    "C03:103_00",
+    "C03:104_00",
+    "C03:108_01"
+   ],
+   "moved_lost": {
+    "defects": {
+     "bent_strand": 3,
+     "deposit": 1,
+     "long_scratch": 9,
+     "broken_strand": 1,
+     "spaced_strand": 1,
+     "welded_strand": 1
+    },
+    "regions": {
+     "long_scratch": 197,
+     "welded_strand": 14,
+     "spaced_strand": 4,
+     "bent_strand": 49,
+     "deposit": 17,
+     "broken_strand": 4
+    }
+   },
+   "counts": {
+    "A-anchor": {
+     "bent_strand": {
+      "defects": 11,
+      "frames": 108,
+      "regions": 108,
+      "videos": 10,
+      "mask": 30
+     },
+     "broken_strand": {
+      "defects": 21,
+      "frames": 340,
+      "regions": 381,
+      "videos": 18,
+      "mask": 116
+     },
+     "crushed": {
+      "defects": 19,
+      "frames": 242,
+      "regions": 242,
+      "videos": 13,
+      "mask": 60
+     },
+     "deposit": {
+      "defects": 27,
+      "frames": 364,
+      "regions": 398,
+      "videos": 14,
+      "mask": 111
+     },
+     "long_scratch": {
+      "defects": 16,
+      "frames": 283,
+      "regions": 292,
+      "videos": 14,
+      "mask": 89
+     },
+     "spaced_strand": {
+      "defects": 56,
+      "frames": 808,
+      "regions": 826,
+      "videos": 18,
+      "mask": 175
+     },
+     "welded_strand": {
+      "defects": 11,
+      "frames": 178,
+      "regions": 178,
+      "videos": 8,
+      "mask": 49
+     }
+    },
+    "A-dev": {
+     "bent_strand": {
+      "defects": 0,
+      "frames": 0,
+      "regions": 0,
+      "videos": 0,
+      "mask": 0
+     },
+     "broken_strand": {
+      "defects": 0,
+      "frames": 0,
+      "regions": 0,
+      "videos": 0,
+      "mask": 0
+     },
+     "crushed": {
+      "defects": 2,
+      "frames": 23,
+      "regions": 23,
+      "videos": 5,
+      "mask": 10
+     },
+     "deposit": {
+      "defects": 0,
+      "frames": 0,
+      "regions": 0,
+      "videos": 0,
+      "mask": 0
+     },
+     "long_scratch": {
+      "defects": 0,
+      "frames": 0,
+      "regions": 0,
+      "videos": 0,
+      "mask": 0
+     },
+     "spaced_strand": {
+      "defects": 1,
+      "frames": 4,
+      "regions": 4,
+      "videos": 1,
+      "mask": 4
+     },
+     "welded_strand": {
+      "defects": 0,
+      "frames": 0,
+      "regions": 0,
+      "videos": 0,
+      "mask": 0
+     }
+    }
+   },
+   "anchors_version_k_all": "ee047baae7d7278af306cf13c8b6157d6bb68c7ac2627e75047e88f20c83a7d3"
+  }
+ ],
+ "gold_guard": {
+  "gold_frames": 289,
+  "gold_units": 30,
+  "gold_sha256": "khong kiem — A1 khong mo anh gold; rao = id khung + unit + TRAIN v3"
+ }
+}

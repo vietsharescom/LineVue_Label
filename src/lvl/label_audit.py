@@ -67,11 +67,24 @@ def _allocate(counts: dict, target: int, rng: random.Random) -> dict:
     return alloc
 
 
-def assign_roles(manifest, *, calib_ids, exposed_ids, gold_frac: dict, seed: int):
+def _systematic(order: list, k: int, rng: random.Random) -> list:
+    """Rut he thong k phan tu tu `order` (da xep theo luot): moi phan tu xac suat chon dung k / n — khong tang nao pi = 0
+    (FID-014 v1.1 R8; phan bien agent #896 C3: lam tron theo luot cho 4 nhom pi = 0)."""
+    n = len(order)
+    if k <= 0 or n == 0:
+        return []
+    step = n / k
+    start = rng.random() * step
+    return [order[int(start + i * step)] for i in range(k)]
+
+
+def assign_roles(manifest, *, calib_ids, exposed_ids, gold_frac: dict, seed: int, sampling: str = "systematic"):
     """§2.1–§2.3 + §5 giai doan 1 (Thiet ke A — QD 45): vai tro cho ca nhom; Gold rut ngau nhien theo nhom trong
     `train_fit` tru nhom calib / exposed, phan tang CHI theo bien biet truoc (luot x phia nhan goc).
     gold_frac = {"anomaly": 0.20..0.25, "good": 0.10..0.15} (QD 46) — ti le tren so nhom du dieu kien moi phia.
-    Tra {group_id: {role, side, run, n_images, mixed_label, p_select, reason}}."""
+    sampling: "systematic" (mac dinh, v1.1: xep theo luot, rut he thong — pi deu = k / n, phan tang ngam theo luot)
+    | "by_run" (v1.0: phan bo theo luot lam tron — co the pi = 0 o luot it nhom).
+    Tra {group_id: {role, side, run, n_images, mixed_label, exposed, p_select, reason}}."""
     if set(gold_frac) != set(LABEL_SIDES) or not all(0 <= v < 1 for v in gold_frac.values()):
         raise AuditError(f"gold_frac phai co dung {LABEL_SIDES}, gia tri trong [0, 1)")
     calib_ids, exposed_ids = set(calib_ids), set(exposed_ids)
@@ -79,7 +92,7 @@ def assign_roles(manifest, *, calib_ids, exposed_ids, gold_frac: dict, seed: int
     roles, eligible = {}, defaultdict(lambda: defaultdict(list))
     for gid, d in sorted(groups.items()):
         rec = {"side": d["side"], "run": d["run"], "n_images": len(d["images"]), "mixed_label": d["mixed_label"],
-               "p_select": 0.0, "reason": ""}
+               "exposed": bool(exposed_ids & set(d["images"])), "p_select": 0.0, "reason": ""}
         sr = d["split_role"]
         if sr != "train_fit":
             rec["role"] = MANIFEST_ROLE.get(sr, "excluded")
@@ -93,10 +106,19 @@ def assign_roles(manifest, *, calib_ids, exposed_ids, gold_frac: dict, seed: int
             eligible[d["side"]][d["run"]].append(gid)
         roles[gid] = rec
     rng = random.Random(seed)
+    if sampling not in ("systematic", "by_run"):
+        raise AuditError(f"sampling {sampling!r} khong ro")
     for side in LABEL_SIDES:
         by_run = eligible[side]
         n_total = sum(len(v) for v in by_run.values())
         target = round(gold_frac[side] * n_total)
+        if sampling == "systematic":
+            order = [g for run in sorted(by_run) for g in sorted(by_run[run])]
+            for gid in order:
+                roles[gid]["p_select"] = target / n_total if n_total else 0.0
+            for gid in _systematic(order, target, rng):
+                roles[gid]["role"], roles[gid]["reason"] = "gold", f"rut he thong {side} ({target}/{n_total}, xep theo luot)"
+            continue
         alloc = _allocate({run: len(v) for run, v in sorted(by_run.items())}, target, rng)
         for run in sorted(by_run):
             pool = sorted(by_run[run])
@@ -124,7 +146,8 @@ def gold_images(manifest, roles: dict, *, max_per_group: int, seed: int):
         imgs = sorted(by_group[gid])
         pick = sorted(rng.sample(imgs, min(max_per_group, len(imgs))))
         frac = len(pick) / len(imgs)
-        out += [{"image_id": i, "group": gid, "p_image": roles[gid]["p_select"] * frac} for i in pick]
+        out += [{"image_id": i, "group": gid, "p_image": roles[gid]["p_select"] * frac, "pi_g": roles[gid]["p_select"],
+                 "m_g": len(pick), "N_g": len(imgs)} for i in pick]
     return out
 
 
@@ -143,13 +166,14 @@ def check_disjoint(roles: dict, manifest, *, memory_ids=(), calib_ids=(), expose
 
 
 def roles_csv(roles: dict) -> str:
-    cols = ("group_id", "role", "side", "run", "n_images", "mixed_label", "p_select", "reason")
+    cols = ("group_id", "role", "side", "run", "n_images", "mixed_label", "p_select", "reason", "exposed")
     buf = io.StringIO()
     w = csv.writer(buf, lineterminator="\n")
     w.writerow(cols)
     for gid in sorted(roles):
         r = roles[gid]
-        w.writerow([gid, r["role"], r["side"], r["run"], r["n_images"], int(r["mixed_label"]), f"{r['p_select']:.6f}", r["reason"]])
+        w.writerow([gid, r["role"], r["side"], r["run"], r["n_images"], int(r["mixed_label"]), f"{r['p_select']:.6f}", r["reason"],
+                    int(r.get("exposed", False))])
     return buf.getvalue()
 
 

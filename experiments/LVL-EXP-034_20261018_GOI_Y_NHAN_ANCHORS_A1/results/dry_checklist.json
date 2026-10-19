@@ -1,0 +1,161 @@
+{
+ "1_reproducible_max_abs_diff": 0.0,
+ "6_finite": true,
+ "6_norm_after_l2n": [
+  0.9999999999999999,
+  1.0
+ ],
+ "6_cosine_range": [
+  0.03880357850140144,
+  1.0000000000000007
+ ],
+ "3_grid": "32 x 32 (assert trong Enc.forward)",
+ "5_patches_match_cpu": {
+  "n_mismatch": 0,
+  "examples": []
+ },
+ "2_fp16_vs_fp32_cosine": {
+  "E-crop0": [
+   0.9999939349945028,
+   0.999995185573823,
+   0.999993907397502,
+   0.9999938259815879,
+   0.9999960746184957,
+   0.9999910407012716,
+   0.9999899216118336,
+   0.9999886245855378,
+   0.9999942850714858,
+   0.9999963840922063
+  ],
+  "E-crop25": [
+   0.9999952466140754,
+   0.9999920829715808,
+   0.9999915021390454,
+   0.9999940014783673,
+   0.9999918341933509,
+   0.999994073778831,
+   0.9999943603693493,
+   0.9999832729241515,
+   0.9999962854468276,
+   0.9999956411943731
+  ],
+  "E-crop50": [
+   0.9999959262813596,
+   0.9999931266956851,
+   0.9999934012995052,
+   0.9999967586613536,
+   0.9999879594903668,
+   0.9999893713519766,
+   0.9999954956487963,
+   0.9999925897959142,
+   0.9999947186492508,
+   0.9999967826868009
+  ],
+  "E-mask": [
+   0.999995883977834,
+   0.9999957040191176,
+   0.9999949333697804,
+   0.9999972803931215,
+   0.9999927889676067,
+   0.9999957523455828,
+   0.999995790665635,
+   0.9999857671373318,
+   0.9999975249711681,
+   0.9999971499053424
+  ],
+  "E-early": [
+   0.9999964995587263,
+   0.9999977193511635,
+   0.9999948023209709,
+   0.9999946433010724,
+   0.9999955679557355,
+   0.9999946397923342,
+   0.9999952192035014,
+   0.9999974462877036,
+   0.9999940095118984,
+   0.999997848537668
+  ]
+ },
+ "2_rank_change_fp16_vs_fp32_mini_bank": {
+  "E-crop0": {
+   "top1_changed": 0,
+   "top3_changed": 0,
+   "n": 10
+  },
+  "E-crop25": {
+   "top1_changed": 0,
+   "top3_changed": 0,
+   "n": 10
+  },
+  "E-crop50": {
+   "top1_changed": 0,
+   "top3_changed": 0,
+   "n": 10
+  },
+  "E-mask": {
+   "top1_changed": 0,
+   "top3_changed": 0,
+   "n": 10
+  },
+  "E-early": {
+   "top1_changed": 0,
+   "top3_changed": 0,
+   "n": 10
+  }
+ },
+ "9_env": {
+  "regions_new": 20,
+  "regions_resumed": 0,
+  "sec": 2.3,
+  "regions_per_s_after_warmup": 9.963284072290648,
+  "init_s": 4.9,
+  "n_regions": 20,
+  "encoder": {
+   "model": "facebook/dinov2-small",
+   "revision": "ed25f3a31f01632728cabb09d1542f84ab7b0056",
+   "weights": "model.safetensors",
+   "weights_sha256": "ae1e99fcefd534ed978cdeb8326f08030c96e28b7a81ffcbc98a857c84d14be1",
+   "precision": "fp16",
+   "torch": "2.13.0+cu130",
+   "input": 448,
+   "interp": "bicubic",
+   "norm": "imagenet"
+  },
+  "vram_peak_mb": 162.869140625
+ },
+ "10_resume": "chay lai cung lenh -> 'tiep tuc: N / N'; ngat that: --stop-after 1 roi chay lai",
+ "11_manifest": {
+  "header": {
+   "exp": "LVL-EXP-034",
+   "regions_sha256": "5987619534a7f38a0bee71aaf2696d2733bf0f3c061f12f737a0529f84690332",
+   "split_regions_sha256": "88f5c24fae66802e6f0ff373025420d8cffadd15713666ce113e3509608c7c97",
+   "encoder": {
+    "model": "facebook/dinov2-small",
+    "revision": "ed25f3a31f01632728cabb09d1542f84ab7b0056",
+    "weights_sha256": "ae1e99fcefd534ed978cdeb8326f08030c96e28b7a81ffcbc98a857c84d14be1",
+    "precision": "fp16",
+    "input": 448
+   },
+   "preprocess": {
+    "crop": "anchors.crop_square + dem xam 128 -> vuong",
+    "margins": {
+     "E-crop0": 0.0,
+     "E-crop25": 0.25,
+     "E-crop50": 0.5,
+     "E-mask": 0.25,
+     "E-early": 0.25
+    },
+    "resize": "bicubic",
+    "norm": "imagenet",
+    "mask_margin": 0.25,
+    "patch_cover": 0.5,
+    "min_patches": 3,
+    "cls": "last_hidden_state[:, 0]",
+    "pool": "mean patch token (last_hidden_state)"
+   }
+  },
+  "embeddings_sha256": "9296d3858589587c3d979c2f45fe0343fff5fd99b1bdd90ce7b3ab0eba2a8036"
+ },
+ "4_mask_coords": "crop_mask_square cung hinh hoc crop_square (test_lvl_anchors); so patch khop buoc CPU (muc 5)",
+ "7_8_12": "chay `score --src dry` (thu hang, xao nhan) + folds.json c0 (ro ri)"
+}

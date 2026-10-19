@@ -1,0 +1,22 @@
+{
+ "exp": "LVL-EXP-033",
+ "command": [
+  ".venv-aclip/Scripts/python.exe",
+  "experiments/LVL-EXP-033_20261018_QUET_KIEM_NHAN_CA_BIEN/score033.py",
+  "--roles",
+  "projects/linevue/label_review/group_role.csv",
+  "--model",
+  "anomalyclip",
+  "--version",
+  "v1"
+ ],
+ "git_commit": "cab2ea6e8e246fdb4b1c5459a234b484e3b1b0f6",
+ "git_dirty": true,
+ "python": "3.11.9",
+ "platform": "Windows-10-10.0.26200-SP0",
+ "gpu": "NVIDIA GeForce RTX 2060, 6144 MiB",
+ "started_utc": "2026-10-18T20:46:16+00:00",
+ "log": "runs/LVL-EXP-033/stdout_20261018T204616Z.log",
+ "exit_code": 0,
+ "ended_utc": "2026-10-18T21:48:07+00:00"
+}
