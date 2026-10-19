@@ -1,7 +1,7 @@
 """Class Card 2 tang (LVL-FID-016 v1.0, QD 54 / 56): kiem schema entry ontology nganh + Class Card du an, vong doi
 candidate -> provisional -> approved -> deprecated, quy tac phien ban (§3.4), chan nguon `internal_only` (Hydro) trong du an khach,
 doc tuong thich nguoc FID-002 (`type` -> `localization_prompt_type`), bo phieu loi vat ly (§3.6, nguong 0,6 — EXP-035 P1).
-Chi kiem / tinh — khong ghi tep, khong goi model.
+Chi kiem / tinh, khong goi model; ngoai le duy nhat `record_card_event` ghi su kien taxonomy vao so StateLog (FID-008 §3.7).
 @req SRS-CS-001 SRS-CS-012"""
 import re
 from collections import defaultdict
@@ -196,5 +196,73 @@ def vote_physical_defect(labels, weights=None, threshold=VOTE_THRESHOLD):
     return (tied[0] if len(tied) == 1 and share >= threshold - 1e-12 else None), share
 
 
+# ----------------------------------------------------------------------------- FID-008 v1.0 §3.7: cong bang chung + su kien
+MIN_POSITIVES, MAX_POSITIVES, MIN_HARD_NEG = 3, 5, 1          # PA-015 (Andy 2026-10-12): 3-5 duong / 1-3 am kho tu TRAIN
+CARD_EVENTS = ("CLASS_CARD_CREATED", "CLASS_CARD_PROVISIONAL", "CLASS_CARD_APPROVED", "CLASS_CARD_RENAMED",
+               "CLASS_CARD_DEPRECATED", "ALIAS_ADDED", "ONTOLOGY_UPDATED")
+_TO_EVENT = {"provisional": "CLASS_CARD_PROVISIONAL", "approved": "CLASS_CARD_APPROVED", "deprecated": "CLASS_CARD_DEPRECATED"}
+
+
+def check_evidence(old_status, new_status, card, onto_ids=(), customer_project=True):
+    """Cong BANG CHUNG (bo sung cho check_transition = cong tham quyen). Tra danh sach loi (rong = du)."""
+    errs = []
+    if new_status == "provisional":
+        if not (card.get("inclusion_criteria") or card.get("definition_overrides") or card.get("human_description")):
+            errs.append("thieu dinh nghia chu (bao gom / loai tru)")
+        n_pos, n_neg = len(card.get("anchors") or []), len(card.get("negative_examples") or [])
+        if n_pos < MIN_POSITIVES:
+            errs.append(f"anh duong {n_pos} < {MIN_POSITIVES} (PA-015)")
+        if n_neg < MIN_HARD_NEG:
+            errs.append(f"anh am kho {n_neg} < {MIN_HARD_NEG} (PA-015)")
+    if new_status == "approved":
+        e, _ = validate_card(dict(card, status="approved"), onto_ids, customer_project)
+        errs += e
+        if not card.get("customer_terms") and not card.get("vocabulary"):
+            errs.append("thieu tu vung / alias da duyet")
+        if len(card.get("anchors") or []) < MIN_POSITIVES:
+            errs.append("thieu bo anchors (FID-015)")
+    return errs
+
+
+def record_card_event(statelog, kind, card, by, authority_level, reason, *, old=None, cluster_id=None, onto_ids=(),
+                      customer_project=True):
+    """Ghi su kien taxonomy vao CUNG so FID-002 (chuoi hash). Chuyen vong doi: kiem tham quyen + bang chung truoc, sai -> CardError."""
+    if kind not in CARD_EVENTS:
+        raise CardError(f"loai su kien la {kind!r}")
+    if not str(by or "").strip() or not str(reason or "").strip():
+        raise CardError("su kien Class Card can ten nguoi + ly do")
+    if authority_level not in AUTHORITY:
+        raise CardError(f"muc tham quyen la {authority_level!r}")
+    if kind in _TO_EVENT.values():
+        if old is None:
+            raise CardError(f"{kind} can the cu")
+        new_status = next(s for s, k in _TO_EVENT.items() if k == kind)
+        check_transition(old["status"], new_status, authority_level)
+        errs = check_evidence(old["status"], new_status, card, onto_ids, customer_project)
+        if errs:
+            raise CardError(f"thieu bang chung {old['status']} -> {new_status}: {errs}")
+    if kind == "CLASS_CARD_RENAMED" and old is not None:
+        errs = check_versions(old, card)
+        if errs:
+            raise CardError(f"doi ten / dinh nghia sai phien ban: {errs}")
+    import hashlib
+    import json
+    h = hashlib.sha256(json.dumps(card, sort_keys=True, ensure_ascii=False, default=str).encode()).hexdigest()
+    # class_id = None: su kien taxonomy KHONG phai chuyen trang thai lop FID-002 (StateLog.state doc moi su kien co class_id)
+    return statelog._append({"class_id": None, "definition_version": None, "card_class_id": card.get("class_id"),
+                             "card_definition_version": card.get("definition_version"),
+                             "from": None, "to": kind, "kind": kind, "origin": "pipeline", "by": by,
+                             "authority_level": authority_level, "reason": reason, "onto_id": card.get("onto_id"),
+                             "cluster_id": cluster_id, "card_status": card.get("status"), "card_sha256": h,
+                             "old_card_sha256": None if old is None else hashlib.sha256(
+                                 json.dumps(old, sort_keys=True, ensure_ascii=False, default=str).encode()).hexdigest()})
+
+
+def deliverable(card) -> bool:
+    """Nhan GIAO KHACH chi tu Class Card `approved`; `provisional` chi pilot noi bo ('taxonomy tam')."""
+    return card.get("status") == "approved"
+
+
 __all__ = ["STATUSES", "AUTHORITY", "VOTE_THRESHOLD", "ACCEPTANCE_STATES", "CardError", "validate_entry", "validate_card",
-           "localization_type", "check_transition", "classify_change", "check_versions", "check_ids", "vote_physical_defect"]
+           "localization_type", "check_transition", "classify_change", "check_versions", "check_ids", "vote_physical_defect",
+           "CARD_EVENTS", "check_evidence", "record_card_event", "deliverable"]

@@ -1,5 +1,6 @@
-# SRS.md — System Requirements Specification, LineVue_Label (LVL) | ISO/IEC/IEEE 29148:2018 | v0.9 DRAFT
+# SRS.md — System Requirements Specification, LineVue_Label (LVL) | ISO/IEC/IEEE 29148:2018 | v0.10 DRAFT
 # Version History:
+# v0.10 2026-10-18  §4 ADD-11 tách ADD-11a (nối liền kỹ thuật) / ADD-11b (bằng chứng model) — Andy #985, QĐ 62, LVL-CONS-035.
 # v0.9  2026-10-18  §5b thêm D-12 anchors = ảnh mẫu (Andy #849, trả lời một phần OPN-09) → LVL-FID-015.
 # v0.8  2026-10-18  §5b thêm D-11 kiểm soát chất lượng nhãn cấp ảnh (DQ-001, LVL-FID-014 §11) — Andy #826 QĐ 46.
 # v0.7  2026-10-17  D-10 sửa theo Andy #566 đổi ý: gold = khung lỗi + ảnh tốt người xác nhận sạch.
@@ -136,7 +137,9 @@ Mỗi dòng truy về **một ô slide** (§0). Khi một FID làm xong yêu c�
 | ADD-08 | Chạy được trên máy hiện có: Windows 11 + RTX 2060 6 GB | ràng buộc phần cứng Phase 1 | V0 (`nvidia-smi` 2026-10-11) | ? |
 | ADD-09 | Nghiệm thu SRS-P1-001: GPT chạy trên ~50 ảnh, kết quả được xem bằng mắt **và ghi lại** (ảnh + nhận xét) | slide không ghi tiêu chí nghiệm thu | V3 (suy từ SL3-1) | ? |
 | ADD-10 | Nghiệm thu SRS-P1-002…004: có số đo thực thi tại chỗ (vd thời gian / ảnh, bộ nhớ GPU) và độ chính xác bounding box của Qwen so với model độc quyền **trên cùng ảnh** | như trên | V3 (suy từ SL3-2) | ? |
-| ADD-11 | Nghiệm thu SRS-P1-005…007: pipeline một người dùng chạy trọn cold start → Stage 1 → Stage 2 cho **ít nhất 1 lớp** | như trên | V3 (suy từ SL3-3) | ? |
+| ADD-11 | Nghiệm thu SRS-P1-005…007: pipeline một người dùng chạy trọn cold start → Stage 1 → Stage 2 cho **ít nhất 1 lớp** — **tách thành ADD-11a / 11b** (QĐ 62, CONS-035 GPT P0: "pipeline nối liền" ≠ "model hiệu quả") | như trên | V3 (suy từ SL3-3) | ✓ tách — Andy #985 |
+| ADD-11a | **Nối liền kỹ thuật:** ≥ 1 lớp đi hết các bước lệnh FID-008 (lô → nháp → CVAT → nhãn đã duyệt → "đủ nhãn?" → train → đánh giá → ghi quyết định), mọi chuyển trạng thái có trong sổ + truy vết; **không** kết luận về chất lượng model / lợi ích nháp | SL3-3 "single-user pipeline", "core auto-labeling loop integration" | V3 | ✓ Andy #985 |
+| ADD-11b | **Bằng chứng model:** quyết định giữ / bỏ model (ô 16) dựa trên gold decision **đủ đơn vị** (≥ 5 đơn vị / lớp để kết luận theo lớp; ít hơn → chỉ báo gộp, ghi INSUFFICIENT) + ghi rõ chưa so A / B nháp vs gán từ đầu nếu chưa đo | SL2-2e "Kept if better on the gold set" | V3 | ✓ Andy #985 |
 (ADD-01 chuyển sang §5b D-04 vì là lời Andy, không phải đề xuất của Claude; số ADD-01 không dùng lại.)
 
 ## 5. RÀNG BUỘC

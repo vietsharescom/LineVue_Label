@@ -19,13 +19,15 @@ tang:
       - {id: h_good, ten: "5. Good enough? (chấm trên gold)", fid: [FID-005], exp: [EXP-010], trang_thai: ok,
          thieu: "mô phỏng ô 16"}
       - {id: h_stage1, ten: "Stage 1 nháp → người sửa CVAT", fid: [FID-006], exp: [EXP-005, EXP-008, EXP-011], trang_thai: mot_phan,
-         thieu: "nháp chưa giúp người sửa nhanh hơn; bước 2b pilot 20 ảnh trong CVAT chưa làm"}
+         thieu: "nháp chưa giúp người sửa nhanh hơn; code stage1.py T1–T9 xong (18 test, #976); bước 2b pilot 20 ảnh trong CVAT chưa làm; chưa có lệnh nối bước (FID-008)"}
       - {id: h_stage2, ten: "Stage 2 model riêng + đường học", fid: [FID-007], exp: [EXP-007, EXP-009, EXP-010, EXP-012, EXP-013], trang_thai: ok,
          thieu: "bent không đo được; chưa ghi sổ record_keep"}
       - {id: h_names, ten: "Gợi ý tên lớp (anchors) + bỏ phiếu", fid: [FID-015, FID-016], exp: [EXP-034, EXP-035], trang_thai: ok,
          thieu: "vùng oracle; Hydro khác LineVue"}
       - {id: h_nohuman, ten: "Pipeline không người sửa (mức sàn)", fid: [], exp: [EXP-015], trang_thai: chua,
          thieu: "README DRAFT, chưa chạy"}
+      - {id: h_pipeline, ten: "Lệnh nối bước — pipeline một người dùng (P1-005 / 006)", fid: [FID-008, FID-006], exp: [], trang_thai: chua,
+         thieu: "FID-008 v1.0 APPROVED (QĐ 63); pipeline.py + stage1.py xong (36 test, P1–P9 / P10 a-b / P11); status chạy trên hydro_sim; còn P10 c thử CVAT 3 khung thật + P12 pilot Hydro (welded → 7 lớp); chưa lớp nào ENOUGH_LABELS / STAGE2 trong sổ"}
   - id: linevue
     ten: "LineVue (khách thật) — Stage 0 (số dev train_dev, nhãn khách cấp ảnh; chưa mở hold / đề thi)"
     buoc:
