@@ -1,0 +1,344 @@
+{
+ "n": 20,
+ "cap_anh_theo_nhan_khach": {
+  "TP": 10,
+  "FP": 10,
+  "FN": 0,
+  "TN": 0,
+  "P": 0.5,
+  "R": 1.0
+ },
+ "unreadable": 0,
+ "ten_qwen_top": [
+  [
+   "broken strand",
+   7
+  ],
+  [
+   "missing bolt",
+   6
+  ],
+  [
+   "crack",
+   4
+  ],
+  [
+   "scratched surface",
+   2
+  ],
+  [
+   "scratches",
+   2
+  ],
+  [
+   "spring",
+   2
+  ],
+  [
+   "tape peel",
+   1
+  ],
+  [
+   "scratch",
+   1
+  ],
+  [
+   "loose bolt",
+   1
+  ]
+ ],
+ "rows": [
+  {
+   "image_id": "val_anomaly_new_inspection_04_unspecified_f00076893_001160",
+   "label_khach": "anomaly",
+   "unreadable": false,
+   "n_boxes": 6,
+   "names": [
+    "missing bolt",
+    "missing bolt",
+    "missing bolt",
+    "missing bolt",
+    "missing bolt",
+    "missing bolt"
+   ],
+   "mask_frac": [
+    0.0016,
+    0.0013,
+    0.0013,
+    0.0013,
+    0.0013,
+    0.0014
+   ],
+   "sec": 13.59,
+   "vram_peak_mb": 3611
+  },
+  {
+   "image_id": "val_anomaly_new_inspection_05_unspecified_f00096534_000981",
+   "label_khach": "anomaly",
+   "unreadable": false,
+   "n_boxes": 1,
+   "names": [
+    "scratched surface"
+   ],
+   "mask_frac": [
+    0.1502
+   ],
+   "sec": 2.97,
+   "vram_peak_mb": 3611
+  },
+  {
+   "image_id": "val_anomaly_new_inspection_19_unspecified_f00014250_000433",
+   "label_khach": "anomaly",
+   "unreadable": false,
+   "n_boxes": 1,
+   "names": [
+    "broken strand"
+   ],
+   "mask_frac": [
+    0.144
+   ],
+   "sec": 2.856,
+   "vram_peak_mb": 3611
+  },
+  {
+   "image_id": "val_anomaly_new_inspection_20_unspecified_f00008556_001159",
+   "label_khach": "anomaly",
+   "unreadable": false,
+   "n_boxes": 1,
+   "names": [
+    "broken strand"
+   ],
+   "mask_frac": [
+    0.148
+   ],
+   "sec": 2.92,
+   "vram_peak_mb": 3611
+  },
+  {
+   "image_id": "val_anomaly_new_inspection_29_unspecified_f00011935_000142",
+   "label_khach": "anomaly",
+   "unreadable": false,
+   "n_boxes": 1,
+   "names": [
+    "crack"
+   ],
+   "mask_frac": [
+    0.0079
+   ],
+   "sec": 2.985,
+   "vram_peak_mb": 3611
+  },
+  {
+   "image_id": "val_anomaly_new_inspection_40_unspecified_f00009106_000804",
+   "label_khach": "anomaly",
+   "unreadable": false,
+   "n_boxes": 1,
+   "names": [
+    "tape peel"
+   ],
+   "mask_frac": [
+    0.0522
+   ],
+   "sec": 3.009,
+   "vram_peak_mb": 3611
+  },
+  {
+   "image_id": "val_anomaly_new_inspection_47_unspecified_f00030308_000188",
+   "label_khach": "anomaly",
+   "unreadable": false,
+   "n_boxes": 1,
+   "names": [
+    "broken strand"
+   ],
+   "mask_frac": [
+    0.0033
+   ],
+   "sec": 2.988,
+   "vram_peak_mb": 3611
+  },
+  {
+   "image_id": "val_anomaly_old_old_defect_folder_unspecified_idx000651_000651",
+   "label_khach": "anomaly",
+   "unreadable": false,
+   "n_boxes": 1,
+   "names": [
+    "scratch"
+   ],
+   "mask_frac": [
+    0.1526
+   ],
+   "sec": 2.875,
+   "vram_peak_mb": 3611
+  },
+  {
+   "image_id": "val_anomaly_new_inspection_04_unspecified_f00012352_000936",
+   "label_khach": "anomaly",
+   "unreadable": false,
+   "n_boxes": 1,
+   "names": [
+    "crack"
+   ],
+   "mask_frac": [
+    0.1519
+   ],
+   "sec": 2.946,
+   "vram_peak_mb": 3611
+  },
+  {
+   "image_id": "val_anomaly_new_inspection_05_unspecified_f00022035_000105",
+   "label_khach": "anomaly",
+   "unreadable": false,
+   "n_boxes": 1,
+   "names": [
+    "scratches"
+   ],
+   "mask_frac": [
+    0.1457
+   ],
+   "sec": 2.943,
+   "vram_peak_mb": 3611
+  },
+  {
+   "image_id": "val_normal_new_inspection_04_unspecified_f00008796_000978",
+   "label_khach": "good",
+   "unreadable": false,
+   "n_boxes": 1,
+   "names": [
+    "scratched surface"
+   ],
+   "mask_frac": [
+    0.1501
+   ],
+   "sec": 2.928,
+   "vram_peak_mb": 3611
+  },
+  {
+   "image_id": "val_normal_new_inspection_05_unspecified_f00089304_000475",
+   "label_khach": "good",
+   "unreadable": false,
+   "n_boxes": 1,
+   "names": [
+    "scratches"
+   ],
+   "mask_frac": [
+    0.1467
+   ],
+   "sec": 3.044,
+   "vram_peak_mb": 3611
+  },
+  {
+   "image_id": "val_normal_new_inspection_09_unspecified_f00009676_000943",
+   "label_khach": "good",
+   "unreadable": false,
+   "n_boxes": 2,
+   "names": [
+    "spring",
+    "spring"
+   ],
+   "mask_frac": [
+    0.0035,
+    0.0034
+   ],
+   "sec": 4.788,
+   "vram_peak_mb": 3611
+  },
+  {
+   "image_id": "val_normal_new_inspection_15_unspecified_f00007589_000908",
+   "label_khach": "good",
+   "unreadable": false,
+   "n_boxes": 1,
+   "names": [
+    "crack"
+   ],
+   "mask_frac": [
+    0.1361
+   ],
+   "sec": 2.938,
+   "vram_peak_mb": 3611
+  },
+  {
+   "image_id": "val_normal_new_inspection_19_unspecified_f00001588_000387",
+   "label_khach": "good",
+   "unreadable": false,
+   "n_boxes": 1,
+   "names": [
+    "broken strand"
+   ],
+   "mask_frac": [
+    0.0038
+   ],
+   "sec": 3.031,
+   "vram_peak_mb": 3611
+  },
+  {
+   "image_id": "val_normal_new_inspection_29_unspecified_f00002748_000510",
+   "label_khach": "good",
+   "unreadable": false,
+   "n_boxes": 1,
+   "names": [
+    "broken strand"
+   ],
+   "mask_frac": [
+    0.0033
+   ],
+   "sec": 3.039,
+   "vram_peak_mb": 3611
+  },
+  {
+   "image_id": "val_normal_new_inspection_40_unspecified_f00001602_000432",
+   "label_khach": "good",
+   "unreadable": false,
+   "n_boxes": 1,
+   "names": [
+    "loose bolt"
+   ],
+   "mask_frac": [
+    0.0833
+   ],
+   "sec": 3.099,
+   "vram_peak_mb": 3611
+  },
+  {
+   "image_id": "val_normal_old_old_video_1_k_655xxx_win_20240617_10_06_12_pro_unspecified_f00020220_000442",
+   "label_khach": "good",
+   "unreadable": false,
+   "n_boxes": 1,
+   "names": [
+    "crack"
+   ],
+   "mask_frac": [
+    0.0595
+   ],
+   "sec": 2.982,
+   "vram_peak_mb": 3611
+  },
+  {
+   "image_id": "val_normal_old_old_video_2_k_655xxx_win_20240617_10_34_48_pro_unspecified_f00005760_000947",
+   "label_khach": "good",
+   "unreadable": false,
+   "n_boxes": 1,
+   "names": [
+    "broken strand"
+   ],
+   "mask_frac": [
+    0.2352
+   ],
+   "sec": 2.91,
+   "vram_peak_mb": 3611
+  },
+  {
+   "image_id": "val_normal_old_old_video_3_k_655xxx_win_20240617_10_48_28_pro_unspecified_f00007260_000173",
+   "label_khach": "good",
+   "unreadable": false,
+   "n_boxes": 1,
+   "names": [
+    "broken strand"
+   ],
+   "mask_frac": [
+    0.2372
+   ],
+   "sec": 2.924,
+   "vram_peak_mb": 3611
+  }
+ ]
+}

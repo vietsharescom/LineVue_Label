@@ -1,0 +1,32 @@
+# LVL-EXP-036 v1.0 — tham so CHOT TRUOC khi chay (README §2). Prompt theo cach tu duy Andy (#1020 / #1026 / #1028):
+# buoc 1 tim loi + vi tri (box) + mask SAM 3, CHUA can biet loai · buoc 2 goi ten loai. Day nhap len CVAT cho Andy xem / sua (nhu P10c / b001).
+exp: LVL-EXP-036
+seed: 0
+
+data:
+  dataset_card: LVL-DS-002
+  root: data/clean/LineVue_v1                    # bo sach (ngoai git)
+  manifest: projects/linevue/split/v4/manifest.json
+  role: train_dev                                # KHONG dung test / hold / 50 anh ban giao (QD 65)
+  sample_from: experiments/LVL-EXP-017_20261017_QWEN_ZEROSHOT_LINEVUE_IMAGE_LEVEL/results/images_sample50.txt
+  n_per_label: 10                                # 10 anomaly + 10 good, theo thu tu tep mau (khong chon tay)
+
+prompt:
+  text: >-
+    This is an industrial inspection image from a client company. The client does not know the defect types in advance.
+    Find every defect on the inspected object that may need repair. For each defect, give a tight bounding box and
+    name what the defect is in 1-3 words (for example corrosion, deposit, contamination, broken strand, scratch).
+    Output a JSON list only: [{"bbox_2d": [x1, y1, x2, y2], "label": "<defect name>"}]. If there is no defect, output [].
+scale: rel1000                                   # Qwen3-VL (coord_check EXP-014 / 017)
+
+models:
+  - {key: qwen3vl_4b, hf_id: Qwen/Qwen3-VL-4B-Instruct, dtype: fp16, quant: nf4_4bit, licence: Apache-2.0}
+generation: {do_sample: false, max_new_tokens: 512}
+max_pixels: 1016064
+
+segmenter: {name: sam3_tracker, model_id: facebook/sam3, model_dir: "D:/Auto_Label/models/sam3", precision: fp16}   # nhu linevue_cable_mask.py
+prompt_to_sam: box                               # slide James o 4 "Box prompt -> mask -> OBB"
+
+cvat:
+  task_name: linevue-exp036-prompt-andy
+  labels: {box: qwen_box, mask: defect_mask}     # 1 nhan chung (chua phan loai) + thuoc tinh ten_qwen
