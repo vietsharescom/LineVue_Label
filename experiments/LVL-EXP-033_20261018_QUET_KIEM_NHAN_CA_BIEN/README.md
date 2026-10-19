@@ -14,7 +14,7 @@ Owner: Andy Phan | Author: Claude | Code: `src/lvl/label_audit.py` (có, 13 test
 | Chỉ số (đợt 0 — E10, cấp ảnh) | thời gian / ảnh · tỉ lệ Move / Uncertain theo mã U1–U5 / `visually-hard` (KTC Wilson) · tỉ lệ nhãn sai nền (mô tả) · **phép thử nhãn gốc:** chênh thời gian / ảnh và tỉ lệ Move giữa nửa hiện / nửa ẩn (KTC, **thăm dò**) · số câu rubric bị chạm |
 | Đầu vào | phép chia v4 (`projects/linevue/split/v4/manifest.json`): `train_fit` + `train_dev` · mask cáp S0 (`EXP-022`, 882 ảnh) + phần bổ sung 697 ảnh |
 | Đầu ra | `group_role.csv` + sha256 · `exposed.csv` (đủ cột §2.2) · `gold_reserve.csv` (π_g, m_g, N_g) · `cable_mask_extra/` · `scores_sealed/` + `SEAL_MANIFEST.json` · `batch_00.csv` + `cvat_map.csv` (mã trung tính, ngoài CVAT) + task CVAT · `decisions_v5r1.jsonl` (chỉ cộng thêm) · `audit_log.jsonl` |
-| Kết quả | — (chưa chạy) |
+| Kết quả | (V0 §4; sửa §0 #949 / CA-033) bước 1–3 **xong**: khoá vai trò (Gold 80 ảnh), S0 572 / 572, điểm DINOv2 LOGO + AnomalyCLIP **niêm phong** `d1c322ab9ab1b554`; bước 2 đợt 0: `batch_00_v2` 25 / 25, `upload0 --mode dry` 0 lộ nhãn, task thử CVAT 26 (schema v1) / 27 (v2) — **chưa ai xem đợt 0** |
 
 ## 1. Mục tiêu
 1. **Khoá vai trò** cho mọi nhóm `physical_unit_id` **trước khi xem ảnh nào** (FID-014 §2.1).

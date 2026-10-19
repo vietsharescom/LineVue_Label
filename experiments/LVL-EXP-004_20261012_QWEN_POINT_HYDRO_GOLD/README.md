@@ -5,6 +5,11 @@ Owner: Andy Phan | Author: Claude | Chạy (PowerShell, `$env:PYTHONPATH='src'`)
 
 > Suy luận zero-shot, KHÔNG train. **Chỉ khác EXP-002 ở câu hỏi:** xin `point_2d` (một điểm trên mỗi vật) thay vì `bbox_2d`. Ảnh, gold v1, 7 lớp, 2 model, luật ghép, bootstrap giữ nguyên → so **điểm vs box** trên cùng dữ liệu.
 
+## 0. Tóm tắt (bổ sung #956, QĐ 57 — lấy từ §5)
+| Câu hỏi | Trả lời |
+|---|---|
+| Độ chính xác | Recall điểm **61,5 / 69,4 %** (2B / 4B) > box 42,7 / 36,2 %; F1 điểm 26,0 / 21,4 < box 33,3 / 30,5 (điểm thừa nhiều) — §5 C2 |
+
 ## 1. Mục tiêu
 1. Qwen3-VL 2B / 4B **có trả được điểm** không (đọc được, đúng thang toạ độ)?
 2. Điểm tìm lỗi tốt đến đâu theo lớp (P / R / F1, điểm trúng = nằm trong box gold cùng lớp)?

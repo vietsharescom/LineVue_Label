@@ -26,5 +26,12 @@
 ## 9. Duyệt 4 việc chờ (#938, SES-20261018-03)
 - Claude liệt kê "Chờ Andy: 1. Đọc và duyệt FID-016: 7 câu ở §13, trong đó có câu chốt #933. 2. Ngưỡng bỏ phiếu (đề xuất 0,6). 3. Rubric r2 → upload đợt 0. 4. Commit" → Andy: "andy ok 1,2,3,4 code đi nhanh"
 
+## 10. Mỗi vùng vết một polygon có loại (#943 → #944, SES-20261018-03)
+- Andy (#943): "create a tag, 1 tag là 1 defect nhiều defect khác nhau thì nhiêu tag và đinh nghĩa loại defect tương ưng ?"
+- Andy (#944, kèm ảnh ví dụ khoanh tay trên dải cáp — lưu `projects/linevue/label_review/examples/andy_944_dirty_xuoc.png`, ngoài git vì là ảnh khách): "nhìn hình ví dụ màu đỏ là dirty mà 3 vùng khác nhau. màu xanh là xước nhẽ 2 vùng khác nhau"
+
+## 11. Trải nghiệm đích: khách đưa ảnh + prompt → hệ thống đề xuất box / mask / point + tên → người chỉ kiểm, sửa (#947, SES-20261018-03 — trao đổi)
+- "ngay khi khách đưa mẫu mới thì đồng hời cho vào image và type prompt. hệ hống chạy và tự nhận dạng đề xuất ra mà hình box và shape mask bọc quanh vùng lỗi hoặc có thể point nếu có ý nghĩa  và đề xuất luôn annotation. user chỉ việu check lại có đúng mask vùng ảnh khg? box vị trí có đúng không? point có đúng không và anotation có đúng không nếu khôn thì vẽ tay thêm vùng ảnh cho đúng, và click vào ô annotation chọn list drop tên và chọn đúng tên ví dụ deposit, hay tên gì đó được đề nghịe"
+
 ## 5. Request bổ sung (#922)
 - "viết thêm requset bổ sung. tôi remind lại yêu cầu khi khách mới thì chỉ biết thông tin dataset cơ bản và mô tả bằng promt model là qwen sẽ không được như gpt thì cần giải pháp gì mà vẫn hiểu. hơn nữa, defect công nghiệp mà zeroshot thì cầ hiểu loại defect thống nhất chứ không phải mỗ lúc 1 từ khác nhau.  cvì ít data từ khách thì khả năng học rất kém, hơn nữa model không phải llm nên cần phải tận dụng nguồn data cùng ngành, cần trích xuất metadata thế nào đề nâng copus có giá trị lên để tăng khả năng nhận dạng.."

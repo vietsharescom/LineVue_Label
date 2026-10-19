@@ -137,6 +137,7 @@ Andy 2026-10-10: *"folder hay file nào giữ lại đều có ý nghĩa và có
 | `docs/records/INDEX.md` | chỉ mục mọi hồ sơ có mã (tự sinh) | README, §4 | `python scripts/check_docs.py --index` · mỗi khi thêm / sửa hồ sơ |
 | `scripts/run_exp.py` · `tests/test_run_exp.py` | chạy thí nghiệm + tự ghi RUN_INFO (§13.1) + test | §13.1 | Claude · khi quy định chạy đổi |
 | `scripts/check_docs.py` · `tests/test_check_docs.py` | kiểm quy định bằng code + test của nó | §9 | Claude · khi quy định đổi |
+| `scripts/progress.py` · `configs/pipeline_map.yaml` · `tests/test_progress.py` | **theo dõi tiến độ (QĐ 57):** bản đồ bước pipeline → FID / EXP (`pipeline_map.yaml`, sửa tay phần trạng thái + ghi chú) → script đọc README EXP / FID, **sinh** khối tự động LVL-RPT-018 + `pipeline.html`; `--check` + test đỏ khi lệch; artifact chỉ khi Andy yêu cầu (#957) | QĐ 57 · LVL-RPT-018 | Claude · **bắt buộc mỗi `end`** (#957) + khi EXP DONE / FID đổi trạng thái |
 | `scripts/session_digest.py` · `scripts/hook_guard.py` · `tests/test_hooks.py` | nhắc (thẻ §8.1, trạng thái) + chặn (ghi ngoài dự án, commit đỏ) + test | §8.4 | Claude · khi §8 / §11 đổi |
 | `scripts/cvat_roundtrip.py` | FID-006 bước 1 / T4: kiểm CVAT nhập / xuất lại trên ảnh tổng hợp (org `linevue`), kết quả `projects/_cvat_test/` ngoài git | FID-006 §5 | Claude · khi định dạng CVAT đổi |
 | `scripts/fetch_rfdetr_weights.py` | FID-007 bước 0 (cổng 2, Andy #352): tải checkpoint RF-DETR NANO (box + Seg) theo URL / md5 của `rfdetr` đã cài, ghi sha256 + LICENSE + `fetch_record.json` vào `projects/<id>/models/pretrain/` ngoài git | FID-007 §3.2 · LVL-EXP-007 | Claude · khi đổi checkpoint / bản `rfdetr` |
@@ -378,6 +379,7 @@ sha256 tệp nhãn, đường dẫn, dùng cho FID / EXP nào). Dữ liệu khá
 - `end` thấy `_inbox/` còn tệp → báo Andy. Phân biệt: **references** = kiến thức dùng lâu · **consultations** = hỏi để quyết một việc · **Andy_Note** = ghi chú riêng.
 
 ## 14. THEO DÕI TIẾN ĐỘ BẰNG JIRA — "ghi một lần, hiển thị nhiều nơi" (THỬ NGHIỆM 2 TUẦN)
+> **TẠM DỪNG (QĐ 57, Andy #956, 2026-10-18):** connector Jira chưa xác thực từ ≥ 17-10, phiên vẫn chạy → Jira lệch mà không ai biết. Tiến độ nay = **repo + bản đồ sinh tự động** (`configs/pipeline_map.yaml` → `scripts/progress.py` → LVL-RPT-018 + `pipeline.html` artifact; `tests/test_progress.py` đỏ khi lệch). J1–J8 dưới đây **không áp dụng** cho tới khi Andy quyết bỏ hẳn hoặc khôi phục.
 **Vấn đề (Andy 2026-10-10):** tiến độ bị viết tay ở 4–5 nơi (ở dự án trước) →
 không theo kịp, tốn thời gian, rối. Andy đã học Jira, có phần mềm; quyết định **cài Jira và thử ở LVL trước** (gói Free đủ cho ≤ 10 người — V2, kiểm trang chính thức).
 | Luật | Nội dung |

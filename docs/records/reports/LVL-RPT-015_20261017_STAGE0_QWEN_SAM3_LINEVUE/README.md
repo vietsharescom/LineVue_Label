@@ -281,6 +281,7 @@ PROMPT → tokenizer BPE (151.936 từ) → mã số → bảng embedding → to
 5. Nếu cần thêm độ nhạy: cắt dải cáp thành ô độ phân giải cao hơn trước khi vào "mắt" Qwen.
 
 ## 8. Toàn pipeline LineVue — đã tới đâu, nhận xét (v0.9 — Andy tin #696 / #698 / #699 ý 1)
+> **ĐÃ CŨ (2026-10-18, CA-033):** bảng này dừng ở 17-10, thiếu EXP-025 / 030–035 + FID-012–016. **Bản đồ hiện hành: [LVL-RPT-018](../LVL-RPT-018_20261018_BAN_DO_PIPELINE/README.md)** (cập nhật mỗi EXP DONE). Giữ bảng dưới để truy vết.
 Pipeline theo 3 slide James (cold start → Stage 1 → Stage 2). Số V0 từ README / `results/` các EXP; nhận xét ghi V3 khi là suy luận. **Mọi số LineVue là dev (`train_dev`)**.
 
 | Bước (slide James) | LineVue đã làm | Kết quả tốt nhất | Nhận xét |

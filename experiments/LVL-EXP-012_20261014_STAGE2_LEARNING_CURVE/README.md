@@ -14,6 +14,10 @@ Owner: Andy Phan | Author: Claude | Chạy: `python scripts/run_exp.py LVL-EXP-0
 | Đầu ra | Bảng + hình đường học theo lớp; đề xuất N theo lớp / nhóm lớp (không một N chung) |
 | So với | EXP-010 (toàn bộ train) = điểm cuối đường |
 
+| Câu hỏi | Trả lời |
+|---|---|
+| Độ chính xác | Gộp 7 lớp đạt 0,9 × EXP-010 ở **k200** (~1.600 khung); spaced đủ ~100 ảnh / 9–13 lỗi; broken / welded / deposit ~200 ảnh; long scratch / bent không kết luận — §5 (bổ sung #956, QĐ 57) |
+
 ## 1. Cách rút mẫu (chốt trước)
 1. Mỗi mức k ∈ {10, 20, 50, 100, 200}: với **mỗi lớp**, rút **theo nhóm đơn vị** (seed) cho tới khi tập có ≥ k khung chứa lớp đó; lớp có ít hơn k khung → lấy hết và ghi `capped` (bent ≤ 99, welded ≤ 149 → mức 200 = toàn bộ). Các mức **lồng nhau** (mức nhỏ ⊂ mức lớn, cùng seed).
 2. Khung sạch thêm theo tỉ lệ của tập train đầy đủ (769 / 2.162 ≈ 36 %).

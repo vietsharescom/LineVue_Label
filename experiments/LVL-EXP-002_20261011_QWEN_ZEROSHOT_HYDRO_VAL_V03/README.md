@@ -5,6 +5,11 @@ Owner: Andy Phan | Author: Claude | Chạy (PowerShell, `$env:PYTHONPATH='src'`)
 
 > **Đây là SUY LUẬN (inference) zero-shot, KHÔNG train model nào.** Hydro CableInspect-AD = dự án mô phỏng `hydro_sim` (quyết định 15); 7 lớp coi như 7 lớp mới. Kết quả là **tái phân tích dữ liệu đã tiếp xúc ở Auto_Label, không phải holdout độc lập mới** (FID-009 §3.5). TEST **không mở**.
 
+## 0. Tóm tắt (bổ sung #956, QĐ 57 — lấy từ §5)
+| Câu hỏi | Trả lời |
+|---|---|
+| Độ chính xác | Zero-shot box Qwen 2B / 4B theo lớp **thấp**: tốt nhất broken / deposit F1 ~14–19, welded 4B 48,9 (1 nhóm), lỗi dài / mảnh ~0–2; gộp 4B 30,5 vs 2B 33,3 (4B không hơn) — §5 |
+
 ## 1. Mục tiêu
 Trả lời slide 3 ô 2 (SL3-2) và slide 1 ô 3 / ô 5 **theo từng lớp**, trên **gold đã đóng băng** đúng luật 3 tập:
 1. Qwen3-VL 2B / 4B chạy tại chỗ, zero-shot, tìm được từng lớp đến đâu? (SRS-P1-002)

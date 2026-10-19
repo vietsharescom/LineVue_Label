@@ -281,6 +281,9 @@ DOT0_REC = ROOT / "runs/LVL-EXP-033"
 RUBRIC_VERSION = "v1.0 r2 (provisional)"
 FRAME_NAME_RE = re.compile(r"^LV0-[0-9a-f]{6}(_cap)?\.jpg$")
 TASK_NAMES = {"show": "LVL-EXP033-dot0-hien", "hide": "LVL-EXP033-dot0-an", "trial": "LVL-EXP033-dot0-thu"}
+LABEL_SCHEMA = "v2"          # v1 (task 26): polygon khong loai · v2 (Andy #944): polygon `vet` co `loai_vet` + `mo_ta`
+LOAI_VET = ["chua_chon", "1_soi_dut", "2_soi_tua_bung", "3_soi_lech_ho_khe", "4_vet_sam_sang", "5_vat_la_bam", "6_bien_dang",
+            "ban_nhe_dirt-light", "xuoc_nhe_scratch-light", "o_mau_discolor", "khac"]
 
 
 def _map_sha():
@@ -296,8 +299,9 @@ def dot0_labels(show):
            ("the_ca_bien", "select", ["-", "visually-hard", "label-ambiguous"]),
            ("ly_do", "text", [""]),
            ("rubric", "text", [RUBRIC_VERSION])]
+    vet = [("loai_vet", "select", LOAI_VET), ("mo_ta", "text", [""])]   # moi vung vet mot polygon + loai (Andy #944)
     labels = [{"name": "quyet_dinh_anh", "type": "tag", "attributes": dec},
-              {"name": "vet", "type": "polygon", "attributes": []}]
+              {"name": "vet", "type": "polygon", "attributes": vet}]
     if show:
         labels.append({"name": "nhan_goc_khach", "type": "tag", "attributes": [("nhan_goc", "select", ["anomaly", "good"])]})
     return labels
@@ -377,19 +381,19 @@ def upload0(mode):
         first3 = [x for x in plans["hide"] if not x[2]][:3]
         codes = {x[1] for x in first3}
         plan = [x for x in plans["hide"] if x[1] in codes]
-        task, names = _cvat_task(client, TASK_NAMES["trial"], plan, show=False)
+        task, names = _cvat_task(client, f"{TASK_NAMES['trial']}-{LABEL_SCHEMA}", plan, show=False)
         rec = {"utc": stamp, "org": org, "server_version": ver, "task_id": task.id, "task_name": task.name, "frames": names, "ok": True,
-               "kiem": "ten khung server = ma trung tinh; khong tag nhan goc; khong EXIF"}
-        (DOT0_REC / "cvat_dot0_trial.json").write_text(json.dumps(rec, ensure_ascii=False, indent=1), encoding="utf-8")
+               "label_schema": LABEL_SCHEMA, "kiem": "ten khung server = ma trung tinh; khong tag nhan goc; khong EXIF"}
+        (DOT0_REC / f"cvat_dot0_trial_{LABEL_SCHEMA}.json").write_text(json.dumps(rec, ensure_ascii=False, indent=1), encoding="utf-8")
         print(f"thu: task {task.id} '{task.name}' {len(names)} khung — Andy mo kiem truoc khi chay --mode full")
         return
-    trial = DOT0_REC / "cvat_dot0_trial.json"
+    trial = DOT0_REC / f"cvat_dot0_trial_{LABEL_SCHEMA}.json"
     if not trial.exists() or not json.loads(trial.read_text(encoding="utf-8")).get("ok"):
-        raise la.AuditError("chua co task thu dat (--mode trial truoc)")
+        raise la.AuditError(f"chua co task thu dat cho schema nhan {LABEL_SCHEMA} (--mode trial truoc)")
     out = DOT0_REC / "cvat_dot0_tasks.json"
     if out.exists():
         raise la.AuditError(f"{out} da co — 2 task da tao, khong tao lai")
-    rec = {"utc": stamp, "org": org, "server_version": ver, "rubric": RUBRIC_VERSION,
+    rec = {"utc": stamp, "org": org, "server_version": ver, "rubric": RUBRIC_VERSION, "label_schema": LABEL_SCHEMA,
            "map_sha256": _map_sha(), "tasks": {}}
     for arm in ("show", "hide"):
         task, names = _cvat_task(client, TASK_NAMES[arm], plans[arm], show=arm == "show")

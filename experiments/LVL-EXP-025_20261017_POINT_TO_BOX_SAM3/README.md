@@ -13,7 +13,7 @@ Owner: Andy Phan | Author: Claude | Code: [exp025.py](exp025.py) · `src/lvl/sam
 | Chỉ số (E10) | **mIoU + Dice** (chính) · **clDice** (độ phủ theo đường tâm — lỗi dài / mảnh) · box suy từ mask (IoU, % ≥ 0,5 / ≥ 0,3) · điểm suy từ mask nằm trong lỗi · OBB IoU xoay · cảnh báo `disconnected` (P / R so "IoU < 0,3") |
 | Đầu vào | Hydro (CableInspect-AD, chỉ nội bộ — CC BY-NC-SA): **phần chọn** = toàn bộ lỗi có mask chuyên gia trong **TRAIN v3**; **phần gold** = gold hydro_sim v1 289 khung (chấm **một lần**) |
 | Đầu ra | mask → box + point + OBB suy từ mask (FID-004); `results/dev.json`, `results/gold.json`; từng prompt ở `runs/` |
-| Kết quả | — (chưa chạy thật; số thử khô §4) |
+| Kết quả | (V0 §4.3 / §5; §0 sửa #949 / CA-033) **ĐẠT** — gold: **box B0 mIoU 0,420 > point P0 0,271**; giữ cách G0; điểm Qwen thật ≈ điểm nhiễu → đề xuất FID-012 đổi point → box trước SAM 3; gold 9 unit → KTC rộng |
 | So với | G0 (1 điểm thẳng vào SAM 3 = EXP-011); B0 box chuyên gia (mốc trần = EXP-003 tầng a) |
 
 ## 1. Mục tiêu

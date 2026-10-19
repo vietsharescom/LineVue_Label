@@ -5,6 +5,11 @@ Owner: Andy Phan | Author: Claude | Chạy (PowerShell, `$env:PYTHONIOENCODING='
 
 > Suy luận zero-shot, KHÔNG train. **Chỉ khác EXP-002 / EXP-004 ở câu hỏi:** hỏi **1 lần / khung** "defect on the cable" thay vì 7 lần, mỗi lần một lớp; chấm **không xét lớp** (mọi nhãn gold = "defect"). Ảnh, gold v1, 2 model, khuôn câu hỏi, cách đọc toạ độ, luật ghép giữ nguyên.
 
+## 0. Tóm tắt (bổ sung #956, QĐ 57 — lấy từ §5)
+| Câu hỏi | Trả lời |
+|---|---|
+| Độ chính xác | Không lớp: **2B point P 0,66 · R 0,38 · F1 0,49**; point > box cả 2 model; hỏi 1 lần precision 0,60–0,66 vs 0,13–0,17 khi hỏi 7 lần — §5 |
+
 ## 1. Mục tiêu
 Andy (#455): *"khách hàng đầu tiên chưa biết gì thì không có class"* — trước khi khai lớp, VLM tìm được lỗi đến đâu?
 1. Qwen3-VL 2B / 4B hỏi **không lớp** tìm được bao nhiêu lỗi trên gold hydro_sim (P / R / F1), bằng **box** và **point**?

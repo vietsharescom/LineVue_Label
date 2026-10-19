@@ -14,6 +14,10 @@ Owner: Andy Phan | Author: Claude | Chạy: `python scripts/run_exp.py LVL-EXP-0
 | Đầu ra | Nháp điểm → mask (tệp nháp FID-004) · bảng 4 đầu ra × 2 nguồn gợi ý (box / point) × 2 model · hình 1 khung / lớp |
 | So với | EXP-003 tầng b (gợi ý box, cùng gold) — so trực tiếp; EXP-008 (DEV20) — tham khảo |
 
+| Câu hỏi | Trả lời |
+|---|---|
+| Độ chính xác | Stage 1 trên gold **yếu** cả box lẫn điểm (F1 ≤ 0,25 ở 6 / 7 lớp); welded 4B point 0,79 vs box 0,52 (mask 0,54 vs 0,25); box tốt hơn ở deposit / spaced; chỉ **welded 4B point** đáng dùng — §5 (bổ sung #956, QĐ 57) |
+
 ## 1. Cách làm
 1. Đọc điểm Qwen đã lưu (EXP-004), cùng thang toạ độ `EXP-004/results/coord_check_<model>.json`; điểm lỗi / ngoài ảnh → ghi `bad_point`, không đưa SAM 3.
 2. SAM 3: gợi ý **điểm** như EXP-008 (box `w = h = 0`, luật chọn mask FID-004 §3.2 hiện hành) → mask → box suy từ mask + `reference_point(mask)` + `mask_obb(mask)` (FID-004 §3.3, cùng `geometry_version` với gold).

@@ -15,6 +15,10 @@ Owner: Andy Phan | Author: Claude | Chạy: **xong** 2026-10-16 18:35 → 10-17 
 | Đầu ra | Bảng + hình đường học theo lớp (trục lỗi); so với EXP-012 ở **cùng số ảnh** (đa dạng lỗi vs nhiều khung) |
 | So với | EXP-010 (toàn bộ train) = điểm cuối đường · EXP-012 (trục ảnh) |
 
+| Câu hỏi | Trả lời |
+|---|---|
+| Độ chính xác | 10 lỗi / lớp → F1 0,60–0,63 (chưa đạt 0,65); trục lỗi ≈ trục ảnh ở cùng số khung; long scratch / welded / deposit ≥ 0,7 từ ~5 lỗi; bent = 0 — §5 (bổ sung #956, QĐ 57) |
+
 ## 1. Cách rút mẫu (chốt trước)
 1. Mỗi mức u ∈ {1, 2, 5, 10}: với **mỗi lớp**, xáo thứ tự đơn vị có lớp đó (seed) → lấy **mọi khung train** của u đơn vị đầu (cả video của lỗi — giống người gán nhãn một lỗi). Lớp có ít hơn u đơn vị → lấy hết, ghi `capped` (welded 9 < 10). Các mức **lồng nhau** (cùng thứ tự đơn vị cho mọi u, cùng seed).
 2. Khung của đơn vị lớp khác lọt vào (một khung nhiều lớp) → giữ cả khung và mọi nhãn của khung (không xoá nhãn); ghi số đơn vị thật mỗi lớp ở mỗi mức.

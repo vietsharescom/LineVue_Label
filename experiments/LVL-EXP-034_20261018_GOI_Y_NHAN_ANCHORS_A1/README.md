@@ -18,7 +18,7 @@ Owner: Andy Phan | Author: Claude | Code: `src/lvl/anchors.py` (có, 14 test) + 
 | Đầu vào | Hydro **TRAIN v3**: 2.452 lỗi (644 có mask) / 3.296 khung / 164 lỗi vật lý, 7 lớp (V0 FID-015 §2) |
 | Đầu ra | `results/patches.json` (fallback + histogram, CPU), `results/a1.json` (15 cấu hình × K × chế độ vùng × fold + gộp), `results/coverage_accuracy.json`, `results/folds.json` (vai trò unit mỗi fold + lần chuyển dHash + `anchors_version` mỗi fold), hình `figs/` (ma trận nhầm, đường cong K, coverage–accuracy, phân bố thứ hạng, histogram patch, ví dụ đúng / sai kèm 3 anchors gần nhất) + Word |
 | Mốc so | đoán lớp đông nhất (spaced strand) · ngẫu nhiên theo tỉ lệ lớp |
-| Kết quả | — (chưa chạy) |
+| Kết quả | (V0 §4–§5; §0 sửa #949 / CA-033) **ĐẠT** — chọn **E-crop0 \| S-knn** (điểm 0,567); K = 5 top-1 ~0,53 / top-3 ~0,82, K = tất cả 0,70 / 0,90 (mask 0,708 · box 0,695); mốc đoán 0,14; lớp yếu deposit / bent / crushed (recall 0,52–0,57) |
 
 ## 1. Mục tiêu
 1. Chia TRAIN thành **5 fold nhóm theo lỗi vật lý** mỗi lớp (mỗi fold A-anchor 80 % / A-dev 20 %), chống rò dHash trong từng fold.

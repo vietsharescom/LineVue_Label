@@ -18,6 +18,7 @@ Truy vết: [LVL-FID-014](../../docs/features/LVL-FID-014_20261018_KIEM_NHAN_CA_
 | **Uncertain** | không quyết được **theo rubric này** — bắt buộc chọn **lý do** (§4) | — |
 - Ảnh Anomaly (giữ hoặc chuyển sang Anomaly) → **khoanh vết** (polygon) — FID-014 §4.
 - **Chuyển Anomaly → Good bắt buộc ghi lý do** (FID-014 §4, V6).
+- **Bổ sung r2a (Andy #944 — ví dụ "đỏ = dirty 3 vùng, xanh = xước nhẹ 2 vùng"; schema nhãn CVAT v2):** **mỗi vùng vết = 1 polygon `vet`**, kể cả vết vùng biên của ảnh Uncertain U2 (không chỉ ảnh Anomaly); mỗi polygon chọn **`loai_vet`**: 6 dấu hiệu §2 (`1_soi_dut` … `6_bien_dang`) hoặc vùng biên §3 (`ban_nhe_dirt-light`, `xuoc_nhe_scratch-light`, `o_mau_discolor`) hoặc `khac` + `mo_ta`. Ảnh vẫn **1 tag** quyết định cả ảnh — quy tắc Good / Anomaly / Uncertain **không đổi**. `loai_vet` là **hiện tượng quan sát** (FID-016 trạng thái `candidate`), **không** phải tên lớp chính thức của khách.
 
 ## 3. Vùng biên — chưa có tiêu chuẩn khách (❓ hỏi James / khách)
 **Nguyên tắc (QĐ 49 a, FID-014 v1.1 R5):** người duyệt không chuyên **không tự đặt tiêu chuẩn khách** → loại vết chưa có tiêu chuẩn → **Uncertain U2 + thẻ loại vết + 1 câu mô tả** (không ép thành Good / Anomaly; không lớp mới). Khách trả lời → đổi cách xử lý `[K]`, gán lại các ảnh U2 cùng thẻ.

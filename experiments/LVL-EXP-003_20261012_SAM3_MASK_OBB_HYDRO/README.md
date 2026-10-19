@@ -5,6 +5,11 @@ Owner: Andy Phan | Author: Claude | Chạy (PowerShell, `$env:PYTHONPATH='src'`)
 
 > **Suy luận, KHÔNG train.** SAM 3 (`Sam3TrackerModel`, trọng số đã có tại `D:\Auto_Label\models\sam3`, chỉ đọc, **không tải**). **Mọi đường nạp SAM 3 qua cổng licence trước** (E1). Chạy **sau** EXP-002 (GPU 6 GB một việc một lúc). TEST **không mở**. Kết quả là của dữ liệu Hydro mô phỏng, không suy sang LineVue.
 
+## 0. Tóm tắt (bổ sung #956, QĐ 57 — lấy từ §5)
+| Câu hỏi | Trả lời |
+|---|---|
+| Độ chính xác | Box chuyên gia → mask IoU TB welded 0,70 · deposit 0,62 · broken 0,61 · crushed 0,49 · long scratch 0,40 · bent 0,36 · spaced 0,28; hơn mốc lấp đầy 6 / 7 lớp; 1 điểm oracle kém box 5 / 7 lớp — §5 |
+
 ## 1. Mục tiêu
 Trả lời slide 1 ô 4 trên hydro_sim, theo từng lớp, thành **ba kết luận tách nhau** (§5):
 1. **Hợp lệ kỹ thuật (C0):** API SAM 3 thật đúng hợp đồng FID-004 §3.2 / §3.5 (S0 / T0)? Vừa RTX 2060 6 GB theo pha VLM → SAM 3 (T4)? Chạy lại ra cùng mask (T5a)? Quy ước góc OBB khớp chuyên gia?

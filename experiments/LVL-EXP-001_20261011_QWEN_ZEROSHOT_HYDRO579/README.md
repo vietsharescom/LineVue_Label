@@ -5,6 +5,11 @@ Owner: Andy Phan | Author: Claude | Chạy (PowerShell, `$env:PYTHONPATH='src'`)
 
 > **Dataset Hydro CableInspect-AD (CC BY-NC-SA 4.0) chỉ đóng vai "dự án mô phỏng", KHÔNG phải LineVue** (SRS §5b D-01, quyết định 15). **LineVue không có taxonomy cố định**: 7 lớp Hydro ở đây được coi như 7 lớp **mới** mà người dùng khai. Thang chính thức sau này là gold set LineVue (SL1-b).
 
+## 0. Tóm tắt (bổ sung #956, QĐ 57 — lấy từ §5)
+| Câu hỏi | Trả lời |
+|---|---|
+| Độ chính xác | Hiệu chuẩn lệch ≤ 0,04 điểm cả 6 model; Qwen 2B chạy đủ 784 × 7 lượt; theo lớp chưa kết luận ở EXP này (→ EXP-002) — §5 |
+
 ## 1. Mục tiêu
 Chạy đúng các ô 1 → 2 → 3 → 5 của **slide 1 "Cold start: first labels for a new class"**, **cho từng lớp**, để trả lời slide 3 ô 2 (SL3-2):
 1. VLM mở họ Qwen (thế hệ **Qwen3-VL**) chạy **zero-shot tại chỗ** tìm được từng lớp đến đâu, chấm trên gold set? (SRS-P1-002)
