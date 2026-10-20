@@ -9,11 +9,11 @@ Owner: Andy Phan | Author: Claude (phần nhận xét) · **`scripts/progress.py
 ## 1. Bản đồ (tự động)
 <!-- AUTO:BEGIN — sinh bởi scripts/progress.py, không sửa tay -->
 
-### Tổng (tự đếm từ README — đến 2026-10-19)
-FID: **15 / 15 APPROVED** · EXP: **30 DONE** · 1 APPROVED (đang chạy) · 2 DRAFT · 1 SUPERSEDED (tổng 34)
+### Tổng (tự đếm từ README — đến 2026-10-20)
+FID: **15 / 15 APPROVED** · EXP: **30 DONE** · 2 APPROVED (đang chạy) · 2 DRAFT · 1 SUPERSEDED (tổng 35)
 
 ### Hydro (hydro_sim — 7 lớp chuyên gia, nội bộ, CC BY-NC-SA 4.0)
-✅ 6 · ⚠️ 3 · ❌ 2 bước
+✅ 6 · ⚠️ 4 · ❌ 1 bước
 
 | Bước | | FID | Thí nghiệm — số chính (tự lấy từ README) | Còn thiếu / ghi chú |
 |---|---|---|---|---|
@@ -27,7 +27,7 @@ FID: **15 / 15 APPROVED** · EXP: **30 DONE** · 1 APPROVED (đang chạy) · 2 
 | Stage 2 model riêng + đường học | ✅ | FID-007 v1.3 APPROVED | **EXP-007** v1.2 DONE: Không đo ở bước này<br>**EXP-009** v1.3 DONE: 44 khung sạch (83 box gold / 33 có mask, 7 lỗi vật lý): box F1 0,64 (P 0,72 · R 0,58, không xét lớp) · point F1 0,56 (từ mask 0,53 · tâm box 0,11) · point trong mask gold 14 / 33 · mask F1 0,35 / IoU e2e 0,19 (17 khung đủ mask, 4 đơn vị → chỉ mô tả) · OBB F1…<br>**EXP-010** v1.2 DONE: Gold 289 khung, 3 seed: box F1 có xét lớp 0,641–0,655 (P 0,73–0,81 · R 0,54–0,57) · không xét lớp 0,70 · point 0,42–0,60. Theo lớp (trung vị): welded 0,89 · spaced 0,83 · broken 0,75 · deposit 0,62 · crushed 0,55 · long scratch 0,18 · bent 0,00<br>**EXP-012** v1.3 DONE: Gộp 7 lớp đạt 0,9 × EXP-010 ở k200 (~1.600 khung); spaced đủ ~100 ảnh / 9–13 lỗi; broken / welded / deposit ~200 ảnh; long scratch / bent không kết luận — §5 (bổ sung #956, QĐ 57)<br>**EXP-013** v1.3 DONE: 10 lỗi / lớp → F1 0,60–0,63 (chưa đạt 0,65); trục lỗi ≈ trục ảnh ở cùng số khung; long scratch / welded / deposit ≥ 0,7 từ ~5 lỗi; bent = 0 — §5 (bổ sung #956, QĐ 57) | bent không đo được; chưa ghi sổ record_keep |
 | Gợi ý tên lớp (anchors) + bỏ phiếu | ✅ | FID-015 v1.0 APPROVED · FID-016 v1.0 APPROVED | **EXP-034** v0.3 DONE: (V0 §4–§5; §0 sửa #949 / CA-033) ĐẠT — chọn E-crop0 / S-knn (điểm 0,567); K = 5 top-1 ~0,53 / top-3 ~0,82, K = tất cả 0,70 / 0,90 (mask 0,708 · box 0,695); mốc đoán 0,14; lớp yếu deposit / bent / crushed (recall 0,52–0,57)<br>**EXP-035** v1.1 DONE: (V0, K = tất cả) P1: chỉ 38 % lỗi vật lý (≥ 2 khung) ra 1 mã (KTC 32–44 %), trung bình 2,27 mã / lỗi; bỏ phiếu ngưỡng 0,6 → đúng 0,888 trên 83,5 % lỗi được gán (cấp khung 0,684; hiệu +0,20, KTC +0,16…+0,26) · P2: prototype lớp × gradation 0,660 > prototype lớ… | vùng oracle; Hydro khác LineVue |
 | Pipeline không người sửa (mức sàn) | ❌ | — | **EXP-015** v0.1 DRAFT:  | README DRAFT, chưa chạy |
-| Lệnh nối bước — pipeline một người dùng (P1-005 / 006) | ❌ | FID-008 v1.0 APPROVED · FID-006 v1.2 APPROVED | — | FID-008 v1.0 APPROVED (QĐ 63); pipeline.py + stage1.py xong (36 test, P1–P9 / P10 a-b / P11); status chạy trên hydro_sim; P10 c: lô p10c 3 khung → task CVAT 28, khứ hồi đạt; Andy sửa 30 phút → pull: 2 nhãn welded verified + 1 khung sạch xác nhận, checklist chặn đúng khi thiếu tag (P10c ĐẠT); P12 lô b001 17 khung DEV (nháp EXP-008 2B point, 1 cài sai) → task CVAT 29 chờ Andy sửa; còn P12 pilot Hydro (welded → 7 lớp); chưa lớp nào ENOUGH_LABELS / STAGE2 trong sổ |
+| Lệnh nối bước — pipeline một người dùng (P1-005 / 006) | ⚠️ | FID-008 v1.1 APPROVED · FID-006 v1.2 APPROVED | **EXP-039** v1.0 APPROVED: (chưa chạy) | FID-008 v1.1 APPROVED (QĐ 74); Stage 1 thật p10c / b001 đạt đường nối (RPT-020; P10 c mới chứng minh mask — thiếu so loại / toạ độ / annotation_id); nháp Qwen point → SAM 3 đúng 0 / 16; Stage 2 qua pipeline = EXP-039 (nhập model EXP-010 s0, lô đo M / D) — README DRAFT, code §3.9 đang làm; deploy = Phase 1A / 1B (QĐ 73) |
 
 ### LineVue (khách thật) — Stage 0 (số dev train_dev, nhãn khách cấp ảnh; chưa mở hold / đề thi)
 ✅ 3 · ⚠️ 5 · ❌ 6 bước

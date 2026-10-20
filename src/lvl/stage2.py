@@ -432,12 +432,14 @@ def evaluate_keep(store, *, cfg: dict, frames: dict, candidate: dict, current, c
     return res
 
 
-def record_keep(store, statelog, result: dict, by: str):
-    """Ghi ket qua o 16 vao so su kien (FID-002), khong ghi de. active_model chi doi khi KEPT."""
+def record_keep(store, statelog, result: dict, by: str, extra: dict = None):
+    """Ghi ket qua o 16 vao so su kien (FID-002), khong ghi de. active_model chi doi khi KEPT. extra = truong mo ta them
+    (FID-008 v1.1: model_origin, keep_scope, model_quality_claim) — khong doi trang thai."""
     if result.get("outcome") not in OUTCOMES:
         raise Stage2Error("ket qua o 16 khong hop le — khong ghi")
     rp = store.write_json("reports", f"stage2/keep/{_h(result)[:16]}.json", result)
-    return statelog._append({"class_id": None, "definition_version": None, "from": None,
+    return statelog._append({**{k: v for k, v in (extra or {}).items() if v is not None},
+                             "class_id": None, "definition_version": None, "from": None,
                              "to": "MODEL_" + result["outcome"] if result["outcome"] != "NO_VALID_BASELINE" else "NO_VALID_BASELINE",
                              "kind": "STAGE2_KEEP", "by": by, "model_id": result["candidate"],
                              "evidence": [{"path": str(rp.relative_to(store.root)).replace("\\", "/"), "sha256": sha256_file(rp)}]})

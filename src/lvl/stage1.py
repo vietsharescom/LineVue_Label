@@ -106,19 +106,56 @@ def prepare_drafts(batch: dict, drafts, modes: dict, meta: dict, dv: dict) -> di
     return {"drafts": out, "dropped": dict(dropped)}
 
 
-def inject_errors(drafts, rate: float, seed: int, sizes: dict) -> list:
-    """§3.3 (b): them nhap SAI co chu dich (box doi sang cho trong, khong mask) cho ~rate so nhap that, chon bang seed.
-    Danh dau injected_error = True CHI trong manifest — `cvat_shapes` khong dua co nay len CVAT. sizes {image_id: (W, H)}."""
+INJECT_KINDS = ("shift", "whole_cable", "wrong_class", "fake_negative")      # FID-008 v1.1 §3.9e
+
+
+def _shift_box(x, y, w, h, W, H):
+    """Box sai KHONG chong len vat that: dich ngang / doc 1 canh; box rong gan het khung (khong dich duoc — loi CT-038)
+    -> box nho 1/3 canh o goc xa tam box nhat (IoU voi box goc <= 1/9 < 0,3)."""
+    for nx, ny, ok in ((x + w, y, x + 2 * w <= W), (x - w, y, x - w >= 0), (x, y + h, y + 2 * h <= H), (x, y - h, y - h >= 0)):
+        if ok:
+            return [float(nx), float(ny), float(w), float(h)], "shift"
+    sw, sh = w / 3, h / 3
+    cx, cy = x + w / 2, y + h / 2
+    nx = 0.0 if cx > W / 2 else W - sw
+    ny = 0.0 if cy > H / 2 else H - sh
+    return [float(nx), float(ny), float(sw), float(sh)], "shift_small"
+
+
+def inject_errors(drafts, rate: float, seed: int, sizes: dict, kinds=("shift",), classes: dict = None, negatives: dict = None) -> list:
+    """§3.3 (b) + FID-008 v1.1 §3.9e: them nhap SAI co chu dich cho ~rate so nhap that, chon bang seed; kieu xoay vong
+    theo `kinds`: shift (box doi sang cho trong, khong mask) · whole_cable (box ca be ngang khung) · wrong_class (cung cho,
+    lop khac — can classes {class_id: dv} >= 2 lop) · fake_negative (nhap gia tren khung khong co nhap — negatives
+    {image_id: sha256}). Thieu dieu kien -> lui ve shift. Danh dau injected_error = True + inject_kind CHI trong manifest —
+    `cvat_shapes` khong dua co nay len CVAT. sizes {image_id: (W, H)}."""
+    bad = [k for k in kinds if k not in INJECT_KINDS]
+    if bad:
+        raise Stage1Error(f"kieu nhap sai la: {bad}")
     rng = random.Random(seed)
     nat = [d for d in drafts if not d["injected_error"]]
     k = int(round(rate * len(nat)))
     extra = []
     for n, d in enumerate(rng.sample(nat, k) if k else []):
+        kind = kinds[n % len(kinds)]
         W, H = sizes[d["image_id"]]
         x, y, w, h = d["box"]
-        nx = x + w if x + 2 * w <= W else max(0.0, x - w)              # dich ngang 1 be rong: khong chong len vat that
-        extra.append({**d, "box": [float(nx), float(y), float(w), float(h)], "mask_rle": None, "score": None,
-                      "annotation_id": d["annotation_id"].rsplit("-d", 1)[0] + f"-x{n:05d}", "injected_error": True})
+        e = {**d, "mask_rle": None, "score": None, "annotation_id": d["annotation_id"].rsplit("-d", 1)[0] + f"-x{n:05d}",
+             "injected_error": True}
+        others = sorted(set(classes or {}) - {d["class_id"]})
+        if kind == "whole_cable":
+            e["box"] = [0.0, float(y), float(W), float(h)]
+        elif kind == "wrong_class" and others:
+            c = others[rng.randrange(len(others))]
+            e.update(class_id=c, definition_version=classes[c], mask_rle=d.get("mask_rle"))
+        elif kind == "fake_negative" and negatives:
+            img = sorted(negatives)[rng.randrange(len(negatives))]
+            W, H = sizes[img]
+            fw, fh = min(w, W / 4), min(h, H / 4)
+            e.update(image_id=img, image_sha256=negatives[img], box=[float((W - fw) / 2), float((H - fh) / 2), float(fw), float(fh)])
+        else:
+            e["box"], kind = _shift_box(x, y, w, h, W, H)
+        e["inject_kind"] = kind
+        extra.append(e)
     return drafts + extra
 
 

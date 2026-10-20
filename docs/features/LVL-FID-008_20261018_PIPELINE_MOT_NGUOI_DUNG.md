@@ -1,8 +1,11 @@
 # LVL-FID-008 — Pipeline một người dùng: một lệnh chạy vòng slide James (khám phá lớp → cold start → Stage 1 → Stage 2), nhớ trạng thái dự án / lớp / model, hai nguồn nháp (Hydro / LineVue)
-ID: LVL-FID-008 | Version: v1.0 | Status: APPROVED | Date: 2026-10-19
+ID: LVL-FID-008 | Version: v1.1 | Status: APPROVED | Date: 2026-10-20
 Truy vết: slide 3 ô 3 *"Pipeline Build — Start building single-user pipeline version · Establish core auto-labeling loop integration · Prepare base infrastructure for Phase 1 testing"* (SL3-3) → **SRS-P1-005 / 006 / 007** · nghiệm thu **ADD-11a / ADD-11b** (SRS v0.10 §4, Andy #985) · SOFTWARE_ARCHITECTURE "SL3-3: nối FID-001…007 qua `ProjectStore` + sổ sự kiện (FID-008, chưa viết)" · QĐ 12 mục C8 · QĐ 58 · QĐ 60 (sổ cái RPT-018) · **QĐ 62** (15 sửa) · phản biện [LVL-CONS-035](../records/consultations/LVL-CONS-035_20261018_FID008_PIPELINE_PHAN_BIEN.md) (Pilot · Grok · GPT — vòng 1 §2a–§2c → v0.2; **vòng 2 §2d–§2f → v0.3**) · kiểm V0 sổ `hydro_sim` (agent #979) · CT-035 · Andy #965 / #976 / #977 / #978 / #985
 Owner: Andy Phan | Author: Claude | Làm ở: (dự kiến) `src/lvl/pipeline.py` (lệnh `python -m lvl.pipeline`) + `tests/test_lvl_pipeline.py`; gọi module đã có, **không viết lại**: `project` / `store` (FID-002) · `split` (FID-009) · `gold` (FID-003) · `vlm_run` / `stored` (FID-001) · `sam3_run` (FID-004) · `score_mask` / `decide` (FID-005) · **`stage1`** (FID-006, #976) · `stage2` / `stage2_models` (FID-007) · `stage0` (FID-012 / 013) · `anchors` (FID-015) · `class_card` (FID-016 — **thêm hàm ghi sự kiện**, §3.7)
 
+> **v1.1 APPROVED — Andy #1166 "approve" (QĐ 74), 2026-10-20.** Nội dung:
+> **v1.1 (2026-10-20) — bổ sung P12 theo QĐ 70–73 + [CONS-036](../records/consultations/LVL-CONS-036_20261019_P12_STAGE2_PIPELINE_REQUEST.md) §3 (Pilot · Grok · GPT):** §3.8 bước 4–6 (model EXP-010 s0 · lô M / D · **2 mốc deploy Phase 1A / 1B**) · §3.9 mới (a nhập model thí nghiệm · b cờ pilot ở `enough` · c nguồn nháp model + chế độ thử · d lô đo M / D · e nháp cài sai 4 kiểu 10 % · f luật trùng khung + loại khỏi train + phân xử bất đồng) · tiêu chí P13–P16 · §6 Q5 / Q9 / Q10 · §2 chuyển "so A / B FID-006 bước 3" vào phạm vi. Phần v1.0 giữ nguyên hiệu lực tới khi Andy duyệt v1.1. **Andy duyệt → code §3.9 + test P13–P16 → README EXP P12.**
+>
 > **v1.0 APPROVED — Andy #991 "approve" (QĐ 63)**: nội dung v0.3; **Q8 = CHO** (`expert_import`, theo khuyến nghị trong bản được duyệt); Q1 = A. Được code `src/lvl/pipeline.py`. (Lịch sử v0.3:) v0.2 = 15 sửa QĐ 62 (vòng 1). v0.3 = 9 bổ sung vòng 2 (Andy #990): Pilot "approve để code" + 3 note · Grok "duyệt sau Q8" + 2 ý · GPT "chấp thuận kiến trúc có điều kiện" + 4 ý — **không nguồn nào đổi kiến trúc**. Q1 = A (khuyến nghị, Andy chưa nêu riêng). Không đổi luật của FID khác; chỉ quy định **thứ tự gọi, cổng, nơi ghi trạng thái, chỗ người làm**, và **thêm** sự kiện taxonomy cho FID-016 (bổ sung, không sửa luật).
 
 ## 1. Mục tiêu
@@ -15,7 +18,7 @@ Hiện mỗi ô slide James có module + test riêng nhưng chạy rời qua scr
 
 ## 2. Phạm vi
 **Làm:** lệnh + các bước §3.1 · bảng trạng thái lớp / model §3.2 · nguồn nháp §3.3 · sổ chạy, chạy lại, phục hồi §3.4 · `status` §3.5 · bảng FID §3.6 · sự kiện taxonomy §3.7 · thử Hydro §3.8.
-**Không làm:** model mới / đổi model (FID-010) · đổi luật FID-001…016 · nhiều người dùng / web (SL3-3 một người) · bước **W6 vùng nghi → box** LineVue (chưa có EXP — §3.3c) · so sánh A / B FID-006 bước 3 (sau deploy — Q5; báo cáo ADD-11 ghi rõ chưa so).
+**Không làm:** model mới / đổi model (FID-010) · đổi luật FID-001…016 · nhiều người dùng / web (SL3-3 một người) · bước **W6 vùng nghi → box** LineVue (chưa có EXP — §3.3c) · ~~so sánh A / B FID-006 bước 3 (sau deploy — Q5)~~ → **v1.1: làm trong P12** (lô đo M / D, §3.9 — QĐ 71).
 
 ## 3. Cách làm
 ### 3.1 Các bước (theo slide James)
@@ -99,7 +102,21 @@ Sổ `projects/hydro_sim/state/events.jsonl` (V0 #979): 7 lớp × dv 1 + dv 2 (
 1. `status` → nhập EXP-010 ô 16 như **sự kiện `experiment`** (Q7) — không mở cổng.
 2. **Stage 1 — `welded_strand`:** `batch` 20 khung DEV (TRAIN v3) → `draft` (nguồn a, dự đoán lưu EXP-008 point 4B / EXP-005 box, provenance khớp) → **thử CVAT 3 khung (P10)** → `push` lô → Andy sửa + checklist → `pull` → `enough` (Andy).
 3. **Stage 2 — cả 7 lớp (Q8):** cần ENOUGH_LABELS cho lớp được train → nhãn đã duyệt của welded (`origin = pipeline`) + nhãn chuyên gia TRAIN v3 cho 6 lớp còn lại (`origin = expert_import`) → `train` 1 seed → `keep` trên gold decision v2. `evaluate_keep` **đã** trả theo lớp `INSUFFICIENT_CLASS_EVIDENCE` khi < 5 đơn vị (`stage2.MIN_GROUPS`; EXP-010: 6 / 7 lớp — V0) → chỉ **kết luận gộp**; theo lớp ghi đúng INSUFFICIENT, không ép KEPT / REJECTED. Gold Hydro đã được đọc nhiều lần để chọn cách làm → báo **mức tiếp xúc** (`stage2_gold_reads.jsonl`), **không** gọi là test độc lập.
-4. Kết quả → README EXP mới, báo **tách**: **ADD-11a** (các bước nối đúng, cổng chạy, CVAT khứ hồi đúng, sổ truy vết + phục hồi được) · **ADD-11b** (quyết định model + mức bằng chứng; "Stage 1 thật = chỉ welded", "Stage 2 = hỗn hợp 1 pipeline + 6 expert_import"). ADD-11a đạt **không** suy ra ADD-11b đạt; welded 0,79 (EXP-011) là số thí nghiệm, không phải chất lượng triển khai; ghi chưa so A / B.
+4. **(v1.1, QĐ 70)** bước 3 dùng **model EXP-010 seed 0 nhập qua `import_model`** (§3.9a) thay cho `train` lại; lệnh `train` được kiểm bằng một lần train thử ngắn, model thử không dùng.
+5. **(v1.1, QĐ 71)** lô đo **M / D** 40 khung (§3.9d) = FID-006 bước 3.
+6. **(v1.1, QĐ 73) Hai mốc deploy:** **Phase 1A** = bước 1–4 chạy trọn, có sổ / cổng / người quyết / không ghi đè (= ADD-11a; khớp slide 3 *"single-user pipeline version · core auto-labeling loop integration"*) · **Phase 1B** = 1A + lô M / D đạt tiêu chí chốt trước (M nhanh hơn D, chất lượng không kém). Báo cáo ghi rõ đạt mốc nào; 1A đạt **không** suy ra 1B.
+7. Kết quả → README EXP mới, báo **tách**: **ADD-11a** (các bước nối đúng, cổng chạy, CVAT khứ hồi đúng, sổ truy vết + phục hồi được) · **ADD-11b** (quyết định model + mức bằng chứng; "Stage 1 thật = chỉ welded", "Stage 2 = hỗn hợp 1 pipeline + 6 expert_import"). ADD-11a đạt **không** suy ra ADD-11b đạt; welded 0,79 (EXP-011) là số thí nghiệm, không phải chất lượng triển khai; ghi chưa so A / B.
+
+### 3.9 Bổ sung P12 (v1.1 — QĐ 70 / 71 / 72, CONS-036 §3)
+Kiểm V0 code trước khi viết (2026-10-20): `stage1.gate` cho lớp ENOUGH_LABELS / STAGE2 **giữ chế độ Stage 1 cũ** → bước `draft` hiện **không** kiểm `DRAFTS_ENABLED`; nguồn nháp (b) model Stage 2 **chưa có lớp nguồn** (chỉ `StoredSam3Source`, `LineVueStage0Source`); `enable` chỉ nhận `MODEL_KEPT` origin pipeline và đòi số đo thời gian → **vòng gà–trứng** (số đo cần nháp model trước khi bật).
+| # | Bổ sung | Cách làm (không đổi FID-002 / 006 / 007) |
+|---|---|---|
+| a | **Nhập model thí nghiệm** (QĐ 70) — bước mới `import_model` | Người (`--by` + lý do) nhập checkpoint có sẵn: ghi `models/stage2/<family>/vK/record.json` cùng khuôn `stage2.train` (hash trọng số **tại chỗ**, không chép tệp; manifest / cấu hình / seed / ngưỡng từ RUN_INFO + results EXP) + `origin = experiment`, `exp_id`, `trained_on` (vd "TRAIN v3 nhãn chuyên gia — **không** gồm nhãn pipeline"). Chuyển lớp ENOUGH_LABELS → STAGE2 như `train`. Quyết định `keep` sau đó **đi qua cổng pipeline** (sự kiện ghi `model_origin = experiment`) → `enable` chấp nhận model này. P12: EXP-010 seed 0 (box `box_s0/checkpoint_best_total.pth` + mask `m2f_s0/best/model.safetensors`) |
+| b | **Cờ pilot ở `enough`** (S1) | `basis.mode = pilot_pipeline_validation` (không thêm trạng thái); `status` hiện "ENOUGH_LABELS (pilot)" khi sự kiện mang cờ này |
+| c | **Nguồn nháp (b) `stage2_model`** + **chế độ thử** (S4) | Nguồn đọc dự đoán model đã lưu (`score_kind = stage2_conf`, `source_run_id`, `image_sha256`); `draft` với nguồn này **bị chặn** trừ khi lớp có `DRAFTS_ENABLED` **hoặc** `trial = True` + `--by` + lý do → nháp mang cờ `trial`; lô thử là nơi đo thời gian cho `enable`. Không `enable` lớp `INSUFFICIENT_CLASS_EVIDENCE` (QĐ 72) |
+| d | **Lô đo M / D** (QĐ 71, = FID-006 bước 3) | Chọn trước 40 khung TRAIN (dương + âm theo nhãn chuyên gia, không trùng lô cũ, không gold / hold), chia ngẫu nhiên theo nhóm (lớp, đoạn video; seed ghi sổ) thành 2 lô: **M** (nháp model, chế độ thử, cài sai 10 %) và **D** (không nháp — nguồn rỗng); 2 task CVAT, Andy làm xen kẽ; ghi giờ bắt đầu / kết thúc mỗi task. Đo: giây / khung, ACCEPT / EDIT / DELETE / ADD, IoU nháp → cuối, khớp chuyên gia, bỏ sót, sai lớp, nháp cài sai bị bắt — báo **dương / âm riêng**. Tiêu chí thành công chốt trong README EXP P12 trước khi Andy làm |
+| e | **Nháp cài sai nhiều kiểu** (S6, gộp CT-038) | `inject_errors` thêm: box lệch (sửa lỗi box rộng hết khung) · mask cả cáp · sai lớp · nháp giả trên khung âm; tỉ lệ 10 % |
+| f | **Luật trùng khung + loại khỏi train** (S7) | Khung có nhãn pipeline → dùng nhãn pipeline, bỏ nhãn `expert_import` cùng khung (ghi số khung bị thay); danh sách `excluded_from_train` (khung 354 tới khi Andy phân xử) — `build_manifest` bỏ các khung này. **Phân xử bất đồng người ↔ chuyên gia** (QĐ 73): Claude làm ảnh so sánh (vùng phóng to + mẫu lớp từ nhãn chuyên gia **TRAIN**, không dùng gold) → Andy chọn → ghi **nhãn sửa** (`label_revision` + 1, lý do, người), bản cũ giữ trong kho; xong mới gỡ khỏi `excluded_from_train`. Khung 354: ảnh [figs/khung354_so_sanh.png](../records/reports/LVL-RPT-020_20261019_FID008_PIPELINE_STAGE1_CVAT/figs/khung354_so_sanh.png) |
 
 ## 4. Tiêu chí đạt (chốt trước khi code)
 | # | Tiêu chí | Đạt khi |
@@ -116,6 +133,10 @@ Sổ `projects/hydro_sim/state/events.jsonl` (V0 #979): 7 lớp × dv 1 + dv 2 (
 | P10 | CVAT | (a) test tự động hình học: box / mask chạm mép ảnh, nhiều đối tượng cùng ảnh, sửa / thêm / xoá, mask rỗng bị chặn (bổ sung test `stage1`; T4 FID-006 đã đạt box / OBB / polygon / point / mask có lỗ) · (b) cấu hình CVAT theo dự án: task Hydro không mang nhãn / tên LineVue và ngược lại · (c) **thử thật 3 khung** (smoke test): push → sửa → pull khớp (loại, toạ độ, mask, `annotation_id`) trước lô đầu |
 | P11 | Taxonomy | Mỗi sự kiện §3.7 ghi đúng chuỗi hash; chuyển vòng đời sai thẩm quyền **hoặc thiếu bằng chứng** (bảng §3.7) bị chặn; **nhãn giao khách chỉ từ Class Card `approved`** (test cứng: `provisional` → chỉ pilot nội bộ, có cờ "taxonomy tạm") |
 | P12 | Hydro thật | §3.8 chạy trọn; README EXP báo **ADD-11a / 11b tách** |
+| P13 | Nhập model (v1.1) | `import_model` thiếu `--by` / lý do → lỗi; hash trọng số sai / tệp thiếu → chặn; record có `origin = experiment` + `exp_id`; `keep` sau đó ghi `model_origin`; `status` tách model nhập vs train qua pipeline |
+| P14 | Chế độ thử (v1.1) | `draft` nguồn `stage2_model` không `DRAFTS_ENABLED`, không `trial` → `blocked`; `trial` thiếu người / lý do → lỗi; nháp thử mang cờ `trial`; `enable` lớp INSUFFICIENT → `blocked` |
+| P15 | Cờ pilot + trùng khung (v1.1) | `enough` mang `basis.mode` pilot → `status` hiện "(pilot)"; nhãn pipeline thay `expert_import` cùng khung; khung `excluded_from_train` không vào manifest |
+| P16 | Lô đo M / D (v1.1) | Chia ngẫu nhiên tái lập (seed); M ∩ D = ∅; không khung gold / hold / lô cũ; D không có nháp; cài sai đủ 4 kiểu (test `stage1`) |
 
 ## 5. Test / phép đo
 `tests/test_lvl_pipeline.py`: dự án giả (`_lvl_world`), nguồn nháp giả, CVAT giả (client giả trả shape đã sửa), adapter train giả → P1–P9, P11. P10 = thử thật 3 khung (ghi `runs/`). P12 = EXP mới (README duyệt trước khi chạy GPU).
@@ -127,7 +148,9 @@ Sổ `projects/hydro_sim/state/events.jsonl` (V0 #979): 7 lớp × dv 1 + dv 2 (
 | Q2 | Dự đoán lưu | Dùng lại khi provenance khớp (§3.3a); không khớp → chạy lại trên TRAIN |
 | Q3 | Cỡ lô | ~20 khung — **chỉ đo quy trình + thời gian**, không kết luận recall / chất lượng model |
 | Q4 | Nháp cài sai | ~5 %, seed + số thực tế ghi sổ (tham số thí nghiệm, không phải mức tối ưu) |
-| Q5 | So A / B | Sau deploy; báo cáo ADD-11 ghi rõ chưa so |
+| Q5 | So A / B | ~~Sau deploy~~ → **v1.1: trong P12** — lô M / D 40 khung (QĐ 71); là điều kiện mốc Phase 1B (QĐ 73) |
+| Q9 | (v1.1) Định nghĩa deploy | **Chốt QĐ 73:** Phase 1A (ADD-11a) / Phase 1B (+ bằng chứng nháp giúp người). Ngày deploy **chưa chốt** (PA-042) |
+| Q10 | (v1.1) Model cho P12 | **Chốt QĐ 70:** nhập checkpoint EXP-010 seed 0 (box F1 0,655 — cao nhất 3 seed, trùng seed quy ước); mask nháp = Mask2Former s0 (QĐ 72); không train lại |
 | Q6 | Seed Stage 2 | 1 seed khi deploy (lưu seed + cấu hình); 3 seed khi báo James, cùng split / cách chấm, không chọn seed tốt nhất |
 | Q7 | EXP-010 ô 16 | Nhập như **sự kiện `experiment`** (kết quả lịch sử), không phải quyết định pipeline |
 | Q8 | Stage 2 dùng nhãn chuyên gia TRAIN v3 cho 6 lớp chưa qua Stage 1 (§3.8 bước 3) — **câu duy nhất còn chặn code** (Grok r2, GPT r2) | **Khuyến nghị (Claude + Grok r2): CHO** nhập `origin = expert_import`, báo ADD-11b tách "Stage 1 thật = welded" / "Stage 2 = hỗn hợp". Không cho → chỉ train welded, ô 16 không kết luận được (1 đơn vị gold). **Andy chốt** |
@@ -137,6 +160,7 @@ Sổ `projects/hydro_sim/state/events.jsonl` (V0 #979): 7 lớp × dv 1 + dv 2 (
 ## 7. Lịch sử
 | Version | Date | Thay đổi |
 |---|---|---|
+| v1.1 | 2026-10-20 | **APPROVED** — Andy #1166 "approve" (QĐ 74). §3.9 + P13–P16 theo QĐ 70 (nhập checkpoint EXP-010 s0, Andy #1157) · QĐ 71 (lô đo M / D 40 khung, #1160) · QĐ 72 (CONS-036 §3 S1–S9, #1161) · QĐ 73 (Phase 1A / 1B, phân xử khung 354, #1164); §3.8 bước 4–6; §6 Q5 / Q9 / Q10; §2 so A / B chuyển vào phạm vi. Chờ Andy duyệt → code (#1165) |
 | v1.0 | 2026-10-19 | **APPROVED** — Andy #991 "approve" (QĐ 63); Q8 = cho `expert_import`; không đổi nội dung v0.3 |
 | v0.3 | 2026-10-19 | Andy #990 "viết lại cập nhật phản biện hợp lý đúng nhất" — 9 bổ sung vòng 2 (CONS-035 §2d–§2f; cả 3 nguồn không đổi kiến trúc): **Pilot** cổng bằng chứng vòng đời Class Card (số ảnh theo PA-015) · `cluster_id` · trỏ ontology registry FID-016; **Grok** `origin = expert_import` · P11 test cứng "giao khách chỉ từ approved"; **GPT** `image_sha256` nguồn khớp manifest lô (P9) · CVAT cấu hình theo dự án + task `<project_id>-<batch_id>` + chống tạo trùng khi timeout · P10 hình học (mép ảnh, nhiều đối tượng) + test chéo dự án · P8 phục hồi kiểm toàn vẹn. §3.8 ghi rõ INSUFFICIENT theo lớp (đã có trong `evaluate_keep`), mức tiếp xúc gold, ADD-11a ⇏ 11b. Q8 ghi khuyến nghị "cho" — Andy chốt |
 | v0.2 | 2026-10-18 | 15 sửa QĐ 62 (Andy #985 "đồng ý"; [CONS-035](../records/consultations/LVL-CONS-035_20261018_FID008_PIPELINE_PHAN_BIEN.md)): bước `discover` + cổng `init` nhận `provisional` + sự kiện taxonomy §3.7 + `status` 3 chiều / vòng đời Class Card / tách `origin` + bảng trạng thái lớp & 4 mức model §3.2 + bước `enable` + khoá chạy lại theo hash, `recovery_required`, khoá đồng thời, revision nhãn cho `due` §3.4 + `score_kind` / `source_run_id` + P8 phục hồi / P9 chống rò / P10 CVAT 3 khung / P11 taxonomy + ADD-11a / 11b + Q1 = A, Q7 `experiment`, Q8 mới (nhập nhãn chuyên gia cho Stage 2) |

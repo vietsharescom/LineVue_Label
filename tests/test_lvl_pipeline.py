@@ -1,5 +1,6 @@
-"""@verifies SRS-P1-005 SRS-P1-006 SRS-P1-007 — LVL-FID-008 v1.0 P1-P9, P10 (a / b), P11 (du an gia, nguon nhap gia,
-CVAT gia, adapter train gia — khong GPU, khong CVAT that; P10 c / P12 = thu that)."""
+"""@verifies SRS-P1-005 SRS-P1-006 SRS-P1-007 — LVL-FID-008 v1.1 P1-P9, P10 (a / b), P11, P13-P16 (du an gia, nguon nhap gia,
+CVAT gia, adapter train gia — khong GPU, khong CVAT that; P10 c / P12 = thu that). P13-P16 + 2 test GPT (CONS-036 §2d P0-3)
+= tieu chi A5 cua LVL-EXP-039: phai xanh TRUOC buoc GPU."""
 import json
 
 import pytest
@@ -280,6 +281,140 @@ def test_p10_task_per_project(tmp_path, cvat):
     assert rec["task_name"] == "pw-b001" and rec["classes"] == ["crack", "bent"]
     names = [l["name"] for l in stage1.cvat_labels_spec(rec["classes"])]
     assert names == ["crack", "bent", stage1.CHECKLIST_LABEL]
+
+
+# ---------------------------------------------------------------- v1.1 §3.9 (P13-P16) — tieu chi A5 LVL-EXP-039
+PILOT = {"mode": "pilot_pipeline_validation", "note": "P12 tich hop"}
+REC = {"conf_threshold": 0.35, "mask_match_iou": 0.3, "seed": 0, "config": {"epochs": 15}, "thresholds_chosen_on": "train-val"}
+
+
+def stage2_ready(tmp_path, cvat):
+    """Lop crack qua Stage 1 that (gia) -> enough co co pilot -> nhap model thi nghiem."""
+    w, pl = ready(tmp_path)
+    client = FakeClient()
+    to_cvat(w, pl, client)
+    pl.pull("b001", client, SIZES, BY)
+    pl.enough("crack", BY, "P12 tich hop", PILOT)
+    wt = tmp_path / "box_s0.pth"
+    wt.write_bytes(b"trong so gia")
+    r = pl.import_model(exp_id="LVL-EXP-010", family="rfdetr_m2f", weights={"box": str(wt)}, record=REC,
+                        trained_on="TRAIN v3 nhan chuyen gia — khong gom nhan pipeline", by=BY, reason="QD 70")
+    return w, pl, client, r["model_id"]
+
+
+def keep_it(pl, mid, groups):
+    return pl.keep(cfg={"min_gain": 0.0, "gold_decision_max_reads": 50}, frames=FR, candidate=side(mid, {"crack": cnt(1, 0, 0)}),
+                   current=side("o", {"crack": cnt(0, 1, 1)}), class_groups={"crack": groups}, reason="pilot", by=BY, n_boot=100,
+                   scope="pipeline_pilot", claim="development_evidence_only")
+
+
+def stage2_file(tmp_path, mid, images=("t0", "t1")):
+    p = tmp_path / "preds_stage2.jsonl"
+    rows = [{"type": "header", "model_id": mid}] + [
+        {"image_id": i, "image_sha256": BATCH_IMGS[i]["sha256"], "class_id": "crack", "box": [10, 10, 20, 10],
+         "mask_rle": encode_rle(rect(10, 10, 20, 10)), "score": 0.8} for i in images]
+    p.write_text("\n".join(json.dumps(r) for r in rows), encoding="utf-8")
+    return p
+
+
+def test_p13_import_model(tmp_path, cvat):
+    w, pl = ready(tmp_path / "a")
+    with pytest.raises(PipelineError, match="P2"):
+        pl.import_model(exp_id="E", family="f", weights={}, record=REC, trained_on="x", by="", reason="r")
+    with pytest.raises(PipelineError, match="trained_on"):
+        pl.import_model(exp_id="E", family="f", weights={}, record=REC, trained_on=" ", by=BY, reason="r")
+    with pytest.raises(PipelineError, match="record thieu"):
+        pl.import_model(exp_id="E", family="f", weights={}, record={"seed": 0}, trained_on="x", by=BY, reason="r")
+    with pytest.raises(Blocked, match="thieu tep"):
+        pl.import_model(exp_id="E", family="f", weights={"box": str(tmp_path / "khong_co.pth")}, record=REC, trained_on="x",
+                        by=BY, reason="r")
+    w, pl, _, mid = stage2_ready(tmp_path / "b", cvat)
+    rec = w["store"].read_json("models", "stage2/rfdetr_m2f/v1/record.json")
+    assert rec["origin"] == "experiment" and rec["exp_id"] == "LVL-EXP-010" and rec["weights"]["box"]["sha256"]
+    assert "khong gom nhan pipeline" in rec["trained_on"] and w["log"].state("crack", 1) == "STAGE2"
+    k = keep_it(pl, mid, 9)
+    assert k["outcome"] == "KEPT" and k["model_origin"] == "experiment"
+    m = pl.status()["models"][0]
+    assert m["origin"] == "pipeline" and m["model_origin"] == "experiment" and m["keep_scope"] == "pipeline_pilot"
+
+
+def test_p14_trial_gate_and_insufficient(tmp_path, cvat):
+    w, pl, client, mid = stage2_ready(tmp_path, cvat)
+    keep_it(pl, mid, 1)                                                                     # 1 don vi -> INSUFFICIENT
+    with pytest.raises(Blocked, match="INSUFFICIENT"):
+        pl.enable("crack", mid, {"class_id": "crack", "verdict": "faster_same_quality"}, BY, "thu")
+    pl.batch("b002", BATCH_IMGS, PROT, BY)
+    src = pipeline.StoredStage2Source(stage2_file(tmp_path, mid), mid, META)
+    with pytest.raises(Blocked, match="chua enable"):
+        pl.draft("b002", src, BY)
+    with pytest.raises(PipelineError, match="P2"):
+        pl.draft("b002", src, BY, trial=True, reason="")
+    n_ev, rev = len(w["log"].events), pl.labels()
+    r = pl.draft("b002", src, BY, trial=True, reason="lo do M EXP-039")
+    d = w["store"].read_json("data", "drafts/b002.json")
+    assert r["trial"] and d["trial"] and d["trial_by"] == BY and d["model_id"] == mid
+    assert all(x["trial"] and x["score_kind"] == "stage2_conf" and x["source_run_id"] == mid for x in d["drafts"])
+    # GPT P0-3: nhap thu KHONG vao kho nhan da duyet, KHONG doi trang thai lop / so su kien
+    assert pl.labels() == rev and len(w["log"].events) == n_ev and w["log"].state("crack", 1) == "STAGE2"
+    st = next(r for r in pl.status()["classes"] if r["class_id"] == "crack")
+    assert st["enough_mode"] == "pilot_pipeline_validation" and st["enabled_model"] is None
+
+
+def test_p14_push_pull_error_not_success(tmp_path, cvat, monkeypatch):
+    """GPT P0-3: loi o push / pull -> exit = error, khong luu nhan, khong su kien."""
+    w, pl = ready(tmp_path)
+    client = FakeClient()
+    to_cvat(w, pl, client)
+    n = len(w["log"].events)
+
+    def boom(*a, **k):
+        raise RuntimeError("CVAT timeout")
+    monkeypatch.setattr(stage1, "pull_task", boom)
+    with pytest.raises(RuntimeError):
+        pl.pull("b001", client, SIZES, BY)
+    assert [r["exit"] for r in pl.runs.rows() if r["event"] == "ended"][-1] == "error"
+    assert len(w["log"].events) == n and pl.labels() == ([], [])
+
+
+def test_p15_pipeline_over_expert_and_excluded(tmp_path, cvat):
+    w, pl = ready(tmp_path)
+    client = FakeClient()
+    to_cvat(w, pl, client)
+    pl.pull("b001", client, SIZES, BY)
+    lab = lambda aid, img: {"annotation_id": aid, "image_id": img, "unit_id": f"u-{img}", "class_id": "crack",  # noqa: E731
+                            "definition_version": 1, "bbox": [1, 1, 5, 5], "mask_status": "unknown"}
+    pl.import_expert("train_v3", [lab("e0", "t0"), lab("e2", "t2"), lab("e9", "t9")], BY, "Q8")
+    ids = lambda: sorted(l["annotation_id"] for l in pl.labels()[0] if l["origin"] == "expert_import")  # noqa: E731
+    assert ids() == ["e9"]                                                                 # t0 / t2 crack da qua nguoi duyet
+    pl.exclude("t9", BY, "bat dong nguoi <-> chuyen gia (QD 73)")
+    assert ids() == [] and pl.excluded() == {"t9"}
+    pl.release("t9", BY, "Andy phan xu xong")
+    assert ids() == ["e9"] and pl.excluded() == set()
+    with pytest.raises(PipelineError, match="P2"):
+        pl.exclude("t1", BY, "")
+    assert len(w["store"].read_json("data", pipeline.EXCLUDED_REL)["entries"]) == 2             # append-only
+
+
+def test_p16_split_md_and_inject_kinds():
+    fr = {f"f{i}": {"positive": i < 10, "main_class": "crack" if i < 10 else None, "n_defects": i % 3 if i < 10 else 0,
+                    "video": f"v{i % 4}"} for i in range(21)}
+    a, b = pipeline.split_md(fr, 39), pipeline.split_md(fr, 39)
+    assert a == b and not set(a["M"]) & set(a["D"]) and set(a["M"]) | set(a["D"]) == set(fr)
+    assert abs(len(a["M"]) - len(a["D"])) <= 1 and all(fr[m]["positive"] == fr[d]["positive"] for m, d in a["pairs"])
+    imgs4 = {f"t{i}": f"sha{i}" for i in range(4)}
+    d = [{"image_id": "t0", "image_sha256": "sha0", "class_id": "crack", "box": [0.0, 0.0, float(W), float(H)],   # box het khung (CT-038)
+          "mask_rle": None, "annotation_id": f"b-d{i:05d}", "injected_error": False, "definition_version": 1} for i in range(4)]
+    out = stage1.inject_errors(d, 1.0, 0, {i: (W, H) for i in imgs4}, kinds=stage1.INJECT_KINDS, classes={"crack": 1, "bent": 1},
+                               negatives={"t3": "sha3"})
+    inj = [x for x in out if x["injected_error"]]
+    assert sorted(x["inject_kind"] for x in inj) == ["fake_negative", "shift_small", "whole_cable", "wrong_class"]
+    by = {x["inject_kind"]: x for x in inj}
+    from lvl.score import iou
+    assert iou(by["shift_small"]["box"], d[0]["box"]) < 0.3                               # CT-038: khong trung nhap goc
+    assert by["wrong_class"]["class_id"] == "bent" and by["fake_negative"]["image_id"] == "t3"
+    assert by["fake_negative"]["image_sha256"] == "sha3" and by["whole_cable"]["box"][2] == W
+    with pytest.raises(Stage1Error, match="kieu"):
+        stage1.inject_errors(d, 1.0, 0, {}, kinds=("xyz",))
 
 
 # ---------------------------------------------------------------- P11 taxonomy
