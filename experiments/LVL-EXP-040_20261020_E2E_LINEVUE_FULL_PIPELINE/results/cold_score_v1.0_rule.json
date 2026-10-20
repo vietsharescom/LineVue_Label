@@ -1,0 +1,245 @@
+{
+ "gold_hash": "b1467104c4ed2d1ea5b1cd124a6aed506efbec1cda5c1913d7f82bede92d6f96",
+ "n_images": 50,
+ "unit": "anh (bootstrap theo anh)",
+ "classes": {
+  "spaced_strand": {
+   "n_gold": 36,
+   "asked": true,
+   "n_pred": 50,
+   "iou_0.5": {
+    "tp": 0,
+    "fp": 50,
+    "fn": 36,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "f1_ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "iou_0.3": {
+    "tp": 0,
+    "fp": 50,
+    "fn": 36,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "f1_ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "sam3": {
+    "n_masks": 50,
+    "whole_cable_frac": 1.0,
+    "mask_iou_median_on_matched": null,
+    "n_matched": 0
+   }
+  },
+  "deposit": {
+   "n_gold": 12,
+   "asked": true,
+   "n_pred": 50,
+   "iou_0.5": {
+    "tp": 2,
+    "fp": 48,
+    "fn": 10,
+    "precision": 0.04,
+    "recall": 0.16666666666666666,
+    "f1": 0.06451612903225806,
+    "f1_ci95": [
+     0.0,
+     0.15384615384615385
+    ]
+   },
+   "iou_0.3": {
+    "tp": 2,
+    "fp": 48,
+    "fn": 10,
+    "precision": 0.04,
+    "recall": 0.16666666666666666,
+    "f1": 0.06451612903225806,
+    "f1_ci95": [
+     0.0,
+     0.15384615384615385
+    ]
+   },
+   "sam3": {
+    "n_masks": 50,
+    "whole_cable_frac": 0.96,
+    "mask_iou_median_on_matched": 0.673,
+    "n_matched": 2
+   }
+  },
+  "broken_strand": {
+   "n_gold": 0,
+   "asked": false
+  },
+  "long_scratch": {
+   "n_gold": 56,
+   "asked": true,
+   "n_pred": 50,
+   "iou_0.5": {
+    "tp": 0,
+    "fp": 50,
+    "fn": 56,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "f1_ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "iou_0.3": {
+    "tp": 0,
+    "fp": 50,
+    "fn": 56,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "f1_ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "sam3": {
+    "n_masks": 50,
+    "whole_cable_frac": 1.0,
+    "mask_iou_median_on_matched": null,
+    "n_matched": 0
+   }
+  },
+  "crushed": {
+   "n_gold": 73,
+   "asked": true,
+   "n_pred": 50,
+   "iou_0.5": {
+    "tp": 0,
+    "fp": 50,
+    "fn": 73,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "f1_ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "iou_0.3": {
+    "tp": 0,
+    "fp": 50,
+    "fn": 73,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "f1_ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "sam3": {
+    "n_masks": 50,
+    "whole_cable_frac": 1.0,
+    "mask_iou_median_on_matched": null,
+    "n_matched": 0
+   }
+  },
+  "welded_strand": {
+   "n_gold": 3,
+   "asked": true,
+   "n_pred": 41,
+   "iou_0.5": {
+    "tp": 0,
+    "fp": 41,
+    "fn": 3,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "f1_ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "iou_0.3": {
+    "tp": 0,
+    "fp": 41,
+    "fn": 3,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "f1_ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "sam3": {
+    "n_masks": 41,
+    "whole_cable_frac": 0.951,
+    "mask_iou_median_on_matched": null,
+    "n_matched": 0
+   }
+  },
+  "bent_strand": {
+   "n_gold": 0,
+   "asked": false
+  }
+ },
+ "qwen_sec_median": 3.111,
+ "decide": {
+  "spaced_strand": {
+   "proposal": "NO",
+   "why": "precision @0,5 = 0.0 < 0.5"
+  },
+  "deposit": {
+   "proposal": "NO",
+   "why": "precision @0,5 = 0.04 < 0.5"
+  },
+  "broken_strand": {
+   "proposal": "NO",
+   "why": "khong co gold lop nay -> nhanh NO (FID-003)"
+  },
+  "long_scratch": {
+   "proposal": "NO",
+   "why": "precision @0,5 = 0.0 < 0.5"
+  },
+  "crushed": {
+   "proposal": "NO",
+   "why": "precision @0,5 = 0.0 < 0.5"
+  },
+  "welded_strand": {
+   "proposal": "NO",
+   "why": "precision @0,5 = 0.0 < 0.5"
+  },
+  "bent_strand": {
+   "proposal": "NO",
+   "why": "khong co gold lop nay -> nhanh NO (FID-003)"
+  }
+ },
+ "qwen_calls": 250,
+ "qwen_parse_fail": 0,
+ "aggregate": {
+  "0.5": {
+   "tp": 2,
+   "fp": 239,
+   "fn": 178,
+   "precision": 0.008298755186721992,
+   "recall": 0.011111111111111112,
+   "f1": 0.009501187648456057
+  },
+  "0.3": {
+   "tp": 2,
+   "fp": 239,
+   "fn": 178,
+   "precision": 0.008298755186721992,
+   "recall": 0.011111111111111112,
+   "f1": 0.009501187648456057
+  }
+ },
+ "inputs_sha256": {
+  "cold_qwen.jsonl": "be13903b7866ba909ea42daa0185e105bbfb6fdcb39567aea205f4a4839ac6a8",
+  "cold_sam.jsonl": "6c4f6d21acb86f0869090589450e0c9b0e1110b6f281c6b5cf215b7e32bcc389"
+ }
+}

@@ -1,0 +1,247 @@
+{
+ "gold_hash": "b1467104c4ed2d1ea5b1cd124a6aed506efbec1cda5c1913d7f82bede92d6f96",
+ "n_images": 50,
+ "unit": "anh (bootstrap theo anh)",
+ "classes": {
+  "spaced_strand": {
+   "n_gold": 36,
+   "asked": true,
+   "n_pred": 58,
+   "iou_0.5": {
+    "tp": 0,
+    "fp": 58,
+    "fn": 36,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "f1_ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "iou_0.3": {
+    "tp": 0,
+    "fp": 58,
+    "fn": 36,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "f1_ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "sam3": {
+    "n_masks": 58,
+    "whole_cable_frac": 1.0,
+    "mask_iou_median_on_matched": null,
+    "n_matched": 0
+   }
+  },
+  "deposit": {
+   "n_gold": 12,
+   "asked": true,
+   "n_pred": 71,
+   "iou_0.5": {
+    "tp": 1,
+    "fp": 70,
+    "fn": 11,
+    "precision": 0.014084507042253521,
+    "recall": 0.08333333333333333,
+    "f1": 0.024096385542168676,
+    "f1_ci95": [
+     0.0,
+     0.08453722334004007
+    ]
+   },
+   "iou_0.3": {
+    "tp": 1,
+    "fp": 70,
+    "fn": 11,
+    "precision": 0.014084507042253521,
+    "recall": 0.08333333333333333,
+    "f1": 0.024096385542168676,
+    "f1_ci95": [
+     0.0,
+     0.08453722334004007
+    ]
+   },
+   "sam3": {
+    "n_masks": 71,
+    "whole_cable_frac": 0.31,
+    "mask_iou_median_on_matched": 0.346,
+    "n_matched": 1
+   }
+  },
+  "broken_strand": {
+   "n_gold": 0,
+   "asked": false
+  },
+  "long_scratch": {
+   "n_gold": 56,
+   "asked": true,
+   "n_pred": 81,
+   "iou_0.5": {
+    "tp": 0,
+    "fp": 81,
+    "fn": 56,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "f1_ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "iou_0.3": {
+    "tp": 1,
+    "fp": 80,
+    "fn": 55,
+    "precision": 0.012345679012345678,
+    "recall": 0.017857142857142856,
+    "f1": 0.014598540145985401,
+    "f1_ci95": [
+     0.0,
+     0.046153846153846156
+    ]
+   },
+   "sam3": {
+    "n_masks": 81,
+    "whole_cable_frac": 0.951,
+    "mask_iou_median_on_matched": null,
+    "n_matched": 0
+   }
+  },
+  "crushed": {
+   "n_gold": 73,
+   "asked": true,
+   "n_pred": 62,
+   "iou_0.5": {
+    "tp": 2,
+    "fp": 60,
+    "fn": 71,
+    "precision": 0.03225806451612903,
+    "recall": 0.0273972602739726,
+    "f1": 0.02962962962962963,
+    "f1_ci95": [
+     0.0,
+     0.0754788450543167
+    ]
+   },
+   "iou_0.3": {
+    "tp": 6,
+    "fp": 56,
+    "fn": 67,
+    "precision": 0.0967741935483871,
+    "recall": 0.0821917808219178,
+    "f1": 0.08888888888888889,
+    "f1_ci95": [
+     0.032,
+     0.14814814814814814
+    ]
+   },
+   "sam3": {
+    "n_masks": 62,
+    "whole_cable_frac": 0.5,
+    "mask_iou_median_on_matched": 0.464,
+    "n_matched": 2
+   }
+  },
+  "welded_strand": {
+   "n_gold": 3,
+   "asked": true,
+   "n_pred": 28,
+   "iou_0.5": {
+    "tp": 0,
+    "fp": 28,
+    "fn": 3,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "f1_ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "iou_0.3": {
+    "tp": 2,
+    "fp": 26,
+    "fn": 1,
+    "precision": 0.07142857142857142,
+    "recall": 0.6666666666666666,
+    "f1": 0.12903225806451613,
+    "f1_ci95": [
+     0.0,
+     0.3125
+    ]
+   },
+   "sam3": {
+    "n_masks": 28,
+    "whole_cable_frac": 0.714,
+    "mask_iou_median_on_matched": null,
+    "n_matched": 0
+   }
+  },
+  "bent_strand": {
+   "n_gold": 0,
+   "asked": false
+  }
+ },
+ "qwen_sec_median": 3.3055000000000003,
+ "decide": {
+  "spaced_strand": {
+   "proposal": "YES",
+   "why": "precision @0,5 = 0.000 >= 0.0"
+  },
+  "deposit": {
+   "proposal": "YES",
+   "why": "precision @0,5 = 0.014 >= 0.0"
+  },
+  "broken_strand": {
+   "proposal": "NO",
+   "why": "khong co gold lop nay -> nhanh NO (FID-003)"
+  },
+  "long_scratch": {
+   "proposal": "YES",
+   "why": "precision @0,5 = 0.000 >= 0.0"
+  },
+  "crushed": {
+   "proposal": "YES",
+   "why": "precision @0,5 = 0.032 >= 0.0"
+  },
+  "welded_strand": {
+   "proposal": "YES",
+   "why": "precision @0,5 = 0.000 >= 0.0"
+  },
+  "bent_strand": {
+   "proposal": "NO",
+   "why": "khong co gold lop nay -> nhanh NO (FID-003)"
+  }
+ },
+ "input": "cat dai cap + phong x2 (QD 80)",
+ "crop_fallback_full_frame": 0,
+ "qwen_calls": 250,
+ "qwen_parse_fail": 5,
+ "aggregate": {
+  "0.5": {
+   "tp": 3,
+   "fp": 297,
+   "fn": 177,
+   "precision": 0.01,
+   "recall": 0.016666666666666666,
+   "f1": 0.0125
+  },
+  "0.3": {
+   "tp": 10,
+   "fp": 290,
+   "fn": 170,
+   "precision": 0.03333333333333333,
+   "recall": 0.05555555555555555,
+   "f1": 0.041666666666666664
+  }
+ },
+ "inputs_sha256": {
+  "cold_qwen_crop.jsonl": "09998c4f7bcb1be789d4628241cdc17c764b8ab98efa8982f6ed344175b800ad",
+  "cold_sam_crop.jsonl": "f8acc6fd1147a0ba8caefac35a47dace18c1ce3e11b6cc3c4474f4f0c020b75d"
+ }
+}

@@ -1,5 +1,5 @@
 # LVL-RPT-020 — Kết quả chạy FID-008 (pipeline một người dùng) nối toàn hệ thống đêm 18 → 19/10: Stage 1 khứ hồi thật trên CVAT (p10c · b001)
-ID: LVL-RPT-020 | Version: v0.1 | Status: DRAFT | Date: 2026-10-19
+ID: LVL-RPT-020 | Version: v0.2 | Status: DRAFT | Date: 2026-10-20
 Truy vết: SRS-P1-005 · SRS-P1-006 · ADD-11a / 11b (SRS v0.10) · [FID-008 v1.0 APPROVED](../../../features/LVL-FID-008_20261018_PIPELINE_MOT_NGUOI_DUNG.md) (QĐ 62 / 63) · [FID-006 v1.2](../../../features/LVL-FID-006_20261012_STAGE1_DRAFT_REVIEW_CVAT.md) · [3 slide James](../../source/20261009_james_slides/all.jpg) ô 9–11 · hàng đợi #976–#1012 · Andy #1145 / #1146
 Owner: Andy Phan | Author: Claude | Đọc cho: **Andy** (biết lần chạy đêm qua đạt gì, hỏng ở đâu, làm gì tiếp) | Word: `LVL-RPT-020_FID008_PIPELINE_STAGE1_CVAT_v0.1.docx` (sinh bởi [make_report.py](make_report.py)) | Số: **V0** (đọc từ tệp kho) trừ khi ghi khác
 
@@ -58,6 +58,11 @@ p10c khung 123: Andy giữ `annotation_id` nhưng mask nới ~4 lần → IoU 0,
 - **b001 so chuyên gia:** 0 / 17 khung có welded → 16 nháp 2B đều sai (precision 0). Lô toàn âm → **không đo được recall**.
 - **Kiểu sai:** 12 / 16 nháp là **mask cả sợi cáp** (box rộng 1920 px, điểm SAM 3 0,99 — điểm Qwen → SAM 3 chọn mask lớn nhất); 4 nháp còn lại trùng vết deposit / long scratch / gần crushed (nhầm lớp).
 - **Khớp kết quả cũ:** EXP-003 / 008 đã thấy 1 điểm → SAM 3 tô cả cáp; EXP-025 box > point. Slide James ghi **box → SAM 3**.
+- **Hình** ([figs/b001_17_khung.png](figs/b001_17_khung.png), sinh bởi [fig_b001.py](fig_b001.py) — V0 từ `drafts/b001.json`, `labels/reviewed/b001.json`, nhãn chuyên gia): đỏ = nháp Qwen 2B point → SAM 3 (mask + box) · vàng = nhãn Andy sau sửa · xanh lá = nhãn chuyên gia (mọi lớp). 12 / 16 nháp có box ≥ 90 % bề ngang khung = mask tô cả sợi cáp; 4 nháp còn lại nằm trên vết **khác lớp** (deposit, crushed, crushed + deposit) — Qwen trỏ đúng chỗ có vết nhưng gọi sai lớp vì lô chỉ hỏi welded.
+
+![Lô b001 — 17 khung: nháp (đỏ), nhãn Andy (vàng), nhãn chuyên gia (xanh lá)](figs/b001_17_khung.png)
+
+- **Sai truy vết phát hiện khi vẽ hình (2026-10-20):** `drafts/b001.json` ghi `model = "qwen3vl-4b point (EXP-008) …"` nhưng `source_run_id = exp008_qwen3vl_2b` (tệp dự đoán 2B) — `scripts/pipeline_hydro_args.py` ghi cứng "4b" vào meta. Số trong báo cáo này đúng (2B, theo `source_run_id`); meta sai → CT-046.
 - Nhắc lại số đủ cỡ (không phải từ lần chạy này): EXP-011 welded 4B point box F1 0,79 trên gold 289; DEV20 4B trúng 2 / 2 welded, 2B P 0,05.
 
 ### 3.4 Người so chuyên gia
@@ -96,4 +101,5 @@ Andy khớp chuyên gia **16 / 17** khung b001. Lệch: `C02_A02_frame_000354` �
 ## 8. Lịch sử
 | Version | Ngày | Thay đổi |
 |---|---|---|
+| v0.2 | 2026-10-20 | + hình lô b001 17 khung (Andy #1179) + ảnh so sánh khung 354 (QĐ 73) + ghi sai truy vết meta 2B / 4B (CT-046). Word chưa xuất lại (chỉ khi Andy yêu cầu — #1064) |
 | v0.1 | 2026-10-19 | Bản đầu (Andy #1145 / #1146) |

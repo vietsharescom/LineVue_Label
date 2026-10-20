@@ -26,8 +26,8 @@ tang:
          thieu: "vùng oracle; Hydro khác LineVue"}
       - {id: h_nohuman, ten: "Pipeline không người sửa (mức sàn)", fid: [], exp: [EXP-015], trang_thai: chua,
          thieu: "README DRAFT, chưa chạy"}
-      - {id: h_pipeline, ten: "Lệnh nối bước — pipeline một người dùng (P1-005 / 006)", fid: [FID-008, FID-006], exp: [EXP-039], trang_thai: mot_phan,
-         thieu: "FID-008 v1.1 APPROVED (QĐ 74); Stage 1 thật p10c / b001 đạt đường nối (RPT-020; P10 c mới chứng minh mask — thiếu so loại / toạ độ / annotation_id); nháp Qwen point → SAM 3 đúng 0 / 16; Stage 2 qua pipeline = EXP-039 (nhập model EXP-010 s0, lô đo M / D) — README DRAFT, code §3.9 đang làm; deploy = Phase 1A / 1B (QĐ 73)"}
+      - {id: h_pipeline, ten: "Lệnh nối bước — pipeline một người dùng (P1-005 / 006)", fid: [FID-008, FID-006], exp: [EXP-039, EXP-040], trang_thai: mot_phan,
+         thieu: "CA-035: lần thử p10c / b001 KHÔNG gọi model (draft đọc dự đoán lưu EXP-008; ô 1–5 không chạy qua pipeline) → mới thông đường ống dữ liệu ô 7–11; chưa thông suốt. EXP-040 = chạy thông suốt thật trên LineVue (model gọi thật, README DRAFT); EXP-039 = Stage 2 Hydro đo công M / D (tạm dừng); chưa có adapter train RF-DETR thật cho pipeline.train; deploy = Phase 1A / 1B (QĐ 73)"}
   - id: linevue
     ten: "LineVue (khách thật) — Stage 0 (số dev train_dev, nhãn khách cấp ảnh; chưa mở hold / đề thi)"
     buoc:

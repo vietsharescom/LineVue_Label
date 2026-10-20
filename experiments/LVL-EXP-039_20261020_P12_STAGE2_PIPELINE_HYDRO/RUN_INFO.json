@@ -1,0 +1,17 @@
+{
+ "exp": "LVL-EXP-039",
+ "command": [
+  "python",
+  "experiments/LVL-EXP-039_20261020_P12_STAGE2_PIPELINE_HYDRO/exp039_ledger.py",
+  "prep"
+ ],
+ "git_commit": "c914112fe321259efd121aa2ebd590c274d9cfb4",
+ "git_dirty": true,
+ "python": "3.11.9",
+ "platform": "Windows-10-10.0.26200-SP0",
+ "gpu": "NVIDIA GeForce RTX 2060, 6144 MiB",
+ "started_utc": "2026-10-20T10:36:45+00:00",
+ "log": "runs/LVL-EXP-039/stdout_20261020T103645Z.log",
+ "exit_code": 0,
+ "ended_utc": "2026-10-20T10:36:57+00:00"
+}

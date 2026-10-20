@@ -59,7 +59,9 @@ Owner: Andy Phan | Author: Claude | Chạy: `python -m lvl.pipeline hydro_sim <b
 
 ## 4. Kết quả
 - **A5 ĐẠT (2026-10-20, V0):** code FID-008 v1.1 §3.9 + `tests/test_lvl_pipeline.py` P13–P16 + 2 test GPT P0-3 (nháp thử không vào kho / không đổi trạng thái; lỗi pull → `exit = error`, không sự kiện) — toàn dự án **353 test xanh**. Test bắt 1 lỗi thật trước khi chạy: `split_md` ghép chéo khung lỗi / không lỗi khi tầng có số lẻ → đã sửa.
-- Các bước còn lại: chưa chạy.
+- **§3.3 bước 7–8 — chọn + chia lô đo (2026-10-20 00:27, V0 [results/manifest_md.json](results/manifest_md.json), `exp039.py select`):** train-val EXP-010 538 khung − 3 đã dùng / chờ phân xử = 535 ứng viên; **kiểm gần trùng: 322 / 535 (60 %) có dHash ≤ 2 với khung đã train cùng video → bỏ** (xác nhận lo ngại GPT P0-1 bằng số); còn 213 (22 đơn vị lỗi dương). Chọn 20 dương (mỗi đơn vị lỗi ≤ 1 khung, xoay vòng lớp) + 20 âm (xoay vòng video) → ghép cặp, chia seed 39: **M** 20 (10 dương, 12 đơn vị lỗi; box: deposit 4 · spaced 4 · crushed 2 · broken 2 · welded 1 · bent 1) · **D** 20 (10 dương, 10 đơn vị; deposit 2 · spaced 3 · broken 4 · crushed 2 · long scratch 1). Manifest đóng băng (`manifest_hash` trong tệp) **trước** suy luận.
+- **§3.3 bước 9 — GPU (00:30, V0 [results/infer_s0.json](results/infer_s0.json), `exp039.py infer`):** EXP-010 s0 (box RF-DETR Small + Mask2Former, ngưỡng 0,35) trên 40 khung: **12,3 s (0,31 s / khung), VRAM 986 MB**; 26 nháp (25 có mask) — M 14 (14 trên khung dương, **0 trên khung âm**) · D 12 (chỉ lưu cho mục C). Dự đoán: `runs/LVL-EXP-039/preds_stage2_s0.jsonl` (sha256 trong `infer_s0.json`). Mask đọc đúng bằng `geometry.decode_rle` (1080 × 1920). SAM 3 từ box (so mask) **chưa chạy** — không chặn.
+- Các bước còn lại (ghi sổ `hydro_sim`, train thử, CVAT, chấm): chưa chạy — chờ Andy "ok" ghi sổ thật.
 
 ## 5. Kết luận
 (chưa chạy)

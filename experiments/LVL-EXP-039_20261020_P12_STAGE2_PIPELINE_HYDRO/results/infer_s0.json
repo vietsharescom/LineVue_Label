@@ -1,0 +1,22 @@
+{
+ "n_frames": 40,
+ "n_drafts": 26,
+ "seconds": 12.3,
+ "s_per_frame": 0.31,
+ "vram_reserved_mb": 986,
+ "preds": "runs/LVL-EXP-039/preds_stage2_s0.jsonl",
+ "preds_sha256": "16d4f4a82758f5656bef2fcfcbb97163f3905e0c84d9d7859b72377b713b2ba5",
+ "per_arm": {
+  "M": 14,
+  "D": 12
+ },
+ "per_class": {
+  "deposit": 4,
+  "broken_strand": 11,
+  "spaced_strand": 7,
+  "crushed": 2,
+  "welded_strand": 1,
+  "long_scratch": 1
+ },
+ "with_mask": 25
+}

@@ -7,7 +7,16 @@ created_by: Claude (FID-011 S0-A, #534)
 data_dir: data/clean/LineVue_v1           # v4 (FID-011 v2.2 P0'): bo sach — scripts/linevue_clean.py, clean_map.csv; raw giu nguyen
 raw_dir: data/raw/LineVue data
 independence_unit: group_id            # UNG VIEN: luot kiem tra + cum khung lien nhau (khoang cach > 30 khung -> cum moi); CHUA xac nhan (D-04, cau hoi James)
-classes: []                            # chua co lop — Stage 0 de xuat, nguoi quyet (FID-011 S0-C)
+classes:                               # QD 69 (Andy #1115-#1118): 7 lop Hydro + other; dinh nghia chuyen gia CableInspect-AD Table S1 (EXP-037 §2b)
+                                       # them 2026-10-20 cho LVL-EXP-040 (QD 77). Truoc do: [] (FID-011 S0-C)
+  - {class_id: spaced_strand, name: spaced strand, definition_version: 1, type: [box], prompts: ["spaced strand on the cable"], anchors: []}
+  - {class_id: deposit,       name: deposit,       definition_version: 1, type: [box], prompts: ["deposit on the cable"],       anchors: []}
+  - {class_id: broken_strand, name: broken strand, definition_version: 1, type: [box], prompts: ["broken strand on the cable"], anchors: []}
+  - {class_id: long_scratch,  name: long scratch,  definition_version: 1, type: [box], prompts: ["long scratch on the cable"],  anchors: []}
+  - {class_id: crushed,       name: crushed,       definition_version: 1, type: [box], prompts: ["crushed area on the cable"],  anchors: []}
+  - {class_id: welded_strand, name: welded strand, definition_version: 1, type: [box], prompts: ["welded strand on the cable"], anchors: []}
+  - {class_id: bent_strand,   name: bent strand,   definition_version: 1, type: [box], prompts: ["bent strand on the cable"],   anchors: []}
+  - {class_id: other,         name: other,         definition_version: 1, type: [box], prompts: ["special defect on the cable"], anchors: []}
 good_pool: train                       # FID-011 v1.3 (Andy #552): nhom chi gom anh good -> train; bi thay boi good_hold_frac khi co
 no_run_frame_pool: train               # FID-011 v2.2: anh ten tep khong luot / khung (old_defect_folder) -> chi train
 good_hold_frac: 0.15                   # FID-011 v2.0 §8 diem 1 — Andy xac nhan #566 (doi y #552; FID-003 v2.2): ~15 % don vi good vao be hold

@@ -1,0 +1,18 @@
+{
+ "exp": "LVL-EXP-040",
+ "command": [
+  "python",
+  "experiments/LVL-EXP-040_20261020_E2E_LINEVUE_FULL_PIPELINE/exp040.py",
+  "s1_models",
+  "--crop"
+ ],
+ "git_commit": "c914112fe321259efd121aa2ebd590c274d9cfb4",
+ "git_dirty": true,
+ "python": "3.11.9",
+ "platform": "Windows-10-10.0.26200-SP0",
+ "gpu": "NVIDIA GeForce RTX 2060, 6144 MiB",
+ "started_utc": "2026-10-20T13:25:15+00:00",
+ "log": "runs/LVL-EXP-040/stdout_20261020T132515Z.log",
+ "exit_code": 0,
+ "ended_utc": "2026-10-20T13:32:38+00:00"
+}

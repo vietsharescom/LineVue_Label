@@ -1,0 +1,909 @@
+{
+ "exp": "LVL-EXP-039",
+ "source": "TRAIN-VAL EXP-010 (results/data_full.json) — Operational Validation Dataset (QD 75)",
+ "seed": 39,
+ "near_dup_rule": "bo ung vien co dHash <= 2 voi khung da train cung video",
+ "pool": {
+  "trainval": 538,
+  "minus_used_and_adjudicate": 535,
+  "after_near_dup": 213,
+  "near_dup_dropped": 322,
+  "positive_units_available": 22
+ },
+ "excluded": {
+  "used_batches": [
+   "C02_A01_frame_000305",
+   "C03_A01_frame_000195",
+   "C03_A01_frame_000606"
+  ],
+  "adjudicate": [
+   "C02_A02_frame_000354"
+  ]
+ },
+ "frames": {
+  "C01_A01_frame_000138": {
+   "positive": true,
+   "main_class": "deposit",
+   "n_defects": 1,
+   "video": "C01_A01",
+   "path": "data/raw/cableinspect_ad/Cable_1/images/01/C01_A01_frame_000138.png",
+   "size": [
+    1920,
+    1080
+   ],
+   "sha256": "6c4a0574b5eed9cb561e600961da51883de50575e8ce3fa869c2d21471fe8b06",
+   "units": [
+    "C01:009_00"
+   ],
+   "classes": {
+    "deposit": 1
+   },
+   "dhash_min_dist_train_same_video": 3,
+   "arm": "D"
+  },
+  "C01_A02_frame_000423": {
+   "positive": false,
+   "main_class": null,
+   "n_defects": 0,
+   "video": "C01_A02",
+   "path": "data/raw/cableinspect_ad/Cable_1/images/02/C01_A02_frame_000423.png",
+   "size": [
+    1920,
+    1080
+   ],
+   "sha256": "f7cb5ad62f0c053417b447db8b0fff17fd9174789f4936d30c8129e326235caf",
+   "units": [],
+   "classes": {},
+   "dhash_min_dist_train_same_video": 3,
+   "arm": "M"
+  },
+  "C01_A02_frame_000651": {
+   "positive": false,
+   "main_class": null,
+   "n_defects": 0,
+   "video": "C01_A02",
+   "path": "data/raw/cableinspect_ad/Cable_1/images/02/C01_A02_frame_000651.png",
+   "size": [
+    1920,
+    1080
+   ],
+   "sha256": "e247045ff3e410f6deb2b03d2253aec0999436b2e33e463a476bdc9dc1dabbbc",
+   "units": [],
+   "classes": {},
+   "dhash_min_dist_train_same_video": 3,
+   "arm": "D"
+  },
+  "C01_A03_frame_000108": {
+   "positive": false,
+   "main_class": null,
+   "n_defects": 0,
+   "video": "C01_A03",
+   "path": "data/raw/cableinspect_ad/Cable_1/images/03/C01_A03_frame_000108.png",
+   "size": [
+    1920,
+    1080
+   ],
+   "sha256": "9201282529dd4a33d9513427056254e8ceeb5bcc4bc8187f6aabd1ebf354f08a",
+   "units": [],
+   "classes": {},
+   "dhash_min_dist_train_same_video": 3,
+   "arm": "D"
+  },
+  "C01_A03_frame_000249": {
+   "positive": true,
+   "main_class": "deposit",
+   "n_defects": 1,
+   "video": "C01_A03",
+   "path": "data/raw/cableinspect_ad/Cable_1/images/03/C01_A03_frame_000249.png",
+   "size": [
+    1920,
+    1080
+   ],
+   "sha256": "f5ee19cac7354f917ec0af0e78b2d6e4feed7d0ea096b081d7d8a14c6df37dcb",
+   "units": [
+    "C01:008_00"
+   ],
+   "classes": {
+    "deposit": 1
+   },
+   "dhash_min_dist_train_same_video": 3,
+   "arm": "M"
+  },
+  "C01_A03_frame_000664": {
+   "positive": false,
+   "main_class": null,
+   "n_defects": 0,
+   "video": "C01_A03",
+   "path": "data/raw/cableinspect_ad/Cable_1/images/03/C01_A03_frame_000664.png",
+   "size": [
+    1920,
+    1080
+   ],
+   "sha256": "d874526f79c7f0b6cb493e8b6e328326f9ce3a0a640738ea910c05b9dfcbd043",
+   "units": [],
+   "classes": {},
+   "dhash_min_dist_train_same_video": 3,
+   "arm": "M"
+  },
+  "C01_B02_frame_000039": {
+   "positive": false,
+   "main_class": null,
+   "n_defects": 0,
+   "video": "C01_B02",
+   "path": "data/raw/cableinspect_ad/Cable_1/images/02/C01_B02_frame_000039.png",
+   "size": [
+    1920,
+    1080
+   ],
+   "sha256": "2c17c8a899519c45948a0b51e1391829c0166e920f8fbe7207a1a8d62131b43f",
+   "units": [],
+   "classes": {},
+   "dhash_min_dist_train_same_video": 3,
+   "arm": "M"
+  },
+  "C01_B02_frame_000243": {
+   "positive": false,
+   "main_class": null,
+   "n_defects": 0,
+   "video": "C01_B02",
+   "path": "data/raw/cableinspect_ad/Cable_1/images/02/C01_B02_frame_000243.png",
+   "size": [
+    1920,
+    1080
+   ],
+   "sha256": "ef576cd8f98367e4b8238b837fd2c1e4d674ebfd09fc35c90e08cd5c435f24af",
+   "units": [],
+   "classes": {},
+   "dhash_min_dist_train_same_video": 3,
+   "arm": "D"
+  },
+  "C01_B02_frame_000372": {
+   "positive": true,
+   "main_class": "crushed",
+   "n_defects": 1,
+   "video": "C01_B02",
+   "path": "data/raw/cableinspect_ad/Cable_1/images/02/C01_B02_frame_000372.png",
+   "size": [
+    1920,
+    1080
+   ],
+   "sha256": "465b775346ae83382f16a1c774e548449f7349cfb21911821c99e6b95113cf0c",
+   "units": [
+    "C01:034_00"
+   ],
+   "classes": {
+    "crushed": 1
+   },
+   "dhash_min_dist_train_same_video": 4,
+   "arm": "M"
+  },
+  "C01_B03_frame_000183": {
+   "positive": true,
+   "main_class": "crushed",
+   "n_defects": 2,
+   "video": "C01_B03",
+   "path": "data/raw/cableinspect_ad/Cable_1/images/03/C01_B03_frame_000183.png",
+   "size": [
+    1920,
+    1080
+   ],
+   "sha256": "3c03107828452f1cbed3f0c49b22dba6bef877c0c5ba8190bfb8fa138813d490",
+   "units": [
+    "C01:027_00"
+   ],
+   "classes": {
+    "crushed": 1,
+    "spaced_strand": 1
+   },
+   "dhash_min_dist_train_same_video": 3,
+   "arm": "M"
+  },
+  "C01_B03_frame_000559": {
+   "positive": true,
+   "main_class": "spaced_strand",
+   "n_defects": 1,
+   "video": "C01_B03",
+   "path": "data/raw/cableinspect_ad/Cable_1/images/03/C01_B03_frame_000559.png",
+   "size": [
+    1920,
+    1080
+   ],
+   "sha256": "d4217e5b90f44758136c4c66378e7dcfe9fd58500cde4fb5e2c9c08659bc8220",
+   "units": [
+    "C01:039_00"
+   ],
+   "classes": {
+    "spaced_strand": 1
+   },
+   "dhash_min_dist_train_same_video": 4,
+   "arm": "M"
+  },
+  "C02_A01_frame_000101": {
+   "positive": false,
+   "main_class": null,
+   "n_defects": 0,
+   "video": "C02_A01",
+   "path": "data/raw/cableinspect_ad/Cable_2/images/01/C02_A01_frame_000101.png",
+   "size": [
+    1920,
+    1080
+   ],
+   "sha256": "93f8bad46951e1494b38eac2db4739e4095c4165842527fedc987c997b5a1a73",
+   "units": [],
+   "classes": {},
+   "dhash_min_dist_train_same_video": 3,
+   "arm": "M"
+  },
+  "C02_A01_frame_000188": {
+   "positive": false,
+   "main_class": null,
+   "n_defects": 0,
+   "video": "C02_A01",
+   "path": "data/raw/cableinspect_ad/Cable_2/images/01/C02_A01_frame_000188.png",
+   "size": [
+    1920,
+    1080
+   ],
+   "sha256": "891a94b28ff9a517dfdc997ad7eaf822cd3b48fddf5013956987f97326cc8bbb",
+   "units": [],
+   "classes": {},
+   "dhash_min_dist_train_same_video": 4,
+   "arm": "D"
+  },
+  "C02_A01_frame_000272": {
+   "positive": true,
+   "main_class": "spaced_strand",
+   "n_defects": 1,
+   "video": "C02_A01",
+   "path": "data/raw/cableinspect_ad/Cable_2/images/01/C02_A01_frame_000272.png",
+   "size": [
+    1920,
+    1080
+   ],
+   "sha256": "6d7260b17d445be457bd2a990d957f024219cde38e19e294605cea1e1e2f9093",
+   "units": [
+    "C02:046_01"
+   ],
+   "classes": {
+    "spaced_strand": 1
+   },
+   "dhash_min_dist_train_same_video": 4,
+   "arm": "D"
+  },
+  "C02_A02_frame_000246": {
+   "positive": true,
+   "main_class": "welded_strand",
+   "n_defects": 1,
+   "video": "C02_A02",
+   "path": "data/raw/cableinspect_ad/Cable_2/images/02/C02_A02_frame_000246.png",
+   "size": [
+    1920,
+    1080
+   ],
+   "sha256": "1f490f823b3507cef0c207a12a96baec3c29bffcbef246808c07124a44f71f74",
+   "units": [
+    "C02:046_00"
+   ],
+   "classes": {
+    "welded_strand": 1
+   },
+   "dhash_min_dist_train_same_video": 3,
+   "arm": "M"
+  },
+  "C02_A02_frame_000534": {
+   "positive": true,
+   "main_class": "broken_strand",
+   "n_defects": 1,
+   "video": "C02_A02",
+   "path": "data/raw/cableinspect_ad/Cable_2/images/02/C02_A02_frame_000534.png",
+   "size": [
+    1920,
+    1080
+   ],
+   "sha256": "d3575b538288cfb20197ed67bdb7e862b54894c613f680edc912b9391388fe74",
+   "units": [
+    "C02:056_00"
+   ],
+   "classes": {
+    "broken_strand": 1
+   },
+   "dhash_min_dist_train_same_video": 4,
+   "arm": "D"
+  },
+  "C02_A02_frame_000624": {
+   "positive": true,
+   "main_class": "broken_strand",
+   "n_defects": 1,
+   "video": "C02_A02",
+   "path": "data/raw/cableinspect_ad/Cable_2/images/02/C02_A02_frame_000624.png",
+   "size": [
+    1920,
+    1080
+   ],
+   "sha256": "a35f534f592e3597d12b2260d98660e6b634003f0f8efe6aab5b1eea05018f99",
+   "units": [
+    "C02:059_00"
+   ],
+   "classes": {
+    "broken_strand": 1
+   },
+   "dhash_min_dist_train_same_video": 3,
+   "arm": "M"
+  },
+  "C02_A02_frame_000684": {
+   "positive": true,
+   "main_class": "spaced_strand",
+   "n_defects": 1,
+   "video": "C02_A02",
+   "path": "data/raw/cableinspect_ad/Cable_2/images/02/C02_A02_frame_000684.png",
+   "size": [
+    1920,
+    1080
+   ],
+   "sha256": "a2ec673d908552fa98fa1b1c0d0eaeac34bdd41267e7dc7c702d6c0480c7df20",
+   "units": [
+    "C02:060_00"
+   ],
+   "classes": {
+    "spaced_strand": 1
+   },
+   "dhash_min_dist_train_same_video": 4,
+   "arm": "M"
+  },
+  "C02_A03_frame_000314": {
+   "positive": true,
+   "main_class": "spaced_strand",
+   "n_defects": 1,
+   "video": "C02_A03",
+   "path": "data/raw/cableinspect_ad/Cable_2/images/03/C02_A03_frame_000314.png",
+   "size": [
+    1920,
+    1080
+   ],
+   "sha256": "3608e95e50daa7c47515cdd15906d2284de7e454928e7969fb38dab0abdab74a",
+   "units": [
+    "C02:047_01"
+   ],
+   "classes": {
+    "spaced_strand": 1
+   },
+   "dhash_min_dist_train_same_video": 5,
+   "arm": "D"
+  },
+  "C02_A03_frame_000338": {
+   "positive": false,
+   "main_class": null,
+   "n_defects": 0,
+   "video": "C02_A03",
+   "path": "data/raw/cableinspect_ad/Cable_2/images/03/C02_A03_frame_000338.png",
+   "size": [
+    1920,
+    1080
+   ],
+   "sha256": "97efc8d15d5693a3c0c895bb8cfe4167a606d9684d18710079b60520ea6416ca",
+   "units": [],
+   "classes": {},
+   "dhash_min_dist_train_same_video": 4,
+   "arm": "M"
+  },
+  "C02_A03_frame_000809": {
+   "positive": true,
+   "main_class": "bent_strand",
+   "n_defects": 3,
+   "video": "C02_A03",
+   "path": "data/raw/cableinspect_ad/Cable_2/images/03/C02_A03_frame_000809.png",
+   "size": [
+    1920,
+    1080
+   ],
+   "sha256": "3ac0a698873bab201f0b97b49b4c76e77aa45e3a3c6f38c20c69f2b585bc2be3",
+   "units": [
+    "C02:059_00",
+    "C02:059_01",
+    "C02:059_02"
+   ],
+   "classes": {
+    "bent_strand": 1,
+    "spaced_strand": 1,
+    "broken_strand": 1
+   },
+   "dhash_min_dist_train_same_video": 3,
+   "arm": "M"
+  },
+  "C02_A03_frame_000884": {
+   "positive": false,
+   "main_class": null,
+   "n_defects": 0,
+   "video": "C02_A03",
+   "path": "data/raw/cableinspect_ad/Cable_2/images/03/C02_A03_frame_000884.png",
+   "size": [
+    1920,
+    1080
+   ],
+   "sha256": "5aef24223bdac949add9060b72e66c3ae38d66452b79a2f41edc7a91a7f0f6da",
+   "units": [],
+   "classes": {},
+   "dhash_min_dist_train_same_video": 3,
+   "arm": "D"
+  },
+  "C02_B01_frame_000328": {
+   "positive": true,
+   "main_class": "crushed",
+   "n_defects": 2,
+   "video": "C02_B01",
+   "path": "data/raw/cableinspect_ad/Cable_2/images/01/C02_B01_frame_000328.png",
+   "size": [
+    1920,
+    1080
+   ],
+   "sha256": "3d59e098b35f2b9933dc88e77079dd558a26cba4657a9414bc3fd5cd30551888",
+   "units": [
+    "C02:047_00",
+    "C02:068_00"
+   ],
+   "classes": {
+    "crushed": 1,
+    "broken_strand": 1
+   },
+   "dhash_min_dist_train_same_video": 6,
+   "arm": "D"
+  },
+  "C02_B02_frame_000197": {
+   "positive": false,
+   "main_class": null,
+   "n_defects": 0,
+   "video": "C02_B02",
+   "path": "data/raw/cableinspect_ad/Cable_2/images/02/C02_B02_frame_000197.png",
+   "size": [
+    1920,
+    1080
+   ],
+   "sha256": "cf5f1a18297ef083dcd423ee95c594616e87353daa404114dc2e0fc75cdd90b5",
+   "units": [],
+   "classes": {},
+   "dhash_min_dist_train_same_video": 3,
+   "arm": "M"
+  },
+  "C02_B02_frame_000272": {
+   "positive": true,
+   "main_class": "spaced_strand",
+   "n_defects": 2,
+   "video": "C02_B02",
+   "path": "data/raw/cableinspect_ad/Cable_2/images/02/C02_B02_frame_000272.png",
+   "size": [
+    1920,
+    1080
+   ],
+   "sha256": "09efbe98226ec3ce6c7ed10311e2bc7fbeaa777ec35053e54918198bd5b63a98",
+   "units": [
+    "C02:047_00",
+    "C02:067_01"
+   ],
+   "classes": {
+    "spaced_strand": 1,
+    "broken_strand": 1
+   },
+   "dhash_min_dist_train_same_video": 9,
+   "arm": "D"
+  },
+  "C02_B02_frame_000401": {
+   "positive": true,
+   "main_class": "long_scratch",
+   "n_defects": 1,
+   "video": "C02_B02",
+   "path": "data/raw/cableinspect_ad/Cable_2/images/02/C02_B02_frame_000401.png",
+   "size": [
+    1920,
+    1080
+   ],
+   "sha256": "c8a1b0eb3f403483e1e7270dc50f232305ccc5de557f1bc7c51011bf4d8c50d9",
+   "units": [
+    "C02:071_00"
+   ],
+   "classes": {
+    "long_scratch": 1
+   },
+   "dhash_min_dist_train_same_video": 3,
+   "arm": "D"
+  },
+  "C02_B02_frame_000686": {
+   "positive": false,
+   "main_class": null,
+   "n_defects": 0,
+   "video": "C02_B02",
+   "path": "data/raw/cableinspect_ad/Cable_2/images/02/C02_B02_frame_000686.png",
+   "size": [
+    1920,
+    1080
+   ],
+   "sha256": "a99e8281ca4d6dcc60a4c40b9c4ed92b8d48a2cae3c679318afcccfa2bee9fbd",
+   "units": [],
+   "classes": {},
+   "dhash_min_dist_train_same_video": 3,
+   "arm": "D"
+  },
+  "C02_B03_frame_000321": {
+   "positive": true,
+   "main_class": "broken_strand",
+   "n_defects": 1,
+   "video": "C02_B03",
+   "path": "data/raw/cableinspect_ad/Cable_2/images/03/C02_B03_frame_000321.png",
+   "size": [
+    1920,
+    1080
+   ],
+   "sha256": "5d0e4e1db6969991bffd715ac1ece7891e9fc7e0603545edc35b4e8a4fc2547a",
+   "units": [
+    "C02:047_00"
+   ],
+   "classes": {
+    "broken_strand": 1
+   },
+   "dhash_min_dist_train_same_video": 3,
+   "arm": "D"
+  },
+  "C02_B03_frame_000477": {
+   "positive": false,
+   "main_class": null,
+   "n_defects": 0,
+   "video": "C02_B03",
+   "path": "data/raw/cableinspect_ad/Cable_2/images/03/C02_B03_frame_000477.png",
+   "size": [
+    1920,
+    1080
+   ],
+   "sha256": "130d5b82021167111b7d882a1bc0c2fbbfd03dceed0a07c4d68a486f34e6c932",
+   "units": [],
+   "classes": {},
+   "dhash_min_dist_train_same_video": 3,
+   "arm": "D"
+  },
+  "C02_B03_frame_000735": {
+   "positive": false,
+   "main_class": null,
+   "n_defects": 0,
+   "video": "C02_B03",
+   "path": "data/raw/cableinspect_ad/Cable_2/images/03/C02_B03_frame_000735.png",
+   "size": [
+    1920,
+    1080
+   ],
+   "sha256": "9533dead344a5a4cded59b919cec0f562f093ae0df5c306286ccb6afd3a672f8",
+   "units": [],
+   "classes": {},
+   "dhash_min_dist_train_same_video": 3,
+   "arm": "M"
+  },
+  "C03_A01_frame_000186": {
+   "positive": true,
+   "main_class": "crushed",
+   "n_defects": 1,
+   "video": "C03_A01",
+   "path": "data/raw/cableinspect_ad/Cable_3/images/01/C03_A01_frame_000186.png",
+   "size": [
+    1920,
+    1080
+   ],
+   "sha256": "32c914f1d7980f31ec7ddc2cd1c73d39073ca6c2dd6963f3bc86dd3c4e8917da",
+   "units": [
+    "C03:084_01"
+   ],
+   "classes": {
+    "crushed": 1
+   },
+   "dhash_min_dist_train_same_video": 4,
+   "arm": "D"
+  },
+  "C03_A01_frame_000477": {
+   "positive": false,
+   "main_class": null,
+   "n_defects": 0,
+   "video": "C03_A01",
+   "path": "data/raw/cableinspect_ad/Cable_3/images/01/C03_A01_frame_000477.png",
+   "size": [
+    1920,
+    1080
+   ],
+   "sha256": "d832c51de8824dd7920674746ce09c3eea909f7dbeed5e1971fb54ff3e34c9e6",
+   "units": [],
+   "classes": {},
+   "dhash_min_dist_train_same_video": 3,
+   "arm": "D"
+  },
+  "C03_A01_frame_000723": {
+   "positive": false,
+   "main_class": null,
+   "n_defects": 0,
+   "video": "C03_A01",
+   "path": "data/raw/cableinspect_ad/Cable_3/images/01/C03_A01_frame_000723.png",
+   "size": [
+    1920,
+    1080
+   ],
+   "sha256": "30fcf3e679e7eec1520f23c20fcdf9231a60bcf119df228027a2fc72486bd2ab",
+   "units": [],
+   "classes": {},
+   "dhash_min_dist_train_same_video": 6,
+   "arm": "M"
+  },
+  "C03_A02_frame_000241": {
+   "positive": true,
+   "main_class": "deposit",
+   "n_defects": 2,
+   "video": "C03_A02",
+   "path": "data/raw/cableinspect_ad/Cable_3/images/02/C03_A02_frame_000241.png",
+   "size": [
+    1920,
+    1080
+   ],
+   "sha256": "54b0983e8ebeaf00ccb8bd621757315f19a114a790a839858f4b934bd889b159",
+   "units": [
+    "C03:085_00",
+    "C03:085_01"
+   ],
+   "classes": {
+    "deposit": 2
+   },
+   "dhash_min_dist_train_same_video": 5,
+   "arm": "M"
+  },
+  "C03_A02_frame_000250": {
+   "positive": true,
+   "main_class": "deposit",
+   "n_defects": 1,
+   "video": "C03_A02",
+   "path": "data/raw/cableinspect_ad/Cable_3/images/02/C03_A02_frame_000250.png",
+   "size": [
+    1920,
+    1080
+   ],
+   "sha256": "5248f7cdb6598cc37ef86223709f269a9e8b122800340b747f93896468662ef3",
+   "units": [
+    "C03:085_01"
+   ],
+   "classes": {
+    "deposit": 1
+   },
+   "dhash_min_dist_train_same_video": 3,
+   "arm": "D"
+  },
+  "C03_A03_frame_000519": {
+   "positive": true,
+   "main_class": "deposit",
+   "n_defects": 1,
+   "video": "C03_A03",
+   "path": "data/raw/cableinspect_ad/Cable_3/images/03/C03_A03_frame_000519.png",
+   "size": [
+    1920,
+    1080
+   ],
+   "sha256": "3cd9c3ff2486f7ac4c5332e969cbddbf4274ba203682545dc1dfd2d10c820efe",
+   "units": [
+    "C03:092_02"
+   ],
+   "classes": {
+    "deposit": 1
+   },
+   "dhash_min_dist_train_same_video": 4,
+   "arm": "M"
+  },
+  "C03_B02_frame_000240": {
+   "positive": false,
+   "main_class": null,
+   "n_defects": 0,
+   "video": "C03_B02",
+   "path": "data/raw/cableinspect_ad/Cable_3/images/02/C03_B02_frame_000240.png",
+   "size": [
+    1920,
+    1080
+   ],
+   "sha256": "c3ba8580265528a3a793a218cbeab9289893538dd40f339df91f600d6fa30a04",
+   "units": [],
+   "classes": {},
+   "dhash_min_dist_train_same_video": 4,
+   "arm": "D"
+  },
+  "C03_B02_frame_000369": {
+   "positive": false,
+   "main_class": null,
+   "n_defects": 0,
+   "video": "C03_B02",
+   "path": "data/raw/cableinspect_ad/Cable_3/images/02/C03_B02_frame_000369.png",
+   "size": [
+    1920,
+    1080
+   ],
+   "sha256": "e346bc9cd2bdfd113482c947574f9ff29dbd8e2433173da96156a0a49b4439af",
+   "units": [],
+   "classes": {},
+   "dhash_min_dist_train_same_video": 3,
+   "arm": "M"
+  },
+  "C03_B03_frame_000030": {
+   "positive": false,
+   "main_class": null,
+   "n_defects": 0,
+   "video": "C03_B03",
+   "path": "data/raw/cableinspect_ad/Cable_3/images/03/C03_B03_frame_000030.png",
+   "size": [
+    1920,
+    1080
+   ],
+   "sha256": "113203d9c48b6974d1440c85100942ee824de7d304dad80f1515cea24a831efa",
+   "units": [],
+   "classes": {},
+   "dhash_min_dist_train_same_video": 4,
+   "arm": "M"
+  },
+  "C03_B03_frame_000384": {
+   "positive": false,
+   "main_class": null,
+   "n_defects": 0,
+   "video": "C03_B03",
+   "path": "data/raw/cableinspect_ad/Cable_3/images/03/C03_B03_frame_000384.png",
+   "size": [
+    1920,
+    1080
+   ],
+   "sha256": "155571158bf9e1c677ac2941446c98a2e195f25af651c587171488e830b2d7ac",
+   "units": [],
+   "classes": {},
+   "dhash_min_dist_train_same_video": 4,
+   "arm": "D"
+  }
+ },
+ "M": [
+  "C01_A02_frame_000423",
+  "C01_A03_frame_000249",
+  "C01_A03_frame_000664",
+  "C01_B02_frame_000039",
+  "C01_B02_frame_000372",
+  "C01_B03_frame_000183",
+  "C01_B03_frame_000559",
+  "C02_A01_frame_000101",
+  "C02_A02_frame_000246",
+  "C02_A02_frame_000624",
+  "C02_A02_frame_000684",
+  "C02_A03_frame_000338",
+  "C02_A03_frame_000809",
+  "C02_B02_frame_000197",
+  "C02_B03_frame_000735",
+  "C03_A01_frame_000723",
+  "C03_A02_frame_000241",
+  "C03_A03_frame_000519",
+  "C03_B02_frame_000369",
+  "C03_B03_frame_000030"
+ ],
+ "D": [
+  "C01_A01_frame_000138",
+  "C01_A02_frame_000651",
+  "C01_A03_frame_000108",
+  "C01_B02_frame_000243",
+  "C02_A01_frame_000188",
+  "C02_A01_frame_000272",
+  "C02_A02_frame_000534",
+  "C02_A03_frame_000314",
+  "C02_A03_frame_000884",
+  "C02_B01_frame_000328",
+  "C02_B02_frame_000272",
+  "C02_B02_frame_000401",
+  "C02_B02_frame_000686",
+  "C02_B03_frame_000321",
+  "C02_B03_frame_000477",
+  "C03_A01_frame_000186",
+  "C03_A01_frame_000477",
+  "C03_A02_frame_000250",
+  "C03_B02_frame_000240",
+  "C03_B03_frame_000384"
+ ],
+ "pairs": [
+  [
+   "C02_A03_frame_000809",
+   "C02_A02_frame_000534"
+  ],
+  [
+   "C02_A02_frame_000624",
+   "C02_B03_frame_000321"
+  ],
+  [
+   "C01_B02_frame_000372",
+   "C03_A01_frame_000186"
+  ],
+  [
+   "C01_B03_frame_000183",
+   "C02_B01_frame_000328"
+  ],
+  [
+   "C01_A03_frame_000249",
+   "C01_A01_frame_000138"
+  ],
+  [
+   "C03_A03_frame_000519",
+   "C03_A02_frame_000250"
+  ],
+  [
+   "C03_A02_frame_000241",
+   "C02_B02_frame_000401"
+  ],
+  [
+   "C01_B03_frame_000559",
+   "C02_A01_frame_000272"
+  ],
+  [
+   "C02_A02_frame_000684",
+   "C02_A03_frame_000314"
+  ],
+  [
+   "C02_A02_frame_000246",
+   "C02_B02_frame_000272"
+  ],
+  [
+   "C01_A02_frame_000423",
+   "C01_A02_frame_000651"
+  ],
+  [
+   "C01_A03_frame_000664",
+   "C01_A03_frame_000108"
+  ],
+  [
+   "C01_B02_frame_000039",
+   "C01_B02_frame_000243"
+  ],
+  [
+   "C02_A01_frame_000101",
+   "C02_A01_frame_000188"
+  ],
+  [
+   "C02_A03_frame_000338",
+   "C02_A03_frame_000884"
+  ],
+  [
+   "C02_B02_frame_000197",
+   "C02_B02_frame_000686"
+  ],
+  [
+   "C02_B03_frame_000735",
+   "C02_B03_frame_000477"
+  ],
+  [
+   "C03_A01_frame_000723",
+   "C03_A01_frame_000477"
+  ],
+  [
+   "C03_B02_frame_000369",
+   "C03_B02_frame_000240"
+  ],
+  [
+   "C03_B03_frame_000030",
+   "C03_B03_frame_000384"
+  ]
+ ],
+ "per_arm": {
+  "M": {
+   "frames": 20,
+   "positive": 10,
+   "units": 12,
+   "boxes_per_class": {
+    "deposit": 4,
+    "crushed": 2,
+    "spaced_strand": 4,
+    "welded_strand": 1,
+    "broken_strand": 2,
+    "bent_strand": 1
+   }
+  },
+  "D": {
+   "frames": 20,
+   "positive": 10,
+   "units": 10,
+   "boxes_per_class": {
+    "deposit": 2,
+    "spaced_strand": 3,
+    "broken_strand": 4,
+    "crushed": 2,
+    "long_scratch": 1
+   }
+  }
+ },
+ "manifest_hash": "28844b0d3402ebfd1047452a5a3bac0e62e496962e47fcf536344913818f14cc"
+}
