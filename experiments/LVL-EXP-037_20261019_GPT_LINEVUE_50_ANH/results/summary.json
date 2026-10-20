@@ -1,0 +1,1008 @@
+{
+ "model": "gpt-6.1-sol",
+ "calls": {
+  "total": 750,
+  "ok": 750,
+  "errors": 0,
+  "tokens_in": 1927050,
+  "tokens_out": 125170,
+  "sec_median": 6.82,
+  "by_arm": {
+   "L50|A-box": 50,
+   "L50|A-point": 50,
+   "L50|R": 50,
+   "H20|A-box": 20,
+   "H20|A-point": 20,
+   "H20|J-box": 140,
+   "H20|J-point": 140,
+   "H20|Jd-box": 140,
+   "H20|Jd-point": 140
+  }
+ },
+ "L50": {
+  "A-box": {
+   "n": 50,
+   "TP": 16,
+   "FP": 7,
+   "FN": 9,
+   "TN": 18,
+   "P": 0.696,
+   "R": 0.64,
+   "R_ci": [
+    0.445,
+    0.798
+   ],
+   "FPR": 0.28,
+   "FPR_ci": [
+    0.143,
+    0.476
+   ],
+   "unreadable": 0,
+   "boxes_per_flagged_image": 1.7,
+   "names_top": [
+    [
+     "surface abrasion",
+     12
+    ],
+    [
+     "surface gouge",
+     6
+    ],
+    [
+     "surface gouges",
+     4
+    ],
+    [
+     "surface scratch",
+     4
+    ],
+    [
+     "strand damage",
+     3
+    ],
+    [
+     "strand gouging",
+     3
+    ],
+    [
+     "longitudinal scratches",
+     2
+    ],
+    [
+     "strand abrasion",
+     2
+    ],
+    [
+     "foreign material",
+     1
+    ],
+    [
+     "corrosion",
+     1
+    ],
+    [
+     "deep scratch",
+     1
+    ]
+   ],
+   "names_anomaly_top": [
+    [
+     "surface abrasion",
+     12
+    ],
+    [
+     "surface scratch",
+     4
+    ],
+    [
+     "longitudinal scratches",
+     2
+    ],
+    [
+     "strand abrasion",
+     2
+    ],
+    [
+     "surface gouge",
+     2
+    ],
+    [
+     "surface gouges",
+     1
+    ],
+    [
+     "foreign material",
+     1
+    ]
+   ],
+   "names_good_top": [
+    [
+     "surface gouge",
+     4
+    ],
+    [
+     "strand damage",
+     3
+    ],
+    [
+     "surface gouges",
+     3
+    ],
+    [
+     "strand gouging",
+     3
+    ],
+    [
+     "corrosion",
+     1
+    ],
+    [
+     "deep scratch",
+     1
+    ]
+   ]
+  },
+  "A-point": {
+   "n": 50,
+   "TP": 17,
+   "FP": 8,
+   "FN": 8,
+   "TN": 17,
+   "P": 0.68,
+   "R": 0.68,
+   "R_ci": [
+    0.484,
+    0.828
+   ],
+   "FPR": 0.32,
+   "FPR_ci": [
+    0.172,
+    0.516
+   ],
+   "unreadable": 0,
+   "boxes_per_flagged_image": 1.72,
+   "names_top": [
+    [
+     "surface abrasion",
+     15
+    ],
+    [
+     "surface gouge",
+     13
+    ],
+    [
+     "strand abrasion",
+     6
+    ],
+    [
+     "strand damage",
+     2
+    ],
+    [
+     "surface gouges",
+     1
+    ],
+    [
+     "strand gouging",
+     1
+    ],
+    [
+     "surface nick",
+     1
+    ],
+    [
+     "strand gouge",
+     1
+    ],
+    [
+     "strand nick",
+     1
+    ],
+    [
+     "corrosion",
+     1
+    ],
+    [
+     "surface gouging",
+     1
+    ]
+   ],
+   "names_anomaly_top": [
+    [
+     "surface abrasion",
+     14
+    ],
+    [
+     "surface gouge",
+     6
+    ],
+    [
+     "strand abrasion",
+     2
+    ],
+    [
+     "surface gouges",
+     1
+    ],
+    [
+     "strand gouging",
+     1
+    ],
+    [
+     "surface nick",
+     1
+    ],
+    [
+     "strand gouge",
+     1
+    ]
+   ],
+   "names_good_top": [
+    [
+     "surface gouge",
+     7
+    ],
+    [
+     "strand abrasion",
+     4
+    ],
+    [
+     "strand damage",
+     2
+    ],
+    [
+     "strand nick",
+     1
+    ],
+    [
+     "surface abrasion",
+     1
+    ],
+    [
+     "corrosion",
+     1
+    ],
+    [
+     "surface gouging",
+     1
+    ]
+   ]
+  },
+  "R": {
+   "n": 50,
+   "TP": 17,
+   "FP": 8,
+   "FN": 8,
+   "TN": 17,
+   "P": 0.68,
+   "R": 0.68,
+   "R_ci": [
+    0.484,
+    0.828
+   ],
+   "FPR": 0.32,
+   "FPR_ci": [
+    0.172,
+    0.516
+   ],
+   "unreadable": 0,
+   "boxes_per_flagged_image": 1.64,
+   "names_top": [
+    [
+     "surface abrasion",
+     11
+    ],
+    [
+     "surface gouge",
+     7
+    ],
+    [
+     "strand gouge",
+     6
+    ],
+    [
+     "surface scratch",
+     4
+    ],
+    [
+     "strand abrasion",
+     4
+    ],
+    [
+     "surface gouges",
+     2
+    ],
+    [
+     "strand damage",
+     2
+    ],
+    [
+     "abrasion",
+     1
+    ],
+    [
+     "surface scratches",
+     1
+    ],
+    [
+     "tape wrapping",
+     1
+    ],
+    [
+     "corrosion",
+     1
+    ],
+    [
+     "surface scoring",
+     1
+    ]
+   ],
+   "names_anomaly_top": [
+    [
+     "surface abrasion",
+     9
+    ],
+    [
+     "surface gouge",
+     6
+    ],
+    [
+     "surface scratch",
+     4
+    ],
+    [
+     "strand abrasion",
+     3
+    ],
+    [
+     "surface gouges",
+     2
+    ],
+    [
+     "abrasion",
+     1
+    ],
+    [
+     "surface scratches",
+     1
+    ],
+    [
+     "tape wrapping",
+     1
+    ]
+   ],
+   "names_good_top": [
+    [
+     "strand gouge",
+     6
+    ],
+    [
+     "strand damage",
+     2
+    ],
+    [
+     "surface abrasion",
+     2
+    ],
+    [
+     "corrosion",
+     1
+    ],
+    [
+     "surface gouge",
+     1
+    ],
+    [
+     "surface scoring",
+     1
+    ],
+    [
+     "strand abrasion",
+     1
+    ]
+   ]
+  },
+  "stability_A_vs_R": {
+   "same_flag": "46/50",
+   "name_jaccard_mean": 0.455,
+   "box_best_iou_mean": 0.795,
+   "n_images_both_boxes": 22
+  },
+  "vs_qwen4b_exp036_20": {
+   "n": 20,
+   "qwen4b": {
+    "n": 20,
+    "TP": 10,
+    "FP": 10,
+    "FN": 0,
+    "TN": 0,
+    "P": 0.5,
+    "R": 1.0,
+    "R_ci": [
+     0.722,
+     1.0
+    ],
+    "FPR": 1.0,
+    "FPR_ci": [
+     0.722,
+     1.0
+    ]
+   },
+   "gpt_A_box": {
+    "n": 20,
+    "TP": 7,
+    "FP": 4,
+    "FN": 3,
+    "TN": 6,
+    "P": 0.636,
+    "R": 0.7,
+    "R_ci": [
+     0.397,
+     0.892
+    ],
+    "FPR": 0.4,
+    "FPR_ci": [
+     0.168,
+     0.687
+    ]
+   },
+   "qwen_mask_frac_median": 0.05585
+  },
+  "A_box_mask_frac_median": 0.0015
+ },
+ "H20": {
+  "n_frames": 20,
+  "n_gold": 20,
+  "n_gold_mask": 8,
+  "GPT A-box (khong lop)": {
+   "TP": 11,
+   "FP": 1,
+   "FN": 9,
+   "P": 0.917,
+   "R": 0.55,
+   "F1": 0.687,
+   "mask_mIoU_gold": 0.425,
+   "n_gold_mask": 8,
+   "mask_ious": [
+    0.738,
+    0.081,
+    0.0,
+    0.673,
+    0.738,
+    0.846,
+    0.0,
+    0.325
+   ],
+   "point_in_gold_box": null,
+   "n_pred": 12
+  },
+  "GPT A-point (khong lop)": {
+   "TP": 6,
+   "FP": 11,
+   "FN": 14,
+   "P": 0.353,
+   "R": 0.3,
+   "F1": 0.324,
+   "mask_mIoU_gold": 0.137,
+   "n_gold_mask": 8,
+   "mask_ious": [
+    0.299,
+    0.06,
+    0.0,
+    0.041,
+    0.596,
+    0.079,
+    0.001,
+    0.02
+   ],
+   "point_in_gold_box": "13/17",
+   "n_pred": 17
+  },
+  "GPT J-box (theo lop)": {
+   "TP": 11,
+   "FP": 77,
+   "FN": 9,
+   "P": 0.125,
+   "R": 0.55,
+   "F1": 0.204,
+   "mask_mIoU_gold": 0.431,
+   "n_gold_mask": 8,
+   "mask_ious": [
+    0.739,
+    0.075,
+    0.259,
+    0.67,
+    0.736,
+    0.846,
+    0.002,
+    0.124
+   ],
+   "point_in_gold_box": null,
+   "n_pred": 88,
+   "wrong_class_boxes": 32,
+   "wrong_class_rate": 0.364,
+   "per_class": {
+    "bent_strand": {
+     "TP": 0,
+     "FP": 10,
+     "FN": 0
+    },
+    "broken_strand": {
+     "TP": 0,
+     "FP": 9,
+     "FN": 0
+    },
+    "crushed": {
+     "TP": 1,
+     "FP": 9,
+     "FN": 1
+    },
+    "deposit": {
+     "TP": 4,
+     "FP": 9,
+     "FN": 3
+    },
+    "welded_strand": {
+     "TP": 2,
+     "FP": 17,
+     "FN": 0
+    },
+    "spaced_strand": {
+     "TP": 0,
+     "FP": 11,
+     "FN": 4
+    },
+    "long_scratch": {
+     "TP": 4,
+     "FP": 12,
+     "FN": 1
+    }
+   },
+   "absent_class_calls_flagged": "61/121"
+  },
+  "GPT J-point (theo lop)": {
+   "TP": 6,
+   "FP": 106,
+   "FN": 14,
+   "P": 0.054,
+   "R": 0.3,
+   "F1": 0.091,
+   "mask_mIoU_gold": 0.163,
+   "n_gold_mask": 8,
+   "mask_ious": [
+    0.303,
+    0.06,
+    0.029,
+    0.043,
+    0.586,
+    0.079,
+    0.001,
+    0.202
+   ],
+   "point_in_gold_box": "18/112",
+   "n_pred": 112,
+   "wrong_class_boxes": 21,
+   "wrong_class_rate": 0.188,
+   "per_class": {
+    "bent_strand": {
+     "TP": 0,
+     "FP": 11,
+     "FN": 0
+    },
+    "broken_strand": {
+     "TP": 0,
+     "FP": 18,
+     "FN": 0
+    },
+    "crushed": {
+     "TP": 0,
+     "FP": 11,
+     "FN": 2
+    },
+    "deposit": {
+     "TP": 3,
+     "FP": 12,
+     "FN": 4
+    },
+    "long_scratch": {
+     "TP": 1,
+     "FP": 16,
+     "FN": 4
+    },
+    "welded_strand": {
+     "TP": 2,
+     "FP": 20,
+     "FN": 0
+    },
+    "spaced_strand": {
+     "TP": 0,
+     "FP": 18,
+     "FN": 4
+    }
+   },
+   "absent_class_calls_flagged": "68/121"
+  },
+  "GPT Jd-box (theo lop)": {
+   "TP": 13,
+   "FP": 98,
+   "FN": 7,
+   "P": 0.117,
+   "R": 0.65,
+   "F1": 0.198,
+   "mask_mIoU_gold": 0.433,
+   "n_gold_mask": 8,
+   "mask_ious": [
+    0.738,
+    0.08,
+    0.274,
+    0.667,
+    0.731,
+    0.846,
+    0.004,
+    0.122
+   ],
+   "point_in_gold_box": null,
+   "n_pred": 111,
+   "wrong_class_boxes": 34,
+   "wrong_class_rate": 0.306,
+   "per_class": {
+    "broken_strand": {
+     "TP": 0,
+     "FP": 13,
+     "FN": 0
+    },
+    "crushed": {
+     "TP": 1,
+     "FP": 21,
+     "FN": 1
+    },
+    "deposit": {
+     "TP": 4,
+     "FP": 19,
+     "FN": 3
+    },
+    "welded_strand": {
+     "TP": 2,
+     "FP": 10,
+     "FN": 0
+    },
+    "spaced_strand": {
+     "TP": 2,
+     "FP": 11,
+     "FN": 2
+    },
+    "long_scratch": {
+     "TP": 4,
+     "FP": 15,
+     "FN": 1
+    },
+    "bent_strand": {
+     "TP": 0,
+     "FP": 9,
+     "FN": 0
+    }
+   },
+   "absent_class_calls_flagged": "69/121"
+  },
+  "GPT Jd-point (theo lop)": {
+   "TP": 7,
+   "FP": 130,
+   "FN": 13,
+   "P": 0.051,
+   "R": 0.35,
+   "F1": 0.089,
+   "mask_mIoU_gold": 0.153,
+   "n_gold_mask": 8,
+   "mask_ious": [
+    0.3,
+    0.06,
+    0.029,
+    0.042,
+    0.604,
+    0.079,
+    0.001,
+    0.113
+   ],
+   "point_in_gold_box": "16/137",
+   "n_pred": 137,
+   "wrong_class_boxes": 20,
+   "wrong_class_rate": 0.146,
+   "per_class": {
+    "broken_strand": {
+     "TP": 0,
+     "FP": 21,
+     "FN": 0
+    },
+    "crushed": {
+     "TP": 0,
+     "FP": 24,
+     "FN": 2
+    },
+    "deposit": {
+     "TP": 3,
+     "FP": 22,
+     "FN": 4
+    },
+    "long_scratch": {
+     "TP": 1,
+     "FP": 32,
+     "FN": 4
+    },
+    "welded_strand": {
+     "TP": 2,
+     "FP": 7,
+     "FN": 0
+    },
+    "spaced_strand": {
+     "TP": 1,
+     "FP": 12,
+     "FN": 3
+    },
+    "bent_strand": {
+     "TP": 0,
+     "FP": 12,
+     "FN": 0
+    }
+   },
+   "absent_class_calls_flagged": "70/121"
+  },
+  "Qwen qwen2b_box (theo lop, luu EXP-005 / 008)": {
+   "TP": 5,
+   "FP": 138,
+   "FN": 15,
+   "P": 0.035,
+   "R": 0.25,
+   "F1": 0.061,
+   "mask_mIoU_gold": 0.311,
+   "n_gold_mask": 8,
+   "mask_ious": [
+    0.038,
+    0.1,
+    0.029,
+    0.679,
+    0.707,
+    0.846,
+    0.0,
+    0.085
+   ],
+   "point_in_gold_box": null,
+   "n_pred": 143,
+   "wrong_class_boxes": 23,
+   "wrong_class_rate": 0.161,
+   "per_class": {
+    "bent_strand": {
+     "TP": 0,
+     "FP": 20,
+     "FN": 0
+    },
+    "broken_strand": {
+     "TP": 0,
+     "FP": 21,
+     "FN": 0
+    },
+    "crushed": {
+     "TP": 0,
+     "FP": 21,
+     "FN": 2
+    },
+    "deposit": {
+     "TP": 3,
+     "FP": 18,
+     "FN": 4
+    },
+    "long_scratch": {
+     "TP": 1,
+     "FP": 19,
+     "FN": 4
+    },
+    "spaced_strand": {
+     "TP": 0,
+     "FP": 20,
+     "FN": 4
+    },
+    "welded_strand": {
+     "TP": 1,
+     "FP": 19,
+     "FN": 1
+    }
+   }
+  },
+  "Qwen qwen4b_box (theo lop, luu EXP-005 / 008)": {
+   "TP": 5,
+   "FP": 109,
+   "FN": 15,
+   "P": 0.044,
+   "R": 0.25,
+   "F1": 0.075,
+   "mask_mIoU_gold": 0.22,
+   "n_gold_mask": 8,
+   "mask_ious": [
+    0.019,
+    0.17,
+    0.029,
+    0.036,
+    0.577,
+    0.847,
+    0.0,
+    0.079
+   ],
+   "point_in_gold_box": null,
+   "n_pred": 114,
+   "wrong_class_boxes": 23,
+   "wrong_class_rate": 0.202,
+   "per_class": {
+    "bent_strand": {
+     "TP": 0,
+     "FP": 19,
+     "FN": 0
+    },
+    "broken_strand": {
+     "TP": 0,
+     "FP": 16,
+     "FN": 0
+    },
+    "crushed": {
+     "TP": 0,
+     "FP": 19,
+     "FN": 2
+    },
+    "deposit": {
+     "TP": 3,
+     "FP": 13,
+     "FN": 4
+    },
+    "long_scratch": {
+     "TP": 0,
+     "FP": 20,
+     "FN": 5
+    },
+    "spaced_strand": {
+     "TP": 0,
+     "FP": 20,
+     "FN": 4
+    },
+    "welded_strand": {
+     "TP": 2,
+     "FP": 2,
+     "FN": 0
+    }
+   }
+  },
+  "Qwen qwen2b_point (theo lop, luu EXP-005 / 008)": {
+   "TP": 3,
+   "FP": 107,
+   "FN": 17,
+   "P": 0.027,
+   "R": 0.15,
+   "F1": 0.046,
+   "mask_mIoU_gold": 0.087,
+   "n_gold_mask": 8,
+   "mask_ious": [
+    0.363,
+    0.06,
+    0.0,
+    0.045,
+    0.071,
+    0.079,
+    0.0,
+    0.078
+   ],
+   "point_in_gold_box": "12/110",
+   "n_pred": 110,
+   "wrong_class_boxes": 29,
+   "wrong_class_rate": 0.264,
+   "per_class": {
+    "bent_strand": {
+     "TP": 0,
+     "FP": 19,
+     "FN": 0
+    },
+    "broken_strand": {
+     "TP": 0,
+     "FP": 20,
+     "FN": 0
+    },
+    "crushed": {
+     "TP": 0,
+     "FP": 18,
+     "FN": 2
+    },
+    "deposit": {
+     "TP": 1,
+     "FP": 13,
+     "FN": 6
+    },
+    "long_scratch": {
+     "TP": 1,
+     "FP": 17,
+     "FN": 4
+    },
+    "welded_strand": {
+     "TP": 1,
+     "FP": 18,
+     "FN": 1
+    },
+    "spaced_strand": {
+     "TP": 0,
+     "FP": 2,
+     "FN": 4
+    }
+   }
+  },
+  "Qwen qwen4b_point (theo lop, luu EXP-005 / 008)": {
+   "TP": 6,
+   "FP": 158,
+   "FN": 14,
+   "P": 0.037,
+   "R": 0.3,
+   "F1": 0.065,
+   "mask_mIoU_gold": 0.1,
+   "n_gold_mask": 8,
+   "mask_ious": [
+    0.005,
+    0.06,
+    0.029,
+    0.044,
+    0.584,
+    0.0,
+    0.0,
+    0.077
+   ],
+   "point_in_gold_box": "14/164",
+   "n_pred": 164,
+   "wrong_class_boxes": 25,
+   "wrong_class_rate": 0.152,
+   "per_class": {
+    "bent_strand": {
+     "TP": 0,
+     "FP": 8,
+     "FN": 0
+    },
+    "broken_strand": {
+     "TP": 0,
+     "FP": 10,
+     "FN": 0
+    },
+    "crushed": {
+     "TP": 0,
+     "FP": 17,
+     "FN": 2
+    },
+    "deposit": {
+     "TP": 3,
+     "FP": 13,
+     "FN": 4
+    },
+    "long_scratch": {
+     "TP": 1,
+     "FP": 19,
+     "FN": 4
+    },
+    "spaced_strand": {
+     "TP": 0,
+     "FP": 90,
+     "FN": 4
+    },
+    "welded_strand": {
+     "TP": 2,
+     "FP": 1,
+     "FN": 0
+    }
+   }
+  },
+  "Tran SAM 3 (box chuyen gia)": {
+   "mask_mIoU_gold": 0.483,
+   "n_gold_mask": 8,
+   "mask_ious": [
+    0.766,
+    0.079,
+    0.344,
+    0.684,
+    0.729,
+    0.847,
+    0.214,
+    0.197
+   ]
+  }
+ }
+}

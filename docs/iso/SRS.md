@@ -117,7 +117,7 @@ Mỗi dòng truy về **một ô slide** (§0). Khi một FID làm xong yêu c�
 ### P1 — Việc Phase 1 (SL3)
 | ID | Yêu cầu | Ô slide | BO | Ưu tiên | FID | Trạng thái |
 |---|---|---|---|---|---|---|
-| SRS-P1-001 | SHALL thử **GPT** trên **dữ liệu LineVue**, mẫu nhỏ **~50 ảnh**, **kiểm bằng mắt** chất lượng kết quả | SL3-1 | BO-01 | Must | — | **ĐỔI → test bàn giao 50 ảnh — QĐ 65** (Andy #1025, 2026-10-19): không thử GPT lúc xây dựng (QĐ 59 / 64); 50 ảnh LineVue chọn mù từ phần khoá, chỉ chạy **khi bàn giao**, kiểm bằng mắt + số cấp ảnh |
+| SRS-P1-001 | SHALL thử **GPT** trên **dữ liệu LineVue**, mẫu nhỏ **~50 ảnh**, **kiểm bằng mắt** chất lượng kết quả | SL3-1 | BO-01 | Must | — | **ĐỔI → test bàn giao 50 ảnh — QĐ 65** (Andy #1025, 2026-10-19): không thử GPT lúc xây dựng (QĐ 59 / 64); 50 ảnh LineVue chọn mù từ phần khoá, chỉ chạy **khi bàn giao**, kiểm bằng mắt + số cấp ảnh · **QĐ 66** (Andy #1037 / #1054, 2026-10-19): mở lại thử GPT lúc xây dựng = LVL-EXP-037 (50 ảnh `train_dev` + Hydro DEV20); 50 ảnh bàn giao giữ |
 | SRS-P1-002 | SHALL đánh giá **VLM mở họ Qwen** chạy **tại chỗ** | SL3-2 | BO-06 | Must | — | chưa làm |
 | SRS-P1-003 | SHALL **đo hiệu năng thực thi tại chỗ** (*benchmark local execution performance*) | SL3-2 | BO-06 | Must | — | chưa làm |
 | SRS-P1-004 | SHALL **so độ chính xác bounding box** của Qwen với **model độc quyền** | SL3-2 | BO-06 | Must | — | chưa làm |

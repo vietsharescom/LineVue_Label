@@ -1,0 +1,59 @@
+# LVL-EXP-037 v1.0 — tham so CHOT TRUOC khi chay (README §2). Prompt tieng Anh gui GPT; box va point 2 luot rieng (QD 35, Andy #1042).
+exp: LVL-EXP-037
+seed: 0
+
+data:
+  linevue:                                       # L50 — mau EXP-017 (train_dev 25 anomaly + 25 good)
+    dataset_card: LVL-DS-002
+    root: data/clean/LineVue_v1                  # bo sach (ngoai git)
+    manifest: projects/linevue/split/v4/manifest.json
+    role: train_dev                              # KHONG dung test / hold / 50 anh ban giao (QD 65)
+    sample_from: experiments/LVL-EXP-017_20261017_QWEN_ZEROSHOT_LINEVUE_IMAGE_LEVEL/results/images_sample50.txt
+  hydro:                                         # H20 — Hydro DEV20 (cong khai, co gold), cung 20 khung EXP-005 / 008
+    dataset_card: LVL-DS-001
+    frames: experiments/LVL-EXP-002_20261011_QWEN_ZEROSHOT_HYDRO_VAL_V03/frames_dev20.txt
+
+api:
+  env_file: docs/.env                            # script doc khoa, KHONG in / ghi log; Claude khong mo tep
+  key_var: "API Key"                              # ten bien duy nhat trong .env (V0, chi doc ten); OpenAI hay khong -> models.list kiem
+  model: gpt-6.1-sol                             # buoc 0 (#1055): moi nhat trong models.list, F1 cao nhat Hydro RPT-002
+  temperature: null                              # gpt-6.1-sol khong nhan temperature (buoc 0, V0)
+  max_output_tokens: 1024
+  image_detail: high
+scale: rel1000
+
+context: >-
+  This is an inspection image of an overhead power-line cable (stranded conductor).
+  Only consider the cable itself; ignore the background, clamps, bolts and support hardware.
+
+prompts:
+  A_box: >-
+    {context} Find every defect on the cable that may need repair. For each defect give one tight bounding box
+    and a short name (1-3 words) describing the defect. Coordinates are integers on a 0-1000 scale relative to the
+    image width and height. Output only a JSON list: [{{"bbox_2d": [x1, y1, x2, y2], "label": "<name>"}}].
+    If there is no defect, output [].
+  A_point: >-
+    {context} Find every defect on the cable that may need repair. For each defect give one point on the defect
+    and a short name (1-3 words) describing the defect. Coordinates are integers on a 0-1000 scale relative to the
+    image width and height. Output only a JSON list: [{{"point_2d": [x, y], "label": "<name>"}}].
+    If there is no defect, output [].
+  J_box: >-
+    {context} Find every instance of the defect type "{cls}" on the cable. For each instance give one tight
+    bounding box. Coordinates are integers on a 0-1000 scale relative to the image width and height. Output only
+    a JSON list: [{{"bbox_2d": [x1, y1, x2, y2], "label": "{cls}"}}]. If there is no "{cls}", output [].
+  J_point: >-
+    {context} Find every instance of the defect type "{cls}" on the cable. For each instance give one point on it.
+    Coordinates are integers on a 0-1000 scale relative to the image width and height. Output only a JSON list:
+    [{{"point_2d": [x, y], "label": "{cls}"}}]. If there is no "{cls}", output [].
+  Jd_suffix: ' Definition of "{cls}": {definition}'
+
+classes:                                         # README §2b — nguyen van CAL-RPT-022 v1.1 §3 (Table S1 bai bao CableInspect-AD)
+  spaced strand: "Strands separated. Light: gap opens but the inner layer is not visible. Important: the next inner layer of strands is visible."
+  deposit: "Foreign material on the surface. Light: smaller than the width of one strand. Important: larger than one strand width."
+  broken strand: "Partial: strand deformed but still continuous. Complete: fully broken but still in place. Extracted: broken and sticking out of the cable."
+  long scratch: "Elongated abrasion along the strands. Light: scratch narrower than 1/3 of a strand width. Important: wider than 1/3."
+  crushed: "Strands flattened / dented. Light: dented area smaller than one strand width. Important: larger."
+  welded strand: "Strands fused (arc / heat). Superficial: strands still individually recognisable. Partial: strands stuck together. Deep: a strand is fully cut by the weld."
+  bent strand: "Strand bent out of its lay. Light: deformation smaller than one strand width. Important: larger."
+
+segmenter: {name: sam3_tracker, model_id: facebook/sam3, model_dir: "D:/Auto_Label/models/sam3", precision: fp16}

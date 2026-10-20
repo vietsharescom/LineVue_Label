@@ -1,0 +1,12 @@
+# LVL-EXP-038 v1.0 — tham so CHOT truoc khi chay (README §2). Luat lay goi y (khong phai nguong phat hien).
+exp: LVL-EXP-038
+data:
+  root: data/clean/LineVue_v1                     # 50 anh = mau EXP-017 / 037 (lay qua exp037.l50)
+s2: {model: gpt-6.1-sol, zoom: 2}                 # GPT A-box tren dai cap cat theo crop_xyxy (EXP-022), phong to x2
+s35: {percentile: 95, max_regions: 3, cable_cell_frac: 0.3}   # o luoi 23 x 42 (EXP-031), chi o co >= 30 % la cap
+s6: {ckpt: runs/LVL-EXP-010/full/box_s0/checkpoint_best_total.pth, threshold: 0.2}   # EXP-010 chon 0,35 tren TRAIN-VAL; ha de nhieu goi y
+s7: {dir: runs/LVL-EXP-010/full/m2f_s0/best, size: [1024, 576], min_score: 0.1, max_per_image: 5}
+merge: {iou: 0.5, dilate_px: 20, max_len_frac: 0.6, max_per_image: 10}
+segmenter: {name: sam3_tracker, model_id: facebook/sam3, model_dir: "D:/Auto_Label/models/sam3", precision: fp16}
+cvat: {task_round1: linevue-exp038-gold-dev50-vong1, task_gold_en: linevue-gold-v1-review}
+seed: 20261019

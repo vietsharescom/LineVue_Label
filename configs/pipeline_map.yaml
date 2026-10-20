@@ -37,8 +37,8 @@ tang:
          thieu: "0 lớp; cần ontology candidate (đa-LLM, QĐ 56) + khách xác nhận bằng ảnh"}
       - {id: l_s0, ten: "S0 tách cáp (Qwen box → SAM 3)", fid: [FID-012], exp: [EXP-022], trang_thai: ok,
          thieu: "882 + 572 ảnh có mask cáp"}
-      - {id: l_qwen_text, ten: "S1 tìm lỗi — Qwen hỏi bằng chữ", fid: [FID-011], exp: [EXP-017, EXP-018, EXP-028, EXP-036], trang_thai: mot_phan,
-         thieu: "gần đoán mò; EXP-036 prompt Andy (tìm + gọi tên, box → SAM 3): báo lỗi 20 / 20 ảnh, box cả cáp / bu-lông; EXP-028 (A3) chưa chạy"}
+      - {id: l_qwen_text, ten: "S1 tìm lỗi — Qwen hỏi bằng chữ", fid: [FID-011], exp: [EXP-017, EXP-018, EXP-028, EXP-036, EXP-037], trang_thai: mot_phan,
+         thieu: "gần đoán mò; EXP-036 prompt Andy (tìm + gọi tên, box → SAM 3): báo lỗi 20 / 20 ảnh, box cả cáp / bu-lông; EXP-028 (A3) chưa chạy; EXP-037 GPT-6.1 Sol: LineVue box trên cáp R 0,64 / FPR 0,28; Hydro box F1 0,69 (point 0,32), hỏi 1 lớp / lượt F1 0,20 — không phân lớp được"}
       - {id: l_qwen_knn, ten: "S1 tìm lỗi — so với ảnh tốt (Qwen-kNN)", fid: [FID-012], exp: [EXP-020, EXP-021, EXP-022, EXP-023, EXP-024, EXP-030, EXP-032], trang_thai: mot_phan,
          thieu: "AUROC trong lượt là thước chính (QĐ 39); chưa chọn biến thể (chờ pointing P0b)"}
       - {id: l_detector, ten: "S1 tìm lỗi — detector không chữ", fid: [FID-013], exp: [EXP-031], trang_thai: ok,
@@ -51,8 +51,8 @@ tang:
          thieu: "Qwen gọi 'normal'; anchors cần lớp + ảnh mẫu LineVue (từ polygon đợt 0 loai_vet)"}
       - {id: l_audit, ten: "Kiểm nhãn Good / Anomaly + Gold", fid: [FID-014], exp: [EXP-033], trang_thai: mot_phan,
          thieu: "bước 1–3 xong; đợt 0: task thử CVAT 26 / 27 — chờ Andy thử → 2 task thật"}
-      - {id: l_good, ten: "Good enough? / Gold vị trí", fid: [FID-005], exp: [], trang_thai: chua,
-         thieu: "cần Gold (sau đợt 0 + đợt 1)"}
+      - {id: l_good, ten: "Good enough? / Gold vị trí", fid: [FID-005, FID-003], exp: [EXP-038], trang_thai: mot_phan,
+         thieu: "Gold LineVue v1 (QĐ 67–69, EXP-038): 50 ảnh / 188 vết đóng băng; chưa xem lại 15 %; cần thêm ảnh lỗi rõ (James)"}
       - {id: l_stage1, ten: "Stage 1 nháp → người sửa CVAT", fid: [FID-006], exp: [], trang_thai: chua,
          thieu: "cần lớp + nháp đủ tốt (đường đi #947 bước 5)"}
       - {id: l_stage2, ten: "Stage 2", fid: [FID-007], exp: [], trang_thai: chua, thieu: "cần nhãn đã duyệt"}

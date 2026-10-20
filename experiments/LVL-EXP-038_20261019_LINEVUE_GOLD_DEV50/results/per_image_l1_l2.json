@@ -1,0 +1,502 @@
+[
+ {
+  "code": "G001",
+  "client": "good",
+  "andy": "Anomaly",
+  "gold": 3,
+  "l1_box": 1,
+  "l1_hit": 1,
+  "l2_box": 1,
+  "l2_hit": 1
+ },
+ {
+  "code": "G002",
+  "client": "anomaly",
+  "andy": "Anomaly",
+  "gold": 3,
+  "l1_box": 0,
+  "l1_hit": 0,
+  "l2_box": 1,
+  "l2_hit": 0
+ },
+ {
+  "code": "G003",
+  "client": "anomaly",
+  "andy": "Anomaly",
+  "gold": 7,
+  "l1_box": 1,
+  "l1_hit": 0,
+  "l2_box": 1,
+  "l2_hit": 0
+ },
+ {
+  "code": "G004",
+  "client": "good",
+  "andy": "Anomaly",
+  "gold": 3,
+  "l1_box": 0,
+  "l1_hit": 0,
+  "l2_box": 0,
+  "l2_hit": 0
+ },
+ {
+  "code": "G005",
+  "client": "anomaly",
+  "andy": "Anomaly",
+  "gold": 6,
+  "l1_box": 4,
+  "l1_hit": 4,
+  "l2_box": 4,
+  "l2_hit": 4
+ },
+ {
+  "code": "G006",
+  "client": "anomaly",
+  "andy": "Anomaly",
+  "gold": 8,
+  "l1_box": 1,
+  "l1_hit": 1,
+  "l2_box": 1,
+  "l2_hit": 1
+ },
+ {
+  "code": "G007",
+  "client": "anomaly",
+  "andy": "Anomaly",
+  "gold": 3,
+  "l1_box": 0,
+  "l1_hit": 0,
+  "l2_box": 0,
+  "l2_hit": 0
+ },
+ {
+  "code": "G008",
+  "client": "good",
+  "andy": "Anomaly",
+  "gold": 5,
+  "l1_box": 3,
+  "l1_hit": 3,
+  "l2_box": 4,
+  "l2_hit": 3
+ },
+ {
+  "code": "G009",
+  "client": "good",
+  "andy": "Anomaly",
+  "gold": 3,
+  "l1_box": 0,
+  "l1_hit": 0,
+  "l2_box": 0,
+  "l2_hit": 0
+ },
+ {
+  "code": "G010",
+  "client": "anomaly",
+  "andy": "Anomaly",
+  "gold": 2,
+  "l1_box": 0,
+  "l1_hit": 0,
+  "l2_box": 1,
+  "l2_hit": 1
+ },
+ {
+  "code": "G011",
+  "client": "good",
+  "andy": "Anomaly",
+  "gold": 7,
+  "l1_box": 0,
+  "l1_hit": 0,
+  "l2_box": 1,
+  "l2_hit": 1
+ },
+ {
+  "code": "G012",
+  "client": "anomaly",
+  "andy": "Anomaly",
+  "gold": 5,
+  "l1_box": 3,
+  "l1_hit": 3,
+  "l2_box": 4,
+  "l2_hit": 4
+ },
+ {
+  "code": "G013",
+  "client": "anomaly",
+  "andy": "Anomaly",
+  "gold": 3,
+  "l1_box": 1,
+  "l1_hit": 1,
+  "l2_box": 1,
+  "l2_hit": 1
+ },
+ {
+  "code": "G014",
+  "client": "good",
+  "andy": "Anomaly",
+  "gold": 2,
+  "l1_box": 0,
+  "l1_hit": 0,
+  "l2_box": 1,
+  "l2_hit": 1
+ },
+ {
+  "code": "G015",
+  "client": "anomaly",
+  "andy": "Anomaly",
+  "gold": 9,
+  "l1_box": 3,
+  "l1_hit": 2,
+  "l2_box": 8,
+  "l2_hit": 8
+ },
+ {
+  "code": "G016",
+  "client": "anomaly",
+  "andy": "Anomaly",
+  "gold": 6,
+  "l1_box": 1,
+  "l1_hit": 0,
+  "l2_box": 1,
+  "l2_hit": 0
+ },
+ {
+  "code": "G017",
+  "client": "good",
+  "andy": "Good",
+  "gold": 0,
+  "l1_box": 0,
+  "l1_hit": 0,
+  "l2_box": 0,
+  "l2_hit": 0
+ },
+ {
+  "code": "G018",
+  "client": "good",
+  "andy": "Anomaly",
+  "gold": 4,
+  "l1_box": 1,
+  "l1_hit": 1,
+  "l2_box": 3,
+  "l2_hit": 3
+ },
+ {
+  "code": "G019",
+  "client": "anomaly",
+  "andy": "Anomaly",
+  "gold": 4,
+  "l1_box": 1,
+  "l1_hit": 0,
+  "l2_box": 1,
+  "l2_hit": 0
+ },
+ {
+  "code": "G020",
+  "client": "good",
+  "andy": "Good",
+  "gold": 0,
+  "l1_box": 1,
+  "l1_hit": 0,
+  "l2_box": 0,
+  "l2_hit": 0
+ },
+ {
+  "code": "G021",
+  "client": "anomaly",
+  "andy": "Anomaly",
+  "gold": 2,
+  "l1_box": 1,
+  "l1_hit": 1,
+  "l2_box": 1,
+  "l2_hit": 1
+ },
+ {
+  "code": "G022",
+  "client": "anomaly",
+  "andy": "Anomaly",
+  "gold": 4,
+  "l1_box": 2,
+  "l1_hit": 2,
+  "l2_box": 2,
+  "l2_hit": 2
+ },
+ {
+  "code": "G023",
+  "client": "good",
+  "andy": "Good",
+  "gold": 0,
+  "l1_box": 0,
+  "l1_hit": 0,
+  "l2_box": 0,
+  "l2_hit": 0
+ },
+ {
+  "code": "G024",
+  "client": "good",
+  "andy": "Anomaly",
+  "gold": 10,
+  "l1_box": 5,
+  "l1_hit": 5,
+  "l2_box": 15,
+  "l2_hit": 10
+ },
+ {
+  "code": "G025",
+  "client": "anomaly",
+  "andy": "Anomaly",
+  "gold": 3,
+  "l1_box": 1,
+  "l1_hit": 0,
+  "l2_box": 3,
+  "l2_hit": 2
+ },
+ {
+  "code": "G026",
+  "client": "anomaly",
+  "andy": "Anomaly",
+  "gold": 4,
+  "l1_box": 0,
+  "l1_hit": 0,
+  "l2_box": 0,
+  "l2_hit": 0
+ },
+ {
+  "code": "G027",
+  "client": "good",
+  "andy": "Anomaly",
+  "gold": 5,
+  "l1_box": 0,
+  "l1_hit": 0,
+  "l2_box": 0,
+  "l2_hit": 0
+ },
+ {
+  "code": "G028",
+  "client": "good",
+  "andy": "Anomaly",
+  "gold": 3,
+  "l1_box": 0,
+  "l1_hit": 0,
+  "l2_box": 0,
+  "l2_hit": 0
+ },
+ {
+  "code": "G029",
+  "client": "anomaly",
+  "andy": "Anomaly",
+  "gold": 5,
+  "l1_box": 0,
+  "l1_hit": 0,
+  "l2_box": 1,
+  "l2_hit": 0
+ },
+ {
+  "code": "G030",
+  "client": "anomaly",
+  "andy": "Anomaly",
+  "gold": 1,
+  "l1_box": 1,
+  "l1_hit": 1,
+  "l2_box": 1,
+  "l2_hit": 1
+ },
+ {
+  "code": "G031",
+  "client": "good",
+  "andy": "Good",
+  "gold": 0,
+  "l1_box": 0,
+  "l1_hit": 0,
+  "l2_box": 0,
+  "l2_hit": 0
+ },
+ {
+  "code": "G032",
+  "client": "good",
+  "andy": "Anomaly",
+  "gold": 3,
+  "l1_box": 0,
+  "l1_hit": 0,
+  "l2_box": 0,
+  "l2_hit": 0
+ },
+ {
+  "code": "G033",
+  "client": "good",
+  "andy": "Anomaly",
+  "gold": 1,
+  "l1_box": 0,
+  "l1_hit": 0,
+  "l2_box": 0,
+  "l2_hit": 0
+ },
+ {
+  "code": "G034",
+  "client": "good",
+  "andy": "Anomaly",
+  "gold": 1,
+  "l1_box": 0,
+  "l1_hit": 0,
+  "l2_box": 0,
+  "l2_hit": 0
+ },
+ {
+  "code": "G035",
+  "client": "good",
+  "andy": "Anomaly",
+  "gold": 5,
+  "l1_box": 0,
+  "l1_hit": 0,
+  "l2_box": 4,
+  "l2_hit": 4
+ },
+ {
+  "code": "G036",
+  "client": "anomaly",
+  "andy": "Anomaly",
+  "gold": 5,
+  "l1_box": 1,
+  "l1_hit": 0,
+  "l2_box": 1,
+  "l2_hit": 1
+ },
+ {
+  "code": "G037",
+  "client": "anomaly",
+  "andy": "Anomaly",
+  "gold": 1,
+  "l1_box": 0,
+  "l1_hit": 0,
+  "l2_box": 0,
+  "l2_hit": 0
+ },
+ {
+  "code": "G038",
+  "client": "good",
+  "andy": "Good",
+  "gold": 0,
+  "l1_box": 0,
+  "l1_hit": 0,
+  "l2_box": 0,
+  "l2_hit": 0
+ },
+ {
+  "code": "G039",
+  "client": "anomaly",
+  "andy": "Anomaly",
+  "gold": 3,
+  "l1_box": 0,
+  "l1_hit": 0,
+  "l2_box": 1,
+  "l2_hit": 0
+ },
+ {
+  "code": "G040",
+  "client": "anomaly",
+  "andy": "Anomaly",
+  "gold": 4,
+  "l1_box": 0,
+  "l1_hit": 0,
+  "l2_box": 4,
+  "l2_hit": 4
+ },
+ {
+  "code": "G041",
+  "client": "good",
+  "andy": "Anomaly",
+  "gold": 1,
+  "l1_box": 0,
+  "l1_hit": 0,
+  "l2_box": 0,
+  "l2_hit": 0
+ },
+ {
+  "code": "G042",
+  "client": "good",
+  "andy": "Anomaly",
+  "gold": 4,
+  "l1_box": 0,
+  "l1_hit": 0,
+  "l2_box": 0,
+  "l2_hit": 0
+ },
+ {
+  "code": "G043",
+  "client": "good",
+  "andy": "Anomaly",
+  "gold": 4,
+  "l1_box": 1,
+  "l1_hit": 0,
+  "l2_box": 1,
+  "l2_hit": 0
+ },
+ {
+  "code": "G044",
+  "client": "anomaly",
+  "andy": "Anomaly",
+  "gold": 5,
+  "l1_box": 1,
+  "l1_hit": 1,
+  "l2_box": 1,
+  "l2_hit": 1
+ },
+ {
+  "code": "G045",
+  "client": "good",
+  "andy": "Anomaly",
+  "gold": 6,
+  "l1_box": 3,
+  "l1_hit": 3,
+  "l2_box": 4,
+  "l2_hit": 4
+ },
+ {
+  "code": "G046",
+  "client": "good",
+  "andy": "Anomaly",
+  "gold": 3,
+  "l1_box": 0,
+  "l1_hit": 0,
+  "l2_box": 0,
+  "l2_hit": 0
+ },
+ {
+  "code": "G047",
+  "client": "anomaly",
+  "andy": "Anomaly",
+  "gold": 4,
+  "l1_box": 1,
+  "l1_hit": 0,
+  "l2_box": 1,
+  "l2_hit": 0
+ },
+ {
+  "code": "G048",
+  "client": "good",
+  "andy": "Anomaly",
+  "gold": 5,
+  "l1_box": 0,
+  "l1_hit": 0,
+  "l2_box": 0,
+  "l2_hit": 0
+ },
+ {
+  "code": "G049",
+  "client": "anomaly",
+  "andy": "Anomaly",
+  "gold": 4,
+  "l1_box": 1,
+  "l1_hit": 0,
+  "l2_box": 1,
+  "l2_hit": 0
+ },
+ {
+  "code": "G050",
+  "client": "anomaly",
+  "andy": "Anomaly",
+  "gold": 9,
+  "l1_box": 0,
+  "l1_hit": 0,
+  "l2_box": 1,
+  "l2_hit": 0
+ }
+]

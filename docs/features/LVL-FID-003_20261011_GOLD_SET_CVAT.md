@@ -1,5 +1,5 @@
 # LVL-FID-003 — Gold set + CVAT: người gán gold, kiểm, đóng băng, xác nhận GOLD_READY (slide 1 ô 2)
-ID: LVL-FID-003 | Version: v2.2 | Status: APPROVED | Date: 2026-10-11
+ID: LVL-FID-003 | Version: v2.3 | Status: APPROVED | Date: 2026-10-11
 Truy vết: SRS-CS-002, SRS-CS-003, SRS-CS-004 (SL1-2 *"Build gold set — People label a small set; it is never trained on"*, SL1-b) · CVAT (SL1-N, SL2-1d) · OPN-05 (cỡ gold) · OPN-06 (đơn vị độc lập) · ADD-05 (tách gold) · FID-002 (GOLD_READY), FID-005 (`annotation_hash`, `gold_role`)
 Owner: Andy Phan | Author: Claude | Làm ở: `src/lvl/gold.py` (mới) + CVAT tại chỗ (một người dùng, SL3-3) — mọi đọc / ghi qua `ProjectStore` (FID-002)
 
@@ -90,6 +90,12 @@ Gold là chuẩn **khi có đủ chuỗi bằng chứng**:
 - Ghi rõ `source: expert_labels_simulation` trong `gold_manifest.json`. Cùng luật kiểm và đóng băng như §3.3.
 - **Nhãn chuyên gia không tự động đúng cho LVL** (LVL-CONS-012 §5): kiểm (a) chuyển box xoay → khung thẳng có ảnh minh hoạ trước / sau và các góc đặc biệt; (b) mask đúng ảnh, đúng kích thước; (c) khoá nối box ↔ mask duy nhất (ảnh + `anomaly_id` + lớp); (d) **bảng ánh xạ** lớp Hydro → lớp khai trong dự án mô phỏng; (e) ghi nguồn từng khung (val / test của bảng chia gốc); (f) **xem mẫu thực tế** một số khung mỗi lớp trước khi dùng (D4).
 
+### 3.4b Gold phát triển LineVue "gold-dev50" — người xác minh, AI hỗ trợ (QĐ 67)
+- **Đáp án = quyết định của người xác minh (Andy)**; model (GPT, DINOv2 / PatchCore / AnomalyCLIP, SAM 3…) chỉ đề xuất vùng + vẽ mask để tăng tốc. Người giữ / xoá / sửa / vẽ thêm từng vết; vết model không đề xuất phải được vẽ thêm.
+- Ảnh: 50 ảnh LineVue `train_dev` (mẫu EXP-017 / 037). **Không bao giờ train** trên các ảnh này; dùng để phát triển / so sánh (chấm ngược, model mới).
+- Ghi nguồn từng vết (`kept` / `edited` / `added_by_reviewer` + nguồn đề xuất) trong `gold_manifest.json` — chỉ là hồ sơ.
+- Đóng băng như §3.3 (hash). Không thay Gold FID-014 (80 ảnh dự trữ, gán mù) và 50 ảnh bàn giao (QĐ 65) — số nghiệm thu cuối chấm trên bộ chưa đụng.
+
 ### 3.6 GOLD_READY — định nghĩa (FID-002 giao cho FID-003, LVL-CONS-012 §7)
 Một lớp được xác nhận GOLD_READY **chỉ khi quy trình tạo và kiểm gold đã hoàn tất theo phạm vi khai báo**:
 - (1) liên kết đúng `project_id`, `class_id`, `definition_version`;
@@ -149,3 +155,4 @@ GOLD_READY **không** bảo đảm nhãn hoàn hảo hay đại diện mọi d�
 | v2.2 | 2026-10-17 | **APPROVED** — Andy #566 đổi ý v2.1 ("data hiện nay là thật và chưa có box hay frame từ chuyên gia"): gold = khung có lỗi + nhóm nhỏ ảnh tốt người xác nhận sạch (không vẽ) để đo báo nhầm; số ảnh tốt khai theo dự án |
 | v2.1 | 2026-10-17 | **APPROVED** — Andy #552 "luật hay rule trong dự án đặt ra phi lý thì phải sửa lại. validation gold thì phải có lỗi mới làm mẫu. good thì không cần": §3.1 bỏ luật bắt buộc khung âm tính trong gold (thêm ở v0.2 theo LVL-CONS-010); gold = khung có lỗi; âm tính lớp *c* = khung gold có lỗi lớp khác. Gold Hydro cũ giữ nguyên |
 | v2.0 | 2026-10-11 | **APPROVED** — Andy #169 "duyệt FID-003 v1.2 + FID-005 v1.1" (trước đó #167 "003 Gold set cũng vậy"). Nội dung như v1.2: §3.1 nguồn gold = bể ĐÁNH GIÁ, tách val (decision) / test (holdout) theo lớp khi gán gold (FID-009 v1.0). PA-014 phần FID-003 đóng |
+| v2.3 | 2026-10-19 | §3.4b gold-dev50 LineVue: người xác minh, AI hỗ trợ đề xuất + vẽ mask; không train; không thay Gold FID-014 (QĐ 67, Andy #1075–#1080) |

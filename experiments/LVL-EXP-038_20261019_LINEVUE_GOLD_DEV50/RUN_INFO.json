@@ -1,0 +1,18 @@
+{
+ "exp": "LVL-EXP-038",
+ "command": [
+  "python",
+  "experiments/LVL-EXP-038_20261019_LINEVUE_GOLD_DEV50/exp038.py",
+  "--step",
+  "score"
+ ],
+ "git_commit": "1ec1bfc726ca8d1ae38c811ee85749661ea95651",
+ "git_dirty": true,
+ "python": "3.11.9",
+ "platform": "Windows-10-10.0.26200-SP0",
+ "gpu": "NVIDIA GeForce RTX 2060, 6144 MiB",
+ "started_utc": "2026-10-20T01:04:08+00:00",
+ "log": "runs/LVL-EXP-038/stdout_20261020T010408Z.log",
+ "exit_code": 0,
+ "ended_utc": "2026-10-20T01:04:12+00:00"
+}

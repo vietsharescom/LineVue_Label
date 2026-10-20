@@ -1,0 +1,97 @@
+{
+ "gold": "projects\\linevue\\gold_linevue\\v1",
+ "iou_box": 0.3,
+ "note": "vet Gold phan lon tu ung vien S1–S5 -> GPT duoc loi (vong tron); xem provenance",
+ "scores": {
+  "GPT A-box": {
+   "n_images": 50,
+   "image_level_vs_andy": {
+    "TP": 22,
+    "FP": 1,
+    "FN": 23,
+    "TN": 4
+   },
+   "image_P": 0.957,
+   "image_R": 0.489,
+   "defect_TP": 29,
+   "defect_FP": 10,
+   "defect_FN": 159,
+   "defect_P": 0.744,
+   "defect_R": 0.154,
+   "defect_F1": 0.256,
+   "mask_mIoU_gold": 0.159
+  },
+  "GPT A-point": {
+   "n_images": 50,
+   "image_level_vs_andy": {
+    "TP": 24,
+    "FP": 1,
+    "FN": 21,
+    "TN": 4
+   },
+   "image_P": 0.96,
+   "image_R": 0.533,
+   "defect_TP": 5,
+   "defect_FP": 38,
+   "defect_FN": 183,
+   "defect_P": 0.116,
+   "defect_R": 0.027,
+   "defect_F1": 0.043,
+   "mask_mIoU_gold": 0.021
+  },
+  "GPT R (lap A-box, khong mask)": {
+   "n_images": 50,
+   "image_level_vs_andy": {
+    "TP": 24,
+    "FP": 1,
+    "FN": 21,
+    "TN": 4
+   },
+   "image_P": 0.96,
+   "image_R": 0.533,
+   "defect_TP": 27,
+   "defect_FP": 14,
+   "defect_FN": 161,
+   "defect_P": 0.659,
+   "defect_R": 0.144,
+   "defect_F1": 0.236,
+   "mask_mIoU_gold": null
+  },
+  "GPT cat cap x2 (S2, khong mask)": {
+   "n_images": 50,
+   "image_level_vs_andy": {
+    "TP": 31,
+    "FP": 0,
+    "FN": 14,
+    "TN": 5
+   },
+   "image_P": 1.0,
+   "image_R": 0.689,
+   "defect_TP": 58,
+   "defect_FP": 17,
+   "defect_FN": 130,
+   "defect_P": 0.773,
+   "defect_R": 0.309,
+   "defect_F1": 0.441,
+   "mask_mIoU_gold": null
+  },
+  "Qwen3-VL-4B (EXP-036, 20 anh)": {
+   "n_images": 20,
+   "image_level_vs_andy": {
+    "TP": 17,
+    "FP": 3,
+    "FN": 0,
+    "TN": 0
+   },
+   "image_P": 0.85,
+   "image_R": 1.0,
+   "defect_TP": 3,
+   "defect_FP": 23,
+   "defect_FN": 59,
+   "defect_P": 0.115,
+   "defect_R": 0.048,
+   "defect_F1": 0.068,
+   "mask_mIoU_gold": 0.028
+  }
+ }
+}
