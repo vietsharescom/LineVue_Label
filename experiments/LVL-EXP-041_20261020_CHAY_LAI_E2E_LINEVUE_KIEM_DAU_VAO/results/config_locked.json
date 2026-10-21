@@ -1,0 +1,65 @@
+{
+ "result": {
+  "skipped": false,
+  "run_id": "fc6b1ba4bab2436fba0ae2b551f8784b",
+  "config_hash": "ecb6905d24ad968cb5e2a531eeea3a5677f093ea2ec7a4b730f24579b71b3335"
+ },
+ "config": {
+  "source": {
+   "kind": "region_open_question",
+   "bac": "A3",
+   "whole_frac": 0.9,
+   "nms_iou": 0.5,
+   "class_in_prompt": false
+  },
+  "prep": {
+   "crop": "cable_mask",
+   "pad_px": 0,
+   "tiles": 3,
+   "tile_overlap": 0.1,
+   "zoom": 2.5,
+   "max_pixels": 1016064,
+   "resample": "bicubic",
+   "prep_hash": "6d48f412911a9c88e381d2c4b992d0e7294beb7395dacef0f5ca9982e7f9d0a1"
+  },
+  "prompt": {
+   "text": "This is a close-up crop of an overhead power-line cable (stranded conductor). Find every visible defect or damage on the cable surface (for example dents, broken or separated strands, scratches, deposits, corrosion, burn marks). Ignore the background, clamps, bolts and support hardware. Shadows of trees, wires or the inspection robot on the cable are not defects. Light dirt and normal reflections are not defects. Give a tight bounding box for each defect. Coordinates are integers on a 0-1000 scale relative to this image. Output only a JSON list: [{\"bbox_2d\": [x1, y1, x2, y2], \"label\": \"defect\"}]. If there is no defect, output [].",
+   "sha256": "d44206890cbc825a3eaedb696f49134e6fee24edf782ee5a0e15a29e377ca168",
+   "negatives": [
+    "Shadows of trees, wires or the inspection robot on the cable are not defects",
+    "Light dirt and normal reflections are not defects"
+   ],
+   "generation": {
+    "do_sample": false,
+    "max_new_tokens": 512
+   }
+  },
+  "model": {
+   "hf_id": "Qwen/Qwen3-VL-4B-Instruct",
+   "dtype": "fp16",
+   "quant": "nf4_4bit",
+   "max_pixels": 1016064
+  },
+  "revision": "main",
+  "sam3": {
+   "name": "sam3_tracker",
+   "model_id": "facebook/sam3",
+   "model_dir": "D:/Auto_Label/models/sam3",
+   "precision": "fp16",
+   "resize_mode": "squash_1008",
+   "run_on": "full_frame"
+  },
+  "dev_evidence": {
+   "ladder": "experiments/LVL-EXP-041_20261020_CHAY_LAI_E2E_LINEVUE_KIEM_DAU_VAO/results/ladder.json",
+   "f1_iou03": 0.1318,
+   "gold_dev": "gold_andy_v1"
+  }
+ },
+ "gate": {
+  "p_min": 0.5,
+  "r_min": 0.3,
+  "kind": "pilot_threshold"
+ },
+ "gold_version": "gold_final_v1",
+ "at": "2026-10-21T03:09:23+00:00"
+}
