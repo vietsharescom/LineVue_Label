@@ -54,3 +54,14 @@ def test_p21_render(tmp_path):
     img = np.full((1080, 1920, 3), 120, np.uint8)
     p = audit.render(img, _layers(), [[905, 105, 10, 10]], tmp_path / "a.png", title="audit a")
     assert (tmp_path / "a.png").stat().st_size > 1000 and p.endswith("a.png")
+
+
+def test_p21_render_panels(tmp_path):
+    img = np.full((1080, 1920, 3), 120, np.uint8)
+    lay = {**_layers(), "filtered": [[800.0, 0.0, 350.0, 400.0]]}
+    v = audit.view_box(TILES, 1920, 1080)
+    assert v == (760, 0, 1190, 1080)
+    p = audit.render_panels(img, lay, [([905, 105, 10, 10], "broken_strand")], tmp_path / "b.png", title="k9 b", view=v)
+    assert (tmp_path / "b.png").stat().st_size > 1000 and p.endswith("b.png")
+    audit.render_panels(img, lay, [], tmp_path / "c.png", view=(0, 400, 1920, 700))      # Good + dai cap ngang
+    assert (tmp_path / "c.png").stat().st_size > 1000

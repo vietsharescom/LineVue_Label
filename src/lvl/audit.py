@@ -123,4 +123,83 @@ def render(image, layers, gold_boxes, path, title=""):
     return str(path)
 
 
-__all__ = ["TOL_PX", "MASK_IOU_MIN", "AuditError", "select_set", "check", "render"]
+def view_box(tiles, W, H, margin=40):
+    """Vung phong to = hop bao cac o cat + le (x0,y0,x1,y1 anh goc)."""
+    x0 = max(0, min(t[0] for t in tiles) - margin)
+    y0 = max(0, min(t[1] for t in tiles) - margin)
+    return x0, y0, min(W, max(t[2] for t in tiles) + margin), min(H, max(t[3] for t in tiles) + margin)
+
+
+def render_panels(image, layers, gold, path, title="", view=None, region_name="vung_nghi"):
+    """Hinh K9 3 o canh nhau, phong vao dai cap (`view` xyxy; None = ca anh) — moi chang mot o de nhin tung lop:
+      1 · qwen_raw (xam, TRUOC NMS) + filtered (do net dut, box ca o bi loc) + o cat (trang cham)
+      2 · after_filter (cam, nhan `region_name #k`) + sam_input quy ve goc (vang cham) + sam_mask (xanh duong)
+      3 · cvat_readback (tim) + after_filter mo + gold (xanh la net dut, ten lop)
+    gold = [(xywh, ten_lop)]. Dai cap ngang (view rong > cao) -> xep 3 o theo hang doc."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    from matplotlib.patches import Rectangle
+    H, W = image.shape[:2]
+    vx0, vy0, vx1, vy1 = view or (0, 0, W, H)
+    vw, vh = vx1 - vx0, vy1 - vy0
+    tall = vh >= vw
+    pw = 5.0 if tall else 11.0
+    ph = pw * vh / vw
+    fig, axes = plt.subplots(1 if tall else 3, 3 if tall else 1, figsize=((pw * 3, ph + 0.9) if tall else (pw, ph * 3 + 1.4)))
+    crop = image[vy0:vy1, vx0:vx1]
+
+    def mask(ax, m, rgb, alpha):
+        m = np.asarray(m, bool)
+        if m.shape != (H, W) or not m.any():
+            return
+        c = m[vy0:vy1, vx0:vx1]
+        ov = np.zeros((*c.shape, 4))
+        ov[c] = (*rgb, alpha)
+        ax.imshow(ov, extent=(vx0, vx1, vy1, vy0))
+        ax.contour(np.arange(vx0, vx1), np.arange(vy0, vy1), c.astype(float), levels=[0.5], colors=[rgb], linewidths=1.0)
+
+    def box(ax, b, ec, lw, ls="-", text=None, alpha=1.0):
+        ax.add_patch(Rectangle((b[0], b[1]), b[2], b[3], fill=False, ec=ec, lw=lw, ls=ls, alpha=alpha))
+        if text:
+            ax.text(b[0], b[1] - 4, text, color="black", fontsize=7, va="bottom",
+                    bbox={"fc": ec, "ec": "none", "pad": 1.2, "alpha": 0.85})
+
+    titles = ["1 · Qwen thô trước NMS (xám) · box cả ô bị lọc (đỏ) · ô cắt (trắng)",
+              f"2 · sau lọc / NMS (cam, `{region_name}`) · box vào SAM 3 (vàng) · mask SAM 3 (xanh dương)",
+              "3 · mask CVAT đọc lại (tím) · gold Andy (xanh lá + tên lớp)"]
+    for k, ax in enumerate(axes):
+        ax.imshow(crop, extent=(vx0, vx1, vy1, vy0))
+        ax.set_xlim(vx0, vx1)
+        ax.set_ylim(vy1, vy0)
+        ax.set_title(titles[k], fontsize=7.5)
+        ax.axis("off")
+    a1, a2, a3 = axes
+    for t in layers.get("tiles", []):
+        a1.add_patch(Rectangle((t[0], t[1]), t[2] - t[0], t[3] - t[1], fill=False, ec="white", lw=0.8, ls=":"))
+    for b in layers.get("qwen_raw", []):
+        box(a1, b, "0.75", 1.0)
+    for b in layers.get("filtered", []):
+        box(a1, b, "red", 1.2, "--")
+    for m in layers.get("sam_mask", []):
+        mask(a2, m, (0.1, 0.45, 1.0), 0.40)
+    for tile, xyxy in layers.get("sam_input", []):
+        box(a2, [xyxy[0] + tile[0], xyxy[1] + tile[1], xyxy[2] - xyxy[0], xyxy[3] - xyxy[1]], "yellow", 1.0, ":")
+    for k, b in enumerate(layers.get("after_filter", [])):
+        box(a2, b, "orange", 1.4, text=f"{region_name} #{k}")
+        box(a3, b, "orange", 0.8, alpha=0.5)
+    for m in layers.get("cvat_readback", []):
+        mask(a3, m, (0.7, 0.15, 0.9), 0.40)
+    for b, name in gold:
+        box(a3, b, "lime", 1.2, "--", text=name)
+    if not gold:
+        a3.text(vx0 + 8, vy0 + 8, "gold: không có vết (Good)", color="black", fontsize=8, va="top",
+                bbox={"fc": "lime", "ec": "none", "pad": 1.5})
+    fig.suptitle(title, fontsize=8)
+    fig.tight_layout()
+    fig.savefig(path, dpi=150)
+    plt.close(fig)
+    return str(path)
+
+
+__all__ = ["TOL_PX", "MASK_IOU_MIN", "AuditError", "select_set", "check", "render", "view_box", "render_panels"]
