@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 
 import pytest
-from _lvl_world import CHECK, LIMITS, RULES, coco_for, frozen, world
+from _lvl_world import CHECK, LIMITS, PROV, RULES, coco_for, frozen, world
 
 from lvl import gold
 from lvl.store import GOLD_KEY, IsolationError
@@ -119,7 +119,7 @@ def test_t4_gold_ready_conditions(tmp_path, broken):
     anns, _ = gold.import_coco(coco_for(w["frames"], w["boxes"]), project_cfg=w["cfg"], class_id="crack", image_index=w["index"])
     images = {f: w["index"][f]["sha256"] for f in w["frames"]}
     kw = dict(annotations=anns, units_doc=w["units_doc"], images=images, gold_role="decision", source="cvat", annotator="andy",
-              checklist=CHECK, checked_by="andy", limitations=LIMITS)
+              checklist=CHECK, checked_by="andy", limitations=LIMITS, provenance=PROV)
     if broken == "checklist":
         kw["checklist"] = dict(CHECK, completeness_reviewed=False)
     if broken == "role":

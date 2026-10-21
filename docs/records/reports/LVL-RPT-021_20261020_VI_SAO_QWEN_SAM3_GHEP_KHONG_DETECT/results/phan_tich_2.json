@@ -1,0 +1,188 @@
+{
+ "n_images_common": 20,
+ "n_gold_defects_on_common": 62,
+ "exp036_rows": 20,
+ "compare": {
+  "EXP-036 nguyen khung, 1 cau hoi mo": {
+   "whole_cable_boxes": 12,
+   "raw": {
+    "0.3": {
+     "boxes": 26,
+     "tp": 3,
+     "fp": 23,
+     "fn": 59,
+     "precision": 0.115,
+     "recall": 0.048,
+     "f1": 0.068,
+     "box_center_in_gold": 4
+    },
+    "0.5": {
+     "boxes": 26,
+     "tp": 1,
+     "fp": 25,
+     "fn": 61,
+     "precision": 0.038,
+     "recall": 0.016,
+     "f1": 0.023,
+     "box_center_in_gold": 4
+    }
+   },
+   "filter_whole_plus_nms": {
+    "0.3": {
+     "boxes": 14,
+     "tp": 1,
+     "fp": 13,
+     "fn": 61,
+     "precision": 0.071,
+     "recall": 0.016,
+     "f1": 0.026,
+     "box_center_in_gold": 1
+    },
+    "0.5": {
+     "boxes": 14,
+     "tp": 1,
+     "fp": 13,
+     "fn": 61,
+     "precision": 0.071,
+     "recall": 0.016,
+     "f1": 0.026,
+     "box_center_in_gold": 1
+    }
+   }
+  },
+  "EXP-040 nguyen khung, hoi tung lop": {
+   "whole_cable_boxes": 93,
+   "raw": {
+    "0.3": {
+     "boxes": 95,
+     "tp": 3,
+     "fp": 92,
+     "fn": 59,
+     "precision": 0.032,
+     "recall": 0.048,
+     "f1": 0.038,
+     "box_center_in_gold": 23
+    },
+    "0.5": {
+     "boxes": 95,
+     "tp": 1,
+     "fp": 94,
+     "fn": 61,
+     "precision": 0.011,
+     "recall": 0.016,
+     "f1": 0.013,
+     "box_center_in_gold": 23
+    }
+   },
+   "filter_whole_plus_nms": {
+    "0.3": {
+     "boxes": 2,
+     "tp": 1,
+     "fp": 1,
+     "fn": 61,
+     "precision": 0.5,
+     "recall": 0.016,
+     "f1": 0.031,
+     "box_center_in_gold": 1
+    },
+    "0.5": {
+     "boxes": 2,
+     "tp": 1,
+     "fp": 1,
+     "fn": 61,
+     "precision": 0.5,
+     "recall": 0.016,
+     "f1": 0.031,
+     "box_center_in_gold": 1
+    }
+   }
+  },
+  "EXP-040 cat + phong x2, hoi tung lop": {
+   "whole_cable_boxes": 90,
+   "raw": {
+    "0.3": {
+     "boxes": 119,
+     "tp": 7,
+     "fp": 112,
+     "fn": 55,
+     "precision": 0.059,
+     "recall": 0.113,
+     "f1": 0.077,
+     "box_center_in_gold": 38
+    },
+    "0.5": {
+     "boxes": 119,
+     "tp": 4,
+     "fp": 115,
+     "fn": 58,
+     "precision": 0.034,
+     "recall": 0.065,
+     "f1": 0.044,
+     "box_center_in_gold": 38
+    }
+   },
+   "filter_whole_plus_nms": {
+    "0.3": {
+     "boxes": 19,
+     "tp": 6,
+     "fp": 13,
+     "fn": 56,
+     "precision": 0.316,
+     "recall": 0.097,
+     "f1": 0.148,
+     "box_center_in_gold": 14
+    },
+    "0.5": {
+     "boxes": 19,
+     "tp": 4,
+     "fp": 15,
+     "fn": 58,
+     "precision": 0.211,
+     "recall": 0.065,
+     "f1": 0.099,
+     "box_center_in_gold": 14
+    }
+   }
+  }
+ },
+ "pixel_check": {
+  "image_id": "val_normal_new_inspection_05_unspecified_f00089304_000475",
+  "defect_bbox": [
+   1099.0,
+   283.0,
+   46.0,
+   44.0
+  ],
+  "defect_class": "crushed",
+  "crop_x": [
+   843,
+   1205
+  ],
+  "full_seen_wh": [
+   1344,
+   736
+  ],
+  "full_seen_wh_logged": [
+   1344,
+   736
+  ],
+  "crop_seen_wh": [
+   576,
+   1728
+  ],
+  "crop_seen_wh_logged": [
+   576,
+   1728
+  ],
+  "two_step_vs_one_step_mean_abs_diff_0_255": 0.3,
+  "two_step_vs_one_step_p99_abs_diff": 2.0,
+  "defect_px_in_full_seen": [
+   32.2,
+   30.8
+  ],
+  "defect_px_in_crop_seen": [
+   73.2,
+   70.0
+  ]
+ }
+}

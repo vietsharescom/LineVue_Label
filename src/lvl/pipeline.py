@@ -11,13 +11,14 @@ import ast
 import hashlib
 import json
 import os
+import shutil
 import subprocess
 import sys
 import uuid
 from datetime import datetime, timezone
 from pathlib import Path
 
-from . import decide, stage1, stage2
+from . import data_roles, decide, stage1, stage2
 from .store import ProjectStore, StateLog, StoreError, _Lock, sha256_file
 
 PIPELINE_VERSION = "lvl-pipeline-v1"
@@ -146,6 +147,37 @@ class StoredStage2Source:
                         "box": [float(v) for v in r["box"]], "mask_rle": r.get("mask_rle"), "score": float(r.get("score") or 0),
                         "score_kind": self.score_kind, "source_run_id": self.model_id})
         return out, {**self.meta, "source_status": "ready", "proposal_method": "stage2 model (stored)"}
+
+
+class StoredRegionSource:
+    """Nguon LineVue "tim vung truoc, gan lop sau" — FID-008 v1.2 §3.10c: doc .jsonl do script EXP ghi (region.to_drafts;
+    dong dau co the la header). Nhap class `_region` -> CVAT `vung_nghi`. P25: moi dong phai cung `model` voi meta (cau hinh
+    da khoa) — khac / thieu -> blocked (khong tu doi model du phong, vd 4B -> 2B nhu b001 RPT-020)."""
+
+    score_kind = "qwen_region"
+
+    def __init__(self, file, meta: dict):
+        self.files, self.meta = {"*": str(file)}, dict(meta)
+
+    def drafts(self, batch, classes):
+        out, other = [], set()
+        for ln in Path(self.files["*"]).read_text(encoding="utf-8").splitlines():
+            if not ln.strip():
+                continue
+            r = json.loads(ln)
+            if r.get("type") == "header" or r.get("image_id") not in batch["images"]:
+                continue
+            if r.get("model") != self.meta.get("model"):
+                other.add(str(r.get("model")))
+                continue
+            out.append({k: r.get(k) for k in ("image_id", "image_sha256", "class_id", "box", "mask_rle", "score", "score_kind",
+                                              "source_run_id", "merged_from", "prep_hash", "degraded")})
+        if other:
+            raise Blocked(f"nguon region: du doan cua model {sorted(other)} khac cau hinh {self.meta.get('model')!r} — "
+                          f"khong tu doi model (P25); muon dung model khac -> cau hinh moi + CONFIG_LOCKED")
+        n_deg = sum(1 for d in out if d.get("degraded"))
+        return out, {**self.meta, "source_status": "ready", "proposal_method": "qwen open question on cable tiles -> SAM 3 on tile",
+                     "n_degraded": n_deg}
 
 
 class EmptySource:
@@ -310,6 +342,8 @@ class Pipeline:
         mid = getattr(source, "model_id", None)
         if trial:
             self._need_person(by, reason)
+        if inject_rate and isinstance(source, StoredRegionSource):          # v1.2 §3.10d: cai sai tat mac dinh tren du lieu khach
+            self._need_person(by, reason)
 
         def f():
             b = self._batch(batch_id)
@@ -362,7 +396,12 @@ class Pipeline:
             cls = list(classes) if classes else allc
             if set(cls) - set(allc):
                 raise PipelineError(f"lop ngoai du an: {sorted(set(cls) - set(allc))}")
-            d = [x for x in d if x["class_id"] in cls]
+            d = [x for x in d if x["class_id"] in cls or x["class_id"] == stage1.REGION]     # v1.2: nhap khong lop di theo lo
+            if any(x["class_id"] == stage1.REGION and not x.get("injected_error") for x in d):   # v1.2 §3.10d cong GP5
+                ch = self.store.read_json("data", f"drafts/{batch_id}.json")["meta"].get("config_hash")
+                ok = data_roles.gate_allows_push(self.log, ch)
+                if not ok["ok"]:
+                    raise Blocked(f"push: nhap tim vung bi cong GP5 chan ({ok['why']}) — chi tao task ve tu dau (nguon rong)")
             if found:
                 rec = {"task_id": found[0].id, "reused": True}
             else:
@@ -388,7 +427,7 @@ class Pipeline:
             got = stage1.pull_task(client, rec["task_id"])
             image_of = {v: k for k, v in rec["frame_of"].items()}
             dv = {c["class_id"]: c["definition_version"] for c in self.cfg["classes"]}
-            d = [x for x in d if x["class_id"] in rec["classes"]]
+            d = [x for x in d if x["class_id"] in rec["classes"] or x["class_id"] == stage1.REGION]
             out = stage1.from_cvat(b, d, got["shapes"], image_of, sizes, dv, by)
             cl = stage1.Checklist(list(b["images"]), rec["classes"])
             cl.from_tags(got["tags"], image_of, by)
@@ -463,6 +502,79 @@ class Pipeline:
     def release(self, image_id, by, reason):
         """Go khung khoi danh sach loai (sau khi phan xu, ghi nhan sua revision moi)."""
         return self._excl(image_id, "release", by, reason)
+
+    # ---------------------------------------------------------------- v1.2 §3.10a vai tro du lieu + khoa cau hinh
+    def _roles_step(self, step, fn, by, reason, inputs):
+        self._need_person(by, reason)
+
+        def f():
+            try:
+                return fn()
+            except data_roles.RolesError as e:
+                raise Blocked(f"{step}: {e}") from e
+        return self.run(step, f, inputs=inputs, by=by)
+
+    def set_roles(self, role, gold_version, images, units, by, reason, *, split_version, forbid_units=()):
+        return self._roles_step("roles", lambda: {"event": data_roles.set_roles(
+            self.log, role, gold_version, images, units, by, reason, split_version=split_version,
+            forbid_units=forbid_units)["hash"], "n_images": len(images)}, by, reason,
+            {"role": role, "gold_version": gold_version, "images": _h(images), "forbid": _h(sorted(forbid_units))})
+
+    def lock_config(self, config, gate, gold_version, by, reason):
+        return self._roles_step("lock", lambda: {"config_hash": data_roles.lock_config(self.log, config, gate, gold_version, by,
+                                                                                       reason)},
+                                by, reason, {"config": _h(config), "gate": _h(gate), "gold_version": gold_version})
+
+    def record_gate(self, config_hash, gate_result, gold_role, gold_version, by, reason, pilot=False):
+        return self._roles_step("gate", lambda: {"event": data_roles.record_gate(
+            self.log, config_hash, gate_result, gold_role, gold_version, by, reason, pilot=pilot)["hash"],
+            "outcome": gate_result.get("outcome")}, by, reason,
+            {"config": config_hash, "gate": _h(gate_result), "gold": gold_version, "pilot": pilot})
+
+    def downgrade(self, gold_version, by, reason):
+        return self._roles_step("downgrade", lambda: {"event": data_roles.downgrade(self.log, gold_version, by, reason)["hash"]},
+                                by, reason, {"gold_version": gold_version, "reason": reason})
+
+    CANCEL_DIRS = (("models", "stage2/runs"), ("cache", "stage2"))      # chi xoa dau ra TAM trong cac thu muc nay
+
+    def cancel(self, run_id, by, reason, delete=(), logs=()):
+        """v1.2 §3.10g (QD 82 / 83): huy lan chay `started` khong `ended` (vd train bi dung giua chung). Ghi `ended`
+        exit=cancelled + nguoi + ly do + log goc + danh sach tep da xoa (duong dan + sha256); KHONG su kien trang thai.
+        delete = thu muc dau ra tam (tuong doi trong du an, chi trong CANCEL_DIRS); log khong bao gio xoa."""
+        self._need_person(by, reason)
+        rows = self.runs.rows()
+        st = [r for r in rows if r["event"] == "started" and str(r["run_id"]).startswith(str(run_id))]
+        if len(st) != 1:
+            raise PipelineError(f"cancel: run_id {run_id!r} khop {len(st)} lan chay started (can dung 1)")
+        rid = st[0]["run_id"]
+        if any(r["event"] == "ended" and r["run_id"] == rid for r in rows):
+            raise PipelineError(f"cancel: lan chay {rid} da ended — khong huy duoc")
+        targets = []
+        for d in delete:
+            p = self.store.check(self.store.root / d)
+            if not any(p.is_relative_to(self.store.path(k, sub)) for k, sub in self.CANCEL_DIRS):
+                raise PipelineError(f"cancel: chi xoa dau ra tam trong {self.CANCEL_DIRS}, khong xoa {d}")
+            if p.exists():
+                targets.append(p)
+        removed = []
+        for p in targets:
+            files = [p] if p.is_file() else sorted(x for x in p.rglob("*") if x.is_file())
+            removed += [{"path": str(f.relative_to(self.store.root)), "sha256": sha256_file(f), "bytes": f.stat().st_size}
+                        for f in files]
+        for p in targets:
+            shutil.rmtree(p) if p.is_dir() else p.unlink()
+        self.runs._write({"event": "ended", "run_id": rid, "exit": "cancelled", "by": by, "reason": reason, "at": _now(),
+                          "logs": [str(x) for x in logs], "deleted": removed})
+        return {"run_id": rid, "step": st[0]["step"], "deleted_files": len(removed)}
+
+    def run_outcomes(self):
+        """§3.10g: tach ket qua lan chay — completed / blocked / failed / cancelled (+ abandoned = chay lai sau phuc hoi)."""
+        m = {"ok": "completed", "blocked": "blocked", "error": "failed", "cancelled": "cancelled", "abandoned": "abandoned"}
+        out = {v: 0 for v in m.values()}
+        for r in self.runs.rows():
+            if r["event"] == "ended":
+                out[m.get(r.get("exit"), "failed")] += 1
+        return out
 
     def enough(self, class_id, by, reason, basis):
         self._need_person(by, reason)
@@ -546,18 +658,31 @@ class Pipeline:
                                                    "weights": {n: (str(p), Path(p).stat().st_size if Path(p).exists() else None)
                                                                for n, p in sorted(weights.items())}}, by=by)
 
-    def keep(self, *, cfg, frames, candidate, current, class_groups, reason, by, n_boot=2000, scope=None, claim=None):
+    def keep(self, *, cfg, frames, candidate, current, class_groups, reason, by, n_boot=2000, scope=None, claim=None,
+             purpose=None, gold_role=None, gold_version=None, config_hash=None):
         """Danh gia (evaluate_keep) roi NGUOI xac nhan ghi (record_keep). Theo lop < 5 don vi -> INSUFFICIENT (stage2.MIN_GROUPS).
         v1.1: su kien ghi model_origin (pipeline / experiment) + keep_scope / model_quality_claim (vd pipeline_pilot /
-        development_evidence_only) de khong doc nham thanh duyet model san xuat."""
+        development_evidence_only) de khong doc nham thanh duyet model san xuat.
+        v1.2 §3.10a (P28): purpose = keep_candidate (chi gold_dev) | final_evaluate (chi gold_final, mot lan / cau hinh khoa);
+        sai -> blocked; final_evaluate ghi GOLD_FINAL_SCORED (moi lan cham deu ghi)."""
         self._need_person(by, reason)
 
         def f():
+            gold_use = None
+            if purpose is not None:
+                try:
+                    gold_use = data_roles.check_gold_use(self.log, purpose, gold_role, gold_version, config_hash=config_hash)
+                except data_roles.RolesError as e:
+                    raise Blocked(f"keep: {e}") from e
             res = stage2.evaluate_keep(self.store, cfg=cfg, frames=frames, candidate=candidate, current=current,
                                        class_groups=class_groups, reason=reason, n_boot=n_boot)
             rec = self._model_record(candidate["model_id"]) or {}
-            extra = {"model_origin": rec.get("origin", "pipeline"), "keep_scope": scope, "model_quality_claim": claim}
+            extra = {"model_origin": rec.get("origin", "pipeline"), "keep_scope": scope, "model_quality_claim": claim,
+                     "keep_purpose": purpose, "gold_role": gold_role, "gold_version": gold_version,
+                     "gold_label": (gold_use or {}).get("label")}
             ev = stage2.record_keep(self.store, self.log, res, by, extra=extra)
+            if purpose == "final_evaluate":
+                data_roles.record_final_scored(self.log, gold_version, config_hash, ev["hash"], by, reason)
             return {"outcome": res["outcome"], "classes": {k: v.get("status") for k, v in res.get("classes", {}).items()},
                     "event": ev["hash"], "model_origin": extra["model_origin"]}
         return self.run("keep", f, inputs={"candidate": candidate["model_id"], "reason": reason, "scope": scope}, by=by)
@@ -642,7 +767,8 @@ class Pipeline:
             cvat.append({"batch_id": bid, "task_id": self.store.read_json("reports", f"pipeline/cvat/{p.name}")["task_id"],
                          "pulled": pulled})
         return {"project": {"project_id": self.store.project_id, "n_classes": len(self.cfg["classes"]), "n_events": len(self.log.events),
-                            "recovery_required": [{"step": r["step"], "class_id": r.get("class_id"), "run_id": r["run_id"]} for r in pending]},
+                            "recovery_required": [{"step": r["step"], "class_id": r.get("class_id"), "run_id": r["run_id"]} for r in pending],
+                            "run_outcomes": self.run_outcomes(), "data_roles": data_roles.summary(self.log)},
                 "classes": rows, "models": models, "experiment": exper, "cvat_tasks": cvat}
 
     def next_step(self, class_id, st, reviewed):
@@ -693,6 +819,12 @@ def _print_status(s):
     print(f"DU AN {p['project_id']} — {p['n_classes']} lop · {p['n_events']} su kien")
     for r in p["recovery_required"]:
         print(f"  !! recovery_required: {r['step']} / {r['class_id']} (run {r['run_id'][:8]})")
+    print("LAN CHAY: " + " · ".join(f"{k} {v}" for k, v in p.get("run_outcomes", {}).items()))
+    d = p.get("data_roles") or {}
+    if d:
+        print(f"VAI TRO DU LIEU: gold_dev {d['roles']['gold_dev']} · gold_final {d['roles']['gold_final']} "
+              f"(lo {d['exposed_gold_final']}) · cau hinh khoa {len(d['configs_locked'])} · cham gold_final "
+              f"{len(d['gold_final_scored'])} · ha muc {d['downgraded'] or '-'}")
     print(f"{'lop':<16} {'dv':>2}  {'trang thai':<20} {'Class Card':<12} {'nhan p/e':<9} buoc tiep")
     for r in s["classes"]:
         lab = f"{r['labels']['pipeline']}/{r['labels']['expert_import']}"
@@ -714,6 +846,8 @@ def make_source(spec):
         return LineVueStage0Source()
     if spec["type"] == "stored_stage2":
         return StoredStage2Source(spec["file"], spec["model_id"], spec["meta"])
+    if spec["type"] == "stored_region":
+        return StoredRegionSource(spec["file"], spec["meta"])
     if spec["type"] == "empty":
         return EmptySource()
     raise PipelineError(f"nguon nhap la: {spec['type']}")
@@ -724,7 +858,7 @@ def _sets(protected):
 
 
 STEPS = ("status", "init", "decide", "batch", "draft", "push", "pull", "import_expert", "enough", "enable", "import_experiment", "due",
-         "import_model", "exclude", "release")
+         "import_model", "exclude", "release", "cancel", "roles", "lock", "downgrade", "gate")
 
 
 def main(argv=None):
@@ -773,6 +907,18 @@ def main(argv=None):
         elif a.step == "import_model":
             r = pl.import_model(exp_id=g["exp_id"], family=g["family"], weights=g["weights"], record=g["record"],
                                 trained_on=g["trained_on"], by=a.by, reason=g["reason"])
+        elif a.step == "roles":
+            r = pl.set_roles(g["role"], g["gold_version"], g["images"], g["units"], a.by, g["reason"],
+                             split_version=g["split_version"], forbid_units=g.get("forbid_units", ()))
+        elif a.step == "lock":
+            r = pl.lock_config(g["config"], g["gate"], g["gold_version"], a.by, g["reason"])
+        elif a.step == "gate":
+            r = pl.record_gate(g["config_hash"], g["gate"], g["gold_role"], g["gold_version"], a.by, g["reason"],
+                               pilot=g.get("pilot", False))
+        elif a.step == "downgrade":
+            r = pl.downgrade(g["gold_version"], a.by, g["reason"])
+        elif a.step == "cancel":
+            r = pl.cancel(g["run_id"], a.by, g["reason"], delete=g.get("delete", ()), logs=g.get("logs", ()))
         elif a.step in ("exclude", "release"):
             r = getattr(pl, a.step)(g["image_id"], a.by, g["reason"])
         else:

@@ -244,6 +244,43 @@ def test_p8_recovery_concurrency_push_reuse(tmp_path, cvat):
     pl.runs.lock.unlink()
 
 
+# ---------------------------------------------------------------- P23 / P27 (v1.2 §3.10g) huy lan chay do
+def test_p23_cancel_keeps_evidence(tmp_path):
+    w, pl = ready(tmp_path)
+    st = w["store"]
+    pl.runs._write({"event": "started", "run_id": "ce48d368abcd", "step": "train", "class_id": None, "key": "k", "at": "t"})
+    tmp = st.path("models", "stage2/runs/rf_s0")
+    tmp.mkdir(parents=True)
+    (tmp / "checkpoint.pth").write_bytes(b"w")
+    log = st.path("reports", "pipeline/train.log")
+    log.write_text("log goc", encoding="utf-8")
+    n_ev = len(w["log"].events)
+    with pytest.raises(PipelineError, match="--by"):
+        pl.cancel("ce48d368", "", "x")
+    with pytest.raises(PipelineError, match="CANCEL|xoa dau ra tam|khong xoa"):
+        pl.cancel("ce48d368", BY, "dung", delete=["reports/pipeline"])
+    with pytest.raises(PipelineError, match="khop 0"):
+        pl.cancel("zzz", BY, "dung")
+    r = pl.cancel("ce48d368", BY, "Andy dung #1239", delete=["models/stage2/runs/rf_s0"], logs=[str(log)])
+    assert r["run_id"] == "ce48d368abcd" and r["deleted_files"] == 1 and not tmp.exists() and log.exists()
+    row = [x for x in pl.runs.rows() if x.get("exit") == "cancelled"][0]
+    assert row["by"] == BY and row["deleted"][0]["sha256"] and row["logs"] == [str(log)]
+    assert len(w["log"].events) == n_ev                                   # khong su kien trang thai
+    s = pl.status()["project"]
+    assert s["recovery_required"] == [] and s["run_outcomes"]["cancelled"] == 1
+    with pytest.raises(PipelineError, match="da ended"):
+        pl.cancel("ce48d368", BY, "lan 2")
+
+
+def test_p27_run_outcomes_distinct(tmp_path):
+    w, pl = ready(tmp_path)
+    with pytest.raises(Blocked):
+        pl.enough("crack", BY, "thu", "x")
+    pl.batch("b001", BATCH_IMGS, PROT, BY)
+    o = pl.run_outcomes()
+    assert o["blocked"] == 1 and o["completed"] == 1 and o["failed"] == 0 and o["cancelled"] == 0
+
+
 # ---------------------------------------------------------------- P9 chong ro Gold (test am)
 def test_p9_gold_leak_blocked(tmp_path):
     w, pl = ready(tmp_path)
@@ -306,6 +343,82 @@ def keep_it(pl, mid, groups):
     return pl.keep(cfg={"min_gain": 0.0, "gold_decision_max_reads": 50}, frames=FR, candidate=side(mid, {"crack": cnt(1, 0, 0)}),
                    current=side("o", {"crack": cnt(0, 1, 1)}), class_groups={"crack": groups}, reason="pilot", by=BY, n_boot=100,
                    scope="pipeline_pilot", claim="development_evidence_only")
+
+
+def test_p28_keep_purpose_and_gold_final_once(tmp_path, cvat):
+    """v1.2 §3.10a (QD 82 / 83): keep_candidate chi gold_dev, final_evaluate chi gold_final + cau hinh khoa, mot lan."""
+    w, pl, client, mid = stage2_ready(tmp_path, cvat)
+    units = {"d0": "ud0", "h0": "uh0"}
+    pl.set_roles("gold_dev", "andy_v1", {"d0": "s"}, units, BY, "gold_andy", split_version="v4")
+    pl.set_roles("gold_final", "final_v1", {"h0": "s2"}, units, BY, "tach hold", split_version="v4")
+    conf = {"source": "linevue_region", "prep": {"crop": "cable_mask"}, "prompt": "p1", "model": "m", "revision": "r",
+            "sam3": {"resize_mode": "squash_1008"}}
+    ch = pl.lock_config(conf, {"p_min": 0.5, "r_min": 0.3, "kind": "pilot_threshold"}, "final_v1", BY, "chon tren gold_dev")["config_hash"]
+    kw = dict(cfg={"min_gain": 0.0, "gold_decision_max_reads": 50}, frames=FR, candidate=side(mid, {"crack": cnt(1, 0, 0)}),
+              current=side("o", {"crack": cnt(0, 1, 1)}), class_groups={"crack": 9}, by=BY, n_boot=100)
+    with pytest.raises(Blocked, match="keep_candidate chi dung gold_dev"):
+        pl.keep(**kw, reason="sai gold", purpose="keep_candidate", gold_role="gold_final", gold_version="final_v1", config_hash=ch)
+    pl.keep(**kw, reason="chon tren dev", purpose="keep_candidate", gold_role="gold_dev", gold_version="andy_v1")
+    pl.keep(**kw, reason="danh gia cuoi", purpose="final_evaluate", gold_role="gold_final", gold_version="final_v1", config_hash=ch)
+    with pytest.raises(Blocked, match="lan 2"):
+        pl.keep(**kw, reason="cham lai", purpose="final_evaluate", gold_role="gold_final", gold_version="final_v1", config_hash=ch)
+    d = pl.status()["project"]["data_roles"]
+    assert d["roles"] == {"gold_dev": 1, "gold_final": 1} and len(d["gold_final_scored"]) == 1
+    kept = [e for e in w["log"].events if e.get("keep_purpose")]
+    assert {e["keep_purpose"] for e in kept} == {"keep_candidate", "final_evaluate"}
+
+
+def region_file(tmp_path, model="Qwen/Qwen3-VL-4B-Instruct"):
+    import json as _j
+    p = tmp_path / "region.jsonl"
+    rows = [{"type": "header", "model": model}] + [
+        {"image_id": i, "image_sha256": BATCH_IMGS[i]["sha256"], "class_id": stage1.REGION, "box": [10.0, 10.0, 20.0, 10.0],
+         "mask_rle": encode_rle(rect(10, 10, 20, 10)), "score": None, "score_kind": "qwen_region", "source_run_id": "reg-1",
+         "merged_from": [{"tile": 0}], "prep_hash": "ph", "degraded": False, "model": model} for i in ("t0", "t1")]
+    p.write_text("\n".join(_j.dumps(r) for r in rows), encoding="utf-8")
+    return p
+
+
+def test_p19_region_drafts_cvat_vung_nghi_and_p25_model(tmp_path, cvat):
+    """v1.2 §3.10c: nhap khong lop -> CVAT `vung_nghi`; pull chan khi con; Andy gan lop -> nhan co lop, dem REGION_ASSIGNED;
+    P25: du doan cua model khac cau hinh -> blocked."""
+    w, pl = ready(tmp_path)
+    client = FakeClient()
+    pl.batch("b001", BATCH_IMGS, PROT, BY)
+    conf = {"source": "linevue_region", "prep": {"crop": "cable_mask"}, "prompt": "p1", "model": "Qwen/Qwen3-VL-4B-Instruct",
+            "revision": "r", "sam3": {"resize_mode": "squash_1008"}}
+    ch = pl.lock_config(conf, {"p_min": 0.5, "r_min": 0.3, "kind": "pilot_threshold"}, "andy_v1", BY, "chon A3")["config_hash"]
+    meta = {**META, "model": "Qwen/Qwen3-VL-4B-Instruct", "config_hash": ch}
+    with pytest.raises(Blocked, match="khong tu doi model"):
+        pl.draft("b001", pipeline.StoredRegionSource(region_file(tmp_path, model="Qwen/Qwen3-VL-2B-Instruct"), meta), BY)
+    with pytest.raises(PipelineError, match="--by"):                         # cai sai tren du lieu khach can nguoi + ly do
+        pl.draft("b001", pipeline.StoredRegionSource(region_file(tmp_path), meta), BY, inject_rate=0.1, sizes=SIZES)
+    pl.draft("b001", pipeline.StoredRegionSource(region_file(tmp_path), meta), BY)
+    paths = {i: f"{i}.jpg" for i in BATCH_IMGS}
+    with pytest.raises(Blocked, match="chua co ket qua cong"):                # §3.10d cong GP5 truoc CVAT
+        pl.push("b001", client, paths, BY)
+    g = {"outcome": "INCONCLUSIVE", "p_min": 0.5, "r_min": 0.3, "kind": "pilot_threshold"}
+    with pytest.raises(Blocked, match="khac nguong"):
+        pl.record_gate(ch, {**g, "p_min": 0.4}, "gold_dev", "andy_v1", BY, "doi nguong")
+    pl.record_gate(ch, g, "gold_dev", "andy_v1", BY, "cham dev")
+    with pytest.raises(Blocked, match="INCONCLUSIVE"):
+        pl.push("b001", client, paths, BY)
+    pl.record_gate(ch, {**g, "outcome": "PASS"}, "gold_dev", "andy_v1", BY, "cham dev lai")
+    with pytest.raises(Blocked, match="pilot"):
+        pl.push("b001", client, paths, BY)
+    pl.record_gate(ch, {**g, "outcome": "PASS"}, "gold_dev", "andy_v1", BY, "Andy cho pilot", pilot=True)
+    pl.push("b001", client, paths, BY)
+    assert {s["label"] for s in cvat["shapes"]} == {stage1.REGION_LABEL}
+    with pytest.raises(Stage1Error, match="vung_nghi.*t0"):
+        pl.pull("b001", client, SIZES, BY)
+    for s in cvat["shapes"]:                                     # Andy doi vung nghi -> lop crack, giu hinh
+        s["label"] = "crack"
+    r = pl.pull("b001", client, SIZES, BY, recover=True)
+    assert r["labels"] == 2
+    labs, _ = pl.labels()
+    assert all(l["class_id"] == "crack" and l["region_class_assigned"] for l in labs)
+    rep = pl.store.read_json("data", f"{stage1.REVIEWED_DIR}/b001.json")
+    assert rep["ops"]["natural_draft"]["crack"]["REGION_ASSIGNED"] == 2
 
 
 def stage2_file(tmp_path, mid, images=("t0", "t1")):

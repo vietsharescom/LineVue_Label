@@ -1,0 +1,203 @@
+{
+ "gold_hash": "b1467104c4ed2d1ea5b1cd124a6aed506efbec1cda5c1913d7f82bede92d6f96",
+ "n_images": 50,
+ "n_good_andy": 5,
+ "n_defects": 188,
+ "defect_short_side_median_px": 42.0,
+ "defect_long_side_median_px": 94.5,
+ "inputs": {
+  "nguyen_khung": {
+   "file": "runs\\LVL-EXP-040\\cold_qwen.jsonl",
+   "calls": 250,
+   "empty_answers": 9,
+   "effective_scale_vs_original": 0.68,
+   "px_original_per_token": 47.0,
+   "qwen_input_wh_median": [
+    1344.0,
+    736.0
+   ],
+   "boxes": 241,
+   "whole_cable_boxes": 237,
+   "local_boxes": 4,
+   "local_by_class": {
+    "welded_strand": 2,
+    "deposit": 2
+   },
+   "local_on_good_images": 0,
+   "local_center_in_gold_defect": 2,
+   "local_center_in_gold_defect_same_class": 1,
+   "local_best_iou_bins": {
+    ">=0.5": 1,
+    "0.3-0.5": 0,
+    "0.1-0.3": 1,
+    "0-0.1": 0,
+    "0": 2
+   },
+   "local_short_side_median_px": 199.65,
+   "gold_defects_touched_by_local_box": 2,
+   "ruler_exp038_class_agnostic": {
+    "raw": {
+     "0.3": {
+      "tp": 4,
+      "fp": 237,
+      "fn": 184,
+      "precision": 0.017,
+      "recall": 0.021,
+      "f1": 0.019
+     },
+     "0.5": {
+      "tp": 2,
+      "fp": 239,
+      "fn": 186,
+      "precision": 0.008,
+      "recall": 0.011,
+      "f1": 0.009
+     }
+    },
+    "nms": {
+     "0.3": {
+      "tp": 4,
+      "fp": 50,
+      "fn": 184,
+      "precision": 0.074,
+      "recall": 0.021,
+      "f1": 0.033
+     },
+     "0.5": {
+      "tp": 2,
+      "fp": 52,
+      "fn": 186,
+      "precision": 0.037,
+      "recall": 0.011,
+      "f1": 0.017
+     }
+    },
+    "filter_whole_plus_nms": {
+     "0.3": {
+      "tp": 1,
+      "fp": 3,
+      "fn": 187,
+      "precision": 0.25,
+      "recall": 0.005,
+      "f1": 0.01
+     },
+     "0.5": {
+      "tp": 1,
+      "fp": 3,
+      "fn": 187,
+      "precision": 0.25,
+      "recall": 0.005,
+      "f1": 0.01
+     }
+    }
+   }
+  },
+  "cat_dai_cap_phong_x2": {
+   "file": "runs\\LVL-EXP-040\\cold_qwen_crop.jsonl",
+   "calls": 250,
+   "empty_answers": 24,
+   "effective_scale_vs_original": 1.6,
+   "px_original_per_token": 20.0,
+   "qwen_input_wh_median": [
+    576.0,
+    1728.0
+   ],
+   "crop_width_median_px": 355.0,
+   "boxes": 300,
+   "whole_cable_boxes": 208,
+   "local_boxes": 92,
+   "local_by_class": {
+    "deposit": 49,
+    "long_scratch": 4,
+    "crushed": 31,
+    "welded_strand": 8
+   },
+   "local_on_good_images": 4,
+   "local_center_in_gold_defect": 54,
+   "local_center_in_gold_defect_same_class": 12,
+   "local_best_iou_bins": {
+    ">=0.5": 15,
+    "0.3-0.5": 18,
+    "0.1-0.3": 18,
+    "0-0.1": 9,
+    "0": 32
+   },
+   "local_short_side_median_px": 32.349999999999994,
+   "gold_defects_touched_by_local_box": 34,
+   "ruler_exp038_class_agnostic": {
+    "raw": {
+     "0.3": {
+      "tp": 21,
+      "fp": 279,
+      "fn": 167,
+      "precision": 0.07,
+      "recall": 0.112,
+      "f1": 0.086
+     },
+     "0.5": {
+      "tp": 10,
+      "fp": 290,
+      "fn": 178,
+      "precision": 0.033,
+      "recall": 0.053,
+      "f1": 0.041
+     }
+    },
+    "nms": {
+     "0.3": {
+      "tp": 21,
+      "fp": 124,
+      "fn": 167,
+      "precision": 0.145,
+      "recall": 0.112,
+      "f1": 0.126
+     },
+     "0.5": {
+      "tp": 10,
+      "fp": 135,
+      "fn": 178,
+      "precision": 0.069,
+      "recall": 0.053,
+      "f1": 0.06
+     }
+    },
+    "filter_whole_plus_nms": {
+     "0.3": {
+      "tp": 19,
+      "fp": 43,
+      "fn": 169,
+      "precision": 0.306,
+      "recall": 0.101,
+      "f1": 0.152
+     },
+     "0.5": {
+      "tp": 9,
+      "fp": 53,
+      "fn": 179,
+      "precision": 0.145,
+      "recall": 0.048,
+      "f1": 0.072
+     }
+    }
+   }
+  }
+ },
+ "reference_exp038_iou03_class_agnostic": {
+  "source": "experiments/LVL-EXP-038_20261019_LINEVUE_GOLD_DEV50/README.md §4 (results/score_gold_v1.json)",
+  "gpt_crop_x2": {
+   "precision": 0.77,
+   "recall": 0.31,
+   "f1": 0.44
+  },
+  "gpt_full_frame": {
+   "precision": 0.74,
+   "recall": 0.15,
+   "f1": 0.26
+  },
+  "qwen4b_exp036_20_images": {
+   "precision": 0.12,
+   "recall": 0.05,
+   "f1": 0.07
+  }
+ }
+}

@@ -57,6 +57,11 @@ def init_gold(root=None):
         units = {"units": {i: [i] for i in man["images"]}, "unit_note": "don vi = anh (Gold LineVue chua co don vi loi)",
                  "n_units_with_class": len(pos), "n_negative_units": len(man["images"]) - len(pos)}
         n = gold.freeze(pl.store, cid, dv, annotations=A, units_doc=units, images=images, gold_role="decision",
+                        provenance={"gold_assisted": True, "data_role": "gold_dev",              # FID-008 v1.2 §3.10f (ghi bo sung)
+                                    "candidate_sources": {"S1-S2 GPT": "EXP-037 / 038", "S3-S5 vung nong": "DINOv2 / PatchCore / AnomalyCLIP"},
+                                    "reviewed_fraction": 0.85, "reviewer_saw_suggestions": True,
+                                    "shown_sources": [{"name": "GPT A-box / cat cap x2"}, {"name": "vung nong S3-S5"}],
+                                    "n_good": 5},                                            # V0 EXP-038: Andy 45 Anomaly / 5 Good
                         source=f"Gold LineVue v1 ({C['data']['gold_dir']}, hash {C['data']['gold_hash'][:16]})",
                         annotator=man["annotator"],
                         checklist={k: True for k in gold.CHECKLIST}, checked_by="Andy Phan (CVAT task 33, 50 / 50 anh — QD 67)",

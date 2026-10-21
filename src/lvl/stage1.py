@@ -24,6 +24,8 @@ SLOWER = "slower"                                     # ma tran §3.4: "tang tho
 MIN_GROUPS = 5                                        # lop it don vi -> REPORTABLE_LOW_N (FID-009, luat Andy #70)
 IOU_BINS = ((0.0, 0.3), (0.3, 0.7), (0.7, 0.9), (0.9, 1.01))
 CHECKLIST_LABEL = "lvl_checklist"
+REGION = "_region"                 # FID-008 v1.2 §3.10c: nhap KHONG lop (tim vung truoc, gan lop sau) — khong phai lop du an
+REGION_LABEL = "vung_nghi"         # nhan CVAT cua nhap REGION; Andy doi sang lop dung hoac xoa; pull chan neu con
 REVIEWED_DIR = "labels/reviewed"
 
 
@@ -89,18 +91,24 @@ def prepare_drafts(batch: dict, drafts, modes: dict, meta: dict, dv: dict) -> di
     if miss:
         raise Stage1Error(f"nhap thieu truong truy vet {miss} (T3)")
     out, dropped = [], Counter()
+    any_drafts = any(m == "drafts" for m in modes.values())
     for d in drafts:
         if d["image_id"] not in batch["images"]:
             raise Stage1Error(f"nhap cho anh ngoai lo: {d['image_id']}")
         if d.get("image_sha256") != batch["images"][d["image_id"]]:      # FID-008 P9: du doan phai chay tren DUNG anh cua lo
             raise Stage1Error(f"{d['image_id']}: image_sha256 nhap {str(d.get('image_sha256'))[:12]} khac / thieu so voi lo — "
                               f"du doan gan nham anh / source_run_id")
-        if modes.get(d["class_id"]) != "drafts":
+        if d["class_id"] == REGION:                                      # v1.2 §3.10c: nhap khong lop, can >= 1 lop che do nhap
+            if not any_drafts:
+                dropped[f"{REGION}:khong lop nao che do nhap"] += 1
+                continue
+        elif modes.get(d["class_id"]) != "drafts":
             dropped[f"{d['class_id']}:{modes.get(d['class_id'], 'unknown')}"] += 1
             continue
         out.append({**{k: d.get(k) for k in ("image_id", "image_sha256", "class_id", "box", "mask_rle", "score", "score_kind",
-                                             "source_run_id")},
-                    "annotation_id": f"{batch['batch_id']}-d{len(out):05d}", "definition_version": dv[d["class_id"]],
+                                             "source_run_id", "merged_from", "prep_hash", "degraded")},
+                    "annotation_id": f"{batch['batch_id']}-d{len(out):05d}",
+                    "definition_version": None if d["class_id"] == REGION else dv[d["class_id"]],
                     **{k: meta[k] for k in DRAFT_META}, "pipeline_version": PIPELINE_VERSION,
                     "annotation_source": "model_draft", "injected_error": False})
     return {"drafts": out, "dropped": dict(dropped)}
@@ -190,7 +198,8 @@ def cvat_shapes(drafts, frame_of: dict) -> list:
         else:
             x, y, w, h = d["box"]
             typ, pts = "rectangle", [float(x), float(y), float(x + w), float(y + h)]
-        out.append({"frame": frame_of[d["image_id"]], "label": d["class_id"], "type": typ, "points": pts, "rotation": 0.0,
+        out.append({"frame": frame_of[d["image_id"]], "label": REGION_LABEL if d["class_id"] == REGION else d["class_id"],
+                    "type": typ, "points": pts, "rotation": 0.0,
                     "attributes": {"annotation_id": d["annotation_id"], "annotation_source": "model_draft"}})
     return out
 
@@ -216,6 +225,10 @@ def from_cvat(batch: dict, drafts, shapes, image_of: dict, sizes: dict, dv: dict
     """Shape CVAT da sua -> nhan da duyet (T7). annotation_id cua nhap con, trung lop + hinh -> draft_accepted; khac ->
     draft_edited; shape khong co annotation_id -> human_new (id moi). Nhap khong con -> 'deleted'. image_of {frame: image_id}."""
     by_id = {d["annotation_id"]: d for d in drafts}
+    left = sorted({image_of[s["frame"]] for s in shapes if s["label"] == REGION_LABEL})
+    if left:                                                            # v1.2 §3.10c: nhan kho luon mang lop du an
+        raise Stage1Error(f"con {sum(s['label'] == REGION_LABEL for s in shapes)} vung '{REGION_LABEL}' chua gan lop o "
+                          f"{len(left)} anh: {left[:10]} — doi sang lop dung hoac xoa trong CVAT roi pull lai")
     labels, seen, n_new = [], set(), 0
     for s in shapes:
         img = image_of[s["frame"]]
@@ -246,6 +259,7 @@ def from_cvat(batch: dict, drafts, shapes, image_of: dict, sizes: dict, dv: dict
                        "mask_source": "human_cvat" if m is not None else None,
                        "review_status": "reviewed", "annotation_source": src, "reviewed_by": by,
                        "injected_error": bool(d and d["injected_error"]),
+                       "region_class_assigned": bool(d and d["class_id"] == REGION),
                        "draft_meta": {k: d[k] for k in DRAFT_META} if d else None,
                        "pipeline_version": PIPELINE_VERSION, "batch_id": batch["batch_id"]})
     deleted = sorted(set(by_id) - seen)
@@ -310,7 +324,7 @@ def classify_ops(drafts, finals, classes, thr: float = 0.3, ok: float = 0.9) -> 
     neu nhan cuoi co mask) / EDIT (EDIT_box, EDIT_mask); nhap con lai ghep CHEO lop -> EDIT_class; con lai DELETE / ADD.
     Cap da ghep = EDIT, khong DELETE + ADD. Nhap mask rong khi cuoi co mask = invalid_mask. Theo anh (khong ghep cheo anh).
     T9: chi nhap injected_error = False vao 'natural_draft'; nhap cai sai bao rieng 'injected_error_audit'."""
-    res = {c: Counter() for c in classes}
+    res = {c: Counter() for c in list(classes) + [REGION]}
     bins = {c: Counter() for c in classes}
     nat = [d for d in drafts if not d.get("injected_error")]
     by_img = defaultdict(lambda: ([], []))
@@ -320,6 +334,18 @@ def classify_ops(drafts, finals, classes, thr: float = 0.3, ok: float = 0.9) -> 
         if not f.get("injected_error"):
             by_img[f["image_id"]][1].append(f)
     for _, (Ds, Gs) in sorted(by_img.items()):
+        # v1.2 §3.10c: nhap REGION ghep KHONG xet lop truoc; gan lop dem rieng (REGION_ASSIGNED), khong tinh la sai nhap
+        R = [d for d in Ds if d["class_id"] == REGION]
+        Ds = [d for d in Ds if d["class_id"] != REGION]
+        rp = _hung(R, Gs, lambda d, g: box_iou(d["box"], g["bbox"]), thr)
+        for i, j, bi in rp:
+            gm, dm = _mask(Gs[j]), _mask(R[i])
+            mask_ok = gm is None or (dm is not None and dm.any() and (gm & dm).sum() / max(1, (gm | dm).sum()) >= ok)
+            res[Gs[j]["class_id"]]["REGION_ASSIGNED"] += 1
+            res[Gs[j]["class_id"]]["REGION_GEOM_OK" if bi >= ok and mask_ok else "REGION_GEOM_EDIT"] += 1
+        res[REGION]["DELETE"] += len(R) - len(rp)
+        used = {j for _, j, _ in rp}
+        Gs = [g for k, g in enumerate(Gs) if k not in used]
         left_d, left_g = [], []
         for c in classes:
             D = [d for d in Ds if d["class_id"] == c]
@@ -428,10 +454,13 @@ def record_enough(store, statelog, class_id: str, definition_version: int, repor
 
 
 # ----------------------------------------------------------------------------- CVAT I/O (kiem that o buoc thu, khong unit test)
-def cvat_labels_spec(classes):
-    """Nhan task: moi lop 1 label 'any' (annotation_id text + annotation_source select) + tag lvl_checklist (1 thuoc tinh / lop)."""
+def cvat_labels_spec(classes, region=False):
+    """Nhan task: moi lop 1 label 'any' (annotation_id text + annotation_source select) + tag lvl_checklist (1 thuoc tinh / lop).
+    region=True (v1.2 §3.10c): them label `vung_nghi` cho nhap khong lop — KHONG co o checklist (khong phai lop du an)."""
     attrs = [("annotation_id", "text", [""]), ("annotation_source", "select", ["model_draft", *SOURCES])]
     labs = [{"name": c, "type": "any", "attributes": attrs} for c in classes]
+    if region:
+        labs.append({"name": REGION_LABEL, "type": "any", "attributes": attrs})
     labs.append({"name": CHECKLIST_LABEL, "type": "tag", "attributes": [(c, "select", list(CHECK)) for c in classes]})
     return labs
 
@@ -442,7 +471,7 @@ def push_task(client, name: str, image_paths: list, classes, shapes) -> dict:
     from cvat_sdk.core.proxies.tasks import ResourceType
     labs = [models.PatchedLabelRequest(name=l["name"], type=l["type"], attributes=[
         models.AttributeRequest(name=n, mutable=True, input_type=t, default_value=v[0], values=v) for n, t, v in l["attributes"]])
-        for l in cvat_labels_spec(classes)]
+        for l in cvat_labels_spec(classes, region=any(s["label"] == REGION_LABEL for s in shapes))]
     task = client.tasks.create_from_data(spec=models.TaskWriteRequest(name=name, labels=labs), resource_type=ResourceType.LOCAL,
                                          resources=[str(p) for p in image_paths],
                                          data_params={"image_quality": 100, "sorting_method": "predefined"})

@@ -1,0 +1,54 @@
+{
+ "model_dir": "D:/Auto_Label/models/sam3",
+ "processor": "Sam3TrackerProcessor",
+ "cases": [
+  {
+   "input_wh": [
+    1920,
+    1080
+   ],
+   "pixel_values_wh": [
+    1008,
+    1008
+   ],
+   "original_sizes": [
+    1080,
+    1920
+   ],
+   "edge_top_is_image": true,
+   "edge_bottom_is_image": true,
+   "circle_wh_in_model": [
+    285,
+    505
+   ],
+   "circle_aspect": 0.564,
+   "scale_x": 0.525,
+   "scale_y": 0.9333,
+   "mode": "squash (ep meo — moi truc thu khac nhau, khong dem)"
+  },
+  {
+   "input_wh": [
+    355,
+    400
+   ],
+   "pixel_values_wh": [
+    1008,
+    1008
+   ],
+   "original_sizes": [
+    400,
+    355
+   ],
+   "edge_top_is_image": true,
+   "edge_bottom_is_image": true,
+   "circle_wh_in_model": [
+    504,
+    447
+   ],
+   "circle_aspect": 1.128,
+   "scale_x": 2.8394,
+   "scale_y": 2.52,
+   "mode": "squash (ep meo — moi truc thu khac nhau, khong dem)"
+  }
+ ]
+}

@@ -17,6 +17,8 @@ CFG = {"schema_version": 1, "project_id": "pw", "independence_unit": "defect_id"
 RULES = {k: f"quy tac {k}" for k in gold.RULE_KEYS}
 CHECK = {k: True for k in gold.CHECKLIST}
 LIMITS = {"n_units": 6, "not_represented": ["anh dem"], "uncertain": 0}
+PROV = {"gold_assisted": False, "data_role": "gold_dev", "candidate_sources": {}, "reviewed_fraction": 1.0,
+        "reviewer_saw_suggestions": False, "shown_sources": [], "n_good": 0}          # FID-008 v1.2 §3.10f
 
 
 def rect(x, y, w, h):
@@ -67,5 +69,5 @@ def frozen(w, cls="crack", boxes=None):
     assert rep["errors"] == []
     images = {f: w["index"][f]["sha256"] for f in w["frames"]}
     v = gold.freeze(w["store"], cls, 1, annotations=anns, units_doc=w["units_doc"], images=images, gold_role="decision",
-                    source="cvat", annotator="andy", checklist=CHECK, checked_by="andy", limitations=LIMITS)
+                    source="cvat", annotator="andy", checklist=CHECK, checked_by="andy", limitations=LIMITS, provenance=PROV)
     return v, anns

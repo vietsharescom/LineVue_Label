@@ -191,6 +191,9 @@ def freeze(cfg_path, data_root, projects_root, checked_by):
         st = cand["stats"][c]
         v = gold.freeze(store, c, dv, annotations=anns, units_doc=doc, images={f: cand["images"][f] for f in sorted(frames)},
                         gold_role="decision", source="expert_labels_simulation", annotator="Hydro-Quebec (nhan chuyen gia CableInspect-AD)",
+                        provenance={"gold_assisted": False, "data_role": "gold_dev",                   # FID-008 v1.2 §3.10f
+                                    "candidate_sources": {"expert_labels": "CableInspect-AD"}, "reviewed_fraction": 1.0,
+                                    "reviewer_saw_suggestions": False, "shown_sources": [], "n_good": len(neg_units)},
                         checklist={k: True for k in gold.CHECKLIST}, checked_by=checked_by,
                         limitations={"n_units": doc["n_units_with_class"],
                                      "not_represented": ["mask chi co o luot quay 1", "3 cap Hydro, khong phai LineVue",

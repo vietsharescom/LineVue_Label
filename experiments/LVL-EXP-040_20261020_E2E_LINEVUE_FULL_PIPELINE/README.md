@@ -1,5 +1,5 @@
 # LVL-EXP-040 — Chạy thông suốt toàn bộ quy trình slide James trên dữ liệu khách LineVue (cold start ô 1–5 → Stage 1 ô 7–11 → Stage 2 ô 12–13), model gọi thật, đánh giá hiệu quả như vận hành thật
-ID: LVL-EXP-040 | Version: v1.3 | Status: DONE | Date: 2026-10-20
+ID: LVL-EXP-040 | Version: v1.4 | Status: APPROVED | Date: 2026-10-20
 Truy vết: SRS-P1-002 / 005 / 006 · ADD-11a / 11b · [FID-008 v1.1](../../docs/features/LVL-FID-008_20261018_PIPELINE_MOT_NGUOI_DUNG.md) §3.1 · FID-001 (Qwen) · FID-004 (SAM 3) · FID-005 (ô 5) · FID-006 (Stage 1) · FID-007 (Stage 2) · QĐ 36 (LineVue được dùng AI ngoài) · QĐ 65 (50 ảnh bàn giao khoá) · QĐ 67–69 (Gold LineVue, 7 lớp Hydro + other) · QĐ 73 (Phase 1A / 1B) · QĐ 76 (dùng lại kết quả EXP cũ có truy vết) · **CA-035** (lần thử trước không gọi model) · Andy #1190–#1198
 Owner: Andy Phan | Author: Claude | Chạy: `python scripts/run_exp.py LVL-EXP-040 -- python experiments/LVL-EXP-040_20261020_E2E_LINEVUE_FULL_PIPELINE/exp040.py <bước>` + `python -m lvl.pipeline linevue <bước> --by "Andy Phan"` | Phần nặng: `runs/LVL-EXP-040/` (ngoài git)
 
@@ -155,6 +155,7 @@ Theo lớp (cắt / phóng): crushed F1 @ 0,3 **0,089** (R 0,082) · welded @ 0,
 ## 7. Lịch sử
 | Version | Date | Thay đổi |
 |---|---|---|
+| v1.4 | 2026-10-20 | **APPROVED — chạy tiếp ô 11–13** (QĐ 81, Andy #1238; CA-037: v1.3 ghi DONE sớm). Andy sửa xong task 35 → `pull` 57 nhãn (run `5ebdbe4e`) · ô 11 `enough` pilot 4 lớp (spaced 3 · deposit 13 · long_scratch 21 · crushed 19 nhãn; `other` 1 nhãn không đưa vào) · ô 12 `exp040_stage2.py train` (RF-DETR Small 2 epoch qua `pipeline.train`) · ô 13 nháp thử. Cấu hình / dữ liệu / tiêu chí không đổi so với v1.0 |
 | v1.3 | 2026-10-20 | **DONE — Phase 1A một phần (ô 1–10), Phase 1B KHÔNG ĐẠT.** Andy #1224 dừng sửa CVAT (nháp làm tốn thời gian hơn vẽ tay); §5 kết luận; ô 11–13 không chạy. Word chưa xuất (chỉ khi Andy yêu cầu) |
 | v1.2 | 2026-10-20 | **QĐ 80** (Andy #1217 "a", sau chẩn đoán §4.3): ô 3–9 làm lại với **cắt dải cáp + phóng ×2** (`exp040.py --crop`, tệp hậu tố `_crop`; dải cáp = hộp bao box cả cáp Qwen đã trả ở lượt nguyên khung, nới 10 %); chấm lại Gold LineVue; Stage 1 batch mới `s1b002` (cùng 20 ảnh) → task CVAT mới; task 34 bỏ (chưa pull). Bản nguyên khung giữ làm đối chứng. Sổ: quyết định ô 5 (QĐ 79) giữ — máy trạng thái không có đường "chấm lại cold start" sau ô 5 (phát hiện F2) → số cắt / phóng ghi tệp chấm, không chuyển trạng thái |
 | v1.1 | 2026-10-20 | QĐ 79 (Andy #1203): ô 5 bỏ ngưỡng precision ≥ 0,5 → lớp có hỏi Qwen + có gold = YES |

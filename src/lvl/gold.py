@@ -178,12 +178,46 @@ def dataset_manifest_hash(images: dict) -> str:
 
 
 # ----------------------------------------------------------------------------- dong bang
+DATA_ROLES = ("gold_dev", "gold_final")                         # FID-008 v1.2 §3.10a (truc khac voi ROLES FID-003)
+PROV_KEYS = ("gold_assisted", "data_role", "candidate_sources", "reviewed_fraction", "reviewer_saw_suggestions",
+             "shown_sources", "n_good")
+MIN_GOOD_FINAL = 20                                             # QD 82 Q14
+
+
+def check_provenance(prov: dict, *, evaluated_config_hash=None, min_good=MIN_GOOD_FINAL) -> dict:
+    """FID-008 v1.2 §3.10f (QD 82 / 83; CONS-037 GPT e6, Pilot r2): gold_assisted BAT BUOC (minh bach nguon, khong bao dam
+    doc lap); nguoi duyet co thay de xuat may khong + de xuat nao (nguon + phien ban); gold_final: xem 100 %, >= min_good anh
+    Good, ung vien KHONG tu cau hinh dang cham (Q18)."""
+    if not isinstance(prov, dict):
+        raise GoldError("thieu khoi provenance (gold_assisted ...) — khong dong bang")
+    miss = [k for k in PROV_KEYS if k not in prov]
+    if miss:
+        raise GoldError(f"provenance thieu {miss} — khong dong bang")
+    if not isinstance(prov["gold_assisted"], bool) or not isinstance(prov["reviewer_saw_suggestions"], bool):
+        raise GoldError("gold_assisted / reviewer_saw_suggestions phai la true / false")
+    if prov["data_role"] not in DATA_ROLES:
+        raise GoldError(f"data_role mot trong {DATA_ROLES}")
+    if prov["gold_assisted"] and not prov["shown_sources"]:
+        raise GoldError("gold_assisted = true nhung khong ghi nguon de xuat (shown_sources)")
+    if prov["data_role"] == "gold_final":
+        if float(prov["reviewed_fraction"]) < 1.0:
+            raise GoldError(f"gold_final can xem 100 % (reviewed_fraction {prov['reviewed_fraction']})")
+        if int(prov["n_good"]) < min_good:
+            raise GoldError(f"gold_final can >= {min_good} anh Good (co {prov['n_good']})")
+        if evaluated_config_hash and any(s.get("config_hash") == evaluated_config_hash for s in prov["shown_sources"]):
+            raise GoldError("ung vien gold_final gom chinh cau hinh dang cham (vong tron — QD 82 Q18)")
+    return prov
+
+
 def freeze(store: ProjectStore, class_id: str, definition_version: int, *, annotations, units_doc: dict, images: dict,
            gold_role: str, source: str, annotator: str, checklist: dict, checked_by: str, limitations: dict,
-           represented: dict = None, reviewer: str = "", review_notes: str = "") -> int:
-    """Ghi gold/<class_id>/v<N>/ — khong bao gio ghi de phien ban da dong bang. Sua gold = phien ban moi."""
+           represented: dict = None, reviewer: str = "", review_notes: str = "", provenance: dict = None,
+           evaluated_config_hash: str = None) -> int:
+    """Ghi gold/<class_id>/v<N>/ — khong bao gio ghi de phien ban da dong bang. Sua gold = phien ban moi.
+    v1.2 (FID-008 §3.10f): `provenance` bat buoc (check_provenance) — thieu -> khong dong bang."""
     if gold_role not in ROLES:
         raise GoldError(f"gold_role bat buoc, mot trong {ROLES}")
+    check_provenance(provenance, evaluated_config_hash=evaluated_config_hash)
     base = store.path("gold", class_id, key=GOLD_KEY)
     base.mkdir(parents=True, exist_ok=True)
     n = 1 + max([int(p.name[1:]) for p in base.glob("v*") if p.name[1:].isdigit()] or [0])
@@ -200,7 +234,9 @@ def freeze(store: ProjectStore, class_id: str, definition_version: int, *, annot
         "limitations": limitations, "represented": represented or {}, "reviewer": reviewer, "review_notes": review_notes,
         "n_units_with_class": units_doc.get("n_units_with_class", 0), "n_negative_units": units_doc.get("n_negative_units", 0),
         "n_images": len(images), "n_annotations": len(annotations),
-        "n_uncertain": sum(bool(a.get("uncertain")) for a in annotations)}, class_id, definition_version, key=GOLD_KEY)
+        "n_uncertain": sum(bool(a.get("uncertain")) for a in annotations),
+        "provenance": provenance, "gold_assisted": provenance["gold_assisted"], "data_role": provenance["data_role"]},
+        class_id, definition_version, key=GOLD_KEY)
     return n
 
 
