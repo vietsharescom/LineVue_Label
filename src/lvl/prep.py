@@ -69,10 +69,17 @@ def plan_tiles(strip, tiles, overlap):
     return out
 
 
-def design_size(tile, zoom):
-    """Co sau phong (mot lan noi suy, lam tron boi FACTOR de bo xu ly khong thu them)."""
+def design_size(tile, zoom, max_pixels=None):
+    """Co sau phong (mot lan noi suy, lam tron boi FACTOR de bo xu ly khong thu them). max_pixels: neu o x zoom vuot gioi han
+    thi HA zoom cua o nay (ghi lai) — khong de bo xu ly thu ngam (EXP-041: dai cap rong ~525 px x 2,5 = 1,26 MP > 1,02 MP)."""
     w, h = tile[2] - tile[0], tile[3] - tile[1]
-    return max(FACTOR, round(w * zoom / FACTOR) * FACTOR), max(FACTOR, round(h * zoom / FACTOR) * FACTOR)
+    z = zoom
+    for _ in range(50):
+        d = (max(FACTOR, round(w * z / FACTOR) * FACTOR), max(FACTOR, round(h * z / FACTOR) * FACTOR))
+        if not max_pixels or d[0] * d[1] <= max_pixels:
+            return d
+        z *= 0.98
+    raise PrepError(f"o {w}x{h} khong vua max_pixels {max_pixels}")
 
 
 def check_k5(design_wh, resized_wh, tol=K5_TOL):
@@ -103,13 +110,13 @@ def plan(image_wh, prep: dict, *, mask_xyxy=None, mask_flags="", allow_degraded=
     zoom = prep["zoom"] if not degraded else 1.0
     out = []
     for t in tiles:
-        d = design_size(t, zoom) if not degraded else (t[2] - t[0], t[3] - t[1])
+        d = design_size(t, zoom, prep["max_pixels"]) if not degraded else (t[2] - t[0], t[3] - t[1])
         exp = smart_resize(*d, prep["max_pixels"])
         if not degraded:
             check_k5(d, exp)
         sx = exp[0] / (t[2] - t[0])
-        out.append({"tile": list(t), "design_wh": list(d), "expected_wh": list(exp),
-                    "scale": round(sx, 4), "px_per_token": round(FACTOR / sx, 1)})
+        out.append({"tile": list(t), "design_wh": list(d), "expected_wh": list(exp), "zoom_design": zoom,
+                    "zoom_used": round(d[0] / (t[2] - t[0]), 3), "scale": round(sx, 4), "px_per_token": round(FACTOR / sx, 1)})
     return {"image_wh": [W, H], "strip": list(strip), "degraded": degraded, "prep_hash": ph, "tiles": out}
 
 

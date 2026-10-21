@@ -1,5 +1,5 @@
 # LVL-EXP-041 — Chạy lại thông suốt LineVue (ô 0 → 16) với đầu vào được kiểm từng bước: dữ liệu đúng vai trò, khoá chặn từng ô, đường đi ảnh từng model, gold đúng chỗ
-ID: LVL-EXP-041 | Version: v0.3 | Status: DRAFT | Date: 2026-10-20
+ID: LVL-EXP-041 | Version: v1.0 | Status: APPROVED | Date: 2026-10-20
 Truy vết: SRS-P1-002 / 005 / 006 · SRS-ST1-001 · ADD-11a / 11b · [3 slide James](../../docs/records/source/20261009_james_slides/all.jpg) ô 1–16 · [lưu đồ v3](../../docs/records/reports/LVL-RPT-004_20261011_LUU_DO_DU_AN/figs/luu_do_v3_en.png) ô 0 + ①②③ · [EXP-040](../LVL-EXP-040_20261020_E2E_LINEVUE_FULL_PIPELINE/README.md) (tạm dừng ô 12, QĐ 81) · [RPT-021](../../docs/records/reports/LVL-RPT-021_20261020_VI_SAO_QWEN_SAM3_GHEP_KHONG_DETECT/README.md) v0.3 (GP1–GP5, §3b) · R1–R27 (Andy #1244–#1251) · [CONS-037](../../docs/records/consultations/LVL-CONS-037_20261020_EXP041_KE_HOACH_CHAY_LAI.md) (Pilot: K9, K6 trước GPU, `gold_assisted`) · FID-008 v1.1 (cần v1.2 — §9)
 Owner: Andy Phan | Author: Claude | Chạy: `python scripts/run_exp.py LVL-EXP-041 -- python experiments/LVL-EXP-041_20261020_CHAY_LAI_E2E_LINEVUE_KIEM_DAU_VAO/exp041.py <bước>` (code **chưa viết** — chỉ sau khi Andy duyệt README này + FID-008 v1.2) | Phần nặng: `runs/LVL-EXP-041/` (ngoài git)
 
@@ -74,6 +74,14 @@ Nguồn chung: **LVL-DS-002** LineVue, bộ sạch `data/clean/LineVue_v1` **2.2
 | RF-DETR Small (ô 12–13) | 1920 × 1080 | không | không | độ phân giải mặc định `RFDETRSmall` (chưa xác minh) | — | **K8** |
 Vỡ điểm ảnh khi phóng rồi thu: **không** (RPT-021 §3b: chênh 0,3 / 255) — vẫn giữ quy tắc **một lần nội suy** (phóng thẳng tới cỡ cuối) để khỏi phải kiểm lại.
 
+## 4b. Kết quả chặng 1 — K6 / K5 / K9 (điểm dừng 1, V0 2026-10-21 01:4x UTC)
+- **K6:** SAM 3 ép méo về 1008 × 1008 (RPT-021 §3c) → chạy SAM 3 trên ô gần vuông (tỉ lệ méo ghi `squash_ratio` từng ô).
+- **K5 (kế hoạch):** `audit_set` phát hiện dải cáp rộng ~525 px × 2,5 vượt `max_pixels` → `prep` hạ zoom ô đó (ghi `zoom_used`). **K5 (chạy thật):** 21 / 21 ô Qwen nhận đúng cỡ thiết kế (832–896 × 960), **12,6–12,9 px ảnh gốc / token**, 2,8–4,1 s / ô, VRAM ≤ 3,6 GB (`runs/LVL-EXP-041/qwen_audit.jsonl`).
+- **K9** ([results/k9.json](results/k9.json), task CVAT thử **36** `linevue-exp041-k9-214913`): **ĐẠT 7 / 7** — box đưa SAM 3 quy lại ảnh gốc lệch **0 px**, mask đọc lại từ CVAT IoU **1,0** (13 mask trên 5 ảnh; 2 ảnh 0 mask → K9 đạt **không có nội dung** ở 2 ảnh đó). Bộ ảnh cố định `audit_set_sha256 d8fda91a…` (2 nhỏ · 2 lớn · 1 Good · 1 sát mép · 1 nhiều vết).
+- **Quan sát (V3, nhìn 7 hình `figs/k9_*.png` — CHƯA phải số chất lượng; số chấm ở thang A0–A4):** sau lọc / gộp còn 13 box trên 21 ô; **8 / 21 ô Qwen vẫn trả box cả ô** (bị lọc — ảnh `small f00001602` và `large f00030299` mất cả 3 ô → 0 nháp, bỏ sót mọi vết gold); ảnh `multi f00000072`: 3 box cục bộ, 2 trùng vết gold; ảnh `large f00009106`: vết đen lớn bị cắt ngang ranh giới ô, Qwen chỉ khoanh 1 chấm nhỏ bên trong + 1 vết dưới.
+![K9 — ảnh nhiều vết: cam = box sau lọc, xanh dương = mask SAM 3, xanh lá nét đứt = gold, trắng chấm = ô cắt](figs/k9_multi_ied_f00000072_000346.png)
+Các hình K9 còn lại: [vết nhỏ f00002748](figs/k9_small_ied_f00002748_000510.png) · [vết nhỏ f00001602 (0 nháp)](figs/k9_small_ied_f00001602_000432.png) · [vết lớn f00009106](figs/k9_large_ied_f00009106_000804.png) · [vết lớn f00030299 (0 nháp)](figs/k9_large_ied_f00030299_000111.png) · [Good f00008796](figs/k9_good_ied_f00008796_000978.png) · [sát mép ô f00022035](figs/k9_tile_edge_ied_f00022035_000105.png)
+
 ## 5. Gold — dùng ở đâu, kiểm thế nào (R17)
 | Ô | gold_andy (50, dev) | Gold mới từ `hold` (nếu Andy duyệt Q1) | Kiểm |
 |---|---|---|---|
@@ -118,8 +126,8 @@ Vỡ điểm ảnh khi phóng rồi thu: **không** (RPT-021 §3b: chênh 0,3 / 
 | Q2 | Sổ chia: ghi 50 ảnh gold_andy sang vai trò gold (phép chia v5) hay ghi ngoại lệ QĐ | Ghi ngoại lệ QĐ (không chia lại — giữ các EXP cũ truy vết được) — **CHỐT QĐ 82** (FID-008 Q11) |
 | Q3 | Gold mới: ứng viên từ mọi model rồi Andy xác minh (nhanh, thiên lệch nhẹ) hay Andy vẽ không xem nháp (chậm, sạch) | Ứng viên mọi model **gồm Qwen** + Andy xem 100 % + ghi `gold_assisted = true` (CONS-037) — **CHỐT QĐ 82** với sửa Q18: ứng viên **không** từ cấu hình đang được chấm (Qwen cấu hình cũ được) |
 | Q4 | Ngưỡng cổng GP5 (tìm vùng @ 0,3) | P ≥ 0,5 và R ≥ 0,3 — **CHỐT QĐ 82** (ngưỡng pilot, PASS / FAIL / INCONCLUSIVE) |
-| Q5 | Lô Stage 1: cỡ + số lô + cách chọn | 20 ảnh / lô, chọn theo lượt (≥ 5 lượt), ảnh chưa ai xem, 2 lô: M (có nháp) + D (vẽ từ đầu) để đo T4 |
-| Q6 | GPT: chỉ so (số có sẵn) hay chạy GPT GP1 + GP2 trên gold mới để so công bằng (~vài USD) | Chạy — so cùng ảnh cùng cách cắt |
+| Q5 | Lô Stage 1: cỡ + số lô + cách chọn | 20 ảnh / lô, chọn theo lượt (≥ 5 lượt), ảnh chưa ai xem, 2 lô: M (có nháp) + D (vẽ từ đầu) để đo T4 — **CHỐT QĐ 84** (840 ảnh `train_fit` sạch; GP5 không PASS → chỉ lô D) |
+| Q6 | GPT: chỉ so (số có sẵn) hay chạy GPT GP1 + GP2 trên gold mới để so công bằng (~vài USD) | Chạy — so cùng ảnh cùng cách cắt — **CHỐT QĐ 84: (b) + (b1)** chạy GPT cùng câu hỏi + cắt / chia ô, **chỉ trên gold_dev**; không chấm GPT trên gold_final (GPT là nguồn ứng viên gold_final, Q18); ~1–2 USD |
 | Q7 | Xử lý bước train dở EXP-040 trong sổ (`ce48d368`) | Ghi huỷ có lý do (Andy "dừng" #1239), không `--recover` — **CHỐT QĐ 82** (huỷ + xoá thư mục tạm sau khi Andy xác nhận đường dẫn) |
 
 ## 9. Việc phải làm trước khi code (ngoài EXP này)
@@ -157,9 +165,14 @@ Vỡ điểm ảnh khi phóng rồi thu: **không** (RPT-021 §3b: chênh 0,3 / 
 | R26 | 1 câu hỏi mở + cắt / phóng chạy chung | §3 ô 3 (GP1 + GP2) |
 | R27 | Ảnh gốc mềm = giới hạn dữ liệu | §2 |
 
+## 11. Ghi chú — so GPT ↔ Qwen chưa cùng điều kiện (CT-050, chạy SAU pipeline chính — Andy #1291)
+V0 đọc `exp037.py` / `exp038.py` / config (2026-10-20). GPT S2 (F1 0,44) và Qwen pipeline (0,15) khác điều kiện ở: **gold thiên GPT** (gold_andy dựng từ ứng viên GPT; Qwen 0 ứng viên) · **chọn cách trên cùng 50 ảnh** (4 cách GPT) · **cả dải, không chia ô, ×2 LANCZOS + nén lại JPEG q95** (pipeline: 3 ô, ×2,5 bicubic, PNG, 1 lần nội suy) · **cỡ thực nhận không biết** (máy chủ OpenAI tự thu, `detail: high` — không K5) · không lọc cả cáp / NMS · S2 không qua SAM 3 khi chấm · không KTC · **không tái lập** (`gpt-6.1-sol` không nhận temperature / seed). Giống: cùng 50 ảnh, cùng vùng cắt `crop_xyxy`. Khi chạy (CT-050): GPT đi **cùng đường** `prep` → câu hỏi mở → `region.postprocess` → SAM 3 trên ô → `region_score` (khâu 3, 5, 7–10 giống); ghi giới hạn còn lại (gold thiên GPT, không K5, không tái lập).
+
 ## 7b. Lịch sử
 | Version | Date | Thay đổi |
 |---|---|---|
+| v1.0 | 2026-10-20 | **APPROVED** — Andy #1287 "ok" (QĐ 85); nội dung = v0.4 |
+| v0.4 | 2026-10-20 | §8 Q1–Q7 đã chốt: Q1–Q4 / Q7 theo QĐ 82 (Q14 = 50 ảnh gold_final), Q5 / Q6 = QĐ 84. Chờ Andy **duyệt README** (APPROVED) → `config.yaml` + `exp041.py` → Bước 2 |
 | v0.3 | 2026-10-20 | Theo CONS-037 §2e (GPT r2, Andy #1266 "ok"): Phần A thành **thang A0–A4** (mỗi bậc đổi 1 yếu tố; A0 / A1 dùng dự đoán EXP-040 đã lưu) · T3b cổng 3 kết quả · T4 đo công tách dương / âm, theo lớp, chất lượng nhãn cuối. Q1 / Q3 nối FID-008 Q14 / Q17 / Q18 |
 | v0.2 | 2026-10-20 | Theo CONS-037 (Pilot, Andy #1253 "sửa cập nhật ngay"): thêm **K9** kiểm xuyên suốt 5 ảnh · thứ tự trước GPU **K6 → K5 → K9 → K8** · cờ **`gold_assisted`** (K4 / Q3) · T0 = K1–K9. Không nhận: "point → SAM" (EXP-040 dùng box), số RPT-020 / Hydro gán nhầm cho EXP-040 |
 | v0.1 | 2026-10-20 | Kế hoạch chạy lại (Andy #1251): dữ liệu từng tập (V0), khoá chặn từng ô 0–16, đường đi ảnh từng model, gold đúng chỗ, R1–R27, Q1–Q7. Chưa có config / code |

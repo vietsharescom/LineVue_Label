@@ -19,8 +19,10 @@ def test_k5_blocks_silent_downscale():
     with pytest.raises(PrepError, match="K5"):                              # EXP-040: thiet ke x2, thuc x1,6
         prep.check_k5((704, 2144), prep.smart_resize(704, 2144, 1_016_064))
     assert prep.check_k5((1056, 1216), (1056, 1216)) == 0
-    with pytest.raises(PrepError, match="K5"):
-        prep.plan((1920, 1080), {**P, "tiles": 1, "zoom": 3.0, "max_pixels": 1_016_064}, mask_xyxy=(800, 0, 1150, 1080))
+    r = prep.plan((1920, 1080), {**P, "tiles": 1, "zoom": 3.0, "max_pixels": 1_016_064}, mask_xyxy=(800, 0, 1150, 1080))
+    assert r["tiles"][0]["zoom_used"] < 3.0                                   # ke hoach tu ha zoom (khong de thu ngam)
+    with pytest.raises(PrepError, match="K5"):                                # khi chay: co thuc nhan khac -> chan
+        prep.check_k5(tuple(r["tiles"][0]["design_wh"]), (640, 1920))
 
 
 def test_plan_tiles_cover_and_overlap():
@@ -39,6 +41,14 @@ def test_plan_ok_and_degraded():
         prep.plan((1920, 1080), P, mask_xyxy=(830, 0, 1130, 1080), mask_flags="sam3_iou_lt_0.9")
     d = prep.plan((1920, 1080), P, mask_xyxy=None, allow_degraded=True)
     assert d["degraded"] is True and d["tiles"][0]["tile"] == [0, 0, 1920, 1080]
+
+
+def test_wide_strip_lowers_zoom_instead_of_silent_downscale():
+    """EXP-041 audit_set (V0): dai cap rong ~525 px x 2,5 vuot max_pixels -> ha zoom o do (ghi zoom_used), K5 van dat."""
+    r = prep.plan((1920, 1080), {**P, "max_pixels": 1_016_064}, mask_xyxy=(700, 0, 1225, 1080))
+    for t in r["tiles"]:
+        assert t["design_wh"][0] * t["design_wh"][1] <= 1_016_064 and t["zoom_used"] < 2.5
+        assert t["expected_wh"] == t["design_wh"]                              # bo xu ly khong thu them
 
 
 def test_prep_hash_changes_with_prep():

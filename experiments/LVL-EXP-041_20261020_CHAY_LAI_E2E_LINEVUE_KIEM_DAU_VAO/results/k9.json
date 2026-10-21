@@ -1,0 +1,46 @@
+{
+ "cvat_task_id": 36,
+ "cvat_task": "linevue-exp041-k9-214913",
+ "cvat_server": "2.77.0",
+ "org": "linevue",
+ "audit_set_sha256": "d8fda91af41c1de0a93ae6a8a4cad9941319989b63cf131c2da1b37fcbbc705d",
+ "results": {
+  "val_normal_new_inspection_29_unspecified_f00002748_000510": {
+   "ok": true,
+   "max_box_dev_px": 0.0,
+   "min_mask_iou": 1.0
+  },
+  "val_normal_new_inspection_40_unspecified_f00001602_000432": {
+   "ok": true,
+   "max_box_dev_px": 0.0,
+   "min_mask_iou": 1.0
+  },
+  "val_anomaly_new_inspection_47_unspecified_f00030299_000111": {
+   "ok": true,
+   "max_box_dev_px": 0.0,
+   "min_mask_iou": 1.0
+  },
+  "val_anomaly_new_inspection_40_unspecified_f00009106_000804": {
+   "ok": true,
+   "max_box_dev_px": 0.0,
+   "min_mask_iou": 1.0
+  },
+  "val_normal_new_inspection_04_unspecified_f00008796_000978": {
+   "ok": true,
+   "max_box_dev_px": 0.0,
+   "min_mask_iou": 1.0
+  },
+  "val_anomaly_new_inspection_05_unspecified_f00022035_000105": {
+   "ok": true,
+   "max_box_dev_px": 0.0,
+   "min_mask_iou": 1.0
+  },
+  "val_normal_new_inspection_09_unspecified_f00000072_000346": {
+   "ok": true,
+   "max_box_dev_px": 0.0,
+   "min_mask_iou": 1.0
+  }
+ },
+ "all_ok": true,
+ "at": "2026-10-21T01:49:29+00:00"
+}

@@ -1,0 +1,17 @@
+{
+ "exp": "LVL-EXP-041",
+ "command": [
+  "python",
+  "experiments/LVL-EXP-041_20261020_CHAY_LAI_E2E_LINEVUE_KIEM_DAU_VAO/exp041.py",
+  "k9"
+ ],
+ "git_commit": "746d9e39827511f1d08ff594e7bc22080ce4b4cb",
+ "git_dirty": true,
+ "python": "3.11.9",
+ "platform": "Windows-10-10.0.26200-SP0",
+ "gpu": "NVIDIA GeForce RTX 2060, 6144 MiB",
+ "started_utc": "2026-10-21T01:49:10+00:00",
+ "log": "runs/LVL-EXP-041/stdout_20261021T014910Z.log",
+ "exit_code": 0,
+ "ended_utc": "2026-10-21T01:49:29+00:00"
+}

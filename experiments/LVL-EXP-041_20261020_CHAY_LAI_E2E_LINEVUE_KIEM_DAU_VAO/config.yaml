@@ -1,0 +1,32 @@
+# LVL-EXP-041 v1.0 APPROVED (QD 85) — tham so CHOT TRUOC khi chay. FID-008 v1.2 §3.10 (QD 82 / 83 / 84).
+exp: LVL-EXP-041
+seed: 41
+data:
+  dataset_card: LVL-DS-002
+  root: data/clean/LineVue_v1
+  manifest: projects/linevue/split/v4/manifest.json
+  split_version: v4
+  cable_map: data/clean/LineVue_v1_cable/cable_map_full.csv     # crop_xyxy = hop bao mask cap S0 da noi 12 px (EXP-022)
+  gold_dev: {dir: projects/linevue/gold_linevue/v1, version: gold_andy_v1, hash: b1467104c4ed2d1ea5b1cd124a6aed506efbec1cda5c1913d7f82bede92d6f96}
+project: linevue
+by: Andy Phan
+prep:                                   # FID-008 §3.10b — hash vao khoa lan chay
+  crop: cable_mask
+  pad_px: 0                             # crop_xyxy da noi 12 px
+  tiles: 3
+  tile_overlap: 0.1
+  zoom: 2.5                             # ~12,8 px anh goc / token (vet trung vi canh ngan 42 px ~ 3 token)
+  max_pixels: 1016064                   # nhu EXP-040; co thiet ke 896 x 960 ~ 0,86 MP -> K5 khong bi thu
+  resample: bicubic
+models:
+  - {key: qwen3vl_4b, hf_id: Qwen/Qwen3-VL-4B-Instruct, revision: main, dtype: fp16, quant: nf4_4bit, licence: Apache-2.0}
+generation: {do_sample: false, max_new_tokens: 512}
+max_pixels: 1016064                     # vlm_run.load doc khoa nay (phai = prep.max_pixels)
+negatives:                              # am kho (EXP-040 hard_negatives_v0.json, Andy #1226)
+  - "Shadows of trees, wires or the inspection robot on the cable are not defects"
+  - "Light dirt and normal reflections are not defects"
+segmenter: {name: sam3_tracker, model_id: facebook/sam3, model_dir: "D:/Auto_Label/models/sam3", precision: fp16,
+            resize_mode: squash_1008}   # K6 V0 (RPT-021 §3c): ep meo ve 1008 x 1008 -> chay tren o gan vuong
+region: {whole_frac: 0.9, nms_iou: 0.5}
+gate: {p_min: 0.5, r_min: 0.3, kind: pilot_threshold}          # QD 82 Q13
+audit: {tol_px: 2.0, mask_iou_min: 0.99, cvat_task: linevue-exp041-k9}
