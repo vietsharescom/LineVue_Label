@@ -27,7 +27,7 @@ tang:
       - {id: h_nohuman, ten: "Pipeline không người sửa (mức sàn)", fid: [], exp: [EXP-015], trang_thai: chua,
          thieu: "README DRAFT, chưa chạy"}
       - {id: h_pipeline, ten: "Lệnh nối bước — pipeline một người dùng (P1-005 / 006)", fid: [FID-008, FID-006], exp: [EXP-039, EXP-040, EXP-041], trang_thai: mot_phan,
-         thieu: "CA-035: lần thử p10c / b001 KHÔNG gọi model (draft đọc dự đoán lưu EXP-008; ô 1–5 không chạy qua pipeline) → mới thông đường ống dữ liệu ô 7–11; chưa thông suốt. EXP-040 = chạy thông suốt thật trên LineVue ô 1–11 (model gọi thật), tạm dừng ô 12; EXP-041 = kế hoạch chạy lại có kiểm đầu vào (RPT-021, DRAFT); EXP-039 = Stage 2 Hydro đo công M / D (tạm dừng); chưa có adapter train RF-DETR thật cho pipeline.train; deploy = Phase 1A / 1B (QĐ 73)"}
+         thieu: "CA-035: lần thử p10c / b001 KHÔNG gọi model (draft đọc dự đoán lưu EXP-008; ô 1–5 không chạy qua pipeline) → mới thông đường ống dữ liệu ô 7–11; chưa thông suốt. EXP-040 = chạy thông suốt thật trên LineVue ô 1–11 (model gọi thật), tạm dừng ô 12; EXP-041 = chạy lại có kiểm đầu vào: K9 đạt 7 / 7, thang Qwen A0–A11 tốt nhất F1 0,194 (GP5 FAIL), GPT cùng đường G3 F1 0,24, GPT S2 + vùng nóng F1 0,58 trên dev (chưa kiểm độc lập — CT-053); chưa có gold_final; EXP-039 = Stage 2 Hydro đo công M / D (tạm dừng); chưa có adapter train RF-DETR thật cho pipeline.train; deploy = Phase 1A / 1B (QĐ 73)"}
   - id: linevue
     ten: "LineVue (khách thật) — Stage 0 (số dev train_dev, nhãn khách cấp ảnh; chưa mở hold / đề thi)"
     buoc:
