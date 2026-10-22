@@ -1,5 +1,8 @@
 # AIMS_MANUAL.md — Sổ tay quản lý dự án LineVue_Label (LVL) | ISO/IEC 42001 + ISO 9001 Cl.7.5 + ISO/IEC/IEEE 29148 | v2.4 DRAFT
 # Version History:
+# v2.7  2026-10-22  **APPROVED §15** — Andy #1380 "ok all" (cả ví dụ (2) "GPT tìm được chỗ, chưa gọi đúng lớp" và (4) "GPT sót vết nhỏ / mảnh / mờ" theo số V0); áp dụng thật ở LVL-RPT-022 v0.4 → v0.17 (notebook D: Phần A chấm lại bằng code, Phần B demo).
+# v2.6  2026-10-21  DRAFT — **§15 BÁO CÁO HỌP HẰNG TUẦN** (deck PPT VI + EN + Word EN từng slide): chọn điểm chính từ EXP, mỗi điểm = biểu đồ / hình + gạch ý ngay dưới + câu chốt; phần cuối = trở ngại · đề xuất · kế hoạch (có hình); dựng bằng script, QA ảnh
+#                    (Andy #1351 / #1352 / #1353 — `docs/records/source/20261021_andy_quy_trinh_bao_cao_hop.md`; mẫu LVL-RPT-022 v0.3). §4 dòng RPT trỏ §15. Chờ Andy duyệt.
 # v2.5  2026-10-17  **APPROVED** — §11b luật **Q4b**: đầu mỗi câu trả lời ghi `Tin #NNN` (Andy #627 "ở mỗi tin nhắn của andy andy có thể xem biết mã số mấy?" → #628 "ok").
 # v2.4  2026-10-17  **APPROVED phần E10** — Andy #613 "duyệt" (các phần DRAFT v2.1–v2.3 giữ nguyên trạng thái) — §13.1 luật **E10 + bảng chỉ tiêu chuẩn theo loại đầu ra** (box có / không điểm, OBB, mask, điểm, cấp ảnh, anomaly; COCO / VOC / DOTA / MVTec AD)
 #                    (Andy #612: "hãy bổ sung bộ tiêu chuẩn này vào tương ứng ví dụ detect cần bộ nào và mask dùng loại nào theo chuẩn" — `docs/records/source/20261017_andy_chuan_chi_so.md`); EXP_TEMPLATE §0 / §2 trỏ E10.
@@ -71,7 +74,7 @@ Không làm ④ khi ③ chưa APPROVE. Sửa tài liệu / chính tả thuần �
 | **Báo cáo hằng ngày** | `LVL-DAY-YYYYMMDD.md` | **cuối ngày làm việc** (phiên cuối ngày) | các phiên trong ngày (link LVL-SES) · việc xong / chưa xong · số đo mới (link LVL-EXP) · kế hoạch ngày mai · cần Andy quyết | `docs/records/daily/YYYY-MM/` |
 | **Đặc tả tính năng / code** | `LVL-FID-NNN_YYYYMMDD_TEN.md` | trước khi làm | mẫu `docs/features/FID_TEMPLATE.md` | `docs/features/` |
 | **Thí nghiệm / đánh giá** — kế hoạch + báo cáo của **TỪNG** thí nghiệm (kết quả + chỉ tiêu + hình + Word, **một thư mục**; Andy #442) | thư mục `LVL-EXP-NNN_YYYYMMDD_TEN/` (README.md · config.yaml · RUN_INFO.json · results/ · figs/ · report_vX.Y.docx) | **mở thư mục trước khi chạy** (kế hoạch), điền kết quả khi xong | mẫu `experiments/EXP_TEMPLATE.md` (§13.1) | `experiments/` (trong git); phần nặng `runs/LVL-EXP-NNN/` ngoài git |
-| **Báo cáo dự án / họp / tổng hợp** | thư mục `LVL-RPT-NNN_YYYYMMDD_TEN/` (README.md + figs/ + `_vX.Y.docx`) | báo cáo **họp**, báo cáo **dự án**, tổng hợp **≥ 2** thí nghiệm, gửi James (Andy #442 / #443). **Không** làm RPT cho một thí nghiệm đơn lẻ, **không** để báo cáo họp trong thư mục EXP | tóm tắt cho người đọc đó; số trích từ LVL-EXP (link) | `docs/records/reports/` |
+| **Báo cáo dự án / họp / tổng hợp** | thư mục `LVL-RPT-NNN_YYYYMMDD_TEN/` (README.md + figs/ + `_vX.Y.docx`) | báo cáo **họp**, báo cáo **dự án**, tổng hợp **≥ 2** thí nghiệm, gửi James (Andy #442 / #443). **Không** làm RPT cho một thí nghiệm đơn lẻ, **không** để báo cáo họp trong thư mục EXP | tóm tắt cho người đọc đó; số trích từ LVL-EXP (link); **báo cáo họp hằng tuần (deck + Word EN) theo §15** | `docs/records/reports/` |
 | **Quyết định lớn** | `LVL-DEC-NNN_YYYYMMDD_TEN.md` | khi Andy chốt điều đổi phạm vi / kiến trúc / chuẩn | bối cảnh · phương án · quyết định · ai, ngày · hệ quả | `docs/records/decisions/` |
 | **Tư vấn kiểm chéo** (AI khác / dev) | `LVL-CONS-NNN_YYYYMMDD_TEN.md` + thư mục nguyên văn `LVL-CONS-NNN/` | khi cần ý kiến ngoài cho quyết định khó (§12) | mẫu `consultations/CONS_TEMPLATE.md`: 1 Câu hỏi · 2 Bảng đối chiếu · 3 Kết luận + việc · 4 Không nhận vì sao | `docs/records/consultations/` |
 | **Thẻ dataset** | `LVL-DS-NNN_YYYYMMDD_TEN.md` | khi đưa một bộ dữ liệu vào dự án | mẫu `datasets/DS_TEMPLATE.md`: nguồn · licence · số ảnh / nhãn · sha256 · đường dẫn trong `data/` · dùng cho | `docs/records/datasets/` (dữ liệu ở `data/raw/<tên>/`, ngoài git) |
@@ -396,4 +399,92 @@ không theo kịp, tốn thời gian, rối. Andy đã học Jira, có phần m�
 | J8 Jira ↔ GitHub | Commit mang mã `LVL-NN` (§5) → app **GitHub for Jira** (Andy cài, miễn phí) tự hiện commit trong issue. Chưa cài → Claude comment link commit vào issue ở `end` (§11 bước 5) |
 **Trạng thái (2026-10-11):** Jira Cloud Free + connector Atlassian MCP chạy (V0: đọc issue, chuyển trạng thái — cả desktop và laptop); kế hoạch S1–S4 = LVL-23…58. Cập nhật Jira **không tự động**: Claude làm theo J4 / `end` bước 5. GitHub for Jira: chưa cài (J8). Đo J7 cuối sprint S1 (CT-005).
 
-*AIMS_MANUAL v2.1 DRAFT | LineVue_Label | 2026-10-11*
+## 15. BÁO CÁO HỌP HẰNG TUẦN — deck PPT + Word tiếng Anh (v2.7 APPROVED)
+> Nguồn: Andy #1351 / #1352 / #1353 ([nguyên văn](../records/source/20261021_andy_quy_trinh_bao_cao_hop.md)). Mẫu tham chiếu: [LVL-RPT-022](../records/reports/LVL-RPT-022_20261021_MEETING_GPT_PIPELINE_LINEVUE/README.md) v0.3 (deck họp 21/10). Hồ sơ loại LVL-RPT (§4): thư mục `LVL-RPT-NNN_YYYYMMDD_MEETING_<CHU_DE>/`.
+
+**Đầu ra**
+| Mã | Tệp | Dùng để |
+|---|---|---|
+| A | `…_MEETING_<CHU_DE>_vX.Y.pptx` (VI) + `…_vX.Y_EN.pptx` | trình chiếu trong họp |
+| B | `…_KICH_BAN_THUYET_TRINH_vX.Y_EN.docx` (+ bản VI nếu Andy cần) | mô tả **từng slide** bằng tiếng Anh cho team đọc trước / sau họp |
+| C | `…_BAO_CAO_TIEN_DO_vX.Y_EN.docx` | **báo cáo quá trình làm gửi James** (tiếng Anh), dựng theo deck A (#1354) — 15.5b |
+| D | `…_CODE_vX.Y.ipynb` (+ tệp phụ chung nếu cần) | **code gửi James khi được yêu cầu** — notebook đọc trên Colab, chỉ code theo bài trình bày (#1356) — 15.5c |
+
+### 15.1 Chọn nội dung — chỉ vấn đề chính
+| Luật | Nội dung |
+|---|---|
+| R1 Điểm chính | Đọc README các EXP liên quan trong kỳ (vd chủ đề GPT: EXP-037 / 038 + phần GPT của EXP-040 / 041). Rút **điểm chính (strong point)**: sự việc có ý nghĩa — kết quả tốt, kết quả **tệ**, hoặc **giải pháp**. Không tóm tắt cả thí nghiệm; mỗi phần ~4–6 điểm. |
+| R2 Một điểm = một câu khẳng định | Câu đó làm **tiêu đề slide**. Ví dụ deck 21/10: (1) *box tốt hơn điểm* · (2) *hỏi theo từng lớp tạo "đồng ý giả" — GPT tìm được chỗ, chưa gọi đúng lớp* · (3) *cắt dải cáp ×2 giúp GPT tìm gấp đôi* · (4) *GPT sót vết nhỏ / mảnh / mờ* |
+| R3 Bảng chọn trước | Trước khi dựng deck: bảng `điểm · EXP nguồn (§ / tệp results) · số V0 · biểu đồ / hình · câu chốt` → **Andy duyệt bảng** rồi mới dựng. |
+| R4 Trung thực | Có cả điều chưa được và hạn chế (cỡ mẫu nhỏ, không KTC, gold vòng tròn, so sánh không cùng điều kiện) — ghi ở gạch ý hoặc chân slide. |
+
+### 15.2 Cấu trúc slide
+| Luật | Nội dung |
+|---|---|
+| S1 Có hình ngay | Mỗi điểm chính = 1 slide số liệu (**biểu đồ gốc PowerPoint** hoặc ô số), ngay sau là slide **hình minh hoạ** (ảnh thật từ `figs/` EXP) khi có. |
+| S2 Gạch ý ngay dưới | Ngay dưới biểu đồ / hình: khung **2–3 gạch ý**, mỗi ý ~1 dòng, chữ đậm đầu ý — người trình bày nói theo mà **không cần mở Notes** (#1351). |
+| S3 Hình nhiều cột | Dải chú thích dưới hình, **mỗi cột một ô** mô tả cột đó (cột là gì, màu nào nghĩa gì). Chữ trong hình bản EN phải **toàn tiếng Anh**, kể cả chữ in sẵn trong ảnh gốc. |
+| S4 Câu chốt | Mỗi slide nội dung có **1 câu chốt ngắn**, đánh dấu rõ (`Takeaway:` / `Ý chính:`): slide này đem lại gì cho người nghe; nếu là bài học → nói **LineVue nên làm gì**. |
+| S5 Chân slide | Nguồn (EXP + § / tệp results) · cỡ mẫu · hạn chế. |
+| S6 Nhãn rõ nghĩa | Nhãn cột / thanh nói đủ điều kiện (vd `GPT full frame · point`, không `GPT points only`); thanh không cùng điều kiện → dấu `*` + giải thích ở chân. |
+| S7 Trình tự deck | Bìa → **3 ý chính** → các phần (slide ngăn phần; mỗi phần: điểm chính theo S1–S6) → **phần cuối** (15.3). |
+| S8 Trình chiếu | Ghi chú người nói = lời thuyết trình đầy đủ; họp Teams dùng **PowerPoint Live** để Notes không lộ. |
+
+### 15.3 Phần cuối deck — trở ngại · đề xuất · kế hoạch (#1353)
+| Slide | Nội dung bắt buộc |
+|---|---|
+| E1 Trở ngại | Mỗi trở ngại: 1 câu + **hình minh hoạ** (ảnh thật / biểu đồ) + hậu quả cho dự án (vd LineVue không có gold mức vết → không đo được, phải tự dựng gold). |
+| E2 Đề xuất | Mỗi đề xuất: giải pháp cho trở ngại nào + **hình kèm theo** (kết quả thử, sơ đồ) + bằng chứng V0 hay chỉ là giả thuyết (V3). |
+| E3 Kế hoạch dự kiến | Việc tiếp (mã CT / PA / EXP), thứ tự, điều kiện xong, việc cần Andy / James quyết. |
+
+### 15.4 Số liệu, dựng, kiểm
+| Luật | Nội dung |
+|---|---|
+| N1 Số V0 | Mọi số đọc từ tệp kết quả trong phiên làm deck, ghi nguồn; không có tệp → không đưa lên slide. |
+| N2 Dựng bằng script | Trong thư mục RPT: `prep_figs.py` (cắt hình + dải chú thích) → `build_deck.py` / `build_deck_en.py` → `make_script_docx.py` (lời ở `script_text.py`). Sửa một chỗ, dựng lại cả VI / EN / Word — không sửa tay tệp `.pptx`. |
+| N3 QA ảnh | Xuất ảnh từng slide đã sửa qua PowerPoint, xem không tràn / đè chữ trước khi giao Andy. |
+| N4 Phiên bản | Theo §5; mỗi lần dựng lại → version mới (tệp đang mở trong Office không ghi đè được). Dòng lịch sử trong README RPT. |
+
+### 15.5 Word tiếng Anh (B)
+Mỗi slide một mục: **số + tiêu đề slide · lời thuyết trình (giống Notes) · gạch ý / Takeaway · nguồn**. Viết cho team dự án (không đọc repo): câu ngắn, giải thích thuật ngữ lần đầu. Sinh từ cùng `script_text.py` — không viết tay bản riêng.
+
+### 15.5b Báo cáo quá trình gửi James (C, #1354)
+Văn bản đọc độc lập (James không ngồi nghe thuyết trình), **cùng nội dung và số với deck A** — không thêm số mới. **Tập trung đúng các vấn đề deck nêu** — không kể lan man quá trình, không thêm chủ đề ngoài deck; **mỗi vấn đề có hình** (cùng biểu đồ / hình minh hoạ của deck) ngay cạnh lời giải thích (#1355).
+| Mục | Nội dung |
+|---|---|
+| 1 Summary | 3 ý chính của deck (S7), mỗi ý 1–2 câu |
+| 2 What we did | các thí nghiệm trong kỳ: mục đích · làm gì · dữ liệu (mã EXP, ngày) |
+| 3 Key findings | mỗi điểm chính của deck = 1 mục: câu khẳng định · số V0 · hình (cùng hình deck) · Takeaway · hạn chế |
+| 4 Obstacles | trở ngại + hình + hậu quả (15.3 E1) |
+| 5 Proposals | đề xuất + hình + mức bằng chứng (15.3 E2) |
+| 6 Plan + questions for James | kế hoạch (15.3 E3) + câu hỏi cần James trả lời |
+| Phụ lục | nguồn (EXP + § / tệp results) |
+Sinh bằng script từ cùng dữ liệu deck (N2). Andy duyệt trước khi gửi; gửi xong → bản chép đóng băng `sent/` + 1 dòng SENT_LOG (§4).
+
+### 15.5c Code gửi James (D, #1356)
+| Luật | Nội dung |
+|---|---|
+| D1 Chỉ theo bài trình bày | Notebook chỉ gồm code tái hiện **đúng các kết quả đã trình bày** (vd cắt dải cáp ×2 → hỏi GPT bằng box → SAM 3 → chấm F1 @ IoU 0,3). Không gửi cả repo, không gửi code của việc chưa trình bày. |
+| D2 Tự chứa, chạy Colab | Một `.ipynb` tự đủ: cài thư viện công khai (`pip`), hàm cần thiết **chép gọn vào notebook** (không import `lvl.*` nội bộ), đọc dữ liệu từ đường dẫn tham số (Drive / URL James có) — không đường dẫn máy Andy. API key nhập lúc chạy (`getpass`), **không bao giờ** nằm trong tệp. |
+| D3 Tệp chung | Chỉ tệp dùng chung không lộ quy trình: config tối thiểu, prompt đã trình bày, ví dụ vài ảnh LineVue nếu Andy cho (QĐ 36). Ô đã chạy: xoá output có đường dẫn / thông tin máy trước khi gửi. |
+
+### 15.5d Riêng tư — kiểm trước khi in / gửi (#1356, bắt buộc với C, D và mọi bản gửi James / người ngoài)
+Andy: *"tôi không muốn James hay mọi người biết tôi làm gì phía sau. Đó là riêng tư."* Bản gửi ra **chỉ** có kết quả và cách làm đã trình bày.
+| Không được có trong bản gửi | Ví dụ |
+|---|---|
+| Hệ thống làm việc nội bộ | mã việc / hàng đợi (PA / CT / TP / CA-NNN, `#NNNN`, QĐ NN), PROJECT_STATUS, LVL-SES / DAY, AIMS_MANUAL, quy trình phiên |
+| Ghi chú riêng + tư vấn | `Andy_Note/`, CONS-NNN, ý kiến GPT / Grok / Pilot / Claude về kế hoạch, "Claude soạn / drafted by Claude" |
+| Thông tin máy / đường dẫn | `D:\…`, `C:\Users\…`, tên máy, email, token, đường dẫn `runs/` / `projects/` |
+| Sai sót nội bộ | CA-NNN, "đính chính", lỗi AI đã sửa |
+| Ghi chú người nói chưa xem | Notes của deck: xoá hoặc làm sạch trước khi gửi tệp `.pptx` |
+
+**Cổng nhắc:** trước khi **in** hoặc **gửi** C, D (hoặc deck A cho người ngoài), Claude **phải dừng và nhắc Andy kiểm riêng tư**: chạy dò chữ (`grep` các mẫu bảng trên trong văn bản, Notes, ô notebook, metadata tác giả tệp Office) → báo danh sách chỗ trúng → sửa → Andy xác nhận "đã kiểm riêng tư" → mới gửi. Ghi xác nhận vào dòng SENT_LOG.
+
+### 15.6 Trình tự
+```
+① ghi hàng đợi (§11b) → ② bảng chọn điểm R3 → Andy duyệt → ③ dựng deck VI + EN + Word B + báo cáo C (+ code D nếu James cần) (N2)
+→ ④ QA ảnh (N3) → ⑤ Andy xem, sửa lời → version mới → ⑥ commit (hỏi Andy)
+→ ⑦ CỔNG RIÊNG TƯ 15.5d: Claude dò + nhắc → Andy xác nhận → ⑧ Andy gửi James → `sent/` + SENT_LOG (ghi "đã kiểm riêng tư")
+```
+
+*AIMS_MANUAL v2.7 (§15 APPROVED) | LineVue_Label | 2026-10-22*

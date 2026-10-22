@@ -9,7 +9,7 @@ _src = (HERE / "build_deck.py").read_text(encoding="utf-8").split("# 1 — bìa"
 _g = {"__file__": str(HERE / "build_deck.py"), "__name__": "deck_helpers"}
 exec(compile(_src, "build_deck.py (helpers)", "exec"), _g)  # noqa: S102 — own repo file, helpers only
 globals().update({k: v for k, v in _g.items() if not k.startswith("__")})
-OUT = HERE / "LVL-RPT-022_MEETING_GPT_PIPELINE_LINEVUE_v0.2_EN.pptx"   # v0.2: + figures + speaker script in notes
+OUT = HERE / "LVL-RPT-022_MEETING_GPT_PIPELINE_LINEVUE_v0.3_EN.pptx"   # v0.2: + figures + speaker script in notes · v0.3: key points under charts, slides 4 / 6
 
 # 1 — cover
 s = new(dark=True)
@@ -51,10 +51,14 @@ text(s, Inches(0.8), Inches(3.8), Inches(11.5), Inches(0.8),
 # 4 — box vs point
 s = new()
 title(s, "Pointing with a box beats pointing with a dot", "Hydro, 20 images with expert labels · same SAM 3 draws every mask")
-bar(s, Inches(0.6), Inches(1.75), Inches(7.3), Inches(4.9),
+bar(s, Inches(0.6), Inches(1.75), Inches(7.3), Inches(3.3),
     ["GPT open · box", "GPT open · point", "GPT per-class · box", "GPT per-class + definitions", "Qwen 4B per-class · box"],
     [("Box F1 @ IoU 0.3", (0.69, 0.32, 0.20, 0.20, 0.08))], "Box F1 @ IoU 0.3 (Hydro, 20 images)", [GPT],
     per_point=[GPT, GPT, GPT, GPT, QWEN], maxv=1.0, horizontal=True)
+takeaway(s, Inches(0.6), Inches(5.2), Inches(7.3), Inches(1.65),   # v0.3: key points on the slide (Andy #1351)
+         [[("Ask openly: ", {"bold": True}), "F1 0.69 — per class only 0.20 (extra wrong boxes)."],
+          [("Use a box: ", {"bold": True}), "SAM 3 mask 0.425 from a GPT box — only 0.137 from a point."],
+          [("Note: ", {"bold": True}), "Qwen was asked per class only — open question not yet tested."]])
 stat(s, Inches(8.3), Inches(1.75), Inches(4.4), "0.425", "Mask from GPT box (mIoU)", color=GPT)
 stat(s, Inches(8.3), Inches(3.45), Inches(4.4), "0.483", "Mask from expert box — reference point")
 stat(s, Inches(8.3), Inches(5.15), Inches(4.4), "0.137", "Mask from GPT point — SAM 3 paints the whole strand")
@@ -92,9 +96,13 @@ img_slide("One region — GPT gives it 4–5 classes when asked per class",
 s = new()
 title(s, "On LineVue, GPT on a ×2 cable crop is the strongest source",
       "LineVue gold v1: 50 images, 188 defects — verified by Andy in 2 CVAT rounds · defect-level F1 @ IoU 0.3")
-bar(s, Inches(0.6), Inches(1.75), Inches(7.6), Inches(4.9),
+bar(s, Inches(0.6), Inches(1.75), Inches(7.6), Inches(3.3),
     ["GPT cable crop ×2 (S2)", "GPT full frame", "Qwen 4B full frame*", "GPT points only"],
     [("F1", (0.44, 0.26, 0.07, 0.04))], "Defect-level F1 (LineVue gold v1)", [GPT], per_point=[GPT, GPT, QWEN, GPT], maxv=0.6)
+takeaway(s, Inches(0.6), Inches(5.2), Inches(7.6), Inches(1.65),   # v0.3: key points on the slide (Andy #1351)
+         [[("Crop + zoom ×2: ", {"bold": True}), "defects found 29 → 58 at about the same precision."],
+          [("Still missed: ", {"bold": True}), "130 / 188 defects (recall 0.31)."],
+          [("Customer tags: ", {"bold": True}), "20 / 25 'good' images have defects → can't measure with them."]])
 stat(s, Inches(8.6), Inches(1.75), Inches(4.1), "0.77", "GPT S2 precision — few wrong drafts", color=GPT)
 stat(s, Inches(8.6), Inches(3.45), Inches(4.1), "58 / 188", "defects found by GPT S2 (recall 0.31)", color=GPT)
 stat(s, Inches(8.6), Inches(5.15), Inches(4.1), "20 / 25", "images the customer marked 'good' actually have defects")

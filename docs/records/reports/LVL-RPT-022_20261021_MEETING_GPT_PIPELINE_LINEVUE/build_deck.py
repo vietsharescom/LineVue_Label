@@ -12,7 +12,7 @@ from pptx.enum.text import PP_ALIGN, MSO_ANCHOR
 from pptx.util import Inches, Pt
 
 HERE = Path(__file__).resolve().parent
-OUT = HERE / "LVL-RPT-022_MEETING_GPT_PIPELINE_LINEVUE_v0.2.pptx"   # v0.2: + hình + lời thuyết trình trong ghi chú
+OUT = HERE / "LVL-RPT-022_MEETING_GPT_PIPELINE_LINEVUE_v0.3.pptx"   # v0.2: + hình + lời thuyết trình trong ghi chú · v0.3: ý chính dưới biểu đồ slide 4 / 6
 
 # màu: thực thể (validate_palette.js PASS, light) · trung tính
 QWEN, GPT, HEAT, ANDY = "2A78D6", "EB6834", "1BAF7A", "6250D6"
@@ -267,10 +267,14 @@ text(s, Inches(0.8), Inches(3.8), Inches(11.5), Inches(0.8),
 s = new()
 title(s, "GPT chỉ chỗ bằng box tốt hơn hẳn bằng điểm",
       "Hydro 20 ảnh (có nhãn chuyên gia) · cùng SAM 3 vẽ mask")
-bar(s, Inches(0.6), Inches(1.75), Inches(7.3), Inches(4.9),
+bar(s, Inches(0.6), Inches(1.75), Inches(7.3), Inches(3.3),
     ["GPT hỏi mở · box", "GPT hỏi mở · điểm", "GPT hỏi từng lớp · box", "GPT từng lớp + định nghĩa", "Qwen 4B từng lớp · box"],
     [("Box F1 @ IoU 0,3", (0.69, 0.32, 0.20, 0.20, 0.08))], "Box F1 @ IoU 0,3 (Hydro, 20 ảnh)", [GPT],
     per_point=[GPT, GPT, GPT, GPT, QWEN], maxv=1.0, horizontal=True)
+takeaway(s, Inches(0.6), Inches(5.2), Inches(7.3), Inches(1.65),   # v0.3: ý chính trên slide (Andy #1351)
+         [[("Hỏi mở: ", {"bold": True}), "F1 0,69 — hỏi từng lớp chỉ 0,20 vì thêm nhiều box sai."],
+          [("Dùng box: ", {"bold": True}), "mask SAM 3 từ box GPT 0,425 — từ điểm chỉ 0,137."],
+          [("Lưu ý: ", {"bold": True}), "Qwen ở đây chỉ được hỏi từng lớp — chưa đo với câu hỏi mở."]])
 stat(s, Inches(8.3), Inches(1.75), Inches(4.4), "0,425", "Mask từ box GPT (mIoU)", color=GPT)
 stat(s, Inches(8.3), Inches(3.45), Inches(4.4), "0,483", "Mask từ box chuyên gia — mốc tham chiếu")
 stat(s, Inches(8.3), Inches(5.15), Inches(4.4), "0,137", "Mask từ điểm GPT — SAM 3 tô cả sợi cáp")
@@ -309,9 +313,13 @@ img_slide("Một vùng — GPT gán 4–5 lớp khi được hỏi từng lớp"
 s = new()
 title(s, "Trên LineVue, GPT cắt cáp ×2 là nguồn mạnh nhất",
       "Gold LineVue v1: 50 ảnh, 188 vết — Andy xác minh qua 2 vòng CVAT · F1 cấp vết @ IoU 0,3")
-bar(s, Inches(0.6), Inches(1.75), Inches(7.6), Inches(4.9),
+bar(s, Inches(0.6), Inches(1.75), Inches(7.6), Inches(3.3),
     ["GPT cắt cáp ×2 (S2)", "GPT nguyên khung", "Qwen 4B nguyên khung*", "GPT chỉ bằng điểm"],
     [("F1", (0.44, 0.26, 0.07, 0.04))], "F1 cấp vết (Gold LineVue v1)", [GPT], per_point=[GPT, GPT, QWEN, GPT], maxv=0.6)
+takeaway(s, Inches(0.6), Inches(5.2), Inches(7.6), Inches(1.65),   # v0.3: ý chính trên slide (Andy #1351)
+         [[("Cắt cáp + phóng ×2: ", {"bold": True}), "số vết tìm được 29 → 58, precision gần như giữ nguyên."],
+          [("Vẫn sót: ", {"bold": True}), "130 / 188 vết (recall 0,31)."],
+          [("Nhãn khách: ", {"bold": True}), "20 / 25 ảnh 'good' có vết → không dùng nhãn cấp ảnh để đo được."]])
 stat(s, Inches(8.6), Inches(1.75), Inches(4.1), "0,77", "Precision GPT S2 — ít nháp sai", color=GPT)
 stat(s, Inches(8.6), Inches(3.45), Inches(4.1), "58 / 188", "vết GPT S2 tìm được (recall 0,31)", color=GPT)
 stat(s, Inches(8.6), Inches(5.15), Inches(4.1), "20 / 25", "ảnh khách gắn 'good' thực ra có vết")
