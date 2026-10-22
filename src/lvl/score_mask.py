@@ -274,10 +274,12 @@ def write_evaluation(store, class_cfg: dict, gold_meta: dict, *, results: dict, 
         raise ScoreError(f"gold thuoc definition_version {gold_meta['definition_version']}, lop dang o {dv}")
     now = datetime.now(timezone.utc)
     draft_sha = sha256_file(store.check(draft_path))
-    eid = f"{cid}-{now.strftime('%Y%m%dT%H%M%S%f')}-{_h([draft_sha, gold_meta['annotation_hash'], eval_cfg])[:8]}"
+    base = f"{cid}-{now.strftime('%Y%m%dT%H%M%S%f')}-{_h([draft_sha, gold_meta['annotation_hash'], eval_cfg])[:8]}"
+    eid, k = base, 1
+    while store.path("scores", f"{cid}/{eid}.json").exists():     # dong ho Windows tho: 2 luot lien nhau trung %f
+        k += 1                                                     # -> them hau to -2, -3 ... (van khong ghi de)
+        eid = f"{base}-{k}"
     rel = f"{cid}/{eid}.json"
-    if store.path("scores", rel).exists():
-        raise ScoreError(f"tep cham {rel} da ton tai — khong ghi de")
     body = {
         "evaluation_id": eid, "gold_role": gold_meta["gold_role"], "gold_version": gold_meta["gold_version"],
         "dataset_manifest_hash": gold_meta["dataset_manifest_hash"], "annotation_hash": gold_meta["annotation_hash"],
