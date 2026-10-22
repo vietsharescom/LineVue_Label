@@ -20,7 +20,7 @@ docs/records/source/              ĐỀ BÀI GỐC — 3 slide James + lời And
 ## 5 ĐIỀU KHÔNG BAO GIỜ QUÊN (tóm tắt AIMS_MANUAL §8 — bản đầy đủ ở đó)
 1. Không claim khi chưa có bằng chứng (V0–V3); không bịa đường dẫn, lệnh, số.
 2. Không làm khi việc chưa có trong SRS / FID chưa APPROVED; mỗi yêu cầu truy về một tệp trong `docs/records/source/`.
-3. Chỉ làm trong `D:\LineVue_Label`; dự án khác chỉ đọc, không ghi; không secrets; dữ liệu khách ngoài git, không gộp; GPT chỉ dữ liệu công khai (ngoại lệ LineVue — QĐ 36: được gửi AI ngoài + GitHub; ảnh vẫn ngoài git, chỉ commit thẻ DS + sha256).
+3. Chỉ làm trong `D:\LineVue_Label`; dự án khác chỉ đọc, không ghi (ngoại lệ QĐ 95: `D:\cv-auto-labeling-tool-26f\research\andy\` + `.gitignore` repo nhóm; commit / push repo nhóm hỏi Andy); không secrets; dữ liệu khách ngoài git, không gộp; GPT chỉ dữ liệu công khai (ngoại lệ LineVue — QĐ 36: được gửi AI ngoài + GitHub; ảnh vẫn ngoài git, chỉ commit thẻ DS + sha256).
 4. Hỏi Andy trước: commit · push · xoá / di chuyển tệp · gửi ngoài · tải > 1 GB · tiêu tiền · licence · đổi quyết định.
 5. Ghi ngay (WORKING_ON, việc, quyết định, sai sót) vào PROJECT_STATUS; cuối phiên `end`.
 

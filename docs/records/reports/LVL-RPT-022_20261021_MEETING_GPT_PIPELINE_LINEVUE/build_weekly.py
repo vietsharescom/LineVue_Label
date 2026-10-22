@@ -110,7 +110,7 @@ def build(lang):
             key(s, d["key"][lang], dark=True)
         s.notes_slide.notes_text_frame.text = d["say"][lang]
     cp = g["prs"].core_properties          # riêng tư §15.5d: không để tên thư viện / máy trong metadata
-    cp.author = cp.last_modified_by = "Andy Phan"
+    cp.author = cp.last_modified_by = ""       # không tên / công ty trong metadata (Andy #1405)
     cp.title, cp.comments, cp.subject, cp.keywords = S[0]["title"][lang], "", "", ""
     g["prs"].save(OUTS[lang])
     print("->", OUTS[lang], len(g["prs"].slides), "slides")

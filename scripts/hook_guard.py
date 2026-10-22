@@ -16,6 +16,18 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 # Thu muc tam cua Claude Code (scratchpad, vd C:\Users\..\AppData\Local\Temp\claude\..) — ngoai du an nhung duoc ghi (CA-001)
 CLAUDE_TMP = Path(tempfile.gettempdir()) / "claude"
+# Ngoai le QD 95 (Andy #1402, AIMS §8 L3): repo nhom — CHI thu muc cua Andy + .gitignore cua repo; phan con lai van chan
+TEAM_REPO = Path(r"D:\cv-auto-labeling-tool-26f")
+TEAM_ALLOWED_DIRS = (TEAM_REPO / "research" / "andy",)
+TEAM_ALLOWED_FILES = (TEAM_REPO / ".gitignore",)
+
+
+def team_allowed(path_str: str, dirs=TEAM_ALLOWED_DIRS, files=TEAM_ALLOWED_FILES) -> bool:
+    """QD 95: chi duong dan tuyet doi nam trong research/andy/ hoac dung tep .gitignore cua repo nhom."""
+    if not path_str or not Path(path_str).is_absolute():
+        return False
+    p = Path(path_str).resolve()
+    return any(p == f.resolve() for f in files) or any(inside(path_str, d) for d in dirs)
 
 
 def parse_payload(raw: bytes) -> dict:
@@ -49,15 +61,19 @@ def inside(path_str: str, root: Path = ROOT) -> bool:
         return False
 
 
-def check_path(payload: dict, root: Path = ROOT, tmp: Path = CLAUDE_TMP) -> tuple:
+def check_path(payload: dict, root: Path = ROOT, tmp: Path = CLAUDE_TMP,
+               team_dirs=TEAM_ALLOWED_DIRS, team_files=TEAM_ALLOWED_FILES) -> tuple:
     if payload.get("_unreadable"):
         return 2, "[LVL L3 CHẶN] Không đọc được dữ liệu hook (JSON lỗi) — chặn để an toàn; báo Andy kiểm .claude/settings.json."
     ti = payload.get("tool_input") or {}
     target = ti.get("file_path") or ti.get("notebook_path") or ""
     if inside(target, root) or (target and Path(target).is_absolute() and inside(target, tmp)):
         return 0, ""
+    if team_allowed(target, team_dirs, team_files):
+        return 0, ""
     return 2, (f"[LVL L3 CHẶN] Không ghi ngoài {root}: {target}. Dự án khác chỉ được ĐỌC từ phiên LVL "
-               "(AIMS_MANUAL §8, L3). Cần sửa ở dự án khác → ghi việc trong PROJECT_STATUS, làm trong phiên của dự án đó.")
+               "(AIMS_MANUAL §8, L3; ngoại lệ QĐ 95 chỉ research/andy/ + .gitignore của repo nhóm). "
+               "Cần sửa ở dự án khác → ghi việc trong PROJECT_STATUS, làm trong phiên của dự án đó.")
 
 
 # git [tuy chon toan cuc: -C <dir>, -c k=v, --x[=y], -p ...] commit|push — CA-002: "if": "Bash(git commit*)" chi khop tien to,

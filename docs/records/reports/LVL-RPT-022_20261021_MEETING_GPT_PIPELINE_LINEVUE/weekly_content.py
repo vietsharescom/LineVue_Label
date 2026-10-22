@@ -14,7 +14,7 @@ S.append(dict(
            "vi": "LineVue: GPT làm được gì và chưa được gì cho gán nhãn lỗi"},
     sub={"en": "Weekly project meeting · GPT experiments (EXP-037 / 038 / 041)",
          "vi": "Họp dự án hằng tuần · thí nghiệm GPT (EXP-037 / 038 / 041)"},
-    by={"en": "Andy Phan · Maple Leaf Group · 21 Oct 2026", "vi": "Andy Phan · Maple Leaf Group · 21/10/2026"},
+    by={"en": "21 Oct 2026", "vi": "21/10/2026"},          # bỏ "Andy Phan · Maple Leaf Group" (Andy #1405)
     say={"en": "Today I focus only on the GPT experiments: what GPT does well, where it fails, and what that means for LineVue. "
                "The LineVue pipeline itself will be presented in detail next week.",
          "vi": "Hôm nay tôi chỉ tập trung vào các thí nghiệm GPT: GPT làm tốt gì, hỏng ở đâu và điều đó có nghĩa gì cho LineVue. "

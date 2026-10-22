@@ -35,7 +35,7 @@ def doc(title):
     st = d.styles["Normal"]
     st.font.name, st.font.size = "Calibri", Pt(11.5)
     cp = d.core_properties                     # riêng tư §15.5d
-    cp.author = cp.last_modified_by = "Andy Phan"
+    cp.author = cp.last_modified_by = ""       # không tên / công ty trong metadata (Andy #1405)
     cp.title, cp.comments = title, ""
     return d
 
@@ -155,7 +155,7 @@ def pic(d, n, width=6.3):
 def make_c():
     d = doc("LineVue GPT experiments — progress report")
     d.add_heading("LineVue — GPT experiments: progress report", level=0)
-    para(d, [("Andy Phan · Maple Leaf Group · 21 Oct 2026 · companion to the weekly meeting deck", False)], color=GREY, after=12)
+    para(d, [("21 Oct 2026 · companion to the weekly meeting deck", False)], color=GREY, after=12)
 
     d.add_heading("1. Summary", level=1)
     for k, (_, txt) in enumerate(S[1]["cards"], 1):
@@ -426,7 +426,7 @@ def part_a():
         return t
 
     md("# LineVue — what GPT can and cannot do for defect labelling\n"
-       "**Weekly project meeting · 21 Oct 2026 · Andy Phan, Maple Leaf Group**\n\n"
+       "**Weekly project meeting · 21 Oct 2026**\n\n"   # bỏ "Andy Phan, Maple Leaf Group" khỏi notebook (Andy #1404)
        "**Part A — results.** Every chart below is drawn by the code cell above it, from the saved model outputs and answer keys "
        "embedded in this notebook (no images, no API calls). It has already been run, so the charts are visible as soon as you "
        "open it; **Runtime → Run all** reproduces every number.  \n"

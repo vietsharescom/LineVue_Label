@@ -1,5 +1,6 @@
 # AIMS_MANUAL.md — Sổ tay quản lý dự án LineVue_Label (LVL) | ISO/IEC 42001 + ISO 9001 Cl.7.5 + ISO/IEC/IEEE 29148 | v2.4 DRAFT
 # Version History:
+# v2.8  2026-10-22  **APPROVED §8 L3 ngoại lệ repo nhóm (QĐ 95)** — Andy #1401 "vậy claude tự di chuyển vào cho đúng và cập nhật lại readme" + #1402 "(AIMS §8, L3), sửa lại": Claude được ghi CHỈ `D:\cv-auto-labeling-tool-26f\research\andy\` + `.gitignore` của repo đó (hook_guard.py + test); commit / push repo nhóm vẫn hỏi Andy.
 # v2.7  2026-10-22  **APPROVED §15** — Andy #1380 "ok all" (cả ví dụ (2) "GPT tìm được chỗ, chưa gọi đúng lớp" và (4) "GPT sót vết nhỏ / mảnh / mờ" theo số V0); áp dụng thật ở LVL-RPT-022 v0.4 → v0.17 (notebook D: Phần A chấm lại bằng code, Phần B demo).
 # v2.6  2026-10-21  DRAFT — **§15 BÁO CÁO HỌP HẰNG TUẦN** (deck PPT VI + EN + Word EN từng slide): chọn điểm chính từ EXP, mỗi điểm = biểu đồ / hình + gạch ý ngay dưới + câu chốt; phần cuối = trở ngại · đề xuất · kế hoạch (có hình); dựng bằng script, QA ảnh
 #                    (Andy #1351 / #1352 / #1353 — `docs/records/source/20261021_andy_quy_trinh_bao_cao_hop.md`; mẫu LVL-RPT-022 v0.3). §4 dòng RPT trỏ §15. Chờ Andy duyệt.
@@ -185,7 +186,7 @@ Truy ngược: commit → CHANGELOG → FID / EXP → SRS → ô slide / tệp t
 LVL — 5 LỚP KIỂM SOÁT AI (docs/iso/AIMS_MANUAL.md §8)
 L1 OUTPUT: chỉ nói số / nội dung tệp / "đã làm" khi đã đọc hoặc chạy TRONG PHIÊN NÀY; ghi nguồn + mức V0 đã kiểm · V1 nguồn chính · V2 thứ cấp · V3 giả thuyết; không bịa đường dẫn, lệnh, URL, số, ngưỡng; không chắc → nói "chưa kiểm".
 L2 VALIDATION: trước khi làm — việc có trong SRS (truy về `docs/records/source/`) và FID đã APPROVED chưa? sau khi làm — kiểm lại bằng cách độc lập (chạy lại / đọc lại). Fail → dừng, báo Andy.
-L3 GOVERNANCE: chỉ làm trong D:\LineVue_Label; dự án khác chỉ ĐỌC; yêu cầu / thiết kế chỉ dựa vào `docs/records/source/`; không secrets; dữ liệu khách ngoài git, không gộp; GPT chỉ dữ liệu công khai (**ngoại lệ LineVue — QĐ 36:** được gửi AI ngoài + lên GitHub; đưa ảnh vào git vẫn hỏi Andy); tóm tắt ngữ cảnh = CHƯA KIỂM → đọc tệp thật.
+L3 GOVERNANCE: chỉ làm trong D:\LineVue_Label; dự án khác chỉ ĐỌC (**ngoại lệ repo nhóm — QĐ 95:** được ghi CHỈ trong `D:\cv-auto-labeling-tool-26f\research\andy\` + `.gitignore` của repo đó, branch `van/progress_update_r6`, chỉ tài liệu đã qua cổng riêng tư §15.5d; không đụng thư mục người khác / README gốc; commit / push repo nhóm vẫn hỏi Andy (L4)); yêu cầu / thiết kế chỉ dựa vào `docs/records/source/`; không secrets; dữ liệu khách ngoài git, không gộp; GPT chỉ dữ liệu công khai (**ngoại lệ LineVue — QĐ 36:** được gửi AI ngoài + lên GitHub; đưa ảnh vào git vẫn hỏi Andy); tóm tắt ngữ cảnh = CHƯA KIỂM → đọc tệp thật.
 L4 HUMAN GATE: HỎI ANDY TRƯỚC commit · push · xoá / di chuyển tệp · gửi ngoài · tải > 1 GB · tiêu tiền · licence · đổi quyết định; câu ngắn hai nghĩa → hỏi lại.
 L5 AUDIT: ghi NGAY vào PROJECT_STATUS (WORKING_ON trước mỗi việc, việc mở, quyết định, sai sót CA); cuối phiên `end` (LVL-SES).
 HÀNG ĐỢI (§11b): mọi việc Andy giao → ghi ngay 1 dòng; chỉ 1 việc ĐANG LÀM; việc mới chen vào → CHỜ; cuối mỗi câu trả lời 1 dòng "Hàng đợi: …"; cuối phiên việc chưa xong → PA / CT.
@@ -218,7 +219,7 @@ HÀNG ĐỢI (§11b): mọi việc Andy giao → ghi ngay 1 dòng; chỉ 1 việ
 |---|---|---|---|
 | L1 Output | ghi nguồn + mức cho mọi số / trạng thái | đọc lướt, hỏi lại khi nghi | check_docs: liên kết, mã SRS có thật |
 | L2 Validation | kiểm trước / sau bước ③–⑤ (§3) | duyệt SRS, FID | test + check_docs xanh trước commit |
-| L3 Governance | tuân thủ, báo khi phải vượt | cho phép ngoại lệ | hook chặn ghi ngoài dự án; `.gitignore`; check_docs (tên, nơi lưu, mồ côi) |
+| L3 Governance | tuân thủ, báo khi phải vượt | cho phép ngoại lệ | hook chặn ghi ngoài dự án (trừ ngoại lệ QĐ 95: `research/andy/` + `.gitignore` repo nhóm — `scripts/hook_guard.py`, test `tests/test_hooks.py`); `.gitignore`; check_docs (tên, nơi lưu, mồ côi) |
 | L4 Human gate | dừng và hỏi | **quyết định**; giữ / thay model, duyệt gold → ghi người + lý do (LVL-DEC hoặc PROJECT_STATUS) | hook chặn commit / push khi đỏ |
 | L5 Audit trail | ghi theo §4, WORKING_ON theo §11 | xem PROJECT_STATUS, LVL-DAY | `start` đối chiếu git ↔ PROJECT_STATUS |
 **Andy sở hữu cả 5 lớp.** Claude vận hành L1–L3, L5 và **dừng ở L4**. Vi phạm → CA-NNN trong PROJECT_STATUS (mã quy tắc §8.2, nguyên nhân, khắc phục, bằng chứng đóng).
@@ -487,4 +488,4 @@ Andy: *"tôi không muốn James hay mọi người biết tôi làm gì phía s
 → ⑦ CỔNG RIÊNG TƯ 15.5d: Claude dò + nhắc → Andy xác nhận → ⑧ Andy gửi James → `sent/` + SENT_LOG (ghi "đã kiểm riêng tư")
 ```
 
-*AIMS_MANUAL v2.7 (§15 APPROVED) | LineVue_Label | 2026-10-22*
+*AIMS_MANUAL v2.8 (§15 APPROVED · §8 L3 ngoại lệ QĐ 95) | LineVue_Label | 2026-10-22*

@@ -73,6 +73,23 @@ def test_guard_detects_git_commit_variants():                       # CA-002: `g
         assert not guard.is_git_commit(cmd), cmd
 
 
+def test_guard_team_repo_exception_is_narrow(tmp_path):            # QD 95: chi research/andy/ + .gitignore cua repo nhom
+    team = tmp_path / "team_repo"
+    dirs, files = (team / "research" / "andy",), (team / ".gitignore",)
+    ok = lambda p: guard.check_path({"tool_input": {"file_path": str(p)}}, team_dirs=dirs, team_files=files)[0]  # noqa: E731
+    assert ok(team / "research" / "andy" / "README.md") == 0
+    assert ok(team / "research" / "andy" / "gpt_zero_shot_test" / "x.py") == 0
+    assert ok(team / ".gitignore") == 0
+    assert ok(team / "README.md") == 2                                  # README goc cua James -> chan
+    assert ok(team / "tomi_box_to_mask" / "README.md") == 2             # thu muc nguoi khac -> chan
+    assert ok(team / "research" / "andy_x" / "a.md") == 2               # ten gan giong -> chan
+    assert ok(team / "research" / "andy" / ".." / "tomi" / "a.md") == 2  # ..\ thoat ra -> chan
+    assert ok(team / "sub" / ".gitignore") == 2                         # chi .gitignore o goc repo
+    assert guard.check_path({"tool_input": {"file_path": "research/andy/README.md"}},
+                            team_dirs=dirs, team_files=files)[0] == 0   # tuong doi = trong LVL, khong phai repo nhom
+    assert guard.TEAM_ALLOWED_DIRS == (guard.TEAM_REPO / "research" / "andy",)
+
+
 def test_guard_allows_inside_and_relative():
     assert guard.check_path({"tool_input": {"file_path": str(ROOT / "docs" / "iso" / "SRS.md")}})[0] == 0
     assert guard.check_path({"tool_input": {"file_path": "docs/iso/SRS.md"}})[0] == 0

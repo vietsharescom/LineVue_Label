@@ -41,8 +41,8 @@ tang:
          thieu: "gần đoán mò; EXP-036 prompt Andy (tìm + gọi tên, box → SAM 3): báo lỗi 20 / 20 ảnh, box cả cáp / bu-lông; EXP-028 (A3) chưa chạy; EXP-037 GPT-6.1 Sol: LineVue box trên cáp R 0,64 / FPR 0,28; Hydro box F1 0,69 (point 0,32), hỏi 1 lớp / lượt F1 0,20 — không phân lớp được"}
       - {id: l_qwen_knn, ten: "S1 tìm lỗi — so với ảnh tốt (Qwen-kNN)", fid: [FID-012], exp: [EXP-020, EXP-021, EXP-022, EXP-023, EXP-024, EXP-030, EXP-032], trang_thai: mot_phan,
          thieu: "AUROC trong lượt là thước chính (QĐ 39); chưa chọn biến thể (chờ pointing P0b)"}
-      - {id: l_detector, ten: "S1 tìm lỗi — detector không chữ", fid: [FID-013], exp: [EXP-031], trang_thai: ok,
-         thieu: "DINOv2 tốt nhất hiện có; PatchCore vượt 6 GB"}
+      - {id: l_detector, ten: "S1 tìm lỗi — detector không chữ", fid: [FID-013, FID-017], exp: [EXP-031], trang_thai: ok,
+         thieu: "DINOv2 tốt nhất hiện có; PatchCore vượt 6 GB; kho ảnh lành dựng từ nhãn khách good (nghi lẫn vết) → FID-017 F3 kho B0 / B1 / B2 + ngưỡng hai tầng"}
       - {id: l_loc, ten: "Vị trí (point / OBB / box)", fid: [FID-012], exp: [EXP-024, EXP-032], trang_thai: mot_phan,
          thieu: "CHƯA CÓ SỐ ĐO vị trí — cần vùng tham chiếu (polygon đợt 0 / P0b) → W6 (M4)"}
       - {id: l_sam3, ten: "S3 SAM 3 vẽ mask lỗi", fid: [FID-004, FID-012], exp: [EXP-021], trang_thai: chua,
@@ -53,7 +53,7 @@ tang:
          thieu: "bước 1–3 xong; đợt 0: task thử CVAT 26 / 27 — chờ Andy thử → 2 task thật"}
       - {id: l_good, ten: "Good enough? / Gold vị trí", fid: [FID-005, FID-003], exp: [EXP-038], trang_thai: mot_phan,
          thieu: "Gold LineVue v1 (QĐ 67–69, EXP-038): 50 ảnh / 188 vết đóng băng; chưa xem lại 15 %; cần thêm ảnh lỗi rõ (James)"}
-      - {id: l_stage1, ten: "Stage 1 nháp → người sửa CVAT", fid: [FID-006], exp: [], trang_thai: chua,
-         thieu: "cần lớp + nháp đủ tốt (đường đi #947 bước 5)"}
-      - {id: l_stage2, ten: "Stage 2", fid: [FID-007], exp: [], trang_thai: chua, thieu: "cần nhãn đã duyệt"}
+      - {id: l_stage1, ten: "Stage 1 nháp → người sửa CVAT", fid: [FID-006, FID-017], exp: [], trang_thai: chua,
+         thieu: "FID-017 v0.3 DRAFT (RPT-024, CONS-039): GPT S2 làm nháp chính (F2) + bản đồ đã sửa (F3) + gộp nguồn, 20 % ảnh không gợi ý (F4); chưa code, chờ Andy duyệt"}
+      - {id: l_stage2, ten: "Stage 2", fid: [FID-007, FID-017], exp: [], trang_thai: chua, thieu: "cần nhãn đã duyệt (56 hiện có); FID-017 F6 RF-DETR Small một lớp defect, mốc ~56 / 150–250 / 400–600 / 800–1.200"}
       - {id: l_valid, ten: "Validation hold / đề thi", fid: [FID-011], exp: [], trang_thai: chua, thieu: "chưa mở (PA-026)"}
