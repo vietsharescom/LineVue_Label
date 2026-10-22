@@ -39,6 +39,8 @@ Sinh bằng `python scripts/check_docs.py --index` (docs/iso/AIMS_MANUAL.md §4,
 | SES | LVL-SES-20261019-02 — Phiên LVL 2026-10-19 → 20 (02) |  |  |  | 2026-10-20 | [LVL-SES-20261019-02.md](sessions/2026-10/LVL-SES-20261019-02.md) |
 | SES | LVL-SES-20261020-01 — Phiên LVL 2026-10-20 → 21 (01) |  |  |  | 2026-10-21 | [LVL-SES-20261020-01.md](sessions/2026-10/LVL-SES-20261020-01.md) |
 | SES | LVL-SES-20261021-01 — EXP-041 thang A0–A11 + GPT cùng đường + sàng lọc CPU + báo cáo họp LVL-RPT-022 |  |  |  | 2026-10-21 | [LVL-SES-20261021-01.md](sessions/2026-10/LVL-SES-20261021-01.md) |
+| SES | LVL-SES-20261021-02 — Quy trình báo cáo họp tuần (AIMS_MANUAL §15) + bộ họp tuần GPT LVL-RPT-022 v0.3 → v0.17 |  |  |  | 2026-10-21 | [LVL-SES-20261021-02.md](sessions/2026-10/LVL-SES-20261021-02.md) |
+| SES | LVL-SES-20261022-01 — Kiểm repo sau khi tắt giữa lúc commit + CA-041 + end bù SES-20261021-02 |  |  |  | 2026-10-22 | [LVL-SES-20261022-01.md](sessions/2026-10/LVL-SES-20261022-01.md) |
 | DAY | LVL-DAY-20261010 — Báo cáo ngày |  |  |  | 2026-10-10 | [LVL-DAY-20261010.md](daily/2026-10/LVL-DAY-20261010.md) |
 | DAY | LVL-DAY-20261011 — Báo cáo ngày |  |  |  | 2026-10-11 | [LVL-DAY-20261011.md](daily/2026-10/LVL-DAY-20261011.md) |
 | DAY | LVL-DAY-20261017 — Báo cáo ngày 16 – 17/10/2026 |  |  |  | 2026-10-17 | [LVL-DAY-20261017.md](daily/2026-10/LVL-DAY-20261017.md) |
@@ -46,6 +48,7 @@ Sinh bằng `python scripts/check_docs.py --index` (docs/iso/AIMS_MANUAL.md §4,
 | DAY | LVL-DAY-20261019 — Báo cáo ngày 18 → 19/10/2026 |  |  |  | 2026-10-19 | [LVL-DAY-20261019.md](daily/2026-10/LVL-DAY-20261019.md) |
 | DAY | LVL-DAY-20261020 — Báo cáo ngày 19 → 20/10/2026 |  |  |  | 2026-10-20 | [LVL-DAY-20261020.md](daily/2026-10/LVL-DAY-20261020.md) |
 | DAY | LVL-DAY-20261021 — Nhật ký ngày 2026-10-21 |  |  |  | 2026-10-21 | [LVL-DAY-20261021.md](daily/2026-10/LVL-DAY-20261021.md) |
+| DAY | LVL-DAY-20261022 — Nhật ký ngày 2026-10-22 |  |  |  | 2026-10-22 | [LVL-DAY-20261022.md](daily/2026-10/LVL-DAY-20261022.md) |
 | CONS | LVL-CONS-001 — Cross-check LVL-FID-001 (Pilot): còn sót gì so với đề bài LineVue | v1.0 | DONE |  | 2026-10-11 | [LVL-CONS-001_20261011_FID001_CROSSCHECK.md](consultations/LVL-CONS-001_20261011_FID001_CROSSCHECK.md) |
 | CONS | LVL-CONS-002 — Cross-check LVL-FID-001 v1.0 (GPT): rủi ro phương pháp đo | v1.0 | DONE |  | 2026-10-11 | [LVL-CONS-002_20261011_FID001_CROSSCHECK_GPT.md](consultations/LVL-CONS-002_20261011_FID001_CROSSCHECK_GPT.md) |
 | CONS | LVL-CONS-003 — Cross-check LVL-FID-001 v1.1 (Grok) | v1.0 | DONE |  | 2026-10-11 | [LVL-CONS-003_20261011_FID001_CROSSCHECK_GROK.md](consultations/LVL-CONS-003_20261011_FID001_CROSSCHECK_GROK.md) |
