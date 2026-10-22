@@ -1,0 +1,17 @@
+﻿bảng chia LVL (khung): {'train': 2514, 'excluded': 915, 'test': 790, 'val': 579}
+lỗi vật lý theo split (LVL): {'train': 128, 'val': 29, 'test': 35, 'excluded': 1}
+cáp 1: 273 mask · theo split LVL: {'train': 173, 'excluded': 11, 'val': 26, 'test': 63}
+cáp 2: 343 mask · theo split LVL: {'train': 220, 'test': 65, 'excluded': 27, 'val': 31}
+cáp 3: 360 mask · theo split LVL: {'val': 44, 'excluded': 20, 'train': 224, 'test': 72}
+
+976 mask × vai trò E1b × split LVL:
+  E1b_test   excluded               20
+  E1b_test   test                   72
+  E1b_test   train                  224
+  E1b_test   val                    44
+  E1b_train  excluded               38
+  E1b_train  test                   128
+  E1b_train  train                  393
+  E1b_train  val                    57
+
+manifest_v3 keys: ['source', 'seed', 'class_mode', 'sizes', 'extra_cap', 'split', 'classes', 'images_dropped_straddling_folds', 'val', 'test', 'train', 'fold_defect_ids']

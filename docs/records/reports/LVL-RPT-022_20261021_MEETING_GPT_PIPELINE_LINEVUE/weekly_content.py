@@ -135,6 +135,30 @@ S.append(dict(
                "thì nói \"strand damage\"; hỏi từng lớp thì nói có với broken strand, crushed, deposit và welded strand — chỉ welded strand "
                "đúng. Hàng dưới, vết xước dài: hỏi từng lớp, GPT gán năm lớp."}))
 
+# v0.18 (Andy #1388): ảnh chụp notebook Phần B chạy lại trên Colab 22/10 — minh hoạ finding 1 + 2 trên MỘT ảnh LineVue (không số đo mới;
+# số box / điểm đọc từ hình; "3 box, trúng 3" = EXP-038 results/per_image_l1_l2.json G012 l1_box / l1_hit, gold 5)
+S.append(dict(
+    kind="image", img="w_colab_g012_{lang}.jpg",
+    title={"en": "Re-run in Colab: six ways to ask GPT on one LineVue image",
+           "vi": "Chạy lại trên Colab: sáu cách hỏi GPT trên một ảnh LineVue"},
+    sub={"en": "Notebook demo (Part B), full frame, SAM 3 on · first 4 panels = box, last 3 = point · class name next to each mark",
+         "vi": "Demo notebook (Phần B), cả khung, bật SAM 3 · 4 ô đầu = box, 3 ô cuối = điểm · tên lớp cạnh mỗi dấu"},
+    key={"en": "Only the open question with boxes gives a clean draft — the same picture as findings 1 and 2.",
+         "vi": "Chỉ hỏi mở + box cho bản nháp sạch — đúng như phát hiện 1 và 2."},
+    source={"en": "Figure: notebook Part B run on 22 Oct 2026, gold image G012 (answer key: 5 defects) · one image, one run — "
+                  "illustration only, not a new measurement · EXP-038 scored this image: 3 boxes, 3 hits",
+            "vi": "Hình: notebook Phần B chạy 22/10/2026, ảnh gold G012 (đáp án: 5 vết) · một ảnh, một lần chạy — "
+                  "chỉ minh hoạ, không phải số đo mới · EXP-038 chấm ảnh này: 3 box, trúng 3"},
+    say={"en": "Before sending this, we re-ran the notebook demo in Colab on one LineVue image and asked GPT all six ways at once. "
+               "With boxes, the open question gives three small boxes on the marks, and SAM 3 keeps the masks inside them — the "
+               "scored experiment found the same three hits on this image. Asked class by class, GPT returns seven and nine boxes, some "
+               "as long as the cable, and stacks two or three class names on the same spot. With points, from one dot SAM 3 paints "
+               "the whole cable. It looks messy on purpose — it is the same lesson: open question, boxes.",
+         "vi": "Trước khi gửi, chúng tôi chạy lại demo notebook trên Colab với một ảnh LineVue và hỏi GPT cả sáu cách một lúc. Với box: "
+               "hỏi mở cho ba box nhỏ đúng vết, mask SAM 3 nằm gọn trong — thí nghiệm đã chấm cũng trúng đúng ba vết này. Hỏi từng "
+               "lớp, GPT trả bảy và chín box, có box dài hết cáp, và xếp hai ba tên lớp lên cùng một chỗ. Với điểm: từ một điểm "
+               "SAM 3 tô cả sợi cáp. Hình trông lộn xộn là có chủ ý — cùng một bài học: hỏi mở, dùng box."}))
+
 S.append(dict(
     kind="chart",
     title={"en": "3 · Crop the cable strip and zoom ×2", "vi": "3 · Cắt dải cáp và phóng ×2"},

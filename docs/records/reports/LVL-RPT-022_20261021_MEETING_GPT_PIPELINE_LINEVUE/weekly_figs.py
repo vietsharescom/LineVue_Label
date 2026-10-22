@@ -173,3 +173,50 @@ def misses_fig(lang):
 
 for lang in ("en", "vi"):
     misses_fig(lang)
+
+# 5 · Thử lại trên Colab (notebook Phần B, Andy chạy 22/10, ảnh gold G012, so 6 cách hỏi + SAM 3 — Andy #1388): ảnh chụp kết quả
+#     notebook figs/colab_g012_question_mark_sam3_v016.png (chữ trong hình đã là tiếng Anh) → cắt nền trắng đáy + dải ghi chú từng vùng
+G012_BAND = {"en": ["BOX · OPEN QUESTION (2nd panel):\n3 small boxes on the marks; SAM 3 masks stay inside. The same "
+                    "image in the scored experiment: 3 boxes, 3 hits (answer key: 5 defects).",
+                    "BOX · CLOSED / CLOSED + DEFINITION (3rd, 4th):\n7 and 9 boxes, some as long as the cable; the same spot "
+                    "gets 2–3 class names (welded strand + deposit + crushed) — false agreement.",
+                    "POINT · open / closed / closed + definition (last 3):\n3, 9 and 13 points; from one dot SAM 3 paints the "
+                    "whole cable purple — a point cannot say where a defect starts or ends."],
+             "vi": ["BOX · HỎI MỞ (ô 2):\n3 box nhỏ đúng vết; mask SAM 3 nằm gọn trong box. Cùng ảnh trong thí nghiệm "
+                    "đã chấm: 3 box, trúng 3 (đáp án: 5 vết).",
+                    "BOX · HỎI ĐÓNG / ĐÓNG + ĐỊNH NGHĨA (ô 3, 4):\n7 và 9 box, có box dài hết cáp; cùng một chỗ bị gán "
+                    "2–3 tên lớp (welded strand + deposit + crushed) — đồng ý giả.",
+                    "ĐIỂM · mở / đóng / đóng + định nghĩa (3 ô cuối):\n3, 9 và 13 điểm; từ một điểm SAM 3 tô tím cả sợi cáp — "
+                    "điểm không cho biết vết bắt đầu, kết thúc ở đâu."]}
+# ảnh chụp 2 hàng (4 + 3 ô, mỗi ô 482 px) quá cao cho slide → xếp lại 1 hàng 7 ô, cắt mỗi ô quanh sợi cáp (giữ tên lớp bên phải),
+# tiêu đề ô vẽ lại (số box / điểm chép từ tiêu đề in sẵn trong ảnh chụp)
+G012_SRC = Image.open(FIG / "colab_g012_question_mark_sam3_v016.png").convert("RGB")
+G012_X, G012_Y, G012_PW, G012_PH = (18, 518, 1017, 1517), (122, 899), 482, 677   # dò bằng dải không trắng (đã kiểm 22/10)
+G012_CUT = (130, 482)                                                               # phần ô giữ lại: sợi cáp + tên lớp
+G012_PANELS = [(0, 0), (0, 1), (0, 2), (0, 3), (1, 0), (1, 1), (1, 2)]              # (hàng, cột) theo thứ tự đọc
+G012_HEAD = {"en": [("original", ""), ("open · box", "3 boxes"), ("closed · box", "7 boxes · 2/5 places 2+ classes"),
+                    ("closed + definition · box", "9 boxes · 2/6 places 2+ classes"), ("open · point", "3 points"),
+                    ("closed · point", "9 points · 2/7 places 2+ classes"),
+                    ("closed + definition · point", "13 points · 3/7 places 2+ classes")],
+             "vi": [("ảnh gốc", ""), ("hỏi mở · box", "3 box"), ("hỏi đóng · box", "7 box · 2/5 chỗ ≥ 2 lớp"),
+                    ("đóng + định nghĩa · box", "9 box · 2/6 chỗ ≥ 2 lớp"), ("hỏi mở · điểm", "3 điểm"),
+                    ("hỏi đóng · điểm", "9 điểm · 2/7 chỗ ≥ 2 lớp"), ("đóng + định nghĩa · điểm", "13 điểm · 3/7 chỗ ≥ 2 lớp")]}
+
+
+def g012_fig(lang):
+    w, gap, head, fs = G012_CUT[1] - G012_CUT[0], 10, 64, 19
+    canvas = Image.new("RGB", (len(G012_PANELS) * (w + gap) - gap, G012_PH + head), "white")
+    d = ImageDraw.Draw(canvas)
+    fb, fr = ImageFont.truetype(ARIALB, fs), ImageFont.truetype(ARIAL, fs - 2)
+    for n, ((r, c), txt) in enumerate(zip(G012_PANELS, G012_HEAD[lang])):
+        x, y = G012_X[c] + G012_CUT[0], G012_Y[r]
+        canvas.paste(G012_SRC.crop((x, y, x + w, y + G012_PH)), (n * (w + gap), head))
+        for j, ln in enumerate(txt):
+            f = fb if j == 0 else fr
+            tw = d.textlength(ln, font=f)
+            d.text((n * (w + gap) + (w - tw) / 2, 6 + j * (fs + 8)), ln, fill="black", font=f)
+    return caption_band(canvas, G012_BAND[lang], size=22, widths=[2 / 7, 2 / 7, 3 / 7])
+
+
+for lang in ("en", "vi"):
+    save(g012_fig(lang), f"w_colab_g012_{lang}.jpg", max_w=2600)

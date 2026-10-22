@@ -15,7 +15,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 from weekly_content import ASK_STYLES, CONTEXT, DEFINITIONS, PROMPTS, S  # noqa: E402
 
-VER = "v0.17"
+VER = "v0.18"
 DECK_EN = HERE / f"LVL-RPT-022_MEETING_GPT_PIPELINE_LINEVUE_{VER}_EN.pptx"
 FIG = HERE / "figs"
 GREY, NAVY = RGBColor(0x52, 0x51, 0x4E), RGBColor(0x1E, 0x2A, 0x33)
@@ -139,7 +139,7 @@ def make_b():
 
 
 # ---------------------------------------------------------------------------------------------- C báo cáo gửi James
-FINDINGS = [(3, 4), (5, 6), (7, 8, 9), (10, 11)]   # số slide (1-based) của từng điểm chính + hình đi kèm
+FINDINGS = [(3, 4), (5, 6, 7), (8, 9, 10), (11, 12)]   # số slide (1-based) của từng điểm chính + hình đi kèm
 WHAT_WE_DID = [
     ("EXP-037 (19 Oct) — ", "GPT on 20 Hydro images with expert labels and on 50 LineVue images: open question vs one class per call, "
                             "box vs point; every GPT output turned into a mask by the same SAM 3. 750 calls, ~5 USD."),
@@ -186,7 +186,7 @@ def make_c():
                 para(d, [("• " + b, True), (t, False)], after=1)
             para(d, [("Takeaway: ", True), (s["key"]["en"], False)], color=NAVY, after=10)
 
-    for sec, n in (("4. Obstacles", 12),):
+    for sec, n in (("4. Obstacles", 13),):
         s = S[n - 1]
         d.add_heading(sec, level=1)
         pic(d, n)
@@ -196,7 +196,7 @@ def make_c():
         para(d, [("Takeaway: ", True), (s["key"]["en"], False)], color=NAVY, after=10)
 
     d.add_heading("5. Plan and questions for James", level=1)
-    for k, (h1, h2) in enumerate(S[12]["steps"]["en"], 1):
+    for k, (h1, h2) in enumerate(S[13]["steps"]["en"], 1):
         para(d, [(f"{k}. {h1}: ", True), (h2, False)])
     para(d, [("The LineVue labelling pipeline itself will be presented in detail next week.", False)], color=GREY, after=10)
 
@@ -446,9 +446,10 @@ def part_a():
     md("## How we asked GPT — open vs closed questions\n\nEvery call sends one image plus one text question. In an **open question** "
        "GPT looks for any defect and names it itself (1 call per image). In a **closed question** we name one class and ask GPT to box "
        "every instance of it (7 classes = 7 calls per image). The exact prompts are in Part B.\n\n" + rows)
-    plan = [("finding1", 3, [(4, "w_gpt_vs_qwen_en.jpg")]), ("finding2", 5, [(6, "w_per_class_en.jpg")]),
-            ("finding3", 7, [(8, "w_crop_input_en.jpg")]), ("tiles", 9, []), ("finding4", 10, [(11, "w_misses_en.jpg")]),
-            ("obstacles", 12, [])]
+    plan = [("finding1", 3, [(4, "w_gpt_vs_qwen_en.jpg")]),
+            ("finding2", 5, [(6, "w_per_class_en.jpg"), (7, "w_colab_g012_en.jpg")]),
+            ("finding3", 8, [(9, "w_crop_input_en.jpg")]), ("tiles", 10, []), ("finding4", 11, [(12, "w_misses_en.jpg")]),
+            ("obstacles", 13, [])]
     for block, n, photos in plan:
         s = S[n - 1]
         md(("### " if block == "tiles" else "## ") + s["title"]["en"] + "\n\n" + slide_text(s))
@@ -458,8 +459,8 @@ def part_a():
                f"images, which are not included).* {S[m - 1]['sub']['en']}.")
             photo(name, f"Example images — {S[m - 1]['title']['en']}")
             md(slide_text(S[m - 1]))
-    plan_txt = "".join(f"{k}. **{h1}** — {h2}\n" for k, (h1, h2) in enumerate(S[12]["steps"]["en"], 1))
-    md("## Plan\n\n" + plan_txt + f"\n> **Takeaway:** {S[12]['key']['en']}\n")
+    plan_txt = "".join(f"{k}. **{h1}** — {h2}\n" for k, (h1, h2) in enumerate(S[13]["steps"]["en"], 1))
+    md("## Plan\n\n" + plan_txt + f"\n> **Takeaway:** {S[13]['key']['en']}\n")
     return cells
 
 
