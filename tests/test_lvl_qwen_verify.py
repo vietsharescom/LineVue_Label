@@ -88,6 +88,15 @@ def test_auroc_ci_by_unit():
     assert r["auroc"] == 1.0 and r["ci95"] == [1.0, 1.0] and (r["n_pos"], r["n_neg"]) == (4, 4)
 
 
+def test_auroc_delta_ci_identical_is_zero_and_better_is_positive():
+    a = {f"p{u}": (u, 1, 0.6) for u in "abcd"} | {f"n{u}": (u, 0, 0.5) for u in "abcd"} | {"pw": ("a", 1, 0.4)}
+    same = qv.auroc_delta_ci(a, dict(a), n_boot=200)
+    assert same["obs"] == 0.0 and same["ci95"] == [0.0, 0.0]
+    b = dict(a) | {"pw": ("a", 1, 0.9)}                     # b xep dung them mot duong
+    d = qv.auroc_delta_ci(a, b, n_boot=200)
+    assert d["obs"] > 0 and d["ci95"][1] > 0
+
+
 # ------------------------------------------------------------------ luat ba trang thai
 def test_decide_q0():
     assert qv.decide_q0(0.75, [0.6, 0.85]) == qv.PASS

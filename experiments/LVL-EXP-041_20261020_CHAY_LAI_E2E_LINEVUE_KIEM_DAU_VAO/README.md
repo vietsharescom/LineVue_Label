@@ -338,10 +338,43 @@ AUROC theo lớp (M, vs N1): crushed 0,78 (73) · long scratch 0,78 (56) · **sp
 | Q-S2 (không xoay) | 5 | 1 | 0,20 | 0,005 | 0,010 | 1 box ở 50 / 50 lượt | 45 / 50 | −0,121 [−0,175; −0,066] | −0,431 | **FAIL** |
 | **Q-S2r** (xoay 90°) | 17 | 10 | 0,588 [0,33; 0,81] | 0,053 [0,02; 0,08] | 0,098 | 1 box ở 50 / 50 lượt | 33 / 50 | −0,034 [−0,090; +0,017] | −0,344 | **FAIL** |
 Q-S2r − Q-S2: ΔF1 **+0,087 [+0,035; +0,137]** (xoay giúp có ý nghĩa), ΔR +0,048 [+0,019; +0,077]. K-Q1a: cả 100 lượt K5 đạt (đúng cỡ ×2), ~4 phút / 50 ảnh. Đọc (V0 số; V3 diễn giải): trên **dải nguyên một lượt / ảnh**, Qwen vẫn trả **đúng 1 box / lượt** và phần lớn box phủ cả dải → trần ≤ 50 nháp / 188 vết; **cả hai FAIL** theo luật QĐ 96 → **dừng hẳn hướng Qwen tự tìm box** (với thiết lập đã thử). GPT S2 tốt nhờ **model trả nhiều box** trên cùng đường ảnh, không nhờ riêng cách cắt. Xoay làm cáp nằm ngang giảm box cả dải 45 → 33 và tăng P lên 0,59 → gợi ý (V3) cho ô của cascade: đưa cáp nằm ngang.
-8-bit / fp16 (§ trên) **chưa chạy**: định nghĩa là "trên biến thể Q1 tốt hơn" — nay cả hai FAIL, nên đo lượng tử trên Q1 ít giá trị; đề xuất chuyển phép đo fp16 − NF4 sang **Q0 biến thể M** (đúng vai trò Qwen sẽ dùng) — chờ Andy.
+8-bit / fp16: Q1 cả hai FAIL → **chuyển sang Q0 biến thể M** (QĐ 99, Andy #1452). Đổi sang **một forward / ô** (`_yesno_fast`: 4 chuỗi trả lời đều 1 token) — **kiểm V0: log P lệch 0 so 4 forward** trên 6 mục, 0,24 s / mục. **Kết quả (V0, 2026-10-23 02:30–02:43 UTC; log `…023043Z` / `…023428Z` / `…024338Z`; [results/q0.md](results/q0.md)), dương vs N1, cùng 372 mục:**
+| Lượng tử | Thiết bị | AUROC [KTC] | Δ so NF4 [KTC cặp] | Quyết (`decide_fp16`) | s / ô |
+|---|---|---|---|---|---|
+| NF4 (mốc) | cuda:0 | 0,783 [0,731; 0,832] | — | — | 0,24 |
+| int8 | cuda:0 | 0,790 [0,741; 0,838] | +0,008 [−0,022; +0,038] | INCONCLUSIVE (KTC rộng hơn ±0,03) | 0,38 |
+| **fp16 đầy đủ** | cuda:0 + CPU (offload) | **0,812 [0,771; 0,854]** | **+0,030 [+0,005; +0,054]** | **NF4_HARM** (đo được, nhỏ) | 1,11 |
+Đọc (V3): lượng tử 4-bit làm giảm nhẹ khả năng **nhận dạng** (~0,03 AUROC); fp16 **chạy được trên chính máy RTX 2060 + 32 GB RAM** ở 1,1 s / ô → với vai trò xác minh (vài–10 ô / ảnh) **không cần GPU thuê**. Không phải nút thắt chính (Q1 FAIL vì 1 box / lượt, không vì lượng tử).
 
 **Q3 (sau Q0, chưa duyệt) — luật quyết đã chốt (QĐ 96 sửa, ba trạng thái):** **PASS** ΔP so chỉ đề xuất ≥ +0,10 **và** cận dưới KTC ΔF1 > 0 · **FAIL** cận trên KTC ΔP < +0,10 **hoặc** cận trên KTC ΔF1 < 0 → dừng Qwen làm bộ xác minh (thiết lập đã thử) · **INCONCLUSIVE** còn lại → không gọi là "không hiệu quả"; theo giới hạn thời gian / Andy quyết.
 Thứ tự chạy: `q0_crops` (CPU, kiểm K-Q0a) → `q0_gpu` → `q0_score` → `qs2_gpu` (K-Q1a trước) → `qs2_score` → (8-bit một lần) → báo Andy. Ước GPU (V3): Q0 ~1.000 lượt ngắn ≈ 15–30 phút · Q1 2 × 50 lượt ≈ 10–20 phút. Code bước mới viết trong `exp041.py` + test toạ độ ô / quy box (ô Q0 chứa đúng box; Q1 box quy về ảnh gốc lệch 0 px như K9).
+
+### 4f. Q3 — cascade bản đồ / GPT đề xuất → Qwen YES / NO (FID-017 v1.0 F8.1), ghi TRƯỚC khi chạy — **Andy duyệt #1454 "đồng ý thêm nhánh GPT S2 → Qwen Verify vào Q3"**
+**Bổ sung khi duyệt:** nhánh **GPT S2 → Qwen** (75 box GPT S2 từ cache EXP-038, **không gọi API**, 0 USD; cùng ngưỡng `t`) · biến thể phụ **fp16 offload** (Q0: fp16 − NF4 ΔAUROC +0,030 [+0,005; +0,054], 1,1 s / ô) — **nhánh chính vẫn NF4** như ghi trước, fp16 báo kèm.
+Mở vì Q0 PASS (§4e). Vai trò Qwen = **xác minh / lọc**, không tìm vùng (QĐ 99). Exploratory trên 50 ảnh gold_dev (dev lần 15+), 0 USD; mốc cho F8.1 trên bản đồ hiện tại — kết luận chính thức cần bản đồ F3 + dev mới F8.5.
+| Mục | Chốt trước |
+|---|---|
+| Đề xuất | bản đồ hiện tại EXP-038 S3 / S4 / S5 qua cùng bộ lọc trên cáp (`_heat_preds`), hợp + NMS theo `rank_pct` (= "E1 hợp" §4d) → **top 10 / ảnh** (một lượt Qwen cho cả 10; các K nhỏ hơn lấy con) |
+| Ô + câu | **đúng thiết lập Q0 PASS**: ô vuông 4× cạnh dài (128–640 px) → 448 × 448, khung đỏ 2 px (biến thể M), câu `Q0_PROMPTS["M"]`, NF4, `_yesno_fast` (một forward / ô) |
+| Quyết giữ / bỏ | Qwen **không sinh box**; đề xuất giữ khi `s ≥ t`. **Ngưỡng `t` không dùng nhãn** (không chỉnh theo gold): `t` = trung vị `s` của mọi đề xuất top 10 trên 50 ảnh (giữ ~50 % — quy tắc ghi trước). Đường P–R quét `t` báo kèm = **thăm dò** (chọn trên dev) |
+| So với (cùng K) | **chỉ đề xuất** top K (K = 3 · 5 · 10) vs **cascade** (top 10 → lọc `s ≥ t` → giữ tối đa K theo `s`) · thêm cặp F4: **S2 + bản đồ top 3** vs **S2 + bản đồ đã lọc Qwen** (thêm tối đa 3 / ảnh, không trùng S2) |
+| Đo | sensitivity (đề xuất trúng gold được giữ) · specificity (đề xuất không trúng bị loại) · P / R / F1 @0,3 end-to-end + KTC · **ΔP, ΔF1 cặp** (bootstrap theo đơn vị) · FN do Qwen theo lớp (spaced strand riêng) · AUROC `s` trên đề xuất (trúng / không) · nháp / 5 ảnh Good · theo `run` · giây / ô |
+| **Luật quyết (QĐ 96, ba trạng thái)** | so sánh chính = **K = 3** (khớp F3 mặc định): **PASS** ΔP ≥ +0,10 **và** cận dưới KTC ΔF1 > 0 · **FAIL** cận trên KTC ΔP < +0,10 **hoặc** cận trên KTC ΔF1 < 0 · còn lại INCONCLUSIVE (`qwen_verify.decide_cascade`) |
+| Giới hạn ghi trước | 126 / 188 vết gold v1 do chính các bản đồ này đề xuất → recall "chỉ đề xuất" bị thổi phồng; so sánh **tương đối** cascade vs chỉ đề xuất (cùng đề xuất) ít bị ảnh hưởng hơn nhưng vẫn là dev; ứng viên Andy đã loại (N1) chính là FP của đề xuất → Q0 và Q3 dùng chung dữ liệu loại → không độc lập với Q0 |
+Bước: `q3_gpu` (Qwen trên top 10 / ảnh, ghi tiếp được) → `q3_score` (CPU) → `results/q3.json` + `q3.md`.
+
+**Kết quả Q3 (V0, 2026-10-23 02:45–02:54 UTC; log `…024515Z` (nf4) · `…024736Z` (fp16) · `…025441Z` (score); [results/q3.md](results/q3.md)). Kiểm khớp: "chỉ đề xuất" bản đồ top 3 F1 0,414 (TP 70), GPT S2 0,441, S2 + bản đồ top 3 0,576 = đúng số §4d.**
+| Cặp (NF4 = chính; sau lọc − trước lọc) | Trước → sau: P · F1 · nháp / 5 ảnh Good | ΔP [KTC] | ΔF1 [KTC] | Quyết |
+|---|---|---|---|---|
+| **Bản đồ K = 3 (so sánh chính)** | 0,467 → 0,530 · 0,414 → 0,441 · **15 → 9** | +0,063 [−0,010; +0,132] | +0,027 [−0,031; +0,083] | **INCONCLUSIVE** |
+| Bản đồ K = 5 | 0,382 → 0,446 · 0,435 → 0,444 · 25 → 11 | +0,065 [+0,016; +0,115] | +0,009 [−0,041; +0,061] | INCONCLUSIVE |
+| Bản đồ K = 10 | 0,342 → 0,436 · 0,466 → 0,451 · 42 → 11 | +0,094 [+0,051; +0,136] | −0,015 [−0,067; +0,036] | INCONCLUSIVE |
+| **GPT S2 → Qwen** | 0,773 → 0,779 · 0,441 → 0,414 · 0 → 0 | +0,006 [−0,023; +0,048] | **−0,027 [−0,056; −0,002]** | **FAIL** |
+| S2 + bản đồ (đã lọc) | 0,529 → 0,567 · **0,576 → 0,596** · 15 → 9 | +0,038 [−0,009; +0,086] | +0,020 [−0,027; +0,065] | FAIL (cận trên ΔP < 0,10) |
+fp16 (phụ): bản đồ K = 3 ΔP +0,056, ΔF1 +0,014, nháp Good 15 → **7** — INCONCLUSIVE; GPT S2 INCONCLUSIVE (ΔF1 −0,033 [−0,077; +0,003]).
+**Chẩn đoán trên đề xuất thật (NF4 / fp16):** AUROC `s` trên đề xuất bản đồ **0,670 / 0,683** (thấp hơn Q0 0,783 / 0,812 — đúng cảnh báo "ô lý tưởng") · sensitivity 0,62 · specificity 0,56 · trên đề xuất GPT: specificity **0,12** (Qwen gần như không loại được box sai của GPT — box sai của GPT trông như vết, hoặc là vết thật gold thiếu; chưa phân xử) · vết gold mất do lọc (K = 3): crushed 9 · **spaced strand 9** · long scratch 2 · deposit 1 · other 1.
+**Mốc cùng bài toán (V0, script chẩn đoán CPU trên `q3_qwen.jsonl`, chạy sau khi xem kết quả → thăm dò):** trên 404 đề xuất bản đồ top 10 — điểm **bản đồ** (`rank_pct`) AUROC 0,638 [0,555; 0,722] · **Qwen `s`** 0,670 · Qwen − bản đồ +0,032 [−0,044; +0,109] (chưa đo được hơn) · **kết hợp hạng (bản đồ + Qwen, trung bình hạng)** 0,680 · **kết hợp − bản đồ +0,042 [+0,006; +0,078]** (fp16: +0,050 [+0,016; +0,085]) → Qwen mang **thông tin bổ sung** cho điểm bản đồ (đo được), chưa thay thế được.
+**Đọc (V0 số; V3 diễn giải):** (1) lọc Qwen **giảm mạnh báo sai trên ảnh lành** (15 → 9 / 7) và tăng P ở mọi K, nhưng chưa đạt ngưỡng ΔP ≥ +0,10 ở K = 3 và có mất vết (spaced strand 9) → INCONCLUSIVE, **không** gọi là "không hiệu quả"; (2) **không lọc GPT S2** (FAIL — mất vết thật, không loại được box sai); (3) dùng Qwen tốt nhất như **một điểm số thêm, kết hợp với điểm bản đồ** (F8.1 V1 "điểm bản đồ + `s`") thay vì cổng giữ / bỏ một mình — cần ghi trước luật kết hợp rồi đo trên bản đồ F3 + dev mới; (4) kết luận chỉ cho bản đồ hiện tại (kho B0, phân vị / ảnh) trên gold v1 lệch nguồn.
 
 ## 5. Gold — dùng ở đâu, kiểm thế nào (R17)
 | Ô | gold_andy (50, dev) | Gold mới từ `hold` (nếu Andy duyệt Q1) | Kiểm |

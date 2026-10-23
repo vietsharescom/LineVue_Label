@@ -127,6 +127,28 @@ def auroc_ci(items, n_boot=2000, seed=0):
             "auprc": None if not pos else round(auprc(pos, neg), 4)}
 
 
+def auroc_delta_ci(items_a, items_b, n_boot=2000, seed=0):
+    """Hieu AUROC (b - a) GHEP CAP: items_x = {key: (unit, label, score)} cung tap key. Bootstrap lay lai DON VI chung cho
+    ca hai (cung mau). -> {obs, ci95}. Dung cho fp16 / int8 - NF4 tren Q0 (QD 99)."""
+    keys = sorted(set(items_a) & set(items_b))
+    if not keys:
+        return None
+
+    def auc(items, ks):
+        return auroc([items[k][2] for k in ks if items[k][1]], [items[k][2] for k in ks if not items[k][1]])
+    units = sorted({items_a[k][0] for k in keys})
+    by = {u: [k for k in keys if items_a[k][0] == u] for u in units}
+    rng = np.random.default_rng(seed)
+    d = []
+    for _ in range(n_boot):
+        ks = [k for u in rng.choice(len(units), len(units)) for k in by[units[u]]]
+        a, b = auc(items_a, ks), auc(items_b, ks)
+        if a is not None and b is not None:
+            d.append(b - a)
+    obs = auc(items_b, keys) - auc(items_a, keys)
+    return {"obs": round(obs, 4), "ci95": [round(float(np.percentile(d, 2.5)), 4), round(float(np.percentile(d, 97.5)), 4)]}
+
+
 # ------------------------------------------------------------------ luat quyet ba trang thai (FID-017 v1.0 §3.9, QD 96 sua)
 def decide_q0(auc, ci, thr=0.70):
     """PASS AUROC >= thr · FAIL can tren KTC < thr · con lai INCONCLUSIVE."""
@@ -170,4 +192,4 @@ def decide_fp16(df1_ci, narrow=0.03):
 
 
 __all__ = ["PASS", "FAIL", "INCONCLUSIVE", "iou", "ioa", "touches", "square_crop", "box_in_crop", "unrotate90_rel1000",
-           "yes_no_score", "auroc", "auprc", "auroc_ci", "decide_q0", "decide_q1", "decide_cascade", "decide_fp16"]
+           "yes_no_score", "auroc", "auprc", "auroc_ci", "auroc_delta_ci", "decide_q0", "decide_q1", "decide_cascade", "decide_fp16"]

@@ -212,5 +212,56 @@
    "decision": "phu (do anh huong khung)"
   }
  },
- "at": "2026-10-23T02:08:58+00:00"
+ "at": "2026-10-23T02:43:38+00:00",
+ "quant_int8_minus_nf4": {
+  "auroc": {
+   "auroc": 0.7904,
+   "ci95": [
+    0.7409,
+    0.8382
+   ],
+   "n_pos": 188,
+   "n_neg": 184,
+   "auprc": 0.8204
+  },
+  "delta_auroc": {
+   "obs": 0.0079,
+   "ci95": [
+    -0.0224,
+    0.0375
+   ]
+  },
+  "decision": "INCONCLUSIVE",
+  "devices": [
+   "cuda:0"
+  ],
+  "sec_per_item_median": 0.378,
+  "note": "NO_LARGE_EFFECT = chua thay tac dong lon cua NF4 tren thiet lap nay (khong ket luan GPU khong phai nut that)"
+ },
+ "quant_fp16_minus_nf4": {
+  "auroc": {
+   "auroc": 0.8123,
+   "ci95": [
+    0.7709,
+    0.854
+   ],
+   "n_pos": 188,
+   "n_neg": 184,
+   "auprc": 0.8283
+  },
+  "delta_auroc": {
+   "obs": 0.0297,
+   "ci95": [
+    0.0048,
+    0.0544
+   ]
+  },
+  "decision": "NF4_HARM",
+  "devices": [
+   "cuda:0",
+   "meta"
+  ],
+  "sec_per_item_median": 1.112,
+  "note": "NO_LARGE_EFFECT = chua thay tac dong lon cua NF4 tren thiet lap nay (khong ket luan GPU khong phai nut that)"
+ }
 }

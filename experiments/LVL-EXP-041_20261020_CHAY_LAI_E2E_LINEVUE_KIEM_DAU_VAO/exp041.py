@@ -1808,8 +1808,32 @@ def _yesno(model, proc, img, text):
     return lp, ans, round(time.time() - t, 3)
 
 
-def q0_gpu():
-    """[GPU] Q0: moi muc x 2 bien the (M khung do / N khong khung) -> log P YES / NO + cau tra loi. Ghi tiep duoc."""
+def _qnorm(q):
+    return "nf4" if q in (None, "nf4", "nf4_4bit") else q
+
+
+def _yesno_fast(model, proc, img, text):
+    """Moi chuoi tra loi la DUNG 1 token (V0: YES 14004 · Yes 9454 · NO 8996 · No 2753) -> mot luot forward tren prompt,
+    log P(token) tai vi tri cuoi = log P ca chuoi (toan hoc bang _yesno). Khong sinh cau tra loi (chi chan doan luong tu)."""
+    import torch
+    msgs = [{"role": "user", "content": [{"type": "image", "image": img}, {"type": "text", "text": text}]}]
+    inp = proc.apply_chat_template(msgs, add_generation_prompt=True, tokenize=True, return_dict=True,
+                                   return_tensors="pt").to(model.device)
+    ids = {c: proc.tokenizer(c, add_special_tokens=False).input_ids for c in (*Q0_CAND["yes"], *Q0_CAND["no"])}
+    if any(len(v) != 1 for v in ids.values()):
+        raise SystemExit(f"chuoi tra loi khong phai 1 token: {ids} — dung _yesno")
+    t = time.time()
+    with torch.inference_mode():
+        ls = torch.log_softmax(model(**inp).logits[0, -1].float(), -1)
+    lp = {c: float(ls[v[0]]) for c, v in ids.items()}
+    del inp
+    torch.cuda.empty_cache()
+    return lp, None, round(time.time() - t, 3)
+
+
+def q0_gpu(quant="nf4", limit=0):
+    """[GPU] Q0: nf4 = moi muc x 2 bien the (M khung do / N khong khung) -> log P YES / NO + cau tra loi (4 forward + sinh).
+    int8 / fp16 (QD 99, do luong tu): CHI bien the M, mot forward / muc (_yesno_fast). Ghi tiep duoc; --limit = N muc dau."""
     import math
 
     from PIL import Image
@@ -1819,33 +1843,41 @@ def q0_gpu():
     meta = json.loads((RUNS / Q0_ITEMS).read_text(encoding="utf-8"))
     mf = manifest()
     out = RUNS / Q0Q
-    done = {(r["key"], r["variant"]) for r in _jl(out)}
+    done = {(r["key"], r["variant"], _qnorm(r.get("quant"))) for r in _jl(out)}
+    variants = Q0_PROMPTS if quant == "nf4" else {"M": Q0_PROMPTS["M"]}
     run_id = uuid.uuid4().hex[:12]
-    model, proc, load_s = vlm_run.load(C, C["models"][0]["key"])
-    psha = {v: _sha(p) for v, p in Q0_PROMPTS.items()}
+    if quant == "nf4":
+        model, proc, load_s = vlm_run.load(C, C["models"][0]["key"])
+        devs = ["cuda:0"]
+    else:
+        model, proc, load_s, devs = _load_q(quant)
+    print(f"q0 {quant}: load {load_s}s tren {devs}", flush=True)
+    ask = _yesno if quant == "nf4" else _yesno_fast
+    psha = {v: _sha(p) for v, p in variants.items()}
+    items = meta["items"][: (limit or None)]
     cache = {}
     try:
         with out.open("a", encoding="utf-8") as fh:
-            for n, it in enumerate(meta["items"]):
-                if all((it["key"], v) in done for v in Q0_PROMPTS):
+            for n, it in enumerate(items):
+                if all((it["key"], v, quant) in done for v in variants):
                     continue
                 i = it["image_id"]
                 if i not in cache:
                     cache.clear()
                     cache[i] = Image.open(ROOT / C["data"]["root"] / mf[i]["path"]).convert("RGB")
-                for v, text in Q0_PROMPTS.items():
-                    if (it["key"], v) in done:
+                for v, text in variants.items():
+                    if (it["key"], v, quant) in done:
                         continue
-                    lp, ans, sec = _yesno(model, proc, _q0_image(cache[i], it, v), text)
+                    lp, ans, sec = ask(model, proc, _q0_image(cache[i], it, v), text)
                     ly = math.log(sum(math.exp(lp[c]) for c in Q0_CAND["yes"]))
                     ln = math.log(sum(math.exp(lp[c]) for c in Q0_CAND["no"]))
                     fh.write(json.dumps({"key": it["key"], "variant": v, "lp": lp, "s": qv.yes_no_score(ly, ln), "answer": ans,
-                                         "sec": sec, "run_id": run_id, "model": C["models"][0]["hf_id"],
-                                         "quant": C["models"][0]["quant"], "prompt_sha256": psha[v], "at": _now()},
+                                         "sec": sec, "run_id": run_id, "model": C["models"][0]["hf_id"], "quant": quant,
+                                         "devices": devs, "prompt_sha256": psha[v], "at": _now()},
                                         ensure_ascii=False) + "\n")
                     fh.flush()
                 if n % 25 == 0:
-                    print(f"q0 {n}/{len(meta['items'])} {it['kind']} {i[-26:]} -> {ans!r} {sec}s", flush=True)
+                    print(f"q0 {quant} {n}/{len(items)} {it['kind']} {i[-26:]} -> {ans!r} {sec}s", flush=True)
     finally:
         del model, proc
         vlm_run.release()
@@ -1855,7 +1887,8 @@ def q0_score():
     """[CPU] Q0 -> AUROC (M, duong vs N1 = chinh) + phu + theo lop + luat ba trang thai -> results/q0.json + q0.md."""
     from lvl import qwen_verify as qv
     meta = json.loads((RUNS / Q0_ITEMS).read_text(encoding="utf-8"))
-    rows = {(r["key"], r["variant"]): r for r in _jl(RUNS / Q0Q)}
+    allrows = _jl(RUNS / Q0Q)
+    rows = {(r["key"], r["variant"]): r for r in allrows if _qnorm(r.get("quant")) == "nf4"}
     out = {"exp": C["exp"], "label": "Q0 pilot (QD 96 sua lan 3) — o 'ly tuong' quanh vet da biet, gold v1 lech nguon; "
                                      "ket luan chi cho thiet lap nay", "counts": meta["counts"], "variants": {}, "at": _now()}
     for v in Q0_PROMPTS:
@@ -1880,6 +1913,22 @@ def q0_score():
         r["decision"] = qv.decide_q0(m["auroc"], m["ci95"]) if v == "M" else "phu (do anh huong khung)"
         out["variants"][v] = r
         print(f"Q0 {v}: AUROC duong/N1 {m['auroc']} {m['ci95']} · N2 {r['pos_vs_n2']['auroc']} · {r['decision']}", flush=True)
+    base = {t["key"]: (t["unit"], t["label"], rows[(t["key"], "M")]["s"]) for t in meta["items"] if t["kind"] in ("pos", "n1")}
+    for q in ("int8", "fp16"):                                              # QD 99: luong tu do tren Q0 M
+        qr = {r["key"]: r for r in allrows if r["variant"] == "M" and _qnorm(r.get("quant")) == q}
+        it = {k: (u, y, qr[k]["s"]) for k, (u, y, _) in base.items() if k in qr}
+        if len(it) < len(base):
+            if qr:
+                print(f"Q0 {q}: moi {len(it)} / {len(base)} muc duong + N1 — chua cham", flush=True)
+            continue
+        d = qv.auroc_delta_ci(base, it, seed=C["seed"])
+        a = qv.auroc_ci(list(it.values()), seed=C["seed"])
+        out[f"quant_{q}_minus_nf4"] = {"auroc": a, "delta_auroc": d, "decision": qv.decide_fp16(d["ci95"]),
+                                       "devices": qr[next(iter(qr))].get("devices"),
+                                       "sec_per_item_median": sorted(x["sec"] for x in qr.values())[len(qr) // 2],
+                                       "note": "NO_LARGE_EFFECT = chua thay tac dong lon cua NF4 tren thiet lap nay (khong "
+                                               "ket luan GPU khong phai nut that)"}
+        print(f"Q0 {q}: AUROC {a['auroc']} · {q} - nf4 {d} · {out[f'quant_{q}_minus_nf4']['decision']}", flush=True)
     _write(RES / "q0.json", out)
     L = ["| Biến thể | AUROC dương vs N1 [KTC] (chính) | AUPRC | vs N2 | vs N1 ∪ N2 | YES / NO / UNCERTAIN / khác | Quyết |",
          "|---|---|---|---|---|---|---|"]
@@ -1890,6 +1939,10 @@ def q0_score():
                  f"{a['other']} | {r['decision']} |")
     L += ["", "AUROC theo lớp (biến thể M, dương lớp đó vs N1):",
           " · ".join(f"{c} {x['auroc']} (n {x['n_pos']})" for c, x in out["variants"]["M"]["by_class_vs_n1"].items())]
+    for k in [k for k in out if k.startswith("quant_")]:
+        L.append(f"\n{k} (biến thể M, dương vs N1): AUROC {out[k]['auroc']['auroc']} {out[k]['auroc']['ci95']} · "
+                 f"ΔAUROC {out[k]['delta_auroc']} · {out[k]['decision']} · {out[k]['devices']} · "
+                 f"{out[k]['sec_per_item_median']} s / mục")
     (RES / "q0.md").write_text("\n".join(L) + "\n", encoding="utf-8", newline="\n")
     print("->", RES / "q0.md", flush=True)
 
@@ -2110,11 +2163,178 @@ def qs2_score():
     print("->", RES / "qs2.md", flush=True)
 
 
+# ------------------------------------------------------------------ §4f Q3 cascade (FID-017 v1.0 F8.1; QD 99; Andy #1454)
+Q3Q = "q3_qwen.jsonl"
+Q3_TOPK = 10
+
+
+def _q3_props(ims):
+    """De xuat: ban do S3-S5 (hop + NMS theo rank_pct, top 10 / anh) + GPT S2 (cache EXP-038, 0 USD)."""
+    heat = _heat_preds(ims)
+    byscore = lambda p: -p["rank_pct"]                                        # noqa: E731
+    hu = {i: _nms([p for s in HEAT for p in heat[s][i]], key=byscore)[:Q3_TOPK] for i in ims}
+    s2 = _s2_preds(ims)
+    return {"map": hu, "gpt": s2}
+
+
+def q3_gpu(quant="nf4"):
+    """[GPU] Q3: moi de xuat (ban do top 10 + GPT S2) -> o vuong 4x, khung do, cau Q0 M -> s (mot forward). Ghi tiep duoc."""
+    import math
+
+    from PIL import Image
+
+    from lvl import qwen_verify as qv
+    from lvl import vlm_run
+    man, _, _ = gold_dev()
+    mf = manifest()
+    ims = sorted(man["images"])
+    props = _q3_props(ims)
+    out = RUNS / Q3Q
+    done = {(r["key"], r["quant"]) for r in _jl(out)}
+    run_id = uuid.uuid4().hex[:12]
+    if quant == "nf4":
+        model, proc, load_s = vlm_run.load(C, C["models"][0]["key"])
+        devs = ["cuda:0"]
+    else:
+        model, proc, load_s, devs = _load_q(quant)
+    print(f"q3 {quant}: load {load_s}s tren {devs}", flush=True)
+    text = Q0_PROMPTS["M"]
+    n = 0
+    try:
+        with out.open("a", encoding="utf-8") as fh:
+            for i in ims:
+                im = Image.open(ROOT / C["data"]["root"] / mf[i]["path"]).convert("RGB")
+                W, H = im.size
+                for src, P in props.items():
+                    for k, p in enumerate(P[i]):
+                        key = f"{src}:{i}:{k}"
+                        if (key, quant) in done or p["box"][2] <= 0 or p["box"][3] <= 0:
+                            continue
+                        it = {"box": p["box"], "crop": list(qv.square_crop(p["box"], W, H, mult=4.0, lo=128, hi=640))}
+                        lp, _, sec = _yesno_fast(model, proc, _q0_image(im, it, "M"), text)
+                        ly = math.log(sum(math.exp(lp[c]) for c in Q0_CAND["yes"]))
+                        ln = math.log(sum(math.exp(lp[c]) for c in Q0_CAND["no"]))
+                        fh.write(json.dumps({"key": key, "image_id": i, "src": src, "rank": k, "box": p["box"],
+                                             "map_rank_pct": p.get("rank_pct"), "s": qv.yes_no_score(ly, ln), "lp": lp,
+                                             "sec": sec, "quant": quant, "devices": devs, "run_id": run_id,
+                                             "prompt_sha256": _sha(text), "at": _now()}, ensure_ascii=False) + "\n")
+                        fh.flush()
+                        n += 1
+                print(f"q3 {quant} {i[-26:]} xong ({n} o)", flush=True)
+    finally:
+        del model, proc
+        vlm_run.release()
+
+
+def _prf(preds, gold, ims):
+    from lvl import region_score as rs
+    c = rs._counts(preds, gold, ims, rs.IOU_MAIN)
+    tp, fp, fn = (sum(v[k] for v in c.values()) for k in range(3))
+    p = tp / (tp + fp) if tp + fp else 0.0
+    r = tp / (tp + fn) if tp + fn else 0.0
+    return {"n": tp + fp, "tp": tp, "p": round(p, 4), "r": round(r, 4), "f1": round(2 * p * r / (p + r), 4) if p + r else 0.0}
+
+
+def q3_score():
+    """[CPU] Q3: nguong khong nhan t = trung vi s cua de xuat ban do top 10 -> so 'chi de xuat' vs 'cascade' (K = 3 / 5 / 10),
+    GPT S2 vs GPT S2 loc Qwen, S2 + ban do top 3 vs S2 + ban do da loc -> luat ba trang thai (chinh = ban do K = 3)."""
+    import statistics
+
+    from lvl import qwen_verify as qv
+    from lvl import region_score as rs
+    ims, images, units, gold = _ladder_ctx()
+    gold_b = {i: [{"bbox": g["bbox"], "class_id": g["class_id"]} for g in v] for i, v in gold.items()}
+    props = _q3_props(ims)
+    rows_all = _jl(RUNS / Q3Q)
+    good = [i for i in ims if str(images[i]).lower() == "good"]
+    out = {"exp": C["exp"], "label": "Q3 cascade exploratory tren gold_dev (dev lan 15+; ban do hien tai — ket luan chinh thuc "
+                                     "can ban do F3 + dev moi F8.5)", "quants": {}, "at": _now()}
+    for quant in sorted({r["quant"] for r in rows_all}):
+        S = {r["key"]: r["s"] for r in rows_all if r["quant"] == quant}
+        need = [f"{src}:{i}:{k}" for src, P in props.items() for i in ims for k, p in enumerate(P[i])
+                if p["box"][2] > 0 and p["box"][3] > 0]
+        if any(k not in S for k in need):
+            print(f"Q3 {quant}: thieu {sum(k not in S for k in need)} o — chay q3_gpu", flush=True)
+            continue
+        t = statistics.median(S[f"map:{i}:{k}"] for i in ims for k in range(len(props["map"][i])))
+        sc = lambda src, i: [{**p, "class_id": "_region", "s": S.get(f"{src}:{i}:{k}", 0.0)}    # noqa: E731
+                             for k, p in enumerate(props[src][i])]
+        cfg = {}
+        for K in (3, 5, 10):
+            cfg[f"map_top{K}"] = {i: sc("map", i)[:K] for i in ims}
+            cfg[f"map_top10_qwen_K{K}"] = {i: sorted([p for p in sc("map", i) if p["s"] >= t], key=lambda p: -p["s"])[:K]
+                                           for i in ims}
+        cfg["gpt_s2"] = {i: sc("gpt", i) for i in ims}
+        cfg["gpt_s2_qwen"] = {i: [p for p in sc("gpt", i) if p["s"] >= t] for i in ims}
+        cfg["s2_plus_map3"] = _add_nonoverlap(cfg["gpt_s2"], {i: sc("map", i) for i in ims}, 3,
+                                              key=lambda p: -p["rank_pct"])
+        cfg["s2_plus_map_qwen3"] = _add_nonoverlap(cfg["gpt_s2"], cfg["map_top10_qwen_K10"], 3, key=lambda p: -p["s"])
+        res = {}
+        for name, P in cfg.items():
+            r = _prf(P, gold_b, ims)
+            r["fp_on_good_images"] = sum(len(P.get(i, [])) for i in good)
+            res[name] = r
+        pairs = {"map_K3 (CHINH)": ("map_top3", "map_top10_qwen_K3"), "map_K5": ("map_top5", "map_top10_qwen_K5"),
+                 "map_K10": ("map_top10", "map_top10_qwen_K10"), "gpt": ("gpt_s2", "gpt_s2_qwen"),
+                 "s2_plus_map": ("s2_plus_map3", "s2_plus_map_qwen3")}
+        dec = {}
+        for nm, (a, b) in pairs.items():
+            d = _paired_delta(cfg[a], cfg[b], gold_b, ims, units)
+            dec[nm] = {**d, "decision": qv.decide_cascade(d["dP"]["obs"], d["dP"]["ci95"], d["dF1"]["ci95"])}
+        diag = {}
+        for src in ("map", "gpt"):
+            hit, items_u = {}, []
+            for i in ims:
+                P = sc(src, i)
+                matched = {pi for pi, _, _ in rs._match(P, gold_b.get(i, []), rs.IOU_MAIN)}
+                for k, p in enumerate(P):
+                    y = int(k in matched)
+                    items_u.append((units[i], y, p["s"]))
+                    hit[(i, k)] = (y, p["s"] >= t)
+            tp_keep = sum(1 for y, kp in hit.values() if y and kp)
+            n_pos = sum(1 for y, _ in hit.values() if y)
+            fp_drop = sum(1 for y, kp in hit.values() if not y and not kp)
+            n_neg = sum(1 for y, _ in hit.values() if not y)
+            diag[src] = {"auroc_s_on_proposals": qv.auroc_ci(items_u, seed=C["seed"]),
+                         "sensitivity": round(tp_keep / n_pos, 4) if n_pos else None,
+                         "specificity": round(fp_drop / n_neg, 4) if n_neg else None, "n_hit": n_pos, "n_miss": n_neg}
+        lost = {}
+        for i in ims:
+            Gm = {j for _, j, _ in rs._match(cfg["map_top3"][i], gold_b.get(i, []), rs.IOU_MAIN)}
+            Gq = {j for _, j, _ in rs._match(cfg["map_top10_qwen_K3"][i], gold_b.get(i, []), rs.IOU_MAIN)}
+            for j in Gm - Gq:
+                c = gold_b[i][j]["class_id"]
+                lost[c] = lost.get(c, 0) + 1
+        secs = sorted(r["sec"] for r in rows_all if r["quant"] == quant)
+        out["quants"][quant] = {"threshold_t_median_map_s": round(t, 6), "configs": res, "pairs": dec, "diag": diag,
+                                "gold_lost_by_qwen_K3_by_class": lost, "sec_per_crop_median": secs[len(secs) // 2],
+                                "decision_main": dec["map_K3 (CHINH)"]["decision"]}
+        print(f"Q3 {quant}: t {t:.4g} · CHINH map K3 {dec['map_K3 (CHINH)']['dP']} dF1 {dec['map_K3 (CHINH)']['dF1']} "
+              f"-> {dec['map_K3 (CHINH)']['decision']}", flush=True)
+    _write(RES / "q3.json", out)
+    L = []
+    for q, o in out["quants"].items():
+        L += [f"### Q3 — {q} (ngưỡng không nhãn t = {o['threshold_t_median_map_s']}, {o['sec_per_crop_median']} s / ô)",
+              "| Cấu hình | Nháp | TP | P | R | F1 | Nháp / 5 ảnh Good |", "|---|---|---|---|---|---|---|"]
+        for nm, r in o["configs"].items():
+            L.append(f"| {nm} | {r['n']} | {r['tp']} | {r['p']} | {r['r']} | {r['f1']} | {r['fp_on_good_images']} |")
+        L += ["", "| Cặp (sau lọc − trước lọc) | ΔP [KTC] | ΔR [KTC] | ΔF1 [KTC] | Quyết |", "|---|---|---|---|---|"]
+        for nm, d in o["pairs"].items():
+            L.append(f"| {nm} | {d['dP']['obs']} {d['dP']['ci95']} | {d['dR']['obs']} {d['dR']['ci95']} | "
+                     f"{d['dF1']['obs']} {d['dF1']['ci95']} | {d['decision']} |")
+        L += ["", " · ".join(f"{s}: AUROC s {v['auroc_s_on_proposals']['auroc']} {v['auroc_s_on_proposals']['ci95']}, "
+                             f"sensitivity {v['sensitivity']}, specificity {v['specificity']} (trúng {v['n_hit']} / "
+                             f"không {v['n_miss']})" for s, v in o["diag"].items()),
+              f"Vết gold mất do lọc (bản đồ K = 3): {o['gold_lost_by_qwen_K3_by_class']}", ""]
+    (RES / "q3.md").write_text("\n".join(L) + "\n", encoding="utf-8", newline="\n")
+    print("->", RES / "q3.md", flush=True)
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("step", choices=["roles_dev", "audit_set", "qwen", "sam", "k9", "k9_fig", "ladder_gpu", "ladder",
                                      "lock_config_a3", "a5_gpu", "a678_gpu", "a9_gpu", "a10_gpu", "ct050_gpt", "ct050_sam", "screen",
-                                     "q0_crops", "q0_gpu", "q0_score", "qs2_gpu", "qs2_sam", "qs2_score"])
+                                     "q0_crops", "q0_gpu", "q0_score", "qs2_gpu", "qs2_sam", "qs2_score", "q3_gpu", "q3_score"])
     ap.add_argument("--set", default="audit", choices=["audit", "dev"], help="a9_gpu: audit (7 anh K9 + hinh) | dev (50 anh)")
     ap.add_argument("--mode", default="check", choices=["check", "run"], help="ct050_gpt: check (1 o) | run (150 o, <= 2 USD)")
     ap.add_argument("--variant", default="QS2", choices=["QS2", "QS2R"], help="qs2_gpu / qs2_sam: QS2 khong xoay | QS2R xoay 90")
@@ -2125,6 +2345,10 @@ if __name__ == "__main__":
         a9_gpu(a.set)
     elif a.step == "ct050_gpt":
         ct050_gpt(a.mode)
+    elif a.step == "q0_gpu":
+        q0_gpu(a.quant, a.limit)
+    elif a.step == "q3_gpu":
+        q3_gpu(a.quant)
     elif a.step == "qs2_gpu":
         qs2_gpu(a.variant, a.quant, a.limit)
     elif a.step == "qs2_sam":

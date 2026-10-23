@@ -3,15 +3,15 @@
  "command": [
   "python",
   "experiments/LVL-EXP-041_20261020_CHAY_LAI_E2E_LINEVUE_KIEM_DAU_VAO/exp041.py",
-  "qs2_score"
+  "q3_score"
  ],
- "git_commit": "36dc2e4709c9643f0a9c04b787988c9f54814c55",
+ "git_commit": "4dc429539702c5077325ce51c953243f2ce1b228",
  "git_dirty": true,
  "python": "3.11.9",
  "platform": "Windows-10-10.0.26200-SP0",
  "gpu": "NVIDIA GeForce RTX 2060, 6144 MiB",
- "started_utc": "2026-10-23T02:18:19+00:00",
- "log": "runs/LVL-EXP-041/stdout_20261023T021819Z.log",
+ "started_utc": "2026-10-23T02:54:41+00:00",
+ "log": "runs/LVL-EXP-041/stdout_20261023T025441Z.log",
  "exit_code": 0,
- "ended_utc": "2026-10-23T02:18:21+00:00"
+ "ended_utc": "2026-10-23T02:54:45+00:00"
 }
