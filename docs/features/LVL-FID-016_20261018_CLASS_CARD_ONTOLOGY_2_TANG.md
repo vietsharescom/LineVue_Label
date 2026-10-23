@@ -1,5 +1,5 @@
 # LVL-FID-016 — Class Card 2 tầng: Ontology lỗi ngành (có trước khách) → Class Card của dự án (khách xác nhận bằng ảnh); tách hiện tượng · chấp nhận · ý kiến người; đường chữ tách đường ảnh
-ID: LVL-FID-016 | Version: v1.0 | Status: APPROVED | Date: 2026-10-18
+ID: LVL-FID-016 | Version: v1.1 | Status: APPROVED | Date: 2026-10-18
 Truy vết: slide James ô 1 *"Define class — **Type, anchors, prompts**"* (SL1-1) → **SRS-CS-001** (nghĩa từng mục → OPN-09) · SRS-CS-012 (không gộp dữ liệu khách) · SRS-CS-002 (gold do người gán) · SRS §5b D-06 (máy đề xuất, người quyết) · D-12 (anchors = ảnh mẫu) · ADD-06 (mỗi nhãn ghi nguồn) · **QĐ 54** (Andy #935 — 13 nguyên tắc + D1–D10) · nguồn [20261018_andy_class_card.md](../records/source/20261018_andy_class_card.md) (#911 / #912 / #914 / #922 / #933 / #935) · tư vấn [LVL-CONS-034](../records/consultations/LVL-CONS-034_20261018_CLASS_CARD_GOI_Y_TEN_LOP_REQUEST.md) v0.11 (Pilot · Grok · GPT — 7 lần; tổng hợp §2i) · CT-033 · liên quan [FID-002](LVL-FID-002_20261011_PROJECT_CLASS.md) v1.1 · [FID-004](LVL-FID-004_20261011_SAM3_MASK_OBB.md) v1.0 · [FID-012](LVL-FID-012_20261017_STAGE0_PIPELINE_CHINH_QWEN_SAM3.md) v1.3 · [FID-014](LVL-FID-014_20261018_KIEM_NHAN_CA_BIEN_GOLD.md) v1.2 · [FID-015](LVL-FID-015_20261018_GOI_Y_NHAN_ANCHORS.md) v1.0
 Owner: Andy Phan | Author: Claude | Làm ở: `src/lvl/class_card.py` (validator schema + quy tắc phiên bản + vòng đời + bỏ phiếu lỗi vật lý) + `tests/test_lvl_class_card.py` (14 test); ontology ngành `configs/ontology/<ngành>_vX.yaml` (chữ, không ảnh khách — vào git); Class Card dự án trong `configs/projects/<project_id>.project.yaml` (mở rộng `classes` FID-002); anchors / quyết định người `projects/<project_id>/` (ngoài git)
 
@@ -279,8 +279,16 @@ Không thêm yêu cầu §3 (đề bài James). Đề xuất (Andy duyệt): ghi
 ## 14. Truy vết ý tư vấn → FID
 Nguồn ý: CONS-034 §2a–§2i (mã P / G / T / R / K / U / X). N1 ← P1 / G4 / T5 / U2 · N2 ← R2 / K1 / U1 / U3 · N3 ← T2 / U23 / X11 · N4 ← P5 / R4 / G1 / T8 / U6 · N5 ← P5 / G6 / K7 / T9 · N6 ← G5 / T6 / U9 · N7 ← P3 / R5 / G9 / T11 / U15 · N8 ← G10 / T12 · N9 ← P7 / G8 / T10 · N10 ← R3 / K3 / U1 / X8 · N11 ← R4 / K4 / U12 · N12 ← R6 / K6 / U18 · N13 ← R1 / T14. §3.2a ← U5 / T6 / T16 · §3.2b ← X1 / X2 · §3.2c ← #933 · §3.2d ← U4 · §3.3 ← T3 / G3 / U5 / GPT v1 câu 1 · §3.4 ← T4 / T16 · §3.5 ← T5 / T13 / GPT v1 §2.1 · §3.6 ← U11 / U12 / Grok v1 §3B · §3.7 ← U8 / U9 / X8 / X9 · §3.8 ← U18 / U19 · §5 ← U13 / U22 / X10 · §9 ← §2i.7. **Không nhận:** CONS-034 §4.
 
+## 14b. Việc chờ điều kiện — chuyển từ FID-017 v1.0 (QĐ 97, Andy #1446 "không chặn")
+| Việc | Nguồn | Mở khi | Cách làm khi mở |
+|---|---|---|---|
+| **Định nghĩa lỗi từ chuyên gia cáp** ("bất thường" ≠ "lỗi cần sửa"; đổi màu / ố có là lỗi?) | CONS-039 T2 / T18 / V7 · PA-046 | James / người James chỉ định trả lời câu hỏi V7 | cập nhật Class Card (tầng dự án) + rubric `sure` / `unsure` FID-008 v1.3; ghi `docs/records/source/` nguyên văn |
+| **spaced strand**: định nghĩa, quy ước box (cả khe hay đoạn nặng nhất), thước bổ sung (centreline) | CONS-039 P14 / G14 / T13 · RPT-023 P4 | như trên | thước centreline đã là chỉ số phụ khoá trước ở FID-017 §3.6 mục 4; nhánh hình học / chu kỳ sợi chỉ khi có ≥ 20–30 ví dụ chuyên gia xác nhận |
+| **Nhãn 7 lớp cho Stage 2** | FID-017 §2 Không làm · Q7 | sau định nghĩa chuyên gia | hiện Stage 2 một lớp `defect`, giữ lớp gốc trong nhãn để dùng sau (FID-017 §3.7) |
+
 ## 15. Lịch sử
 | Version | Date | Thay đổi |
 |---|---|---|
+| v1.1 | 2026-10-22 | **APPROVED** (QĐ 97, Andy #1446 "không chặn"): thêm §14b việc chờ điều kiện chuyển từ FID-017 (định nghĩa chuyên gia, spaced strand, 7 lớp Stage 2). Không đổi thiết kế đã duyệt |
 | v1.0 | 2026-10-18 | **APPROVED** — Andy #938 (QĐ 56): 7 câu §13 theo đề xuất, chốt #933 (§3.2c); ngưỡng bỏ phiếu 0,6 + số EXP-035 P1 vào §3.6; code `src/lvl/class_card.py` + 14 test |
 | v0.1 | 2026-10-18 | Bản đầu — QĐ 54 (Andy #935 "ok": 13 nguyên tắc + D1–D10, CONS-034 §2i); kiến trúc 2 tầng ontology ngành → Class Card dự án; schema entry + Standards Matrix + Class Card; vòng đời; bảng 4 phiên bản; nhãn 3 tầng; đầu ra máy (`unknown`, `accepted`, `confidence: null`, bỏ phiếu D2); đường chữ 7 bước; corpus 6 thực thể; đề xuất sửa FID-002 / 004 / 012 / 014 / 015 / SRS; #933 ghi **đề xuất chờ chốt**; 7 câu §13 |

@@ -1,0 +1,216 @@
+{
+ "exp": "LVL-EXP-041",
+ "label": "Q0 pilot (QD 96 sua lan 3) — o 'ly tuong' quanh vet da biet, gold v1 lech nguon; ket luan chi cho thiet lap nay",
+ "counts": {
+  "pos": 188,
+  "n1": 184,
+  "n2": 100
+ },
+ "variants": {
+  "M": {
+   "pos_vs_n1": {
+    "auroc": 0.7826,
+    "ci95": [
+     0.7305,
+     0.8321
+    ],
+    "n_pos": 188,
+    "n_neg": 184,
+    "auprc": 0.8089
+   },
+   "pos_vs_n2": {
+    "auroc": 0.7511,
+    "ci95": [
+     0.6841,
+     0.8128
+    ],
+    "n_pos": 188,
+    "n_neg": 100,
+    "auprc": 0.8439
+   },
+   "pos_vs_n1n2": {
+    "auroc": 0.7715,
+    "ci95": [
+     0.721,
+     0.819
+    ],
+    "n_pos": 188,
+    "n_neg": 284,
+    "auprc": 0.7174
+   },
+   "by_class_vs_n1": {
+    "crushed": {
+     "auroc": 0.7802,
+     "ci95": [
+      0.6777,
+      0.8628
+     ],
+     "n_pos": 73,
+     "n_neg": 184,
+     "auprc": 0.6743
+    },
+    "deposit": {
+     "auroc": 0.8573,
+     "ci95": [
+      0.7329,
+      0.9702
+     ],
+     "n_pos": 12,
+     "n_neg": 184,
+     "auprc": 0.4742
+    },
+    "long_scratch": {
+     "auroc": 0.7788,
+     "ci95": [
+      0.6841,
+      0.8538
+     ],
+     "n_pos": 56,
+     "n_neg": 184,
+     "auprc": 0.6087
+    },
+    "other": {
+     "auroc": 0.8091,
+     "ci95": [
+      0.5863,
+      0.9326
+     ],
+     "n_pos": 8,
+     "n_neg": 184,
+     "auprc": 0.2834
+    },
+    "spaced_strand": {
+     "auroc": 0.7574,
+     "ci95": [
+      0.6706,
+      0.836
+     ],
+     "n_pos": 36,
+     "n_neg": 184,
+     "auprc": 0.4716
+    },
+    "welded_strand": {
+     "auroc": 0.8424,
+     "ci95": [
+      0.513,
+      1.0
+     ],
+     "n_pos": 3,
+     "n_neg": 184,
+     "auprc": 0.6778
+    }
+   },
+   "answers": {
+    "YES": 65,
+    "NO": 407,
+    "UNCERTAIN": 0,
+    "other": 0
+   },
+   "sec_per_item_median": 1.284,
+   "decision": "PASS"
+  },
+  "N": {
+   "pos_vs_n1": {
+    "auroc": 0.6977,
+    "ci95": [
+     0.6177,
+     0.7807
+    ],
+    "n_pos": 188,
+    "n_neg": 184,
+    "auprc": 0.7208
+   },
+   "pos_vs_n2": {
+    "auroc": 0.6474,
+    "ci95": [
+     0.5833,
+     0.7095
+    ],
+    "n_pos": 188,
+    "n_neg": 100,
+    "auprc": 0.7813
+   },
+   "pos_vs_n1n2": {
+    "auroc": 0.68,
+    "ci95": [
+     0.6127,
+     0.7517
+    ],
+    "n_pos": 188,
+    "n_neg": 284,
+    "auprc": 0.6115
+   },
+   "by_class_vs_n1": {
+    "crushed": {
+     "auroc": 0.7046,
+     "ci95": [
+      0.5889,
+      0.8183
+     ],
+     "n_pos": 73,
+     "n_neg": 184,
+     "auprc": 0.5416
+    },
+    "deposit": {
+     "auroc": 0.7989,
+     "ci95": [
+      0.5462,
+      0.9819
+     ],
+     "n_pos": 12,
+     "n_neg": 184,
+     "auprc": 0.3451
+    },
+    "long_scratch": {
+     "auroc": 0.662,
+     "ci95": [
+      0.5415,
+      0.773
+     ],
+     "n_pos": 56,
+     "n_neg": 184,
+     "auprc": 0.3981
+    },
+    "other": {
+     "auroc": 0.6603,
+     "ci95": [
+      0.2122,
+      0.91
+     ],
+     "n_pos": 8,
+     "n_neg": 184,
+     "auprc": 0.1768
+    },
+    "spaced_strand": {
+     "auroc": 0.6917,
+     "ci95": [
+      0.5373,
+      0.8195
+     ],
+     "n_pos": 36,
+     "n_neg": 184,
+     "auprc": 0.3846
+    },
+    "welded_strand": {
+     "auroc": 0.962,
+     "ci95": [
+      0.8754,
+      1.0
+     ],
+     "n_pos": 3,
+     "n_neg": 184,
+     "auprc": 0.599
+    }
+   },
+   "answers": {
+    "YES": 65,
+    "NO": 407,
+    "UNCERTAIN": 0,
+    "other": 0
+   },
+   "sec_per_item_median": 1.286,
+   "decision": "phu (do anh huong khung)"
+  }
+ },
+ "at": "2026-10-23T02:08:58+00:00"
+}

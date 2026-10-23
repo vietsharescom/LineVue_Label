@@ -1,0 +1,438 @@
+{
+ "exp": "LVL-EXP-041",
+ "label": "Q1 exploratory tren gold_dev (dev lan 14+, QD 96 sua lan 3)",
+ "bacs": {
+  "QS2R_nf4": {
+   "denominators": {
+    "n_images": 50,
+    "n_anomaly": 45,
+    "n_good": 5,
+    "n_gold_defects": 188,
+    "gold_by_class": {
+     "crushed": {
+      "defects": 73,
+      "units": 26
+     },
+     "deposit": {
+      "defects": 12,
+      "units": 4
+     },
+     "long_scratch": {
+      "defects": 56,
+      "units": 21
+     },
+     "other": {
+      "defects": 8,
+      "units": 5
+     },
+     "spaced_strand": {
+      "defects": 36,
+      "units": 16
+     },
+     "welded_strand": {
+      "defects": 3,
+      "units": 3
+     }
+    },
+    "n_pred": 17,
+    "raw": 50,
+    "unreadable": 0,
+    "filtered_whole": 33,
+    "after_nms": 17,
+    "matching": "hungarian_box_iou_1to1",
+    "filtered_touching_gold": 4,
+    "filtered_would_match_gold": 1
+   },
+   "region": {
+    "0.3": {
+     "tp": 10,
+     "fp": 7,
+     "fn": 178,
+     "precision": 0.5882,
+     "recall": 0.0532,
+     "f1": 0.0976,
+     "precision_ci95": [
+      0.3333,
+      0.8126
+     ],
+     "recall_ci95": [
+      0.024,
+      0.0847
+     ],
+     "n_units": 45
+    },
+    "0.5": {
+     "tp": 6,
+     "fp": 11,
+     "fn": 182,
+     "precision": 0.3529,
+     "recall": 0.0319,
+     "f1": 0.0585,
+     "precision_ci95": [
+      0.1333,
+      0.5835
+     ],
+     "recall_ci95": [
+      0.0103,
+      0.056
+     ],
+     "n_units": 45
+    },
+    "center_in_aux": 13
+   },
+   "e10_class_aware": null,
+   "funnel": [
+    {
+     "tang": "1 tim vung (IoU 0,3)",
+     "n": 10
+    },
+    {
+     "tang": "2 box dung (IoU 0,5)",
+     "n": 6,
+     "ti_le": 0.6
+    },
+    {
+     "tang": "3 mask dung (mask IoU 0,5)",
+     "n": 6,
+     "ti_le": 1.0
+    },
+    {
+     "tang": "4 dung lop",
+     "n": 0,
+     "ti_le": 0.0
+    },
+    {
+     "tang": "5 nguoi chap nhan",
+     "n": null,
+     "ti_le": null
+    }
+   ],
+   "masks": {
+    "miou_on_matched": 0.8261,
+    "dice_on_matched": 0.9006,
+    "n": 6
+   },
+   "counts_src": {
+    "raw": 50,
+    "unreadable": 0,
+    "filtered_whole": 33,
+    "after_nms": 17
+   },
+   "fp_on_good_images": 2,
+   "images_with_zero_pred": 33,
+   "recall_by_gold_class_iou03": {
+    "crushed": "3/73",
+    "deposit": "1/12",
+    "long_scratch": "2/56",
+    "other": "2/8",
+    "spaced_strand": "0/36",
+    "welded_strand": "2/3"
+   },
+   "boxes_per_call": {
+    "1": 50
+   },
+   "sec_median": 4.084,
+   "devices": [
+    "cuda:0"
+   ],
+   "delta_minus_A3": {
+    "dP": {
+     "obs": 0.3454,
+     "ci95": [
+      0.116,
+      0.5579
+     ]
+    },
+    "dR": {
+     "obs": -0.0372,
+     "ci95": [
+      -0.0734,
+      -0.0056
+     ]
+    },
+    "dF1": {
+     "obs": -0.0342,
+     "ci95": [
+      -0.0895,
+      0.0168
+     ]
+    }
+   },
+   "delta_minus_A11_vote2": {
+    "dP": {
+     "obs": 0.327,
+     "ci95": [
+      0.0857,
+      0.5452
+     ]
+    },
+    "dR": {
+     "obs": -0.1011,
+     "ci95": [
+      -0.1573,
+      -0.0497
+     ]
+    },
+    "dF1": {
+     "obs": -0.0964,
+     "ci95": [
+      -0.1665,
+      -0.0298
+     ]
+    }
+   },
+   "delta_minus_GPT_S2": {
+    "dP": {
+     "obs": -0.1851,
+     "ci95": [
+      -0.4527,
+      0.081
+     ]
+    },
+    "dR": {
+     "obs": -0.2553,
+     "ci95": [
+      -0.3899,
+      -0.1321
+     ]
+    },
+    "dF1": {
+     "obs": -0.3435,
+     "ci95": [
+      -0.478,
+      -0.1978
+     ]
+    }
+   },
+   "decision": "FAIL"
+  },
+  "QS2_nf4": {
+   "denominators": {
+    "n_images": 50,
+    "n_anomaly": 45,
+    "n_good": 5,
+    "n_gold_defects": 188,
+    "gold_by_class": {
+     "crushed": {
+      "defects": 73,
+      "units": 26
+     },
+     "deposit": {
+      "defects": 12,
+      "units": 4
+     },
+     "long_scratch": {
+      "defects": 56,
+      "units": 21
+     },
+     "other": {
+      "defects": 8,
+      "units": 5
+     },
+     "spaced_strand": {
+      "defects": 36,
+      "units": 16
+     },
+     "welded_strand": {
+      "defects": 3,
+      "units": 3
+     }
+    },
+    "n_pred": 5,
+    "raw": 50,
+    "unreadable": 0,
+    "filtered_whole": 45,
+    "after_nms": 5,
+    "matching": "hungarian_box_iou_1to1",
+    "filtered_touching_gold": 8,
+    "filtered_would_match_gold": 3
+   },
+   "region": {
+    "0.3": {
+     "tp": 1,
+     "fp": 4,
+     "fn": 187,
+     "precision": 0.2,
+     "recall": 0.0053,
+     "f1": 0.0104,
+     "precision_ci95": [
+      0.0,
+      0.6667
+     ],
+     "recall_ci95": [
+      0.0,
+      0.0186
+     ],
+     "n_units": 45
+    },
+    "0.5": {
+     "tp": 1,
+     "fp": 4,
+     "fn": 187,
+     "precision": 0.2,
+     "recall": 0.0053,
+     "f1": 0.0104,
+     "precision_ci95": [
+      0.0,
+      0.6667
+     ],
+     "recall_ci95": [
+      0.0,
+      0.0186
+     ],
+     "n_units": 45
+    },
+    "center_in_aux": 4
+   },
+   "e10_class_aware": null,
+   "funnel": [
+    {
+     "tang": "1 tim vung (IoU 0,3)",
+     "n": 1
+    },
+    {
+     "tang": "2 box dung (IoU 0,5)",
+     "n": 1,
+     "ti_le": 1.0
+    },
+    {
+     "tang": "3 mask dung (mask IoU 0,5)",
+     "n": 1,
+     "ti_le": 1.0
+    },
+    {
+     "tang": "4 dung lop",
+     "n": 0,
+     "ti_le": 0.0
+    },
+    {
+     "tang": "5 nguoi chap nhan",
+     "n": null,
+     "ti_le": null
+    }
+   ],
+   "masks": {
+    "miou_on_matched": 0.9996,
+    "dice_on_matched": 0.9998,
+    "n": 1
+   },
+   "counts_src": {
+    "raw": 50,
+    "unreadable": 0,
+    "filtered_whole": 45,
+    "after_nms": 5
+   },
+   "fp_on_good_images": 1,
+   "images_with_zero_pred": 45,
+   "recall_by_gold_class_iou03": {
+    "crushed": "0/73",
+    "deposit": "1/12",
+    "long_scratch": "0/56",
+    "other": "0/8",
+    "spaced_strand": "0/36",
+    "welded_strand": "0/3"
+   },
+   "boxes_per_call": {
+    "1": 50
+   },
+   "sec_median": 3.941,
+   "devices": [
+    "cuda:0"
+   ],
+   "delta_minus_A3": {
+    "dP": {
+     "obs": -0.0429,
+     "ci95": [
+      -0.3279,
+      0.4201
+     ]
+    },
+    "dR": {
+     "obs": -0.0851,
+     "ci95": [
+      -0.1233,
+      -0.0483
+     ]
+    },
+    "dF1": {
+     "obs": -0.1214,
+     "ci95": [
+      -0.1754,
+      -0.0656
+     ]
+    }
+   },
+   "delta_minus_A11_vote2": {
+    "dP": {
+     "obs": -0.0613,
+     "ci95": [
+      -0.3483,
+      0.4211
+     ]
+    },
+    "dR": {
+     "obs": -0.1489,
+     "ci95": [
+      -0.21,
+      -0.0892
+     ]
+    },
+    "dF1": {
+     "obs": -0.1836,
+     "ci95": [
+      -0.2606,
+      -0.1082
+     ]
+    }
+   },
+   "delta_minus_GPT_S2": {
+    "dP": {
+     "obs": -0.5733,
+     "ci95": [
+      -0.8421,
+      -0.0863
+     ]
+    },
+    "dR": {
+     "obs": -0.3032,
+     "ci95": [
+      -0.4372,
+      -0.1761
+     ]
+    },
+    "dF1": {
+     "obs": -0.4307,
+     "ci95": [
+      -0.5583,
+      -0.2786
+     ]
+    }
+   },
+   "decision": "FAIL"
+  }
+ },
+ "at": "2026-10-23T02:18:20+00:00",
+ "rot_minus_norot_nf4": {
+  "dP": {
+   "obs": 0.3882,
+   "ci95": [
+    -0.0002,
+    0.7333
+   ]
+  },
+  "dR": {
+   "obs": 0.0479,
+   "ci95": [
+    0.0194,
+    0.0769
+   ]
+  },
+  "dF1": {
+   "obs": 0.0872,
+   "ci95": [
+    0.0354,
+    0.1369
+   ]
+  }
+ }
+}

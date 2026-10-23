@@ -295,6 +295,54 @@ Box S2 ↔ G3 trực tiếp: 75 vs 327 box, 55 cặp IoU ≥ 0,3 (49 ≥ 0,5). `
 
 **Không làm (QĐ 94):** CT-050 bước 2 (G8 / G10 / G9 / G11, ~10 USD) — bỏ. Tối ưu Qwen EXP-041 — dừng. **Cách viết kết quả (CT-052):** tách **Đã đo / Giả thuyết / Quyết định**; không phát biểu "recall do model, precision do pipeline" như quy luật.
 
+### 4e. Nhánh Qwen đổi vai trò — Q0 chẩn đoán nhận dạng + Q1 Qwen trên đường S2 (QĐ 96, Andy #1433 "đồng ý"), ghi TRƯỚC khi chạy
+Nguồn: [CONS-040](../../docs/records/consultations/LVL-CONS-040_20261022_QWEN_LOCAL_NANG_F1_035_REQUEST.md) v0.4 §3 (3 / 3 AI: Qwen tự tìm box không lên 0,35; đổi vai trò → xác minh vùng; bước rẻ đầu = Qwen trên đường S2; GPT T3: tách **nhận dạng** khỏi định vị / liệt kê). **QĐ 96 thay phần "dừng tối ưu Qwen" của QĐ 94** chỉ cho Q0 + Q1. Cùng 50 ảnh gold_dev (gold_andy v1 nguyên trạng, QĐ 86) → **exploratory, dev lần 14–15**; không chạm `hold`; 0 USD; không đổi `CONFIG_LOCKED` A3.
+
+**Đính chính trước khi thiết kế (V0, đọc [exp038.py](../LVL-EXP-038_20261019_LINEVUE_GOLD_DEV50/exp038.py) dòng 77–80 + `cable_map_full.csv`, CA-043):** GPT S2 = cắt `crop_xyxy` (dải cáp, ví dụ `[798, 0, 1155, 1080]`) → phóng ×2 LANCZOS → JPEG q95 → GPT `image_detail: high`; **không xoay** (cột `rot90 = True` có trong cable map nhưng S2 không dùng). Câu hỏi = `exp037.prompt("A-box")` (context "chỉ xét sợi cáp" + mỗi lỗi box + tên 1–3 chữ, không ví dụ tên). README EXP-038 dòng 28 và CONS-039 §1.4 / CONS-040 §1.5 ghi "xoay 90°" là **sai**.
+
+**Q0 — chẩn đoán nhận dạng YES / NO (GPT T3; bước `q0_crops` CPU → `q0_gpu` → `q0_score` CPU):**
+| Mục | Chốt trước |
+|---|---|
+| Dương | 188 vết gold v1 (box `gold_andy`), giữ lớp để báo theo lớp |
+| Âm N1 (chính — đúng bài toán cascade) | ứng viên EXP-038 vòng 1 (`runs/LVL-EXP-038/proposals.jsonl`, 438) **không chạm vết gold** (IoU < 0,1 và IoA < 0,3 với mọi box gold) = ứng viên Andy đã loại; **K-Q0a (V0, `q0_crops` 2026-10-23 01:45 UTC, `runs/LVL-EXP-041/q0_items.json`): dương 188 · N1 184 (438 ứng viên, 254 chạm gold bị bỏ) · N2 100** |
+| Âm N2 (phụ) | 2 box ngẫu nhiên / ảnh trong mask cáp, cỡ lấy từ phân bố cỡ box gold, không chạm gold / ứng viên (IoA < 0,1), seed 0 — giới hạn: gold có thể thiếu vết → N2 có thể lẫn vết thật (AUROC thấp oan) |
+| Ô đưa Qwen | ô vuông cạnh `s = clamp(4 × cạnh dài box, 128, 640)` px quanh tâm box, dịch vào trong ảnh, phóng thẳng 448 × 448 bicubic (một lần nội suy) |
+| Hai biến thể | **M (chính):** vẽ khung đỏ mảnh 2 px quanh box trên ô + câu *"This is a close-up of an overhead power-line cable (stranded conductor). Does the marked region contain a visible structural defect in the cable conductor? Answer YES, NO, or UNCERTAIN."* · **N:** không khung, câu *"… Does the center of this image contain …"* (GPT T5 — đo ảnh hưởng khung) |
+| Điểm | log-xác suất có điều kiện của **cả chuỗi trả lời** "YES" và "NO" ngay sau lượt assistant (cùng ảnh, cùng câu); `s = σ(log P(YES) − log P(NO))`; ghi thêm câu trả lời tham lam (YES / NO / UNCERTAIN) — **không** dùng xác suất token toạ độ |
+| Chỉ số | **AUROC dương vs N1 (chính)** · AUPRC · AUROC vs N2 · vs N1 ∪ N2 · AUROC theo lớp (spaced strand riêng) · tỉ lệ UNCERTAIN · s / lượt; KTC 95 % bootstrap theo `physical_unit_id` 2000 lần |
+| **Luật quyết (QĐ 96 sửa — ba trạng thái, FID-017 v0.5 §3.9)** | Q0 là **pilot** (ô "lý tưởng" quanh vết đã biết, gold v1 lệch nguồn) · **PASS** AUROC (M, dương vs N1) ≥ 0,70 → viết README Q3 · **FAIL** cận trên KTC 95 % < 0,70 → hạ ưu tiên cascade **với thiết lập này** (không kết luận "Qwen không nhận dạng được") · **INCONCLUSIVE** còn lại → Andy quyết. Quyết định chính thức về cascade = Q3 trên dev mới |
+
+**Q1 — Qwen trên đúng đường S2 (bước `qs2_gpu` → `qs2_score`):**
+| Mục | Chốt trước |
+|---|---|
+| Ảnh — **2 biến thể (Andy #1437, sửa QĐ 96)** | **Q-S2** = đúng `exp038.items()`: cắt `crop_xyxy` → ×2 LANCZOS, **không xoay** (= GPT S2, so trực tiếp) · **Q-S2r (trọng tâm Andy)** = cắt `crop_xyxy` → **xoay 90° (cáp nằm ngang)** → ×2 LANCZOS; box Qwen xoay ngược về hệ dải dọc rồi cộng gốc `crop_xyxy` (test lệch 0 px). Hiệu cặp **Q-S2r − Q-S2** = tác dụng của xoay |
+| `max_pixels` | nâng lên **2,4 MP** để Qwen nhận đúng ×2 (dải 357–525 × 1080 → 0,71–1,05 × 2,16 MP = 1,5–2,3 MP > 1,0 MP hiện tại — nếu giữ 1,0 MP sẽ bị thu như EXP-040 ×1,6); **K-Q1a**: ghi `resized_wh` thực mỗi lượt, khớp thiết kế; VRAM thử 3 ảnh dải rộng nhất trước — OOM → hạ zoom tới mức vừa, ghi `zoom_used`, báo Andy |
+| Câu hỏi | `exp037.prompt("A-box")` nguyên văn (sha256 ghi log) — cùng câu GPT S2 |
+| Model | Qwen3-VL-4B NF4 như A3; tham lam; `max_new_tokens` 1024 (cho nhiều box) |
+| Hậu xử lý | `analyze037.parse` (bbox 0–1000 → px ô) → cộng gốc `crop_xyxy` → `region.postprocess` (lọc box ≥ 90 % dải theo trục dài + NMS 0,5) → SAM 3 cả khung → `region_score` @0,3 |
+| Báo | P / R / F1 + KTC · số box / lượt · % box cả dải · ảnh 0 nháp · nháp / 5 ảnh Good · recall theo lớp · **hiệu cặp so A3, A11_vote2, GPT S2** |
+| 8-bit (một lần) | sau Q-S2 / Q-S2r NF4, trên biến thể F1 cao hơn: thử load `load_in_8bit` toàn GPU (không offload); vừa → chạy lại Q-S2 + hiệu cặp so NF4; OOM / cần offload → bỏ, ghi log |
+| **fp16 offload (Andy #1440)** | cùng biến thể: Qwen 4B **fp16 đầy đủ**, `device_map` GPU + CPU (RAM 31,8 GB V0), không nén → hiệu cặp **fp16 − NF4** cùng 50 ảnh, **khoá cùng tiền xử lý / câu hỏi / giải mã** = ảnh hưởng của lượng tử trên thiết lập này; chậm (ước 1–3 phút / ảnh, V3) → chỉ chẩn đoán; chạy nền, log tiến độ · cận dưới KTC ΔF1 > 0 → NF4 gây hại đo được → báo Andy xét GPU thuê (tiền + gửi ngoài, L4) · KTC chứa 0 **và** hẹp (±0,03) → "**chưa thấy tác động lớn của NF4 trên thiết lập này**" · KTC rộng → INCONCLUSIVE. **Không** kết luận "GPU / lượng tử không phải nút thắt" (CONS-040 §2e Y16) |
+| **Luật quyết (QĐ 96 sửa — ba trạng thái)** | mỗi biến thể: **PASS** F1 ≥ 0,25 **và** cận dưới KTC ΔF1 (so A3) > 0 · **FAIL** F1 < 0,25 **và** cận trên KTC ΔF1 (so A3) < +0,05 · **INCONCLUSIVE** còn lại. **Cả hai FAIL** → dừng hẳn hướng Qwen tự tìm box (với thiết lập đã thử) · INCONCLUSIVE → mặc định dừng theo giới hạn thời gian, ghi "dừng vì không đủ bằng chứng" (không phải "đã chứng minh vô hiệu"), Andy có thể gia hạn · một biến thể PASS → biến thể tách yếu tố (3 ô + câu S2 · dải + câu A3) chờ Andy duyệt riêng |
+
+**Kết quả Q0 + Q1 (V0, 2026-10-23 01:48–02:18 UTC; log `runs/LVL-EXP-041/stdout_20261023T014816Z.log` (q0_gpu) · `…020858Z` (q0_score) · `…020938Z` / `…021314Z` (qs2_gpu) · `…021712Z` / `…021725Z` (qs2_sam) · `…021819Z` (qs2_score); [results/q0.md](results/q0.md) · [results/qs2.md](results/qs2.md)). Lần chạy đầu q0_gpu (01:46) lỗi trước khi ghi dòng nào (`mm_token_type_ids` không nối khi thêm token trả lời — đã sửa):**
+
+| Q0 (pilot) | AUROC dương vs N1 [KTC] | AUPRC | vs N2 | YES / NO | Quyết |
+|---|---|---|---|---|---|
+| **M** (khung đỏ) | **0,783 [0,731; 0,832]** | 0,809 | 0,751 | 65 / 407 | **PASS** |
+| N (không khung) | 0,698 [0,618; 0,781] | 0,721 | 0,647 | 65 / 407 | phụ |
+AUROC theo lớp (M, vs N1): crushed 0,78 (73) · long scratch 0,78 (56) · **spaced strand 0,76 (36)** · deposit 0,86 (12) · other 0,81 (8) · welded 0,84 (3). Câu trả lời tham lam lệch hẳn về NO (65 YES / 472) → **điểm `s` xếp hạng được dù câu trả lời chữ hầu như luôn NO**; M và N trùng tổng 65 / 407 nhưng khác ở 74 / 472 mục, `s` lệch trung bình 0,16 (kiểm, không phải lỗi). Đọc (V3): khung đánh dấu giúp (+0,085 điểm ước lượng); Qwen **nhận dạng** được vùng khoanh sẵn (kể cả spaced strand 0,76) dù **không tự tìm** được (0 / 36 ở A0–A11) — khớp chẩn đoán "vai trò sai" (CONS-040). Giới hạn: ô "lý tưởng" quanh vết đã biết, gold v1 lệch nguồn, dev lần 14 → kết luận chỉ cho thiết lập này.
+
+| Q1 | Nháp | TP | P [KTC] | R [KTC] | F1 | Box / lượt | Lọc cả dải | ΔF1 − A3 [KTC] | ΔF1 − GPT S2 | Quyết |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Q-S2 (không xoay) | 5 | 1 | 0,20 | 0,005 | 0,010 | 1 box ở 50 / 50 lượt | 45 / 50 | −0,121 [−0,175; −0,066] | −0,431 | **FAIL** |
+| **Q-S2r** (xoay 90°) | 17 | 10 | 0,588 [0,33; 0,81] | 0,053 [0,02; 0,08] | 0,098 | 1 box ở 50 / 50 lượt | 33 / 50 | −0,034 [−0,090; +0,017] | −0,344 | **FAIL** |
+Q-S2r − Q-S2: ΔF1 **+0,087 [+0,035; +0,137]** (xoay giúp có ý nghĩa), ΔR +0,048 [+0,019; +0,077]. K-Q1a: cả 100 lượt K5 đạt (đúng cỡ ×2), ~4 phút / 50 ảnh. Đọc (V0 số; V3 diễn giải): trên **dải nguyên một lượt / ảnh**, Qwen vẫn trả **đúng 1 box / lượt** và phần lớn box phủ cả dải → trần ≤ 50 nháp / 188 vết; **cả hai FAIL** theo luật QĐ 96 → **dừng hẳn hướng Qwen tự tìm box** (với thiết lập đã thử). GPT S2 tốt nhờ **model trả nhiều box** trên cùng đường ảnh, không nhờ riêng cách cắt. Xoay làm cáp nằm ngang giảm box cả dải 45 → 33 và tăng P lên 0,59 → gợi ý (V3) cho ô của cascade: đưa cáp nằm ngang.
+8-bit / fp16 (§ trên) **chưa chạy**: định nghĩa là "trên biến thể Q1 tốt hơn" — nay cả hai FAIL, nên đo lượng tử trên Q1 ít giá trị; đề xuất chuyển phép đo fp16 − NF4 sang **Q0 biến thể M** (đúng vai trò Qwen sẽ dùng) — chờ Andy.
+
+**Q3 (sau Q0, chưa duyệt) — luật quyết đã chốt (QĐ 96 sửa, ba trạng thái):** **PASS** ΔP so chỉ đề xuất ≥ +0,10 **và** cận dưới KTC ΔF1 > 0 · **FAIL** cận trên KTC ΔP < +0,10 **hoặc** cận trên KTC ΔF1 < 0 → dừng Qwen làm bộ xác minh (thiết lập đã thử) · **INCONCLUSIVE** còn lại → không gọi là "không hiệu quả"; theo giới hạn thời gian / Andy quyết.
+Thứ tự chạy: `q0_crops` (CPU, kiểm K-Q0a) → `q0_gpu` → `q0_score` → `qs2_gpu` (K-Q1a trước) → `qs2_score` → (8-bit một lần) → báo Andy. Ước GPU (V3): Q0 ~1.000 lượt ngắn ≈ 15–30 phút · Q1 2 × 50 lượt ≈ 10–20 phút. Code bước mới viết trong `exp041.py` + test toạ độ ô / quy box (ô Q0 chứa đúng box; Q1 box quy về ảnh gốc lệch 0 px như K9).
+
 ## 5. Gold — dùng ở đâu, kiểm thế nào (R17)
 | Ô | gold_andy (50, dev) | Gold mới từ `hold` (nếu Andy duyệt Q1) | Kiểm |
 |---|---|---|---|

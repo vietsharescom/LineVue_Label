@@ -1,5 +1,5 @@
 # LVL-FID-007 — Stage 2: train model pre-label của dự án → nháp box + mask → người sửa trong CVAT → "train lại đến hạn?" → chỉ giữ nếu tốt hơn trên gold (slide 2 dưới, ô 12–16)
-ID: LVL-FID-007 | Version: v1.3 | Status: APPROVED | Date: 2026-10-13
+ID: LVL-FID-007 | Version: v1.4 | Status: APPROVED | Date: 2026-10-13
 Truy vết: SRS-ST2-001…006 (SL2-2a *"Train model v1 — On all verified labels"*, SL2-2b *"Model drafts — Pre-label model: boxes and masks"*, SL2-2c *"People verify — Fix drafts in CVAT; labels saved"*, SL2-2d *"Retrain due? — N new labels since last train"* / *"NO — next batch, repeat Stage 2"*, SL2-2e *"YES · Retrain — Kept if better on the gold set"*) · SRS-CS-003 / 004 (gold không train, chấm mọi model) · R-04 · OPN-03 (N) · ADD-02 / 03 / 05 / 06 / 08 · PA-015 CLOSED (Andy #310: pretrain chỉ trọng số công khai) · LVL-RPT-004 §3g (b) bảng nguồn pretrain · LVL-RPT-007 H6 · FID-009 §3 (k-fold chỉ TRAIN, kiểm rò) · FID-006 §3.3 (hợp đồng CVAT / manifest) · Andy #321 · **quyết định 33 (Andy #356 / #358): CAL-RPT-018 Auto_Label = nguồn kỹ thuật** — `D:\Auto_Label\docs\deliverables\CAL-RPT-018_20261007_TEST_RESULTS_20261006_v1.0.docx` (chỉ đọc) + CAL-FID-211 v0.2 §9 (G1) + CAL-RES-024 / 030
 Owner: Andy Phan | Author: Claude | Làm ở: (dự kiến) `src/lvl/stage2.py` (train / nháp / đến hạn / giữ) + `src/lvl/train_rfdetr.py` (adapter model) — mọi đọc / ghi qua `ProjectStore` (FID-002) | Phụ thuộc: FID-002 (trạng thái ENOUGH_LABELS → STAGE2), FID-005 (bộ chấm + `gold_role`), FID-006 (kho nhãn đã duyệt + CVAT), FID-009 (phép chia + kiểm rò)
 
@@ -189,9 +189,16 @@ Mỗi bước = README EXP riêng (Andy duyệt trước khi chạy GPU). Cảnh
 | R2 | Mask TRAIN v3 thiếu (454 khung đủ mask / 1.793 khung có lỗi, V0) | Nhánh mask chỉ trên khung đủ mask (T10); báo số khung / mask theo lớp |
 | R3 | Lỗi dài / mảnh không được mask nào cứu (EXP-003, Auto_Label) | Cổng giữ xét box; biểu diễn lớp dài chờ CONS-022; không hứa mask tốt cho lớp này |
 
+## 6b. Việc chờ điều kiện — chuyển từ FID-017 v1.0 (QĐ 97, Andy #1446 "không chặn")
+| Việc | Nguồn | Mở khi | Cách làm khi mở |
+|---|---|---|---|
+| **Kiểm licence trọng số RF-DETR `.pth`** (mã `rfdetr` Apache-2.0 đã kiểm V0 §3.2; trọng số tải từ `storage.googleapis.com/rfdetr/…` chưa kiểm) | CONS-039 T5 · FID-017 Q16 | **trước khi** giao bất kỳ model nào ra ngoài nội bộ (nội bộ dùng được theo QĐ 97 / QĐ 40) | tìm văn bản licence trọng số chính thức (repo / model card), lưu bản chụp + sha256 vào `model_licences` theo khuôn §3.2 (PA-015); không rõ → không giao |
+| **So sánh B — model local vs GPT S2** (FID-017 §1 mục tiêu B, §3.6 mục 2) | CONS-040 §2e Y3 / Y17 | đủ 400–600 nhãn đã duyệt (FID-017 §3.7) + gold mới + FID-008 v1.3 APPROVED | ô 16 dùng **sự kiện chấm khoá riêng** (không dùng lại gold đã chấm mục tiêu A); báo provenance nhãn + chi phí tạo nhãn; recall theo lớp + theo cỡ (FID-017 Y11) |
+
 ## 7. Lịch sử
 | Version | Date | Thay đổi |
 |---|---|---|
+| v1.4 | 2026-10-22 | **APPROVED** (QĐ 97, Andy #1446 "không chặn"): thêm §6b việc chờ điều kiện chuyển từ FID-017 (licence trọng số RF-DETR trước khi giao ngoài; so sánh B model local vs GPT S2). Không đổi thiết kế đã duyệt |
 | v1.3 | 2026-10-13 | **APPROVED** (Andy #384) — soạn theo Andy #383: §3.7b kế hoạch cập nhật (trạng thái V0 bước 0–13) + phụ thuộc #298 / CT-018 (CA-014: bỏ sót #298 ở v0.1–v1.2); ô 16 làm trên dv 2, thêm mốc SAM 3 tầng b |
 | v1.2 | 2026-10-13 | **APPROVED** — Andy #374 "sửa ngay" (sau rà soát #372 / #373): **A10** OBB suy từ mask trong nháp Stage 2 + chấm OBB; T6 thêm `obb` |
 | v1.1 | 2026-10-13 | **APPROVED** (Andy #364 "ok làm") — quyết định 33 (Andy #356 "áp dụng những gì auto label đã làm tốt nhất", #358 "Làm nguồn áp dụng" CAL-RPT-018) + 34 (#362 phương án 3): §3.2b A1–A9 (Small · Mask2Former + RF-DETR-Seg làm cờ · **G1 thay Hungarian / G0** · cờ `MASK_DISAGREE` / `MASK_SHARED` · chấm hình dạng · hướng đã loại · bài học quy trình · checkpoint Auto_Label làm mốc trên 44 khung gold sạch · **nháp box + point**, #365); §3.7 bước 0 / 2 / 4; T6; Q15 = A (M2F chỉ nội bộ hydro_sim), Q16 G1. Không áp dụng SAM 2 dự phòng |

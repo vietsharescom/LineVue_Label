@@ -1,5 +1,5 @@
 # LVL-CONS-039 — LineVue: cải thiện thuật toán / pipeline tìm vết tại chỗ trước, hay dựng thước đo độc lập trước? — báo cáo kết quả đã làm + tranh luận Andy ↔ Claude, xin tư vấn đi tiếp
-ID: LVL-CONS-039 | Version: v0.5 | Status: DRAFT | Date: 2026-10-22
+ID: LVL-CONS-039 | Version: v0.6 | Status: DRAFT | Date: 2026-10-22
 Liên quan: [EXP-041](../../../experiments/LVL-EXP-041_20261020_CHAY_LAI_E2E_LINEVUE_KIEM_DAU_VAO/README.md) §4c–§4d ([ladder.md](../../../experiments/LVL-EXP-041_20261020_CHAY_LAI_E2E_LINEVUE_KIEM_DAU_VAO/results/ladder.md), [screen.md](../../../experiments/LVL-EXP-041_20261020_CHAY_LAI_E2E_LINEVUE_KIEM_DAU_VAO/results/screen.md)) · [EXP-038](../../../experiments/LVL-EXP-038_20261019_LINEVUE_GOLD_DEV50/README.md) (gold v1) · [EXP-037](../../../experiments/LVL-EXP-037_20261019_GPT_LINEVUE_50_ANH/README.md) · [EXP-031](../../../experiments/LVL-EXP-031_20261017_FID013_VONG1_DINOV2_PATCHCORE_ANOMALYCLIP/README.md) · [FID-008](../../features/LVL-FID-008_20261018_PIPELINE_MOT_NGUOI_DUNG.md) v1.2 §3.10 · [CONS-037](LVL-CONS-037_20261020_EXP041_KE_HOACH_CHAY_LAI.md) · [RPT-023](../reports/LVL-RPT-023_20261022_REVIEW_REPO_NHOM_CV_AUTO_LABELING/README.md) §5 (SAM 3 cắt ô vuông) · CT-053 · Andy #1409–#1411
 Nguồn được hỏi: (Andy gửi) **GPT · Grok · Pilot** — nguyên văn lưu ở `LVL-CONS-039/` (không sửa). Mã CONS-038 đã dành cho phản biện GPT trong `Andy_Note/GPT.md` (CT-054).
 
@@ -56,6 +56,7 @@ Chúng tôi đang làm công cụ **gán nhãn bán tự động** cho ảnh ki�
 |---|---|---|---|---|---|
 | GPT trên **đúng đường của Qwen A3** (3 ô, câu hỏi A3) | 327 | 62 | 0,190 | 0,330 | 0,241 |
 | **GPT "S2"**: cắt dải cáp, phóng ×2, xoay, 1 câu hỏi mở + box | 75 | 58 | **0,773** | 0,308 | **0,441** |
+<!-- ĐÍNH CHÍNH sau khi gửi (CA-043, 2026-10-22, V0 exp038.py dòng 77–80): S2 KHÔNG xoay. Giữ nguyên văn đã gửi để đối chiếu câu trả lời. -->
 - Cùng đường cắt / câu hỏi, đổi Qwen → GPT: **R +0,24** [KTC +0,14; +0,34] — GPT trả ≥ 2 box ở 80 / 150 lượt (Qwen 0 / 150).
 - Đổi đường A3 → S2 (cùng GPT): **P +0,58** — nhưng S2 khác A3 cùng lúc ở cách cắt, câu hỏi, số lượt → **chưa tách được** yếu tố nào.
 - GPT S2 vẫn **sót 130 / 188 vết** (nhỏ / mờ / khe sợi); spaced strand 1–3 / 36. Chi phí ~0,30 USD / 50 ảnh.
@@ -237,6 +238,29 @@ Nguyên văn `LVL-CONS-039/gpt_r2_fid017.md` (chép từ `Andy_Note/GPT.md` sử
 | Q-F6 | 56 nhãn chỉ chạy thử; ảnh âm phải được rà toàn ảnh, không lấy "model không ra box" | V3, đúng | Nhận | §3.7 + T6 |
 | Q-AC | Viết lại T1–T8 thành tiêu chí kiểm thử được; ranh giới FID-017 / FID-008 v1.3 rõ, F7 không chạy trước khi duyệt | V3 | Nhận | §0, §4 T0–T8 |
 
+### 2d. Vòng 2 — Grok phản biện FID-017 v0.1 (duyệt có điều kiện)
+Nguyên văn `LVL-CONS-039/grok_r2_fid017.md` (chép từ `Andy_Note/GROK.md` sửa lúc 2026-10-22 19:42:59, sha256 `8e641746…` trùng; không sửa; câu trả lời vòng 1 vẫn ở `grok.md`). **Grok đọc v0.1** (tiêu đề "v0.1 DRAFT", hỏi Q1–Q8) — cột "v0.3" ghi ý đó đã có trong FID-017 v0.3 hay chưa. Không dẫn nguồn ngoài.
+| # | Ý kiến (tóm tắt) | Claude kiểm chứng | Nhận? | FID-017 v0.3 / đưa vào |
+|---|---|---|---|---|
+| K1 | Kết luận: duyệt để làm theo thứ tự **F1 → F7 (FID-008 v1.3) → F2 / F3 / F5 → F4 → F6**; không "cải thiện maps trên gold v1 rồi công bố"; rủi ro chính: gold độc lập chậm / mỏng, Stage 2 chép thiên lệch GPT, công một người | V3; khớp §3.8 | Ghi nhận | Đã có (§3.8) |
+| K2 | Điểm mạnh: tách vai trò 017 / 008 · F2 khoá S2 · F3 B0 / B1 / B2 + ngưỡng riêng nguồn + cho phép 0 đề xuất · F4 `blind_fraction` 20 % · F5 M0–M4 · F6 một lớp · F7 chấm một lần · trần tiền GPT | V3; khớp Pilot R1 | Ghi nhận | — |
+| K3 | Số F3 trên gold v1 chỉ để **xếp hạng cấu hình dev** — **cấm** dùng trong cổng / "vượt GPT"; ghi cứng trong T3 + README EXP | V3, đúng (cùng Claude C-gold v1 lệch nguồn) | **Nhận** | Một phần (§3.3 "chọn trên dev, không tuyên bố thắng"); **thiếu câu cấm ở T3** → v0.4 T3 |
+| K4 | Trợ lý gold bước 2 (RF-DETR public) phải **freeze trước khi mở gold_final**, không fine-tune trên LineVue | V3, đúng — fine-tune trên LineVue làm trợ lý mất "ngoài cuộc so"; freeze ngăn chỉnh sau khi xem gold | **Nhận** | Thiếu (§3.6 mục 1 chỉ ghi "train trên dataset công khai") → v0.4 §3.6 mục 1: hash trọng số trợ lý ghi vào `CONFIG_LOCKED` trước khi mở `assisted_v1` + test |
+| K5 | F6 mốc ~56 chỉ chạy thử đường ống, không báo F1 làm bằng chứng; mốc có nghĩa từ 150–250 | V3; trùng Q-F6 | Ghi nhận | Đã có (§3.7, T6) |
+| K6 | Gộp S2 + maps trước khi B1 sạch là sai thứ tự → **lô CVAT đầu chỉ S2** (± blind), bản đồ vào từ lô 2 khi B1 + ngưỡng xong | V3, hợp lý — kho B0 chưa sửa (FP / ảnh Good cao, EXP-031) sẽ đưa gợi ý nhiễu vào lô đầu | **Nhận** | Ngầm (§3.8: lô đầu tuần 1, F3 / F4 tuần 1–2) — **chưa ghi rõ** → v0.4 §3.8 mục 1 |
+| K7 | `K_add` 2 ổn cho pilot; **log tỉ lệ box bản đồ được thêm / bị loại do trùng / NMS** | V3; v0.3 đã đo `K_add` 0–3 (Q-F4) nhưng chưa log tỉ lệ | Nhận phần log | v0.4 §3.4 `meta` (`n_map_candidates`, `n_added`, `n_dropped_overlap`) + T4 |
+| K8 | Ước cỡ mẫu lạc quan vì phương sai lấy từ gold v1 — giữ disclaimer trong đầu ra script | V3; trùng Q-P0-03 | Ghi nhận | Đã có (T1 "sensitivity — không phải power xác nhận") |
+| K9 | Người không chuyên → định nghĩa lỗi trôi: lô đầu thêm **5–10 ảnh "biên"** (bẩn nhẹ / bóng) để neo `sure` / `unsure` + checklist | V3, hợp lý; ảnh biên phải lấy từ `train_fit`, **không** từ gold / hold (F0) | **Nhận** | Thiếu → rubric FID-008 v1.3 (Q12) + v0.4 §3.8 mục 1 |
+| K10 | T1–T8 "đủ"; T7 phụ thuộc FID-008 v1.3 — duyệt trước hoặc cùng lúc | V3; v0.3 đã viết lại T0–T8 kiểm thử được (Q-AC) | Ghi nhận | Đã có (§0, §3.6) |
+| K11 | Q1–Q5, Q7, Q8 (v0.1): đồng ý khuyến nghị của Claude (duyệt + F1 ngay; lô 100, 1 USD / lô; 100 ảnh ~70 / 30, ≥ 5 video; công Andy không dồn một ngày; `blind_fraction` 20 %; một lớp; trợ lý RF-DETR / M2F public freeze) | V3; khớp v0.3 Q1–Q5, Q7, Q8 ("video" = `run` trong manifest — V0 18 `run`) | Ghi nhận | Đã có |
+| K12 | **Q6: giữ "spaced strand báo riêng, không vào tiêu chí thành công"** | Ý này theo **v0.1 / v0.2**; v0.3 đã đổi theo GPT Q-P0-05 (loại sau khi biết model kém = đổi mẫu số) | **Không nhận** | Giữ v0.3 §3.6 mục 4 (xem §4) |
+| K13 | Rủi ro: gold 30–50 ảnh → nhiều khả năng **INCONCLUSIVE** — là kết quả hợp lệ, không phải thất bại FID | V3; khớp §3.6 mục 5 | Ghi nhận | Đã có |
+| K14 | Rủi ro: Stage 2 chép chỗ sót GPT → báo cáo tách **"nhãn có nguồn GPT" vs "người tự tìm"** | V3; v0.3 có `origin` mỗi box + báo nguồn mỗi mốc (§3.7, T4) | Ghi nhận | Đã có (`origin`) — báo cáo mốc ghi rõ hai nhóm |
+| K15 | Rủi ro: B1 chỉ 60–100 ảnh → ngưỡng có thể không ổn định giữa video → **log theo video** | V3, hợp lý (18 `run`, V0) | **Nhận** | v0.4 §3.3 phép đo: FPR ảnh + FP / ảnh Good **theo `run`** |
+| K16 | Lộ trình: CPU ngay F1 + khung 008 v1.3 · T1 audit B1, F2 lô 100 chỉ S2 · T1–2 F3, F5, F4 khi B1 sẵn · T2 F6 56 → 150–250, pilot gold 30–50 · T3 khoá 2–3 nhánh, chấm một lần. Không làm: thêm vòng Qwen, "maps ≈ GPT" từ gold v1, train trên hold / gold | V3; khớp §3.8 | Ghi nhận | Đã có; "khoá 2–3 nhánh" → theo v0.3 = **một so sánh chính** + nhánh thăm dò (Q-P0-02) |
+
+**Tóm tắt §2d:** Grok duyệt có điều kiện (đọc v0.1); không nêu lỗi mới loại P0. **6 ý nhận chưa có trong v0.3** — K3 (cấm số gold v1 trong cổng, ghi ở T3) · K4 (freeze + hash trợ lý gold) · K6 (lô CVAT đầu chỉ S2) · K7 (log tỉ lệ box bản đồ thêm / loại) · K9 (5–10 ảnh biên neo rubric) · K15 (log FPR theo `run`) → FID-017 v0.4 khi Andy "ok". **Không nhận:** K12 (spaced strand ngoài tiêu chí — đã đổi ở v0.3).
+
 ## 3. Kết luận + việc
 **Đủ 3 / 3 nguồn (Pilot · Grok · GPT). Nhắc AIMS §12 C4: ba AI cùng ý ≠ đúng — ý V3 chỉ vào FID / EXP sau khi Andy duyệt và đo.**
 
@@ -277,6 +301,7 @@ Nguyên văn `LVL-CONS-039/gpt_r2_fid017.md` (chép từ `Andy_Note/GPT.md` sử
 ## 4. Không nhận — vì sao
 - **P14 (Pilot):** "bản đồ bắt 16–34 / 36 spaced strand ⇒ bất thường cấu trúc" — vòng tròn: 34 / 36 vết spaced strand của gold do chính bản đồ đề xuất (V0).
 - **G9 (Grok), phần "trợ lý = maps đã freeze":** maps là nguồn đang được chấm → lại vòng tròn; trợ lý phải ngoài cuộc so (vd RF-DETR / Mask2Former train trên dataset công khai).
+- **K12 (Grok vòng 2):** "spaced strand báo riêng, không vào tiêu chí thành công" — Grok đọc v0.1; v0.3 đã sửa theo GPT Q-P0-05: loại lớp khó khỏi mẫu số sau khi biết model kém ở lớp đó làm kết quả lạc quan; giữ trong thước chính theo rubric, báo thêm bản độ nhạy.
 - **G10 (Grok):** cỡ gold 80–120 (Q3) mâu thuẫn 40–60 (lộ trình) — không dùng số nào trước khi V1 tính.
 - **Pilot / Grok "chuẩn hoá crop 6× ngay cho mọi nguồn":** chưa đo trên LineVue — làm V3 trước (theo GPT T14).
 - Mọi chỗ "dẫn nguồn" của Pilot (mã `turn132search*`, không link) → ý kiến. Nguồn GPT: PatchCore CVPR 2022, EfficientAD WACV 2024, AnomalyCLIP ICLR 2024 khớp kiến thức chung (V1, chưa mở bài); **RF-DETR "ICLR 2026" + licence Small Apache 2.0 — chưa kiểm**, không dùng làm căn cứ licence (L4).
@@ -284,6 +309,7 @@ Nguyên văn `LVL-CONS-039/gpt_r2_fid017.md` (chép từ `Andy_Note/GPT.md` sử
 ## 5. Lịch sử
 | Version | Ngày | Thay đổi |
 |---|---|---|
+| v0.6 | 2026-10-22 | §2d vòng 2: Grok phản biện FID-017 **v0.1** (nguyên văn `grok_r2_fid017.md`, sha256 8e641746, Andy #1424) — K1–K16; nhận K3 / K4 / K6 / K7 / K9 / K15 (chờ Andy → FID-017 v0.4); không nhận K12 (§4) |
 | v0.5 | 2026-10-22 | §2c vòng 2: GPT phản biện FID-017 v0.1 (REVISION_REQUIRED; nguyên văn `gpt_r2_fid017.md`, sha256 d9dc7116) — nhận toàn bộ 5 P0 + 10 P1 + quyền TRAIN_DRAFT / EVAL_LOCKED → FID-017 v0.3; sửa đề xuất spaced strand (Q-P0-05) |
 | v0.4 | 2026-10-22 | §2b vòng 2: Pilot phản biện FID-017 v0.1 (nguyên văn `pilot_r2_fid017.md`, sha256 b76b3dc4) — R1–R10; nhận R2 (một phần) / R3 / R8 (một phần) / R9 → FID-017 v0.2 |
 | v0.3 | 2026-10-22 | Andy #1414–#1416: nguyên văn Pilot / Grok / GPT (`LVL-CONS-039/`, hash trùng); §2 P1–P18 · G1–G17 · T1–T18; §3 tổng hợp 3 / 3 + việc V1–V7; §4 không nhận. Sự cố: `Andy_Note/GPT.md` bị dán đè — bản 21/10 khôi phục từ VS Code History → `Andy_Note/GPT_20261021_0728_khoi_phuc_vscode.md` |

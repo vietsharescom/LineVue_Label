@@ -25,7 +25,7 @@ Owner: Andy Phan | Author: Claude | Phần nặng: `runs/LVL-EXP-038/` (ngoài g
 | Mã | Nguồn | Có sẵn | Cách lấy box |
 |---|---|---|---|
 | S1 | GPT A-box (EXP-037) | ✅ `runs/LVL-EXP-037/sam.jsonl` | box GPT, mask SAM 3 đã có |
-| S2 | **GPT trên ảnh cắt cáp + phóng to** (mới) | chạy 50 lượt `gpt-6.1-sol` (< 0,5 USD V2) | ảnh cắt theo `crop_xyxy` + xoay `rot90` (EXP-022, `cable_map_full.csv`), prompt A-box EXP-037; box đổi về toạ độ ảnh gốc |
+| S2 | **GPT trên ảnh cắt cáp + phóng to** (mới) | chạy 50 lượt `gpt-6.1-sol` (< 0,5 USD V2) | ảnh cắt theo `crop_xyxy` (EXP-022, `cable_map_full.csv`) → ×2 LANCZOS — **đính chính CA-043 (2026-10-22, V0 `exp038.py` dòng 77–80): không xoay; cột `rot90` không dùng** — prompt A-box EXP-037; box đổi về toạ độ ảnh gốc |
 | S3 | Vùng nóng DINOv2 cả khung (EXP-031, AUROC 0,845) | ✅ `runs/LVL-EXP-031/maps_dinov2_full.npz` (23 × 42 ô, đủ 50 ảnh — V0) | trong mask cáp: ô ≥ phân vị 95 của ảnh đó → nối vùng → box (tối đa 3 vùng / ảnh) |
 | S4 | Vùng nóng PatchCore | ✅ `maps_patchcore.npz` | như S3 |
 | S5 | Vùng nóng AnomalyCLIP | ✅ `maps_anomalyclip.npz` | như S3 |

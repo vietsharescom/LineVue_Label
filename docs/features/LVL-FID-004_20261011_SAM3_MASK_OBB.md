@@ -1,5 +1,5 @@
 # LVL-FID-004 — SAM 3: box prompt → mask → OBB (slide 1 ô 4, Stage 1)
-ID: LVL-FID-004 | Version: v1.0 | Status: APPROVED | Date: 2026-10-11
+ID: LVL-FID-004 | Version: v1.1 | Status: APPROVED | Date: 2026-10-11
 Truy vết: SRS-CS-007 (SL1-4 *"SAM 3 makes masks — Box prompt → mask → OBB"*), SRS-ST1-003 (SL2-1c *"SAM 3 masks — Box → mask → OBB"*) · OBB bắt buộc (quyết định 25; OPN-08 chỉ còn hỏi James dùng OBB vào việc gì thêm) · ADD-03 (ghi licence) · FID-003 v1.0 §3.5 (FID-004 **không đọc gold**) · LVL-CONS-013 (Pilot), 014 (Grok), 015 (GPT)
 Owner: Andy Phan | Author: Claude | Làm ở: `src/lvl/sam3_run.py` (mới) + `src/lvl/geometry.py` (mới: RLE, AABB, OBB, số kiểm mask) — mọi đọc / ghi qua `ProjectStore` (FID-002)
 
@@ -173,9 +173,16 @@ Mỗi mask ghi **số thô**, so với **`prompt_box` của chính nó** (không
 | R3 | SAM kém trên vết dài / mảnh (V1: CAL-EXP-063 §5, CAL-EXP-031 §4) | Báo số kiểm mask theo lớp; kết luận chỉ từ FID-005 trên gold |
 | R4 | Đổi bản thư viện đổi mask (LVL-CONS-013 2.5, LVL-CONS-015 §8.2) | Ghi bản ở mỗi lượt; T5b |
 
+## 6b. Việc chờ điều kiện — chuyển từ FID-017 v1.0 (QĐ 97, Andy #1446 "không chặn")
+| Việc | Nguồn | Mở khi | Cách làm khi mở |
+|---|---|---|---|
+| **Fine-tune decoder SAM 3** trên mask LineVue (cách thành viên nhóm: chỉ mask decoder ~4,2 M tham số, BCE + Dice, ~26 phút T4 — V2, RPT-023 §5) | RPT-023 P3 · FID-017 §2 Không làm | có mask người duyệt LineVue đủ dùng trong `train_fit` (gợi ý ≥ 300 mask từ ≥ 5 `run` — V3, chốt số khi mở) | train chỉ trên `train_fit` (FID-017 F0); chấm **có điều kiện trên box đúng** theo thước FID-017 F5; so với SAM 3 gốc ở chế độ F5 thắng; không dùng gold / `hold` |
+| Chọn mask theo `iou_scores` (multimask) | RPT-023 P2 | đã có trong FID-017 F5 (đo kèm) | — |
+
 ## 7. Lịch sử
 | Version | Date | Thay đổi |
 |---|---|---|
+| v1.1 | 2026-10-22 | **APPROVED** (QĐ 97, Andy #1446 "còn việc khác thì đưa vào fid tương ứng. không chặn"): thêm §6b việc chờ điều kiện chuyển từ FID-017 (fine-tune decoder SAM 3). Không đổi thiết kế đã duyệt |
 | v0.1 | 2026-10-11 | Bản nháp — Andy: "và viết tiếp fid 04 03" (#88); licence đọc từ văn bản gốc (V1); Jira LVL-37 |
 | v0.2 | 2026-10-11 | Theo LVL-CONS-013 (Pilot) — Andy #97: `prompt_source` vlm / reference (§3.2); **sửa lỗi v0.1: tầng (a) dùng box gold trái FID-003 v1.0 §3.5** → dùng khung train Hydro ngoài gold (Q3); §3.4 số kiểm mask không cần gold, không ngưỡng tự đặt; cờ `obb_multi_part`, OBB không dùng để quyết định / không báo góc khi có cờ; sổ `sam3_usage.jsonl` + bản chụp licence; ghi bản `transformers` / `torch` / CUDA; T6 mở rộng, T7 mới; R3 |
 | v0.3 | 2026-10-11 | Theo LVL-CONS-014 (Grok) + LVL-CONS-015 (GPT) — Andy #97 "hoàn tất luôn fid 004": **sửa lỗi v0.1: lớp model `Sam3Model` → `Sam3TrackerModel`** (V0 mã nguồn transformers 5.14.1; số tốc độ / VRAM CAL-EXP-006 không áp được); spike S0 + T0; chuẩn hoá box xywh → xyxy + `bad_box`, một–một box ↔ mask, T8; point chưa hỗ trợ (Q5); khối `sam3_licence` mở rộng (hash LICENSE, revision), cổng trước khi tải / nạp; quy ước OBB đầy đủ (tâm, cạnh, góc, 180 ≡ 0, mask suy biến, `geometry_version`), tách `prompt_box` / `mask_aabb` / `mask_obb`, schema luôn có OBB; schema đầu ra §3.5; `sam3_iou_score` chỉ ghi; T2–T5 mở rộng (T5a, T5b, VRAM giữa 2 pha); EXP: báo riêng 2 tầng, kiểm tập trước khi chấm, bảng đọc lỗi, thứ tự S0 → test → GPU → EXP; Q4 so SAM 2 (EXP riêng nếu (a) kém), R4 |
