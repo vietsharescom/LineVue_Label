@@ -1,5 +1,5 @@
 # LVL-FID-011 — LineVue Stage 0 zero-shot: tìm lỗi bằng prompt (GPT vs Qwen vs phát hiện bất thường), chia dữ liệu, đánh giá không cần chuyên gia
-ID: LVL-FID-011 | Version: v3.1 | Status: APPROVED | Date: 2026-10-17
+ID: LVL-FID-011 | Version: v3.2 | Status: APPROVED | Date: 2026-10-17
 Truy vết: SRS §5b D-06 (Stage 0 tự đề xuất) · D-07 (quyền dữ liệu, gửi AI ngoài) · D-08 · D-09 (chỉ dây cáp) · D-10 · SRS-P1-001 (GPT trên LineVue ~50 ảnh) · SRS-P1-002 / 003 / 004 (Qwen tại chỗ, so model độc quyền) · SRS-CS-005 / 006 · [slide 3 James](../records/source/20261009_james_slides/3.jpg) · nguồn Andy [không chuyên gia](../records/source/20261017_andy_khong_chuyen_gia.md) · [quyền dữ liệu](../records/source/20261017_andy_quyen_du_lieu_linevue.md) · [LVL-DS-002 v0.3](../records/datasets/LVL-DS-002_20261017_LINEVUE.md) · [LVL-RPT-014](../records/reports/LVL-RPT-014_20261017_LINEVUE_KHAO_SAT_DATASET_TRIEN_KHAI/README.md) · [RPT-002](../records/reports/LVL-RPT-002_20261011_KHAO_SAT_QWEN/README.md) (GPT-6 Astra vs Qwen trên Hydro) · FID-009 v1.1 (chia)
 Owner: Andy Phan | Author: Claude | Làm ở: `src/lvl/manifest.py`, `src/lvl/split.py`, `src/lvl/vlm_run.py`, `scripts/linevue_*.py`, `configs/projects/linevue.project.yaml`, EXP-017
 
@@ -54,9 +54,15 @@ Căn cứ đã có (V2, RPT-002, cùng 579 khung Hydro): GPT-6 Astra F1 **72,1**
 - AD có thể học "khác nền / khác lượt" → báo nhầm theo lượt; xem tay ảnh tốt điểm cao.
 - Ảnh 1920 × 1080 thu nhỏ khi vào Qwen (`max_pixels` như EXP-014) → lỗi nhỏ có thể mất.
 
+## 7b. Đề thi `inspection_14` dùng chung với `gold_final` (QĐ 101, Andy #1461 / #1466 / #1467)
+- `inspection_14` (226 ảnh, run duy nhất tách trọn khỏi `train_fit` / `train_dev` / `hold` — V0; 0 ảnh gần trùng ở ≤ 6 bit dHash) nay đồng thời là nguồn ảnh **`gold_final`** (FID-008 v1.5 §3.11 a0, FID-017 so sánh A).
+- Nếu bài thi Stage 0 cấp ảnh của FID-011 vẫn chạy: **chấm trong cùng lần thi A** (cùng ảnh, cùng thời điểm, cấu hình khoá trước) — không mở đề hai lần; chấm lại sau khi xem → `GOLD_DOWNGRADED`.
+- **`hold` nhiễm gần trùng với `train_fit`** (V0: 63 % ảnh `hold` có láng giềng ≤ 6 bit dHash trong `train_fit`, 15 / 15 run chung) → kết quả pha V trên `hold` **không phải độc lập** — xem lại (CT-058).
+
 ## 8. Lịch sử
 | Version | Date | Thay đổi |
 |---|---|---|
+| v3.2 | 2026-10-22 | **APPROVED** (QĐ 101, Andy #1467 "ok"): §7b đề thi `inspection_14` dùng chung với `gold_final` (chấm chung một lần) · ghi `hold` nhiễm gần trùng (CT-058). Không đổi thiết kế Stage 0 đã duyệt |
 | v0.1–v2.2 | 2026-10-17 | Các bản trước (Andy #527–#580): chia dữ liệu, gold người gán (hoãn ở v2.2), Hydro giấu lớp, test chỉ số, ledger… — xem git |
 | v3.0 | 2026-10-17 | **Viết lại gọn theo hướng zero-shot** (Andy #583–#585 "theo hướng này… viết lại fid cập nhật tôi duyệt và chạy ngay"): GPT vs Qwen vs AD trên LineVue; chia v4; gold cấp ảnh = nhãn khách, vị trí = Hydro; gold người gán không làm. DRAFT chờ Andy duyệt |
 | v3.1 | 2026-10-17 | **APPROVED** — Andy #585 "tôi duyệt và chạy ngay" + #586 "chỉ dùng qwen" + #587 "approve FID-011 v3.0. code ngay": bỏ bước B (GPT / API); bước C (AD) tạm dừng; chạy bước A = [LVL-EXP-017](../../experiments/LVL-EXP-017_20261017_QWEN_ZEROSHOT_LINEVUE_IMAGE_LEVEL/README.md) |
