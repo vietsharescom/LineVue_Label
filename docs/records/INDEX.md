@@ -42,6 +42,7 @@ Sinh bằng `python scripts/check_docs.py --index` (docs/iso/AIMS_MANUAL.md §4,
 | SES | LVL-SES-20261021-01 — EXP-041 thang A0–A11 + GPT cùng đường + sàng lọc CPU + báo cáo họp LVL-RPT-022 |  |  |  | 2026-10-21 | [LVL-SES-20261021-01.md](sessions/2026-10/LVL-SES-20261021-01.md) |
 | SES | LVL-SES-20261021-02 — Quy trình báo cáo họp tuần (AIMS_MANUAL §15) + bộ họp tuần GPT LVL-RPT-022 v0.3 → v0.17 |  |  |  | 2026-10-21 | [LVL-SES-20261021-02.md](sessions/2026-10/LVL-SES-20261021-02.md) |
 | SES | LVL-SES-20261022-01 — Kiểm repo sau khi tắt giữa lúc commit + CA-041 + end bù SES-20261021-02 |  |  |  | 2026-10-22 | [LVL-SES-20261022-01.md](sessions/2026-10/LVL-SES-20261022-01.md) |
+| SES | LVL-SES-20261022-02 — Bộ gửi James v0.18 + đẩy repo nhóm + đọc repo nhóm + tư vấn cải thiện model local LineVue (CONS-039) → RPT-024 → FID-017 v0.3 |  |  |  | 2026-10-22 | [LVL-SES-20261022-02.md](sessions/2026-10/LVL-SES-20261022-02.md) |
 | DAY | LVL-DAY-20261010 — Báo cáo ngày |  |  |  | 2026-10-10 | [LVL-DAY-20261010.md](daily/2026-10/LVL-DAY-20261010.md) |
 | DAY | LVL-DAY-20261011 — Báo cáo ngày |  |  |  | 2026-10-11 | [LVL-DAY-20261011.md](daily/2026-10/LVL-DAY-20261011.md) |
 | DAY | LVL-DAY-20261017 — Báo cáo ngày 16 – 17/10/2026 |  |  |  | 2026-10-17 | [LVL-DAY-20261017.md](daily/2026-10/LVL-DAY-20261017.md) |

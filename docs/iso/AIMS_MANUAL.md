@@ -1,5 +1,6 @@
 # AIMS_MANUAL.md — Sổ tay quản lý dự án LineVue_Label (LVL) | ISO/IEC 42001 + ISO 9001 Cl.7.5 + ISO/IEC/IEEE 29148 | v2.4 DRAFT
 # Version History:
+# v2.9  2026-10-22  **APPROVED §12 C3 Andy_Note = vùng dán tạm** — Andy #1423: "andy note là file để ghi note tạm thời các tư vấn … claude sau khi đọc xong copy vào phần quản lý tương ứng. vì andy note sẽ bị xoá và dán vào mới nhất" → chép nguyên văn vào LVL-CONS-NNN/ ngay trong lượt đọc (CA-042).
 # v2.8  2026-10-22  **APPROVED §8 L3 ngoại lệ repo nhóm (QĐ 95)** — Andy #1401 "vậy claude tự di chuyển vào cho đúng và cập nhật lại readme" + #1402 "(AIMS §8, L3), sửa lại": Claude được ghi CHỈ `D:\cv-auto-labeling-tool-26f\research\andy\` + `.gitignore` của repo đó (hook_guard.py + test); commit / push repo nhóm vẫn hỏi Andy.
 # v2.7  2026-10-22  **APPROVED §15** — Andy #1380 "ok all" (cả ví dụ (2) "GPT tìm được chỗ, chưa gọi đúng lớp" và (4) "GPT sót vết nhỏ / mảnh / mờ" theo số V0); áp dụng thật ở LVL-RPT-022 v0.4 → v0.17 (notebook D: Phần A chấm lại bằng code, Phần B demo).
 # v2.6  2026-10-21  DRAFT — **§15 BÁO CÁO HỌP HẰNG TUẦN** (deck PPT VI + EN + Word EN từng slide): chọn điểm chính từ EXP, mỗi điểm = biểu đồ / hình + gạch ý ngay dưới + câu chốt; phần cuối = trở ngại · đề xuất · kế hoạch (có hình); dựng bằng script, QA ảnh
@@ -314,7 +315,7 @@ tên không thống nhất, kết luận rải rác, AI tư vấn từng trích 
 |---|---|
 | C1 Khi nào hỏi | Chỉ cho quyết định tốn kém / khó đảo ngược, hoặc thiết kế còn mơ hồ. Điều **đo được / đọc được** → Claude tự kiểm (chạy, đọc nguồn gốc), không hỏi AI |
 | C2 Câu hỏi | Claude soạn: bối cảnh + bằng chứng (mã CLM / EXP / SRS), câu hỏi đánh số Q1…, khuôn trả lời (quan điểm · lý do · nguồn có link · độ tin cậy) + câu bắt buộc "chỉ ra chỗ chúng tôi có thể sai". **Không** đưa dữ liệu khách không công khai ra ngoài (L3; ngoại lệ LineVue — QĐ 36) |
-| C3 Nguyên văn | Andy dán trả lời vào chat + "lưu CONS-NNN <nguồn>" → Claude lưu nguyên văn vào thư mục `LVL-CONS-NNN/`, ghi tên nguồn đúng (O05) |
+| C3 Nguyên văn | Andy dán trả lời vào chat + "lưu CONS-NNN <nguồn>" → Claude lưu nguyên văn vào thư mục `LVL-CONS-NNN/`, ghi tên nguồn đúng (O05). **`docs/records/Andy_Note/*.md` là vùng dán TẠM** (Andy #1423): Andy ghi đè bản mới nhất vào đó (`GPT.md`, `GROK.md`, `Pilot.md`) — **không phải nơi lưu**. Mỗi lần Andy chỉ tới một tệp `Andy_Note/`, Claude **ngay trong lượt đó**: kiểm giờ sửa + sha256 (CA-038) → chép nguyên văn vào `LVL-CONS-NNN/<nguồn>[_rN_<chủ đề>].md` → rồi mới phân tích; không để "chép sau" (CA-042) |
 | C4 Kiểm chứng | Mỗi ý một dòng bảng đối chiếu; **cột kiểm chứng bắt buộc** (V0 đo lại / V1 đọc nguồn gốc / SAI / V3 chưa kiểm). **Hai AI cùng ý ≠ đúng.** Ý V3 không được đưa vào SRS / FID |
 | C5 Đóng vòng | Ý nhận → vào SRS / FID / DEC **kèm mã CONS**; ý không nhận → mục 4 "vì sao"; việc mới → PA / CT. Status: DRAFT (đã soạn câu hỏi) → DONE (đã đối chiếu xong) |
 | C6 Không hỏi lại | Trước khi soạn lượt mới, đọc mục 4 các CONS cũ cùng chủ đề (tra INDEX) |
@@ -488,4 +489,4 @@ Andy: *"tôi không muốn James hay mọi người biết tôi làm gì phía s
 → ⑦ CỔNG RIÊNG TƯ 15.5d: Claude dò + nhắc → Andy xác nhận → ⑧ Andy gửi James → `sent/` + SENT_LOG (ghi "đã kiểm riêng tư")
 ```
 
-*AIMS_MANUAL v2.8 (§15 APPROVED · §8 L3 ngoại lệ QĐ 95) | LineVue_Label | 2026-10-22*
+*AIMS_MANUAL v2.9 (§15 APPROVED · §8 L3 ngoại lệ QĐ 95 · §12 C3 Andy_Note tạm) | LineVue_Label | 2026-10-22*
