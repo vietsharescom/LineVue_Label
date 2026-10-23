@@ -2,6 +2,7 @@
 # ISO/IEC 42001:2023 | Khoi tao: 2026-10-10
 
 ## [Unreleased]
+- 2026-10-23: end SES-20261022-03 — CONS-039 §2d + CONS-040 tu van Qwen (3 / 3 + danh gia cheo) · FID-017 v1.2 / FID-008 v1.5 APPROVED · FID-004 / 007 / 011 / 013 / 016 nhan viec cho · EXP-041 Q0 PASS (AUROC 0.783) / Q1 FAIL / luong tu / Q3 INCONCLUSIVE · F0 split_audit.py · QD 96-101 · CA-043 · commit 4dc4295 ce02e3a 57703e7
 - 2026-10-22: end SES-20261022-02 — RPT-022 v0.18 (slide 7 Colab G012, bo dong tac gia, don thu muc) · RPT-023 doc repo nhom (Tomi / Akshita, chia du lieu V0) · repo nhom research/andy (f1f3d86 / 5a6fac9 / 8ee4149) · QD 95 (L3 ngoai le hep, hook + test, AIMS v2.8) · CONS-039 v0.5 (Pilot / Grok / GPT + phan bien FID-017) · RPT-024 tong hop · FID-017 v0.3 DRAFT · GPT.md bi dan de -> khoi phuc tu VS Code History
 - 2026-10-22: end SES-20261022-01 — kiem repo sau khi tat giua luc commit (khong lock, fsck sach, 0 / 0) · CA-041 ghi XONG truoc khi lenh chay · Andy tu commit d8acaca + push · ghi bu LVL-SES-20261021-02 + LVL-DAY-20261022
 - 2026-10-22: SES-20261021-02 — AIMS_MANUAL v2.7 §15 bao cao hop tuan APPROVED (deck · kich ban · bao cao James · notebook · rieng tu 15.5d) · LVL-RPT-022 v0.3 (y chinh duoi bieu do) + bo hop tuan GPT v0.17 (deck VI / EN 13 slide, kich ban EN, bao cao James EN, notebook: Phan A cham lai bang code 28 / 28 so V0, Phan B demo COMPARE_BY / SAM 3 / Drive) · CA-040 (slide "4 / 50" -> 24 / 45) · CT-055 vet son · score_mask: eval id them hau to khi trung (dong ho Windows) [#1351-#1381]
