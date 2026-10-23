@@ -1,0 +1,51 @@
+{
+ "train_counts": {
+  "pos": 48,
+  "neg_hard": 67,
+  "neg_rand": 17
+ },
+ "train_images": 16,
+ "train_runs": [
+  "inspection_04",
+  "inspection_15",
+  "inspection_19",
+  "inspection_20",
+  "inspection_22",
+  "inspection_29",
+  "inspection_40",
+  "inspection_47",
+  "old_defect_folder",
+  "old_video_1_20240617",
+  "old_video_2_20240617"
+ ],
+ "batch_images": 20,
+ "dropped_near_dup_images": [
+  "val_anomaly_new_inspection_04_unspecified_f00016238_000490",
+  "val_anomaly_new_inspection_09_unspecified_f00078818_000461",
+  "val_normal_new_inspection_04_unspecified_f00008982_000772",
+  "val_normal_new_inspection_05_unspecified_f00090678_000731"
+ ],
+ "near_dup_pairs": 5,
+ "no_cable_mask_images": [
+  "val_anomaly_new_inspection_20_unspecified_f00005016_000634"
+ ],
+ "train_by_run": {
+  "inspection_04": 13,
+  "inspection_15": 17,
+  "inspection_19": 18,
+  "inspection_20": 5,
+  "inspection_22": 6,
+  "inspection_29": 37,
+  "inspection_40": 11,
+  "inspection_47": 5,
+  "old_defect_folder": 9,
+  "old_video_1_20240617": 6,
+  "old_video_2_20240617": 5
+ },
+ "eval_counts": {
+  "pos": 188,
+  "n1": 184,
+  "n2": 100
+ },
+ "at": "2026-10-23T10:59:47+00:00"
+}

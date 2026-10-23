@@ -1,0 +1,364 @@
+{
+ "scored_at": "2026-10-23T12:15:10+00:00",
+ "n_images": 50,
+ "configs": {
+  "S2": {
+   "n": 75,
+   "tp": 58,
+   "p": 0.7733,
+   "r": 0.3085,
+   "f1": 0.4411,
+   "fp_on_5_good": 0,
+   "recall_gold_not_from_S1S2": 0.0078,
+   "n_gold_not_from_S1S2": 128,
+   "recall_gold_not_from_map": 0.931,
+   "n_gold_not_from_map": 58
+  },
+  "S2+F3_K0": {
+   "n": 75,
+   "tp": 58,
+   "p": 0.7733,
+   "r": 0.3085,
+   "f1": 0.4411,
+   "fp_on_5_good": 0,
+   "recall_gold_not_from_S1S2": 0.0078,
+   "n_gold_not_from_S1S2": 128,
+   "recall_gold_not_from_map": 0.931,
+   "n_gold_not_from_map": 58,
+   "fuse_log": {
+    "n_s2": 75,
+    "n_map_candidates": 89,
+    "n_added": 0,
+    "n_dropped_overlap": 45,
+    "n_dropped_kadd": 44
+   }
+  },
+  "S2+F3_K1": {
+   "n": 99,
+   "tp": 66,
+   "p": 0.6667,
+   "r": 0.3511,
+   "f1": 0.4599,
+   "fp_on_5_good": 0,
+   "recall_gold_not_from_S1S2": 0.0703,
+   "n_gold_not_from_S1S2": 128,
+   "recall_gold_not_from_map": 0.931,
+   "n_gold_not_from_map": 58,
+   "fuse_log": {
+    "n_s2": 75,
+    "n_map_candidates": 89,
+    "n_added": 24,
+    "n_dropped_overlap": 45,
+    "n_dropped_kadd": 20
+   }
+  },
+  "S2+F3_K2": {
+   "n": 110,
+   "tp": 67,
+   "p": 0.6091,
+   "r": 0.3564,
+   "f1": 0.4497,
+   "fp_on_5_good": 0,
+   "recall_gold_not_from_S1S2": 0.0781,
+   "n_gold_not_from_S1S2": 128,
+   "recall_gold_not_from_map": 0.931,
+   "n_gold_not_from_map": 58,
+   "fuse_log": {
+    "n_s2": 75,
+    "n_map_candidates": 89,
+    "n_added": 35,
+    "n_dropped_overlap": 45,
+    "n_dropped_kadd": 9
+   }
+  },
+  "S2+F3_K3": {
+   "n": 115,
+   "tp": 68,
+   "p": 0.5913,
+   "r": 0.3617,
+   "f1": 0.4488,
+   "fp_on_5_good": 0,
+   "recall_gold_not_from_S1S2": 0.0859,
+   "n_gold_not_from_S1S2": 128,
+   "recall_gold_not_from_map": 0.931,
+   "n_gold_not_from_map": 58,
+   "fuse_log": {
+    "n_s2": 75,
+    "n_map_candidates": 89,
+    "n_added": 40,
+    "n_dropped_overlap": 45,
+    "n_dropped_kadd": 4
+   }
+  },
+  "S2+old_map_K0": {
+   "n": 75,
+   "tp": 58,
+   "p": 0.7733,
+   "r": 0.3085,
+   "f1": 0.4411,
+   "fp_on_5_good": 0,
+   "recall_gold_not_from_S1S2": 0.0078,
+   "n_gold_not_from_S1S2": 128,
+   "recall_gold_not_from_map": 0.931,
+   "n_gold_not_from_map": 58,
+   "fuse_log": {
+    "n_s2": 75,
+    "n_map_candidates": 404,
+    "n_added": 0,
+    "n_dropped_overlap": 105,
+    "n_dropped_kadd": 299
+   }
+  },
+  "S2+old_map_K1": {
+   "n": 123,
+   "tp": 79,
+   "p": 0.6423,
+   "r": 0.4202,
+   "f1": 0.508,
+   "fp_on_5_good": 5,
+   "recall_gold_not_from_S1S2": 0.1719,
+   "n_gold_not_from_S1S2": 128,
+   "recall_gold_not_from_map": 0.931,
+   "n_gold_not_from_map": 58,
+   "fuse_log": {
+    "n_s2": 75,
+    "n_map_candidates": 404,
+    "n_added": 48,
+    "n_dropped_overlap": 105,
+    "n_dropped_kadd": 251
+   }
+  },
+  "S2+old_map_K2": {
+   "n": 169,
+   "tp": 91,
+   "p": 0.5385,
+   "r": 0.484,
+   "f1": 0.5098,
+   "fp_on_5_good": 10,
+   "recall_gold_not_from_S1S2": 0.2578,
+   "n_gold_not_from_S1S2": 128,
+   "recall_gold_not_from_map": 0.931,
+   "n_gold_not_from_map": 58,
+   "fuse_log": {
+    "n_s2": 75,
+    "n_map_candidates": 404,
+    "n_added": 94,
+    "n_dropped_overlap": 105,
+    "n_dropped_kadd": 205
+   }
+  },
+  "S2+old_map_K3": {
+   "n": 210,
+   "tp": 103,
+   "p": 0.4905,
+   "r": 0.5479,
+   "f1": 0.5176,
+   "fp_on_5_good": 15,
+   "recall_gold_not_from_S1S2": 0.3516,
+   "n_gold_not_from_S1S2": 128,
+   "recall_gold_not_from_map": 0.931,
+   "n_gold_not_from_map": 58,
+   "fuse_log": {
+    "n_s2": 75,
+    "n_map_candidates": 404,
+    "n_added": 135,
+    "n_dropped_overlap": 105,
+    "n_dropped_kadd": 164
+   }
+  }
+ },
+ "pairs_vs_S2": {
+  "S2+F3_K0": {
+   "dP": {
+    "obs": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "dR": {
+    "obs": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "dF1": {
+    "obs": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "S2+F3_K1": {
+   "dP": {
+    "obs": -0.1067,
+    "ci95": [
+     -0.1798,
+     -0.0436
+    ]
+   },
+   "dR": {
+    "obs": 0.0426,
+    "ci95": [
+     0.0195,
+     0.0682
+    ]
+   },
+   "dF1": {
+    "obs": 0.0189,
+    "ci95": [
+     -0.0132,
+     0.0588
+    ]
+   }
+  },
+  "S2+F3_K2": {
+   "dP": {
+    "obs": -0.1642,
+    "ci95": [
+     -0.2595,
+     -0.0788
+    ]
+   },
+   "dR": {
+    "obs": 0.0479,
+    "ci95": [
+     0.0216,
+     0.0774
+    ]
+   },
+   "dF1": {
+    "obs": 0.0086,
+    "ci95": [
+     -0.0331,
+     0.0569
+    ]
+   }
+  },
+  "S2+F3_K3": {
+   "dP": {
+    "obs": -0.182,
+    "ci95": [
+     -0.2811,
+     -0.0902
+    ]
+   },
+   "dR": {
+    "obs": 0.0532,
+    "ci95": [
+     0.0236,
+     0.0874
+    ]
+   },
+   "dF1": {
+    "obs": 0.0078,
+    "ci95": [
+     -0.0365,
+     0.0592
+    ]
+   }
+  },
+  "S2+old_map_K0": {
+   "dP": {
+    "obs": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "dR": {
+    "obs": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "dF1": {
+    "obs": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "S2+old_map_K1": {
+   "dP": {
+    "obs": -0.1311,
+    "ci95": [
+     -0.2157,
+     -0.0563
+    ]
+   },
+   "dR": {
+    "obs": 0.1117,
+    "ci95": [
+     0.0746,
+     0.1512
+    ]
+   },
+   "dF1": {
+    "obs": 0.067,
+    "ci95": [
+     0.0119,
+     0.1303
+    ]
+   }
+  },
+  "S2+old_map_K2": {
+   "dP": {
+    "obs": -0.2349,
+    "ci95": [
+     -0.3376,
+     -0.1378
+    ]
+   },
+   "dR": {
+    "obs": 0.1755,
+    "ci95": [
+     0.1212,
+     0.2277
+    ]
+   },
+   "dF1": {
+    "obs": 0.0687,
+    "ci95": [
+     -0.0128,
+     0.1533
+    ]
+   }
+  },
+  "S2+old_map_K3": {
+   "dP": {
+    "obs": -0.2829,
+    "ci95": [
+     -0.3952,
+     -0.1799
+    ]
+   },
+   "dR": {
+    "obs": 0.2394,
+    "ci95": [
+     0.1693,
+     0.3082
+    ]
+   },
+   "dF1": {
+    "obs": 0.0765,
+    "ci95": [
+     -0.0215,
+     0.1793
+    ]
+   }
+  }
+ },
+ "map_added_fp_per_good_image_114": {
+  "K0": 0.0,
+  "K1": 0.2632,
+  "K2": 0.3684,
+  "K3": 0.4474
+ },
+ "n_test_good": 114,
+ "note": "dev gold v1 (vet gold sinh tu S1 / S2 / ban do cu — vong tron CA-044); chon K_add tren dev, khong tuyen bo thang"
+}

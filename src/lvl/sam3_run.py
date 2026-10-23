@@ -206,6 +206,11 @@ class Sam3TrackerSegmenter(Segmenter):
 
     def _embed(self, image):
         torch = self._torch
+        if isinstance(image, dict) and "pixels" in image:             # FID-017 F5 M4: tensor tu dung, khong qua resize
+            pv = torch.as_tensor(image["pixels"])
+            with torch.no_grad():
+                emb = self.model.get_image_embeddings(pv.to(self.device, self.dtype))
+            return {"emb": emb, "orig": [list(pv.shape[-2:])]}
         pv = self.proc(images=image, return_tensors="pt")
         with torch.no_grad():
             emb = self.model.get_image_embeddings(pv["pixel_values"].to(self.device, self.dtype))
@@ -240,7 +245,8 @@ class Sam3TrackerSegmenter(Segmenter):
         if kind == "box":
             inp = self.proc(input_boxes=[[list(map(float, b)) for b in coords]], original_sizes=state["orig"],
                             return_tensors="pt")
-            kw = {"input_boxes": inp["input_boxes"].to(self.device, self.dtype), "multimask_output": False}
+            kw = {"input_boxes": inp["input_boxes"].to(self.device, self.dtype),
+                  "multimask_output": bool(self.cfg.get("box_multimask", False))}   # FID-017 F5: bien the chon theo iou_scores
         else:
             inp = self.proc(input_points=[[[list(map(float, p))] for p in coords]], input_labels=[[[1] for _ in coords]],
                             original_sizes=state["orig"], return_tensors="pt")

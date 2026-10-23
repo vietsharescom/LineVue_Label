@@ -1,0 +1,124 @@
+{
+ "at": "2026-10-23T14:04:42+00:00",
+ "split_v4": {
+  "excluded:temporal_buffer": {
+   "images": 1,
+   "anomaly_khach": 0,
+   "good_khach": 1,
+   "runs": 1,
+   "units": 1
+  },
+  "gold_dev (⊂ train_dev)": {
+   "images": 50,
+   "anomaly_khach": 25,
+   "good_khach": 25,
+   "runs": 14,
+   "units": 45
+  },
+  "hold": {
+   "images": 424,
+   "anomaly_khach": 265,
+   "good_khach": 159,
+   "runs": 15,
+   "units": 122
+  },
+  "test": {
+   "images": 226,
+   "anomaly_khach": 120,
+   "good_khach": 106,
+   "runs": 1,
+   "units": 83
+  },
+  "train_dev": {
+   "images": 246,
+   "anomaly_khach": 132,
+   "good_khach": 114,
+   "runs": 13,
+   "units": 101
+  },
+  "train_fit": {
+   "images": 1283,
+   "anomaly_khach": 697,
+   "good_khach": 586,
+   "runs": 17,
+   "units": 486
+  }
+ },
+ "f0_roles": null,
+ "gold_andy_v1": {
+  "images": 50,
+  "andy_good": 5,
+  "images_with_box": 45,
+  "boxes": 188,
+  "by_class": {
+   "crushed": 73,
+   "long_scratch": 56,
+   "spaced_strand": 36,
+   "deposit": 12,
+   "other": 8,
+   "welded_strand": 3
+  },
+  "by_source": {
+   "Andy tự vẽ": 2,
+   "chỉ GPT (S1/S2)": 56,
+   "chỉ bản đồ (S3–S5)": 126,
+   "GPT + bản đồ": 4
+  },
+  "from_candidate": 186,
+  "hash": "b1467104c4ed2d1ea5b1cd124a6aed506efbec1cda5c1913d7f82bede92d6f96"
+ },
+ "audit_items_by_source": {
+  "Qwen A11_vote2": 58,
+  "ngẫu nhiên": 20,
+  "GPT S2": 9,
+  "bản đồ top 3": 24,
+  "Qwen A11_vote2 + bản đồ top 3": 5,
+  "GPT S2 + Qwen A11_vote2": 7,
+  "GPT S2 + Qwen A11_vote2 + bản đồ top 3": 1
+ },
+ "audit_verdict_by_source": {
+  "Qwen A11_vote2": {
+   "real_defect|loi_chua_ghi": 39,
+   "not_defect|-": 4,
+   "real_defect|gold_co_box_lech": 14,
+   "uncertain|-": 1
+  },
+  "ngẫu nhiên": {
+   "real_defect|gold_co_box_lech": 4,
+   "not_defect|-": 13,
+   "real_defect|loi_chua_ghi": 3
+  },
+  "GPT S2": {
+   "real_defect|loi_chua_ghi": 8,
+   "real_defect|gold_co_box_lech": 1
+  },
+  "bản đồ top 3": {
+   "not_defect|-": 11,
+   "real_defect|gold_co_box_lech": 8,
+   "real_defect|loi_chua_ghi": 2,
+   "uncertain|-": 3
+  },
+  "Qwen A11_vote2 + bản đồ top 3": {
+   "not_defect|-": 2,
+   "real_defect|loi_chua_ghi": 1,
+   "real_defect|gold_co_box_lech": 2
+  },
+  "GPT S2 + Qwen A11_vote2": {
+   "real_defect|gold_co_box_lech": 2,
+   "real_defect|loi_chua_ghi": 5
+  },
+  "GPT S2 + Qwen A11_vote2 + bản đồ top 3": {
+   "real_defect|loi_chua_ghi": 1
+  }
+ },
+ "added_59_by_source": {
+  "Qwen A11_vote2": 39,
+  "GPT S2": 8,
+  "bản đồ top 3": 2,
+  "ngẫu nhiên": 3,
+  "GPT S2 + Qwen A11_vote2": 5,
+  "Qwen A11_vote2 + bản đồ top 3": 1,
+  "GPT S2 + Qwen A11_vote2 + bản đồ top 3": 1
+ },
+ "n_added": 59
+}

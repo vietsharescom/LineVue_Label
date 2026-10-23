@@ -1,0 +1,983 @@
+{
+ "scored_at": "2026-10-23T04:47:56+00:00",
+ "n_rows": 2630,
+ "conditional_gold_box": {
+  "multimask:M0": {
+   "n": 188,
+   "miou": 0.7581,
+   "miou_ci95": [
+    0.737,
+    0.7803
+   ],
+   "dice": 0.8542,
+   "mask_ok_0.5": 181,
+   "frac_iou_0.5": 0.9628,
+   "frac_iou_0.75": 0.6117,
+   "by_class": {
+    "crushed": {
+     "n": 73,
+     "miou": 0.7578
+    },
+    "deposit": {
+     "n": 12,
+     "miou": 0.7129
+    },
+    "long_scratch": {
+     "n": 56,
+     "miou": 0.7808
+    },
+    "other": {
+     "n": 8,
+     "miou": 0.7334
+    },
+    "spaced_strand": {
+     "n": 36,
+     "miou": 0.7362
+    },
+    "welded_strand": {
+     "n": 3,
+     "miou": 0.8507
+    }
+   },
+   "by_size": {
+    "lon_>180": {
+     "n": 39,
+     "miou": 0.7731
+    },
+    "nho_<43": {
+     "n": 19,
+     "miou": 0.7292
+    },
+    "vua_43-180": {
+     "n": 130,
+     "miou": 0.7578
+    }
+   }
+  },
+  "multimask:M1": {
+   "n": 188,
+   "miou": 0.5632,
+   "miou_ci95": [
+    0.5331,
+    0.592
+   ],
+   "dice": 0.7026,
+   "mask_ok_0.5": 127,
+   "frac_iou_0.5": 0.6755,
+   "frac_iou_0.75": 0.1011,
+   "by_class": {
+    "crushed": {
+     "n": 73,
+     "miou": 0.5837
+    },
+    "deposit": {
+     "n": 12,
+     "miou": 0.5762
+    },
+    "long_scratch": {
+     "n": 56,
+     "miou": 0.5632
+    },
+    "other": {
+     "n": 8,
+     "miou": 0.6121
+    },
+    "spaced_strand": {
+     "n": 36,
+     "miou": 0.498
+    },
+    "welded_strand": {
+     "n": 3,
+     "miou": 0.6647
+    }
+   },
+   "by_size": {
+    "lon_>180": {
+     "n": 39,
+     "miou": 0.5998
+    },
+    "nho_<43": {
+     "n": 19,
+     "miou": 0.5732
+    },
+    "vua_43-180": {
+     "n": 130,
+     "miou": 0.5507
+    }
+   }
+  },
+  "multimask:M2": {
+   "n": 188,
+   "miou": 0.6292,
+   "miou_ci95": [
+    0.6,
+    0.6565
+   ],
+   "dice": 0.7563,
+   "mask_ok_0.5": 152,
+   "frac_iou_0.5": 0.8085,
+   "frac_iou_0.75": 0.2394,
+   "by_class": {
+    "crushed": {
+     "n": 73,
+     "miou": 0.6442
+    },
+    "deposit": {
+     "n": 12,
+     "miou": 0.5607
+    },
+    "long_scratch": {
+     "n": 56,
+     "miou": 0.6472
+    },
+    "other": {
+     "n": 8,
+     "miou": 0.6086
+    },
+    "spaced_strand": {
+     "n": 36,
+     "miou": 0.5923
+    },
+    "welded_strand": {
+     "n": 3,
+     "miou": 0.7023
+    }
+   },
+   "by_size": {
+    "lon_>180": {
+     "n": 39,
+     "miou": 0.714
+    },
+    "nho_<43": {
+     "n": 19,
+     "miou": 0.6144
+    },
+    "vua_43-180": {
+     "n": 130,
+     "miou": 0.606
+    }
+   }
+  },
+  "multimask:M3": {
+   "n": 188,
+   "miou": 0.6081,
+   "miou_ci95": [
+    0.5821,
+    0.6319
+   ],
+   "dice": 0.7432,
+   "mask_ok_0.5": 142,
+   "frac_iou_0.5": 0.7553,
+   "frac_iou_0.75": 0.1862,
+   "by_class": {
+    "crushed": {
+     "n": 73,
+     "miou": 0.6159
+    },
+    "deposit": {
+     "n": 12,
+     "miou": 0.5845
+    },
+    "long_scratch": {
+     "n": 56,
+     "miou": 0.6259
+    },
+    "other": {
+     "n": 8,
+     "miou": 0.6021
+    },
+    "spaced_strand": {
+     "n": 36,
+     "miou": 0.5637
+    },
+    "welded_strand": {
+     "n": 3,
+     "miou": 0.728
+    }
+   },
+   "by_size": {
+    "lon_>180": {
+     "n": 39,
+     "miou": 0.6816
+    },
+    "nho_<43": {
+     "n": 19,
+     "miou": 0.6144
+    },
+    "vua_43-180": {
+     "n": 130,
+     "miou": 0.5851
+    }
+   }
+  },
+  "multimask:M4": {
+   "n": 188,
+   "miou": 0.6292,
+   "miou_ci95": [
+    0.6,
+    0.6565
+   ],
+   "dice": 0.7563,
+   "mask_ok_0.5": 152,
+   "frac_iou_0.5": 0.8085,
+   "frac_iou_0.75": 0.2394,
+   "by_class": {
+    "crushed": {
+     "n": 73,
+     "miou": 0.6442
+    },
+    "deposit": {
+     "n": 12,
+     "miou": 0.5607
+    },
+    "long_scratch": {
+     "n": 56,
+     "miou": 0.6472
+    },
+    "other": {
+     "n": 8,
+     "miou": 0.6086
+    },
+    "spaced_strand": {
+     "n": 36,
+     "miou": 0.5923
+    },
+    "welded_strand": {
+     "n": 3,
+     "miou": 0.7023
+    }
+   },
+   "by_size": {
+    "lon_>180": {
+     "n": 39,
+     "miou": 0.714
+    },
+    "nho_<43": {
+     "n": 19,
+     "miou": 0.6144
+    },
+    "vua_43-180": {
+     "n": 130,
+     "miou": 0.606
+    }
+   }
+  },
+  "single:M0": {
+   "n": 188,
+   "miou": 0.8014,
+   "miou_ci95": [
+    0.7822,
+    0.8205
+   ],
+   "dice": 0.8825,
+   "mask_ok_0.5": 184,
+   "frac_iou_0.5": 0.9787,
+   "frac_iou_0.75": 0.7606,
+   "by_class": {
+    "crushed": {
+     "n": 73,
+     "miou": 0.7983
+    },
+    "deposit": {
+     "n": 12,
+     "miou": 0.7592
+    },
+    "long_scratch": {
+     "n": 56,
+     "miou": 0.8377
+    },
+    "other": {
+     "n": 8,
+     "miou": 0.7562
+    },
+    "spaced_strand": {
+     "n": 36,
+     "miou": 0.7705
+    },
+    "welded_strand": {
+     "n": 3,
+     "miou": 0.8602
+    }
+   },
+   "by_size": {
+    "lon_>180": {
+     "n": 39,
+     "miou": 0.8101
+    },
+    "nho_<43": {
+     "n": 19,
+     "miou": 0.8089
+    },
+    "vua_43-180": {
+     "n": 130,
+     "miou": 0.7977
+    }
+   }
+  },
+  "single:M1": {
+   "n": 188,
+   "miou": 0.5631,
+   "miou_ci95": [
+    0.5334,
+    0.5913
+   ],
+   "dice": 0.7026,
+   "mask_ok_0.5": 127,
+   "frac_iou_0.5": 0.6755,
+   "frac_iou_0.75": 0.1011,
+   "by_class": {
+    "crushed": {
+     "n": 73,
+     "miou": 0.5843
+    },
+    "deposit": {
+     "n": 12,
+     "miou": 0.5797
+    },
+    "long_scratch": {
+     "n": 56,
+     "miou": 0.5627
+    },
+    "other": {
+     "n": 8,
+     "miou": 0.6129
+    },
+    "spaced_strand": {
+     "n": 36,
+     "miou": 0.4957
+    },
+    "welded_strand": {
+     "n": 3,
+     "miou": 0.6647
+    }
+   },
+   "by_size": {
+    "lon_>180": {
+     "n": 39,
+     "miou": 0.6002
+    },
+    "nho_<43": {
+     "n": 19,
+     "miou": 0.5719
+    },
+    "vua_43-180": {
+     "n": 130,
+     "miou": 0.5507
+    }
+   }
+  },
+  "single:M2": {
+   "n": 188,
+   "miou": 0.6276,
+   "miou_ci95": [
+    0.5995,
+    0.653
+   ],
+   "dice": 0.7552,
+   "mask_ok_0.5": 151,
+   "frac_iou_0.5": 0.8032,
+   "frac_iou_0.75": 0.2181,
+   "by_class": {
+    "crushed": {
+     "n": 73,
+     "miou": 0.638
+    },
+    "deposit": {
+     "n": 12,
+     "miou": 0.5523
+    },
+    "long_scratch": {
+     "n": 56,
+     "miou": 0.6473
+    },
+    "other": {
+     "n": 8,
+     "miou": 0.6132
+    },
+    "spaced_strand": {
+     "n": 36,
+     "miou": 0.5959
+    },
+    "welded_strand": {
+     "n": 3,
+     "miou": 0.728
+    }
+   },
+   "by_size": {
+    "lon_>180": {
+     "n": 39,
+     "miou": 0.716
+    },
+    "nho_<43": {
+     "n": 19,
+     "miou": 0.6275
+    },
+    "vua_43-180": {
+     "n": 130,
+     "miou": 0.6011
+    }
+   }
+  },
+  "single:M3": {
+   "n": 188,
+   "miou": 0.6078,
+   "miou_ci95": [
+    0.5811,
+    0.6317
+   ],
+   "dice": 0.7434,
+   "mask_ok_0.5": 144,
+   "frac_iou_0.5": 0.766,
+   "frac_iou_0.75": 0.1702,
+   "by_class": {
+    "crushed": {
+     "n": 73,
+     "miou": 0.6209
+    },
+    "deposit": {
+     "n": 12,
+     "miou": 0.579
+    },
+    "long_scratch": {
+     "n": 56,
+     "miou": 0.6182
+    },
+    "other": {
+     "n": 8,
+     "miou": 0.615
+    },
+    "spaced_strand": {
+     "n": 36,
+     "miou": 0.5632
+    },
+    "welded_strand": {
+     "n": 3,
+     "miou": 0.728
+    }
+   },
+   "by_size": {
+    "lon_>180": {
+     "n": 39,
+     "miou": 0.671
+    },
+    "nho_<43": {
+     "n": 19,
+     "miou": 0.6275
+    },
+    "vua_43-180": {
+     "n": 130,
+     "miou": 0.586
+    }
+   }
+  },
+  "single:M4": {
+   "n": 188,
+   "miou": 0.6276,
+   "miou_ci95": [
+    0.5995,
+    0.653
+   ],
+   "dice": 0.7552,
+   "mask_ok_0.5": 151,
+   "frac_iou_0.5": 0.8032,
+   "frac_iou_0.75": 0.2181,
+   "by_class": {
+    "crushed": {
+     "n": 73,
+     "miou": 0.638
+    },
+    "deposit": {
+     "n": 12,
+     "miou": 0.5523
+    },
+    "long_scratch": {
+     "n": 56,
+     "miou": 0.6473
+    },
+    "other": {
+     "n": 8,
+     "miou": 0.6132
+    },
+    "spaced_strand": {
+     "n": 36,
+     "miou": 0.5959
+    },
+    "welded_strand": {
+     "n": 3,
+     "miou": 0.728
+    }
+   },
+   "by_size": {
+    "lon_>180": {
+     "n": 39,
+     "miou": 0.716
+    },
+    "nho_<43": {
+     "n": 19,
+     "miou": 0.6275
+    },
+    "vua_43-180": {
+     "n": 130,
+     "miou": 0.6011
+    }
+   }
+  }
+ },
+ "end_to_end_s2": {
+  "single:M0": {
+   "funnel": [
+    {
+     "tang": "1 tim vung (IoU 0,3)",
+     "n": 58
+    },
+    {
+     "tang": "2 box dung (IoU 0,5)",
+     "n": 52,
+     "ti_le": 0.897
+    },
+    {
+     "tang": "3 mask dung (mask IoU 0,5)",
+     "n": 50,
+     "ti_le": 0.962
+    },
+    {
+     "tang": "4 dung lop",
+     "n": 0,
+     "ti_le": 0.0
+    },
+    {
+     "tang": "5 nguoi chap nhan",
+     "n": null,
+     "ti_le": null
+    }
+   ],
+   "masks": {
+    "miou_on_matched": 0.9169,
+    "dice_on_matched": 0.9492,
+    "n": 52
+   },
+   "region_0.3": {
+    "tp": 58,
+    "fp": 17,
+    "fn": 130,
+    "f1": 0.4411
+   }
+  },
+  "single:M1": {
+   "funnel": [
+    {
+     "tang": "1 tim vung (IoU 0,3)",
+     "n": 58
+    },
+    {
+     "tang": "2 box dung (IoU 0,5)",
+     "n": 52,
+     "ti_le": 0.897
+    },
+    {
+     "tang": "3 mask dung (mask IoU 0,5)",
+     "n": 40,
+     "ti_le": 0.769
+    },
+    {
+     "tang": "4 dung lop",
+     "n": 0,
+     "ti_le": 0.0
+    },
+    {
+     "tang": "5 nguoi chap nhan",
+     "n": null,
+     "ti_le": null
+    }
+   ],
+   "masks": {
+    "miou_on_matched": 0.5926,
+    "dice_on_matched": 0.7341,
+    "n": 52
+   },
+   "region_0.3": {
+    "tp": 58,
+    "fp": 17,
+    "fn": 130,
+    "f1": 0.4411
+   }
+  },
+  "single:M2": {
+   "funnel": [
+    {
+     "tang": "1 tim vung (IoU 0,3)",
+     "n": 58
+    },
+    {
+     "tang": "2 box dung (IoU 0,5)",
+     "n": 52,
+     "ti_le": 0.897
+    },
+    {
+     "tang": "3 mask dung (mask IoU 0,5)",
+     "n": 45,
+     "ti_le": 0.865
+    },
+    {
+     "tang": "4 dung lop",
+     "n": 0,
+     "ti_le": 0.0
+    },
+    {
+     "tang": "5 nguoi chap nhan",
+     "n": null,
+     "ti_le": null
+    }
+   ],
+   "masks": {
+    "miou_on_matched": 0.6771,
+    "dice_on_matched": 0.7971,
+    "n": 52
+   },
+   "region_0.3": {
+    "tp": 58,
+    "fp": 17,
+    "fn": 130,
+    "f1": 0.4411
+   }
+  },
+  "single:M3": {
+   "funnel": [
+    {
+     "tang": "1 tim vung (IoU 0,3)",
+     "n": 58
+    },
+    {
+     "tang": "2 box dung (IoU 0,5)",
+     "n": 52,
+     "ti_le": 0.897
+    },
+    {
+     "tang": "3 mask dung (mask IoU 0,5)",
+     "n": 42,
+     "ti_le": 0.808
+    },
+    {
+     "tang": "4 dung lop",
+     "n": 0,
+     "ti_le": 0.0
+    },
+    {
+     "tang": "5 nguoi chap nhan",
+     "n": null,
+     "ti_le": null
+    }
+   ],
+   "masks": {
+    "miou_on_matched": 0.6514,
+    "dice_on_matched": 0.7773,
+    "n": 52
+   },
+   "region_0.3": {
+    "tp": 58,
+    "fp": 17,
+    "fn": 130,
+    "f1": 0.4411
+   }
+  },
+  "single:M4": {
+   "funnel": [
+    {
+     "tang": "1 tim vung (IoU 0,3)",
+     "n": 58
+    },
+    {
+     "tang": "2 box dung (IoU 0,5)",
+     "n": 52,
+     "ti_le": 0.897
+    },
+    {
+     "tang": "3 mask dung (mask IoU 0,5)",
+     "n": 45,
+     "ti_le": 0.865
+    },
+    {
+     "tang": "4 dung lop",
+     "n": 0,
+     "ti_le": 0.0
+    },
+    {
+     "tang": "5 nguoi chap nhan",
+     "n": null,
+     "ti_le": null
+    }
+   ],
+   "masks": {
+    "miou_on_matched": 0.6771,
+    "dice_on_matched": 0.7971,
+    "n": 52
+   },
+   "region_0.3": {
+    "tp": 58,
+    "fp": 17,
+    "fn": 130,
+    "f1": 0.4411
+   }
+  },
+  "multimask:M0": {
+   "funnel": [
+    {
+     "tang": "1 tim vung (IoU 0,3)",
+     "n": 58
+    },
+    {
+     "tang": "2 box dung (IoU 0,5)",
+     "n": 52,
+     "ti_le": 0.897
+    },
+    {
+     "tang": "3 mask dung (mask IoU 0,5)",
+     "n": 49,
+     "ti_le": 0.942
+    },
+    {
+     "tang": "4 dung lop",
+     "n": 0,
+     "ti_le": 0.0
+    },
+    {
+     "tang": "5 nguoi chap nhan",
+     "n": null,
+     "ti_le": null
+    }
+   ],
+   "masks": {
+    "miou_on_matched": 0.7448,
+    "dice_on_matched": 0.8467,
+    "n": 52
+   },
+   "region_0.3": {
+    "tp": 58,
+    "fp": 17,
+    "fn": 130,
+    "f1": 0.4411
+   }
+  },
+  "multimask:M1": {
+   "funnel": [
+    {
+     "tang": "1 tim vung (IoU 0,3)",
+     "n": 58
+    },
+    {
+     "tang": "2 box dung (IoU 0,5)",
+     "n": 52,
+     "ti_le": 0.897
+    },
+    {
+     "tang": "3 mask dung (mask IoU 0,5)",
+     "n": 40,
+     "ti_le": 0.769
+    },
+    {
+     "tang": "4 dung lop",
+     "n": 0,
+     "ti_le": 0.0
+    },
+    {
+     "tang": "5 nguoi chap nhan",
+     "n": null,
+     "ti_le": null
+    }
+   ],
+   "masks": {
+    "miou_on_matched": 0.5929,
+    "dice_on_matched": 0.734,
+    "n": 52
+   },
+   "region_0.3": {
+    "tp": 58,
+    "fp": 17,
+    "fn": 130,
+    "f1": 0.4411
+   }
+  },
+  "multimask:M2": {
+   "funnel": [
+    {
+     "tang": "1 tim vung (IoU 0,3)",
+     "n": 58
+    },
+    {
+     "tang": "2 box dung (IoU 0,5)",
+     "n": 52,
+     "ti_le": 0.897
+    },
+    {
+     "tang": "3 mask dung (mask IoU 0,5)",
+     "n": 47,
+     "ti_le": 0.904
+    },
+    {
+     "tang": "4 dung lop",
+     "n": 0,
+     "ti_le": 0.0
+    },
+    {
+     "tang": "5 nguoi chap nhan",
+     "n": null,
+     "ti_le": null
+    }
+   ],
+   "masks": {
+    "miou_on_matched": 0.6847,
+    "dice_on_matched": 0.8031,
+    "n": 52
+   },
+   "region_0.3": {
+    "tp": 58,
+    "fp": 17,
+    "fn": 130,
+    "f1": 0.4411
+   }
+  },
+  "multimask:M3": {
+   "funnel": [
+    {
+     "tang": "1 tim vung (IoU 0,3)",
+     "n": 58
+    },
+    {
+     "tang": "2 box dung (IoU 0,5)",
+     "n": 52,
+     "ti_le": 0.897
+    },
+    {
+     "tang": "3 mask dung (mask IoU 0,5)",
+     "n": 44,
+     "ti_le": 0.846
+    },
+    {
+     "tang": "4 dung lop",
+     "n": 0,
+     "ti_le": 0.0
+    },
+    {
+     "tang": "5 nguoi chap nhan",
+     "n": null,
+     "ti_le": null
+    }
+   ],
+   "masks": {
+    "miou_on_matched": 0.6549,
+    "dice_on_matched": 0.7802,
+    "n": 52
+   },
+   "region_0.3": {
+    "tp": 58,
+    "fp": 17,
+    "fn": 130,
+    "f1": 0.4411
+   }
+  },
+  "multimask:M4": {
+   "funnel": [
+    {
+     "tang": "1 tim vung (IoU 0,3)",
+     "n": 58
+    },
+    {
+     "tang": "2 box dung (IoU 0,5)",
+     "n": 52,
+     "ti_le": 0.897
+    },
+    {
+     "tang": "3 mask dung (mask IoU 0,5)",
+     "n": 47,
+     "ti_le": 0.904
+    },
+    {
+     "tang": "4 dung lop",
+     "n": 0,
+     "ti_le": 0.0
+    },
+    {
+     "tang": "5 nguoi chap nhan",
+     "n": null,
+     "ti_le": null
+    }
+   ],
+   "masks": {
+    "miou_on_matched": 0.6847,
+    "dice_on_matched": 0.8031,
+    "n": 52
+   },
+   "region_0.3": {
+    "tp": 58,
+    "fp": 17,
+    "fn": 130,
+    "f1": 0.4411
+   }
+  }
+ },
+ "paired_vs_M0": {
+  "multimask:M0": {
+   "d_miou": -0.0433,
+   "ci95": [
+    -0.0589,
+    -0.0284
+   ]
+  },
+  "multimask:M1": {
+   "d_miou": -0.2382,
+   "ci95": [
+    -0.2691,
+    -0.2088
+   ]
+  },
+  "multimask:M2": {
+   "d_miou": -0.1722,
+   "ci95": [
+    -0.1978,
+    -0.1482
+   ]
+  },
+  "multimask:M3": {
+   "d_miou": -0.1933,
+   "ci95": [
+    -0.215,
+    -0.1721
+   ]
+  },
+  "multimask:M4": {
+   "d_miou": -0.1722,
+   "ci95": [
+    -0.1976,
+    -0.1454
+   ]
+  },
+  "single:M1": {
+   "d_miou": -0.2383,
+   "ci95": [
+    -0.2697,
+    -0.2095
+   ]
+  },
+  "single:M2": {
+   "d_miou": -0.1738,
+   "ci95": [
+    -0.1985,
+    -0.1512
+   ]
+  },
+  "single:M3": {
+   "d_miou": -0.1936,
+   "ci95": [
+    -0.2161,
+    -0.1723
+   ]
+  },
+  "single:M4": {
+   "d_miou": -0.1738,
+   "ci95": [
+    -0.1978,
+    -0.1508
+   ]
+  }
+ }
+}

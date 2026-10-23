@@ -1,0 +1,209 @@
+{
+ "scored_at": "2026-10-23T11:57:43+00:00",
+ "map_config": "S4|two_tier|nolf",
+ "tap": "gold v1 dev (F8.5 CHUA CO) — KHONG ket luan (EXP-044 §0)",
+ "n_proposals": 89,
+ "images_with_proposals": 27,
+ "t_median_s": 0.040996,
+ "configs": {
+  "map_top3": {
+   "n": 61,
+   "tp": 27,
+   "p": 0.4426,
+   "r": 0.1436,
+   "f1": 0.2169,
+   "fp_on_good_images": 0
+  },
+  "v1rank_top3": {
+   "n": 61,
+   "tp": 24,
+   "p": 0.3934,
+   "r": 0.1277,
+   "f1": 0.1928,
+   "fp_on_good_images": 0
+  },
+  "map_top5": {
+   "n": 81,
+   "tp": 28,
+   "p": 0.3457,
+   "r": 0.1489,
+   "f1": 0.2082,
+   "fp_on_good_images": 0
+  },
+  "v1rank_top5": {
+   "n": 81,
+   "tp": 28,
+   "p": 0.3457,
+   "r": 0.1489,
+   "f1": 0.2082,
+   "fp_on_good_images": 0
+  },
+  "gate_s_t_top3": {
+   "n": 42,
+   "tp": 17,
+   "p": 0.4048,
+   "r": 0.0904,
+   "f1": 0.1478,
+   "fp_on_good_images": 0
+  },
+  "s_only_top3": {
+   "n": 61,
+   "tp": 21,
+   "p": 0.3443,
+   "r": 0.1117,
+   "f1": 0.1687,
+   "fp_on_good_images": 0
+  }
+ },
+ "pairs": {
+  "K3 (CHINH)": {
+   "dP": {
+    "obs": -0.0492,
+    "ci95": [
+     -0.1064,
+     0.0
+    ]
+   },
+   "dR": {
+    "obs": -0.016,
+    "ci95": [
+     -0.0362,
+     0.0
+    ]
+   },
+   "dF1": {
+    "obs": -0.0241,
+    "ci95": [
+     -0.0536,
+     0.0
+    ]
+   },
+   "decision": "FAIL"
+  },
+  "K5": {
+   "dP": {
+    "obs": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "dR": {
+    "obs": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "dF1": {
+    "obs": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "decision": "FAIL"
+  },
+  "gate_s_t": {
+   "dP": {
+    "obs": -0.0379,
+    "ci95": [
+     -0.1858,
+     0.1031
+    ]
+   },
+   "dR": {
+    "obs": -0.0532,
+    "ci95": [
+     -0.1037,
+     -0.0127
+    ]
+   },
+   "dF1": {
+    "obs": -0.069,
+    "ci95": [
+     -0.1394,
+     -0.0102
+    ]
+   },
+   "decision": "FAIL"
+  },
+  "s_only": {
+   "dP": {
+    "obs": -0.0984,
+    "ci95": [
+     -0.2419,
+     0.0169
+    ]
+   },
+   "dR": {
+    "obs": -0.0319,
+    "ci95": [
+     -0.0806,
+     0.0053
+    ]
+   },
+   "dF1": {
+    "obs": -0.0482,
+    "ci95": [
+     -0.1203,
+     0.008
+    ]
+   },
+   "decision": "FAIL"
+  }
+ },
+ "decision_main_dev": "FAIL",
+ "auroc_s_on_proposals": {
+  "auroc": 0.6098,
+  "ci95": [
+   0.4234,
+   0.7845
+  ],
+  "n_pos": 29,
+  "n_neg": 60,
+  "auprc": 0.4962
+ },
+ "ranking_auroc_on_proposals": {
+  "map_score": {
+   "auroc": 0.6529,
+   "ci95": [
+    0.5142,
+    0.8012
+   ],
+   "n_pos": 29,
+   "n_neg": 60,
+   "auprc": 0.467
+  },
+  "map_plus_qwen_v1": {
+   "auroc": 0.6529,
+   "ci95": [
+    0.5157,
+    0.793
+   ],
+   "n_pos": 29,
+   "n_neg": 60,
+   "auprc": 0.4369
+  },
+  "delta_v1_minus_map": {
+   "obs": 0.0,
+   "ci95": [
+    -0.1181,
+    0.1194
+   ]
+  },
+  "delta_qwen_minus_map": {
+   "obs": -0.0431,
+   "ci95": [
+    -0.2852,
+    0.1809
+   ]
+  }
+ },
+ "gold_lost_v1rank_vs_map_K3": {
+  "crushed": 1,
+  "spaced_strand": 1,
+  "welded_strand": 1
+ },
+ "sec_per_crop_median": 0.235
+}

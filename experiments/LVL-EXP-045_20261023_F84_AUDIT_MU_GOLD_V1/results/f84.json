@@ -1,0 +1,79 @@
+{
+ "scored_at": "2026-10-23T13:40:46+00:00",
+ "sources": {
+  "qwen_a11_vote2": {
+   "tp": 29,
+   "fp_gold_v1": 82,
+   "n_audited": 71,
+   "picked_of_available": 82,
+   "frac": {
+    "real_defect": 0.9014,
+    "not_defect": 0.0845,
+    "uncertain": 0.0141
+   },
+   "frac_loi_chua_ghi": 0.6479,
+   "p_before": 0.2613,
+   "p_after": 0.7477,
+   "p_after_sens": 0.5794,
+   "frac_gold_co_box_lech": 0.2535
+  },
+  "gpt_s2": {
+   "tp": 58,
+   "fp_gold_v1": 17,
+   "n_audited": 17,
+   "picked_of_available": 17,
+   "frac": {
+    "real_defect": 1.0,
+    "not_defect": 0.0,
+    "uncertain": 0.0
+   },
+   "frac_loi_chua_ghi": 0.8235,
+   "p_before": 0.7733,
+   "p_after": 0.96,
+   "p_after_sens": 0.8933,
+   "frac_gold_co_box_lech": 0.1765
+  },
+  "map_top3": {
+   "tp": 70,
+   "fp_gold_v1": 80,
+   "n_audited": 30,
+   "picked_of_available": 30,
+   "frac": {
+    "real_defect": 0.4667,
+    "not_defect": 0.4333,
+    "uncertain": 0.1
+   },
+   "frac_loi_chua_ghi": 0.1333,
+   "p_before": 0.4667,
+   "p_after": 0.5681,
+   "p_after_sens": 0.5305,
+   "frac_gold_co_box_lech": 0.3333
+  }
+ },
+ "consistency": {
+  "loi_chua_ghi_inside_gold_box_ioa_0.5": [
+   "au0005",
+   "au0018",
+   "au0019",
+   "au0020",
+   "au0023",
+   "au0051",
+   "au0055",
+   "au0056",
+   "au0061",
+   "au0062",
+   "au0064",
+   "au0067",
+   "au0072",
+   "au0089",
+   "au0100",
+   "au0115",
+   "au0118",
+   "au0121",
+   "au0123"
+  ],
+  "n": 19,
+  "note": "nhan Andy giu nguyen; p_after_sens = coi cac muc nay la gold_co_box_lech"
+ },
+ "random_baseline_real_defect": 0.35
+}

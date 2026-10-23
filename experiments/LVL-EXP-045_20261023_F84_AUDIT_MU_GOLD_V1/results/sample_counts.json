@@ -1,0 +1,24 @@
+{
+ "plan": {
+  "qwen_a11_vote2": 82,
+  "gpt_s2": 30,
+  "map_top3": 30,
+  "random": 20
+ },
+ "available_unmatched": {
+  "qwen_a11_vote2": 82,
+  "gpt_s2": 17,
+  "map_top3": 80
+ },
+ "picked": {
+  "qwen_a11_vote2": 82,
+  "gpt_s2": 17,
+  "map_top3": 30
+ },
+ "random": 20,
+ "items_after_merge": 124,
+ "merged_multi_source": 17,
+ "images": 47,
+ "seed": 0,
+ "at": "2026-10-23T11:33:51+00:00"
+}

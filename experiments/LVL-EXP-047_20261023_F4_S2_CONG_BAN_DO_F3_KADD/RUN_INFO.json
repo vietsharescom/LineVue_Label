@@ -1,0 +1,16 @@
+{
+ "exp": "LVL-EXP-047",
+ "command": [
+  "python",
+  "experiments/LVL-EXP-047_20261023_F4_S2_CONG_BAN_DO_F3_KADD/exp047.py"
+ ],
+ "git_commit": "27e53f7863735a13252723ad7d27a1ad511cf593",
+ "git_dirty": true,
+ "python": "3.11.9",
+ "platform": "Windows-10-10.0.26200-SP0",
+ "gpu": "NVIDIA GeForce RTX 2060, 6144 MiB",
+ "started_utc": "2026-10-23T12:15:06+00:00",
+ "log": "runs/LVL-EXP-047/stdout_20261023T121506Z.log",
+ "exit_code": 0,
+ "ended_utc": "2026-10-23T12:15:10+00:00"
+}

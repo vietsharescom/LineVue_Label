@@ -1,0 +1,22 @@
+# LVL-EXP-042 — tham so CHOT TRUOC khi chay (README §2–§3). FID-017 v1.2 §3.5 F5 · T5.
+exp: LVL-EXP-042
+seed: 42
+project_config: configs/projects/linevue.project.yaml      # cong licence model_licences.sam3 (sam3_run.check_licence)
+data:
+  dataset_card: LVL-DS-002
+  root: data/clean/LineVue_v1
+  gold_dev: gold_andy_v1 (qua exp041.gold_dev — cung hash b1467104…)   # 50 anh gold_dev; KHONG dung inspection_14 / gold_final
+  s2: runs/LVL-EXP-038/gpt_crop.jsonl                       # box GPT S2 (exp041._s2_preds)
+segmenter: {name: sam3_tracker, model_id: facebook/sam3, model_dir: "D:/Auto_Label/models/sam3", precision: fp16}
+modes: [M0, M1, M2, M3, M4]                                 # src/lvl/sam3_mode.py
+variants: [single, multimask]                               # 1 mask / box (hien tai) · multimask -> chon iou_scores cao nhat
+gpu_check:
+  iou_min: 0.9                                              # T5 tang 2 (FID-017 §3.5)
+  m0_images: 5
+  m0_iou_min: 0.99
+  synthetic_rects:                                          # x1 y1 x2 y2 tren nen phang 1920 x 1080
+    giua_nho: [900, 500, 942, 530]
+    cham_mep: [1880, 1050, 1915, 1078]
+    lon_bi_chan: [700, 200, 1000, 900]
+    doc_manh: [950, 120, 964, 980]
+score: {n_boot: 2000}

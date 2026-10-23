@@ -1,0 +1,68 @@
+{
+ "checked_at": "2026-10-23T04:16:39+00:00",
+ "n_images": 50,
+ "n_good": 5,
+ "n_gold_boxes": 188,
+ "n_gold_with_mask": 188,
+ "n_s2_boxes": 75,
+ "gold_by_size": {
+  "lon_>180": 39,
+  "nho_<43": 19,
+  "vua_43-180": 130
+ },
+ "plans": {
+  "M0": {
+   "n": 263,
+   "clamped": 0,
+   "shifted": 0,
+   "k_min": 0.525,
+   "k_max": 0.605
+  },
+  "M1": {
+   "n": 263,
+   "clamped": 94,
+   "shifted": 0,
+   "k_min": 0.933,
+   "k_max": 19.765
+  },
+  "M2": {
+   "n": 263,
+   "clamped": 77,
+   "shifted": 164,
+   "k_min": 0.933,
+   "k_max": 3.938
+  },
+  "M3": {
+   "n": 263,
+   "clamped": 22,
+   "shifted": 105,
+   "k_min": 0.933,
+   "k_max": 3.938
+  },
+  "M4": {
+   "n": 263,
+   "clamped": 77,
+   "shifted": 164,
+   "k_min": 0.933,
+   "k_max": 3.938
+  }
+ },
+ "kf5b_a3_a4_same_boxes": true,
+ "kf5b_recomputed": {
+  "A3": {
+   "miou_on_matched": 0.7062,
+   "dice_on_matched": 0.8206,
+   "n": 14
+  },
+  "A4": {
+   "miou_on_matched": 0.6216,
+   "dice_on_matched": 0.7544,
+   "n": 14
+  }
+ },
+ "kf5b_expected": {
+  "A3": 0.71,
+  "A4": 0.62
+ },
+ "kf5b_ok": true
+}

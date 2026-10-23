@@ -122,3 +122,41 @@ def test_decide_fp16_wording():
     assert qv.decide_fp16([0.01, 0.06]) == "NF4_HARM"
     assert qv.decide_fp16([-0.02, 0.02]) == "NO_LARGE_EFFECT"
     assert qv.decide_fp16([-0.06, 0.07]) == qv.INCONCLUSIVE
+
+
+# ------------------------------------------------------------------ F8.4 audit mu (T9: gop box chong nhau, source_ids du, ngau nhien khong cham, an nguon)
+def _it(i, box, src, sid):
+    return {"image_id": i, "box": box, "source": src, "source_id": sid}
+
+
+def test_audit_merge_overlapping_sources_one_item_with_all_source_ids():
+    items = [_it("a", [100, 100, 40, 40], "qwen", "q1"), _it("a", [102, 101, 40, 40], "gpt", "g1"),
+             _it("a", [105, 105, 20, 20], "map", "m1"),                  # IoA 1 voi box dau (nam trong) -> gop
+             _it("a", [500, 500, 30, 30], "map", "m2"), _it("b", [100, 100, 40, 40], "gpt", "g2")]
+    m = qv.audit_merge(items)
+    assert len(m) == 3
+    big = next(x for x in m if x["image_id"] == "a" and len(x["source_ids"]) > 1)
+    assert sorted(big["source_ids"]) == ["g1", "m1", "q1"] and big["sources"] == ["gpt", "map", "qwen"]
+    assert sum(len(x["source_ids"]) for x in m) == len(items)              # khong mat / nhan doi nguon
+
+
+def test_audit_merge_transitive_and_separate_images():
+    items = [_it("a", [0, 0, 10, 10], "s1", "x1"), _it("a", [3, 0, 10, 10], "s2", "x2"), _it("a", [6, 0, 10, 10], "s3", "x3")]
+    m = qv.audit_merge(items, iou_thr=0.5, ioa_thr=0.7)
+    # x1~x2 (IoU 7/13 = 0,54) va x2~x3 (0,54); x1, x3 IoU 4/16 -> van mot muc qua bac cau
+    assert len(m) == 1 and sorted(m[0]["source_ids"]) == ["x1", "x2", "x3"]
+
+
+def test_audit_random_must_not_touch_other_boxes():
+    assert qv.audit_random_ok([0, 0, 10, 10], [[50, 50, 10, 10]])
+    assert not qv.audit_random_ok([0, 0, 10, 10], [[5, 5, 10, 10]])
+
+
+def test_audit_shuffle_reproducible_and_cvat_view_hides_sources():
+    m = qv.audit_merge([_it("a", [0, 0, 10, 10], "qwen", "q1"), _it("b", [0, 0, 10, 10], "gpt", "g1")])
+    r = [{"image_id": "c", "box": [1, 1, 5, 5], "source_id": "r1"}]
+    s1, s2 = qv.audit_shuffle(m, r, seed=0), qv.audit_shuffle(m, r, seed=0)
+    assert s1 == s2 and len(s1) == 3 and len({t["audit_id"] for t in s1}) == 3
+    view = qv.audit_cvat_view(s1)
+    assert all(set(v) == {"audit_id", "image_id", "box"} for v in view)
+    assert "qwen" not in str(view) and "gpt" not in str(view) and "random" not in str(view)

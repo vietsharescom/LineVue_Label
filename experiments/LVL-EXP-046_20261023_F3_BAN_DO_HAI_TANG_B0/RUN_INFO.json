@@ -1,0 +1,17 @@
+{
+ "exp": "LVL-EXP-046",
+ "command": [
+  "python",
+  "experiments/LVL-EXP-046_20261023_F3_BAN_DO_HAI_TANG_B0/exp046.py",
+  "sweep"
+ ],
+ "git_commit": "27e53f7863735a13252723ad7d27a1ad511cf593",
+ "git_dirty": true,
+ "python": "3.11.9",
+ "platform": "Windows-10-10.0.26200-SP0",
+ "gpu": "NVIDIA GeForce RTX 2060, 6144 MiB",
+ "started_utc": "2026-10-23T12:17:21+00:00",
+ "log": "runs/LVL-EXP-046/stdout_20261023T121721Z.log",
+ "exit_code": 0,
+ "ended_utc": "2026-10-23T12:17:39+00:00"
+}

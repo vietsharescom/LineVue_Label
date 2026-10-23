@@ -1,0 +1,83 @@
+{
+ "diag_at": "2026-10-23T04:51:33+00:00",
+ "gold_vs_exp038_sam3_candidate": {
+  "n": 188,
+  "median_iou": 1.0,
+  "n_iou_ge_0.99": 186,
+  "n_iou_lt_0.5": 2
+ },
+ "per_mode_gold_box": {
+  "M0": {
+   "area_ratio": 0.952,
+   "pixel_precision": 0.9511,
+   "pixel_recall": 0.9016,
+   "outside_box": 0.0043
+  },
+  "M1": {
+   "area_ratio": 0.6834,
+   "pixel_precision": 0.9506,
+   "pixel_recall": 0.6199,
+   "outside_box": 0.0
+  },
+  "M2": {
+   "area_ratio": 0.7972,
+   "pixel_precision": 0.9278,
+   "pixel_recall": 0.7294,
+   "outside_box": 0.0033
+  },
+  "M3": {
+   "area_ratio": 0.7761,
+   "pixel_precision": 0.9369,
+   "pixel_recall": 0.7066,
+   "outside_box": 0.0012
+  },
+  "M4": {
+   "area_ratio": 0.7972,
+   "pixel_precision": 0.9278,
+   "pixel_recall": 0.7294,
+   "outside_box": 0.0033
+  }
+ },
+ "near_empty_lt10pct_box": {
+  "single:M0": [
+   3,
+   263
+  ],
+  "single:M1": [
+   8,
+   263
+  ],
+  "single:M2": [
+   5,
+   263
+  ],
+  "single:M3": [
+   1,
+   263
+  ],
+  "single:M4": [
+   5,
+   263
+  ],
+  "multimask:M0": [
+   3,
+   263
+  ],
+  "multimask:M1": [
+   8,
+   263
+  ],
+  "multimask:M2": [
+   5,
+   263
+  ],
+  "multimask:M3": [
+   1,
+   263
+  ],
+  "multimask:M4": [
+   5,
+   263
+  ]
+ }
+}

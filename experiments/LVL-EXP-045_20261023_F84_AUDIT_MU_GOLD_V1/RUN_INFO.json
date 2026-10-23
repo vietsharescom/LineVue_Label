@@ -1,0 +1,17 @@
+{
+ "exp": "LVL-EXP-045",
+ "command": [
+  "python",
+  "experiments/LVL-EXP-045_20261023_F84_AUDIT_MU_GOLD_V1/exp045.py",
+  "score"
+ ],
+ "git_commit": "27e53f7863735a13252723ad7d27a1ad511cf593",
+ "git_dirty": true,
+ "python": "3.11.9",
+ "platform": "Windows-10-10.0.26200-SP0",
+ "gpu": "NVIDIA GeForce RTX 2060, 6144 MiB",
+ "started_utc": "2026-10-23T13:40:44+00:00",
+ "log": "runs/LVL-EXP-045/stdout_20261023T134044Z.log",
+ "exit_code": 0,
+ "ended_utc": "2026-10-23T13:40:46+00:00"
+}

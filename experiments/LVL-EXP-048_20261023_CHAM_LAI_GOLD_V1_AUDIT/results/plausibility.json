@@ -1,0 +1,87 @@
+{
+ "n_images": 50,
+ "gold_boxes": 188,
+ "cable_area_px_median": 329206,
+ "sources": {
+  "qwen_a11_vote2": {
+   "boxes": 111,
+   "fp": 82,
+   "fp_share_of_boxes": 0.739,
+   "fp_per_image": 1.64,
+   "images_with_fp": 35,
+   "fp_box_area_median_px": 598,
+   "tp_box_area_median_px": 2684,
+   "fp_cover_of_cable_mean": 0.0577
+  },
+  "gpt_s2": {
+   "boxes": 75,
+   "fp": 17,
+   "fp_share_of_boxes": 0.227,
+   "fp_per_image": 0.34,
+   "images_with_fp": 13,
+   "fp_box_area_median_px": 42120,
+   "tp_box_area_median_px": 3557,
+   "fp_cover_of_cable_mean": 0.1052
+  },
+  "map_top3": {
+   "boxes": 150,
+   "fp": 80,
+   "fp_share_of_boxes": 0.533,
+   "fp_per_image": 1.6,
+   "images_with_fp": 41,
+   "fp_box_area_median_px": 4324,
+   "tp_box_area_median_px": 6486,
+   "fp_cover_of_cable_mean": 0.0311
+  }
+ },
+ "gold_box_area_median_px": 3649,
+ "gold_cover_of_cable_mean": 0.097,
+ "real_rate_by_size": {
+  "co Qwen|lon ≥ 6.000": {
+   "n": 9,
+   "real": 7,
+   "rate": 0.778
+  },
+  "co Qwen|nho <1.500 px²": {
+   "n": 55,
+   "real": 51,
+   "rate": 0.927
+  },
+  "co Qwen|vua 1.500–6.000": {
+   "n": 7,
+   "real": 6,
+   "rate": 0.857
+  },
+  "khac|lon ≥ 6.000": {
+   "n": 10,
+   "real": 8,
+   "rate": 0.8
+  },
+  "khac|nho <1.500 px²": {
+   "n": 4,
+   "real": 4,
+   "rate": 1.0
+  },
+  "khac|vua 1.500–6.000": {
+   "n": 19,
+   "real": 7,
+   "rate": 0.368
+  },
+  "random|lon ≥ 6.000": {
+   "n": 6,
+   "real": 1,
+   "rate": 0.167
+  },
+  "random|nho <1.500 px²": {
+   "n": 1,
+   "real": 0,
+   "rate": 0.0
+  },
+  "random|vua 1.500–6.000": {
+   "n": 13,
+   "real": 6,
+   "rate": 0.462
+  }
+ },
+ "random_box_area_median_px": 3459
+}

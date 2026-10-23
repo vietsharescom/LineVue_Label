@@ -1,0 +1,55 @@
+{
+ "GT1_gold_andy": {
+  "n": 188,
+  "by_size": {
+   "lớn 6.000–30.000": 48,
+   "rất nhỏ < 1.500 px² (< ~39 × 39)": 28,
+   "rất lớn ≥ 30.000": 7,
+   "vừa 1.500–6.000": 105
+  },
+  "by_class": {
+   "crushed": 73,
+   "long_scratch": 56,
+   "spaced_strand": 36,
+   "deposit": 12,
+   "other": 8,
+   "welded_strand": 3
+  },
+  "box_from": {
+   "derived_from_mask": 188
+  },
+  "median_wh": [
+   43.0,
+   92.0
+  ]
+ },
+ "GT2_added": {
+  "n": 59,
+  "by_size": {
+   "rất nhỏ < 1.500 px² (< ~39 × 39)": 44,
+   "lớn 6.000–30.000": 3,
+   "vừa 1.500–6.000": 10,
+   "rất lớn ≥ 30.000": 2
+  },
+  "by_source": {
+   "Qwen": 39,
+   "GPT S2": 8,
+   "bản đồ": 2,
+   "ngẫu nhiên": 3,
+   "GPT S2+Qwen": 5,
+   "bản đồ+Qwen": 1,
+   "GPT S2+bản đồ+Qwen": 1
+  },
+  "inside_gold_box": 19,
+  "median_wh": [
+   13,
+   29
+  ]
+ },
+ "rulers": {
+  "GT1 = gold v1": 188,
+  "GT2 = A": 247,
+  "A_sens": 228,
+  "A_strict": 196
+ }
+}

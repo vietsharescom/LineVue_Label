@@ -191,5 +191,58 @@ def decide_fp16(df1_ci, narrow=0.03):
     return INCONCLUSIVE
 
 
+# ------------------------------------------------------------------ F8.4 audit mu gold v1 (FID-017 §3.9; CONS-040 §2e Y13)
+AUDIT_LABELS = ("real_defect", "not_defect", "uncertain")
+
+
+def audit_merge(items, iou_thr=0.5, ioa_thr=0.7):
+    """items: [{image_id, box xywh, source, source_id}] (khong co vung ngau nhien). Box cung anh chong nhau (IoU >= iou_thr hoac
+    IoA >= ioa_thr) -> MOT muc duyet; gop bac cau (A~B, B~C -> mot muc). Box dai dien = box dau tien theo thu tu dau vao.
+    -> [{image_id, box, source_ids: [...], sources: [...]}] — source_ids / sources chi luu ngoai CVAT."""
+    out = []
+    by_img = {}
+    for k, it in enumerate(items):
+        by_img.setdefault(it["image_id"], []).append(k)
+    for i, ks in by_img.items():
+        parent = {k: k for k in ks}
+
+        def find(k):
+            while parent[k] != k:
+                parent[k] = parent[parent[k]]
+                k = parent[k]
+            return k
+        for a_ in range(len(ks)):
+            for b_ in range(a_ + 1, len(ks)):
+                a, b = items[ks[a_]]["box"], items[ks[b_]]["box"]
+                if iou(a, b) >= iou_thr or ioa(a, b) >= ioa_thr:
+                    parent[find(ks[b_])] = find(ks[a_])
+        groups = {}
+        for k in ks:
+            groups.setdefault(find(k), []).append(k)
+        for g in sorted(groups.values()):
+            out.append({"image_id": i, "box": list(items[g[0]]["box"]),
+                        "source_ids": [items[k]["source_id"] for k in g], "sources": sorted({items[k]["source"] for k in g})})
+    return out
+
+
+def audit_random_ok(box, others, ioa_max=0.1):
+    """Vung ngau nhien hop le khi khong cham box nao khac (IoA < ioa_max)."""
+    return all(ioa(box, o) < ioa_max for o in others)
+
+
+def audit_shuffle(merged, randoms, seed=0):
+    """Tron muc da gop + vung ngau nhien theo seed -> [{audit_id, image_id, box, source_ids, sources}] (audit_id an nguon)."""
+    allm = list(merged) + [{"image_id": r["image_id"], "box": list(r["box"]), "source_ids": [r["source_id"]],
+                            "sources": ["random"]} for r in randoms]
+    order = np.random.default_rng(seed).permutation(len(allm))
+    return [{"audit_id": f"au{n:04d}", **allm[j]} for n, j in enumerate(order)]
+
+
+def audit_cvat_view(items):
+    """Phan dua vao CVAT: CHI audit_id + anh + box (khong ten nguon, khong source_ids)."""
+    return [{"audit_id": t["audit_id"], "image_id": t["image_id"], "box": t["box"]} for t in items]
+
+
 __all__ = ["PASS", "FAIL", "INCONCLUSIVE", "iou", "ioa", "touches", "square_crop", "box_in_crop", "unrotate90_rel1000",
-           "yes_no_score", "auroc", "auprc", "auroc_ci", "auroc_delta_ci", "decide_q0", "decide_q1", "decide_cascade", "decide_fp16"]
+           "yes_no_score", "auroc", "auprc", "auroc_ci", "auroc_delta_ci", "decide_q0", "decide_q1", "decide_cascade", "decide_fp16",
+           "AUDIT_LABELS", "audit_merge", "audit_random_ok", "audit_shuffle", "audit_cvat_view"]

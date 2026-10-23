@@ -1,0 +1,26 @@
+# LVL-EXP-043 — FID-017 v1.2 §3.9 F8.3 (a): bo phan loai nhe tren embedding Qwen DONG BANG. Tham so CHOT TRUOC khi chay.
+exp: LVL-EXP-043
+seed: 43
+uses_config: experiments/LVL-EXP-041_20261020_CHAY_LAI_E2E_LINEVUE_KIEM_DAU_VAO/config.yaml   # model Qwen3-VL-4B NF4, data root, manifest
+train:
+  reviewed: projects/linevue/data/labels/reviewed/s1b002.json   # 57 vet Andy duyet (train_fit) = DUONG
+  drafts: projects/linevue/data/drafts/s1b002.json              # nhap Qwen tu nhien Andy XOA = AM KHO (bo nhap cai loi injected)
+  random_per_image: 2                                            # am phu: o ngau nhien tren mask cap, khong cham nhan / nhap
+  exclude_near_dup_dhash: 6                                      # bo anh train co dHash <= 6 voi bat ky anh gold_dev (F0 tang 3)
+eval:
+  q0_items: runs/LVL-EXP-041/q0_items.json                       # CUNG o / box Q0 (188 duong · 184 N1 · 100 N2), gold_dev
+  q0_scores: runs/LVL-EXP-041/q0_qwen.jsonl                      # diem zero-shot s da luu (bien the M, nf4) — doi chieu tai lap
+feature:
+  crop: "Q0: o vuong 4x canh dai, 128-640 px, dich vao trong -> 448², khung do 2 px (bien the M)"
+  prompt: Q0_PROMPTS.M (exp041)
+  layers: [-1, -9]                                               # chinh: lop cuoi; phu: lop -9 — vector tai VI TRI CUOI prompt
+classifier:
+  kind: logistic_regression_l2
+  standardize: fit_on_train_only
+  class_weight: balanced
+  C_grid: [0.001, 0.01, 0.1, 1.0]                                # chon bang leave-one-run-out CV tren TRAIN (AUROC), khong nhin eval
+decision:                                                        # ba trang thai, so zero-shot s tren CUNG muc eval (pos vs N1)
+  pass: "can duoi KTC 95 % ΔAUROC > 0"
+  fail: "can tren KTC 95 % ΔAUROC < +0.02"
+  else: INCONCLUSIVE
+bootstrap: {n: 2000, unit: physical_unit_id}
