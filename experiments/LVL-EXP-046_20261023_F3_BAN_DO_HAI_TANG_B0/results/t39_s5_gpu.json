@@ -1,0 +1,12 @@
+{
+ "src": "S5 AnomalyCLIP zero-shot (nhu EXP-031)",
+ "checkpoint": "checkpoints/9_12_4_multiscale_visa/epoch_15.pth",
+ "checkpoint_sha256": "415c5dcb52668b8c33fb9c1a351c686d632b919df5b384d63fa9ce7a2338ced4",
+ "n_eval": 21,
+ "t_total_s": 135.5,
+ "vram_peak_mb": 5046.8,
+ "reproduce_vs_exp031": {
+  "n": 7,
+  "max_abs": 0.0
+ }
+}

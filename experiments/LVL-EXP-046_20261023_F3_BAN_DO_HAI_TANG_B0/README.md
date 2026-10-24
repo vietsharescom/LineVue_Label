@@ -1,5 +1,5 @@
 # LVL-EXP-046 — F3 bản đồ bất thường: ngưỡng hai tầng (B0) · C2 quét ngưỡng · C5 / T10 độ mịn lưới · S5 AnomalyCLIP · chuẩn bị B1
-ID: LVL-EXP-046 | Version: v0.12 | Status: APPROVED | Date: 2026-10-23
+ID: LVL-EXP-046 | Version: v0.17 | Status: APPROVED | Date: 2026-10-23
 Truy vết: SRS-CS-005 · SRS-ST1-002 · [FID-017 v1.3](../../docs/features/LVL-FID-017_20261022_CAI_THIEN_NGUON_NHAP_LOCAL_LINEVUE.md) §3.3 F3 + T3 (**luật: kho, hiệu chỉnh, hai tầng, lọc dài, phép đo, luật dừng — ở đó, không chép lại**) · [EXP-031](../LVL-EXP-031_20261017_FID013_VONG1_DINOV2_PATCHCORE_ANOMALYCLIP/README.md) (bản đồ) · [RPT-025](../../docs/records/reports/LVL-RPT-025_20261023_KE_HOACH_UU_TIEN_QWEN_FID017/README.md) bước 4 / 9 · Andy #1484 "làm đi, thử nghiệm ra kết quả" · QĐ 105 (GT2) / 107 (ưu tiên B1 / B2, khoá lưới)
 Owner: Andy Phan | Author: Claude | Chạy: `python scripts/run_exp.py LVL-EXP-046 -- python experiments/LVL-EXP-046_20261023_F3_BAN_DO_HAI_TANG_B0/exp046.py` | Phần nặng: `runs/LVL-EXP-046/` (ngoài git)
 
@@ -138,8 +138,67 @@ Bản đồ S5 EXP-031 đã lưu (lưới 23 × 42, zero-shot, checkpoint `_visa
 - **Kết luận kho Hydro: KHÔNG ĐẠT** — cả Hc và Hs kém B0 rất xa ở mọi nguồn (F1 giảm ~60 %, spaced strand gần mất hết); khớp bề rộng sợi (Hs) không hơn khớp bề rộng cáp (Hc). Chuẩn hoá hướng / nền / ánh sáng / cỡ **không bù được khác loại cáp** (Hydro ~8,5 sợi mảnh / cáp, bước bện khác vs LineVue ~4,7 sợi to): kho Hydro làm mọi vùng LineVue "lạ" như nhau → xếp hạng mất ý nghĩa. Ensemble còn ~0,2 chủ yếu nhờ S5 (zero-shot, không dùng kho).
 - **Hệ quả:** kho "bình thường" phải là **cáp LineVue** → quay lại hướng làm sạch B0 (B2 tự động trên B0, hoặc dùng ảnh có vết nhưng bỏ patch trong box Andy vẽ — task 39 đã có 70 box) — RPT-025.
 
+### 4h. B2 tự động trên toàn kho B0 — kiểm bằng 70 box `vet` task 39 (CT-065 (a)+(b), Andy #1560 "ok"; V0 2026-10-24 13:18 UTC, `exp046.py b2_audit`, [results/b2_audit.json](results/b2_audit.json); bản đồ khoảng cách `runs/LVL-EXP-046/b2_audit_dmaps.npz`)
+- **Cách đo:** kho S3 DINOv2 B0 đúng cấu hình EXP-031 (526 ảnh, 10 % patch, seed 0 → 272.468 patch) → `anomaly_region.b2_keep` (phân vị 99,5; khoảng cách tới patch gần nhất của **ảnh khác**; ngưỡng 0,4168; bỏ 1.363 patch). Thước = 21 ảnh khách "good" Andy vẽ 70 box `vet` (pull 03:33 UTC; ảnh gốc = bgfill 1920 × 1080, không đổi toạ độ). Patch "trong box" = tâm patch trong box và trên mask cáp; "ngoài box" = trên cáp, ngoài mọi box. Đối chứng: 3 ảnh Andy xác minh `lanh`.
+
+| Phép đo | Trong box | Ngoài box (cùng ảnh) |
+|---|---|---|
+| Patch kho **thật** của ảnh có vết bị B2 bỏ | **4 / 364 (1,1 %)** | 14 / 812 (1,7 %) |
+| Mọi patch cáp có khoảng cách > ngưỡng B2 | 2,8 % (4.878 patch) | 2,0 % (12.402 patch) |
+| AUROC khoảng cách: trong vs ngoài box | **0,529** | — |
+
+- Theo box: 26 / 70 box có ≥ 1 patch vượt ngưỡng (box lớn nhiều patch nên dễ "trúng" ngẫu nhiên — không phải bằng chứng); chỉ **6 / 70** box có ≥ 50 % patch vượt. Theo lớp (≥ 1 patch): crushed 16 / 35 · long scratch 4 / 22 · deposit 3 / 4 · spaced 1 / 4 · other 0 / 3 · welded 1 / 1 · broken 1 / 1. Ảnh đối chứng `lanh`: 0,5 % / 1,2 % / 2,6 % patch vượt ngưỡng — ngang ngoài box.
+- **Kết luận B2 (S3): KHÔNG ĐẠT** — B2 **không phân biệt** patch vết với patch lành (AUROC 0,53 ≈ ngẫu nhiên; patch trong box bị bỏ ít hơn ngoài box). Giải thích (V3, suy luận): kho nhiễm vết ~88 % → mỗi patch vết luôn có patch vết **giống nó ở ảnh khác** trong kho → khoảng cách nhỏ → B2 (lọc ngoại lai) không thấy; B2 chỉ làm được khi vết là thiểu số. Chưa chạy S4 PatchCore (cùng nguyên lý kNN nên không kỳ vọng khác — chưa đo).
+- **Hệ quả:** không chạy F3 lại với B2 (bước (c) CT-065 không còn ý nghĩa). Hướng còn lại cần Andy duyệt trước khi làm (bổ sung FID-017 §3.3): dùng 70 box làm **mẫu vết** — bỏ khỏi kho mọi patch giống patch trong box (lan ra toàn B0), hoặc làm tiếp B1 bằng tag (không vẽ box).
+
+### 4i. B3 — bỏ khỏi kho B0 patch giống mẫu vết 70 box (FID-017 v1.6 §3.3, Andy #1561; V0 2026-10-24 13:27 UTC, `exp046.py b3_gpu`, [results/b3_gpu.json](results/b3_gpu.json))
+- **Luật ghi trước** (FID v1.6, viết trước khi chạy): mẫu vết E = patch S3 DINOv2 (lưới 54 × 96) tâm trong box `vet` + trên cáp (4.878 patch, 21 ảnh); `sim` = cos lớn nhất tới E của **ảnh khác** (LOO theo ảnh); **cổng: AUROC `sim` trong box vs cáp ngoài box (12.402 patch) ≥ 0,65**, không qua → dừng.
+- **Kết quả: AUROC LOO 0,566 < 0,65 → B3 KHÔNG ĐẠT, dừng** — không làm sạch kho, không chạy F3. Tại τ = phân vị 90 ngoài box (cos 0,9695): bắt 15,0 % patch trong box khi bỏ 10,0 % patch ngoài box (gần ngẫu nhiên).
+- **Đọc cùng §4h (V3, suy luận):** cả khoảng cách tới kho (B2, AUROC 0,529) lẫn độ giống mẫu vết ảnh khác (B3, 0,566) đều gần ngẫu nhiên → đặc trưng **patch DINOv2-small ở cỡ này không tách vết Andy vẽ khỏi cáp lành** — làm sạch kho theo đặc trưng S3 không khả thi, và nhiễm kho có thể **không phải** nguyên nhân chính S3 bỏ sót. Giới hạn: box bao trọn vùng lỗi (DEC-001) nên "trong box" lẫn nhiều patch sợi lành → AUROC bị pha loãng; chưa thử S4 (WRN50) / S5 (AnomalyCLIP).
+
+### 4j. Thước 70 box cho S3 / S4 / S5 — nguồn nào "thấy" vết LineVue (FID-017 v1.7 §3.3, Andy #1562; V0 2026-10-24 14:02 UTC, [results/t39_score.json](results/t39_score.json))
+- **Cách đo (ghi trước, FID v1.7):** 21 ảnh / 70 box `vet` task 39; lưới 23 × 42; ô cáp tâm trong box vs ô cáp ngoài box → AUROC; ảnh được chấm **loại khỏi kho của chính nó** — S3: kNN bỏ patch cùng ảnh (`b2_audit`) · S4: PatchCore kho B0 (2,32 triệu patch → coreset 232.038), bỏ bộ nhớ cùng ảnh (`t39_maps_gpu.py s4`, [results/t39_s4_gpu.json](results/t39_s4_gpu.json)) · S5: AnomalyCLIP zero-shot (`t39_maps_gpu.py s5`; 7 ảnh có sẵn ở EXP-031 tái lập lệch 0,0 — [results/t39_s5_gpu.json](results/t39_s5_gpu.json)). Ngưỡng "thấy vết" AUROC ≥ 0,65.
+
+| Nguồn | AUROC gộp | TB theo ảnh | Ảnh ≥ 0,65 | Thấy vết? | crushed (35) | long scratch (22) | spaced (4) | deposit (4) |
+|---|---|---|---|---|---|---|---|---|
+| S3 DINOv2 | 0,552 | 0,493 | 3 / 21 | **không** | 0,757 | 0,548 | 0,372 | 0,560 |
+| S4 PatchCore | 0,668 | 0,602 | 8 / 21 | có (sát ngưỡng) | 0,670 | 0,631 | 0,618 | 0,654 |
+| **S5 AnomalyCLIP** | **0,747** | **0,671** | **10 / 21** | **có** | 0,719 | **0,742** | **0,675** | 0,595 |
+
+- **Kết luận:** **S5 AnomalyCLIP thấy vết LineVue tốt nhất** (không cần kho — không chịu nhiễm B0), S4 vừa qua ngưỡng, **S3 gần ngẫu nhiên** (trừ crushed). Khớp §4e (S5 nguồn đơn tốt nhất trên GT2) bằng một **thước độc lập** (Andy vẽ mù, ảnh ngoài gold_dev). Theo lớp số box nhỏ (spaced / deposit 4 box) — chỉ định hướng.
+- **Hệ quả (đề xuất, chờ Andy):** (1) ensemble đề xuất **nghiêng về S5 (+ S4)**, S3 giảm trọng số / bỏ — phải đo lại trên GT2 trước khi đổi (FID §3.3 chọn trên dev, K3) · (2) làm sạch kho chỉ còn ý nghĩa với S4 (S4 thấy vết 0,67) — cổng B3 trên đặc trưng S4 nếu Andy muốn · (3) S3 kNN không đáng đầu tư thêm.
+
+### 4k. Proposal S4 PatchCore + S5 AnomalyCLIP (QĐ 112, Andy #1563; V0 2026-10-24 14:10 UTC, `b1_score`, [results/b1_score.json](results/b1_score.json) · [results/b1_score.md](results/b1_score.md))
+- Cách gộp giữ nguyên (hạng phân vị trong từng nguồn → NMS → top K), kho B0, hiệu chỉnh 41 ảnh; dev 50 ảnh GT2. Chạy lại `b1_score`: 30 cấu hình cũ **trùng từng số** với lần trước (kiểm bằng lệnh); thêm 9 cấu hình S4 + S5. Đề xuất S4 + S5 top 10 cho Qwen: `runs/LVL-EXP-046/proposals_s45_B0_old.json`.
+
+| Kho B0 · chế độ | F1 GT2: S3 + S4 + S5 → **S4 + S5** | Recall spaced (GT1) | FP / ảnh Good 114 |
+|---|---|---|---|
+| cũ top 3 | 0,358 → **0,353** | 0,389 → **0,417** | 3,00 → 3,00 |
+| cũ top 5 | 0,363 → **0,368** | 0,528 → **0,611** | 4,98 → 4,92 |
+| hai tầng top 3 | 0,206 → **0,220** | 0,194 → 0,194 | 0,65 → **0,54** |
+
+- **Đọc:** bỏ S3 **không mất gì** về F1 (chênh ±0,01, trong nhiễu dev — chưa có KTC) và **tăng recall spaced strand** (top 5: 0,53 → 0,61); hai tầng ít nháp sai hơn. Khớp §4j (S3 không thấy vết). Dev dùng nhiều lần (`SPLIT_UNVERIFIED`) → chỉ xếp hạng nội bộ (K3), xác nhận trên GT3 / task 38.
+
+### 4l. Vì sao đề xuất Q3 tốt hơn `b1_score` — giữ 3 vùng / nguồn (Andy #1565; V0 2026-10-24 14:30 UTC, `exp046.py q3style`, [results/q3style.json](results/q3style.json))
+- **Tách nguyên nhân** (dev 50 ảnh, GT2): Q3 (EXP-041 `_q3_props`) = box thô EXP-038 + lọc tâm trong mask cáp nới 20 px + dài ≤ 0,6 nhịp cáp; `b1_score` = `legacy_boxes(max_regions=10)` không lọc. Biến thể: lọc bật / tắt (raw và legacy) · legacy giữ 3 vùng.
+- **Kết quả:** bộ lọc tâm / dài **không đổi gì** (cùng số ở mọi biến thể). Khác biệt **chỉ do số vùng giữ lại mỗi nguồn**: EXP-038 `s35.max_regions = 3`, `b1_score` = 10. `legacy_boxes(max_regions=3)` **trùng box EXP-038 50 / 50 ảnh** và tái lập đúng Q3 (F1 GT2 top 3 / top 5 = 0,363 / 0,391). Giữ 10 vùng → mỗi nguồn thêm vùng yếu, hạng phân vị gộp kém cân bằng giữa nguồn.
+
+| Proposal (B0, dev GT2) | F1 top 3 | **F1 top 5** | spaced top 5 (GT1) |
+|---|---|---|---|
+| S3 + S4 + S5, 10 vùng / nguồn (`b1_score`, §4k) | 0,358 | 0,363 | 0,528 |
+| S4 + S5, 10 vùng / nguồn (§4k) | 0,353 | 0,368 | 0,611 |
+| S3 + S4 + S5, 3 vùng / nguồn (= Q3) | 0,363 | 0,391 | 0,611 |
+| **S4 + S5, 3 vùng / nguồn (QĐ 112, Q3-style)** | 0,358 | **0,402** | **0,667** |
+
+- **Kết luận:** proposal QĐ 112 dựng đúng = **S4 + S5, 3 vùng / nguồn** → tốt nhất khi chỉ dùng bản đồ (top 5 0,402). Số `b1_score` (§4f–§4k) đều dùng 10 vùng — so sánh **giữa các kho** vẫn công bằng (cùng cách dựng) nhưng mức tuyệt đối thấp hơn cách dựng Q3. Đề xuất top 10: `runs/LVL-EXP-046/proposals_s45q3_B0.json` (282 box). Qwen trên đề xuất này: [EXP-048 §4e](../LVL-EXP-048_20261023_CHAM_LAI_GOLD_V1_AUDIT/README.md).
+
 ## 5. Kết luận: MỘT PHẦN (B0 qua luật dừng) · C2 / C5 / T10 KHÔNG ĐẠT
 - **Giá trị chính (Andy #1535):** C5 / T10 **bác bỏ** giả thuyết "vết nhỏ vì ô bản đồ quá lớn" — tăng độ phân giải, bước ½ ô, đa tỉ lệ đều không giúp (S3 và S4) → **khoá lưới 23 × 42** (QĐ 107); đòn bẩy còn lại: **kho ảnh lành B1 / B2** và **trích vùng từ heatmap**.
+- **B2 tự động trên B0 (§4h): KHÔNG ĐẠT** — AUROC trong / ngoài box Andy vẽ 0,53; kho nhiễm vết là đa số nên lọc ngoại lai không bắt được.
+- **Cách dựng proposal (§4l):** giữ **3 vùng / nguồn** (như EXP-038 / Q3), không phải 10 → S4 + S5 top 5 F1 GT2 **0,402** (cao nhất khi chỉ dùng bản đồ); bộ lọc tâm / dài không tác dụng.
+- **Proposal S4 + S5 (§4k, QĐ 112):** F1 GT2 ngang S3 + S4 + S5 (top 5 0,368 vs 0,363), recall spaced cao hơn (0,61 vs 0,53) → bỏ S3 khỏi proposal.
+- **Thước 70 box (§4j): S5 AnomalyCLIP thấy vết tốt nhất (AUROC 0,747) · S4 0,668 · S3 0,552 (không)** — thước độc lập xác nhận S5 là nguồn mạnh nhất.
+- **B3 mẫu vết (§4i): KHÔNG ĐẠT** — cổng tách LOO AUROC 0,566 < 0,65; đặc trưng patch S3 không tách vết khỏi cáp lành.
 - **Kho Hydro (§4g): KHÔNG ĐẠT** — khác loại cáp, chuẩn hoá không bù được; kho bình thường phải lấy từ cáp LineVue.
 - **Chưa chứng minh:** nhánh bản đồ đã tối ưu · S4 là nguồn tốt nhất · cần model bản đồ mới.
 - Ngưỡng hai tầng giảm mạnh nháp sai trên ảnh lành (FP / ảnh Good −85 %) nhưng **cắt mất vết thật**, nhất là **lỗi cấu trúc spaced strand** (S4 0,333 → 0,167) — vết bản đồ bắt được mà GPT / Qwen không bắt (EXP-048 §4d).
@@ -156,6 +215,11 @@ Bản đồ S5 EXP-031 đã lưu (lưới 23 × 42, zero-shot, checkpoint `_visa
 ## 7. Lịch sử
 | Version | Date | Thay đổi |
 |---|---|---|
+| v0.17 | 2026-10-24 | §4l nguyên nhân Q3 > `b1_score` = 3 vs 10 vùng / nguồn (lọc tâm / dài không tác dụng); S4 + S5 3 vùng top 5 0,402; `q3style` (Andy #1565) |
+| v0.16 | 2026-10-24 | §4k proposal S4 + S5 (QĐ 112, Andy #1563): ngang S3 + S4 + S5 về F1, spaced tốt hơn; `proposals_s45_*` cho Qwen |
+| v0.15 | 2026-10-24 | §4j thước 70 box S3 / S4 / S5 (FID-017 v1.7): S5 0,747 · S4 0,668 · S3 0,552; `t39_maps_gpu.py` + `t39_score` (Andy #1562) |
+| v0.14 | 2026-10-24 | §4i B3 (FID-017 v1.6) — cổng tách AUROC 0,566 < 0,65 → KHÔNG ĐẠT, dừng; bước `b3_gpu` + B3 trong `b1_score` (Andy #1561) |
+| v0.13 | 2026-10-24 | §4h B2 tự động trên toàn B0 (S3) kiểm bằng 70 box task 39 — KHÔNG ĐẠT (AUROC 0,529); bước `b2_audit` (CT-065, Andy #1560) |
 | v0.12 | 2026-10-24 | §4g kho ảnh lành Hydro chuẩn hoá Hc / Hs (QĐ 110, Andy #1551–#1555): chuẩn bị + kết quả `b1_score` — KHÔNG ĐẠT; hình `hydro_norm.jpg`, `hydro_bank.png`; mã B1 / B2 sẵn (§4f) |
 | v0.11 | 2026-10-24 | §0 + §5 cách hiểu sau CA-050: thành công nhánh bản đồ đến nhiều từ AnomalyCLIP → giữ trong ensemble (QĐ 108, Andy #1541) |
 | v0.10 | 2026-10-24 | Review (Andy #1540): tiêu đề theo nội dung · FID v1.3 · link kế hoạch v0.4 · đánh dấu giả thuyết "độ thô lưới" (§4, §4b) đã bị bác bỏ · §4c hiệu chỉnh 41 (không phải 58) + "còn mở" đã làm · §1 S5 · lịch sử sắp xếp |

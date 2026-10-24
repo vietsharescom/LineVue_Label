@@ -780,6 +780,428 @@ def b1_s3_gpu():
     print(json.dumps(info, ensure_ascii=False), flush=True)
 
 
+def b2_audit():
+    """[GPU ~5 phut] CT-065 (a)+(b): B2 tu dong tren TOAN kho B0 (S3 DINOv2, cau hinh EXP-031: 526 anh, 10 % patch, seed 0,
+    `anomaly_region.b2_keep` phan vi 99,5) -> kiem bang box `vet` Andy ve o task 39 (21 anh khach "good" co vet, 70 box).
+    d(patch) = khoang cach L2 toi patch gan nhat cua ANH KHAC trong kho (dung dai luong cua B2); patch "trong box" = tam patch
+    trong box, "ngoai box" = tam tren mask cap va ngoai moi box. Do: (1) patch kho THAT (10 %) cua anh co vet: ti le bi B2 bo
+    trong / ngoai box · (2) moi patch cap cua anh co vet: ti le d > nguong, AUROC trong vs ngoai box · (3) theo box / theo lop."""
+    import os
+    import time
+
+    import torch
+    from PIL import Image
+
+    from lvl import anomaly_region as ar
+
+    def auroc(pos, neg):
+        a = np.concatenate([pos, neg])
+        rk = np.empty(len(a))
+        rk[np.argsort(a, kind="mergesort")] = np.arange(1, len(a) + 1)
+        return float((rk[:len(pos)].sum() - len(pos) * (len(pos) + 1) / 2) / (len(pos) * len(neg)))
+
+    r = json.loads(B1_RESULT.read_text(encoding="utf-8"))
+    boxes = {i: v for i, v in r["boxes"].items() if v}
+    good_ctl = [i for i, s in r["verdicts"].items() if s == "verified_good"]
+    mf = e41.manifest()
+    e31 = _e31()
+    os.environ.setdefault("HF_HUB_CACHE", str(e31.HF_CACHE))
+    rows, _, bank_rows, _, _ = e31.load_sets()
+    allr = {x["image_id"]: x for x in rows}
+    cfg = e31.C["branches"]["dinov2_full"]
+    size = tuple(cfg["input_wh"])
+    gw, gh = size[0] // 14, size[1] // 14
+    rng = np.random.default_rng(e31.C["seed"])
+    torch.cuda.reset_peak_memory_stats()
+    net = e31.Dinov2(cfg)
+    D = net.m.config.hidden_size
+    t0, parts, owner, pidx = time.time(), [], [], {}
+    for x in bank_rows:
+        f = net.feats([e31.load_img(x)], size).reshape(-1, D)
+        k = max(1, int(round(len(f) * e31.C["knn"]["bank_frac"])))
+        sel = rng.choice(len(f), k, replace=False)
+        parts.append(f[torch.from_numpy(sel).cuda()])
+        pidx[x["image_id"]] = (len(owner), sel)
+        owner += [x["image_id"]] * k
+    bank = torch.cat(parts)
+    keep, thr, d_bank = ar.b2_keep(bank.float().cpu().numpy(), owner, q=B2_Q, chunk=1024, device="cuda")
+    own = np.asarray(owner)
+
+    def geom(i):
+        """-> (tam patch x, y theo pixel anh goc [gh*gw], tren cap [gh*gw], ti le bgfill / goc)."""
+        img = e31.load_img(allr[i])
+        H, W = img.shape[:2]
+        W0, H0 = Image.open(ROOT / e41.C["data"]["root"] / mf[i]["path"]).size
+        cc, rr = np.meshgrid((np.arange(gw) + 0.5) * W / gw, (np.arange(gh) + 0.5) * H / gh)
+        cab = e31.load_mask(allr[i])
+        on = cab[rr.astype(int).clip(0, H - 1), cc.astype(int).clip(0, W - 1)].ravel()
+        return img, cc.ravel() * W0 / W, rr.ravel() * H0 / H, on, (W0, H0, W, H)
+
+    def inbox(cx, cy, b):
+        x1, y1, x2, y2 = b["xyxy"]
+        return (cx >= min(x1, x2)) & (cx <= max(x1, x2)) & (cy >= min(y1, y2)) & (cy <= max(y1, y2))
+
+    per_img, per_box, pos_all, neg_all, bank_in, bank_out, ctl, dmaps = [], [], [], [], [], [], [], {}
+    for i in list(boxes) + good_ctl:
+        img, cx, cy, on, wh = geom(i)
+        f = net.feats([img], size).reshape(-1, D)
+        mask_own = torch.from_numpy(own == i).cuda()
+        best = []
+        for j in range(0, len(f), 1024):
+            s = f[j:j + 1024].float() @ bank.float().T
+            s[:, mask_own] = -2
+            best.append(s.max(1).values)
+        d = torch.sqrt((2 - 2 * torch.cat(best)).clamp_min(0)).cpu().numpy()
+        dmaps[i] = d.reshape(gh, gw).astype(np.float32)
+        if i in good_ctl:
+            ctl.append({"image_id": i, "n_cable": int(on.sum()), "frac_gt_thr": round(float((d[on] > thr).mean()), 4)})
+            continue
+        ib = np.zeros(len(d), bool)
+        for b in boxes[i]:
+            m = inbox(cx, cy, b)
+            mc = m & on
+            if not mc.any():                                   # box nho hon 1 patch -> patch gan tam box nhat
+                x1, y1, x2, y2 = b["xyxy"]
+                mc = np.zeros(len(d), bool)
+                mc[np.argmin((cx - (x1 + x2) / 2) ** 2 + (cy - (y1 + y2) / 2) ** 2)] = True
+            ib |= m
+            per_box.append({"image_id": i, "lop": b.get("lop"), "chac": b.get("chac"), "n_patch": int(mc.sum()),
+                            "max_d_gt_thr": bool(d[mc].max() > thr), "frac_gt_thr": round(float((d[mc] > thr).mean()), 4)})
+        pin, pout = d[ib & on], d[~ib & on]
+        pos_all.append(pin)
+        neg_all.append(pout)
+        row = {"image_id": i, "n_box": len(boxes[i]), "n_in": int(len(pin)), "n_out": int(len(pout)),
+               "frac_in_gt_thr": round(float((pin > thr).mean()), 4) if len(pin) else None,
+               "frac_out_gt_thr": round(float((pout > thr).mean()), 4), "in_bank": i in pidx, "size_goc_bgfill": wh}
+        if len(pin) and len(pout):
+            row["auroc_in_vs_out"] = round(auroc(pin, pout), 4)
+        if i in pidx:                                          # patch kho THAT cua anh nay: B2 bo bao nhieu
+            st, sel = pidx[i]
+            kk = keep[st:st + len(sel)]
+            sin = ib[sel] & on[sel]
+            sout = ~ib[sel] & on[sel]
+            bank_in += list(~kk[sin])
+            bank_out += list(~kk[sout])
+            row.update(bank_n_in=int(sin.sum()), bank_drop_in=int((~kk[sin]).sum()),
+                       bank_n_out=int(sout.sum()), bank_drop_out=int((~kk[sout]).sum()))
+        per_img.append(row)
+    P, N = np.concatenate(pos_all), np.concatenate(neg_all)
+    by_cls = {}
+    for b in per_box:
+        c = by_cls.setdefault(b["lop"], {"n_box": 0, "hit": 0})
+        c["n_box"] += 1
+        c["hit"] += b["max_d_gt_thr"]
+    out = {"at": _now(), "src": "S3 DINOv2 dinov2_full (EXP-031), kho B0", "n_bank_images": len(bank_rows),
+           "n_bank_patches": int(len(bank)), "b2_q": B2_Q, "b2_thr": round(thr, 6), "b2_dropped": int((~keep).sum()),
+           "task39_pulled_at": r["pulled_at"], "n_defect_images": len(boxes), "n_boxes": len(per_box),
+           "bank_patches_of_defect_images": {"n_in": len(bank_in), "drop_in": int(sum(bank_in)), "n_out": len(bank_out),
+                                             "drop_out": int(sum(bank_out)),
+                                             "rate_in": round(float(np.mean(bank_in)), 4) if bank_in else None,
+                                             "rate_out": round(float(np.mean(bank_out)), 4) if bank_out else None},
+           "all_cable_patches": {"n_in": int(len(P)), "n_out": int(len(N)), "rate_in_gt_thr": round(float((P > thr).mean()), 4),
+                                 "rate_out_gt_thr": round(float((N > thr).mean()), 4), "auroc_in_vs_out": round(auroc(P, N), 4)},
+           "boxes_hit": {"n": len(per_box), "max_d_gt_thr": int(sum(b["max_d_gt_thr"] for b in per_box)),
+                         "half_patches_gt_thr": int(sum(b["frac_gt_thr"] >= 0.5 for b in per_box))},
+           "by_class": by_cls, "control_verified_good": ctl, "per_image": per_img, "per_box": per_box,
+           "t_total_s": round(time.time() - t0, 1), "vram_peak_mb": round(torch.cuda.max_memory_allocated() / 2 ** 20, 1),
+           **net.info()}
+    RUNS.mkdir(parents=True, exist_ok=True)
+    np.savez_compressed(RUNS / "b2_audit_dmaps.npz", ids=np.array(list(dmaps)), maps=np.stack(list(dmaps.values())),
+                        thr=np.float32(thr), d_bank=d_bank.astype(np.float32))
+    e41._write(RES / "b2_audit.json", out)
+    print(json.dumps({k: out[k] for k in ("b2_thr", "b2_dropped", "n_defect_images", "n_boxes", "bank_patches_of_defect_images",
+                                          "all_cable_patches", "boxes_hit", "by_class", "control_verified_good")},
+                     ensure_ascii=False), flush=True)
+
+
+B3_GATE = 0.65                                 # FID-017 v1.6 §3.3 (ghi truoc, Andy #1561)
+B3_TAU_Q = 90
+
+
+def b3_gpu():
+    """[GPU ~5 phut] FID-017 v1.6 §3.3 kho B3 = B0 bo patch giong MAU VET (patch S3 trong 70 box `vet` task 39).
+    (1) cong tach LOO theo anh: sim = cos lon nhat toi mau vet cua ANH KHAC; AUROC trong box vs cap ngoai box < 0,65 -> dung.
+    (2) tau = phan vi 90 sim (LOO) cua patch cap ngoai box. (3) bo patch kho sim >= tau (mau vet tru chinh anh do) + patch kho
+    trong box. (4) ban do S3 kho B3 cho anh danh gia (t10_ids) -> runs/LVL-EXP-046/maps_S3_B3.npz -> cham bang `b1_score`."""
+    import os
+    import time
+
+    import cv2
+    import torch
+    from PIL import Image
+
+    def auroc(pos, neg):
+        a = np.concatenate([pos, neg])
+        rk = np.empty(len(a))
+        rk[np.argsort(a, kind="mergesort")] = np.arange(1, len(a) + 1)
+        return float((rk[:len(pos)].sum() - len(pos) * (len(pos) + 1) / 2) / (len(pos) * len(neg)))
+
+    r = json.loads(B1_RESULT.read_text(encoding="utf-8"))
+    boxes = {i: v for i, v in r["boxes"].items() if v}
+    mf = e41.manifest()
+    e31 = _e31()
+    os.environ.setdefault("HF_HUB_CACHE", str(e31.HF_CACHE))
+    rows, _, bank_rows, _, _ = e31.load_sets()
+    allr = {x["image_id"]: x for x in rows}
+    cfg = e31.C["branches"]["dinov2_full"]
+    size = tuple(cfg["input_wh"])
+    gw, gh = size[0] // 14, size[1] // 14
+    rng = np.random.default_rng(e31.C["seed"])
+    torch.cuda.reset_peak_memory_stats()
+    net = e31.Dinov2(cfg)
+    D = net.m.config.hidden_size
+    t0, parts, owner, pidx = time.time(), [], [], {}
+    for x in bank_rows:
+        f = net.feats([e31.load_img(x)], size).reshape(-1, D)
+        k = max(1, int(round(len(f) * e31.C["knn"]["bank_frac"])))
+        sel = rng.choice(len(f), k, replace=False)
+        parts.append(f[torch.from_numpy(sel).cuda()])
+        pidx[x["image_id"]] = (len(owner), sel)
+        owner += [x["image_id"]] * k
+    bank = torch.cat(parts)
+    own = np.asarray(owner)
+    # mau vet + patch cap ngoai box cua 21 anh
+    E, E_own, OUT, OUT_own, inb = [], [], [], [], {}
+    for i, bx in boxes.items():
+        img = e31.load_img(allr[i])
+        H, W = img.shape[:2]
+        W0, H0 = Image.open(ROOT / e41.C["data"]["root"] / mf[i]["path"]).size
+        cc, rr = np.meshgrid((np.arange(gw) + 0.5) * W / gw, (np.arange(gh) + 0.5) * H / gh)
+        on = e31.load_mask(allr[i])[rr.astype(int).clip(0, H - 1), cc.astype(int).clip(0, W - 1)].ravel()
+        cx, cy = cc.ravel() * W0 / W, rr.ravel() * H0 / H
+        ib = np.zeros(gh * gw, bool)
+        for b in bx:
+            x1, y1, x2, y2 = b["xyxy"]
+            ib |= (cx >= min(x1, x2)) & (cx <= max(x1, x2)) & (cy >= min(y1, y2)) & (cy <= max(y1, y2))
+        inb[i] = ib
+        f = net.feats([img], size).reshape(-1, D)
+        E.append(f[torch.from_numpy(np.flatnonzero(ib & on)).cuda()])
+        E_own += [i] * int((ib & on).sum())
+        OUT.append(f[torch.from_numpy(np.flatnonzero(~ib & on)).cuda()])
+        OUT_own += [i] * int((~ib & on).sum())
+    E, OUT = torch.cat(E).float(), torch.cat(OUT).float()
+    E_own, OUT_own = np.asarray(E_own), np.asarray(OUT_own)
+
+    def sim_to_E(Q, q_own, chunk=2048):
+        """cos lon nhat toi mau vet cua anh KHAC (q_own = anh cua tung dong Q; '' = khong thuoc 21 anh)."""
+        out = []
+        for j in range(0, len(Q), chunk):
+            s = Q[j:j + chunk].float() @ E.T
+            same = torch.from_numpy(q_own[j:j + chunk, None] == E_own[None]).cuda()
+            s[same] = -2
+            out.append(s.max(1).values.cpu())
+        return torch.cat(out).numpy()
+
+    s_in, s_out = sim_to_E(E, E_own), sim_to_E(OUT, OUT_own)
+    gate_auc = auroc(s_in, s_out)
+    tau = float(np.percentile(s_out, B3_TAU_Q))
+    info = {"at": _now(), "rule": "FID-017 v1.6 §3.3 B3", "n_defect_images": len(boxes), "n_E": int(len(E)), "n_out": int(len(OUT)),
+            "gate_auroc_loo": round(gate_auc, 4), "gate_min": B3_GATE, "gate_pass": gate_auc >= B3_GATE, "tau_q": B3_TAU_Q,
+            "tau": round(tau, 6), "recall_in_box_at_tau": round(float((s_in >= tau).mean()), 4),
+            "drop_out_box_at_tau": round(float((s_out >= tau).mean()), 4)}
+    if info["gate_pass"]:
+        bank_own = np.where(np.isin(own, list(boxes)), own, "")
+        s_bank = sim_to_E(bank, bank_own)
+        drop = s_bank >= tau
+        for i, (st, sel) in pidx.items():
+            if i in inb:
+                drop[st:st + len(sel)] |= inb[i][sel]
+        keep = torch.from_numpy(~drop).cuda()
+        bk = bank[keep]
+        per_img = np.bincount(np.unique(own, return_inverse=True)[1], weights=drop)
+        info.update(n_bank_patches=int(len(bank)), n_dropped=int(drop.sum()), frac_dropped=round(float(drop.mean()), 4),
+                    dropped_per_image_p50_p90_max=[float(np.percentile(per_img, 50)), float(np.percentile(per_img, 90)),
+                                                   float(per_img.max())])
+        ev_ids = json.loads(T10_IDS.read_text(encoding="utf-8"))["ids"]
+        maps = []
+        for i in ev_ids:
+            img = e31.load_img(allr[i])
+            m = e31.knn_map(bk, net.feats([img], size)[0], e31.C["knn"]["chunk"])
+            pm = cv2.resize(m, (img.shape[1], img.shape[0]), interpolation=cv2.INTER_LINEAR)
+            maps.append(e31.s0.pixel_to_grid(pm, e31.GRID))
+        np.savez_compressed(RUNS / "maps_S3_B3.npz", ids=np.array(ev_ids), maps=np.stack(maps).astype(np.float32))
+        info["n_eval"] = len(ev_ids)
+    info.update(t_total_s=round(time.time() - t0, 1), vram_peak_mb=round(torch.cuda.max_memory_allocated() / 2 ** 20, 1), **net.info())
+    e41._write(RES / "b3_gpu.json", info)
+    print(json.dumps({k: v for k, v in info.items() if k not in ("model", "revision", "weights", "weights_sha256")},
+                     ensure_ascii=False), flush=True)
+
+
+def t39_score():
+    """[CPU] FID-017 v1.7 §3.3 thuoc 70 box task 39: moi nguon (S3 tu `b2_audit` — kNN bo patch cung anh; S4 / S5 tu
+    `t39_maps_gpu.py`) tren luoi 23 x 42: o cap tam trong box vs o cap ngoai box -> AUROC gop + trung binh theo anh + theo lop
+    (o trong box cua lop do vs o ngoai box cung anh). Nguong "nguon thay vet" = AUROC >= 0,65 (ghi truoc)."""
+    import cv2
+
+    from lvl import anomaly_region as ar
+    from lvl import stage0 as s0
+
+    def auroc(pos, neg):
+        a = np.concatenate([pos, neg])
+        rk = np.empty(len(a))
+        rk[np.argsort(a, kind="mergesort")] = np.arange(1, len(a) + 1)
+        return float((rk[:len(pos)].sum() - len(pos) * (len(pos) + 1) / 2) / (len(pos) * len(neg)))
+
+    r = json.loads(B1_RESULT.read_text(encoding="utf-8"))
+    boxes = {i: v for i, v in r["boxes"].items() if v}
+    mf = e41.manifest()
+    G = (23, 42)
+    z = np.load(RUNS / "b2_audit_dmaps.npz", allow_pickle=True)
+    src = {"S3": {}}
+    for i, dm in zip(list(z["ids"]), z["maps"]):
+        if i in boxes:
+            W, H = mf[i]["width"], mf[i]["height"]
+            src["S3"][i] = s0.pixel_to_grid(cv2.resize(dm, (W, H), interpolation=cv2.INTER_LINEAR), G)
+    for s in ("S4", "S5"):
+        z = np.load(RUNS / f"maps_{s}_t39.npz", allow_pickle=True)
+        src[s] = dict(zip(list(z["ids"]), z["maps"]))
+    res = {}
+    for s, M in src.items():
+        P, N, per_img, cls = [], [], [], {}
+        for i, bx in boxes.items():
+            W, H = mf[i]["width"], mf[i]["height"]
+            m = M[i]
+            cg = ar.cable_grid(e41._cable_mask(i), m.shape)
+            cc, rr = np.meshgrid((np.arange(G[1]) + 0.5) * W / G[1], (np.arange(G[0]) + 0.5) * H / G[0])
+            ib = np.zeros(G, bool)
+            per_box = []
+            for b in bx:
+                x1, y1, x2, y2 = b["xyxy"]
+                mb = (cc >= min(x1, x2)) & (cc <= max(x1, x2)) & (rr >= min(y1, y2)) & (rr <= max(y1, y2)) & cg
+                if not mb.any():                                   # box nho hon 1 o -> o gan tam box nhat
+                    mb = np.zeros(G, bool)
+                    mb[np.unravel_index(np.argmin((cc - (x1 + x2) / 2) ** 2 + (rr - (y1 + y2) / 2) ** 2), G)] = True
+                ib |= mb
+                per_box.append((b.get("lop"), mb))
+            out = cg & ~ib
+            pin, pout = m[ib], m[out]
+            P.append(pin)
+            N.append(pout)
+            if len(pout):
+                per_img.append(auroc(pin, pout))
+                for lop, mb in per_box:
+                    cls.setdefault(lop, ([], []))
+                    cls[lop][0].append(m[mb])
+                    cls[lop][1].append(pout)
+        P, N = np.concatenate(P), np.concatenate(N)
+        res[s] = {"n_in": int(len(P)), "n_out": int(len(N)), "auroc_pooled": round(auroc(P, N), 4),
+                  "auroc_per_image_mean": round(float(np.mean(per_img)), 4),
+                  "auroc_per_image_min_max": [round(min(per_img), 4), round(max(per_img), 4)],
+                  "n_image_auroc_ge_065": int(sum(a >= 0.65 for a in per_img)), "n_images": len(per_img),
+                  "sees_defects": auroc(P, N) >= B3_GATE,
+                  "by_class": {k: {"n_box": len(v[0]), "auroc": round(auroc(np.concatenate(v[0]), np.concatenate(v[1])), 4)}
+                               for k, v in sorted(cls.items())}}
+    out = {"scored_at": _now(), "rule": "FID-017 v1.7 §3.3 thuoc 70 box", "grid": list(G), "gate": B3_GATE,
+           "task39_pulled_at": r["pulled_at"], "n_images": len(boxes), "n_boxes": sum(len(v) for v in boxes.values()), "sources": res}
+    e41._write(RES / "t39_score.json", out)
+    for s, v in res.items():
+        print(s, {k: v[k] for k in ("auroc_pooled", "auroc_per_image_mean", "n_image_auroc_ge_065", "sees_defects")}, v["by_class"], flush=True)
+
+
+def q3style():
+    """[CPU] Andy #1565: vi sao de xuat Q3 (EXP-041 `_q3_props`: box tho EXP-038 raw_proposals + loc tam trong mask cap noi +
+    dai <= max_len_frac x nhip cap, hang phan vi / nguon, NMS, top K) tot hon `b1_score` (legacy_boxes truc tiep, khong loc).
+    Bien the tren dev GT2: A Q3 goc S3+S4+S5 (phai tai lap §4c) · B Q3 S4+S5 · C raw EXP-038 KHONG loc · D legacy_boxes + loc Q3.
+    Luu de xuat Q3 S4+S5 top 10 -> runs/LVL-EXP-046/proposals_s45q3_B0.json (cho Qwen)."""
+    from PIL import Image
+    from scipy import ndimage
+
+    from lvl import anomaly_region as ar
+    from lvl import region_score as rs
+    sys.path.insert(0, str(ROOT / "experiments" / "LVL-EXP-048_20261023_CHAM_LAI_GOLD_V1_AUDIT"))
+    import exp048 as e48
+    import yaml
+    mf, ims, images, units, gold, calib0, test_good = _sets_t10()
+    R, _ = e48.rulers(ims, gold)
+    c38 = yaml.safe_load((ROOT / "experiments/LVL-EXP-038_20261019_LINEVUE_GOLD_DEV50/config.yaml").read_text(encoding="utf-8"))["merge"]
+    raw = json.loads((ROOT / "runs/LVL-EXP-038/raw_proposals.json").read_text(encoding="utf-8"))
+    mdir = ROOT / "data/clean/LineVue_v1_cable/mask"
+    old = {}
+    for s, br in {"S3": "dinov2_full", "S4": "patchcore", "S5": "anomalyclip"}.items():
+        z = np.load(ROOT / f"runs/LVL-EXP-031/maps_{br}.npz", allow_pickle=True)
+        old[s] = dict(zip(list(z["ids"]), z["maps"]))
+    filt = {}
+    for i in ims:
+        cab = np.asarray(Image.open(next(mdir.glob(f"*/{i}.png"))).convert("L")) > 127
+        dil = ndimage.binary_dilation(cab, iterations=c38["dilate_px"])
+        ys, xs = np.nonzero(cab)
+        span = max(xs.max() - xs.min(), ys.max() - ys.min()) if len(xs) else 1
+        H, W = cab.shape
+
+        def ok(b, dil=dil, span=span, W=W, H=H):
+            x, y, w, h = b
+            cx, cy = int(min(W - 1, max(0, x + w / 2))), int(min(H - 1, max(0, y + h / 2)))
+            return bool(dil[cy, cx]) and max(w, h) <= c38["max_len_frac"] * span
+        filt[i] = ok
+
+    def ranked(per_src):
+        for s, D in per_src.items():
+            sc = sorted(p["score"] for v in D.values() for p in v)
+            for v in D.values():
+                for p in v:
+                    p["rank_pct"] = float(np.searchsorted(sc, p["score"], side="right")) / len(sc)
+        return per_src
+
+    def from_raw(srcs, use_filter):
+        return ranked({s: {i: [{"box": p["box"], "score": p["score"], "src": s} for p in raw.get(i, [])
+                               if p["src"] == s and (not use_filter or filt[i](p["box"]))] for i in ims} for s in srcs})
+
+    def from_legacy(srcs, use_filter, mr=10):
+        out = {}
+        for s in srcs:
+            out[s] = {}
+            for i in ims:
+                b = ar.legacy_boxes(old[s][i], e41._cable_mask(i), mf[i]["width"], mf[i]["height"], max_regions=mr)
+                out[s][i] = [{**p, "src": s} for p in b if not use_filter or filt[i](p["box"])]
+        return ranked(out)
+
+    def top(per_src, k):
+        return {i: e41._nms([p for D in per_src.values() for p in D[i]], key=lambda p: -p["rank_pct"])[:k] for i in ims}
+
+    def spaced(P):
+        hit = n = 0
+        for i in ims:
+            Gi = [g for g in gold.get(i, []) if "spaced" in str(g["class_id"])]
+            hit += len(rs._match(P.get(i, []), [{"bbox": g["bbox"]} for g in Gi], rs.IOU_MAIN))
+            n += len(Gi)
+        return round(hit / n, 4) if n else None
+    S345, S45 = ["S3", "S4", "S5"], ["S4", "S5"]
+    variants = {"A Q3 goc S3+S4+S5 (raw + loc)": from_raw(S345, True), "B Q3 S4+S5 (raw + loc)": from_raw(S45, True),
+                "C raw S3+S4+S5 khong loc": from_raw(S345, False), "C' raw S4+S5 khong loc": from_raw(S45, False),
+                "D legacy S3+S4+S5 + loc Q3": from_legacy(S345, True), "D' legacy S4+S5 + loc Q3": from_legacy(S45, True),
+                "E legacy S3+S4+S5 khong loc (= b1_score)": from_legacy(S345, False),
+                "E' legacy S4+S5 khong loc (= b1_score)": from_legacy(S45, False),
+                "F legacy S3+S4+S5 giu 3 vung / nguon (= EXP-038)": from_legacy(S345, False, 3),
+                "F' legacy S4+S5 giu 3 vung / nguon": from_legacy(S45, False, 3)}
+    res, nbox = {}, {}
+    for n_, V in variants.items():
+        nbox[n_] = {s: sum(len(v) for v in D.values()) for s, D in V.items()}
+        for k in (3, 5):
+            P = top(V, k)
+            r = {ru: e48.prf(P, G, IG, ims) for ru, (G, IG) in R.items() if ru in ("gold_v1", "A")}
+            res[f"{n_}|top{k}"] = {"f1_GT1": r["gold_v1"]["f1"], "f1_GT2": r["A"]["f1"], "p_GT2": r["A"]["p"], "r_GT2": r["A"]["r"],
+                                   "spaced_recall_GT1": spaced(P)}
+    raw_vs_leg = {}
+    for s in S345:                                                     # raw EXP-038 co trung legacy_boxes khong?
+        same = tot = 0
+        for i in ims:
+            a = sorted(tuple(round(x, 2) for x in p["box"]) for p in raw.get(i, []) if p["src"] == s)
+            b = sorted(tuple(round(x, 2) for x in p["box"]) for p in
+                       ar.legacy_boxes(old[s][i], e41._cable_mask(i), mf[i]["width"], mf[i]["height"], max_regions=3))
+            same += a == b
+            tot += 1
+        raw_vs_leg[s] = f"{same}/{tot} anh trung"
+    P10 = top(variants["B Q3 S4+S5 (raw + loc)"], 10)
+    (RUNS / "proposals_s45q3_B0.json").write_text(json.dumps({"config": "Q3-style S4+S5 (raw EXP-038 + loc tam / dai)", "proposals": P10},
+                                                             ensure_ascii=False), encoding="utf-8")
+    out = {"scored_at": _now(), "n_dev": len(ims), "filter": {k: c38[k] for k in ("dilate_px", "max_len_frac")},
+           "n_boxes_by_variant": nbox, "raw_exp038_vs_legacy_boxes": raw_vs_leg, "configs": res}
+    e41._write(RES / "q3style.json", out)
+    print(json.dumps({"raw_vs_legacy": raw_vs_leg, "n_boxes": nbox}, ensure_ascii=False), flush=True)
+    for k, v in res.items():
+        print(k, v, flush=True)
+
+
 def b1_score():
     """[CPU] So kho B0 / B1 / B2: nguon S3 · S4 · S5 (zero-shot — ban do khong doi, chi hieu chinh) · ensemble S3 + S4 + S5 (QD 108)
     x {cu top 3 / top 5, hai tang top 3}. Hieu chinh: B0 = 41 anh cu (nhan khach) · B1 / B2 = `normal_calibration` da xac minh.
@@ -808,13 +1230,16 @@ def b1_score():
         for s in ("S3", "S4"):
             z = np.load(src_dir / f"maps_{s}_{bk}.npz", allow_pickle=True)
             maps[bk][s] = dict(zip(list(z["ids"]), z["maps"]))
+    if not dry and (src_dir / "maps_S3_B3.npz").exists():   # B3 (FID v1.6): chi S3 doi kho; S4 / S5 giu B0
+        z = np.load(src_dir / "maps_S3_B3.npz", allow_pickle=True)
+        maps["B3"] = {"S3": dict(zip(list(z["ids"]), z["maps"])), "S4": old["S4"], "S5": old["S5"]}
     if dry:
         have = set(maps["B1"]["S3"]) & set(maps["B1"]["S4"])
         calib1 = [i for i in calib0 if i in have] or sorted(have)[:1]
         ims, test_good = [i for i in ims if i in have] or sorted(have)[:2], [i for i in test_good if i in have]
     else:
         calib1 = json.loads(B1_RESULT.read_text(encoding="utf-8"))["normal_calibration"] if b1_final else calib0
-    cal_ids = {"B0": calib0, "B1": calib1, "B2": calib1, "Hc": calib0, "Hs": calib0}
+    cal_ids = {"B0": calib0, "B1": calib1, "B2": calib1, "Hc": calib0, "Hs": calib0, "B3": calib0}
     need = sorted(set(ims) | set(calib0) | set(calib1) | set(test_good))
     cab = {i: e41._cable_mask(i) for i in need}
 
@@ -841,9 +1266,11 @@ def b1_score():
         return {i: e41._nms(out.get(i, []), key=lambda p: -p["rank_pct"])[:k] for i in image_set}
     res = {}
     for bk in maps:
-        for srcs in (["S3"], ["S4"], ["S5"], ["S3", "S4", "S5"]):
+        for srcs in (["S3"], ["S4"], ["S5"], ["S3", "S4", "S5"], ["S4", "S5"]):        # S4 + S5 = QD 112
             if bk != "B0" and srcs == ["S5"]:
                 continue                                 # S5 zero-shot: ban do = B0
+            if bk == "B3" and srcs == ["S4"]:
+                continue                                 # B3: S4 = B0
             for mode, k in (("old", 3), ("old", 5)) + ((("two_tier", 3),) if not dry else ()):   # dry: <10 anh hieu chinh
                 P = props(bk, srcs, mode, ims, k)
                 r = {ru: e48.prf(P, G, IG, ims) for ru, (G, IG) in R.items() if ru in ("gold_v1", "A", "A_strict")}
@@ -860,6 +1287,9 @@ def b1_score():
         if not dry:
             P10 = props(bk, ["S3", "S4", "S5"], "old", ims, 10)
             (RUNS / f"proposals_ens_{bk}_old.json").write_text(json.dumps({"config": f"{bk}|S3+S4+S5|old", "proposals": P10},
+                                                                          ensure_ascii=False), encoding="utf-8")
+            P10 = props(bk, ["S4", "S5"], "old", ims, 10)                                  # QD 112: proposal S4 + S5
+            (RUNS / f"proposals_s45_{bk}_old.json").write_text(json.dumps({"config": f"{bk}|S4+S5|old", "proposals": P10},
                                                                           ensure_ascii=False), encoding="utf-8")
     out = {"scored_at": _now(), "dry": dry, "n_dev": len(ims), "calib": {k: len(v) for k, v in cal_ids.items()},
            "n_test_good": len(test_good), "configs": res,
@@ -1119,4 +1549,4 @@ def hydro_prep():
 if __name__ == "__main__":
     import numpy as np
     {"score": score, "sweep": sweep, "fine_gpu": fine_gpu, "fine_score": fine_score, "t10_ids": t10_ids,
-     "t10_score": t10_score, "s5_score": s5_score, "b1_select": b1_select, "b1_push": b1_push, "b1_pull": b1_pull, "b1_s3_gpu": b1_s3_gpu, "b1_score": b1_score, "hydro_prep": hydro_prep, "hydro_prep_strand": hydro_prep_strand, "hydro_s3_gpu": hydro_s3_gpu}[sys.argv[1] if len(sys.argv) > 1 else "score"]()
+     "t10_score": t10_score, "s5_score": s5_score, "b1_select": b1_select, "b1_push": b1_push, "b1_pull": b1_pull, "b1_s3_gpu": b1_s3_gpu, "b2_audit": b2_audit, "b3_gpu": b3_gpu, "t39_score": t39_score, "q3style": q3style, "b1_score": b1_score, "hydro_prep": hydro_prep, "hydro_prep_strand": hydro_prep_strand, "hydro_s3_gpu": hydro_s3_gpu}[sys.argv[1] if len(sys.argv) > 1 else "score"]()

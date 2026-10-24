@@ -1,0 +1,202 @@
+{
+ "scored_at": "2026-10-24T14:27:22+00:00",
+ "n_dev": 50,
+ "filter": {
+  "dilate_px": 20,
+  "max_len_frac": 0.6
+ },
+ "n_boxes_by_variant": {
+  "A Q3 goc S3+S4+S5 (raw + loc)": {
+   "S3": 144,
+   "S4": 141,
+   "S5": 147
+  },
+  "B Q3 S4+S5 (raw + loc)": {
+   "S4": 141,
+   "S5": 147
+  },
+  "C raw S3+S4+S5 khong loc": {
+   "S3": 144,
+   "S4": 141,
+   "S5": 147
+  },
+  "C' raw S4+S5 khong loc": {
+   "S4": 141,
+   "S5": 147
+  },
+  "D legacy S3+S4+S5 + loc Q3": {
+   "S3": 246,
+   "S4": 223,
+   "S5": 244
+  },
+  "D' legacy S4+S5 + loc Q3": {
+   "S4": 223,
+   "S5": 244
+  },
+  "E legacy S3+S4+S5 khong loc (= b1_score)": {
+   "S3": 246,
+   "S4": 223,
+   "S5": 244
+  },
+  "E' legacy S4+S5 khong loc (= b1_score)": {
+   "S4": 223,
+   "S5": 244
+  },
+  "F legacy S3+S4+S5 giu 3 vung / nguon (= EXP-038)": {
+   "S3": 144,
+   "S4": 141,
+   "S5": 147
+  },
+  "F' legacy S4+S5 giu 3 vung / nguon": {
+   "S4": 141,
+   "S5": 147
+  }
+ },
+ "raw_exp038_vs_legacy_boxes": {
+  "S3": "50/50 anh trung",
+  "S4": "50/50 anh trung",
+  "S5": "50/50 anh trung"
+ },
+ "configs": {
+  "A Q3 goc S3+S4+S5 (raw + loc)|top3": {
+   "f1_GT1": 0.4142,
+   "f1_GT2": 0.3627,
+   "p_GT2": 0.48,
+   "r_GT2": 0.2915,
+   "spaced_recall_GT1": 0.4444
+  },
+  "A Q3 goc S3+S4+S5 (raw + loc)|top5": {
+   "f1_GT1": 0.4348,
+   "f1_GT2": 0.3911,
+   "p_GT2": 0.3896,
+   "r_GT2": 0.3927,
+   "spaced_recall_GT1": 0.6111
+  },
+  "B Q3 S4+S5 (raw + loc)|top3": {
+   "f1_GT1": 0.4083,
+   "f1_GT2": 0.3577,
+   "p_GT2": 0.4733,
+   "r_GT2": 0.2874,
+   "spaced_recall_GT1": 0.4444
+  },
+  "B Q3 S4+S5 (raw + loc)|top5": {
+   "f1_GT1": 0.448,
+   "f1_GT2": 0.4024,
+   "p_GT2": 0.4041,
+   "r_GT2": 0.4008,
+   "spaced_recall_GT1": 0.6667
+  },
+  "C raw S3+S4+S5 khong loc|top3": {
+   "f1_GT1": 0.4142,
+   "f1_GT2": 0.3627,
+   "p_GT2": 0.48,
+   "r_GT2": 0.2915,
+   "spaced_recall_GT1": 0.4444
+  },
+  "C raw S3+S4+S5 khong loc|top5": {
+   "f1_GT1": 0.4348,
+   "f1_GT2": 0.3911,
+   "p_GT2": 0.3896,
+   "r_GT2": 0.3927,
+   "spaced_recall_GT1": 0.6111
+  },
+  "C' raw S4+S5 khong loc|top3": {
+   "f1_GT1": 0.4083,
+   "f1_GT2": 0.3577,
+   "p_GT2": 0.4733,
+   "r_GT2": 0.2874,
+   "spaced_recall_GT1": 0.4444
+  },
+  "C' raw S4+S5 khong loc|top5": {
+   "f1_GT1": 0.448,
+   "f1_GT2": 0.4024,
+   "p_GT2": 0.4041,
+   "r_GT2": 0.4008,
+   "spaced_recall_GT1": 0.6667
+  },
+  "D legacy S3+S4+S5 + loc Q3|top3": {
+   "f1_GT1": 0.4083,
+   "f1_GT2": 0.3577,
+   "p_GT2": 0.4733,
+   "r_GT2": 0.2874,
+   "spaced_recall_GT1": 0.3889
+  },
+  "D legacy S3+S4+S5 + loc Q3|top5": {
+   "f1_GT1": 0.4027,
+   "f1_GT2": 0.3629,
+   "p_GT2": 0.3614,
+   "r_GT2": 0.3644,
+   "spaced_recall_GT1": 0.5278
+  },
+  "D' legacy S4+S5 + loc Q3|top3": {
+   "f1_GT1": 0.4024,
+   "f1_GT2": 0.3526,
+   "p_GT2": 0.4667,
+   "r_GT2": 0.2834,
+   "spaced_recall_GT1": 0.4167
+  },
+  "D' legacy S4+S5 + loc Q3|top5": {
+   "f1_GT1": 0.4083,
+   "f1_GT2": 0.3677,
+   "p_GT2": 0.3669,
+   "r_GT2": 0.3684,
+   "spaced_recall_GT1": 0.6111
+  },
+  "E legacy S3+S4+S5 khong loc (= b1_score)|top3": {
+   "f1_GT1": 0.4083,
+   "f1_GT2": 0.3577,
+   "p_GT2": 0.4733,
+   "r_GT2": 0.2874,
+   "spaced_recall_GT1": 0.3889
+  },
+  "E legacy S3+S4+S5 khong loc (= b1_score)|top5": {
+   "f1_GT1": 0.4027,
+   "f1_GT2": 0.3629,
+   "p_GT2": 0.3614,
+   "r_GT2": 0.3644,
+   "spaced_recall_GT1": 0.5278
+  },
+  "E' legacy S4+S5 khong loc (= b1_score)|top3": {
+   "f1_GT1": 0.4024,
+   "f1_GT2": 0.3526,
+   "p_GT2": 0.4667,
+   "r_GT2": 0.2834,
+   "spaced_recall_GT1": 0.4167
+  },
+  "E' legacy S4+S5 khong loc (= b1_score)|top5": {
+   "f1_GT1": 0.4083,
+   "f1_GT2": 0.3677,
+   "p_GT2": 0.3669,
+   "r_GT2": 0.3684,
+   "spaced_recall_GT1": 0.6111
+  },
+  "F legacy S3+S4+S5 giu 3 vung / nguon (= EXP-038)|top3": {
+   "f1_GT1": 0.4142,
+   "f1_GT2": 0.3627,
+   "p_GT2": 0.48,
+   "r_GT2": 0.2915,
+   "spaced_recall_GT1": 0.4444
+  },
+  "F legacy S3+S4+S5 giu 3 vung / nguon (= EXP-038)|top5": {
+   "f1_GT1": 0.4348,
+   "f1_GT2": 0.3911,
+   "p_GT2": 0.3896,
+   "r_GT2": 0.3927,
+   "spaced_recall_GT1": 0.6111
+  },
+  "F' legacy S4+S5 giu 3 vung / nguon|top3": {
+   "f1_GT1": 0.4083,
+   "f1_GT2": 0.3577,
+   "p_GT2": 0.4733,
+   "r_GT2": 0.2874,
+   "spaced_recall_GT1": 0.4444
+  },
+  "F' legacy S4+S5 giu 3 vung / nguon|top5": {
+   "f1_GT1": 0.448,
+   "f1_GT2": 0.4024,
+   "p_GT2": 0.4041,
+   "r_GT2": 0.4008,
+   "spaced_recall_GT1": 0.6667
+  }
+ }
+}

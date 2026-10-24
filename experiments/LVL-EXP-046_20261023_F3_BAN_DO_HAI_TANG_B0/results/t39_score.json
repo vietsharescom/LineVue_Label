@@ -1,0 +1,143 @@
+{
+ "scored_at": "2026-10-24T14:02:26+00:00",
+ "rule": "FID-017 v1.7 §3.3 thuoc 70 box",
+ "grid": [
+  23,
+  42
+ ],
+ "gate": 0.65,
+ "task39_pulled_at": "2026-10-24T03:33:25+00:00",
+ "n_images": 21,
+ "n_boxes": 70,
+ "sources": {
+  "S3": {
+   "n_in": 861,
+   "n_out": 2397,
+   "auroc_pooled": 0.5523,
+   "auroc_per_image_mean": 0.4927,
+   "auroc_per_image_min_max": [
+    0.2166,
+    0.8594
+   ],
+   "n_image_auroc_ge_065": 3,
+   "n_images": 21,
+   "sees_defects": false,
+   "by_class": {
+    "broken strand": {
+     "n_box": 1,
+     "auroc": 0.5466
+    },
+    "crushed": {
+     "n_box": 35,
+     "auroc": 0.7574
+    },
+    "deposit": {
+     "n_box": 4,
+     "auroc": 0.56
+    },
+    "long scratch": {
+     "n_box": 22,
+     "auroc": 0.5484
+    },
+    "other": {
+     "n_box": 3,
+     "auroc": 0.7531
+    },
+    "spaced strand": {
+     "n_box": 4,
+     "auroc": 0.3721
+    },
+    "welded strand": {
+     "n_box": 1,
+     "auroc": 0.75
+    }
+   }
+  },
+  "S4": {
+   "n_in": 861,
+   "n_out": 2397,
+   "auroc_pooled": 0.6675,
+   "auroc_per_image_mean": 0.6015,
+   "auroc_per_image_min_max": [
+    0.12,
+    0.8126
+   ],
+   "n_image_auroc_ge_065": 8,
+   "n_images": 21,
+   "sees_defects": true,
+   "by_class": {
+    "broken strand": {
+     "n_box": 1,
+     "auroc": 0.8725
+    },
+    "crushed": {
+     "n_box": 35,
+     "auroc": 0.6702
+    },
+    "deposit": {
+     "n_box": 4,
+     "auroc": 0.6539
+    },
+    "long scratch": {
+     "n_box": 22,
+     "auroc": 0.6307
+    },
+    "other": {
+     "n_box": 3,
+     "auroc": 0.535
+    },
+    "spaced strand": {
+     "n_box": 4,
+     "auroc": 0.6179
+    },
+    "welded strand": {
+     "n_box": 1,
+     "auroc": 0.9118
+    }
+   }
+  },
+  "S5": {
+   "n_in": 861,
+   "n_out": 2397,
+   "auroc_pooled": 0.7468,
+   "auroc_per_image_mean": 0.6713,
+   "auroc_per_image_min_max": [
+    0.2172,
+    0.9698
+   ],
+   "n_image_auroc_ge_065": 10,
+   "n_images": 21,
+   "sees_defects": true,
+   "by_class": {
+    "broken strand": {
+     "n_box": 1,
+     "auroc": 0.6642
+    },
+    "crushed": {
+     "n_box": 35,
+     "auroc": 0.7192
+    },
+    "deposit": {
+     "n_box": 4,
+     "auroc": 0.5949
+    },
+    "long scratch": {
+     "n_box": 22,
+     "auroc": 0.7418
+    },
+    "other": {
+     "n_box": 3,
+     "auroc": 0.4972
+    },
+    "spaced strand": {
+     "n_box": 4,
+     "auroc": 0.6752
+    },
+    "welded strand": {
+     "n_box": 1,
+     "auroc": 0.9412
+    }
+   }
+  }
+ }
+}

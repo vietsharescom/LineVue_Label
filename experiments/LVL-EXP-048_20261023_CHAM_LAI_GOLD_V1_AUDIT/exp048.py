@@ -176,6 +176,39 @@ def qwen_gt2():
     sets["F8.1 ban do F3 top3"] = {i: f8l(i)[:3] for i in ims}
     sets["F8.1 V1-rank top3"] = {i: sorted(f8l(i), key=lambda p: -p["v1"])[:3] for i in ims}
     sets["F8.1 cong s>=t top3"] = {i: sorted([p for p in f8l(i) if p["s"] >= t8], key=lambda p: -p["s"])[:3] for i in ims}
+    # QD 112 (Andy #1563 / #1564): de xuat S4 + S5 (EXP-046 §4k), s Qwen NF4 (EXP-044 qwen_s45.jsonl) — co tep moi cham
+    S45_P, S45_Q = ROOT / "runs/LVL-EXP-046/proposals_s45_B0_old.json", ROOT / "runs/LVL-EXP-044/qwen_s45.jsonl"
+    has45 = S45_Q.exists()
+    if has45:
+        p45 = json.loads(S45_P.read_text(encoding="utf-8"))["proposals"]
+        r45 = {r["key"]: r["s"] for r in e41._jl(S45_Q)}
+        sr45 = srank_of(list(r45.values()))
+        t45 = statistics.median(r45.values())
+
+        def s45l(i):
+            return [{**p, "class_id": "_region", "s": r45[f"{i}:{k}"], "v1": (p["rank_pct"] + sr45(r45[f"{i}:{k}"])) / 2}
+                    for k, p in enumerate(p45.get(i, [])) if f"{i}:{k}" in r45]
+        for K in (3, 5):
+            sets[f"S4+S5 ban do top{K}"] = {i: s45l(i)[:K] for i in ims}
+            sets[f"S4+S5 V1-rank top{K}"] = {i: sorted(s45l(i), key=lambda p: -p["v1"])[:K] for i in ims}
+        sets["S4+S5 cong s>=t top3"] = {i: sorted([p for p in s45l(i) if p["s"] >= t45], key=lambda p: -p["s"])[:3] for i in ims}
+    # Andy #1565: S4 + S5 giu 3 vung / nguon nhu EXP-038 / Q3 (EXP-046 §4l) — s Qwen lay lai theo toa do box tu qwen_s45.jsonl
+    S45Q3_P = ROOT / "runs/LVL-EXP-046/proposals_s45q3_B0.json"
+    has45q3 = has45 and S45Q3_P.exists()
+    if has45q3:
+        pq = json.loads(S45Q3_P.read_text(encoding="utf-8"))["proposals"]
+        bk = lambda b: tuple(round(x, 2) for x in b)                                  # noqa: E731
+        sb = {bk(r["box"]): r["s"] for r in e41._jl(S45_Q)}
+        srq = srank_of([sb[bk(p["box"])] for i in ims for p in pq.get(i, [])])
+
+        def s45q(i):
+            return [{**p, "class_id": "_region", "s": sb[bk(p["box"])], "v1": (p["rank_pct"] + srq(sb[bk(p["box"])])) / 2}
+                    for p in pq.get(i, [])]
+        for K in (3, 5):
+            sets[f"S4+S5 3vung ban do top{K}"] = {i: s45q(i)[:K] for i in ims}
+            sets[f"S4+S5 3vung V1-rank top{K}"] = {i: sorted(s45q(i), key=lambda p: -p["v1"])[:K] for i in ims}
+        tq = statistics.median(sb[bk(p["box"])] for i in ims for p in pq.get(i, []))
+        sets["S4+S5 3vung cong s>=t top3"] = {i: sorted([p for p in s45q(i) if p["s"] >= tq], key=lambda p: -p["s"])[:3] for i in ims}
 
     table = {n: {r: {**prf(P, G, IG, ims), "nhap_tren_anh_good": sum(len(P.get(i, [])) for i in good)}
                  for r, (G, IG) in R.items()} for n, P in sets.items()}
@@ -189,6 +222,14 @@ def qwen_gt2():
                  # muc tieu B (local vs GPT) — chon SAU khi xem so (#1525): chi la do nhay dev, khong phai so sanh chinh
                  "LOCAL Q3 V1-rank top5 − GPT S2": ("GPT S2", "Q3 V1-rank top5"),
                  "LOCAL Q3 V1-rank top3 − GPT S2": ("GPT S2", "Q3 V1-rank top3")}
+    if has45:
+        pairs_def.update({"S4+S5 V1-rank K3": ("S4+S5 ban do top3", "S4+S5 V1-rank top3"),
+                          "S4+S5 V1-rank K5": ("S4+S5 ban do top5", "S4+S5 V1-rank top5"),
+                          "S4+S5 cong s>=t": ("S4+S5 ban do top3", "S4+S5 cong s>=t top3")})
+    if has45q3:
+        pairs_def.update({"S4+S5 3vung V1-rank K3": ("S4+S5 3vung ban do top3", "S4+S5 3vung V1-rank top3"),
+                          "S4+S5 3vung V1-rank K5": ("S4+S5 3vung ban do top5", "S4+S5 3vung V1-rank top5"),
+                          "S4+S5 3vung cong s>=t": ("S4+S5 3vung ban do top3", "S4+S5 3vung cong s>=t top3")})
     pairs = {}
     for nm, (a, b) in pairs_def.items():
         pairs[nm] = {}
@@ -197,7 +238,8 @@ def qwen_gt2():
             d = e41._paired_delta(sets[a], sets[b], gb, ims, units)
             pairs[nm][r] = {"dP": d["dP"], "dF1": d["dF1"], "decision": qv.decide_cascade(d["dP"]["obs"], d["dP"]["ci95"], d["dF1"]["ci95"])}
     auc = {}
-    for nm, fn in (("Q3 ban do cu", q3l), ("F8.1 ban do F3", f8l)):
+    for nm, fn in ((("Q3 ban do cu", q3l), ("F8.1 ban do F3", f8l)) + ((("S4+S5 ban do", s45l),) if has45 else ())
+                   + ((("S4+S5 3vung", s45q),) if has45q3 else ())):
         auc[nm] = {}
         for r, (G, _) in R.items():
             gb = {i: [{"bbox": g["bbox"]} for g in G[i]] for i in ims}
@@ -224,17 +266,23 @@ def qwen_gt2():
             n += len(Gi)
         return hit / n if n else 0.0
     f81 = {}
-    for src, base_k3, v1_k3, gate, aname in (("ban do cu (Q3)", "Q3 ban do cu top3", "Q3 V1-rank top3", "Q3 cong s>=t", "Q3 ban do cu"),
-                                              ("ban do F3 B0", "F8.1 ban do F3 top3", "F8.1 V1-rank top3", "F8.1 cong s>=t", "F8.1 ban do F3")):
+    srcs81 = [("ban do cu (Q3)", "Q3 ban do cu top3", "Q3 V1-rank top3", "Q3 cong s>=t", "Q3 ban do cu", "Q3 V1-rank K3 (giong luat F8.1)"),
+              ("ban do F3 B0", "F8.1 ban do F3 top3", "F8.1 V1-rank top3", "F8.1 cong s>=t", "F8.1 ban do F3", "F8.1 V1-rank K3 (CHINH FID)")]
+    if has45:
+        srcs81.append(("ban do S4+S5 (QD 112)", "S4+S5 ban do top3", "S4+S5 V1-rank top3", "S4+S5 cong s>=t", "S4+S5 ban do", "S4+S5 V1-rank K3"))
+    if has45q3:
+        srcs81.append(("ban do S4+S5 3 vung (Q3-style)", "S4+S5 3vung ban do top3", "S4+S5 3vung V1-rank top3", "S4+S5 3vung cong s>=t",
+                       "S4+S5 3vung", "S4+S5 3vung V1-rank K3"))
+    for src, base_k3, v1_k3, gate, aname, rkname in srcs81:
         for ru in ("A", "gold_v1", "A_strict"):
             ds = round(spaced_recall(sets[v1_k3]) - spaced_recall(sets[base_k3]), 4)
-            rk = pairs["Q3 V1-rank K3 (giong luat F8.1)" if src.startswith("ban do cu") else "F8.1 V1-rank K3 (CHINH FID)"][ru]
+            rk = pairs[rkname][ru]
             f81[f"{src}|{ru}"] = {
                 "F8.1a_gate": {"dP": pairs[gate][ru]["dP"], "dF1": pairs[gate][ru]["dF1"], "decision": pairs[gate][ru]["decision"]},
                 "F8.1b_ranking": {"dAUROC": auc[aname][ru]["delta_v1_minus_map"], "dF1_K3": rk["dF1"], "d_spaced_recall_GT1": ds,
                                   "decision": qv.decide_ranking(auc[aname][ru]["delta_v1_minus_map"]["ci95"], rk["dF1"]["ci95"], ds)}}
     out = {"scored_at": _now(), "rulers": {k: v for k, v in meta.items() if k != "n_ignore_B"}, "t_q3": round(t3, 6),
-           "t_f81": round(t8, 6), "table": table, "pairs": pairs, "auroc": auc, "f81_split": f81,
+           "t_f81": round(t8, 6), "t_s45": round(t45, 6) if has45 else None, "table": table, "pairs": pairs, "auroc": auc, "f81_split": f81,
            "note": "QD 105: A = GT2 la thuoc nhanh Qwen (dev, SPLIT_UNVERIFIED); A_strict = do nhay (bo vet them < 1.500 px²)"}
     e41._write(RES / "qwen_gt2.json", out)
     L = [f"Thước: GT1 = gold v1 {meta['n_gold_v1']} · **GT2 = A** (+{meta['n_added_A']}) · A_strict (+{meta['n_added_A_strict']})", "",

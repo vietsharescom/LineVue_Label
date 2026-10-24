@@ -279,4 +279,11 @@ def f85_push():
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("step", choices=["qwen_gpu", "score", "f85_select", "f85_push"])
-    {"qwen_gpu": qwen_gpu, "score": score, "f85_select": f85_select, "f85_push": f85_push}[ap.parse_args().step]()
+    ap.add_argument("--props", help="tep de xuat khac (vd runs/LVL-EXP-046/proposals_s45_B0_old.json — QD 112)")
+    ap.add_argument("--out", help="tep s Qwen ra (mac dinh runs/LVL-EXP-044/qwen.jsonl)")
+    a = ap.parse_args()
+    if a.props:
+        PROPS = ROOT / a.props
+    if a.out:
+        OUT = ROOT / a.out
+    {"qwen_gpu": qwen_gpu, "score": score, "f85_select": f85_select, "f85_push": f85_push}[a.step]()

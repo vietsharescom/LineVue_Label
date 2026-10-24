@@ -1,0 +1,20 @@
+{
+ "at": "2026-10-24T13:27:52+00:00",
+ "rule": "FID-017 v1.6 §3.3 B3",
+ "n_defect_images": 21,
+ "n_E": 4878,
+ "n_out": 12402,
+ "gate_auroc_loo": 0.5664,
+ "gate_min": 0.65,
+ "gate_pass": false,
+ "tau_q": 90,
+ "tau": 0.969485,
+ "recall_in_box_at_tau": 0.1501,
+ "drop_out_box_at_tau": 0.1001,
+ "t_total_s": 64.0,
+ "vram_peak_mb": 565.6,
+ "model": "facebook/dinov2-small",
+ "revision": "ed25f3a31f01632728cabb09d1542f84ab7b0056",
+ "weights": "model.safetensors",
+ "weights_sha256": "ae1e99fcefd534ed978cdeb8326f08030c96e28b7a81ffcbc98a857c84d14be1"
+}

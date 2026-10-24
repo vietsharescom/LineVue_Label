@@ -1,5 +1,5 @@
 # LVL-EXP-048 — Chấm lại mọi nguồn trên GT2 (gold v1 + vết Andy xác nhận): C7 · Qwen bộ xác minh (F8.1a / F8.1b) · spaced strand theo nguồn
-ID: LVL-EXP-048 | Version: v0.8 | Status: APPROVED | Date: 2026-10-23
+ID: LVL-EXP-048 | Version: v0.10 | Status: APPROVED | Date: 2026-10-23
 Truy vết: SRS-CS-002 / 003 / 008 · SRS-P1-002 · [FID-017 v1.3](../../docs/features/LVL-FID-017_20261022_CAI_THIEN_NGUON_NHAP_LOCAL_LINEVUE.md) §3.9 F8.4 ("báo P trước / sau phân xử cho mọi nguồn") · [EXP-045](../LVL-EXP-045_20261023_F84_AUDIT_MU_GOLD_V1/README.md) (audit) · [RPT-025](../../docs/records/reports/LVL-RPT-025_20261023_KE_HOACH_UU_TIEN_QWEN_FID017/README.md) §2c C7 · Andy #1493 "c7" · QĐ 86 (không sửa gold v1) · QĐ 103 (GT2 = gold_linevue v2) · QĐ 105 (GT2 = thước nhánh Qwen) · QĐ 106 (F8.1a / F8.1b)
 Owner: Andy Phan | Author: Claude | Chạy: `python scripts/run_exp.py LVL-EXP-048 -- python experiments/LVL-EXP-048_20261023_CHAM_LAI_GOLD_V1_AUDIT/exp048.py` (CPU, 0 USD)
 
@@ -164,6 +164,20 @@ Recall theo lớp trên **GT1** (chỉ GT1 có lớp; 59 vết thêm GT2 = `miss
 
 **Đọc:** lỗi **cấu trúc** (spaced strand) gần như chỉ **bản đồ bất thường** (so với ảnh lành) bắt được; GPT / Qwen tự tìm bắt lỗi **bề mặt** (xước dài) tốt hơn → hai nhóm **bổ sung**. Qwen làm **bộ xếp hạng** trên bản đồ cũ không làm mất spaced strand ở K = 5 (0,611 → 0,694); K = 3 giảm nhẹ (0,444 → 0,417).
 
+## 4e. F8.1b trên đề xuất S4 + S5 (QĐ 112, Andy #1564; V0 2026-10-24 14:22 UTC, [results/qwen_gt2.json](results/qwen_gt2.json) · [results/qwen_gt2.md](results/qwen_gt2.md))
+- **Chạy:** `exp044.py qwen_gpu --props runs/LVL-EXP-046/proposals_s45_B0_old.json --out runs/LVL-EXP-044/qwen_s45.jsonl` — Qwen NF4 cùng prompt / cắt ô như EXP-044; K-81b tái lập `s` 20 ô Q0 lệch 0,0; 424 / 424 đề xuất (50 ảnh, top 10 / ảnh). Chấm `qwen_gt2` (thêm nguồn S4 + S5; mọi số cũ §4c **trùng từng số** — kiểm bằng lệnh).
+
+| GT2 (dev) | Bản đồ | + Qwen V1-rank |
+|---|---|---|
+| AUROC xếp hạng đề xuất (424, 110 trúng) | 0,720 | **0,754** (Δ +0,034 [−0,006; +0,072]) |
+| F1 top 3 | 0,353 | 0,343 (ΔF1 −0,010 [−0,058; +0,033]) |
+| F1 top 5 | 0,368 | 0,376 (ΔF1 +0,008 [−0,018; +0,037]) |
+| *so: bản đồ cũ (Q3) top 5* | *0,391* | ***0,423*** |
+
+- **F8.1b trên S4 + S5: INCONCLUSIVE** (cận dưới ΔAUROC −0,006 ≤ 0; ΔF1 K3 âm nhẹ trong nhiễu) · F8.1a Gate: FAIL. Qwen vẫn thêm thông tin xếp hạng **cùng cỡ** bản đồ cũ (+0,034 vs +0,041) nhưng KTC chạm 0.
+- **Cấu hình tốt nhất trên dev vẫn là bản đồ cũ Q3 (S3 + S4 + S5 kiểu EXP-041) + Qwen V1-rank top 5 (F1 GT2 0,423).** Đề xuất Q3 khác đề xuất `b1_score` S3 + S4 + S5 (top 5: 0,391 vs 0,363 — cách dựng EXP-041 `_q3_props`, nguyên nhân: 3 vs 10 vùng / nguồn — EXP-046 §4l). Bỏ S3 làm proposal **không làm Qwen tốt hơn**; spaced (GT1) Δ −0,028 như Q3.
+- **Bổ sung (Andy #1565 — đề xuất S4 + S5 dựng kiểu Q3, 3 vùng / nguồn, EXP-046 §4l; 282 / 282 box có sẵn `s` trong `qwen_s45.jsonl`, lấy theo toạ độ — 0 GPU):** bản đồ top 3 / top 5 = 0,358 / **0,402** → + Qwen V1-rank **0,383 / 0,411** (ΔF1 K3 +0,025 [−0,011; +0,067]); AUROC 0,687 → 0,725 (Δ +0,038 [−0,006; +0,079]) → **F8.1b INCONCLUSIVE** (Δ spaced +0,028); F8.1a Gate ΔP +0,10 [+0,03; +0,17] nhưng ΔF1 chạm 0 → INCONCLUSIVE. So **Q3 + Qwen V1-rank top 5 0,423** — chênh 0,012, trong nhiễu dev: hai cấu hình **ngang nhau**; S4 + S5 rẻ hơn (không cần S3).
+
 ## 5. Kết luận (dev — thước GT2, QĐ 105)
 - **Thước quyết định đánh giá model** (RPT-026): cùng box dự đoán, Qwen A11_vote2 0,194 (GT1) → 0,419 (GT2) → 0,202 (bỏ chấm nhỏ).
 - **Qwen không đủ để lọc** (F8.1a), **có ích để xếp hạng** đề xuất bản đồ cũ (F8.1b PASS dev) và **không làm mất lỗi cấu trúc** ở K = 5.
@@ -178,6 +192,8 @@ Recall theo lớp trên **GT1** (chỉ GT1 có lớp; 59 vết thêm GT2 = `miss
 ## 7. Lịch sử
 | Version | Date | Thay đổi |
 |---|---|---|
+| v0.10 | 2026-10-24 | §4e bổ sung S4 + S5 3 vùng / nguồn (Andy #1565): + Qwen top 5 0,411 ≈ Q3 + Qwen 0,423; F8.1b INCONCLUSIVE |
+| v0.9 | 2026-10-24 | §4e F8.1b trên đề xuất S4 + S5 (QĐ 112, Andy #1564): INCONCLUSIVE (ΔAUROC +0,034 [−0,006; +0,072]); Q3 + Qwen V1-rank top 5 vẫn tốt nhất (0,423) |
 | v0.8 | 2026-10-24 | Review (Andy #1540): tiêu đề theo nội dung · FID v1.3 + QĐ 103 / 105 / 106 · §0 Mục đích đủ §4c / §4d · số hình 4 (không phải 5) · Ổn chưa ghi loại phép đo · link kế hoạch v0.4 · lịch sử sắp xếp |
 | v0.7 | 2026-10-24 | §0 đủ 8 dòng + §5 Kết luận + §6 Bài học theo EXP_TEMPLATE (Andy #1533) |
 | v0.6 | 2026-10-24 | §4d spaced strand theo nguồn (`by_class`, `spaced048.py`, hình `spaced.png`; Andy #1530 / #1531) |

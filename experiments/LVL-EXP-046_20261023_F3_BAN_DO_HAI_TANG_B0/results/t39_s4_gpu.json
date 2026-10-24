@@ -1,0 +1,33 @@
+{
+ "src": "S4 PatchCore kho B0, bo bo nho cung anh",
+ "n_bank_images": 526,
+ "n_bank_patches": 2320384,
+ "n_memory": 232038,
+ "n_eval": 21,
+ "memory_excluded_per_image": {
+  "val_normal_new_inspection_04_unspecified_f00006226_000314": 412,
+  "val_normal_new_inspection_04_unspecified_f00072668_000829": 0,
+  "val_normal_new_inspection_09_unspecified_f00007900_000094": 0,
+  "val_normal_new_inspection_09_unspecified_f00008287_000386": 346,
+  "val_normal_new_inspection_09_unspecified_f00008677_000887": 316,
+  "val_normal_new_inspection_15_unspecified_f00002446_000751": 497,
+  "val_normal_new_inspection_19_unspecified_f00081672_000168": 505,
+  "val_normal_new_inspection_19_unspecified_f00088946_000025": 0,
+  "val_normal_new_inspection_29_unspecified_f00000822_000114": 553,
+  "val_normal_new_inspection_29_unspecified_f00009260_000496": 374,
+  "val_normal_new_inspection_40_unspecified_f00000534_000615": 168,
+  "val_normal_new_inspection_40_unspecified_f00001236_000749": 390,
+  "val_normal_new_inspection_40_unspecified_f00002388_000303": 452,
+  "val_normal_new_inspection_40_unspecified_f00002454_000855": 462,
+  "val_normal_new_inspection_40_unspecified_f00002562_000673": 464,
+  "val_normal_old_old_video_1_k_655xxx_win_20240617_10_06_12_pro_unspecified_f00031200_000923": 0,
+  "val_normal_old_old_video_1_k_655xxx_win_20240617_10_06_12_pro_unspecified_f00036780_000015": 1102,
+  "val_normal_old_old_video_1_k_655xxx_win_20240617_10_06_12_pro_unspecified_f00040740_000263": 0,
+  "val_normal_old_old_video_2_k_655xxx_win_20240617_10_34_48_pro_unspecified_f00000420_000605": 0,
+  "val_normal_old_old_video_3_k_655xxx_win_20240617_10_48_28_pro_unspecified_f00011280_000401": 0,
+  "val_normal_old_old_video_4_k_655xxx_win_20240617_13_43_40_pro_unspecified_f00002340_000316": 132
+ },
+ "t_bank_s": 1549.8,
+ "t_total_s": 1566.7,
+ "vram_peak_mb": 7990.0
+}
