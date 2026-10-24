@@ -1,0 +1,10 @@
+{
+ "task_id": 38,
+ "task": "linevue-exp044-f85-ve-mu-20261023-201303",
+ "org": "linevue",
+ "cvat_server": "2.77.0",
+ "n_frames": 24,
+ "initial_shapes": 0,
+ "rubric": "LVL-DEC-001 + bang_chuan_vet.png",
+ "at": "2026-10-24T00:13:08+00:00"
+}

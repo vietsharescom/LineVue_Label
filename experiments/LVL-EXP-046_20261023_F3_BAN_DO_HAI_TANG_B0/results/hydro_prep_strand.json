@@ -1,0 +1,16 @@
+{
+ "at": "2026-10-24T03:46:31+00:00",
+ "n_substrips": 897,
+ "lv_strand_px": 73.5,
+ "lv_strip_h": 353,
+ "hy_strand_px": {
+  "Cable_1": 31.0,
+  "Cable_2": 36.0,
+  "Cable_3": 35.5
+ },
+ "scale_by_cable": {
+  "Cable_1": 2.371,
+  "Cable_2": 2.042,
+  "Cable_3": 2.07
+ }
+}

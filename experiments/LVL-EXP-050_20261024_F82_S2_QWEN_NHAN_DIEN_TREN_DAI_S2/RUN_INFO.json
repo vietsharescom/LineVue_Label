@@ -1,0 +1,17 @@
+{
+ "exp": "LVL-EXP-050",
+ "command": [
+  "C:\\Users\\PC\\AppData\\Local\\Programs\\Python\\Python311\\python.exe",
+  "experiments/LVL-EXP-050_20261024_F82_S2_QWEN_NHAN_DIEN_TREN_DAI_S2/exp050.py",
+  "score"
+ ],
+ "git_commit": "4bc845669b42745a3cd0ba84a268b0fe63038684",
+ "git_dirty": true,
+ "python": "3.11.9",
+ "platform": "Windows-10-10.0.26200-SP0",
+ "gpu": "NVIDIA GeForce RTX 2060, 6144 MiB",
+ "started_utc": "2026-10-24T04:27:56+00:00",
+ "log": "runs/LVL-EXP-050/stdout_20261024T042756Z.log",
+ "exit_code": 0,
+ "ended_utc": "2026-10-24T04:28:16+00:00"
+}

@@ -1,14 +1,19 @@
-# LVL-EXP-048 — C7: chấm lại mọi nguồn trên "gold v1 + vết Andy xác nhận" (độ nhạy dev sau F8.4)
-ID: LVL-EXP-048 | Version: v0.4 | Status: APPROVED | Date: 2026-10-23
-Truy vết: SRS-CS-002 / 003 / 008 · SRS-P1-002 · [FID-017 v1.2](../../docs/features/LVL-FID-017_20261022_CAI_THIEN_NGUON_NHAP_LOCAL_LINEVUE.md) §3.9 F8.4 ("báo P trước / sau phân xử cho mọi nguồn") · [EXP-045](../LVL-EXP-045_20261023_F84_AUDIT_MU_GOLD_V1/README.md) (audit) · [RPT-025](../../docs/records/reports/LVL-RPT-025_20261023_KE_HOACH_UU_TIEN_QWEN_FID017/README.md) §2c C7 · Andy #1493 "c7" · QĐ 86 (không sửa gold v1)
+# LVL-EXP-048 — Chấm lại mọi nguồn trên GT2 (gold v1 + vết Andy xác nhận): C7 · Qwen bộ xác minh (F8.1a / F8.1b) · spaced strand theo nguồn
+ID: LVL-EXP-048 | Version: v0.8 | Status: APPROVED | Date: 2026-10-23
+Truy vết: SRS-CS-002 / 003 / 008 · SRS-P1-002 · [FID-017 v1.3](../../docs/features/LVL-FID-017_20261022_CAI_THIEN_NGUON_NHAP_LOCAL_LINEVUE.md) §3.9 F8.4 ("báo P trước / sau phân xử cho mọi nguồn") · [EXP-045](../LVL-EXP-045_20261023_F84_AUDIT_MU_GOLD_V1/README.md) (audit) · [RPT-025](../../docs/records/reports/LVL-RPT-025_20261023_KE_HOACH_UU_TIEN_QWEN_FID017/README.md) §2c C7 · Andy #1493 "c7" · QĐ 86 (không sửa gold v1) · QĐ 103 (GT2 = gold_linevue v2) · QĐ 105 (GT2 = thước nhánh Qwen) · QĐ 106 (F8.1a / F8.1b)
 Owner: Andy Phan | Author: Claude | Chạy: `python scripts/run_exp.py LVL-EXP-048 -- python experiments/LVL-EXP-048_20261023_CHAM_LAI_GOLD_V1_AUDIT/exp048.py` (CPU, 0 USD)
 
 ## 0. Tóm tắt
 | Câu hỏi | Trả lời |
 |---|---|
-| Mục đích | F8.4 cho thấy gold v1 thiếu nhiều vết → các kết luận dev (Q1 FAIL, F8.1 FAIL, "local thua GPT xa") có đổi khi chấm trên thước đầy đủ hơn không? |
-| Chỉ số | P / R / F1 tìm vùng @ 0,3 (ghép 1-1) trên 4 thước · ΔF1 cặp (bootstrap đơn vị) |
-| Ổn chưa | (§4) |
+| Mục đích | F8.4 cho thấy gold v1 thiếu nhiều vết → các kết luận dev (Q1 FAIL, F8.1 FAIL, "local thua GPT xa") có đổi khi chấm trên thước đầy đủ hơn (GT2) không? + Qwen làm bộ xác minh trên GT2 (§4c, F8.1a / F8.1b) + nguồn nào bắt lỗi cấu trúc spaced strand (§4d) |
+| Chỉ số | P / R / F1 tìm vùng @ IoU 0,3 (ghép 1-1) trên GT1 / **GT2** / A_sens / A_strict · ΔF1 cặp + **ΔAUROC xếp hạng** (bootstrap đơn vị) · recall theo lớp (spaced strand) |
+| Đầu vào | 50 ảnh gold_dev · **dự đoán đã lưu** (không chạy lại model, 0 USD): GPT S2 / G3, Qwen A0–A11 / Q-S2, bản đồ cũ / F3, S2 + F3, Qwen `s` trên đề xuất (Q3, F8.1) |
+| Đầu ra | bảng chấm `results/c7.*`, `qwen_gt2.*`, `by_class.*`, `spaced_q3.*` + 4 hình (`f1_rulers`, `pr_shift`, `qwen_gt2`, `spaced`) |
+| Độ chính xác | GT2: GPT S2 **0,416** · Qwen A11_vote2 **0,419** (bỏ chấm nhỏ 0,202) · bản đồ cũ top 5 + Qwen xếp hạng **0,423** · Qwen xếp hạng trên bản đồ cũ ΔAUROC **+0,041 [+0,005; +0,077]** · recall spaced strand: bản đồ cũ top 5 + Qwen **0,694**, GPT S2 0,028, Qwen tự tìm 0 |
+| Ổn chưa | (đo độ nhạy — không có tiêu chí ĐẠT riêng; quyết theo luật F8.1a / F8.1b FID v1.3) · Thước đổi kết luận về Qwen (GT1 → GT2) nhưng chỉ nhờ chấm nhỏ (CA-046). **F8.1 tách đôi (QĐ 106):** bản đồ cũ F8.1a Gate **INCONCLUSIVE** · F8.1b Ranking **PASS (dev)** · F3 B0 a FAIL / b INCONCLUSIVE |
+| So với model nào | GPT S2 (mốc) — cần xác nhận trên tập chưa dùng (task 38 / gold_final) |
+| Cải thiện | → [RPT-025 v0.4](../../docs/records/reports/LVL-RPT-025_20261023_KE_HOACH_UU_TIEN_QWEN_FID017/README.md) §2e (ưu tiên QĐ 107) + §2d |
 
 ## 1. Thước (V0 từ EXP-045)
 | Thước | Nội dung |
@@ -110,10 +115,74 @@ Thước: gold v1 **188** vết · A **+59** · A_sens **+40** · B = A + 35 vù
 ![F1 trên 3 thước](figs/f1_rulers.png)
 ![Dịch chuyển P–R gold v1 → A](figs/pr_shift.png)
 
+## 4c. Qwen làm bộ xác minh — chấm lại trên GT2 (QĐ 105, Andy #1525; V0 2026-10-24 00:31 UTC, [results/qwen_gt2.json](results/qwen_gt2.json) · [results/qwen_gt2.md](results/qwen_gt2.md))
+Bước `qwen_gt2` (CPU, không gọi model): điểm Qwen `s` đã lưu — **Q3** (EXP-041: bản đồ cũ S3–S5 top 10 + GPT S2) và **F8.1** (EXP-044: bản đồ F3 B0) — chấm trên GT1 / **GT2** / A_strict; luật V1-rank / cổng `s ≥ t` / chỉ `s` như FID-017 §3.9.
+
+| Cấu hình (GT2) | F1 | P · R | nháp / 25 ảnh Good |
+|---|---|---|---|
+| GPT S2 (mốc) | 0,416 | 0,89 · 0,27 | 0 |
+| bản đồ cũ top 3 → **+ Qwen V1-rank** | 0,363 → **0,378** | 0,50 · 0,30 | 15 |
+| bản đồ cũ top 5 → **+ Qwen V1-rank** | 0,391 → **0,423** | 0,42 · 0,43 | 25 |
+| bản đồ F3 top 3 → + Qwen V1-rank | 0,175 → 0,156 | 0,39 · 0,10 | 0 |
+| GPT S2 → lọc Qwen | 0,416 → 0,394 | 0,91 · 0,25 | 0 |
+
+| Cặp (GT2) | ΔF1 [KTC 95 %] | Ghi chú |
+|---|---|---|
+| bản đồ cũ: V1-rank − chỉ bản đồ, K = 3 | +0,015 [−0,028; +0,057] | luật FID (ΔP ≥ +0,10) → FAIL |
+| bản đồ cũ: V1-rank − chỉ bản đồ, K = 5 | **+0,032 [−0,004; +0,069]** | gần có ý nghĩa; luật FID → FAIL |
+| **AUROC xếp hạng bản đồ cũ:** map + Qwen − map | **+0,041 [+0,005; +0,077]** | 404 đề xuất, 140 trúng — **có ý nghĩa**; Qwen `s` một mình 0,673 > map 0,641 |
+| F3: V1-rank − chỉ bản đồ, K = 3 (CHÍNH FID) | −0,020 [−0,044; 0] | FAIL — F3 B0 quá ít đề xuất (89 / 27 ảnh) |
+| GPT S2 lọc Qwen | −0,023 [−0,047; −0,002] | FAIL (như Q3) |
+| **LOCAL bản đồ cũ + Qwen top 5 − GPT S2** | **+0,007 [−0,181; +0,203]** | F1 ngang GPT nhưng P thấp hơn 0,47 [0,30; 0,60]; chọn sau khi xem — chỉ độ nhạy |
+
+![Qwen bộ xác minh trên GT2](figs/qwen_gt2.png)
+
+**F8.1 tách đôi (QĐ 106, FID-017 v1.3; Andy #1532)** — dev GT2 ([results/qwen_gt2.md](results/qwen_gt2.md), cùng kết luận trên GT1 / A_strict):
+
+| Đề xuất | F8.1a Gate (lọc `s ≥ t`): ΔP · ΔF1 [KTC] → quyết | F8.1b Ranking (V1-rank K 3): ΔAUROC · ΔF1 [KTC] · Δ spaced → quyết |
+|---|---|---|
+| **Bản đồ cũ** (S3 + S4 + S5, phân vị / ảnh) | +0,057 [−0,019; +0,124] · +0,015 [−0,036; +0,062] → **INCONCLUSIVE** | +0,041 [+0,005; +0,077] · +0,015 [−0,028; +0,057] · −0,028 → **PASS (dev)** |
+| Bản đồ F3 B0 (hai tầng) | −0,038 [−0,186; +0,103] · −0,058 [−0,116; −0,010] → **FAIL** | 0,000 [−0,125; +0,112] · −0,020 [−0,044; 0] · −0,028 → **INCONCLUSIVE** |
+
+*Luật F8.1b đặt sau khi xem số dev → "PASS (dev)" cần xác nhận trên tập chưa dùng (task 38 / gold_final).*
+
+**Đọc:** (1) Qwen **có thêm thông tin xếp hạng** khi đề xuất đủ nhiều (bản đồ cũ: AUROC +0,041, KTC > 0, ổn định trên GT1 / GT2 / A_strict) · (2) trên F3 B0 không có chỗ xếp lại → F8.1 FAIL là do **nguồn đề xuất**, không phải do Qwen · (3) pipeline **chạy hoàn toàn local** (bản đồ cũ top 10 + Qwen, giữ 5) đạt F1 0,423 ≈ GPT S2 0,416 trên GT2 nhưng nháp gấp ~3 (P 0,42 vs 0,89; 25 nháp trên ảnh Good). Giới hạn: dev 50 ảnh dùng ≥ 15 lần · GT1 có 126 / 188 vết do chính bản đồ cũ đề xuất (CA-044) · K = 5 là cấu hình phụ, cặp local − GPT chọn sau khi xem.
+
+## 4d. Spaced strand — lỗi cấu trúc theo nguồn (Andy #1530 / #1531; V0 2026-10-24, [results/by_class.md](results/by_class.md) · [results/spaced_q3.md](results/spaced_q3.md))
+Recall theo lớp trên **GT1** (chỉ GT1 có lớp; 59 vết thêm GT2 = `missed_defect`), box dự đoán đã lưu, IoU 0,3. **Lưu ý vòng tròn:** 34 / 36 vết spaced strand GT1 do **bản đồ** đề xuất (2 do GPT) → recall bản đồ thổi phồng; nhưng GPT **có mặt** trong pool khi dựng GT1 mà chỉ đề xuất được 2 vết.
+
+| Nguồn | spaced strand (36) | crushed (73) | long scratch (56) |
+|---|---|---|---|
+| **bản đồ cũ top 5 + Qwen V1-rank** | **0,694** | 0,562 | 0,429 |
+| bản đồ cũ top 5 | 0,611 | 0,534 | 0,411 |
+| bản đồ cũ top 3 | 0,444 | 0,411 | 0,286 |
+| bản đồ cũ top 3 + Qwen V1-rank | 0,417 | 0,452 | 0,286 |
+| bản đồ F3 hai tầng top 3 | 0,167 | 0,178 | 0,000 |
+| GPT G3 · GPT S2 | 0,056 · 0,028 | 0,425 · 0,356 | 0,411 · 0,464 |
+| mọi bậc Qwen tự tìm (A0–A11, Q-S2) | **0,000** | 0,00–0,29 | 0,00–0,25 |
+![Spaced strand theo nguồn](figs/spaced.png)
+
+**Đọc:** lỗi **cấu trúc** (spaced strand) gần như chỉ **bản đồ bất thường** (so với ảnh lành) bắt được; GPT / Qwen tự tìm bắt lỗi **bề mặt** (xước dài) tốt hơn → hai nhóm **bổ sung**. Qwen làm **bộ xếp hạng** trên bản đồ cũ không làm mất spaced strand ở K = 5 (0,611 → 0,694); K = 3 giảm nhẹ (0,444 → 0,417).
+
+## 5. Kết luận (dev — thước GT2, QĐ 105)
+- **Thước quyết định đánh giá model** (RPT-026): cùng box dự đoán, Qwen A11_vote2 0,194 (GT1) → 0,419 (GT2) → 0,202 (bỏ chấm nhỏ).
+- **Qwen không đủ để lọc** (F8.1a), **có ích để xếp hạng** đề xuất bản đồ cũ (F8.1b PASS dev) và **không làm mất lỗi cấu trúc** ở K = 5.
+- **Hai nhóm nguồn bổ sung nhau:** bản đồ bất thường bắt lỗi cấu trúc (spaced strand), GPT / Qwen bắt lỗi bề mặt (xước dài).
+- Pipeline **hoàn toàn local** (bản đồ cũ + Qwen, top 5) F1 ≈ GPT S2 nhưng P thấp (0,42 vs 0,89) — chưa thay được GPT làm nháp.
+
+## 6. Đánh giá, bài học
+- Mọi số ở đây là **dev** (50 ảnh dùng ≥ 15 lần, `SPLIT_UNVERIFIED`); K = 5, cặp local − GPT và ngưỡng F8.1b **chọn sau khi xem số** → chỉ độ nhạy.
+- GT1 có 126 / 188 vết do bản đồ cũ đề xuất (34 / 36 spaced strand) → recall bản đồ thổi phồng; GPT có trong pool nhưng chỉ đề xuất 2 vết spaced.
+- Chọn luật quyết theo **vai trò** của Qwen (lọc ≠ xếp hạng) — luật cũ chỉ đo lọc nên mọi cặp FAIL dù xếp hạng có cải thiện (→ QĐ 106).
+
 ## 7. Lịch sử
 | Version | Date | Thay đổi |
 |---|---|---|
-| v0.1 | 2026-10-23 | Chạy (Andy #1493) + 2 hình + `report_v0.1.docx` |
-| v0.2 | 2026-10-23 | §1b nguồn gốc dữ liệu (Andy #1496) + `report_v0.2.docx` |
-| v0.3 | 2026-10-23 | §4b kiểm hợp lý + thước A_strict → **đính chính "Qwen ≈ GPT"** (CA-046, Andy #1498) · `report_v0.3.docx` |
+| v0.8 | 2026-10-24 | Review (Andy #1540): tiêu đề theo nội dung · FID v1.3 + QĐ 103 / 105 / 106 · §0 Mục đích đủ §4c / §4d · số hình 4 (không phải 5) · Ổn chưa ghi loại phép đo · link kế hoạch v0.4 · lịch sử sắp xếp |
+| v0.7 | 2026-10-24 | §0 đủ 8 dòng + §5 Kết luận + §6 Bài học theo EXP_TEMPLATE (Andy #1533) |
+| v0.6 | 2026-10-24 | §4d spaced strand theo nguồn (`by_class`, `spaced048.py`, hình `spaced.png`; Andy #1530 / #1531) |
+| v0.5 | 2026-10-24 | §4c Qwen bộ xác minh chấm lại trên GT2 (Q3 bản đồ cũ + F8.1 F3, bước `qwen_gt2`; Andy #1525, QĐ 105) |
 | v0.4 | 2026-10-23 | §1d GT chi tiết GT1 / GT2 + danh sách 59 vết (Andy #1499) · `report_v0.4.docx` |
+| v0.3 | 2026-10-23 | §4b kiểm hợp lý + thước A_strict → **đính chính "Qwen ≈ GPT"** (CA-046, Andy #1498) · `report_v0.3.docx` |
+| v0.2 | 2026-10-23 | §1b nguồn gốc dữ liệu (Andy #1496) + `report_v0.2.docx` |
+| v0.1 | 2026-10-23 | Chạy (Andy #1493) + 2 hình + `report_v0.1.docx` |

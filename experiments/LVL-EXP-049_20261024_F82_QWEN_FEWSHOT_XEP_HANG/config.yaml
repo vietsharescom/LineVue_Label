@@ -1,0 +1,12 @@
+# LVL-EXP-049 — tham so chot truoc (README §2, v1.0 APPROVED QD 111)
+exp: LVL-EXP-049
+seed: 49
+model: Qwen3-VL-4B NF4 (exp041 C.models[0])
+proposals: exp041._q3_props(gold_dev)["map"]   # ban do cu S3 + S4 + S5 top 10 / anh, 404 de xuat
+crop: {mult: 4.0, lo: 128, hi: 640, size: 448, mark: red_box}
+prompt: exp041.Q0_PROMPTS["M"] + tien to few-shot (exp049.FS_TEXT)
+examples: {pos: "spaced_strand, s1b002, inspection_22", neg: "anh Andy xac minh lanh task 39 (lech K-49a, ghi README §4a)"}
+combine: V1-rank (trung binh hang rank_pct ban do + hang s), K: [3, 5]
+decide: qwen_verify.decide_ranking   # can duoi dAUROC V1 > 0 · can tren dF1 K3 >= 0 · d spaced >= -0,05
+rulers: [GT2 (A), gold_v1, A_strict]
+bootstrap: {n: 2000, seed: 49, unit: physical_unit}

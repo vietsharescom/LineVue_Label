@@ -118,6 +118,14 @@ def test_decide_cascade():
     assert qv.decide_cascade(0.12, [0.02, 0.20], [-0.02, 0.06]) == qv.INCONCLUSIVE
 
 
+def test_decide_ranking():
+    assert qv.decide_ranking([0.005, 0.077], [-0.028, 0.057], -0.028) == qv.PASS           # xep hang tot hon, F1 khong kem
+    assert qv.decide_ranking([0.005, 0.077], [-0.028, 0.057], -0.10) == qv.INCONCLUSIVE    # mat spaced strand
+    assert qv.decide_ranking([-0.125, 0.112], [-0.044, 0.0], -0.028) == qv.INCONCLUSIVE    # KTC AUROC chua 0
+    assert qv.decide_ranking([-0.10, -0.01], [-0.02, 0.03], 0.0) == qv.FAIL                # xep hang kem di
+    assert qv.decide_ranking([0.01, 0.08], [-0.06, -0.01], 0.0) == qv.FAIL                  # lam F1 kem di
+
+
 def test_decide_fp16_wording():
     assert qv.decide_fp16([0.01, 0.06]) == "NF4_HARM"
     assert qv.decide_fp16([-0.02, 0.02]) == "NO_LARGE_EFFECT"

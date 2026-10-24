@@ -2,15 +2,16 @@
  "exp": "LVL-EXP-048",
  "command": [
   "python",
-  "experiments/LVL-EXP-048_20261023_CHAM_LAI_GOLD_V1_AUDIT/exp048.py"
+  "experiments/LVL-EXP-048_20261023_CHAM_LAI_GOLD_V1_AUDIT/exp048.py",
+  "qwen_gt2"
  ],
- "git_commit": "27e53f7863735a13252723ad7d27a1ad511cf593",
+ "git_commit": "4bc845669b42745a3cd0ba84a268b0fe63038684",
  "git_dirty": true,
  "python": "3.11.9",
  "platform": "Windows-10-10.0.26200-SP0",
  "gpu": "NVIDIA GeForce RTX 2060, 6144 MiB",
- "started_utc": "2026-10-23T14:20:49+00:00",
- "log": "runs/LVL-EXP-048/stdout_20261023T142049Z.log",
+ "started_utc": "2026-10-24T01:30:09+00:00",
+ "log": "runs/LVL-EXP-048/stdout_20261024T013009Z.log",
  "exit_code": 0,
- "ended_utc": "2026-10-23T14:20:53+00:00"
+ "ended_utc": "2026-10-24T01:30:22+00:00"
 }

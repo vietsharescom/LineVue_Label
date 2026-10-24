@@ -1,0 +1,198 @@
+{
+ "scored_at": "2026-10-24T00:46:00+00:00",
+ "grid_fine": [
+  54,
+  96
+ ],
+ "calib_n": 41,
+ "test_good_n": 114,
+ "configs": {
+  "S3|old": {
+   "gold_v1": {
+    "tp": 49,
+    "fp": 95,
+    "fn": 139,
+    "p": 0.3403,
+    "r": 0.2606,
+    "f1": 0.2952
+   },
+   "A": {
+    "tp": 49,
+    "fp": 95,
+    "fn": 198,
+    "p": 0.3403,
+    "r": 0.1984,
+    "f1": 0.2506
+   },
+   "A_strict": {
+    "tp": 49,
+    "fp": 95,
+    "fn": 147,
+    "p": 0.3403,
+    "r": 0.25,
+    "f1": 0.2882
+   },
+   "n_props_top10": 246,
+   "images_with_props": 50,
+   "fp_per_good_image_114": 2.9035,
+   "fpr_image_114": 1.0,
+   "calib_fpr_image": 1.0
+  },
+  "S3|two_tier": {
+   "gold_v1": {
+    "tp": 15,
+    "fp": 27,
+    "fn": 173,
+    "p": 0.3571,
+    "r": 0.0798,
+    "f1": 0.1304
+   },
+   "A": {
+    "tp": 15,
+    "fp": 27,
+    "fn": 232,
+    "p": 0.3571,
+    "r": 0.0607,
+    "f1": 0.1038
+   },
+   "A_strict": {
+    "tp": 15,
+    "fp": 27,
+    "fn": 181,
+    "p": 0.3571,
+    "r": 0.0765,
+    "f1": 0.1261
+   },
+   "n_props_top10": 62,
+   "images_with_props": 19,
+   "fp_per_good_image_114": 0.1842,
+   "fpr_image_114": 0.114,
+   "calib_fpr_image": 0.0732
+  },
+  "S3f|old": {
+   "gold_v1": {
+    "tp": 17,
+    "fp": 133,
+    "fn": 171,
+    "p": 0.1133,
+    "r": 0.0904,
+    "f1": 0.1006
+   },
+   "A": {
+    "tp": 21,
+    "fp": 129,
+    "fn": 226,
+    "p": 0.14,
+    "r": 0.085,
+    "f1": 0.1058
+   },
+   "A_strict": {
+    "tp": 17,
+    "fp": 133,
+    "fn": 179,
+    "p": 0.1133,
+    "r": 0.0867,
+    "f1": 0.0983
+   },
+   "n_props_top10": 495,
+   "images_with_props": 50,
+   "fp_per_good_image_114": 3.0,
+   "fpr_image_114": 1.0,
+   "calib_fpr_image": 1.0
+  },
+  "S3f|two_tier": {
+   "gold_v1": {
+    "tp": 15,
+    "fp": 58,
+    "fn": 173,
+    "p": 0.2055,
+    "r": 0.0798,
+    "f1": 0.1149
+   },
+   "A": {
+    "tp": 18,
+    "fp": 55,
+    "fn": 229,
+    "p": 0.2466,
+    "r": 0.0729,
+    "f1": 0.1125
+   },
+   "A_strict": {
+    "tp": 15,
+    "fp": 58,
+    "fn": 181,
+    "p": 0.2055,
+    "r": 0.0765,
+    "f1": 0.1115
+   },
+   "n_props_top10": 202,
+   "images_with_props": 25,
+   "fp_per_good_image_114": 0.5877,
+   "fpr_image_114": 0.2368,
+   "calib_fpr_image": 0.1951
+  },
+  "S4|old": {
+   "gold_v1": {
+    "tp": 54,
+    "fp": 87,
+    "fn": 134,
+    "p": 0.383,
+    "r": 0.2872,
+    "f1": 0.3283
+   },
+   "A": {
+    "tp": 55,
+    "fp": 86,
+    "fn": 192,
+    "p": 0.3901,
+    "r": 0.2227,
+    "f1": 0.2835
+   },
+   "A_strict": {
+    "tp": 55,
+    "fp": 86,
+    "fn": 141,
+    "p": 0.3901,
+    "r": 0.2806,
+    "f1": 0.3264
+   },
+   "n_props_top10": 223,
+   "images_with_props": 50,
+   "fp_per_good_image_114": 2.9386,
+   "fpr_image_114": 1.0,
+   "calib_fpr_image": 1.0
+  },
+  "S4|two_tier": {
+   "gold_v1": {
+    "tp": 27,
+    "fp": 34,
+    "fn": 161,
+    "p": 0.4426,
+    "r": 0.1436,
+    "f1": 0.2169
+   },
+   "A": {
+    "tp": 27,
+    "fp": 34,
+    "fn": 220,
+    "p": 0.4426,
+    "r": 0.1093,
+    "f1": 0.1753
+   },
+   "A_strict": {
+    "tp": 27,
+    "fp": 34,
+    "fn": 169,
+    "p": 0.4426,
+    "r": 0.1378,
+    "f1": 0.2101
+   },
+   "n_props_top10": 89,
+   "images_with_props": 27,
+   "fp_per_good_image_114": 0.4474,
+   "fpr_image_114": 0.2632,
+   "calib_fpr_image": 0.1707
+  }
+ },
+ "note": "C5 ban do min (dev, QD 105: GT2 = thuoc nhanh Qwen); 114 good kiem rieng = nhan khach, chua Andy xac minh"
+}

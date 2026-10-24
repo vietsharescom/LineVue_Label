@@ -1,0 +1,22 @@
+{
+ "at": "2026-10-24T03:42:40+00:00",
+ "n_picked": 299,
+ "n_ok": 299,
+ "skipped": [],
+ "lv_light_mu": [
+  130.31,
+  140.99,
+  128.96
+ ],
+ "lv_light_sd": [
+  71.04,
+  70.38,
+  67.11
+ ],
+ "lv_light_n_images": 60,
+ "lv_strip_w": 348,
+ "angle_abs_median": 1.681,
+ "resid_abs_max": 0.167,
+ "cable_px_median": 291,
+ "licence": "Hydro CC BY-NC-SA 4.0 — chi thi nghiem noi bo (QD 110), khong vao nhap / model giao khach"
+}

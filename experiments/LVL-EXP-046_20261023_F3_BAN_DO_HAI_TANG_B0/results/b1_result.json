@@ -1,0 +1,31 @@
+{
+ "pulled_at": "2026-10-24T03:33:25+00:00",
+ "task_id": 39,
+ "partial": true,
+ "n": 141,
+ "by_state": {
+  "verified_good": 3,
+  "has_defect": 21,
+  "unsure": 0,
+  "conflict": 0,
+  "unreviewed": 117
+ },
+ "b1_sample": {
+  "verified_good": 2,
+  "has_defect": 14,
+  "unsure": 0,
+  "conflict": 0,
+  "unreviewed": 84
+ },
+ "calib": {
+  "verified_good": 1,
+  "has_defect": 7,
+  "unsure": 0,
+  "conflict": 0,
+  "unreviewed": 33
+ },
+ "calib_group_overlap_B1": [],
+ "n_B1": 2,
+ "n_normal_calibration": 1,
+ "n_customer_good_with_defect": 21
+}

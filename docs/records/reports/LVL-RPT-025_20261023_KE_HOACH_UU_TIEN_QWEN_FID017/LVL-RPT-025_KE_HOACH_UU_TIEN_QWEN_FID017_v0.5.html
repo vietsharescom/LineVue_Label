@@ -1,0 +1,598 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LVL-RPT-025 — Kế hoạch thực hiện FID-017 ưu tiên nhánh Qwen (F8): làm gì · khi nào · bao lâu · ai · cổng</title><style>
+:root{--bg:#fff;--fg:#1d1d1f;--mut:#5f6368;--line:#d0d4da;--head:#f2f4f7;--link:#0b57d0;--code:#f4f4f6}
+@media (prefers-color-scheme:dark){:root{--bg:#16181c;--fg:#e8eaed;--mut:#a0a4ab;--line:#3a3f47;--head:#22262c;--link:#8ab4f8;--code:#24282e}}
+body{background:var(--bg);color:var(--fg);font:15px/1.55 "Segoe UI",Arial,sans-serif;max-width:1200px;margin:0 auto;padding:24px 16px}
+h1{font-size:24px;margin:0 0 8px}h2{font-size:19px;margin:28px 0 8px;border-bottom:1px solid var(--line);padding-bottom:4px}h3{font-size:16px}
+p{margin:6px 0}a{color:var(--link)}code{background:var(--code);padding:1px 4px;border-radius:3px;font-size:13px}
+pre{background:var(--code);padding:12px;overflow-x:auto;border-radius:6px}pre code{background:none;padding:0}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:14px;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}th{background:var(--head)}
+blockquote{border-left:4px solid var(--line);margin:10px 0;padding:4px 12px;color:var(--mut)}img{max-width:100%}
+</style></head><body>
+<h1>LVL-RPT-025 — Kế hoạch thực hiện FID-017 ưu tiên nhánh Qwen (F8): làm gì · khi nào · bao lâu · ai · cổng</h1>
+<p>ID: LVL-RPT-025 | Version: v0.5 | Status: DRAFT | Date: 2026-10-24
+Truy vết: SRS-P1-002 (VLM mở họ Qwen tại chỗ) · SRS-CS-005 / 008 · QĐ 104–106 · <a href="../../../features/LVL-FID-017_20261022_CAI_THIEN_NGUON_NHAP_LOCAL_LINEVUE.md">FID-017 v1.3</a> APPROVED (§0 cổng · §3.8 thứ tự · §3.9 F8 · §4 T9 · §6 Q13–Q15) · <a href="../../../../experiments/LVL-EXP-041_20261020_CHAY_LAI_E2E_LINEVUE_KIEM_DAU_VAO/README.md">EXP-041</a> §4e (Q0 / Q1) + §4f (Q3) · QĐ 96–101 · CA-044 · CA-045 · Andy #1482
+Owner: Andy Phan | Author: Claude | Đọc cho: <strong>Andy + dev + AI theo dõi FID-017</strong> | Số: <strong>V0</strong> = đọc / chạy trong phiên 23/10 · <strong>V3</strong> = ước lượng thời gian (chưa đo)</p>
+<blockquote>
+<p><strong>Nguyên tắc (CA-045):</strong> kế hoạch này <strong>không thêm việc ngoài FID-017</strong>, chỉ xếp lại các việc FID đã duyệt theo đường phụ thuộc của nhánh Qwen. Mọi cổng giữ nguyên: README EXP Andy duyệt trước GPU · F8.2 / F8.3 chỉ sau F8.1 có tín hiệu (§0) · không chạy gì trên <code>inspection_14</code> · tiền GPT Andy duyệt từng lô.</p>
+</blockquote>
+<h2>0. Tóm tắt</h2>
+<table>
+<thead>
+<tr>
+<th>Câu hỏi</th>
+<th>Trả lời</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Qwen đang ở đâu</td>
+<td><strong>F8.0 xong</strong> (22/10): Q0 PASS — Qwen <strong>nhận dạng</strong> vùng khoanh sẵn (AUROC 0,783) · Q1 FAIL — Qwen <strong>không tự tìm</strong> vùng · Q3 (mốc F8.1 trên bản đồ cũ): lọc bản đồ K = 3 INCONCLUSIVE (nháp trên ảnh lành 15 → 9), lọc GPT S2 FAIL → <strong>vai trò chốt: điểm số thứ hai kết hợp với bản đồ (V1-rank)</strong> (QĐ 100)</td>
+</tr>
+<tr>
+<td>Bước Qwen tiếp theo FID chỉ định</td>
+<td><strong>F8.1 chạy thật</strong>: V1-rank trên <strong>bản đồ F3 đã sửa</strong> + <strong>dev mới F8.5</strong> → luật ba trạng thái. Kèm <strong>F8.4</strong> audit mù gold v1 (thước công bằng)</td>
+</tr>
+<tr>
+<td>Cái đang chặn</td>
+<td>(1) <strong>F3</strong> cần F0 khoá (Andy điền 30 cặp) + Andy audit kho ảnh lành B1 · (2) <strong>F8.5</strong> cần F0 + Andy vẽ mù 20–30 ảnh · (3) <strong>F8.4</strong> cần Andy duyệt mẫu ~30–60 phút</td>
+</tr>
+<tr>
+<td>Hạn nhánh Qwen</td>
+<td>F8.0 + F8.1 tối đa <strong>4–6 ngày làm việc từ Q0 (22/10)</strong> → <strong>28/10 – 30/10</strong> (V3: không tính thứ 7 / CN). Quá hạn chưa kết luận → INCONCLUSIVE, Andy gia hạn hoặc dừng (Q13)</td>
+</tr>
+<tr>
+<td>Công Andy cần (tổng)</td>
+<td>~15 phút (30 cặp) + ~1,5–2 giờ (B1 + hiệu chỉnh) + ~30–60 phút (F8.4) + ~1–1,5 giờ (F8.5 vẽ mù 20–30 ảnh) ≈ <strong>3,5–4,5 giờ</strong>, trải 23–27/10</td>
+</tr>
+<tr>
+<td>GPU / tiền</td>
+<td>~1 giờ GPU tổng (F3 coreset ~25 phút + F3 chấm + F8.1 ~10 phút) · <strong>0 USD</strong> cho nhánh Qwen</td>
+</tr>
+</tbody>
+</table>
+<h2>1. Đường phụ thuộc (vì sao thứ tự này)</h2>
+<pre><code>F0 khoá (Andy 30 cặp) ──┬──&gt; F3 bản đồ đã sửa ──(B1 audit Andy)──┐
+                        └──&gt; F8.5 dev mới (Andy vẽ mù 20–30 ảnh) ─┼──&gt; F8.1 V1-rank CHẠY THẬT ──&gt; quyết PASS / FAIL / INCONCLUSIVE
+F8.4 audit mù gold v1 (Andy 30–60 phút) ──&gt; thước công bằng cho dev ─┘            │
+                                                                                  ├─ PASS → F8.2 cách hỏi / F8.3 (a) bộ phân loại → (b) QLoRA (Andy duyệt từng việc)
+                                                                                  └─ FAIL / hết hạn → dừng nhánh Qwen làm bộ xác minh (ghi phạm vi)
+</code></pre>
+<ul>
+<li><strong>F8.1 không đo lại trên bản đồ cũ</strong> — đã có mốc Q3; FID §3.9: "kết luận trên bản đồ F3 + dev mới F8.5".</li>
+<li><strong>F8.4 trước mọi phép đo mới trên gold v1</strong> (bài học CA-044: gold v1 có thể nghiêng về nguồn đã sinh ra nó).</li>
+<li><strong>EXP-043 (F8.3 a) tạm dừng</strong> (CA-045) — chỉ mở sau F8.1 có tín hiệu.</li>
+</ul>
+<h2>2. Lịch chi tiết</h2>
+<p>Ngày = lịch dự kiến (V3); "Claude" = việc CPU / code / README làm được ngay; "Andy" = công người; "GPU" chỉ sau README APPROVED.</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Việc (mã FID)</th>
+<th>Ai</th>
+<th>Khi</th>
+<th>Bao lâu</th>
+<th>Đầu ra</th>
+<th>Cổng / điều kiện xong</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1</strong></td>
+<td><strong>README EXP-044 F8.1</strong> — V1-rank trên bản đồ F3 + F8.5: đề xuất, ô + câu (Q0 M), luật kết hợp hạng, K = 3, so sánh chính vs "chỉ bản đồ F3 top 3", luật ba trạng thái <code>decide_cascade</code>, hạn chót</td>
+<td>Claude</td>
+<td><strong>23/10 (ngay)</strong></td>
+<td>~1 giờ</td>
+<td><code>experiments/LVL-EXP-044_…/README.md</code> DRAFT</td>
+<td>Andy duyệt README (không GPU tới khi có F3 + F8.5)</td>
+</tr>
+<tr>
+<td><strong>2</strong></td>
+<td><strong>F8.4 code + task CVAT</strong> — chọn mẫu (82 A11_vote2 + 30 S2 + 30 bản đồ chưa ghép + 20 ngẫu nhiên, seed 0), khử trùng lặp → <code>source_ids</code> ẩn, trộn, che nguồn; test T9 F8.4</td>
+<td>Claude</td>
+<td>23/10</td>
+<td>~2–3 giờ</td>
+<td><code>src/lvl/qwen_verify.py</code> (hàm audit) + test · README EXP-045 · task CVAT local</td>
+<td>Andy duyệt README → đẩy task</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>F0 30 cặp</strong> <code>projects/linevue/f0/neighbor_review.csv</code></td>
+<td><strong>Andy</strong></td>
+<td>23–24/10</td>
+<td>~15 phút</td>
+<td>CSV điền</td>
+<td>Claude nạp <code>review_ok</code> → tắt <code>SPLIT_UNVERIFIED</code> cho gold_final (nếu 0 <code>same_physical</code>, ≤ 2 <code>unsure</code>)</td>
+</tr>
+<tr>
+<td><strong>4</strong></td>
+<td><strong>README EXP-046 F3</strong> + <code>src/lvl/anomaly_region.py</code> + test T3 (kho ∩ hiệu chỉnh = ∅, tái lập S3 / S4 EXP-038 (a) tất định (b) ≤ 2 px)</td>
+<td>Claude</td>
+<td>23–24/10</td>
+<td>~3–4 giờ</td>
+<td>code + test + README DRAFT</td>
+<td>Andy duyệt README</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Chọn mẫu audit B1</strong> (~100 ảnh good <code>train_fit</code> phân tầng <code>run</code> + ~40 <code>normal_calibration</code> khác nhóm) → task CVAT</td>
+<td>Claude</td>
+<td>24/10 (sau #3)</td>
+<td>~1 giờ</td>
+<td>danh sách + task</td>
+<td>F0 khoá</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>Audit B1 + hiệu chỉnh</strong> (<code>verified_good</code> / có vết)</td>
+<td><strong>Andy</strong></td>
+<td>24–26/10</td>
+<td>~1,5–2 giờ</td>
+<td>nhãn audit</td>
+<td>—</td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>F8.4 audit mù</strong> (<code>real_defect</code> / <code>not_defect</code> / <code>uncertain</code>)</td>
+<td><strong>Andy</strong></td>
+<td>24–26/10</td>
+<td>~30–60 phút</td>
+<td><code>gold_v1_audit</code> (không sửa gold v1)</td>
+<td>Claude chấm P trước / sau phân xử mọi nguồn</td>
+</tr>
+<tr>
+<td>8</td>
+<td><strong>F8.5 chọn 20–30 ảnh dev mới</strong> — xem §3 Q2 (không có <code>run</code> tách được)</td>
+<td>Claude chọn · <strong>Andy vẽ mù</strong></td>
+<td>24–27/10</td>
+<td>Claude ~30 phút · Andy ~1–1,5 giờ</td>
+<td><code>gold_dev_v2</code> (blind-first, một lớp)</td>
+<td>F0 khoá + rubric FID-008 v1.3</td>
+</tr>
+<tr>
+<td>9</td>
+<td><strong>F3 chạy</strong> — T3 (a)(b) (~5 phút, coreset B0 đã lưu) → kho B1 coreset (~25 phút GPU, V0 EXP-031 1.520 s) → ngưỡng hai tầng → đề xuất top K</td>
+<td>GPU</td>
+<td>26–27/10</td>
+<td>~45 phút</td>
+<td>bản đồ F3 + <code>results</code></td>
+<td>README EXP-046 APPROVED + B1 xong; luật dừng §3.3</td>
+</tr>
+<tr>
+<td><strong>10</strong></td>
+<td><strong>F8.1 chạy thật</strong> — Qwen NF4 (+ fp16 phụ) trên đề xuất F3 top 10 / ảnh (gold v1 dev + F8.5) → V1-rank K = 3 → <code>decide_cascade</code></td>
+<td>GPU</td>
+<td><strong>27–28/10</strong></td>
+<td>~15 phút GPU (V0 Q3 ~9 phút / 50 ảnh) + chấm CPU</td>
+<td><code>results/f81.json</code> + báo cáo</td>
+<td>README EXP-044 APPROVED; trong hạn 28–30/10</td>
+</tr>
+<tr>
+<td>11</td>
+<td><strong>Quyết nhánh Qwen</strong></td>
+<td><strong>Andy</strong></td>
+<td>28–30/10</td>
+<td>—</td>
+<td>QĐ mới</td>
+<td>PASS → mở F8.2 / F8.3 (a) (EXP-043 sẵn) · FAIL / INCONCLUSIVE → dừng hoặc gia hạn</td>
+</tr>
+<tr>
+<td>12</td>
+<td>F8.2 / F8.3 (chỉ khi PASS) — (a) bộ phân loại nhẹ (EXP-043, ~15 phút GPU) → (b) QLoRA thử VRAM ≤ 1–2 ngày</td>
+<td>Claude + GPU</td>
+<td>sau 30/10</td>
+<td>0,5–2 ngày</td>
+<td>EXP riêng</td>
+<td>Andy duyệt từng việc; không làm chậm F6</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Song song (FID §3.8 Tuần 1, không thuộc đường Qwen):</strong> F1 <code>scripts/gold_sample_size.py</code> (Claude, ~2 giờ, CPU) · F2 lô 1 GPT S2 (code xong; cần Andy giá token + "ok lô 1", ~0,60 USD) · V7 hỏi James · EXP-042 F5 chờ mask độc lập.</p>
+<h2>2b. Trạng thái (cập nhật 2026-10-23 chiều, V0)</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Việc</th>
+<th>Trạng thái</th>
+<th>Kết quả / báo cáo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>README F8.1</td>
+<td>✅</td>
+<td><a href="../../../../experiments/LVL-EXP-044_20261023_QWEN_XAC_MINH_VUNG_F3_V1RANK/README.md">EXP-044</a></td>
+</tr>
+<tr>
+<td>2</td>
+<td>F8.4 code + mẫu</td>
+<td>✅ phần CPU · ⏳ đẩy CVAT</td>
+<td><a href="../../../../experiments/LVL-EXP-045_20261023_F84_AUDIT_MU_GOLD_V1/README.md">EXP-045</a>: 124 mục / 47 ảnh (GPT S2 chỉ 17 thay 30)</td>
+</tr>
+<tr>
+<td>4 + 9</td>
+<td>F3 code + chạy <strong>vòng B0</strong> (bản đồ EXP-031 đã lưu, CPU; Andy #1484)</td>
+<td>✅ B0 · ⏳ B1</td>
+<td><a href="../../../../experiments/LVL-EXP-046_20261023_F3_BAN_DO_HAI_TANG_B0/README.md">EXP-046</a> v0.2 + hình + Word: S4 hai tầng FP / ảnh Good 2,94 → 0,45 (−85 %); R@3 gold v1 0,287 → 0,144 (vòng tròn CA-044); <strong>23 / 50 ảnh dev 0 đề xuất</strong> (chặn ở ngưỡng ô / độ thô lưới — đính chính theo C2)</td>
+</tr>
+<tr>
+<td>10</td>
+<td>F8.1 trên F3 B0, <strong>chỉ gold v1 dev</strong> (F8.5 chưa có)</td>
+<td>✅ dev</td>
+<td><a href="../../../../experiments/LVL-EXP-044_20261023_QWEN_XAC_MINH_VUNG_F3_V1RANK/README.md">EXP-044</a> v0.4 + hình + Word: AUROC xếp hạng map 0,653 = map + Qwen 0,653 (Δ 0,000 [−0,12; +0,12]); V1-rank ΔF1 −0,024 → <strong>FAIL (dev)</strong>; Qwen trung vị <code>s</code> 0,041 (nghiêng NO)</td>
+</tr>
+<tr>
+<td>10b</td>
+<td><strong>F8.1 tách đôi (QĐ 106, FID-017 v1.3)</strong> — chấm lại trên GT2 (QĐ 105)</td>
+<td>✅ dev</td>
+<td><a href="../../../../experiments/LVL-EXP-048_20261023_CHAM_LAI_GOLD_V1_AUDIT/README.md">EXP-048</a> §4c: bản đồ cũ <strong>F8.1a INCONCLUSIVE · F8.1b PASS (dev)</strong> · F3 B0 F8.1a FAIL · F8.1b INCONCLUSIVE → F8.2 được mở (Andy duyệt từng việc)</td>
+</tr>
+<tr>
+<td>C5 / T10</td>
+<td><strong>Bản đồ mịn + bước ½ ô + đa tỉ lệ</strong> (FID §3.3 T10) cho S3 DINOv2 <strong>và</strong> S4 PatchCore</td>
+<td>✅ <strong>KHÔNG ĐẠT</strong></td>
+<td><a href="../../../../experiments/LVL-EXP-046_20261023_F3_BAN_DO_HAI_TANG_B0/README.md">EXP-046</a> §4c–§4d: mọi biến thể kém lưới gốc 23 × 42; hai tầng cắt spaced strand (S4 0,333 → 0,167)</td>
+</tr>
+<tr>
+<td>S5</td>
+<td><strong>AnomalyCLIP</strong> (đối chứng FID) + hợp nguồn</td>
+<td>✅</td>
+<td>EXP-046 §4e: <strong>S5 nguồn đơn tốt nhất F1 GT2 0,305</strong>; S3 + S4 → + S5 0,284 → 0,358; "bản đồ cũ" = S3 + S4 + S5 (CA-050)</td>
+</tr>
+<tr>
+<td>spaced</td>
+<td>Recall theo lớp mọi nguồn (Andy #1530 / #1531)</td>
+<td>✅</td>
+<td><a href="../../../../experiments/LVL-EXP-048_20261023_CHAM_LAI_GOLD_V1_AUDIT/README.md">EXP-048</a> §4d: spaced strand bản đồ cũ 0,444 · top 5 + Qwen <strong>0,694</strong> · GPT S2 0,028 · Qwen tự tìm 0</td>
+</tr>
+<tr>
+<td>F8.5</td>
+<td>Chọn 24 ảnh <code>hold</code> sạch + CVAT task 38 vẽ mù</td>
+<td>✅ task · không bắt buộc vẽ (QĐ 105)</td>
+<td>EXP-044 §4b</td>
+</tr>
+<tr>
+<td>3, 6, 7, 8</td>
+<td>công Andy (30 cặp · B1 · F8.4 · F8.5)</td>
+<td>⏳ chờ Andy (30 cặp chỉ cần trước F7 — CA-047)</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h2>2c. Bước tiếp theo + đề xuất mới (xếp hàng — Andy chọn ưu tiên)</h2>
+<table>
+<thead>
+<tr>
+<th>Ưu tiên đề xuất</th>
+<th>Việc</th>
+<th>Nguồn</th>
+<th>Ai · chi phí</th>
+<th>Vì sao</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A1</strong></td>
+<td><strong>Andy quyết nhánh Qwen F8.1</strong></td>
+<td>kết quả #10</td>
+<td>Andy</td>
+<td>✅ <strong>(b) giữ tới F8.5 — QĐ 102</strong></td>
+</tr>
+<tr>
+<td><strong>A2</strong></td>
+<td>Andy điền <strong>30 cặp F0</strong></td>
+<td>§2 #3</td>
+<td>Andy ~15 phút</td>
+<td>mở F3-B1 + F8.5 (đường găng)</td>
+</tr>
+<tr>
+<td><strong>C1</strong></td>
+<td><strong>S2 + bản đồ F3</strong> (gộp F4 — mục tiêu A): bản đồ có thêm vết GPT bỏ sót không?</td>
+<td>FID §3.4 + §3.6 (A) — <strong>mới đề xuất</strong> (#1486)</td>
+<td>Claude, CPU vài phút</td>
+<td>✅ XONG (<a href="../../../../experiments/LVL-EXP-047_20261023_F4_S2_CONG_BAN_DO_F3_KADD/README.md">EXP-047</a>): K_add = 1 F1 0,441 → 0,460 (+8 TP), ΔF1 +0,019 [−0,013; +0,059], +0,26 FP / ảnh Good</td>
+</tr>
+<tr>
+<td><strong>C2</strong></td>
+<td><strong>Quét ngưỡng F3</strong>: mục tiêu FPR ảnh 0,20 / 0,30 / 0,40 × q 99 / 99,5 × K 3 / 5 (đường recall–FP, dev)</td>
+<td>FID §3.3 "chọn theo đánh đổi" — <strong>mới</strong> (#1486)</td>
+<td>Claude, CPU vài phút</td>
+<td>✅ XONG (EXP-046 §4b): hạ ngưỡng không tăng recall, chỉ tăng FP → giữ mặc định; giới hạn = độ thô lưới → C5</td>
+</tr>
+<tr>
+<td>C3</td>
+<td><strong>F8.4 <code>push</code> / <code>pull</code></strong> task CVAT local (124 mục)</td>
+<td>§2 #2</td>
+<td>Claude ~1 giờ → Andy ~30–40 phút</td>
+<td>thước công bằng cho mọi nguồn</td>
+</tr>
+<tr>
+<td>C4</td>
+<td><strong>F1</strong> <code>scripts/gold_sample_size.py</code> + T1</td>
+<td>FID §3.8 Tuần 1</td>
+<td>Claude ~2 giờ, CPU</td>
+<td>còn nợ từ Tuần 1 (CA-045)</td>
+</tr>
+<tr>
+<td>C5</td>
+<td><strong>Bản đồ mịn hơn</strong> (bước ½ ô + đa tỉ lệ), vết nhỏ</td>
+<td>FID §3.3 (T10) — <strong>mới</strong> (#1486)</td>
+<td>GPU ~30 phút (coreset B0 có sẵn)</td>
+<td>❌ <strong>KHÔNG ĐẠT cho cả S3 DINOv2 + S4 PatchCore</strong> (T10 đúng FID: bước ½ ô / đa tỉ lệ — EXP-046 §4d, #1529; S5 = đối chứng) · lưới mịn C5 S3 (<a href="../../../../experiments/LVL-EXP-046_20261023_F3_BAN_DO_HAI_TANG_B0/README.md">EXP-046</a> §4c, 2026-10-24): DINOv2 lưới gốc 54 × 96 → F1 GT2 cũ 0,251 → 0,106 · hai tầng 0,104 → 0,113 (FP ×3)</td>
+</tr>
+<tr>
+<td>C6</td>
+<td>Đính chính EXP-041 §4c + FID-017 §3.5 (thước SAM 3 vòng tròn) + K-check "nguồn gốc thước" vào AIMS §13.1</td>
+<td>CA-044</td>
+<td>Claude, tài liệu</td>
+<td>Andy duyệt sửa FID / AIMS</td>
+</tr>
+<tr>
+<td>—</td>
+<td>F2 lô 1 GPT S2</td>
+<td>FID §3.8</td>
+<td>cần giá token + "ok lô 1"</td>
+<td>~0,60 USD</td>
+</tr>
+<tr>
+<td><strong>C7</strong> <em>(mới — từ kết quả F8.4)</em></td>
+<td><strong>Chấm lại trên "gold v1 + vết Andy xác nhận"</strong> (<code>gold_v1_audit</code>: thêm 59 vết <code>loi_chua_ghi</code>, bỏ qua <code>uncertain</code>) cho <strong>mọi nguồn đã đo</strong>: thang Qwen A0–A11 / Q-S2 / Q-S2r · GPT S2 · bản đồ cũ / F3 · S2 + bản đồ · V1-rank — <strong>độ nhạy dev</strong>, không sửa gold v1 (QĐ 86)</td>
+<td><a href="../../../../experiments/LVL-EXP-045_20261023_F84_AUDIT_MU_GOLD_V1/README.md">EXP-045</a> §3: gold v1 thiếu nhiều vết (35 % vùng ngẫu nhiên có lỗi); P Qwen 0,26 → 0,75</td>
+<td>Claude, CPU ~1 giờ</td>
+<td>✅ XONG <a href="../../../../experiments/LVL-EXP-048_20261023_CHAM_LAI_GOLD_V1_AUDIT/README.md">EXP-048</a> v0.3: Qwen A11_vote2 ≈ GPT S2 <strong>chỉ khi</strong> tính vết rất nhỏ (~24 px, Andy gắn lỗi 93 %); bỏ vết &lt; 1.500 px² → kém GPT rõ (ΔF1 −0,24) — <strong>CA-046</strong> · cần rubric cỡ tối thiểu + F8.5 vẽ mù</td>
+</tr>
+<tr>
+<td><strong>C8</strong> <em>(mới — Andy #1501)</em></td>
+<td><strong>GT3 (CT-059):</strong> ảnh ngẫu nhiên (<code>hold</code> sạch, 20–30 ảnh = F8.5), Andy vẽ mù theo quy ước "một vết = cả vùng lỗi" + cỡ tối thiểu → xét pool mọi nguồn → chấm lại GPT S2 / Qwen A11_vote2 / bản đồ F3 / S2 + F3</td>
+<td>QĐ 103 (gold v2 tạm) · <a href="../LVL-RPT-026_20261023_THUOC_DO_GT1_GT2_GOLD_V2/README.md">RPT-026</a></td>
+<td>Claude chọn ảnh ~30 phút → Andy vẽ ~1,5–2 giờ</td>
+<td>cần 30 cặp F0 + quy ước cỡ vết (James V7)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Đề xuất thứ tự (cập nhật sau F8.4):</strong> <strong>C7 lên đầu</strong> (rẻ, có thể đổi hướng nhánh Qwen) → C4 / C5. Trước đó: A1 → A2 (Andy) song song C1 → C2 → C3 → C4 → C5 (Claude). Andy đổi thứ tự thì Claude làm theo.</p>
+<h2>2f. KẾ HOẠCH MỚI (v0.5 — QĐ 108, Andy #1541 <a href="../../source/20261024_andy_qd108_anomalyclip_b1_b2.md">nguyên văn</a>) — thay §2e</h2>
+<p><strong>Cách hiểu sau CA-050:</strong> thành công hiện nay của nhánh bản đồ <strong>đến nhiều từ S5 AnomalyCLIP</strong> (EXP-046 §4e) → <strong>giữ AnomalyCLIP trong ensemble S3 + S4 + S5</strong> (FID-017 v1.4). Nút thắt lớn nhất nhiều khả năng ở <strong>chất lượng kho good B0</strong> và <strong>cách chuyển heatmap thành proposal</strong>, không ở độ mịn lưới → <strong>dừng C5 / T10</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Thứ tự</th>
+<th>Việc</th>
+<th>Ai · chi phí</th>
+<th>Trạng thái / cổng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1 (cao nhất)</strong></td>
+<td><strong>B1</strong> — audit 141 ảnh (100 B0 phân tầng <code>run</code> + 41 hiệu chỉnh) → <code>verified_good</code></td>
+<td>Andy ~1,5–2 giờ (CVAT task 39) → Claude <code>b1_pull</code></td>
+<td>⏳ chờ Andy</td>
+</tr>
+<tr>
+<td><strong>2</strong></td>
+<td><strong>B2</strong> — loại patch ngoại lai trong kho good (ngưỡng ghi trước FID v1.4: phân vị 99,5 khoảng cách kNN khác ảnh)</td>
+<td>Claude, CPU / GPU nhẹ</td>
+<td>sau B1</td>
+</tr>
+<tr>
+<td><strong>3</strong></td>
+<td><strong>F3 chạy lại trên B1 và B2</strong> — kho mới cho S3 DINOv2 (kNN) + S4 PatchCore (coreset mới ~25 phút GPU); S5 zero-shot giữ, hiệu chỉnh lại trên <code>normal_calibration</code> đã xác minh → ensemble S3 + S4 + S5 (cũ / hai tầng) → chấm GT2 + spaced strand + FP / ảnh Good; so B0</td>
+<td>Claude ~45–60 phút GPU</td>
+<td>sau B1 / B2</td>
+</tr>
+<tr>
+<td>sau 3</td>
+<td>Trích vùng từ heatmap (bổ sung FID §3.3 → Andy duyệt)</td>
+<td>Claude</td>
+<td>CT-063</td>
+</tr>
+<tr>
+<td><strong>Song song A</strong></td>
+<td><strong>F8.5 / GT3</strong> — task 38 (24 ảnh <code>hold</code>, vẽ mù) → đánh giá lại Qwen xếp hạng (F8.1b) trên thước mới</td>
+<td>Andy ~1–1,5 giờ → Claude CPU</td>
+<td>⏳ chờ Andy</td>
+</tr>
+<tr>
+<td><strong>Song song B</strong></td>
+<td><strong>RF-DETR Stage 2</strong> (FID §3.7 F6 — một lớp <code>defect</code>): nhãn đã duyệt hiện có (57 nhãn / 16 ảnh <code>train_fit</code>, <code>s1b002</code>) + nhãn âm từ B1 (<code>verified_good</code>) → mốc đường ống; thêm nhãn qua F2 lô GPT S2 → CVAT (cần giá token + "ok lô 1", CT-060)</td>
+<td>Claude chuẩn bị (CPU) → GPU khi đủ nhãn</td>
+<td>FID: "chỉ sau F0 + nhãn âm đã audit" → sau B1</td>
+</tr>
+<tr>
+<td>dừng</td>
+<td>C5 / T10 (độ mịn lưới, bước ½ ô, đa tỉ lệ)</td>
+<td>—</td>
+<td>QĐ 107 / 108</td>
+</tr>
+<tr>
+<td>giữ hàng</td>
+<td>D1 ngưỡng F8.1b · D2 EXP-049 few-shot (DRAFT) · D3</td>
+<td>—</td>
+<td>§2d</td>
+</tr>
+</tbody>
+</table>
+<h2>2e. Ưu tiên mới (v0.4 — QĐ 107, Andy #1535 <a href="../../source/20261024_andy_uu_tien_b1_b2_proposal.md">nguyên văn</a>) — thay thứ tự §2d</h2>
+<p><strong>C5 / T10 đã bác bỏ giả thuyết "vết nhỏ vì ô quá lớn" → giữ lưới 23 × 42, không đầu tư thêm C5 / T10.</strong> Chưa chứng minh: nhánh bản đồ đã tối ưu · S4 là nguồn tốt nhất · cần model bản đồ mới.</p>
+<table>
+<thead>
+<tr>
+<th>Ưu tiên</th>
+<th>Việc</th>
+<th>Ai · chi phí</th>
+<th>Ghi chú</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1</strong></td>
+<td><strong>B1 / B2 — kho ảnh lành sạch</strong> (FID §3.3): Claude chọn mẫu B1 (~100 / 526 good <code>train_fit</code> phân tầng <code>run</code> + ~40 <code>normal_calibration</code> khác nhóm) → task CVAT → <strong>Andy audit</strong> (<code>verified_good</code> / có vết) → dựng B1, B2 → chạy lại bản đồ S3 / S4 / S5 + F3 → chấm GT2 + spaced strand</td>
+<td>Claude ~1 giờ → Andy ~1,5–2 giờ → GPU ~30–45 phút (PatchCore coreset mới)</td>
+<td>= §2 #5 / #6 / #9 · <strong>#5 XONG 24/10: CVAT task 39 (141 ảnh) — chờ Andy audit</strong></td>
+</tr>
+<tr>
+<td><strong>2</strong></td>
+<td><strong>Trích vùng từ heatmap</strong> (= §2d D5): gộp mảnh / tách theo dải sợi / cỡ box theo vết — bổ sung FID-017 §3.3 → Andy duyệt → CPU trên bản đồ đã lưu</td>
+<td>Claude</td>
+<td>lưới khoá 23 × 42</td>
+</tr>
+<tr>
+<td><strong>3</strong></td>
+<td><strong>GT3 / F8.5</strong> (task 38, 24 ảnh vẽ mù — §2d D6) → đánh giá lại <strong>Qwen xếp hạng (F8.1b)</strong> trên thước mới</td>
+<td>Andy ~1–1,5 giờ → Claude CPU</td>
+<td>xác nhận F8.1b PASS dev</td>
+</tr>
+<tr>
+<td>sau</td>
+<td>D1 ngưỡng F8.1b · D2 EXP-049 few-shot (README DRAFT) · D3 · D4 vai trò S5 · D7 đường chính</td>
+<td>—</td>
+<td>giữ trong hàng</td>
+</tr>
+</tbody>
+</table>
+<h2>2d. Hàng việc mới (v0.3, 2026-10-24 — Andy #1533: "đề xuất thử nghiệm / kế hoạch tiếp thì đưa vào kế hoạch")</h2>
+<p>Căn cứ: GT2 = thước nhánh Qwen (QĐ 105) · F8.1 tách đôi (QĐ 106): trên <strong>bản đồ cũ S3 + S4 + S5</strong> F8.1a Gate INCONCLUSIVE · <strong>F8.1b Ranking PASS (dev)</strong> → F8.2 mở (Andy duyệt từng việc). Thứ tự đề xuất (Andy đổi thì Claude làm theo):</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Việc</th>
+<th>Nguồn trong FID</th>
+<th>Ai · chi phí</th>
+<th>Vì sao / cổng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>D1</strong></td>
+<td><strong>Andy xác nhận ngưỡng F8.1b</strong> (cận dưới ΔAUROC &gt; 0 · cận trên ΔF1 K3 ≥ 0 · Δ spaced ≥ −0,05) — đặt sau khi xem số dev</td>
+<td>FID v1.3 §3.9</td>
+<td>Andy</td>
+<td>không xác nhận → PASS chỉ là "dev, tiêu chí sau khi xem"</td>
+</tr>
+<tr>
+<td><strong>D2</strong></td>
+<td><strong>F8.2 P1 few-shot</strong> (1 dương + 1 âm từ <code>train_fit</code>, không từ gold / cùng <code>run</code> tập chấm) trên đề xuất <strong>bản đồ cũ top 10</strong> → <code>s</code> mới → V1-rank → ΔAUROC xếp hạng + F1 K3 / K5 + spaced, GT2</td>
+<td>FID §3.9 F8.2 (P1 few-shot)</td>
+<td>Claude: README EXP mới (Andy duyệt) → GPU ~10–15 phút, 0 USD</td>
+<td>tăng AUROC xếp hạng (hiện +0,041)</td>
+</tr>
+<tr>
+<td>D3</td>
+<td><strong>F8.2 P1 2–3 cách diễn đạt + bỏ phiếu</strong> · đồng thuận sau lật (V2) trên cùng đề xuất</td>
+<td>FID §3.9 F8.2 / V2</td>
+<td>Claude, GPU ~15 phút</td>
+<td>giảm nháp sai (P bản đồ cũ + Qwen top 5 = 0,42)</td>
+</tr>
+<tr>
+<td>D4</td>
+<td><strong>Vai trò S5 AnomalyCLIP</strong>: đối chứng → nguồn đề xuất (S5 tốt nhất đơn nguồn)</td>
+<td>FID §3.3 (đổi = Andy quyết)</td>
+<td>Andy (+ kiểm checkpoint <code>_visa</code>, licence — EXP-031 ghi "chưa xác nhận")</td>
+<td>nếu đổi: sửa FID-017 §3.3</td>
+</tr>
+<tr>
+<td>D5</td>
+<td><strong>Cách tạo box từ bản đồ</strong> (gộp mảnh gần nhau / tách theo dải sợi) — giới hạn thật sau C5 / T10</td>
+<td>chưa có trong FID → bổ sung FID-017 §3.3</td>
+<td>Claude viết bổ sung → Andy duyệt → CPU</td>
+<td>T10: độ mịn không phải đòn bẩy</td>
+</tr>
+<tr>
+<td>D6</td>
+<td><strong>Task 38 vẽ mù (24 ảnh)</strong> → xác nhận F8.1b trên tập chưa dùng</td>
+<td>FID §3.9 F8.5 (QĐ 105: không bắt buộc)</td>
+<td>Andy ~1–1,5 giờ</td>
+<td>PASS dev → PASS chính thức</td>
+</tr>
+<tr>
+<td>D7</td>
+<td>Đường chính (song song, không thuộc Qwen): F2 lô 1 GPT S2 → F4 → CVAT → F6 RF-DETR</td>
+<td>FID §3.2 / §3.4 / §3.7</td>
+<td>cần giá token + "ok lô 1" (CT-060)</td>
+<td>mục tiêu B: model local</td>
+</tr>
+<tr>
+<td>—</td>
+<td>Còn từ §2c: C4 F1 <code>gold_sample_size.py</code> (CPU ~2 giờ) · C6 đính chính EXP-041 §4c / FID §3.5</td>
+<td>§3.8</td>
+<td>Claude</td>
+<td>nợ Tuần 1</td>
+</tr>
+</tbody>
+</table>
+<h2>3. Rủi ro + câu hỏi cho Andy</h2>
+<table>
+<thead>
+<tr>
+<th>Q</th>
+<th>Rủi ro / câu hỏi</th>
+<th>Đề xuất</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Q1</td>
+<td>Thứ tự 1 → 2 → 4 (Claude) và 3 → 6 / 7 → 8 (Andy) như §2?</td>
+<td><strong>Duyệt</strong></td>
+</tr>
+<tr>
+<td>Q2</td>
+<td><strong>F8.5 không có <code>run</code> tách được</strong> (V0 F0: <code>train_fit</code> / dev / <code>hold</code> chung 17 / 18 run; chỉ <code>inspection_14</code> tách — đó là gold_final, cấm dùng). Chọn F8.5 từ đâu? (a) <code>hold</code> phần <strong>không</strong> gần trùng <code>train_fit</code> (≈ 37 % <code>hold</code>, V0 F0 / CT-058) → ghi <code>SPLIT_UNVERIFIED</code> · (b) chờ video mới (CT-057) · (c) bỏ F8.5, F8.1 chỉ trên gold v1 dev + bản F8.4</td>
+<td><strong>(a)</strong> — 20–30 ảnh từ <code>hold</code> sạch theo dHash + khác <code>group_id</code>, vẽ mù; ghi rõ "dev, SPLIT_UNVERIFIED"</td>
+</tr>
+<tr>
+<td>Q3</td>
+<td>Hạn 28–30/10 phụ thuộc công Andy (#3, #6, #7, #8 ≈ 3,5–4,5 giờ trong 23–27/10)</td>
+<td>Andy xếp lịch; trễ → Claude báo, Andy gia hạn (Q13)</td>
+</tr>
+<tr>
+<td>Q4</td>
+<td>F8.4 dùng 82 nháp <strong>A11_vote2</strong> (Qwen) — nhánh Qwen tự tìm box đã dừng (Q1 FAIL); vẫn giữ như FID?</td>
+<td><strong>Giữ</strong> (FID §3.9) — đo P của mọi nguồn trên cùng thước</td>
+</tr>
+</tbody>
+</table>
+<h2>4. Lịch sử</h2>
+<table>
+<thead>
+<tr>
+<th>Version</th>
+<th>Date</th>
+<th>Thay đổi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>v0.5</td>
+<td>2026-10-24</td>
+<td><strong>§2f KẾ HOẠCH MỚI (QĐ 108, Andy #1541):</strong> 1 B1 → 2 B2 → 3 F3 chạy lại trên B1 / B2 (ensemble S3 + S4 + S5) · song song F8.5 / GT3 + RF-DETR Stage 2 · dừng C5 / T10 · giữ AnomalyCLIP</td>
+</tr>
+<tr>
+<td>v0.4</td>
+<td>2026-10-24</td>
+<td>§2e ưu tiên mới QĐ 107 (Andy #1535): 1 B1 / B2 · 2 trích vùng từ heatmap · 3 GT3 / F8.5 Qwen xếp hạng; khoá lưới 23 × 42, dừng C5 / T10</td>
+</tr>
+<tr>
+<td>v0.3</td>
+<td>2026-10-24</td>
+<td>§2b trạng thái C5 / T10 / S5 / spaced / F8.5 / F8.1 tách đôi · <strong>§2d hàng việc mới D1–D7</strong> (mọi đề xuất phiên 24/10 đưa vào kế hoạch — Andy #1533)</td>
+</tr>
+<tr>
+<td>v0.2</td>
+<td>2026-10-23</td>
+<td>§2b trạng thái (F3 B0 + F8.1 dev xong) · §2c bước tiếp + đề xuất mới C1 / C2 / C5 xếp hàng (Andy #1487)</td>
+</tr>
+<tr>
+<td>v0.1</td>
+<td>2026-10-23</td>
+<td>Bản đầu (Andy #1482) sau CA-045</td>
+</tr>
+</tbody>
+</table>
+</body></html>

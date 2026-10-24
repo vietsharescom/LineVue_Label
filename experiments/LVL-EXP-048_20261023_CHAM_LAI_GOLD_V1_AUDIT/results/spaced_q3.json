@@ -1,0 +1,52 @@
+{
+ "n_by_class": {
+  "crushed": 73,
+  "spaced_strand": 36,
+  "long_scratch": 56,
+  "other": 8,
+  "welded_strand": 3,
+  "deposit": 12
+ },
+ "recall_by_class_GT1": {
+  "ban do cu top3": {
+   "crushed": 0.411,
+   "spaced_strand": 0.4444,
+   "long_scratch": 0.2857,
+   "other": 0.5,
+   "welded_strand": 0.3333,
+   "deposit": 0.25
+  },
+  "ban do cu + Qwen V1-rank top3": {
+   "crushed": 0.4521,
+   "spaced_strand": 0.4167,
+   "long_scratch": 0.2857,
+   "other": 0.375,
+   "welded_strand": 0.6667,
+   "deposit": 0.3333
+  },
+  "ban do cu top5": {
+   "crushed": 0.5342,
+   "spaced_strand": 0.6111,
+   "long_scratch": 0.4107,
+   "other": 0.625,
+   "welded_strand": 0.3333,
+   "deposit": 0.4167
+  },
+  "ban do cu + Qwen V1-rank top5": {
+   "crushed": 0.5616,
+   "spaced_strand": 0.6944,
+   "long_scratch": 0.4286,
+   "other": 0.625,
+   "welded_strand": 0.6667,
+   "deposit": 0.5
+  },
+  "GPT S2": {
+   "crushed": 0.3562,
+   "spaced_strand": 0.0278,
+   "long_scratch": 0.4643,
+   "other": 0.125,
+   "welded_strand": 0.6667,
+   "deposit": 0.1667
+  }
+ }
+}

@@ -99,5 +99,66 @@ def group_overlap(a_ids, b_ids, group_of):
     return sorted(i for i in a_ids if group_of[i] in gb)
 
 
+B1_STATES = ("verified_good", "has_defect", "unsure", "conflict", "unreviewed")
+
+
+def b1_verdicts(frame_images, pulled, good_tag="lanh", unsure_tag="khong_chac", defect_label="vet", defect_tag="co_vet"):
+    """FID §3.3 B1 (QD 108): audit CVAT -> trang thai moi anh. frame_images[k] = image_id cua khung k; pulled = stage1.pull_task.
+    box `vet` hoac tag `co_vet` (Andy #1548) -> has_defect · tag `khong_chac` -> unsure · tag `lanh` va 0 box -> verified_good ·
+    `lanh` + (box / `co_vet` / `khong_chac`) -> conflict (khong vao kho) · khong gi -> unreviewed.
+    Chi verified_good duoc vao kho B1 / normal_calibration."""
+    boxes, tags = {}, {}
+    for s in pulled.get("shapes", []):
+        if s["label"] == defect_label:
+            boxes.setdefault(s["frame"], []).append(s)
+    for t in pulled.get("tags", []):
+        tags.setdefault(t["frame"], set()).add(t["label"])
+    out = {}
+    for k, i in enumerate(frame_images):
+        b, tg = boxes.get(k, []), tags.get(k, set())
+        if good_tag in tg and (b or unsure_tag in tg or defect_tag in tg):
+            out[i] = "conflict"
+        elif b or defect_tag in tg:
+            out[i] = "has_defect"
+        elif unsure_tag in tg:
+            out[i] = "unsure"
+        elif good_tag in tg:
+            out[i] = "verified_good"
+        else:
+            out[i] = "unreviewed"
+    return out
+
+
+def b2_keep(feats, image_ids, q=99.5, chunk=4096, device=None):
+    """FID §3.3 B2 (v1.4, nguong ghi truoc): bo patch ngoai lai cua kho. feats [N, D] (da chuan hoa L2 hoac khong), image_ids [N].
+    Moi patch: khoang cach L2 toi patch GAN NHAT cua ANH KHAC; nguong = phan vi `q` cua chinh phan bo do; giu patch <= nguong.
+    -> (keep bool [N], thr, d [N]). Dung torch neu co (GPU khi device='cuda'), khong thi numpy."""
+    ids = np.asarray(image_ids)
+    if len(set(ids.tolist())) < 2:
+        raise AnomalyRegionError("B2 can >= 2 anh trong kho")
+    try:
+        import torch
+        X = torch.as_tensor(np.asarray(feats, np.float32), device=device or "cpu")
+        n2 = (X * X).sum(1)
+        codes = torch.as_tensor(np.unique(ids, return_inverse=True)[1], device=X.device)
+        d = []
+        for j in range(0, len(X), chunk):
+            q_ = X[j:j + chunk]
+            dist = (n2[j:j + chunk, None] - 2 * q_ @ X.T + n2[None]).clamp_min_(0)
+            dist[codes[j:j + chunk, None] == codes[None]] = float("inf")
+            d.append(dist.min(1).values.sqrt().cpu())
+        d = torch.cat(d).numpy()
+    except ImportError:
+        X = np.asarray(feats, np.float32)
+        n2 = (X * X).sum(1)
+        d = np.empty(len(X), np.float32)
+        for j in range(0, len(X), chunk):
+            dist = np.maximum(n2[j:j + chunk, None] - 2 * X[j:j + chunk] @ X.T + n2[None], 0)
+            dist[ids[j:j + chunk, None] == ids[None]] = np.inf
+            d[j:j + chunk] = np.sqrt(dist.min(1))
+    thr = float(np.percentile(d, q))
+    return d <= thr, thr, d
+
+
 __all__ = ["LEGACY", "DEFAULT", "AnomalyRegionError", "cable_grid", "legacy_boxes", "image_score", "calibrate", "length_ok",
-           "propose", "group_overlap"]
+           "propose", "group_overlap", "B1_STATES", "b1_verdicts", "b2_keep"]

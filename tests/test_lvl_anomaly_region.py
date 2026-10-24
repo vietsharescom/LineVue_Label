@@ -97,3 +97,36 @@ def test_legacy_reproduces_exp038_boxes(src, branch):
             assert abs(a["score"] - b["score"]) <= 1e-3
         n_img += 1
     assert n_img == 50
+
+
+# ---------------------------------------------------------------- B1 / B2 (FID-017 v1.4 §3.3, QD 108)
+def test_b1_verdicts_rules():
+    frames = ["a", "b", "c", "d", "e", "f"]
+    pulled = {"shapes": [{"frame": 1, "label": "vet"}, {"frame": 3, "label": "vet"}],
+              "tags": [{"frame": 0, "label": "lanh"}, {"frame": 2, "label": "khong_chac"}, {"frame": 3, "label": "lanh"},
+                       {"frame": 4, "label": "lanh"}, {"frame": 4, "label": "khong_chac"}]}
+    v = ar.b1_verdicts(frames, pulled)
+    assert v == {"a": "verified_good", "b": "has_defect", "c": "unsure", "d": "conflict", "e": "conflict", "f": "unreviewed"}
+    assert set(v.values()) <= set(ar.B1_STATES)
+
+
+def test_b1_verdicts_co_vet_tag():
+    pulled = {"shapes": [], "tags": [{"frame": 0, "label": "co_vet"}, {"frame": 1, "label": "co_vet"}, {"frame": 1, "label": "lanh"},
+                                      {"frame": 2, "label": "co_vet"}, {"frame": 2, "label": "khong_chac"}]}
+    assert ar.b1_verdicts(["a", "b", "c"], pulled) == {"a": "has_defect", "b": "conflict", "c": "has_defect"}
+
+
+def test_b2_keep_drops_outlier_patch_and_ignores_same_image():
+    rng = np.random.default_rng(0)
+    base = rng.normal(0, 0.01, (40, 8)).astype(np.float32)
+    feats = np.vstack([base, base + 0.001, np.full((1, 8), 5.0, np.float32), np.full((1, 8), 5.0, np.float32)])
+    ids = ["i1"] * 40 + ["i2"] * 40 + ["i3", "i3"]          # 2 patch ngoai lai cung anh i3: khong duoc ghep voi nhau
+    keep, thr, d = ar.b2_keep(feats, ids, q=97.0)
+    assert not keep[-1] and not keep[-2]                    # ngoai lai bi bo (khoang cach toi anh khac lon)
+    assert keep[:80].mean() > 0.95
+    assert d[-1] > thr
+
+
+def test_b2_keep_needs_two_images():
+    with pytest.raises(ar.AnomalyRegionError):
+        ar.b2_keep(np.zeros((3, 4), np.float32), ["x", "x", "x"])

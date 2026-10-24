@@ -1,0 +1,9 @@
+{
+ "task_id": 39,
+ "task": "linevue-exp046-b1-audit-20261023-220036",
+ "org": "linevue",
+ "cvat_server": "2.77.0",
+ "n_frames": 141,
+ "rubric": "LVL-DEC-001 + bang_chuan_vet.png",
+ "at": "2026-10-24T02:00:43+00:00"
+}

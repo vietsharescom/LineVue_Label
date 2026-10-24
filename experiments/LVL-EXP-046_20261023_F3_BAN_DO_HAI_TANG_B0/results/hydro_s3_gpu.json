@@ -1,0 +1,20 @@
+{
+ "at": "2026-10-24T03:51:40+00:00",
+ "n_eval": 205,
+ "banks": {
+  "Hc": {
+   "n_bank_images": 299,
+   "n_bank_patches": 154882,
+   "t_s": 76.6
+  },
+  "Hs": {
+   "n_bank_images": 897,
+   "n_bank_patches": 464646,
+   "t_s": 167.6
+  }
+ },
+ "model": "facebook/dinov2-small",
+ "revision": "ed25f3a31f01632728cabb09d1542f84ab7b0056",
+ "weights": "model.safetensors",
+ "weights_sha256": "ae1e99fcefd534ed978cdeb8326f08030c96e28b7a81ffcbc98a857c84d14be1"
+}

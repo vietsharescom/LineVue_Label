@@ -1,0 +1,72 @@
+{
+ "at": "2026-10-24T00:12:50+00:00",
+ "seed": 20261023,
+ "plan": {
+  "anomaly": 20,
+  "good": 10
+ },
+ "dhash_thr": 6,
+ "hold": 424,
+ "excluded": {
+  "same_group": 0,
+  "near_dhash": 275
+ },
+ "candidates": 149,
+ "candidates_by_label": {
+  "anomaly": 126,
+  "good": 23
+ },
+ "picked": 24,
+ "picked_by_label": {
+  "anomaly": 14,
+  "good": 10
+ },
+ "picked_by_run": {
+  "inspection_04": 2,
+  "inspection_05": 2,
+  "inspection_15": 1,
+  "inspection_19": 7,
+  "inspection_20": 1,
+  "inspection_22": 1,
+  "inspection_29": 2,
+  "inspection_40": 2,
+  "inspection_47": 1,
+  "inspection_49": 1,
+  "old_video_1_20240617": 1,
+  "old_video_2_20240617": 1,
+  "old_video_3_20240617": 2
+ },
+ "split_status": "SPLIT_UNVERIFIED (hold chung run voi train_fit — FID-017 §3.0)",
+ "role_ledger": {
+  "skipped": false,
+  "run_id": "3a9b48a3f9b241c69c00698297520b5a",
+  "event": "8ac542b187cbd28faba78f70b51598817cd5af4d9a817e5d08bf8e940c75ac16",
+  "n_images": 24
+ },
+ "images": [
+  "val_anomaly_new_inspection_04_unspecified_f00010642_000423",
+  "val_anomaly_new_inspection_05_unspecified_f00004591_000891",
+  "val_anomaly_new_inspection_19_unspecified_f00027736_000099",
+  "val_anomaly_new_inspection_19_unspecified_f00039193_000049",
+  "val_anomaly_new_inspection_19_unspecified_f00056834_000980",
+  "val_anomaly_new_inspection_19_unspecified_f00077526_001067",
+  "val_anomaly_new_inspection_19_unspecified_f00084427_000385",
+  "val_anomaly_new_inspection_19_unspecified_f00091251_001193",
+  "val_anomaly_new_inspection_20_unspecified_f00081136_000863",
+  "val_anomaly_new_inspection_22_unspecified_f00081648_000140",
+  "val_anomaly_new_inspection_29_unspecified_f00017110_000029",
+  "val_anomaly_new_inspection_40_unspecified_f00076380_000404",
+  "val_anomaly_new_inspection_47_unspecified_f00067280_000254",
+  "val_anomaly_new_inspection_49_unspecified_f00027226_000192",
+  "val_normal_new_inspection_04_unspecified_f00072944_000721",
+  "val_normal_new_inspection_05_unspecified_f00083656_000331",
+  "val_normal_new_inspection_15_unspecified_f00000484_000216",
+  "val_normal_new_inspection_19_unspecified_f00088370_000447",
+  "val_normal_new_inspection_29_unspecified_f00000120_000812",
+  "val_normal_new_inspection_40_unspecified_f00000042_000324",
+  "val_normal_old_old_video_1_k_655xxx_win_20240617_10_06_12_pro_unspecified_f00030960_000706",
+  "val_normal_old_old_video_2_k_655xxx_win_20240617_10_34_48_pro_unspecified_f00012300_000972",
+  "val_normal_old_old_video_3_k_655xxx_win_20240617_10_48_28_pro_unspecified_f00006360_000057",
+  "val_normal_old_old_video_3_k_655xxx_win_20240617_10_48_28_pro_unspecified_f00018300_000785"
+ ]
+}

@@ -1,0 +1,25 @@
+{
+ "at": "2026-10-24T00:45:43+00:00",
+ "grid": [
+  54,
+  96
+ ],
+ "input_wh": [
+  1344,
+  756
+ ],
+ "n_bank_patches": 272468,
+ "n_eval": 354,
+ "t_total_s": 139.4,
+ "vram_peak_mb": 990.6,
+ "reproduce_23x42_vs_exp031": {
+  "n": 354,
+  "max_abs": 0.0,
+  "corr": 0.9999999999999998,
+  "pass": true
+ },
+ "model": "facebook/dinov2-small",
+ "revision": "ed25f3a31f01632728cabb09d1542f84ab7b0056",
+ "weights": "model.safetensors",
+ "weights_sha256": "ae1e99fcefd534ed978cdeb8326f08030c96e28b7a81ffcbc98a857c84d14be1"
+}

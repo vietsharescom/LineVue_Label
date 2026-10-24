@@ -1,0 +1,11 @@
+# LVL-EXP-050 — tham so chot truoc (README §2, v1.0 APPROVED QD 111)
+exp: LVL-EXP-050
+seed: 50
+model: Qwen3-VL-4B NF4 (exp041 C.models[0])
+regions: "exp041._q3_props: 75 gpt + 404 map"
+strip: {crop: crop_xyxy, zoom: 2, max_pixels: 2400000, resample: LANCZOS, rot90: false}   # = QS2 / GPT S2
+variants: [mark, crop]        # mark = ca dai + khung; crop = o 4x trong dai (448) + khung
+prompt: exp041.Q0_PROMPTS["M"]
+decide: "PASS = can duoi dAUROC (s_S2path - s_Q3) > 0 · FAIL = can tren < 0 · con lai INCONCLUSIVE"
+rulers: [GT2 (A), gold_v1, A_strict]
+bootstrap: {n: 2000, seed: 50, unit: physical_unit, paired: true}

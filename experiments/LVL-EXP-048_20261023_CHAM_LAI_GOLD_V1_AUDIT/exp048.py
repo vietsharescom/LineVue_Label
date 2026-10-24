@@ -128,5 +128,180 @@ def main():
     print("\n".join(L), flush=True)
 
 
+def qwen_gt2():
+    """Andy #1525 (QD 105: GT2 = thuoc nhanh Qwen): cham lai MOI cach dung Qwen lam bo xac minh tren gold_v1 / A (= GT2) /
+    A_strict — Q3 (ban do cu top 10 + GPT S2, s Qwen da luu EXP-041) va F8.1 (ban do F3, s Qwen da luu EXP-044).
+    Luat V1-rank / cong s >= t / chi s nhu FID-017 §3.9 + Q3; luat ba trang thai qv.decide_cascade. CPU, khong goi model."""
+    import statistics
+
+    import numpy as np
+
+    from lvl import qwen_verify as qv
+    from lvl import region_score as rs
+    ims, images, units, gold = e41._ladder_ctx()
+    R, meta = rulers(ims, gold)
+    R = {k: R[k] for k in ("gold_v1", "A", "A_strict")}
+    good = [i for i in ims if str(images[i]).lower() == "good"]
+
+    def srank_of(vals):
+        srt = sorted(vals)
+        return lambda s: float(np.searchsorted(srt, s, side="right")) / len(srt)
+
+    sets = {}
+    # Q3 — ban do cu top 10 (S3-S5 hop + NMS) + GPT S2, s Qwen NF4 (EXP-041 q3_qwen.jsonl)
+    props = e41._q3_props(ims)
+    S3 = {r["key"]: r["s"] for r in e41._jl(e41.RUNS / e41.Q3Q) if r["quant"] == "nf4"}
+    t3 = statistics.median(S3[f"map:{i}:{k}"] for i in ims for k in range(len(props["map"][i])) if f"map:{i}:{k}" in S3)
+    sr3 = srank_of([S3[f"map:{i}:{k}"] for i in ims for k in range(len(props["map"][i])) if f"map:{i}:{k}" in S3])
+
+    def q3l(i):
+        return [{**p, "class_id": "_region", "s": S3.get(f"map:{i}:{k}", 0.0),
+                 "v1": (p["rank_pct"] + sr3(S3.get(f"map:{i}:{k}", 0.0))) / 2} for k, p in enumerate(props["map"][i])]
+    for K in (3, 5):
+        sets[f"Q3 ban do cu top{K}"] = {i: q3l(i)[:K] for i in ims}
+        sets[f"Q3 V1-rank top{K}"] = {i: sorted(q3l(i), key=lambda p: -p["v1"])[:K] for i in ims}
+    sets["Q3 cong s>=t top3"] = {i: sorted([p for p in q3l(i) if p["s"] >= t3], key=lambda p: -p["s"])[:3] for i in ims}
+    sets["Q3 chi s top3"] = {i: sorted(q3l(i), key=lambda p: -p["s"])[:3] for i in ims}
+    sets["GPT S2"] = {i: [{**p, "s": S3.get(f"gpt:{i}:{k}", 0.0)} for k, p in enumerate(props["gpt"][i])] for i in ims}
+    sets["GPT S2 loc Qwen s>=t"] = {i: [p for p in sets["GPT S2"][i] if p["s"] >= t3] for i in ims}
+    # F8.1 — ban do F3 B0 (EXP-046), s Qwen NF4 (EXP-044 qwen.jsonl)
+    f3 = json.loads((ROOT / "runs/LVL-EXP-046/proposals_S4_two_tier_nolf.json").read_text(encoding="utf-8"))["proposals"]
+    rows = {r["key"]: r["s"] for r in e41._jl(ROOT / "runs/LVL-EXP-044/qwen.jsonl")}
+    sr8 = srank_of(list(rows.values()))
+    t8 = statistics.median(rows.values())
+
+    def f8l(i):
+        return [{**p, "class_id": "_region", "s": rows[f"{i}:{k}"], "v1": (p["rank_pct"] + sr8(rows[f"{i}:{k}"])) / 2}
+                for k, p in enumerate(f3.get(i, [])) if f"{i}:{k}" in rows]
+    sets["F8.1 ban do F3 top3"] = {i: f8l(i)[:3] for i in ims}
+    sets["F8.1 V1-rank top3"] = {i: sorted(f8l(i), key=lambda p: -p["v1"])[:3] for i in ims}
+    sets["F8.1 cong s>=t top3"] = {i: sorted([p for p in f8l(i) if p["s"] >= t8], key=lambda p: -p["s"])[:3] for i in ims}
+
+    table = {n: {r: {**prf(P, G, IG, ims), "nhap_tren_anh_good": sum(len(P.get(i, [])) for i in good)}
+                 for r, (G, IG) in R.items()} for n, P in sets.items()}
+    pairs_def = {"Q3 V1-rank K3 (giong luat F8.1)": ("Q3 ban do cu top3", "Q3 V1-rank top3"),
+                 "Q3 V1-rank K5": ("Q3 ban do cu top5", "Q3 V1-rank top5"),
+                 "Q3 cong s>=t": ("Q3 ban do cu top3", "Q3 cong s>=t top3"),
+                 "Q3 chi s": ("Q3 ban do cu top3", "Q3 chi s top3"),
+                 "GPT S2 loc Qwen": ("GPT S2", "GPT S2 loc Qwen s>=t"),
+                 "F8.1 V1-rank K3 (CHINH FID)": ("F8.1 ban do F3 top3", "F8.1 V1-rank top3"),
+                 "F8.1 cong s>=t": ("F8.1 ban do F3 top3", "F8.1 cong s>=t top3"),
+                 # muc tieu B (local vs GPT) — chon SAU khi xem so (#1525): chi la do nhay dev, khong phai so sanh chinh
+                 "LOCAL Q3 V1-rank top5 − GPT S2": ("GPT S2", "Q3 V1-rank top5"),
+                 "LOCAL Q3 V1-rank top3 − GPT S2": ("GPT S2", "Q3 V1-rank top3")}
+    pairs = {}
+    for nm, (a, b) in pairs_def.items():
+        pairs[nm] = {}
+        for r, (G, _) in R.items():
+            gb = {i: [{"bbox": g["bbox"], "class_id": "_"} for g in G[i]] for i in ims}
+            d = e41._paired_delta(sets[a], sets[b], gb, ims, units)
+            pairs[nm][r] = {"dP": d["dP"], "dF1": d["dF1"], "decision": qv.decide_cascade(d["dP"]["obs"], d["dP"]["ci95"], d["dF1"]["ci95"])}
+    auc = {}
+    for nm, fn in (("Q3 ban do cu", q3l), ("F8.1 ban do F3", f8l)):
+        auc[nm] = {}
+        for r, (G, _) in R.items():
+            gb = {i: [{"bbox": g["bbox"]} for g in G[i]] for i in ims}
+            it_s, it_m, it_v = [], [], []
+            for i in ims:
+                L = fn(i)
+                m = {a for a, _, _ in rs._match(L, gb.get(i, []), rs.IOU_MAIN)}
+                it_s += [(units[i], int(k in m), p["s"]) for k, p in enumerate(L)]
+                it_m += [(units[i], int(k in m), p["rank_pct"]) for k, p in enumerate(L)]
+                it_v += [(units[i], int(k in m), p["v1"]) for k, p in enumerate(L)]
+            ok = len({y for _, y, _ in it_s}) == 2
+            auc[nm][r] = {"n": len(it_s), "n_hit": sum(y for _, y, _ in it_s),
+                          "qwen_s": qv.auroc_ci(it_s, seed=48) if ok else None,
+                          "map": qv.auroc_ci(it_m, seed=48) if ok else None,
+                          "map_plus_qwen_v1": qv.auroc_ci(it_v, seed=48) if ok else None,
+                          "delta_v1_minus_map": qv.auroc_delta_ci(dict(enumerate(it_m)), dict(enumerate(it_v)), seed=48) if ok else None}
+    # QD 106 (Andy #1532): tach F8.1 -> F8.1a Gate (loc s >= t, qv.decide_cascade) · F8.1b Ranking (V1-rank, qv.decide_ranking)
+    def spaced_recall(P):
+        hit = n = 0
+        for i in ims:
+            Gi = [g for g in gold.get(i, []) if "spaced" in str(g["class_id"])]
+            m = {b for _, b, _ in rs._match(P.get(i, []), [{"bbox": g["bbox"]} for g in Gi], rs.IOU_MAIN)}
+            hit += len(m)
+            n += len(Gi)
+        return hit / n if n else 0.0
+    f81 = {}
+    for src, base_k3, v1_k3, gate, aname in (("ban do cu (Q3)", "Q3 ban do cu top3", "Q3 V1-rank top3", "Q3 cong s>=t", "Q3 ban do cu"),
+                                              ("ban do F3 B0", "F8.1 ban do F3 top3", "F8.1 V1-rank top3", "F8.1 cong s>=t", "F8.1 ban do F3")):
+        for ru in ("A", "gold_v1", "A_strict"):
+            ds = round(spaced_recall(sets[v1_k3]) - spaced_recall(sets[base_k3]), 4)
+            rk = pairs["Q3 V1-rank K3 (giong luat F8.1)" if src.startswith("ban do cu") else "F8.1 V1-rank K3 (CHINH FID)"][ru]
+            f81[f"{src}|{ru}"] = {
+                "F8.1a_gate": {"dP": pairs[gate][ru]["dP"], "dF1": pairs[gate][ru]["dF1"], "decision": pairs[gate][ru]["decision"]},
+                "F8.1b_ranking": {"dAUROC": auc[aname][ru]["delta_v1_minus_map"], "dF1_K3": rk["dF1"], "d_spaced_recall_GT1": ds,
+                                  "decision": qv.decide_ranking(auc[aname][ru]["delta_v1_minus_map"]["ci95"], rk["dF1"]["ci95"], ds)}}
+    out = {"scored_at": _now(), "rulers": {k: v for k, v in meta.items() if k != "n_ignore_B"}, "t_q3": round(t3, 6),
+           "t_f81": round(t8, 6), "table": table, "pairs": pairs, "auroc": auc, "f81_split": f81,
+           "note": "QD 105: A = GT2 la thuoc nhanh Qwen (dev, SPLIT_UNVERIFIED); A_strict = do nhay (bo vet them < 1.500 px²)"}
+    e41._write(RES / "qwen_gt2.json", out)
+    L = [f"Thước: GT1 = gold v1 {meta['n_gold_v1']} · **GT2 = A** (+{meta['n_added_A']}) · A_strict (+{meta['n_added_A_strict']})", "",
+         "| Cấu hình | F1 GT1 | **F1 GT2** | P · R GT2 | F1 A_strict | nháp / ảnh Good (GT2) |", "|---|---|---|---|---|---|"]
+    for n, t in table.items():
+        L.append(f"| {n} | {t['gold_v1']['f1']} | **{t['A']['f1']}** | {t['A']['p']} · {t['A']['r']} | {t['A_strict']['f1']} | "
+                 f"{t['A']['nhap_tren_anh_good']} |")
+    L += ["", "| Cặp (Qwen − không Qwen) | ΔF1 GT1 | **ΔF1 GT2 [KTC]** | ΔP GT2 [KTC] | Quyết GT2 | ΔF1 A_strict | Quyết A_strict |",
+          "|---|---|---|---|---|---|---|"]
+    for n, d in pairs.items():
+        L.append(f"| {n} | {d['gold_v1']['dF1']['obs']} | **{d['A']['dF1']['obs']} {d['A']['dF1']['ci95']}** | "
+                 f"{d['A']['dP']['obs']} {d['A']['dP']['ci95']} | {d['A']['decision']} | {d['A_strict']['dF1']['obs']} | "
+                 f"{d['A_strict']['decision']} |")
+    L += ["", "| Đề xuất | Thước | n (trúng) | AUROC Qwen s | AUROC map | AUROC map + Qwen | Δ(V1 − map) |", "|---|---|---|---|---|---|---|"]
+    for nm, v in auc.items():
+        for r, a in v.items():
+            if a["qwen_s"]:
+                L.append(f"| {nm} | {r} | {a['n']} ({a['n_hit']}) | {a['qwen_s']['auroc']} {a['qwen_s']['ci95']} | {a['map']['auroc']} | "
+                         f"{a['map_plus_qwen_v1']['auroc']} | {a['delta_v1_minus_map']} |")
+    L += ["", "**F8.1 tách đôi (QĐ 106):** F8.1a Gate = lọc `s ≥ t` (luật `decide_cascade`) · F8.1b Ranking = V1-rank K = 3 "
+          "(luật `decide_ranking`: cận dưới ΔAUROC > 0 · cận trên ΔF1 ≥ 0 · Δ recall spaced strand ≥ −0,05)", "",
+          "| Đề xuất · thước | F8.1a ΔP [KTC] | F8.1a ΔF1 [KTC] | **F8.1a** | F8.1b ΔAUROC [KTC] | F8.1b ΔF1 K3 [KTC] | Δ spaced | **F8.1b** |",
+          "|---|---|---|---|---|---|---|---|"]
+    for k, v in f81.items():
+        a, b = v["F8.1a_gate"], v["F8.1b_ranking"]
+        L.append(f"| {k} | {a['dP']['obs']} {a['dP']['ci95']} | {a['dF1']['obs']} {a['dF1']['ci95']} | **{a['decision']}** | "
+                 f"{b['dAUROC']['obs']} {b['dAUROC']['ci95']} | {b['dF1_K3']['obs']} {b['dF1_K3']['ci95']} | {b['d_spaced_recall_GT1']} | "
+                 f"**{b['decision']}** |")
+    (RES / "qwen_gt2.md").write_text("\n".join(L) + "\n", encoding="utf-8", newline="\n")
+    print("\n".join(L), flush=True)
+
+
+def by_class():
+    """Andy #1530 / #1531: recall theo lop (GT1 — chi GT1 co lop; vet them GT2 = missed_defect) cho MOI nguon da luu, nhan manh
+    spaced strand (loi cau truc). Box du doan khong doi; ghep 1-1 @ IoU 0,3. CPU."""
+    from lvl import region_score as rs
+    ims, images, units, gold = e41._ladder_ctx()
+    S = sources(ims, images)
+    n_cls = {}
+    for i in ims:
+        for g in gold.get(i, []):
+            n_cls[str(g["class_id"])] = n_cls.get(str(g["class_id"]), 0) + 1
+    out = {}
+    for s, P in S.items():
+        hit = {}
+        for i in ims:
+            Gi = gold.get(i, [])
+            Pi = [p for p in P.get(i, []) if p["box"][2] > 0 and p["box"][3] > 0]
+            m = {b for _, b, _ in rs._match(Pi, [{"bbox": g["bbox"]} for g in Gi], rs.IOU_MAIN)}
+            for j, g in enumerate(Gi):
+                hit[str(g["class_id"])] = hit.get(str(g["class_id"]), 0) + int(j in m)
+        out[s] = {c: round(hit.get(c, 0) / n, 4) for c, n in n_cls.items()}
+    res = {"scored_at": _now(), "ruler": "gold v1 (GT1) — co lop", "n_by_class": n_cls, "recall_by_class": out}
+    e41._write(RES / "by_class.json", res)
+    cls = sorted(n_cls, key=lambda c: -n_cls[c])
+    L = ["| Nguồn | " + " | ".join(f"{c} ({n_cls[c]})" for c in cls) + " |", "|---|" + "---|" * len(cls)]
+    sp = next(c for c in cls if "spaced" in c)
+    for s, v in sorted(out.items(), key=lambda x: -x[1][sp]):
+        L.append(f"| {s} | " + " | ".join(f"**{v[c]}**" if c == sp else str(v[c]) for c in cls) + " |")
+    (RES / "by_class.md").write_text("\n".join(L) + "\n", encoding="utf-8", newline="\n")
+    print("\n".join(L), flush=True)
+
+
 if __name__ == "__main__":
-    main()
+    if len(sys.argv) > 1 and sys.argv[1] == "qwen_gt2":
+        qwen_gt2()
+    elif len(sys.argv) > 1 and sys.argv[1] == "by_class":
+        by_class()
+    else:
+        main()

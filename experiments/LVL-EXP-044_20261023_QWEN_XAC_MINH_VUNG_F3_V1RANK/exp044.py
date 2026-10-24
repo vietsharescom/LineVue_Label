@@ -161,7 +161,122 @@ def score():
     print("\n".join(L), flush=True)
 
 
+# ------------------------------------------------------------------ F8.5 dev moi (README §6 Q2 + K-81c; Andy #1522)
+F85_N = {"anomaly": 20, "good": 10}       # 30 anh (FID §3.9 F8.5: 20–30); nhan khach chi de phan tang, khong phai gold
+F85_SEED = 20261023
+F85_DHASH = 6                             # K-81c: khong gan trung (dHash <= 6) voi vai tro khac
+F85_SEL = RUNS / "f85_select.json"
+F85_TASK = RUNS / "f85_cvat_task.json"
+F85_CLASSES = ["bent strand", "broken strand", "crushed", "deposit", "long scratch", "spaced strand", "welded strand", "other"]
+F85_GRADES = ["-", "light", "important", "partial", "complete", "extracted", "superficial", "deep"]     # Table S1 (DEC-001 C6)
+F85_SURE = ["sure", "unsure"]                                                                       # FID-008 v1.3 Q21
+
+
+def f85_select():
+    """Chon anh F8.5 tu `hold` (phep chia v4): khac `group_id` voi moi vai tro khac + khong cap dHash <= 6 voi
+    train_fit / train_dev (gom gold_dev, kho anh lanh B0) / test (gold_final) + khong gan trung nhau; 1 anh / nhom;
+    phan tang theo `run` (vong tron run, seed co dinh). Ghi so vai tro gold_dev (gold_version f85_v1) -> ra khoi hold."""
+    import random
+
+    from lvl import split_audit as sa
+    if F85_SEL.exists():
+        raise SystemExit("da chon F8.5 — khong chon lai (doc runs/LVL-EXP-044/f85_select.json)")
+    mf = e41.manifest()
+    rec = list(mf.values())
+    other = [r for r in rec if r["role"] in ("train_fit", "train_dev", "test")]
+    other_groups = {r["group_id"] for r in other}
+    hold = [r for r in rec if r["role"] == "hold"]
+    cand, why = [], {"same_group": 0, "near_dhash": 0}
+    for r in hold:
+        if r["group_id"] in other_groups:
+            why["same_group"] += 1
+            continue
+        if any(sa.hamming(r["dhash"], o["dhash"]) <= F85_DHASH for o in other):
+            why["near_dhash"] += 1
+            continue
+        cand.append(r)
+    rng = random.Random(F85_SEED)
+    picked = []
+    for lab, n in F85_N.items():
+        by_run = {}
+        for r in sorted(cand, key=lambda r: r["image_id"]):
+            if r["label"] == lab:
+                by_run.setdefault(r["run"], []).append(r)
+        for v in by_run.values():
+            rng.shuffle(v)
+        runs = sorted(by_run)
+        rng.shuffle(runs)
+        got = []
+        while len(got) < n and any(by_run.values()):
+            for run in runs:
+                while by_run[run]:
+                    r = by_run[run].pop()
+                    if r["group_id"] in {p["group_id"] for p in picked + got}:
+                        continue
+                    if any(sa.hamming(r["dhash"], p["dhash"]) <= F85_DHASH for p in picked + got):
+                        continue
+                    got.append(r)
+                    break
+                if len(got) >= n:
+                    break
+        picked += got
+    ids = sorted(r["image_id"] for r in picked)
+    from lvl.pipeline import open_project
+    pl = open_project(e41.C["project"])
+    led = pl.set_roles("gold_dev", "f85_v1", {i: mf[i]["sha256"] for i in ids}, {i: mf[i]["physical_unit_id"] for i in ids},
+                       e41.C["by"], "F8.5 dev moi (FID-017 §3.9) — ra khoi hold; ve mu theo DEC-001; SPLIT_UNVERIFIED (Andy #1522)",
+                       split_version=e41.C["data"]["split_version"])
+    out = {"at": _now(), "seed": F85_SEED, "plan": F85_N, "dhash_thr": F85_DHASH, "hold": len(hold), "excluded": why,
+           "candidates": len(cand), "candidates_by_label": {l: sum(1 for r in cand if r["label"] == l) for l in F85_N},
+           "picked": len(ids), "picked_by_label": {l: sum(1 for r in picked if r["label"] == l) for l in F85_N},
+           "picked_by_run": {k: sum(1 for r in picked if r["run"] == k) for k in sorted({r["run"] for r in picked})},
+           "split_status": "SPLIT_UNVERIFIED (hold chung run voi train_fit — FID-017 §3.0)", "role_ledger": led, "images": ids}
+    RUNS.mkdir(parents=True, exist_ok=True)
+    F85_SEL.write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
+    e41._write(RES / "f85_select.json", out)
+    print(json.dumps({k: v for k, v in out.items() if k != "images"}, ensure_ascii=False), flush=True)
+
+
+def f85_push():
+    """Task CVAT local VE MU: anh F8.5, KHONG co box / nhap nao (blind-first FID-008 v1.3); nhan `vet` (rectangle) +
+    lop / cap (DEC-001 C2 / C6) + do chac sure / unsure (Q21). K-81a: ghi so shape ban dau = 0."""
+    import time
+
+    from cvat_sdk.api_client import models
+    from cvat_sdk.core.proxies.tasks import ResourceType
+
+    from lvl.cvat_client import connect
+    if F85_TASK.exists():
+        raise SystemExit(f"da co task {json.loads(F85_TASK.read_text(encoding='utf-8'))['task_id']} — khong tao lai")
+    sel = json.loads(F85_SEL.read_text(encoding="utf-8"))
+    mf = e41.manifest()
+    order = sel["images"]
+    rng_order = list(order)
+    import random
+    random.Random(F85_SEED).shuffle(rng_order)                # tron thu tu (khong lo nhan khach theo ten / thu tu)
+    client, org, ver = connect()
+    lab = models.PatchedLabelRequest(name="vet", type="rectangle", attributes=[
+        models.AttributeRequest(name="lop", mutable=True, input_type="select", default_value=F85_CLASSES[-1], values=F85_CLASSES),
+        models.AttributeRequest(name="cap", mutable=True, input_type="select", default_value=F85_GRADES[0], values=F85_GRADES),
+        models.AttributeRequest(name="chac", mutable=True, input_type="select", default_value=F85_SURE[0], values=F85_SURE)])
+    name = f"linevue-exp044-f85-ve-mu-{time.strftime('%Y%m%d-%H%M%S')}"
+    task = client.tasks.create_from_data(spec=models.TaskWriteRequest(name=name, labels=[lab]), resource_type=ResourceType.LOCAL,
+                                         resources=[str(ROOT / e41.C["data"]["root"] / mf[i]["path"]) for i in rng_order],
+                                         data_params={"image_quality": 100, "sorting_method": "predefined"})
+    n0 = len(task.get_annotations().shapes)
+    if n0:
+        raise SystemExit(f"task co {n0} shape ban dau — khong phai ve mu")
+    frames = [f.name for f in task.get_frames_info()]
+    rec = {"task_id": task.id, "task": name, "org": org, "cvat_server": ver, "n_frames": len(rng_order),
+           "frame_images": rng_order, "frame_names": frames, "initial_shapes": n0, "rubric": "LVL-DEC-001 + bang_chuan_vet.png",
+           "at": _now()}
+    F85_TASK.write_text(json.dumps(rec, ensure_ascii=False, indent=1), encoding="utf-8")
+    e41._write(RES / "f85_cvat_task.json", {k: rec[k] for k in ("task_id", "task", "org", "cvat_server", "n_frames",
+                                                                  "initial_shapes", "rubric", "at")})
+    print(json.dumps({k: rec[k] for k in ("task_id", "task", "n_frames", "initial_shapes")}), flush=True)
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("step", choices=["qwen_gpu", "score"])
-    {"qwen_gpu": qwen_gpu, "score": score}[ap.parse_args().step]()
+    ap.add_argument("step", choices=["qwen_gpu", "score", "f85_select", "f85_push"])
+    {"qwen_gpu": qwen_gpu, "score": score, "f85_select": f85_select, "f85_push": f85_push}[ap.parse_args().step]()

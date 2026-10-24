@@ -37,8 +37,8 @@ tang:
          thieu: "0 lớp; cần ontology candidate (đa-LLM, QĐ 56) + khách xác nhận bằng ảnh"}
       - {id: l_s0, ten: "S0 tách cáp (Qwen box → SAM 3)", fid: [FID-012], exp: [EXP-022], trang_thai: ok,
          thieu: "882 + 572 ảnh có mask cáp"}
-      - {id: l_qwen_text, ten: "S1 tìm lỗi — Qwen hỏi bằng chữ", fid: [FID-011, FID-017], exp: [EXP-017, EXP-018, EXP-028, EXP-036, EXP-037, EXP-043, EXP-044], trang_thai: mot_phan,
-         thieu: "F8 theo RPT-025: EXP-044 (F8.1 V1-rank trên bản đồ F3 B0, chỉ gold v1 dev): FAIL dev (ΔF1 −0,024), chờ F8.5; EXP-043 (F8.3 a) TẠM DỪNG (CA-045); gần đoán mò; EXP-036 prompt Andy (tìm + gọi tên, box → SAM 3): báo lỗi 20 / 20 ảnh, box cả cáp / bu-lông; EXP-028 (A3) chưa chạy; EXP-037 GPT-6.1 Sol: LineVue box trên cáp R 0,64 / FPR 0,28; Hydro box F1 0,69 (point 0,32), hỏi 1 lớp / lượt F1 0,20 — không phân lớp được"}
+      - {id: l_qwen_text, ten: "S1 tìm lỗi — Qwen hỏi bằng chữ", fid: [FID-011, FID-017], exp: [EXP-017, EXP-018, EXP-028, EXP-036, EXP-037, EXP-043, EXP-044, EXP-049, EXP-050], trang_thai: mot_phan,
+         thieu: "F8 theo RPT-025 v0.3: F8.1 tách đôi (QĐ 106) — bản đồ cũ S3 + S4 + S5: F8.1a Gate INCONCLUSIVE · F8.1b Ranking PASS dev (EXP-048 §4c, GT2); EXP-049 F8.2 few-shot README DRAFT chờ duyệt; EXP-044 (F8.1 trên F3 B0): a FAIL / b INCONCLUSIVE; EXP-043 (F8.3 a) TẠM DỪNG (CA-045); gần đoán mò; EXP-036 prompt Andy (tìm + gọi tên, box → SAM 3): báo lỗi 20 / 20 ảnh, box cả cáp / bu-lông; EXP-028 (A3) chưa chạy; EXP-037 GPT-6.1 Sol: LineVue box trên cáp R 0,64 / FPR 0,28; Hydro box F1 0,69 (point 0,32), hỏi 1 lớp / lượt F1 0,20 — không phân lớp được"}
       - {id: l_qwen_knn, ten: "S1 tìm lỗi — so với ảnh tốt (Qwen-kNN)", fid: [FID-012], exp: [EXP-020, EXP-021, EXP-022, EXP-023, EXP-024, EXP-030, EXP-032], trang_thai: mot_phan,
          thieu: "AUROC trong lượt là thước chính (QĐ 39); chưa chọn biến thể (chờ pointing P0b)"}
       - {id: l_detector, ten: "S1 tìm lỗi — detector không chữ", fid: [FID-013, FID-017], exp: [EXP-031, EXP-046], trang_thai: ok,

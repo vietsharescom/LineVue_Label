@@ -180,6 +180,17 @@ def decide_cascade(dp, dp_ci, df1_ci, dp_min=0.10):
     return INCONCLUSIVE
 
 
+def decide_ranking(dauc_ci, df1_ci, d_spaced, spaced_tol=0.05):
+    """F8.1b Ranking Test (QD 106, Andy #1532): Qwen = diem thu hai xep hang lai de xuat (khong loai box).
+    PASS: can duoi dAUROC xep hang (ban do + Qwen - ban do) > 0 VA can tren dF1 (cung K) >= 0 (khong lam F1 kem di co y nghia)
+          VA recall spaced strand giam khong qua `spaced_tol` · FAIL: can tren dAUROC < 0 hoac can tren dF1 < 0 · con lai INCONCLUSIVE."""
+    if dauc_ci[1] < 0 or df1_ci[1] < 0:
+        return FAIL
+    if dauc_ci[0] > 0 and df1_ci[1] >= 0 and d_spaced >= -spaced_tol:
+        return PASS
+    return INCONCLUSIVE
+
+
 def decide_fp16(df1_ci, narrow=0.03):
     """fp16 - NF4: can duoi > 0 -> 'NF4_HARM' · KTC chua 0 va hai bien trong +-narrow -> 'NO_LARGE_EFFECT' · con lai
     INCONCLUSIVE. Khong bao gio tra 'GPU khong phai nut that' (CONS-040 §2e Y16)."""
@@ -244,5 +255,5 @@ def audit_cvat_view(items):
 
 
 __all__ = ["PASS", "FAIL", "INCONCLUSIVE", "iou", "ioa", "touches", "square_crop", "box_in_crop", "unrotate90_rel1000",
-           "yes_no_score", "auroc", "auprc", "auroc_ci", "auroc_delta_ci", "decide_q0", "decide_q1", "decide_cascade", "decide_fp16",
+           "yes_no_score", "auroc", "auprc", "auroc_ci", "auroc_delta_ci", "decide_q0", "decide_q1", "decide_cascade", "decide_ranking", "decide_fp16",
            "AUDIT_LABELS", "audit_merge", "audit_random_ok", "audit_shuffle", "audit_cvat_view"]

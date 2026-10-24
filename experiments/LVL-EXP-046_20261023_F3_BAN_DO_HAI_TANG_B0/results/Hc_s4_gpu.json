@@ -1,0 +1,19 @@
+{
+ "dry": false,
+ "n_bank_images": 299,
+ "n_bank_patches": 1224704,
+ "n_eval": 205,
+ "b2_q": 99.5,
+ "b2_thr": 35.654167,
+ "b2_dropped": 613,
+ "b2_applied_on": "coreset memory (lech FID: tinh toan)",
+ "banks": {
+  "Hc": {
+   "n_memory": 122470
+  }
+ },
+ "t_bank_s": 461.4,
+ "t_total_s": 545.4,
+ "vram_peak_mb": 6569.8,
+ "bank": "Hc"
+}
