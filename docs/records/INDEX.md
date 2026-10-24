@@ -47,6 +47,7 @@ Sinh bằng `python scripts/check_docs.py --index` (docs/iso/AIMS_MANUAL.md §4,
 | SES | LVL-SES-20261022-03 — Tư vấn Qwen (CONS-040) → FID-017 APPROVED (F8, mục tiêu A / B) → Q0 / Q1 / Q3 chạy thật → gold_final = `inspection_14` → F0 |  |  |  | 2026-10-22 | [LVL-SES-20261022-03.md](sessions/2026-10/LVL-SES-20261022-03.md) |
 | SES | LVL-SES-20261023-01 — Kế hoạch FID-017 ưu tiên Qwen → F3 / F4 / F8.1 / F8.4 chạy thật → thước đo quyết định đánh giá → gold_linevue v2 |  |  |  | 2026-10-23 | [LVL-SES-20261023-01.md](sessions/2026-10/LVL-SES-20261023-01.md) |
 | SES | LVL-SES-20261023-02 — Chuẩn vết theo Hydro (DEC-001) → GT2 làm thước Qwen → F8.1 tách Gate / Ranking → bản đồ: C5 / T10 / S5 / kho B1 · kho Hydro → GPU đêm EXP-049 / EXP-050 |  |  |  | 2026-10-23 | [LVL-SES-20261023-02.md](sessions/2026-10/LVL-SES-20261023-02.md) |
+| SES | LVL-SES-20261024-01 — Làm sạch kho (KHÔNG ĐẠT) → thước box S3 / S4 / S5 → proposal S4 + S5 → GT3 chấm khoá → pilot RF-DETR → đánh giá tổng hợp (RPT-028) |  |  |  | 2026-10-24 | [LVL-SES-20261024-01.md](sessions/2026-10/LVL-SES-20261024-01.md) |
 | DAY | LVL-DAY-20261010 — Báo cáo ngày |  |  |  | 2026-10-10 | [LVL-DAY-20261010.md](daily/2026-10/LVL-DAY-20261010.md) |
 | DAY | LVL-DAY-20261011 — Báo cáo ngày |  |  |  | 2026-10-11 | [LVL-DAY-20261011.md](daily/2026-10/LVL-DAY-20261011.md) |
 | DAY | LVL-DAY-20261017 — Báo cáo ngày 16 – 17/10/2026 |  |  |  | 2026-10-17 | [LVL-DAY-20261017.md](daily/2026-10/LVL-DAY-20261017.md) |
@@ -56,6 +57,7 @@ Sinh bằng `python scripts/check_docs.py --index` (docs/iso/AIMS_MANUAL.md §4,
 | DAY | LVL-DAY-20261021 — Nhật ký ngày 2026-10-21 |  |  |  | 2026-10-21 | [LVL-DAY-20261021.md](daily/2026-10/LVL-DAY-20261021.md) |
 | DAY | LVL-DAY-20261022 — Nhật ký ngày 2026-10-22 |  |  |  | 2026-10-22 | [LVL-DAY-20261022.md](daily/2026-10/LVL-DAY-20261022.md) |
 | DAY | LVL-DAY-20261023 — Nhật ký ngày 2026-10-23 |  |  |  | 2026-10-23 | [LVL-DAY-20261023.md](daily/2026-10/LVL-DAY-20261023.md) |
+| DAY | LVL-DAY-20261024 — Nhật ký ngày 2026-10-24 |  |  |  | 2026-10-24 | [LVL-DAY-20261024.md](daily/2026-10/LVL-DAY-20261024.md) |
 | CONS | LVL-CONS-001 — Cross-check LVL-FID-001 (Pilot): còn sót gì so với đề bài LineVue | v1.0 | DONE |  | 2026-10-11 | [LVL-CONS-001_20261011_FID001_CROSSCHECK.md](consultations/LVL-CONS-001_20261011_FID001_CROSSCHECK.md) |
 | CONS | LVL-CONS-002 — Cross-check LVL-FID-001 v1.0 (GPT): rủi ro phương pháp đo | v1.0 | DONE |  | 2026-10-11 | [LVL-CONS-002_20261011_FID001_CROSSCHECK_GPT.md](consultations/LVL-CONS-002_20261011_FID001_CROSSCHECK_GPT.md) |
 | CONS | LVL-CONS-003 — Cross-check LVL-FID-001 v1.1 (Grok) | v1.0 | DONE |  | 2026-10-11 | [LVL-CONS-003_20261011_FID001_CROSSCHECK_GROK.md](consultations/LVL-CONS-003_20261011_FID001_CROSSCHECK_GROK.md) |
@@ -173,3 +175,5 @@ Sinh bằng `python scripts/check_docs.py --index` (docs/iso/AIMS_MANUAL.md §4,
 | RPT | LVL-RPT-024 — Báo cáo tổng hợp: cải thiện mô hình tìm vết tại chỗ cho LineVue — kết quả đã làm, tư vấn 3 nguồn (CONS-039), phân tích và kết luận cuối | v0.1 | DRAFT |  | 2026-10-22 | [LVL-RPT-024_20261022_TONG_HOP_CAI_THIEN_MODEL_LOCAL_LINEVUE/](reports/LVL-RPT-024_20261022_TONG_HOP_CAI_THIEN_MODEL_LOCAL_LINEVUE) |
 | RPT | LVL-RPT-025 — Kế hoạch thực hiện FID-017 ưu tiên nhánh Qwen (F8): làm gì · khi nào · bao lâu · ai · cổng | v0.14 | DRAFT |  | 2026-10-24 | [LVL-RPT-025_20261023_KE_HOACH_UU_TIEN_QWEN_FID017/](reports/LVL-RPT-025_20261023_KE_HOACH_UU_TIEN_QWEN_FID017) |
 | RPT | LVL-RPT-026 — Thước đo quyết định kết quả đánh giá model: dataset LineVue, GT1 (gold v1) → GT2 (gold v2), GPT S2 vs Qwen | v0.3 | DRAFT |  | 2026-10-23 | [LVL-RPT-026_20261023_THUOC_DO_GT1_GT2_GOLD_V2/](reports/LVL-RPT-026_20261023_THUOC_DO_GT1_GT2_GOLD_V2) |
+| RPT | LVL-RPT-027 — Chạy full pipeline LineVue: gồm gì · chạy thế nào · kết quả kỳ vọng · còn thiếu gì | v0.1 | DRAFT |  | 2026-10-24 | [LVL-RPT-027_20261024_CHAY_FULL_PIPELINE_LINEVUE/](reports/LVL-RPT-027_20261024_CHAY_FULL_PIPELINE_LINEVUE) |
+| RPT | LVL-RPT-028 — Đánh giá tổng hợp: GPT + SAM 3 và các cải tiến tới hôm nay (LineVue) | v0.1 | DRAFT |  | 2026-10-24 | [LVL-RPT-028_20261024_DANH_GIA_TONG_HOP_GPT_SAM3_VA_CAI_TIEN/](reports/LVL-RPT-028_20261024_DANH_GIA_TONG_HOP_GPT_SAM3_VA_CAI_TIEN) |
