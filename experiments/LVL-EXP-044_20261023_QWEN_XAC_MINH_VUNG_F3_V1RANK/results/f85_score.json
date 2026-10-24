@@ -1,0 +1,279 @@
+{
+ "scored_at": "2026-10-24T17:00:01+00:00",
+ "lock": {
+  "proposals": {
+   "P1": [
+    "S4",
+    "S5"
+   ],
+   "P2": [
+    "S3",
+    "S4",
+    "S5"
+   ]
+  },
+  "max_regions_per_source": 3,
+  "rank_pct_pool": "24 anh F8.5, tung nguon",
+  "nms_iou": 0.5,
+  "top_saved": 10,
+  "maps": "runs/LVL-EXP-046/maps_S{3,4,5}_f85.npz (kho B0, cau hinh EXP-031)",
+  "qwen": "NF4, prompt Q0 M, o vuong 4x (exp044.qwen_gpu); V1 = (rank_pct + hang phan vi s trong 24 anh) / 2",
+  "gate_t": 0.01104,
+  "iou": "region_score.IOU_MAIN",
+  "ruler": "GT3 = box `vet` Andy ve mu task 38 (DEC-001); khong co vung bo qua",
+  "primary": "F8.1b tren P1: dAUROC (V1 - ban do) + dF1 K3 + d recall spaced -> qwen_verify.decide_ranking",
+  "secondary": [
+   "F1 ban do top 3 / top 5: P1 vs P2",
+   "F1 V1-rank top 5: P1 vs P2",
+   "F8.1a cong s >= gate_t top 3 tren P1 (decide_cascade)"
+  ],
+  "bootstrap_unit": "group_id (manifest)",
+  "seed": 44
+ },
+ "n_images": 24,
+ "n_gt3": 122,
+ "table": {
+  "P1 ban do top3": {
+   "tp": 6,
+   "fp": 60,
+   "fn": 116,
+   "p": 0.0909,
+   "r": 0.0492,
+   "f1": 0.0638,
+   "spaced_recall": 0.0
+  },
+  "P1 V1-rank top3": {
+   "tp": 7,
+   "fp": 59,
+   "fn": 115,
+   "p": 0.1061,
+   "r": 0.0574,
+   "f1": 0.0745,
+   "spaced_recall": 0.0
+  },
+  "P1 ban do top5": {
+   "tp": 9,
+   "fp": 96,
+   "fn": 113,
+   "p": 0.0857,
+   "r": 0.0738,
+   "f1": 0.0793,
+   "spaced_recall": 0.0
+  },
+  "P1 V1-rank top5": {
+   "tp": 9,
+   "fp": 96,
+   "fn": 113,
+   "p": 0.0857,
+   "r": 0.0738,
+   "f1": 0.0793,
+   "spaced_recall": 0.0
+  },
+  "P1 cong s>=t top3": {
+   "tp": 7,
+   "fp": 43,
+   "fn": 115,
+   "p": 0.14,
+   "r": 0.0574,
+   "f1": 0.0814,
+   "spaced_recall": 0.0
+  },
+  "P2 ban do top3": {
+   "tp": 7,
+   "fp": 59,
+   "fn": 115,
+   "p": 0.1061,
+   "r": 0.0574,
+   "f1": 0.0745,
+   "spaced_recall": 0.0
+  },
+  "P2 V1-rank top3": {
+   "tp": 7,
+   "fp": 59,
+   "fn": 115,
+   "p": 0.1061,
+   "r": 0.0574,
+   "f1": 0.0745,
+   "spaced_recall": 0.0
+  },
+  "P2 ban do top5": {
+   "tp": 9,
+   "fp": 99,
+   "fn": 113,
+   "p": 0.0833,
+   "r": 0.0738,
+   "f1": 0.0783,
+   "spaced_recall": 0.0
+  },
+  "P2 V1-rank top5": {
+   "tp": 11,
+   "fp": 97,
+   "fn": 111,
+   "p": 0.1019,
+   "r": 0.0902,
+   "f1": 0.0957,
+   "spaced_recall": 0.0
+  },
+  "P2 cong s>=t top3": {
+   "tp": 9,
+   "fp": 46,
+   "fn": 113,
+   "p": 0.1636,
+   "r": 0.0738,
+   "f1": 0.1017,
+   "spaced_recall": 0.0
+  }
+ },
+ "pairs": {
+  "P1 V1-rank K3 (CHINH)": {
+   "dP": {
+    "obs": 0.0152,
+    "ci95": [
+     -0.0313,
+     0.0645
+    ]
+   },
+   "dR": {
+    "obs": 0.0082,
+    "ci95": [
+     -0.0187,
+     0.0357
+    ]
+   },
+   "dF1": {
+    "obs": 0.0106,
+    "ci95": [
+     -0.0234,
+     0.0452
+    ]
+   }
+  },
+  "P1 V1-rank K5": {
+   "dP": {
+    "obs": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "dR": {
+    "obs": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "dF1": {
+    "obs": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "P1 cong s>=t": {
+   "dP": {
+    "obs": 0.0491,
+    "ci95": [
+     -0.0112,
+     0.1193
+    ]
+   },
+   "dR": {
+    "obs": 0.0082,
+    "ci95": [
+     -0.0187,
+     0.0357
+    ]
+   },
+   "dF1": {
+    "obs": 0.0176,
+    "ci95": [
+     -0.0171,
+     0.0566
+    ]
+   }
+  },
+  "P1 - P2 ban do top5": {
+   "dP": {
+    "obs": 0.0024,
+    "ci95": [
+     -0.0338,
+     0.0379
+    ]
+   },
+   "dR": {
+    "obs": 0.0,
+    "ci95": [
+     -0.0331,
+     0.0309
+    ]
+   },
+   "dF1": {
+    "obs": 0.001,
+    "ci95": [
+     -0.0333,
+     0.0344
+    ]
+   }
+  },
+  "P1 - P2 V1-rank top5": {
+   "dP": {
+    "obs": -0.0161,
+    "ci95": [
+     -0.0515,
+     0.0172
+    ]
+   },
+   "dR": {
+    "obs": -0.0164,
+    "ci95": [
+     -0.05,
+     0.0133
+    ]
+   },
+   "dF1": {
+    "obs": -0.0164,
+    "ci95": [
+     -0.0505,
+     0.0153
+    ]
+   }
+  }
+ },
+ "F8.1b_P1": {
+  "dAUROC": {
+   "obs": 0.0519,
+   "ci95": [
+    -0.0266,
+    0.1526
+   ]
+  },
+  "dF1_K3": {
+   "obs": 0.0106,
+   "ci95": [
+    -0.0234,
+    0.0452
+   ]
+  },
+  "d_spaced": 0,
+  "decision": "INCONCLUSIVE"
+ },
+ "F8.1a_P1": {
+  "dP": {
+   "obs": 0.0491,
+   "ci95": [
+    -0.0112,
+    0.1193
+   ]
+  },
+  "dF1": {
+   "obs": 0.0176,
+   "ci95": [
+    -0.0171,
+    0.0566
+   ]
+  },
+  "decision": "INCONCLUSIVE"
+ }
+}

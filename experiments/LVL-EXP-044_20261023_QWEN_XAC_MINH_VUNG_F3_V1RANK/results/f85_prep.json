@@ -1,0 +1,42 @@
+{
+ "at": "2026-10-24T15:23:24+00:00",
+ "n_images": 24,
+ "lock": {
+  "proposals": {
+   "P1": [
+    "S4",
+    "S5"
+   ],
+   "P2": [
+    "S3",
+    "S4",
+    "S5"
+   ]
+  },
+  "max_regions_per_source": 3,
+  "rank_pct_pool": "24 anh F8.5, tung nguon",
+  "nms_iou": 0.5,
+  "top_saved": 10,
+  "maps": "runs/LVL-EXP-046/maps_S{3,4,5}_f85.npz (kho B0, cau hinh EXP-031)",
+  "qwen": "NF4, prompt Q0 M, o vuong 4x (exp044.qwen_gpu); V1 = (rank_pct + hang phan vi s trong 24 anh) / 2",
+  "gate_t": 0.01104,
+  "iou": "region_score.IOU_MAIN",
+  "ruler": "GT3 = box `vet` Andy ve mu task 38 (DEC-001); khong co vung bo qua",
+  "primary": "F8.1b tren P1: dAUROC (V1 - ban do) + dF1 K3 + d recall spaced -> qwen_verify.decide_ranking",
+  "secondary": [
+   "F1 ban do top 3 / top 5: P1 vs P2",
+   "F1 V1-rank top 5: P1 vs P2",
+   "F8.1a cong s >= gate_t top 3 tren P1 (decide_cascade)"
+  ],
+  "bootstrap_unit": "group_id (manifest)",
+  "seed": 44
+ },
+ "P1": {
+  "n_props": 116,
+  "n_images_with_props": 24
+ },
+ "P2": {
+  "n_props": 165,
+  "n_images_with_props": 24
+ }
+}

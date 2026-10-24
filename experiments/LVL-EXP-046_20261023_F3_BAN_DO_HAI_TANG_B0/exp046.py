@@ -672,6 +672,29 @@ def b1_push():
     print(json.dumps({k: rec[k] for k in ("task_id", "task", "n_frames")}), flush=True)
 
 
+def b1_add_tag():
+    """QD 113 dieu kien (a) (Andy #1581): them tag `ve_het` (= Andy xac nhan anh nay da ve HET vet theo DEC-001 — dung lam nhan
+    RF-DETR) vao task 39. Khong xoa / sua nhan cu: kiem so shape + tag truoc / sau phai bang nhau."""
+    from cvat_sdk.api_client import models
+
+    from lvl.cvat_client import connect
+    t = json.loads(B1_TASK.read_text(encoding="utf-8"))
+    client, _, _ = connect()
+    task = client.tasks.retrieve(t["task_id"])
+    have = {lb.name for lb in task.get_labels()}
+    if "ve_het" in have:
+        raise SystemExit("task 39 da co tag ve_het")
+    a0 = task.get_annotations()
+    n0 = (len(a0.shapes), len(a0.tags))
+    task.update(models.PatchedTaskWriteRequest(labels=[models.PatchedLabelRequest(name="ve_het", type="tag", attributes=[])]))
+    a1 = client.tasks.retrieve(t["task_id"]).get_annotations()
+    n1 = (len(a1.shapes), len(a1.tags))
+    labs = sorted(lb.name for lb in client.tasks.retrieve(t["task_id"]).get_labels())
+    print(json.dumps({"task_id": t["task_id"], "labels": labs, "shapes_tags_before": n0, "after": n1, "unchanged": n0 == n1}), flush=True)
+    if n0 != n1:
+        raise SystemExit("DUNG: so nhan doi sau khi them tag — bao Andy")
+
+
 B1_RESULT = RUNS / "b1_result.json"
 
 
@@ -1046,15 +1069,19 @@ def t39_score():
     boxes = {i: v for i, v in r["boxes"].items() if v}
     mf = e41.manifest()
     G = (23, 42)
-    z = np.load(RUNS / "b2_audit_dmaps.npz", allow_pickle=True)
+    tag = next((a.split("=")[1] for a in sys.argv if a.startswith("--set=")), "t39")   # t39 (§4j, 70 box) | t39b (pull moi)
     src = {"S3": {}}
-    for i, dm in zip(list(z["ids"]), z["maps"]):
-        if i in boxes:
-            W, H = mf[i]["width"], mf[i]["height"]
-            src["S3"][i] = s0.pixel_to_grid(cv2.resize(dm, (W, H), interpolation=cv2.INTER_LINEAR), G)
-    for s in ("S4", "S5"):
-        z = np.load(RUNS / f"maps_{s}_t39.npz", allow_pickle=True)
+    if tag == "t39":
+        z = np.load(RUNS / "b2_audit_dmaps.npz", allow_pickle=True)
+        for i, dm in zip(list(z["ids"]), z["maps"]):
+            if i in boxes:
+                W, H = mf[i]["width"], mf[i]["height"]
+                src["S3"][i] = s0.pixel_to_grid(cv2.resize(dm, (W, H), interpolation=cv2.INTER_LINEAR), G)
+    for s in ("S4", "S5") if tag == "t39" else ("S3", "S4", "S5"):
+        z = np.load(RUNS / f"maps_{s}_{tag}.npz", allow_pickle=True)
         src[s] = dict(zip(list(z["ids"]), z["maps"]))
+    if tag == "t39":
+        boxes = {i: v for i, v in boxes.items() if i in src["S5"]}             # §4j: 21 anh luc chay dau
     res = {}
     for s, M in src.items():
         P, N, per_img, cls = [], [], [], {}
@@ -1093,7 +1120,7 @@ def t39_score():
                                for k, v in sorted(cls.items())}}
     out = {"scored_at": _now(), "rule": "FID-017 v1.7 §3.3 thuoc 70 box", "grid": list(G), "gate": B3_GATE,
            "task39_pulled_at": r["pulled_at"], "n_images": len(boxes), "n_boxes": sum(len(v) for v in boxes.values()), "sources": res}
-    e41._write(RES / "t39_score.json", out)
+    e41._write(RES / f"{tag}_score.json", out)
     for s, v in res.items():
         print(s, {k: v[k] for k in ("auroc_pooled", "auroc_per_image_mean", "n_image_auroc_ge_065", "sees_defects")}, v["by_class"], flush=True)
 
@@ -1549,4 +1576,4 @@ def hydro_prep():
 if __name__ == "__main__":
     import numpy as np
     {"score": score, "sweep": sweep, "fine_gpu": fine_gpu, "fine_score": fine_score, "t10_ids": t10_ids,
-     "t10_score": t10_score, "s5_score": s5_score, "b1_select": b1_select, "b1_push": b1_push, "b1_pull": b1_pull, "b1_s3_gpu": b1_s3_gpu, "b2_audit": b2_audit, "b3_gpu": b3_gpu, "t39_score": t39_score, "q3style": q3style, "b1_score": b1_score, "hydro_prep": hydro_prep, "hydro_prep_strand": hydro_prep_strand, "hydro_s3_gpu": hydro_s3_gpu}[sys.argv[1] if len(sys.argv) > 1 else "score"]()
+     "t10_score": t10_score, "s5_score": s5_score, "b1_select": b1_select, "b1_push": b1_push, "b1_pull": b1_pull, "b1_add_tag": b1_add_tag, "b1_s3_gpu": b1_s3_gpu, "b2_audit": b2_audit, "b3_gpu": b3_gpu, "t39_score": t39_score, "q3style": q3style, "b1_score": b1_score, "hydro_prep": hydro_prep, "hydro_prep_strand": hydro_prep_strand, "hydro_s3_gpu": hydro_s3_gpu}[sys.argv[1] if len(sys.argv) > 1 else "score"]()

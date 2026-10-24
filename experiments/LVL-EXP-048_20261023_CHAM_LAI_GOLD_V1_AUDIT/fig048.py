@@ -151,10 +151,38 @@ def spaced():
     fig.savefig(FIGS / "spaced.png")
 
 
+def f81b_sources():
+    """figs/f81b_sources.png — §4e: F8.1b dAUROC (V1 - ban do) + KTC 95 % theo nguon de xuat (GT2); 0 = Qwen khong them gi."""
+    d = json.loads((HERE / "results" / "qwen_gt2.json").read_text(encoding="utf-8"))["f81_split"]
+    rows = [("ban do cu (Q3)|A", "Bản đồ cũ Q3 (S3+S4+S5, 3 vùng)"), ("ban do S4+S5 3 vung (Q3-style)|A", "S4+S5, 3 vùng (QĐ 112)"),
+            ("ban do S4+S5 (QD 112)|A", "S4+S5, 10 vùng"), ("ban do F3 B0|A", "F3 B0 (S4 hai tầng)")]
+    fig, ax = plt.subplots(figsize=(8, 2.8), dpi=150)
+    for k, (key, lab) in enumerate(rows):
+        r = d[key]["F8.1b_ranking"]
+        o, (lo, hi) = r["dAUROC"]["obs"], r["dAUROC"]["ci95"]
+        c = "#1baf7a" if r["decision"] == "PASS" else "#2a78d6"
+        y = len(rows) - 1 - k
+        ax.plot([lo, hi], [y, y], color=c, lw=2)
+        ax.plot(o, y, "o", ms=8, color=c, mec="white", mew=1.5)
+        ax.text(hi + 0.006, y, f"{o:+.3f} [{lo:+.3f}; {hi:+.3f}] · {r['decision']}", va="center", fontsize=7, color=INK2)
+    ax.axvline(0, color=INK2, lw=0.9, ls=":")
+    ax.set_yticks(range(len(rows)), [r[1] for r in rows][::-1], fontsize=7.5)
+    ax.set_xlim(-0.14, 0.33)
+    ax.set_xlabel("ΔAUROC xếp hạng đề xuất: (bản đồ + Qwen V1-rank) − bản đồ  (GT2, dev 50 ảnh)", fontsize=7.5, color=INK2)
+    fig.suptitle("F8.1b: Qwen thêm +0,03–0,04 AUROC, lặp lại trên 3 nguồn; chỉ bản đồ cũ Q3 có KTC không chạm 0 (PASS)",
+                 fontsize=8.5, color=INK, x=0.01, ha="left")
+    _style(ax)
+    ax.grid(axis="y", visible=False)
+    fig.tight_layout()
+    fig.savefig(FIGS / "f81b_sources.png")
+
+
 if __name__ == "__main__":
     import sys
     FIGS.mkdir(exist_ok=True)
-    if len(sys.argv) > 1 and sys.argv[1] == "spaced":
+    if len(sys.argv) > 1 and sys.argv[1] == "f81b_sources":
+        f81b_sources()
+    elif len(sys.argv) > 1 and sys.argv[1] == "spaced":
         spaced()
     elif len(sys.argv) > 1 and sys.argv[1] == "qwen_gt2":
         qwen_gt2()

@@ -1,0 +1,17 @@
+{
+ "exp": "LVL-EXP-051",
+ "command": [
+  "python",
+  "experiments/LVL-EXP-051_20261024_RFDETR_PILOT_NHAN_TASK39/exp051.py",
+  "score"
+ ],
+ "git_commit": "a6636f5b117f291fed23b0629c87f79e7c27b698",
+ "git_dirty": true,
+ "python": "3.11.9",
+ "platform": "Windows-10-10.0.26200-SP0",
+ "gpu": "NVIDIA GeForce RTX 2060, 6144 MiB",
+ "started_utc": "2026-10-24T17:00:14+00:00",
+ "log": "runs/LVL-EXP-051/stdout_20261024T170014Z.log",
+ "exit_code": 0,
+ "ended_utc": "2026-10-24T17:00:43+00:00"
+}

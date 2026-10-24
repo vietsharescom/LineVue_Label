@@ -276,9 +276,221 @@ def f85_push():
     print(json.dumps({k: rec[k] for k in ("task_id", "task", "n_frames", "initial_shapes")}), flush=True)
 
 
+# ----------------------------------------------------------------------------- §2.5 GT3 / F8.5 — cau hinh KHOA truoc khi Andy ve
+F85_CAB = RUNS / "cable"                                     # f85_cable.py
+F85_GT3 = RUNS / "f85_gt3.json"
+F85_PROPS = {"P1": RUNS / "f85_props_s45.json", "P2": RUNS / "f85_props_s345.json"}
+F85_QWEN = {"P1": RUNS / "qwen_f85_s45.jsonl", "P2": RUNS / "qwen_f85_s345.jsonl"}
+F85_LOCK = {                                                 # README §2.5 — KHONG doi sau khi khoa (sha256 ghi README)
+    "proposals": {"P1": ["S4", "S5"], "P2": ["S3", "S4", "S5"]},           # P1 = QD 112 · P2 = ban do cu Q3
+    "max_regions_per_source": 3, "rank_pct_pool": "24 anh F8.5, tung nguon", "nms_iou": 0.5, "top_saved": 10,
+    "maps": "runs/LVL-EXP-046/maps_S{3,4,5}_f85.npz (kho B0, cau hinh EXP-031)",
+    "qwen": "NF4, prompt Q0 M, o vuong 4x (exp044.qwen_gpu); V1 = (rank_pct + hang phan vi s trong 24 anh) / 2",
+    "gate_t": 0.011040,                                      # trung vi s Qwen tren dev (S4 + S5 3 vung, EXP-048 §4e) — khoa
+    "iou": "region_score.IOU_MAIN", "ruler": "GT3 = box `vet` Andy ve mu task 38 (DEC-001); khong co vung bo qua",
+    "primary": "F8.1b tren P1: dAUROC (V1 - ban do) + dF1 K3 + d recall spaced -> qwen_verify.decide_ranking",
+    "secondary": ["F1 ban do top 3 / top 5: P1 vs P2", "F1 V1-rank top 5: P1 vs P2", "F8.1a cong s >= gate_t top 3 tren P1 (decide_cascade)"],
+    "bootstrap_unit": "group_id (manifest)", "seed": 44}
+
+
+def _f85_ids():
+    return sorted(json.loads(F85_TASK.read_text(encoding="utf-8"))["frame_images"])
+
+
+def f85_prep():
+    """[CPU] De xuat F8.5 theo F85_LOCK: moi nguon legacy_boxes (3 vung / anh) tren ban do f85 + mask cap F8.5 -> hang phan vi
+    trong 24 anh -> gop nguon, NMS theo hang -> top 10 -> f85_props_s45.json (P1) / f85_props_s345.json (P2). Khong doc GT3."""
+    import numpy as np
+    from PIL import Image
+
+    from lvl import anomaly_region as ar
+    ids = _f85_ids()
+    mf = e41.manifest()
+    maps = {}
+    for s in ("S3", "S4", "S5"):
+        z = np.load(ROOT / f"runs/LVL-EXP-046/maps_{s}_f85.npz", allow_pickle=True)
+        maps[s] = dict(zip(list(z["ids"]), z["maps"]))
+    cab = {i: np.asarray(Image.open(next((F85_CAB / "mask").glob(f"**/{i}.png")))) > 0 for i in ids}
+    per = {}
+    for s in ("S3", "S4", "S5"):
+        per[s] = {i: [{**b, "src": s} for b in ar.legacy_boxes(maps[s][i], cab[i], mf[i]["width"], mf[i]["height"],
+                                                                max_regions=F85_LOCK["max_regions_per_source"])] for i in ids}
+        sc = sorted(p["score"] for v in per[s].values() for p in v)
+        for v in per[s].values():
+            for p in v:
+                p["rank_pct"] = float(np.searchsorted(sc, p["score"], side="right")) / len(sc)
+    summ = {"at": _now(), "n_images": len(ids), "lock": F85_LOCK}
+    for name, srcs in F85_LOCK["proposals"].items():
+        P = {i: e41._nms([p for s in srcs for p in per[s][i]], key=lambda p: -p["rank_pct"])[:F85_LOCK["top_saved"]] for i in ids}
+        F85_PROPS[name].write_text(json.dumps({"config": f"F8.5 {name} {'+'.join(srcs)} 3 vung / nguon", "proposals": P},
+                                              ensure_ascii=False), encoding="utf-8")
+        summ[name] = {"n_props": sum(len(v) for v in P.values()), "n_images_with_props": sum(1 for v in P.values() if v)}
+    e41._write(RES / "f85_prep.json", summ)
+    print(json.dumps({k: v for k, v in summ.items() if k != "lock"}), flush=True)
+
+
+def f85_pull():
+    """[CPU] Doc task 38 (Andy ve mu xong) -> GT3 {image_id: [{bbox xywh, lop, cap, chac}]}. Chi chay khi Andy bao "xong"
+    (--confirm): anh 0 box = anh khong vet (khong phan biet duoc voi chua xem)."""
+    from lvl import stage1
+    from lvl.cvat_client import connect
+    if "--confirm" not in sys.argv:
+        raise SystemExit("can --confirm (Andy bao da ve xong task 38)")
+    t = json.loads(F85_TASK.read_text(encoding="utf-8"))
+    client, _, _ = connect()
+    got = stage1.pull_task(client, t["task_id"])
+    gt = {i: [] for i in t["frame_images"]}
+    for s in got["shapes"]:
+        if s["label"] == "vet":
+            x1, y1, x2, y2 = s["points"]
+            gt[t["frame_images"][s["frame"]]].append({"bbox": [min(x1, x2), min(y1, y2), abs(x2 - x1), abs(y2 - y1)], **s["attributes"]})
+    rec = {"pulled_at": _now(), "task_id": t["task_id"], "n_images": len(gt), "n_boxes": sum(len(v) for v in gt.values()),
+           "n_images_with_box": sum(1 for v in gt.values() if v), "gt3": gt}
+    F85_GT3.write_text(json.dumps(rec, ensure_ascii=False, indent=1), encoding="utf-8")
+    e41._write(RES / "f85_gt3.json", {k: v for k, v in rec.items() if k != "gt3"})
+    print(json.dumps({k: v for k, v in rec.items() if k != "gt3"}), flush=True)
+
+
+def f85_score():
+    """[CPU] Cham MOT LAN tren GT3 theo F85_LOCK (README §2.5). -> results/f85_score.json + .md"""
+    import numpy as np
+
+    from lvl import qwen_verify as qv
+    from lvl import region_score as rs
+    sys.path.insert(0, str(ROOT / "experiments" / "LVL-EXP-048_20261023_CHAM_LAI_GOLD_V1_AUDIT"))
+    import exp048 as e48
+    L = F85_LOCK
+    ids = _f85_ids()
+    mf = e41.manifest()
+    units = {i: mf[i]["group_id"] for i in ids}
+    G = {i: [{"bbox": g["bbox"], "class_id": g.get("lop", "_")} for g in v]
+         for i, v in json.loads(F85_GT3.read_text(encoding="utf-8"))["gt3"].items()}
+
+    def lists(name):
+        P = json.loads(F85_PROPS[name].read_text(encoding="utf-8"))["proposals"]
+        S = {r["key"]: r["s"] for r in e41._jl(F85_QWEN[name])}
+        srt = sorted(S.values())
+        sr = lambda s: float(np.searchsorted(srt, s, side="right")) / len(srt)   # noqa: E731
+        return {i: [{**p, "class_id": "_region", "s": S[f"{i}:{k}"], "v1": (p["rank_pct"] + sr(S[f"{i}:{k}"])) / 2}
+                    for k, p in enumerate(P.get(i, [])) if f"{i}:{k}" in S] for i in ids}
+    LS = {n: lists(n) for n in L["proposals"]}
+    sets = {}
+    for n, Lx in LS.items():
+        for K in (3, 5):
+            sets[f"{n} ban do top{K}"] = {i: Lx[i][:K] for i in ids}
+            sets[f"{n} V1-rank top{K}"] = {i: sorted(Lx[i], key=lambda p: -p["v1"])[:K] for i in ids}
+        sets[f"{n} cong s>=t top3"] = {i: sorted([p for p in Lx[i] if p["s"] >= L["gate_t"]], key=lambda p: -p["s"])[:3] for i in ids}
+
+    def spaced(P):
+        hit = n = 0
+        for i in ids:
+            Gi = [g for g in G[i] if "spaced" in str(g["class_id"])]
+            hit += len(rs._match(P.get(i, []), Gi, rs.IOU_MAIN))
+            n += len(Gi)
+        return round(hit / n, 4) if n else None
+    table = {k: {**e48.prf(P, G, {}, ids), "spaced_recall": spaced(P)} for k, P in sets.items()}
+    gb = {i: [{"bbox": g["bbox"], "class_id": "_"} for g in G[i]] for i in ids}
+    pairs = {nm: e41._paired_delta(sets[a], sets[b], gb, ids, units) for nm, (a, b) in {
+        "P1 V1-rank K3 (CHINH)": ("P1 ban do top3", "P1 V1-rank top3"), "P1 V1-rank K5": ("P1 ban do top5", "P1 V1-rank top5"),
+        "P1 cong s>=t": ("P1 ban do top3", "P1 cong s>=t top3"), "P1 - P2 ban do top5": ("P2 ban do top5", "P1 ban do top5"),
+        "P1 - P2 V1-rank top5": ("P2 V1-rank top5", "P1 V1-rank top5")}.items()}
+    it_m, it_v = [], []
+    for i in ids:
+        m = {a for a, _, _ in rs._match(LS["P1"][i], gb[i], rs.IOU_MAIN)}
+        it_m += [(units[i], int(k in m), p["rank_pct"]) for k, p in enumerate(LS["P1"][i])]
+        it_v += [(units[i], int(k in m), p["v1"]) for k, p in enumerate(LS["P1"][i])]
+    ok = len({y for _, y, _ in it_m}) == 2
+    dauc = qv.auroc_delta_ci(dict(enumerate(it_m)), dict(enumerate(it_v)), seed=L["seed"]) if ok else None
+    ds = (spaced(sets["P1 V1-rank top3"]) or 0) - (spaced(sets["P1 ban do top3"]) or 0)
+    f81b = {"dAUROC": dauc, "dF1_K3": pairs["P1 V1-rank K3 (CHINH)"]["dF1"], "d_spaced": round(ds, 4),
+            "decision": qv.decide_ranking(dauc["ci95"], pairs["P1 V1-rank K3 (CHINH)"]["dF1"]["ci95"], ds) if ok else "NO_DATA"}
+    g = pairs["P1 cong s>=t"]
+    f81a = {"dP": g["dP"], "dF1": g["dF1"], "decision": qv.decide_cascade(g["dP"]["obs"], g["dP"]["ci95"], g["dF1"]["ci95"])}
+    out = {"scored_at": _now(), "lock": L, "n_images": len(ids), "n_gt3": sum(len(v) for v in G.values()), "table": table,
+           "pairs": pairs, "F8.1b_P1": f81b, "F8.1a_P1": f81a}
+    e41._write(RES / "f85_score.json", out)
+    md = ["| Cấu hình | P | R | **F1** | spaced R |", "|---|---|---|---|---|"]
+    md += [f"| {k} | {v['p']} | {v['r']} | **{v['f1']}** | {v['spaced_recall']} |" for k, v in table.items()]
+    md += ["", f"**F8.1b (P1):** {f81b['decision']} · ΔAUROC {dauc} · ΔF1 K3 {f81b['dF1_K3']} · Δ spaced {f81b['d_spaced']}",
+           f"**F8.1a (P1, t = {L['gate_t']}):** {f81a['decision']} · ΔP {f81a['dP']} · ΔF1 {f81a['dF1']}"]
+    (RES / "f85_score.md").write_text("\n".join(md) + "\n", encoding="utf-8", newline="\n")
+    print("\n".join(md), flush=True)
+
+
+def f85_loose():
+    """[CPU] CA-051 (Andy #1592 duyet): thuoc BO SUNG hop kieu box DEC-001 (manh, bam soi) — PHAN TICH PHU, chon SAU khi xem so,
+    khong thay ket qua khoa §4c. 'cham' = tam de xuat nam trong box Andy HOAC tam box Andy nam trong de xuat (mot-nhieu).
+    P_tam = ti le de xuat cham >= 1 box Andy · R_tam = ti le box Andy duoc >= 1 de xuat cham · F1_tam; + IoA >= 0,5 (hai chieu).
+    Ap cho moi cau hinh F85_LOCK + RF-DETR EXP-051 (L50 / L100, nguong valid) + recall theo lop (crushed / long scratch)."""
+    from lvl import qwen_verify as qv
+    L = F85_LOCK
+    ids = _f85_ids()
+    G = {i: [{"bbox": g["bbox"], "lop": g.get("lop", "_")} for g in v]
+         for i, v in json.loads(F85_GT3.read_text(encoding="utf-8"))["gt3"].items()}
+
+    def inside(x, y, b):
+        return b[0] <= x <= b[0] + b[2] and b[1] <= y <= b[1] + b[3]
+
+    def touch(p, g, mode):
+        if mode == "tam":
+            return inside(p[0] + p[2] / 2, p[1] + p[3] / 2, g) or inside(g[0] + g[2] / 2, g[1] + g[3] / 2, p)
+        return qv.ioa(p, g) >= 0.5 or qv.ioa(g, p) >= 0.5
+
+    def score(P, mode):
+        tp_p = n_p = hit = n_g = 0
+        cls = {}
+        for i in ids:
+            ps = [p for p in P.get(i, []) if p[2] > 0 and p[3] > 0]
+            gs = G[i]
+            n_p += len(ps)
+            tp_p += sum(any(touch(p, g["bbox"], mode) for g in gs) for p in ps)
+            for g in gs:
+                h = any(touch(p, g["bbox"], mode) for p in ps)
+                hit += h
+                n_g += 1
+                c = cls.setdefault(g["lop"], [0, 0])
+                c[0] += h
+                c[1] += 1
+        pp, rr = tp_p / n_p if n_p else 0.0, hit / n_g if n_g else 0.0
+        return {"n_props": n_p, "p": round(pp, 3), "r": round(rr, 3), "f1": round(2 * pp * rr / (pp + rr), 3) if pp + rr else 0.0,
+                "r_by_class": {k: round(a / b, 3) for k, (a, b) in cls.items() if k in ("crushed", "long scratch", "spaced strand", "deposit")}}
+
+    import numpy as np
+    sets = {}
+    for name in L["proposals"]:
+        P = json.loads(F85_PROPS[name].read_text(encoding="utf-8"))["proposals"]
+        S = {r["key"]: r["s"] for r in e41._jl(F85_QWEN[name])}
+        srt = sorted(S.values())
+        Lx = {i: [{**p, "s": S[f"{i}:{k}"], "v1": (p["rank_pct"] + float(np.searchsorted(srt, S[f"{i}:{k}"], side="right")) / len(srt)) / 2}
+                  for k, p in enumerate(P.get(i, [])) if f"{i}:{k}" in S] for i in ids}
+        for K in (3, 5):
+            sets[f"{name} ban do top{K}"] = {i: [p["box"] for p in Lx[i][:K]] for i in ids}
+            sets[f"{name} V1-rank top{K}"] = {i: [p["box"] for p in sorted(Lx[i], key=lambda p: -p["v1"])[:K]] for i in ids}
+        sets[f"{name} cong s>=t top3"] = {i: [p["box"] for p in sorted([p for p in Lx[i] if p["s"] >= L["gate_t"]], key=lambda p: -p["s"])[:3]]
+                                          for i in ids}
+    e51 = ROOT / "experiments/LVL-EXP-051_20261024_RFDETR_PILOT_NHAN_TASK39/results/score.json"
+    if e51.exists():
+        sc = json.loads(e51.read_text(encoding="utf-8"))
+        for lv in ("L50", "L100"):
+            thr = sc[lv]["thr_valid"]
+            rows = [json.loads(x) for x in (ROOT / f"runs/LVL-EXP-051/preds_{lv}.jsonl").open(encoding="utf-8")]
+            sets[f"RF-DETR {lv} (thr {thr})"] = {r["image_id"]: [b["box"] for b in r["boxes"] if b["score"] >= thr] for r in rows if r["set"] == "gt3"}
+    res = {k: {"tam": score(P, "tam"), "ioa05": score(P, "ioa")} for k, P in sets.items()}
+    out = {"at": _now(), "note": "CA-051 thuoc bo sung — phan tich phu, chon sau khi xem so; ket qua khoa = f85_score", "n_gt3": sum(len(v) for v in G.values()),
+           "configs": res}
+    e41._write(RES / "f85_loose.json", out)
+    md = ["| Cấu hình (GT3, ghép lỏng) | n đề xuất | P tâm | R tâm | **F1 tâm** | R crushed | R long scratch | F1 IoA ≥ 0,5 |", "|---|---|---|---|---|---|---|---|"]
+    for k, v in res.items():
+        t = v["tam"]
+        md.append(f"| {k} | {t['n_props']} | {t['p']} | {t['r']} | **{t['f1']}** | {t['r_by_class'].get('crushed')} | {t['r_by_class'].get('long scratch')} | {v['ioa05']['f1']} |")
+    (RES / "f85_loose.md").write_text("\n".join(md) + "\n", encoding="utf-8", newline="\n")
+    print("\n".join(md), flush=True)
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("step", choices=["qwen_gpu", "score", "f85_select", "f85_push"])
+    ap.add_argument("step", choices=["qwen_gpu", "score", "f85_select", "f85_push", "f85_prep", "f85_pull", "f85_score", "f85_loose"])
+    ap.add_argument("--confirm", action="store_true", help="f85_pull: Andy bao da ve xong task 38")
     ap.add_argument("--props", help="tep de xuat khac (vd runs/LVL-EXP-046/proposals_s45_B0_old.json — QD 112)")
     ap.add_argument("--out", help="tep s Qwen ra (mac dinh runs/LVL-EXP-044/qwen.jsonl)")
     a = ap.parse_args()
@@ -286,4 +498,5 @@ if __name__ == "__main__":
         PROPS = ROOT / a.props
     if a.out:
         OUT = ROOT / a.out
-    {"qwen_gpu": qwen_gpu, "score": score, "f85_select": f85_select, "f85_push": f85_push}[a.step]()
+    {"qwen_gpu": qwen_gpu, "score": score, "f85_select": f85_select, "f85_push": f85_push, "f85_prep": f85_prep,
+     "f85_pull": f85_pull, "f85_score": f85_score, "f85_loose": f85_loose}[a.step]()

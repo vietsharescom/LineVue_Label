@@ -1,0 +1,8 @@
+{
+ "src": "S3 DINOv2 kho B0, bo patch cung anh",
+ "set": "t39b",
+ "n_bank_patches": 272468,
+ "n_eval": 36,
+ "t_total_s": 77.6,
+ "vram_peak_mb": 1190.8
+}

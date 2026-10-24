@@ -1,0 +1,11 @@
+{
+ "at": "2026-10-24T16:47:24+00:00",
+ "level": "L50",
+ "dry": false,
+ "epochs": 15,
+ "weights": "runs\\LVL-EXP-051\\models\\L50\\checkpoint_best_total.pth",
+ "seconds": 315.3,
+ "vram_peak_mb": 4586,
+ "rfdetr": "?",
+ "torch": "2.13.0+cu130"
+}

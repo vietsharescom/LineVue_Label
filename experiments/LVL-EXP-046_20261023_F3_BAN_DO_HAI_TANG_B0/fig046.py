@@ -193,10 +193,188 @@ def s5():
     fig.savefig(FIGS / "s5.png")
 
 
+SRC_COL = {"S3": "#2a78d6", "S4": "#eb6834", "S5": "#1baf7a"}          # validate_palette.js: PASS (light); so ghi truc tiep
+SRC_LAB = {"S3": "S3 DINOv2", "S4": "S4 PatchCore", "S5": "S5 AnomalyCLIP"}
+
+
+def t39_auroc():
+    """figs/t39_auroc.png — §4j / §4j-b: AUROC o trong / ngoai box Andy ve (task 39) theo nguon; 21 anh / 70 box vs 36 / 151."""
+    a = json.loads((HERE / "results" / "t39_score.json").read_text(encoding="utf-8"))["sources"]
+    b = json.loads((HERE / "results" / "t39b_score.json").read_text(encoding="utf-8"))["sources"]
+    fig, axes = plt.subplots(1, 2, figsize=(10, 3.4), dpi=150, gridspec_kw={"width_ratios": [1, 1.6]})
+    ax = axes[0]
+    w = 0.36
+    for k, s in enumerate(("S3", "S4", "S5")):
+        for j, (d, lab, alpha) in enumerate(((a, "21 ảnh / 70 box", 0.45), (b, "36 ảnh / 151 box", 1.0))):
+            v = d[s]["auroc_pooled"]
+            ax.bar(k + (j - 0.5) * w, v, w - 0.04, color=SRC_COL[s], alpha=alpha)
+            ax.text(k + (j - 0.5) * w, v + 0.006, f"{v:.3f}", ha="center", fontsize=7, color=INK2)
+    ax.axhline(0.65, color=INK2, lw=0.9, ls=":")
+    ax.text(-0.45, 0.652, "ngưỡng 0,65", fontsize=6.5, color=INK2, ha="left", va="bottom")
+    ax.set_xticks(range(3), [SRC_LAB[s] for s in ("S3", "S4", "S5")], fontsize=7.5)
+    ax.set_ylim(0.45, 0.8)
+    ax.set_title("AUROC gộp — nhạt: 21 ảnh / 70 box · đậm: 36 ảnh / 151 box", fontsize=8, color=INK, loc="left")
+    _style(ax)
+    ax.grid(axis="x", visible=False)
+    ax = axes[1]
+    cls = ["crushed", "long scratch", "spaced strand", "deposit", "other"]
+    w = 0.26
+    for j, s in enumerate(("S3", "S4", "S5")):
+        for k, c in enumerate(cls):
+            v = b[s]["by_class"][c]["auroc"]
+            ax.bar(k + (j - 1) * w, v, w - 0.03, color=SRC_COL[s], label=SRC_LAB[s] if k == 0 else None)
+            ax.text(k + (j - 1) * w, v + 0.006, f"{v:.2f}", ha="center", fontsize=6, color=INK2)
+    ax.axhline(0.65, color=INK2, lw=0.9, ls=":")
+    ax.set_xticks(range(len(cls)), [f"{c}\n({b['S5']['by_class'][c]['n_box']} box)" for c in cls], fontsize=7)
+    ax.set_ylim(0.4, 0.85)
+    ax.legend(frameon=False, fontsize=7, loc="upper right", ncol=3)
+    ax.set_title("Theo lớp (36 ảnh / 151 box) — spaced / deposit ít box: chỉ định hướng", fontsize=8, color=INK, loc="left")
+    _style(ax)
+    ax.grid(axis="x", visible=False)
+    fig.suptitle("Thước 70 → 151 box (Andy vẽ mù, task 39): S5 ≈ S4 thấy vết (≥ 0,65), S3 không — căn cứ QĐ 112",
+                 fontsize=9, color=INK, x=0.01, ha="left")
+    fig.tight_layout()
+    fig.savefig(FIGS / "t39_auroc.png")
+
+
+def t39_maps():
+    """figs/t39_maps.png — ban do hinh anh: 3 anh task 39 (nhieu box nhat theo lop khac nhau) — anh + box Andy (luc) | S3 | S4 | S5
+    (luoi 23 x 42 phong len anh, mot sac do, dai cap cat theo crop S0, xoay ngang neu cap doc)."""
+    import cv2
+    from PIL import Image
+
+    import exp041 as e41
+    from lvl import anomaly_region as ar
+    mf = e41.manifest()
+    r = json.loads((ROOT / "runs/LVL-EXP-046/b1_result.json").read_text(encoding="utf-8"))
+    boxes = {i: v for i, v in r["boxes"].items() if v}
+    maps = {}
+    for s in ("S3", "S4", "S5"):
+        z = np.load(ROOT / f"runs/LVL-EXP-046/maps_{s}_t39b.npz", allow_pickle=True)
+        maps[s] = dict(zip(list(z["ids"]), z["maps"]))
+    crop = {x["image_id"]: json.loads(x["crop_xyxy"]) for x in csv.DictReader(
+        (ROOT / "data/clean/LineVue_v1_cable/cable_map_full.csv").open(encoding="utf-8")) if x["crop_xyxy"]}
+    pick = []
+    for c in ("crushed", "long scratch", "spaced strand"):
+        cand = sorted([i for i in boxes if i in maps["S5"] and i not in pick and any(b.get("lop") == c for b in boxes[i])],
+                      key=lambda i: -sum(b.get("lop") == c for b in boxes[i]))
+        if cand:
+            pick.append(cand[0])
+    cmap = plt.get_cmap("Reds")
+    rows = []
+    for i in pick:
+        W, H = mf[i]["width"], mf[i]["height"]
+        im = np.asarray(Image.open(ROOT / e41.C["data"]["root"] / mf[i]["path"]).convert("RGB")).astype(np.float32) / 255
+        x0, y0, x1, y1 = crop.get(i, [0, 0, W, H])
+        panels = []
+        for s in (None, "S3", "S4", "S5"):
+            p = im.copy()
+            if s:
+                m = maps[s][i]
+                cg = ar.cable_grid(e41._cable_mask(i), m.shape)
+                lo, hi = np.percentile(m[cg], 80), np.percentile(m[cg], 99.5)   # 20 % o CAP cao nhat trong anh (so hinh dang)
+                g = np.where(cg, np.clip((m - lo) / max(hi - lo, 1e-9), 0, 1), 0)
+                mm = cv2.resize(g, (W, H), interpolation=cv2.INTER_NEAREST)
+                a = (0.75 * mm)[..., None]                                 # diem thap -> trong suot
+                p = (1 - a) * p + a * cmap(0.35 + 0.65 * mm)[..., :3]
+            p = (p * 255).astype(np.uint8).copy()
+            for b in boxes[i]:
+                bx1, by1, bx2, by2 = [int(v) for v in b["xyxy"]]
+                cv2.rectangle(p, (min(bx1, bx2), min(by1, by2)), (max(bx1, bx2), max(by1, by2)), (27, 175, 122), 5)
+            p = p[y0:y1, x0:x1]
+            if p.shape[0] > p.shape[1]:
+                p = np.rot90(p)
+            panels.append(p)
+        rows.append((i, panels))
+    fig, axes = plt.subplots(4, len(rows), figsize=(5.2 * len(rows), 7.2), dpi=140, squeeze=False)
+    for r_, (i, panels) in enumerate(rows):
+        lops = ", ".join(sorted({b.get("lop", "?") for b in boxes[i]}))
+        for k, (p, s) in enumerate(zip(panels, (None, "S3", "S4", "S5"))):
+            ax = axes[k][r_]
+            ax.imshow(p)
+            ax.axis("off")
+            ttl = f"Ảnh {r_ + 1} · {len(boxes[i])} box Andy ({lops})" if s is None else SRC_LAB[s]
+            ax.set_title(ttl, fontsize=7.5, color=INK if s is None else INK2, loc="left", pad=2)
+    fig.suptitle("Bản đồ trên ảnh task 39 — lục = box Andy vẽ mù · đỏ = 20 % ô CÁP điểm bất thường cao nhất trong ảnh (đậm hơn = cao hơn)",
+                 fontsize=9, color=INK, x=0.01, ha="left")
+    fig.tight_layout()
+    fig.savefig(FIGS / "t39_maps.png")
+
+
+def bank_clean():
+    """figs/bank_clean.png — §4h / §4i: lam sach kho B0 — B2 ti le bo patch trong / ngoai box + AUROC B2 / B3 vs nguong 0,65."""
+    b2 = json.loads((HERE / "results" / "b2_audit.json").read_text(encoding="utf-8"))
+    b3 = json.loads((HERE / "results" / "b3_gpu.json").read_text(encoding="utf-8"))
+    bp = b2["bank_patches_of_defect_images"]
+    fig, axes = plt.subplots(1, 2, figsize=(9, 3.2), dpi=150)
+    ax = axes[0]
+    vals = [("trong box `vet`", bp["rate_in"], bp["drop_in"], bp["n_in"]), ("ngoài box", bp["rate_out"], bp["drop_out"], bp["n_out"])]
+    for k, (lab, v, d, n) in enumerate(vals):
+        ax.bar(k, v * 100, 0.55, color="#6250d6" if k == 0 else "#c3c2b7")
+        ax.text(k, v * 100 + 0.05, f"{v * 100:.1f} %\n({d} / {n})", ha="center", fontsize=7, color=INK2)
+    ax.set_xticks(range(2), [v[0] for v in vals], fontsize=7.5)
+    ax.set_ylabel("% patch kho bị B2 bỏ", fontsize=8, color=INK2)
+    ax.set_ylim(0, 2.6)
+    ax.set_title("B2 (phân vị 99,5) bỏ patch vết ÍT hơn patch lành", fontsize=8, color=INK, loc="left")
+    _style(ax)
+    ax.grid(axis="x", visible=False)
+    ax = axes[1]
+    av = [("B2 khoảng cách\ntới kho", b2["all_cable_patches"]["auroc_in_vs_out"]), ("B3 giống mẫu vết\n(LOO)", b3["gate_auroc_loo"])]
+    for k, (lab, v) in enumerate(av):
+        ax.bar(k, v, 0.55, color="#6250d6")
+        ax.text(k, v + 0.005, f"{v:.3f}", ha="center", fontsize=7, color=INK2)
+    ax.axhline(0.65, color=INK2, lw=0.9, ls=":")
+    ax.axhline(0.5, color=GRID, lw=0.9)
+    ax.text(-0.45, 0.652, "cổng 0,65", fontsize=6.5, color=INK2, ha="left", va="bottom")
+    ax.text(0.5, 0.502, "ngẫu nhiên 0,5", fontsize=6.5, color=INK2, ha="center", va="bottom")
+    ax.set_xticks(range(2), [v[0] for v in av], fontsize=7.5)
+    ax.set_ylim(0.45, 0.7)
+    ax.set_title("AUROC patch trong vs ngoài box — cả hai ≈ ngẫu nhiên", fontsize=8, color=INK, loc="left")
+    _style(ax)
+    ax.grid(axis="x", visible=False)
+    fig.suptitle("Làm sạch kho B0 bằng đặc trưng S3 KHÔNG ĐẠT (kho nhiễm vết ~82–88 %: vết không phải ngoại lai)",
+                 fontsize=9, color=INK, x=0.01, ha="left")
+    fig.tight_layout()
+    fig.savefig(FIGS / "bank_clean.png")
+
+
+def proposals():
+    """figs/proposals.png — §4k / §4l + EXP-048 §4e: F1 GT2 top 5 + recall spaced theo cach dung de xuat; + Qwen V1-rank."""
+    q = json.loads((HERE / "results" / "q3style.json").read_text(encoding="utf-8"))["configs"]
+    g = json.loads((ROOT / "experiments/LVL-EXP-048_20261023_CHAM_LAI_GOLD_V1_AUDIT/results/qwen_gt2.json")
+                   .read_text(encoding="utf-8"))["table"]
+    rows = [("S3+S4+S5\n10 vùng", q["E legacy S3+S4+S5 khong loc (= b1_score)|top5"], None),
+            ("S4+S5\n10 vùng", q["E' legacy S4+S5 khong loc (= b1_score)|top5"], g["S4+S5 V1-rank top5"]),
+            ("S3+S4+S5\n3 vùng (= Q3)", q["F legacy S3+S4+S5 giu 3 vung / nguon (= EXP-038)|top5"], g["Q3 V1-rank top5"]),
+            ("S4+S5\n3 vùng (QĐ 112)", q["F' legacy S4+S5 giu 3 vung / nguon|top5"], g["S4+S5 3vung V1-rank top5"])]
+    fig, ax = plt.subplots(figsize=(9, 3.5), dpi=150)
+    w = 0.26
+    for k, (lab, m, v1) in enumerate(rows):
+        bars = [(m["f1_GT2"], "#2a78d6", "F1 GT2 bản đồ"), (v1["A"]["f1"] if v1 else None, "#6250d6", "F1 GT2 + Qwen V1-rank"),
+                (m["spaced_recall_GT1"], "#eb6834", "recall spaced (GT1)")]
+        for j, (v, c, lb) in enumerate(bars):
+            if v is None:
+                continue
+            ax.bar(k + (j - 1) * w, v, w - 0.03, color=c, label=lb if k == 1 else None)
+            ax.text(k + (j - 1) * w, v + 0.008, f"{v:.3f}", ha="center", fontsize=6.5, color=INK2)
+    ax.set_xticks(range(len(rows)), [r[0] for r in rows], fontsize=7.5)
+    ax.set_ylim(0, 0.75)
+    ax.legend(frameon=False, fontsize=7, loc="upper left", ncol=3)
+    ax.set_title("Top 5, dev GT2: giữ 3 vùng / nguồn (không phải 10) là đòn bẩy; S4 + S5 3 vùng tốt nhất khi chỉ dùng bản đồ (0,402)",
+                 fontsize=8, color=INK, loc="left")
+    _style(ax)
+    ax.grid(axis="x", visible=False)
+    fig.tight_layout()
+    fig.savefig(FIGS / "proposals.png")
+
+
 if __name__ == "__main__":
     FIGS.mkdir(exist_ok=True)
-    if len(sys.argv) > 1 and sys.argv[1] in ("c5", "t10", "s5"):
-        {"c5": c5, "t10": t10, "s5": s5}[sys.argv[1]]()
+    one = {"c5": c5, "t10": t10, "s5": s5, "t39_auroc": t39_auroc, "t39_maps": t39_maps, "bank_clean": bank_clean,
+           "proposals": proposals}
+    if len(sys.argv) > 1 and sys.argv[1] in one:
+        for k in sys.argv[1:]:
+            one[k]()
         raise SystemExit
     tradeoff()
     examples()

@@ -3,19 +3,15 @@
  "command": [
   "python",
   "experiments/LVL-EXP-044_20261023_QWEN_XAC_MINH_VUNG_F3_V1RANK/exp044.py",
-  "qwen_gpu",
-  "--props",
-  "runs/LVL-EXP-046/proposals_s45_B0_old.json",
-  "--out",
-  "runs/LVL-EXP-044/qwen_s45.jsonl"
+  "f85_loose"
  ],
- "git_commit": "c95bdd37555389128f27b82e01541d909a75d9a5",
+ "git_commit": "a6636f5b117f291fed23b0629c87f79e7c27b698",
  "git_dirty": true,
  "python": "3.11.9",
  "platform": "Windows-10-10.0.26200-SP0",
  "gpu": "NVIDIA GeForce RTX 2060, 6144 MiB",
- "started_utc": "2026-10-24T14:19:37+00:00",
- "log": "runs/LVL-EXP-044/stdout_20261024T141937Z.log",
+ "started_utc": "2026-10-24T17:05:58+00:00",
+ "log": "runs/LVL-EXP-044/stdout_20261024T170558Z.log",
  "exit_code": 0,
- "ended_utc": "2026-10-24T14:22:02+00:00"
+ "ended_utc": "2026-10-24T17:05:59+00:00"
 }

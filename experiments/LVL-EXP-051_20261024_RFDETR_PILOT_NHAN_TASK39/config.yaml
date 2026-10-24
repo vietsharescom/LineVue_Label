@@ -1,0 +1,19 @@
+# LVL-EXP-051 v1.0 — tham so CHOT TRUOC khi chay (README §2, Andy #1588 duyet). Sua sau APPROVED = ma EXP moi.
+exp: LVL-EXP-051
+seed: 0
+valid_frac: 0.2                     # chia theo group_id
+levels: {L50: 0.5, L100: 1.0}       # ti le anh DUONG (rut theo group_id, seed); anh am lay het
+classes: [defect]                   # mot lop; lop goc giu trong data.json de bao recall theo lop
+model: {cls: RFDETRSmall, pretrain_weights: projects/linevue/models/pretrain/rf-detr-small.pth}
+box: {epochs: 15, batch_size: 2, grad_accum_steps: 8, lr: 1.0e-4, num_workers: 0}     # cong thuc EXP-010 / 012
+predict_min_score: 0.01             # luu het box >= 0,01; nguong chon tren valid (F1 max, IoU 0,3)
+dry: {epochs: 1}
+decision: {more_labels_min_df1: 0.05, no_more_max_df1: 0.02}
+sources:
+  task39: runs/LVL-EXP-046/b1_result.json          # pull task 39 (vet / lanh) — kem dieu kien (a)
+  task39_select: runs/LVL-EXP-046/b1_select.json   # b1_sample = train_fit; calib bi loai
+  s1b002: projects/linevue/data/labels/reviewed/s1b002.json
+  gt3: runs/LVL-EXP-044/f85_gt3.json
+  gt3_task: runs/LVL-EXP-044/f85_cvat_task.json
+  map_gt3: runs/LVL-EXP-044/f85_props_s45.json     # nhap S4 + S5 3 vung (P1) — so sanh
+  map_dev: runs/LVL-EXP-046/proposals_s45q3_B0.json

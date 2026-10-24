@@ -1,5 +1,5 @@
 # LVL-EXP-044 — Qwen F8.1 chạy thật: xác minh vùng (V1-rank) trên bản đồ F3 đã sửa + dev mới F8.5
-ID: LVL-EXP-044 | Version: v0.8 | Status: APPROVED | Date: 2026-10-23
+ID: LVL-EXP-044 | Version: v0.11 | Status: APPROVED | Date: 2026-10-23
 Truy vết: SRS-P1-002 (VLM mở họ Qwen tại chỗ) · SRS-CS-005 / 008 · [3 slide James](../../docs/records/source/20261009_james_slides/all.jpg) ô 3 (VLM tìm vật) · [FID-017 v1.3](../../docs/features/LVL-FID-017_20261022_CAI_THIEN_NGUON_NHAP_LOCAL_LINEVUE.md) §3.9 F8.1 (luật V1-rank ghi trước, Andy #1456) + §3.8 bước 1 ("F8.1 README nếu Q0 đạt") · [EXP-041](../LVL-EXP-041_20261020_CHAY_LAI_E2E_LINEVUE_KIEM_DAU_VAO/README.md) §4e (Q0 PASS) + §4f (Q3 mốc) · QĐ 96 / 99 / 100 / 102 / 105 / 106 · [RPT-025](../../docs/records/reports/LVL-RPT-025_20261023_KE_HOACH_UU_TIEN_QWEN_FID017/README.md) bước 1 / 10
 Owner: Andy Phan | Author: Claude | Chạy: `python scripts/run_exp.py LVL-EXP-044 -- python experiments/LVL-EXP-044_20261023_QWEN_XAC_MINH_VUNG_F3_V1RANK/exp044.py <buoc>` (code viết sau khi có định dạng đầu ra F3 — dùng lại `exp041.q3_gpu` / `q3_score`) | Phần nặng: `runs/LVL-EXP-044/` (ngoài git)
 
@@ -38,6 +38,22 @@ Owner: Andy Phan | Author: Claude | Chạy: `python scripts/run_exp.py LVL-EXP-0
 | K chính / phụ | K = 3 / K = 5 |
 | Lượng tử | NF4 chính · fp16 offload phụ |
 | Rủi ro ghi trước | F8.5 chỉ 20–30 ảnh → KTC rộng, INCONCLUSIVE khả năng cao — không gọi là "không hiệu quả" |
+
+### 2.5 GT3 / F8.5 — cấu hình chấm KHOÁ trước khi Andy vẽ task 38 (RPT-025 v0.11 ưu tiên 1, Andy #1569; khoá 2026-10-24)
+**Khoá:** hằng `F85_LOCK` trong [exp044.py](exp044.py) — sha256 `json.dumps(F85_LOCK, sort_keys=True)` = `797cecd70939a4dbaadc152ce051992af357fa958be35980db55fa595bbe8ecd`. Đổi bất kỳ mục nào sau khi Andy bắt đầu vẽ = lệch kế hoạch, phải ghi CA.
+
+| Mục | Khoá |
+|---|---|
+| Thước | **GT3** = box `vet` Andy vẽ mù task 38 (24 ảnh, DEC-001), không vùng bỏ qua; IoU `region_score.IOU_MAIN`; ảnh 0 box = không vết |
+| Tiền xử lý | tách cáp S0 riêng cho 24 ảnh (`f85_cable.py` → `runs/LVL-EXP-044/cable/`, dùng lại `linevue_cable_mask.main`, không ghi `data/clean`) |
+| Bản đồ | S3 / S4 / S5, kho **B0**, cấu hình EXP-031 (`t39_maps_gpu.py s3 / s4 / s5 --set=f85`) |
+| Đề xuất | **P1 = S4 + S5** (QĐ 112) · **P2 = S3 + S4 + S5** (bản đồ cũ Q3) · mỗi nguồn `legacy_boxes` **3 vùng / ảnh** · hạng phân vị trong 24 ảnh từng nguồn · NMS 0,5 theo hạng · lưu top 10 (`f85_prep`) |
+| Qwen | NF4, prompt Q0 M, ô vuông 4× (`qwen_gpu --props`); V1 = (hạng bản đồ + hạng `s` trong 24 ảnh) / 2 |
+| **Chính** | **F8.1b trên P1:** ΔAUROC (V1 − bản đồ) + ΔF1 K3 + Δ recall spaced → `decide_ranking` |
+| Phụ | F1 bản đồ top 3 / top 5 P1 vs P2 · F1 V1-rank top 5 P1 vs P2 · F8.1a cổng `s ≥ 0,011040` (trung vị dev, khoá) top 3 trên P1 → `decide_cascade` |
+| Bootstrap | theo `group_id`, seed 44 |
+| Chạy | `f85_prep` → `qwen_gpu` × 2 (trước khi vẽ) → Andy vẽ → `f85_pull --confirm` → `f85_score` **một lần** |
+| Rủi ro ghi trước | 24 ảnh → KTC rộng, INCONCLUSIVE khả năng cao — không gọi là "không hiệu quả"; GPT S2 không có trên 24 ảnh này (không gọi API — cần Andy duyệt tiền nếu muốn so) |
 
 ### 2.4 Kiểm trước (K) — gồm bài học CA-044
 | K | Kiểm | Khi |
@@ -83,6 +99,39 @@ Owner: Andy Phan | Author: Claude | Chạy: `python scripts/run_exp.py LVL-EXP-0
 - Bước `f85_push`: **CVAT task 38** `linevue-exp044-f85-ve-mu-20261023-201303` (local http://localhost:8080), 24 khung trộn thứ tự, **0 box ban đầu** (K-81a: blind-first) · nhãn `vet` (rectangle) + `lop` (7 lớp Hydro + other) · `cap` (Table S1) · `chac` (sure / unsure). Rubric: [LVL-DEC-001](../../docs/records/decisions/LVL-DEC-001_20261023_CHUAN_VET_LINEVUE_THEO_HYDRO.md) + `projects/linevue/chuan_vet/bang_chuan_vet.png`.
 - Tiếp: Andy vẽ mù → `pull` + F3 trên 24 ảnh → `qwen_gpu` → `score` trên F8.5 (tập chính) → quyết theo FID §3.9.
 
+## 4c. GT3 / F8.5 — chấm MỘT LẦN theo `F85_LOCK` (V0 2026-10-24 17:00 UTC; task 38 job `completed`, pull 16:59: 24 ảnh, **122 box**, 20 ảnh có box — Andy xác nhận đã xem hết tới khung 23 (#1591), 4 ảnh không vết là thật; [results/f85_gt3.json](results/f85_gt3.json) · [results/f85_score.json](results/f85_score.json) · [results/f85_score.md](results/f85_score.md))
+| Cấu hình (GT3, IoU 0,3) | P | R | **F1** |
+|---|---|---|---|
+| P1 S4 + S5 bản đồ top 3 | 0,091 | 0,049 | **0,064** |
+| P1 V1-rank top 3 | 0,106 | 0,057 | **0,075** |
+| P1 bản đồ top 5 = V1-rank top 5 | 0,086 | 0,074 | **0,079** |
+| P1 cổng s ≥ t top 3 | 0,140 | 0,057 | **0,081** |
+| P2 S3 + S4 + S5 bản đồ top 3 | 0,106 | 0,057 | **0,075** |
+| P2 V1-rank top 5 | 0,102 | 0,090 | **0,096** |
+| P2 cổng s ≥ t top 3 | 0,164 | 0,074 | **0,102** |
+
+- **Chính — F8.1b trên P1: INCONCLUSIVE** (ΔAUROC +0,052 [−0,027; +0,153]; ΔF1 K3 +0,011 [−0,023; +0,045]; spaced: GT3 không có vết spaced được bắt) · F8.1a cổng: INCONCLUSIVE (ΔP +0,049 [−0,011; +0,119]).
+- P1 vs P2: P2 nhỉnh hơn ở mọi cấu hình (chênh 0,01–0,02, trong nhiễu 24 ảnh) — **"bỏ S3 không mất gì" (QĐ 112) chưa được xác nhận trên GT3**.
+- **Mức tuyệt đối thấp hơn dev rất xa** (F1 0,06–0,10 vs dev 0,35–0,42).
+- **Chẩn đoán phụ (chọn SAU khi xem số — chỉ để hiểu, không thay kết quả khoá):** box GT3 **mảnh và dài** — cạnh ngắn trung vị **21,9 px** (gold v1: 42,0 px), dài 113 px, 5,1 box / ảnh (gold v1: 3,8) — Andy vẽ theo DEC-001 bám sợi; ô lưới bản đồ ~46 px → **IoU 0,3 gần như không đạt dù đề xuất đúng chỗ**. Ghép lỏng (tâm đề xuất trong box Andy / tâm box Andy trong đề xuất): nháp S4 + S5 top 3 **56 % đề xuất rơi trong box Andy** (P chặt 0,09) nhưng chỉ **21 % box Andy được chạm** · RF-DETR L50: 80 % đề xuất trong box Andy, 9 % box Andy được chạm · L100: 18 % / 4 %. → thước IoU 0,3 **không hợp** với kiểu box DEC-001; recall thật vẫn thấp.
+- **Đọc:** số dev cao một phần vì gold v1 / GT2 dựng từ chính đề xuất bản đồ, box cỡ ô (CA-044) — GT3 vẽ mù theo DEC-001 cho thấy nháp bản đồ **định vị thô và bỏ sót nhiều**. Tín hiệu Qwen xếp hạng (+0,05 AUROC) cùng chiều dev nhưng KTC chạm 0.
+
+## 4d. Thước bổ sung CA-051 — ghép theo tâm / IoA cho kiểu box DEC-001 (Andy #1592 duyệt; **phân tích phụ, chọn sau khi xem số — kết quả khoá vẫn là §4c**; V0 2026-10-24 17:06 UTC, [results/f85_loose.json](results/f85_loose.json) · [results/f85_loose.md](results/f85_loose.md))
+- "Chạm" = tâm đề xuất nằm trong box Andy **hoặc** tâm box Andy nằm trong đề xuất (một-nhiều); P = tỉ lệ đề xuất chạm ≥ 1 box Andy · R = tỉ lệ box Andy được chạm. IoA ≥ 0,5 hai chiều cho số gần như cùng.
+
+| Cấu hình (GT3, 24 ảnh / 122 box) | P tâm | R tâm | **F1 tâm** | R crushed | R long scratch |
+|---|---|---|---|---|---|
+| P1 S4 + S5 bản đồ top 3 | 0,591 | 0,213 | **0,313** | 0,278 | 0,125 |
+| P1 V1-rank top 5 | 0,562 | 0,262 | **0,358** | 0,315 | 0,225 |
+| P1 cổng Qwen top 3 | **0,760** | 0,213 | **0,333** | 0,278 | 0,150 |
+| P2 S3 + S4 + S5 bản đồ top 5 | 0,537 | 0,270 | **0,360** | 0,352 | 0,150 |
+| P2 V1-rank top 5 | 0,565 | **0,279** | **0,373** | 0,352 | 0,175 |
+| RF-DETR L50 (41 ảnh pilot) | **0,843** | 0,090 | **0,163** | 0,130 | 0,075 |
+| RF-DETR L100 | 0,181 | 0,041 | 0,067 | 0,000 | 0,050 |
+
+- **Đọc:** nháp bản đồ **đúng chỗ phần lớn** (54–76 % đề xuất rơi trên vết Andy vẽ) nhưng **bỏ sót nhiều** (chỉ 21–28 % vết được chạm; long scratch 13–23 %) → nút thắt GT3 là **recall**, không phải precision. Cổng Qwen nâng P 0,59 → 0,76 không mất R (P1). P2 (có S3) nhỉnh hơn P1 ở R (0,27–0,28 vs 0,25–0,26) — trong nhiễu. RF-DETR L50 rất chính xác (0,84) nhưng gần như không thấy (R 0,09) — đúng kỳ vọng pilot nhỏ.
+- **Hệ quả cho thước:** từ nay so nháp với box DEC-001 phải báo **cả** IoU 0,3 (định vị chặt) **và** ghép tâm (đúng chỗ / bỏ sót) — ghi trước ở lần chấm tới (CA-051).
+
 ## 5. Kết luận (dev — KHÔNG phải kết luận chính thức)
 - Trên gold v1 dev, **Qwen làm điểm thứ hai không cải thiện** đề xuất bản đồ F3 B0 — cả 4 cách dùng `s` kém hơn hoặc bằng chỉ bản đồ; theo luật FID = **FAIL (dev gold v1, lần đầu trên F3)**.
 - Giới hạn: tập chính F8.5 **chưa có** · gold v1 sinh từ bản đồ cũ (CA-044) · chỉ 27 ảnh có đề xuất · F3 mới là B0 (chưa B1).
@@ -103,6 +152,9 @@ Owner: Andy Phan | Author: Claude | Chạy: `python scripts/run_exp.py LVL-EXP-0
 ## 7. Lịch sử
 | Version | Date | Thay đổi |
 |---|---|---|
+| v0.11 | 2026-10-24 | §4d thước bổ sung CA-051 (ghép tâm / IoA, Andy #1592): F1 tâm 0,31–0,37 · P 0,54–0,76 · R 0,21–0,28 → nút thắt là recall |
+| v0.10 | 2026-10-24 | §4c GT3 chấm một lần (task 38 completed, Andy #1590): F8.1b P1 INCONCLUSIVE; F1 0,06–0,10 (dev 0,35–0,42); chẩn đoán box GT3 mảnh (22 px) vs ô 46 px — IoU 0,3 không hợp |
+| v0.9 | 2026-10-24 | §2.5 GT3 / F8.5 cấu hình chấm khoá trước khi Andy vẽ (`F85_LOCK` sha256 `797cecd7…`); bước `f85_cable.py` · `f85_prep` · `f85_pull` · `f85_score` (Andy #1569) |
 | v0.8 | 2026-10-24 | §0 "Phát hiện lớn nhất": map + Qwen score → xếp hạng (F8.1b PASS dev); Qwen = nhận diện vết, không proposal engine (QĐ 109, Andy #1542) |
 | v0.7 | 2026-10-24 | Review (Andy #1540): FID v1.3 + QĐ 102 / 105 / 106 · khung điều kiện chạy + §0 Đầu vào theo QĐ 105 · §4 bảng luật ghi F8.1a / F8.1b · §5 bỏ "Andy quyết (a)/(b)" (đã QĐ 102) · §6 Q1–Q3 đã trả lời · link kế hoạch v0.4 · lịch sử sắp xếp |
 | v0.6 | 2026-10-24 | §0 Độ chính xác / Ổn chưa theo EXP_TEMPLATE + F8.1a / F8.1b (QĐ 106) + bài học (Andy #1533) |

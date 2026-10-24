@@ -1,0 +1,63 @@
+{
+ "at": "2026-10-24T16:42:00+00:00",
+ "condition_a": "andy_confirmed",
+ "task39_pulled_at": "2026-10-24T15:30:30+00:00",
+ "n_pos": 41,
+ "n_neg": 11,
+ "n_boxes": 169,
+ "dup_image_kept_task39": [
+  "val_normal_new_inspection_15_unspecified_f00002446_000751"
+ ],
+ "n_groups": 50,
+ "levels": {
+  "L50": {
+   "train_images": 26,
+   "train_pos": 17,
+   "counts": {
+    "train": {
+     "images": 26,
+     "boxes": 70
+    },
+    "valid": {
+     "images": 11,
+     "boxes": 39
+    }
+   },
+   "train_class_counts": {
+    "crushed": 30,
+    "long scratch": 19,
+    "spaced strand": 3,
+    "other": 15,
+    "deposit": 1,
+    "welded strand": 1,
+    "broken strand": 1
+   },
+   "train_runs": 11
+  },
+  "L100": {
+   "train_images": 41,
+   "train_pos": 32,
+   "counts": {
+    "train": {
+     "images": 41,
+     "boxes": 130
+    },
+    "valid": {
+     "images": 11,
+     "boxes": 39
+    }
+   },
+   "train_class_counts": {
+    "spaced strand": 5,
+    "deposit": 14,
+    "crushed": 54,
+    "long scratch": 39,
+    "other": 16,
+    "welded strand": 1,
+    "broken strand": 1
+   },
+   "train_runs": 14
+  }
+ },
+ "n_valid": 11
+}

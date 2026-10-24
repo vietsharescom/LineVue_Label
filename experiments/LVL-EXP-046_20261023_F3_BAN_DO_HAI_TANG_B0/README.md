@@ -1,5 +1,5 @@
 # LVL-EXP-046 — F3 bản đồ bất thường: ngưỡng hai tầng (B0) · C2 quét ngưỡng · C5 / T10 độ mịn lưới · S5 AnomalyCLIP · chuẩn bị B1
-ID: LVL-EXP-046 | Version: v0.17 | Status: APPROVED | Date: 2026-10-23
+ID: LVL-EXP-046 | Version: v0.19 | Status: APPROVED | Date: 2026-10-23
 Truy vết: SRS-CS-005 · SRS-ST1-002 · [FID-017 v1.3](../../docs/features/LVL-FID-017_20261022_CAI_THIEN_NGUON_NHAP_LOCAL_LINEVUE.md) §3.3 F3 + T3 (**luật: kho, hiệu chỉnh, hai tầng, lọc dài, phép đo, luật dừng — ở đó, không chép lại**) · [EXP-031](../LVL-EXP-031_20261017_FID013_VONG1_DINOV2_PATCHCORE_ANOMALYCLIP/README.md) (bản đồ) · [RPT-025](../../docs/records/reports/LVL-RPT-025_20261023_KE_HOACH_UU_TIEN_QWEN_FID017/README.md) bước 4 / 9 · Andy #1484 "làm đi, thử nghiệm ra kết quả" · QĐ 105 (GT2) / 107 (ưu tiên B1 / B2, khoá lưới)
 Owner: Andy Phan | Author: Claude | Chạy: `python scripts/run_exp.py LVL-EXP-046 -- python experiments/LVL-EXP-046_20261023_F3_BAN_DO_HAI_TANG_B0/exp046.py` | Phần nặng: `runs/LVL-EXP-046/` (ngoài git)
 
@@ -7,6 +7,7 @@ Owner: Andy Phan | Author: Claude | Chạy: `python scripts/run_exp.py LVL-EXP-0
 | Câu hỏi | Trả lời |
 |---|---|
 | Mục đích | FID-017 §3.3 F3 — sửa nguồn đề xuất bản đồ bất thường để có ít nháp sai trên ảnh lành mà không mất vết: vòng **B0** (ngưỡng hai tầng, §4) + C2 quét ngưỡng (§4b) + C5 lưới mịn (§4c) + T10 bước ½ ô / đa tỉ lệ cho S3 DINOv2 **và** S4 PatchCore (§4d) + S5 AnomalyCLIP đối chứng (§4e) + chọn mẫu audit B1 (§4f) |
+| **Cập nhật 24/10 chiều (§4h–§4l, V0)** | **Proposal mặc định = S4 + S5, giữ 3 vùng / nguồn** (QĐ 112): F1 GT2 top 5 **0,402** (cao nhất khi chỉ dùng bản đồ; S3 + S4 + S5 cùng cách 0,391) · thước box Andy vẽ mù (36 ảnh / 151 box): AUROC **S5 0,675 ≈ S4 0,657 > S3 0,579** (S3 dưới ngưỡng 0,65) · làm sạch kho B0 **KHÔNG ĐẠT** (B2 AUROC 0,529 · B3 0,566 · Hydro) · lỗi dựng đề xuất cũ (10 vùng / nguồn) đã sửa · coreset S4 không tất định → bộ nhớ cố định |
 | Chỉ số | P / R@3 / F1 tìm vùng @ IoU 0,3 (bảng E10 VLM box dùng 0,5 — dự án dùng 0,3 cho vùng, như EXP-038) trên gold v1 → **GT2 (QĐ 105)** · recall theo cỡ vết + **spaced strand** · FPR ảnh + FP / ảnh trên 114 ảnh Good kiểm riêng |
 | Đầu vào | 50 ảnh gold_dev (LVL-DS-002) · bản đồ EXP-031 (S3 DINOv2 cả khung, S4 PatchCore ô cáp, S5 AnomalyCLIP, kho B0 526 ảnh good) · bản đồ chạy lại (C5 DINOv2 54 × 96 GPU 139 s; T10 PatchCore pixel GPU 146 s) |
 | Đầu ra | box đề xuất top K / ảnh + điểm + `rank_pct` (`runs/LVL-EXP-046/proposals_*.json`) |
@@ -17,7 +18,7 @@ Owner: Andy Phan | Author: Claude | Chạy: `python scripts/run_exp.py LVL-EXP-0
 | **Cách hiểu sau CA-050 (QĐ 108)** | Thành công hiện nay của nhánh bản đồ **đến nhiều từ S5 AnomalyCLIP** (đơn nguồn 0,305; hợp + S5: 0,284 → 0,358; "bản đồ cũ" của F8.1b PASS dev gồm S5) → **giữ AnomalyCLIP trong ensemble** (FID-017 v1.4). Nút thắt lớn nhất nhiều khả năng ở **chất lượng kho good B0** (S3 / S4) và **cách chuyển heatmap thành proposal** |
 | Chưa chứng minh | (1) nhánh bản đồ **đã tối ưu** · (2) S4 PatchCore là nguồn tốt nhất (thực tế S5 AnomalyCLIP đơn nguồn 0,305 > S4 0,284; chỉ dev) · (3) **cần model bản đồ mới** — chưa thử B1 / B2 và cách trích vùng khác thì chưa kết luận được |
 | So với model nào | Bản đồ cũ (hợp S3 + S4 + S5, phân vị / ảnh) F1 GT2 0,363 · GPT S2 0,416 · Qwen A11_vote2 0,419 (EXP-048) |
-| Cải thiện | → [RPT-025 v0.4](../../docs/records/reports/LVL-RPT-025_20261023_KE_HOACH_UU_TIEN_QWEN_FID017/README.md) §2e (ưu tiên QĐ 107) + §2d (kế hoạch, không ghi ở đây) |
+| Cải thiện | → [RPT-025 v0.12](../../docs/records/reports/LVL-RPT-025_20261023_KE_HOACH_UU_TIEN_QWEN_FID017/README.md) §0 (kế hoạch hiện hành — không ghi ở đây) |
 
 ## 1. Lần chạy này — dữ liệu (V0) và lệch FID
 | Mục | Giá trị |
@@ -109,7 +110,7 @@ Bản đồ S5 EXP-031 đã lưu (lưới 23 × 42, zero-shot, checkpoint `_visa
 
 ### 4f. B1 — chọn mẫu audit kho ảnh lành + task CVAT (QĐ 107 ưu tiên 1, Andy #1535; V0 2026-10-24 02:00 UTC, [results/b1_select.json](results/b1_select.json) · [results/b1_cvat_task.json](results/b1_cvat_task.json))
 - Bước `b1_select` (CPU, seed 20261024): **100 ảnh** từ kho B0 (good `train_fit`, nhãn khách) **phân tầng theo `run`** (11 lượt, tỉ lệ theo cỡ, tối thiểu 1 / lượt) + **41 ảnh hiệu chỉnh** đang dùng (58 good để riêng EXP-030 trừ 17 chung nhóm kho) = **141 ảnh**; 0 ảnh gold_dev; 0 ảnh thiếu mask cáp. Ghi chú: đếm lại B0 theo nhãn = **528** ảnh (EXP-031 dùng 526 — bỏ 2 ảnh không có mask cáp; mẫu không chứa 2 ảnh đó).
-- Bước `b1_push`: **CVAT task 39** `linevue-exp046-b1-audit-20261023-220036` (local http://localhost:8080), 141 khung trộn thứ tự, **0 nhãn ban đầu**. Andy: ảnh lành → tag **`lanh`** · có vết → vẽ box **`vet`** (`lop`, `chac`) theo [LVL-DEC-001](../../docs/records/decisions/LVL-DEC-001_20261023_CHUAN_VET_LINEVUE_THEO_HYDRO.md) + bảng chuẩn · không chắc → tag **`khong_chac`** · **thêm tag `co_vet` (Andy #1548, 24/10)**: có vết mà không vẽ box → `has_defect`.
+- Bước `b1_push`: **CVAT task 39** `linevue-exp046-b1-audit-20261023-220036` (local http://localhost:8080), 141 khung trộn thứ tự, **0 nhãn ban đầu**. Andy: ảnh lành → tag **`lanh`** · có vết → vẽ box **`vet`** (`lop`, `chac`) theo [LVL-DEC-001](../../docs/records/decisions/LVL-DEC-001_20261023_CHUAN_VET_LINEVUE_THEO_HYDRO.md) + bảng chuẩn · không chắc → tag **`khong_chac`** · **thêm tag `co_vet` (Andy #1548, 24/10)**: có vết mà không vẽ box → `has_defect` · **thêm tag `ve_het` (QĐ 113 điều kiện a, Andy #1581, bước `b1_add_tag`; nhãn cũ giữ nguyên 151 box / 40 tag)**: Andy xác nhận ảnh đã vẽ hết vết → mới được dùng làm nhãn RF-DETR (FID-017 v1.9 §3.7).
 - **Chuẩn bị sẵn (2026-10-24, Andy #1545 — chạy khô đạt cả 3 bước, `runs/LVL-EXP-046/dry/`):**
   1. `exp046.py b1_pull` — đọc task 39 → `anomaly_region.b1_verdicts` (`lanh` + 0 box → `verified_good` · box `vet` → `has_defect` · `khong_chac` → `unsure` · `lanh` + box / `khong_chac` → `conflict`) → B1, `normal_calibration`, danh sách ảnh khách "good" có vết; **từ chối** khi còn ảnh chưa xét / mâu thuẫn. Cần **≥ 10** ảnh hiệu chỉnh `verified_good` (luật `calibrate`).
   2. `exp046.py b1_s3_gpu` — S3 DINOv2 (cấu hình EXP-031) kho B1 + **B2** (`anomaly_region.b2_keep`: bỏ patch có khoảng cách kNN tới ảnh khác > phân vị 99,5) → bản đồ 23 × 42 (~2–3 phút GPU).
@@ -148,6 +149,8 @@ Bản đồ S5 EXP-031 đã lưu (lưới 23 × 42, zero-shot, checkpoint `_visa
 | AUROC khoảng cách: trong vs ngoài box | **0,529** | — |
 
 - Theo box: 26 / 70 box có ≥ 1 patch vượt ngưỡng (box lớn nhiều patch nên dễ "trúng" ngẫu nhiên — không phải bằng chứng); chỉ **6 / 70** box có ≥ 50 % patch vượt. Theo lớp (≥ 1 patch): crushed 16 / 35 · long scratch 4 / 22 · deposit 3 / 4 · spaced 1 / 4 · other 0 / 3 · welded 1 / 1 · broken 1 / 1. Ảnh đối chứng `lanh`: 0,5 % / 1,2 % / 2,6 % patch vượt ngưỡng — ngang ngoài box.
+![Làm sạch kho B0](figs/bank_clean.png)
+
 - **Kết luận B2 (S3): KHÔNG ĐẠT** — B2 **không phân biệt** patch vết với patch lành (AUROC 0,53 ≈ ngẫu nhiên; patch trong box bị bỏ ít hơn ngoài box). Giải thích (V3, suy luận): kho nhiễm vết ~88 % → mỗi patch vết luôn có patch vết **giống nó ở ảnh khác** trong kho → khoảng cách nhỏ → B2 (lọc ngoại lai) không thấy; B2 chỉ làm được khi vết là thiểu số. Chưa chạy S4 PatchCore (cùng nguyên lý kNN nên không kỳ vọng khác — chưa đo).
 - **Hệ quả:** không chạy F3 lại với B2 (bước (c) CT-065 không còn ý nghĩa). Hướng còn lại cần Andy duyệt trước khi làm (bổ sung FID-017 §3.3): dùng 70 box làm **mẫu vết** — bỏ khỏi kho mọi patch giống patch trong box (lan ra toàn B0), hoặc làm tiếp B1 bằng tag (không vẽ box).
 
@@ -165,8 +168,24 @@ Bản đồ S5 EXP-031 đã lưu (lưới 23 × 42, zero-shot, checkpoint `_visa
 | S4 PatchCore | 0,668 | 0,602 | 8 / 21 | có (sát ngưỡng) | 0,670 | 0,631 | 0,618 | 0,654 |
 | **S5 AnomalyCLIP** | **0,747** | **0,671** | **10 / 21** | **có** | 0,719 | **0,742** | **0,675** | 0,595 |
 
+![Bản đồ trên ảnh task 39](figs/t39_maps.png)
+
 - **Kết luận:** **S5 AnomalyCLIP thấy vết LineVue tốt nhất** (không cần kho — không chịu nhiễm B0), S4 vừa qua ngưỡng, **S3 gần ngẫu nhiên** (trừ crushed). Khớp §4e (S5 nguồn đơn tốt nhất trên GT2) bằng một **thước độc lập** (Andy vẽ mù, ảnh ngoài gold_dev). Theo lớp số box nhỏ (spaced / deposit 4 box) — chỉ định hướng.
 - **Hệ quả (đề xuất, chờ Andy):** (1) ensemble đề xuất **nghiêng về S5 (+ S4)**, S3 giảm trọng số / bỏ — phải đo lại trên GT2 trước khi đổi (FID §3.3 chọn trên dev, K3) · (2) làm sạch kho chỉ còn ý nghĩa với S4 (S4 thấy vết 0,67) — cổng B3 trên đặc trưng S4 nếu Andy muốn · (3) S3 kNN không đáng đầu tư thêm.
+
+#### 4j-b. Thước box mở rộng — task 39 pull 15:30 UTC: 36 ảnh / 151 box (Andy #1571 / #1573; V0 2026-10-24 15:41 UTC, [results/t39b_score.json](results/t39b_score.json))
+- Cùng cách đo §4j (FID v1.7); bản đồ bộ `t39b` (`t39_maps_gpu.py s3 / s5 / s4 --set=t39b`): S3 kNN bỏ patch cùng ảnh (hàm `s3` mới) · S4 dùng bộ nhớ đã lưu `runs/LVL-EXP-046/s4_B0_memory.pt` · S5 zero-shot.
+
+| Nguồn | AUROC gộp (36 ảnh / 151 box) | §4j (21 / 70) | Ảnh ≥ 0,65 | crushed (68) | long scratch (46) | spaced (6) | deposit (9) |
+|---|---|---|---|---|---|---|---|
+| S3 DINOv2 | 0,579 | 0,552 | 10 / 36 | 0,691 | 0,604 | 0,475 | 0,547 |
+| S4 PatchCore | **0,657** | 0,668 | 16 / 36 | 0,673 | 0,661 | 0,551 | 0,550 |
+| S5 AnomalyCLIP | **0,675** | 0,747 | 16 / 36 | 0,672 | 0,671 | **0,779** | 0,453 |
+
+![Thước box S3 / S4 / S5](figs/t39_auroc.png)
+
+- **Đọc:** với gấp đôi box, **S5 và S4 gần ngang nhau** (0,675 vs 0,657 — cả hai qua ngưỡng 0,65; khoảng cách §4j 0,08 co lại còn 0,02), S3 vẫn dưới ngưỡng → **QĐ 112 (S4 + S5, bỏ S3) vẫn đúng**; câu "S5 tốt hơn hẳn" ở §4j **không giữ** — chỉ còn S5 hơn rõ ở spaced strand (6 box, chỉ định hướng). Deposit cả ba nguồn yếu.
+- **Phát hiện tái lập (bài học):** bản đồ S4 của 21 ảnh chung **lệch tối đa 5,6** giữa lần chạy §4j (bộ nhớ dựng trong lượt) và `t39b` (bộ nhớ dựng ở lượt F8.5, đã lưu) — **coreset S4 không tất định giữa các lần dựng** (S5 lệch 0,0). Từ nay S4 dùng **một** bộ nhớ đã lưu (`s4_B0_memory.pt`) cho mọi tập (F8.5 / GT3 cũng dùng bộ này) → số S4 giữa các tập so được với nhau; số S4 §4j / §4k–§4l (bộ nhớ khác) chỉ so trong chính lượt đó.
 
 ### 4k. Proposal S4 PatchCore + S5 AnomalyCLIP (QĐ 112, Andy #1563; V0 2026-10-24 14:10 UTC, `b1_score`, [results/b1_score.json](results/b1_score.json) · [results/b1_score.md](results/b1_score.md))
 - Cách gộp giữ nguyên (hạng phân vị trong từng nguồn → NMS → top K), kho B0, hiệu chỉnh 41 ảnh; dev 50 ảnh GT2. Chạy lại `b1_score`: 30 cấu hình cũ **trùng từng số** với lần trước (kiểm bằng lệnh); thêm 9 cấu hình S4 + S5. Đề xuất S4 + S5 top 10 cho Qwen: `runs/LVL-EXP-046/proposals_s45_B0_old.json`.
@@ -190,6 +209,8 @@ Bản đồ S5 EXP-031 đã lưu (lưới 23 × 42, zero-shot, checkpoint `_visa
 | S3 + S4 + S5, 3 vùng / nguồn (= Q3) | 0,363 | 0,391 | 0,611 |
 | **S4 + S5, 3 vùng / nguồn (QĐ 112, Q3-style)** | 0,358 | **0,402** | **0,667** |
 
+![Cách dựng proposal](figs/proposals.png)
+
 - **Kết luận:** proposal QĐ 112 dựng đúng = **S4 + S5, 3 vùng / nguồn** → tốt nhất khi chỉ dùng bản đồ (top 5 0,402). Số `b1_score` (§4f–§4k) đều dùng 10 vùng — so sánh **giữa các kho** vẫn công bằng (cùng cách dựng) nhưng mức tuyệt đối thấp hơn cách dựng Q3. Đề xuất top 10: `runs/LVL-EXP-046/proposals_s45q3_B0.json` (282 box). Qwen trên đề xuất này: [EXP-048 §4e](../LVL-EXP-048_20261023_CHAM_LAI_GOLD_V1_AUDIT/README.md).
 
 ## 5. Kết luận: MỘT PHẦN (B0 qua luật dừng) · C2 / C5 / T10 KHÔNG ĐẠT
@@ -207,6 +228,10 @@ Bản đồ S5 EXP-031 đã lưu (lưới 23 × 42, zero-shot, checkpoint `_visa
 - Nguồn bản đồ dùng tiếp cho Qwen xếp hạng: **bản đồ cũ (hợp S3 + S4 + S5, phân vị / ảnh, lưới gốc)** — F8.1b PASS (dev) trên nguồn này (EXP-048 §4c).
 
 ## 6. Đánh giá, bài học
+- **Cách dựng đề xuất quan trọng ngang chọn nguồn** (§4l): chỉ đổi 10 → 3 vùng / nguồn đã +0,034 F1 top 5 — lớn hơn mọi biến thể kho đã thử; mọi bước dựng đề xuất phải ghi rõ tham số (`max_regions`) và tái lập được với cách dựng tham chiếu (EXP-038) trước khi so.
+- **Thước độc lập nhỏ dễ đổi kết luận** (§4j → §4j-b): 70 box cho "S5 hơn hẳn" (0,747 vs 0,668), 151 box còn 0,675 vs 0,657 — kết luận theo thước nhỏ ghi "chỉ định hướng".
+- **Kiểm tái lập từng nguồn**: S5 lệch 0,0 giữa các lần chạy nhưng S4 lệch tới 5,6 (coreset) → mọi so sánh S4 giữa các tập phải dùng **một** bộ nhớ đã lưu.
+- **Làm sạch kho bằng chính đặc trưng của model kNN không khả thi khi kho nhiễm vết là đa số** (§4h / §4i) — vết không phải ngoại lai; cần nhãn người (B1) hoặc model không dùng kho (S5).
 - **Kết luận phải ghi đúng phạm vi đã đo** (CA-049): C5 chỉ thử S3 mà ghi "dừng tối ưu bản đồ" → đính chính; T10 làm lại cho cả S3 + S4 đúng FID §3.3.
 - **"Thu nhỏ ô" ≠ "bước ½ ô"**: thu nhỏ ô tách vết thành mảnh; bước ½ ô giữ cỡ ô — vẫn không hơn, nên giới hạn nằm ở **cách tạo box từ bản đồ** (thành phần liên thông + ngưỡng), không ở độ phân giải.
 - Giảm FP bằng ngưỡng toàn tập (hai tầng) trả giá bằng recall lỗi cấu trúc → đánh giá bản đồ luôn báo kèm **recall spaced strand**.
@@ -215,6 +240,8 @@ Bản đồ S5 EXP-031 đã lưu (lưới 23 × 42, zero-shot, checkpoint `_visa
 ## 7. Lịch sử
 | Version | Date | Thay đổi |
 |---|---|---|
+| v0.19 | 2026-10-24 | Báo cáo theo chuẩn (Andy #1577): §0 thêm dòng cập nhật 24/10 chiều · 4 hình mới tại chỗ (`bank_clean.png` §4h–§4i · `t39_maps.png` bản đồ trên ảnh + `t39_auroc.png` §4j · `proposals.png` §4l) · §6 thêm 4 bài học · Word v0.19 |
+| v0.18 | 2026-10-24 | §4j-b thước box 36 ảnh / 151 box: S5 0,675 ≈ S4 0,657 > S3 0,579 (QĐ 112 vẫn đúng; "S5 hơn hẳn" không giữ) + phát hiện coreset S4 không tất định → dùng bộ nhớ đã lưu (Andy #1573) |
 | v0.17 | 2026-10-24 | §4l nguyên nhân Q3 > `b1_score` = 3 vs 10 vùng / nguồn (lọc tâm / dài không tác dụng); S4 + S5 3 vùng top 5 0,402; `q3style` (Andy #1565) |
 | v0.16 | 2026-10-24 | §4k proposal S4 + S5 (QĐ 112, Andy #1563): ngang S3 + S4 + S5 về F1, spaced tốt hơn; `proposals_s45_*` cho Qwen |
 | v0.15 | 2026-10-24 | §4j thước 70 box S3 / S4 / S5 (FID-017 v1.7): S5 0,747 · S4 0,668 · S3 0,552; `t39_maps_gpu.py` + `t39_score` (Andy #1562) |

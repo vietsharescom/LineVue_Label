@@ -1,0 +1,135 @@
+{
+ "near_dup_dev_excluded": [
+  "val_anomaly_new_inspection_29_unspecified_f00011935_000142",
+  "val_normal_new_inspection_04_unspecified_f00013662_000572",
+  "val_normal_new_inspection_09_unspecified_f00009676_000943",
+  "val_normal_new_inspection_09_unspecified_f00071894_000321",
+  "val_normal_new_inspection_15_unspecified_f00007589_000908",
+  "val_normal_new_inspection_40_unspecified_f00001602_000432"
+ ],
+ "L50": {
+  "thr_valid": 0.15,
+  "gt3": {
+   "tp": 2,
+   "fp": 49,
+   "fn": 120,
+   "p": 0.0392,
+   "r": 0.0164,
+   "f1": 0.0231,
+   "recall_by_class": {
+    "crushed": 0.037,
+    "long scratch": 0.0,
+    "deposit": 0.0,
+    "welded strand": 0.0,
+    "spaced strand": 0.0,
+    "other": 0.0,
+    "bent strand": 0.0
+   }
+  },
+  "gold_dev": {
+   "tp": 24,
+   "fp": 162,
+   "fn": 223,
+   "p": 0.129,
+   "r": 0.0972,
+   "f1": 0.1109,
+   "recall_by_class": {
+    " ": 0.097
+   }
+  },
+  "gold_dev_clean": {
+   "tp": 24,
+   "fp": 144,
+   "fn": 202,
+   "p": 0.1429,
+   "r": 0.1062,
+   "f1": 0.1218,
+   "recall_by_class": {
+    " ": 0.106
+   }
+  }
+ },
+ "L100": {
+  "thr_valid": 0.05,
+  "gt3": {
+   "tp": 3,
+   "fp": 80,
+   "fn": 119,
+   "p": 0.0361,
+   "r": 0.0246,
+   "f1": 0.0293,
+   "recall_by_class": {
+    "crushed": 0.0,
+    "long scratch": 0.025,
+    "deposit": 0.0,
+    "welded strand": 0.5,
+    "spaced strand": 0.0,
+    "other": 0.0,
+    "bent strand": 0.0
+   }
+  },
+  "gold_dev": {
+   "tp": 3,
+   "fp": 81,
+   "fn": 244,
+   "p": 0.0357,
+   "r": 0.0121,
+   "f1": 0.0181,
+   "recall_by_class": {
+    " ": 0.012
+   }
+  },
+  "gold_dev_clean": {
+   "tp": 3,
+   "fp": 75,
+   "fn": 223,
+   "p": 0.0385,
+   "r": 0.0133,
+   "f1": 0.0197,
+   "recall_by_class": {
+    " ": 0.013
+   }
+  }
+ },
+ "map_s45_top3": {
+  "gt3": {
+   "tp": 6,
+   "fp": 60,
+   "fn": 116,
+   "p": 0.0909,
+   "r": 0.0492,
+   "f1": 0.0638,
+   "recall_by_class": {
+    "crushed": 0.056,
+    "long scratch": 0.0,
+    "deposit": 0.0,
+    "welded strand": 0.5,
+    "spaced strand": 0.0,
+    "other": 0.0,
+    "bent strand": 1.0
+   }
+  },
+  "gold_dev": {
+   "tp": 71,
+   "fp": 79,
+   "fn": 176,
+   "p": 0.4733,
+   "r": 0.2874,
+   "f1": 0.3577,
+   "recall_by_class": {
+    " ": 0.287
+   }
+  }
+ },
+ "Q2_learning_curve_gt3": {
+  "dF1_L100_minus_L50": {
+   "obs": 0.0061,
+   "ci95": [
+    -0.0302,
+    0.0523
+   ]
+  },
+  "decision": "KHONG_THEM"
+ },
+ "scored_at": "2026-10-24T17:00:43+00:00"
+}

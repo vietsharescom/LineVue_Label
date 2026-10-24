@@ -55,5 +55,5 @@ tang:
          thieu: "Gold LineVue v1 (QĐ 67–69, EXP-038): 50 ảnh / 188 vết đóng băng; chưa xem lại 15 %; cần thêm ảnh lỗi rõ (James)"}
       - {id: l_stage1, ten: "Stage 1 nháp → người sửa CVAT", fid: [FID-006, FID-017], exp: [EXP-041, EXP-047], trang_thai: chua,
          thieu: "FID-017 v1.2 APPROVED (QĐ 97–101): GPT S2 làm nháp chính (F2) + bản đồ đã sửa (F3) + gộp nguồn, 20 % ảnh không gợi ý (F4); Qwen = điểm thứ hai kết hợp bản đồ (V1-rank, EXP-041 Q0 / Q3); F0 split_audit xong; F2 / F3 / F4 chưa code"}
-      - {id: l_stage2, ten: "Stage 2", fid: [FID-007, FID-017], exp: [], trang_thai: chua, thieu: "cần nhãn đã duyệt (56 hiện có); FID-017 F6 RF-DETR Small một lớp defect, mốc ~56 / 150–250 / 400–600 / 800–1.200"}
+      - {id: l_stage2, ten: "Stage 2", fid: [FID-007, FID-017], exp: [EXP-051], trang_thai: chua, thieu: "QĐ 115: pilot RF-DETR Small một lớp trên 171 box người vẽ (task 39 + s1b002), đường học 50 / 100 % — EXP-051 README DRAFT chờ Andy duyệt + điều kiện (a); mốc FID-017 F6 150–250 / 400–600 / 800–1.200"}
       - {id: l_valid, ten: "Validation hold / đề thi", fid: [FID-011], exp: [], trang_thai: chua, thieu: "chưa mở (PA-026)"}

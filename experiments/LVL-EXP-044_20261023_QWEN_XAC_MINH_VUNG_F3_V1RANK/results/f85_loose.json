@@ -1,0 +1,319 @@
+{
+ "at": "2026-10-24T17:05:59+00:00",
+ "note": "CA-051 thuoc bo sung — phan tich phu, chon sau khi xem so; ket qua khoa = f85_score",
+ "n_gt3": 122,
+ "configs": {
+  "P1 ban do top3": {
+   "tam": {
+    "n_props": 66,
+    "p": 0.591,
+    "r": 0.213,
+    "f1": 0.313,
+    "r_by_class": {
+     "long scratch": 0.125,
+     "crushed": 0.278,
+     "deposit": 0.111,
+     "spaced strand": 0.0
+    }
+   },
+   "ioa05": {
+    "n_props": 66,
+    "p": 0.591,
+    "r": 0.213,
+    "f1": 0.313,
+    "r_by_class": {
+     "long scratch": 0.125,
+     "crushed": 0.278,
+     "deposit": 0.111,
+     "spaced strand": 0.0
+    }
+   }
+  },
+  "P1 V1-rank top3": {
+   "tam": {
+    "n_props": 66,
+    "p": 0.606,
+    "r": 0.213,
+    "f1": 0.315,
+    "r_by_class": {
+     "long scratch": 0.15,
+     "crushed": 0.278,
+     "deposit": 0.056,
+     "spaced strand": 0.0
+    }
+   },
+   "ioa05": {
+    "n_props": 66,
+    "p": 0.591,
+    "r": 0.205,
+    "f1": 0.304,
+    "r_by_class": {
+     "long scratch": 0.125,
+     "crushed": 0.278,
+     "deposit": 0.056,
+     "spaced strand": 0.0
+    }
+   }
+  },
+  "P1 ban do top5": {
+   "tam": {
+    "n_props": 105,
+    "p": 0.543,
+    "r": 0.254,
+    "f1": 0.346,
+    "r_by_class": {
+     "long scratch": 0.2,
+     "crushed": 0.315,
+     "deposit": 0.111,
+     "spaced strand": 0.0
+    }
+   },
+   "ioa05": {
+    "n_props": 105,
+    "p": 0.524,
+    "r": 0.238,
+    "f1": 0.327,
+    "r_by_class": {
+     "long scratch": 0.15,
+     "crushed": 0.315,
+     "deposit": 0.111,
+     "spaced strand": 0.0
+    }
+   }
+  },
+  "P1 V1-rank top5": {
+   "tam": {
+    "n_props": 105,
+    "p": 0.562,
+    "r": 0.262,
+    "f1": 0.358,
+    "r_by_class": {
+     "long scratch": 0.225,
+     "crushed": 0.315,
+     "deposit": 0.111,
+     "spaced strand": 0.0
+    }
+   },
+   "ioa05": {
+    "n_props": 105,
+    "p": 0.543,
+    "r": 0.246,
+    "f1": 0.338,
+    "r_by_class": {
+     "long scratch": 0.175,
+     "crushed": 0.315,
+     "deposit": 0.111,
+     "spaced strand": 0.0
+    }
+   }
+  },
+  "P1 cong s>=t top3": {
+   "tam": {
+    "n_props": 50,
+    "p": 0.76,
+    "r": 0.213,
+    "f1": 0.333,
+    "r_by_class": {
+     "long scratch": 0.15,
+     "crushed": 0.278,
+     "deposit": 0.056,
+     "spaced strand": 0.0
+    }
+   },
+   "ioa05": {
+    "n_props": 50,
+    "p": 0.74,
+    "r": 0.205,
+    "f1": 0.321,
+    "r_by_class": {
+     "long scratch": 0.125,
+     "crushed": 0.278,
+     "deposit": 0.056,
+     "spaced strand": 0.0
+    }
+   }
+  },
+  "P2 ban do top3": {
+   "tam": {
+    "n_props": 66,
+    "p": 0.591,
+    "r": 0.23,
+    "f1": 0.331,
+    "r_by_class": {
+     "long scratch": 0.15,
+     "crushed": 0.278,
+     "deposit": 0.111,
+     "spaced strand": 0.0
+    }
+   },
+   "ioa05": {
+    "n_props": 66,
+    "p": 0.591,
+    "r": 0.23,
+    "f1": 0.331,
+    "r_by_class": {
+     "long scratch": 0.15,
+     "crushed": 0.278,
+     "deposit": 0.111,
+     "spaced strand": 0.0
+    }
+   }
+  },
+  "P2 V1-rank top3": {
+   "tam": {
+    "n_props": 66,
+    "p": 0.606,
+    "r": 0.213,
+    "f1": 0.315,
+    "r_by_class": {
+     "long scratch": 0.15,
+     "crushed": 0.259,
+     "deposit": 0.056,
+     "spaced strand": 0.0
+    }
+   },
+   "ioa05": {
+    "n_props": 66,
+    "p": 0.606,
+    "r": 0.213,
+    "f1": 0.315,
+    "r_by_class": {
+     "long scratch": 0.15,
+     "crushed": 0.259,
+     "deposit": 0.056,
+     "spaced strand": 0.0
+    }
+   }
+  },
+  "P2 ban do top5": {
+   "tam": {
+    "n_props": 108,
+    "p": 0.537,
+    "r": 0.27,
+    "f1": 0.36,
+    "r_by_class": {
+     "long scratch": 0.15,
+     "crushed": 0.352,
+     "deposit": 0.167,
+     "spaced strand": 0.0
+    }
+   },
+   "ioa05": {
+    "n_props": 108,
+    "p": 0.537,
+    "r": 0.27,
+    "f1": 0.36,
+    "r_by_class": {
+     "long scratch": 0.15,
+     "crushed": 0.352,
+     "deposit": 0.167,
+     "spaced strand": 0.0
+    }
+   }
+  },
+  "P2 V1-rank top5": {
+   "tam": {
+    "n_props": 108,
+    "p": 0.565,
+    "r": 0.279,
+    "f1": 0.373,
+    "r_by_class": {
+     "long scratch": 0.175,
+     "crushed": 0.352,
+     "deposit": 0.167,
+     "spaced strand": 0.0
+    }
+   },
+   "ioa05": {
+    "n_props": 108,
+    "p": 0.556,
+    "r": 0.27,
+    "f1": 0.364,
+    "r_by_class": {
+     "long scratch": 0.15,
+     "crushed": 0.352,
+     "deposit": 0.167,
+     "spaced strand": 0.0
+    }
+   }
+  },
+  "P2 cong s>=t top3": {
+   "tam": {
+    "n_props": 55,
+    "p": 0.709,
+    "r": 0.221,
+    "f1": 0.337,
+    "r_by_class": {
+     "long scratch": 0.15,
+     "crushed": 0.278,
+     "deposit": 0.056,
+     "spaced strand": 0.0
+    }
+   },
+   "ioa05": {
+    "n_props": 55,
+    "p": 0.691,
+    "r": 0.213,
+    "f1": 0.326,
+    "r_by_class": {
+     "long scratch": 0.125,
+     "crushed": 0.278,
+     "deposit": 0.056,
+     "spaced strand": 0.0
+    }
+   }
+  },
+  "RF-DETR L50 (thr 0.15)": {
+   "tam": {
+    "n_props": 51,
+    "p": 0.843,
+    "r": 0.09,
+    "f1": 0.163,
+    "r_by_class": {
+     "long scratch": 0.075,
+     "crushed": 0.13,
+     "deposit": 0.056,
+     "spaced strand": 0.0
+    }
+   },
+   "ioa05": {
+    "n_props": 51,
+    "p": 0.843,
+    "r": 0.09,
+    "f1": 0.163,
+    "r_by_class": {
+     "long scratch": 0.075,
+     "crushed": 0.13,
+     "deposit": 0.056,
+     "spaced strand": 0.0
+    }
+   }
+  },
+  "RF-DETR L100 (thr 0.05)": {
+   "tam": {
+    "n_props": 83,
+    "p": 0.181,
+    "r": 0.041,
+    "f1": 0.067,
+    "r_by_class": {
+     "long scratch": 0.05,
+     "crushed": 0.0,
+     "deposit": 0.0,
+     "spaced strand": 0.0
+    }
+   },
+   "ioa05": {
+    "n_props": 83,
+    "p": 0.181,
+    "r": 0.041,
+    "f1": 0.067,
+    "r_by_class": {
+     "long scratch": 0.05,
+     "crushed": 0.0,
+     "deposit": 0.0,
+     "spaced strand": 0.0
+    }
+   }
+  }
+ }
+}

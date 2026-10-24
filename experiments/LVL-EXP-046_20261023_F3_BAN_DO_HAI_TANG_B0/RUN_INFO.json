@@ -3,15 +3,15 @@
  "command": [
   "python",
   "experiments/LVL-EXP-046_20261023_F3_BAN_DO_HAI_TANG_B0/exp046.py",
-  "q3style"
+  "b1_add_tag"
  ],
- "git_commit": "c95bdd37555389128f27b82e01541d909a75d9a5",
+ "git_commit": "a6636f5b117f291fed23b0629c87f79e7c27b698",
  "git_dirty": true,
  "python": "3.11.9",
  "platform": "Windows-10-10.0.26200-SP0",
  "gpu": "NVIDIA GeForce RTX 2060, 6144 MiB",
- "started_utc": "2026-10-24T14:27:13+00:00",
- "log": "runs/LVL-EXP-046/stdout_20261024T142713Z.log",
+ "started_utc": "2026-10-24T16:13:31+00:00",
+ "log": "runs/LVL-EXP-046/stdout_20261024T161331Z.log",
  "exit_code": 0,
- "ended_utc": "2026-10-24T14:27:22+00:00"
+ "ended_utc": "2026-10-24T16:13:34+00:00"
 }
