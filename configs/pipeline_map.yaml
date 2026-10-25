@@ -33,8 +33,8 @@ tang:
     buoc:
       - {id: l_data, ten: "Dữ liệu + phép chia", fid: [FID-009, FID-011], exp: [], trang_thai: ok,
          thieu: "bộ sạch 2.230 ảnh, chia v4 (LVL-DS-002); mỏng — KTC rộng"}
-      - {id: l_class, ten: "Định nghĩa lớp / Class Card", fid: [FID-002, FID-016], exp: [], trang_thai: chua,
-         thieu: "0 lớp; cần ontology candidate (đa-LLM, QĐ 56) + khách xác nhận bằng ảnh"}
+      - {id: l_class, ten: "Định nghĩa lớp / Class Card", fid: [FID-002, FID-016, FID-018], exp: [], trang_thai: mot_phan,
+         thieu: "25/10: Class Card v2 khoá để đo, ontology v1.5 (QĐ 119–127): 7 lớp crushed · long_scratch · deposit · mold · discoloration · welded_strand · other + shadow (không phải lỗi); domain = lão hoá ngoài trời (môi trường · hư hại khi sử dụng), khác Hydro. Còn: James / khách xác nhận lớp + cách vẽ box"}
       - {id: l_s0, ten: "S0 tách cáp (Qwen box → SAM 3)", fid: [FID-012], exp: [EXP-022], trang_thai: ok,
          thieu: "882 + 572 ảnh có mask cáp"}
       - {id: l_qwen_text, ten: "S1 tìm lỗi — Qwen hỏi bằng chữ", fid: [FID-011, FID-017], exp: [EXP-017, EXP-018, EXP-028, EXP-036, EXP-037, EXP-043, EXP-044, EXP-049, EXP-050], trang_thai: mot_phan,
@@ -48,12 +48,14 @@ tang:
       - {id: l_sam3, ten: "S3 SAM 3 vẽ mask lỗi", fid: [FID-004, FID-012, FID-017], exp: [EXP-021, EXP-042], trang_thai: chua,
          thieu: "chưa chạy trên vùng gom đúng; EXP-042 (F5 chế độ cắt M0–M4) đã chạy: CHƯA KẾT LUẬN — mask gold v1 = SAM 3 cả khung (186 / 188, CA-044) → cần mask độc lập; giữ M0"}
       - {id: l_names, ten: "S2 đặt tên", fid: [FID-012, FID-015, FID-016], exp: [EXP-018, EXP-029, EXP-052], trang_thai: chua,
-         thieu: "Qwen gọi 'normal'; anchors cần lớp + ảnh mẫu LineVue (từ polygon đợt 0 loai_vet)"}
+         thieu: "GPT / Qwen không gọi đúng tên; ảnh mẫu LineVue nay có: sổ mục đích 112 ảnh nhãn train + ảnh mẫu (lô 60 ảnh 25/10: mold 147 · deposit 35 · shadow 21 · welded 14 · discoloration 13). Tiếp: thử gọi tên kNN + logistic (cũ vs + 60 ảnh) trên GT3 v1.3 — trong EXP-053"}
       - {id: l_audit, ten: "Kiểm nhãn Good / Anomaly + Gold", fid: [FID-014], exp: [EXP-033], trang_thai: mot_phan,
          thieu: "bước 1–3 xong; đợt 0: task thử CVAT 26 / 27 — chờ Andy thử → 2 task thật"}
       - {id: l_good, ten: "Good enough? / Gold vị trí", fid: [FID-005, FID-003, FID-017, FID-018], exp: [EXP-038, EXP-045, EXP-048, EXP-053], trang_thai: mot_phan,
-         thieu: "Gold LineVue v1 (QĐ 67–69, EXP-038): 50 ảnh / 188 vết đóng băng; chưa xem lại 15 %; cần thêm ảnh lỗi rõ (James)"}
+         thieu: "FID-018 v1.1 APPROVED (QĐ 121): Stage 0 trọn vòng + ô 5 hai thời điểm; good enough = tiết kiệm công (QĐ 117). Thước mù GT3: v1.0 122 box (EXP-044: nguồn local R 0,21–0,28) → v1.2 138 → **v1.3 262 box đóng băng 25/10** (vẽ lại mốc / deposit). Tiếp: EXP-053 (README chưa viết) trên GT3 v1.3 → pilot giờ công M0. Gold dev v1 50 ảnh / 188 vết (lạc quan)"}
       - {id: l_stage1, ten: "Stage 1 nháp → người sửa CVAT", fid: [FID-006, FID-017], exp: [EXP-041, EXP-047], trang_thai: chua,
          thieu: "FID-017 v1.2 APPROVED (QĐ 97–101): GPT S2 làm nháp chính (F2) + bản đồ đã sửa (F3) + gộp nguồn, 20 % ảnh không gợi ý (F4); Qwen = điểm thứ hai kết hợp bản đồ (V1-rank, EXP-041 Q0 / Q3); F0 split_audit xong; F2 / F3 / F4 chưa code"}
-      - {id: l_stage2, ten: "Stage 2", fid: [FID-007, FID-017], exp: [EXP-051], trang_thai: chua, thieu: "QĐ 115: pilot RF-DETR Small một lớp trên 171 box người vẽ (task 39 + s1b002), đường học 50 / 100 % — EXP-051 README DRAFT chờ Andy duyệt + điều kiện (a); mốc FID-017 F6 150–250 / 400–600 / 800–1.200"}
+      - {id: l_rare, ten: "Lô tăng mẫu lớp hiếm (nhãn train)", fid: [FID-018], exp: [], trang_thai: ok,
+         thieu: "25/10 (QĐ 123): Andy lướt 487 dải cáp train_fit (không dùng model chọn) → đánh dấu 157 → vẽ 60 ảnh / 459 box (CVAT task 41 + 42); sổ mục đích 200 ảnh. Thư mục khách 'good': 113 có vết / 15 lành. Spaced 0 / 733 ảnh. Còn ít: welded 14 · discoloration 13 box"}
+      - {id: l_stage2, ten: "Stage 2", fid: [FID-007, FID-017], exp: [EXP-051], trang_thai: chua, thieu: "EXP-051 pilot RF-DETR 1 lớp, 41 ảnh: GT3 P 0,84 / R 0,09 (quá ít nhãn). Theo FID-018: thêm lô Stage 1 → audit nhãn → train → giữ / bỏ theo kế hoạch đánh giá riêng"}
       - {id: l_valid, ten: "Validation hold / đề thi", fid: [FID-011], exp: [], trang_thai: chua, thieu: "chưa mở (PA-026)"}

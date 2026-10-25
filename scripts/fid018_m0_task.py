@@ -25,6 +25,7 @@ QUOTA = {"D": 25, "B": 15, "S": 9, "W": 11}
 SEED, PER_TASK = 20261025, 30
 PROJ = yaml.safe_load((ROOT / "configs" / "projects" / "linevue.project.yaml").read_text(encoding="utf-8"))
 LOP = [c["class_id"] for c in PROJ["classes"]] + [c["class_id"] for c in PROJ["non_defect"]] + ["ignore"]
+RENAME = PROJ["class_card"].get("label_renames", {})
 
 
 def _now():
@@ -94,20 +95,35 @@ def pull():
     if "--confirm" not in sys.argv:
         raise SystemExit("can --confirm (Andy bao da ve xong)")
     t = json.loads(TASKS.read_text(encoding="utf-8"))
+    done = {}                                                        # --done 42:0-19 -> chi khung Andy bao da xet (khung khac KHONG tinh la anh lanh)
+    for arg in sys.argv:
+        if arg.startswith("--done="):
+            for part in arg.split("=", 1)[1].split(","):
+                tid, rng_ = part.split(":")
+                a, b = rng_.split("-")
+                done[int(tid)] = set(range(int(a), int(b) + 1))
     client, _, _ = connect()
-    gt = {}
+    gt, pending = {}, []
     for rec in t["tasks"]:
         tk = client.tasks.retrieve(rec["task_id"])
         got = stage1.pull_task(client, rec["task_id"])
-        for i in rec["frame_images"]:
-            gt[i] = []
+        ok = done.get(rec["task_id"], set(range(len(rec["frame_images"]))) if not done else set())
+        for f, i in enumerate(rec["frame_images"]):
+            if f in ok:
+                gt[i] = []
+            else:
+                pending.append(i)
         for s in got["shapes"]:
-            if s["label"] == "vet":
+            if s["label"] == "vet" and s["frame"] in ok:
                 x1, y1, x2, y2 = s["points"]
-                gt[rec["frame_images"][s["frame"]]].append({"bbox": [min(x1, x2), min(y1, y2), abs(x2 - x1), abs(y2 - y1)], **s["attributes"]})
+                a = dict(s["attributes"])
+                a["lop"] = RENAME.get(a.get("lop"), a.get("lop"))                     # QD 126: bong_ram (task CVAT cu) -> shadow
+                gt[rec["frame_images"][s["frame"]]].append({"bbox": [min(x1, x2), min(y1, y2), abs(x2 - x1), abs(y2 - y1)], **a})
         rec["cvat_updated"] = str(tk.updated_date)
+        rec["frames_reviewed"] = sorted(ok)
     out = {"pulled_at": _now(), "ontology_version": PROJ["class_card"]["ontology_version"], "tasks": t["tasks"],
-           "n_images": len(gt), "n_boxes": sum(len(v) for v in gt.values()), "labels": gt}
+           "n_images": len(gt), "n_boxes": sum(len(v) for v in gt.values()), "n_pending": len(pending),
+           "n_images_no_box": sum(1 for v in gt.values() if not v), "labels": gt, "pending_images": pending}
     PULLED.write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
     print(json.dumps({k: v for k, v in out.items() if k not in ("labels", "tasks")}), flush=True)
 

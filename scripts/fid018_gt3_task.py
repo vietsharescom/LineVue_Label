@@ -128,5 +128,62 @@ def pull():
         raise SystemExit(f"CANH BAO: {len(bad)} box v1.1 doi hinh, {len(lost)} box v1.1 bi xoa — bao Andy truoc khi dong bang")
 
 
+def pull13():
+    """QD 125 / Andy #1742 -> #1752: Andy sua task 40 (doi lop + ve lai vung moc / deposit, them welded) -> GT3 v1.3 =
+    TRANG THAI HIEN TAI cua task 40; ghi so DU moi thay doi so v1.2 (xoa / doi hinh · them · doi lop). v1.2 khong ghi de."""
+    from lvl import stage1
+    from lvl.cvat_client import connect
+    if "--confirm" not in sys.argv:
+        raise SystemExit("can --confirm (Andy bao da xong task 40)")
+    t = json.loads(TASK.read_text(encoding="utf-8"))
+    v12 = json.loads(V12.read_text(encoding="utf-8"))
+    client, _, _ = connect()
+    tk = client.tasks.retrieve(t["task_id"])
+    got = stage1.pull_task(client, t["task_id"])
+    cur = {i: [] for i in t["frame_images"]}
+    for s in got["shapes"]:
+        if s["label"] == "vet":
+            x1, y1, x2, y2 = s["points"]
+            cur[t["frame_images"][s["frame"]]].append(([min(x1, x2), min(y1, y2), abs(x2 - x1), abs(y2 - y1)], s["attributes"]))
+    day, why = _now()[:10], "Andy #1752: ve lai vung moc / deposit + them welded tren task 40 (QD 124 / 125)"
+    gt, rows, n_keep, n_rm, n_add, n_cls = {}, [], 0, 0, 0, 0
+    for img in t["frame_images"]:
+        pool = list(cur[img])
+        gt[img] = []
+        for b in v12["gt3"][img]:
+            j = next((k for k, (bb, _) in enumerate(pool) if all(abs(p - q) <= 0.5 for p, q in zip(bb, b["bbox"]))), None)
+            if j is None:
+                n_rm += 1
+                rows.append([img, b.get("box_id") or "", "xoa_hoac_doi_hinh", "ontology", f"{b['lop']} {[round(x) for x in b['bbox']]} — {why}", "Andy", day])
+                continue
+            bb, a = pool.pop(j)
+            nb = dict(b); n_keep += 1
+            if a["lop"] != b["lop"]:
+                nb["lop"], nb["lop_v1_2"] = a["lop"], b["lop"]; n_cls += 1
+                rows.append([img, b.get("box_id") or "", "doi_lop", "ontology", f"{b['lop']} -> {a['lop']} — {why}", "Andy", day])
+            gt[img].append(nb)
+        for bb, a in pool:
+            n_add += 1
+            gt[img].append({"bbox": bb, "lop": a["lop"], "cap": a.get("cap"), "chac": a.get("chac"), "box_id": None, "layer": "gt3_v1_3_them"})
+            rows.append([img, "", "them", "ontology", f"{a['lop']} {[round(x) for x in bb]} — {why}", "Andy", day])
+    allb = [b for v in gt.values() for b in v]
+    out = {"version": "1.3", "task_id": t["task_id"], "cvat_updated": str(tk.updated_date), "pulled_at": _now(), "base": "gt3_v1_2.json",
+           "base_sha256": hashlib.sha256(V12.read_bytes()).hexdigest(), "ontology_version": PROJ["class_card"]["ontology_version"],
+           "label_renames": PROJ["class_card"].get("label_renames", {}), "n_images": len(gt), "n_boxes": len(allb),
+           "n_v1_2_giu": n_keep, "n_v1_2_xoa_hoac_doi_hinh": n_rm, "n_them": n_add, "n_doi_lop": n_cls,
+           "lop": {c: sum(b["lop"] == c for b in allb) for c in sorted({b["lop"] for b in allb})}, "gt3": gt}
+    raw = json.dumps(out, ensure_ascii=False, indent=1, sort_keys=True).encode("utf-8")
+    (LAB / "gt3_v1_3.json").write_bytes(raw)
+    with (LAB / "gt3_changes_v1_3.csv").open("w", newline="", encoding="utf-8") as fh:
+        w = csv.writer(fh)
+        w.writerow(["image_id", "box_id", "loai", "nguyen_nhan", "chi_tiet", "nguoi", "ngay"])
+        w.writerows(rows)
+    hc = hashlib.sha256((LAB / "gt3_changes_v1_3.csv").read_bytes()).hexdigest()
+    fz = {k: v for k, v in out.items() if k != "gt3"}
+    fz.update({"gt3_v1_3_sha256": hashlib.sha256(raw).hexdigest(), "gt3_changes_v1_3_sha256": hc, "frozen_at": _now()})
+    (RUNS / "gt3_v1_3_freeze.json").write_text(json.dumps(fz, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(json.dumps(fz, ensure_ascii=False), flush=True)
+
+
 if __name__ == "__main__":
-    {"push": push, "pull": pull}[sys.argv[1]]()
+    {"push": push, "pull": pull, "pull13": pull13}[sys.argv[1]]()

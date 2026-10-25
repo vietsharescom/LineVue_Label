@@ -11,9 +11,11 @@ independence_unit: group_id            # UNG VIEN: luot kiem tra + cum khung lie
 # Thay 7 lop Hydro + other (QD 69 / QD 104 / DEC-001 C2 — chuan VE box DEC-001 giu nguyen). Ban v1 giu trong git (truoc 2026-10-24).
 # Truong them (domain / roi_prompt / detect_prompt / aliases / anchors_source / non_defect) chi doc boi EXP-053 tro di; validate_project bo qua.
 domain: >-
-  installed overhead power-line cable, inspected over its service life (aging in the field) —
-  typical defects: crushed spots, long scratches, deposits (paint, glue), discoloration / oxidation;
-  bent or broken strands are rare (unlike factory / lab cables such as Hydro CableInspect-AD)   # Andy #1675
+  installed overhead power-line cable, good quality when installed and inspected over its service life outdoors.
+  Defects come from aging in the field, in two groups:
+  (1) environment — black mold / weathering dirt, discoloration (stain, oxidation, peeling coating); shadows and tree shade are NOT defects;
+  (2) service damage — scraping / long scratches, crushed or dented strands, loosened or separated strands, welded strands;
+  plus foreign material attached (paint, glue, tape). Factory / lab defect types (as in Hydro CableInspect-AD) are rare.   # Andy #1675 · #1753 (QD 127)
 roi_prompt: "the power cable (the thick braided metal wire)"
 detect_prompt: >-
   This is an installed overhead power-line cable in service. Find every defect on the cable strands.
@@ -26,26 +28,32 @@ class_card:                            # v2.1 (FID-018 v0.2 / CONS-041 G1 — vo
   boundary_examples:                   # vi du bien chap nhan / tu choi (1-2 anh / lop) — gom khi duyet lo M0
     - {class_id: deposit, decision: accept, by: "QD 123 (Andy #1727)", note: "bang dinh / ong boc den quan cap = deposit (khong phai ignore)",
        images: [val_anomaly_new_inspection_40_unspecified_f00012271_000195, val_anomaly_new_inspection_40_unspecified_f00069023_000599]}
-  ontology_version: "1.1"              # FID-018 v1.0 §3.0 S2 — KHOA DE DO (khac approved); doi lop / dinh nghia / alias -> tang ban, chi cham lai phan ten
-  ontology_locked: "2026-10-25"        # v1.0 2026-10-24 (QD 121) -> v1.1 2026-10-25 (QD 122: spaced_strand gop vao other — Andy #1725)
+  ontology_version: "1.5"           # FID-018 v1.0 §3.0 S2 — KHOA DE DO (khac approved); doi lop / dinh nghia / alias -> tang ban, chi cham lai phan ten
+  ontology_locked: "2026-10-25"        # v1.0 (QD 121) -> v1.1 (QD 122 spaced -> other) -> v1.2 (QD 124 tach welded_strand — Andy #1732) -> v1.3 (QD 125 lop mold — Andy #1736) -> v1.4 (QD 126 bong_ram -> shadow — Andy #1737)
   ontology_history:
     - {version: "1.0", date: "2026-10-24", by: "QD 121", note: "6 lop QD 119 + bong_ram"}
     - {version: "1.1", date: "2026-10-25", by: "QD 122", note: "spaced_strand -> other (Andy luot 733 anh train_fit + train_dev: 0 spaced)"}
+    - {version: "1.2", date: "2026-10-25", by: "QD 124", note: "tach welded_strand khoi other (Andy #1732: welded nhieu — dau W 21 / 157 anh)"}
+    - {version: "1.3", date: "2026-10-25", by: "QD 125", note: "them mold (moc / ban den do cap ngoai troi); deposit thu lai: chi vat la (son, keo, bang dinh) — Andy #1735"}
+    - {version: "1.4", date: "2026-10-25", by: "QD 126", note: "doi ten nhan khong phai loi bong_ram -> shadow (tieng Anh — Andy #1737)"}
+    - {version: "1.5", date: "2026-10-25", by: "QD 127", note: "domain viet lai: loi LineVue = lao hoa ngoai troi, 2 nhom (moi truong · hu hai khi su dung); lop giu nguyen — Andy #1753"}
+  label_renames: {bong_ram: shadow}    # QD 126: nhan cu (GT3 v1.2 dong bang, task CVAT 40 / 42) doc / cham qua bang nay — KHONG sua tep dong bang
   ontology_map_1_0_to_1_1: {spaced_strand: other}   # nhan da khoa theo v1.0 (GT3 v1.2) cham ten qua bang nay — KHONG sua tep dong bang
+  ontology_map_to_1_2: {spaced_strand: other, by_v1_1_class: {welded strand: welded_strand}}   # GT3 v1.2: box `other` co box_id -> lop goc v1.1 "welded strand" -> welded_strand
   customer_id: linevue                 # FID-018 §2 tang 0 (CONS-041 GPT T1)
   sensor_modality: rgb_video_frame     # FID-018 §2 tang 1 (GPT T2): khung video RGB 1920x1080
   box_policy: DEC-001                  # chuan ve box giu nguyen (docs/records/decisions — DEC-001)
-  unmatched_name: other_flag           # ten tu do khong khop alias (vd "dirt") -> other + co nguoi duyet (QD 121 muc 5)
+  unmatched_name: other_flag           # ten tu do khong khop alias -> other + co nguoi duyet (QD 121 muc 5; "dirt" nay la alias cua mold — QD 125)
 class_map_v1_to_v2:                    # FID-018 §3.0 S3 — quy doi CO DINH nhan cu (7 lop Hydro + other, GT3 / task 39 / s1b002) -> ontology v1.0
   crushed: crushed
   long scratch: long_scratch
   spaced strand: other                 # QD 122 (ontology v1.1); v1.0 la spaced_strand
   deposit: deposit                     # nay gom vet son / keo (QD 119)
-  welded strand: other
+  welded strand: welded_strand        # QD 124 (ontology v1.2); v1.0 / v1.1 la other
   broken strand: other
   bent strand: other
-  other: other                         # + co xet lai o D1 (co the -> discoloration / deposit / bong_ram / ignore)
-classes:                              # 5 lop loi (QD 119 + QD 122: spaced_strand gop vao other); definition_version 2 -> cold start lai tu DEFINED (FID-002 §3.2)
+  other: other                         # + co xet lai o D1 (co the -> discoloration / deposit / shadow / ignore)
+classes:                              # 7 lop loi (QD 119 + QD 122 spaced -> other + QD 124 welded_strand + QD 125 mold); definition_version 2 -> cold start lai tu DEFINED (FID-002 §3.2)
   - {class_id: crushed, name: crushed, definition_version: 2, type: [box],
      prompts: ["strands flattened or dented (deformed wire), short area of a few strands"],
      aliases: [crushed, crush, dent, dented strand, flattened strand, deformed strand, pinched strand, nick],
@@ -54,20 +62,28 @@ classes:                              # 5 lop loi (QD 119 + QD 122: spaced_stran
      prompts: ["elongated abrasion running along the strands"],
      aliases: [long scratch, longitudinal scratch, surface scratch, deep scratch, scrape along strand],
      anchors: [], anchors_source: "… lop=long scratch"}
-  - {class_id: deposit, name: deposit, definition_version: 2, type: [box],
-     prompts: ["foreign material on the strand surface, including paint spots and glue or adhesive residue"],
-     aliases: [deposit, foreign material, foreign object, debris, buildup, residue, contamination, paint spot, paint mark, glue, adhesive],
+  - {class_id: deposit, name: deposit, definition_version: 3, type: [box],
+     prompts: ["foreign material attached to the strand surface: paint spots, glue or adhesive residue, tape or black sleeve wrapped on the cable (NOT mold or weathering dirt)"],
+     aliases: [deposit, foreign material, foreign object, debris, paint spot, paint mark, glue, adhesive, tape, sleeve],
      anchors: [], anchors_source: "… lop=deposit"}
+  - {class_id: mold, name: mold, definition_version: 1, type: [box],
+     prompts: ["black mold, grime or weathering dirt growing on the outdoor cable over time (not plastic, rubber or paint)"],
+     aliases: [mold, mould, mildew, dirt, dirty, grime, soot, black growth, weathering],
+     anchors: [], anchors_source: "… lop=mold (lo tang mau task 42 — QD 125)"}
   - {class_id: discoloration, name: discoloration, definition_version: 1, type: [box],
      prompts: ["color change of the metal: stains, oxidation or rust, peeling or flaking coating"],
      aliases: [discoloration, stain, oxidation, rust, corrosion, tarnish, peeling paint, flaking coating],
      anchors: [], anchors_source: "chua co — gom tu train_fit (lo M0)"}
-  - {class_id: other, name: other, definition_version: 3, type: [box],
-     prompts: ["any other defect on the cable such as welded, broken, bent or spaced (separated) strand, pit, raised rough area"],
-     aliases: [welded strand, broken strand, bent strand, spaced strand, strand gap, separated strand, opened strand, loose strand, pit, pitting, raised, rough],
-     anchors: [], anchors_source: "… lop in (other, welded strand, broken strand, bent strand)"}
+  - {class_id: welded_strand, name: welded strand, definition_version: 1, type: [box],
+     prompts: ["strands welded or fused together (melted or joined wire, weld spatter)"],
+     aliases: [welded strand, welded, weld, fused strand, melted strand, weld spatter],
+     anchors: [], anchors_source: "… lop=welded strand (task 39 / s1b002 + lo tang mau task 41 / 42)"}
+  - {class_id: other, name: other, definition_version: 4, type: [box],
+     prompts: ["any other defect on the cable such as broken, bent or spaced (separated) strand, pit, raised rough area"],
+     aliases: [broken strand, bent strand, spaced strand, strand gap, separated strand, opened strand, loose strand, pit, pitting, raised, rough],
+     anchors: [], anchors_source: "… lop in (other, broken strand, bent strand, spaced strand)"}
 non_defect:                            # QD 119 (#1674): KHONG phai loi — lop nhieu; khong tinh vao ket qua loi, bo khi xuat annotation
-  - {class_id: bong_ram, name: shadow, is_defect: false, prompts: ["shadow or tree shade falling across the cable"],
+  - {class_id: shadow, name: shadow, old_id: bong_ram, is_defect: false, prompts: ["shadow or tree shade falling across the cable"],
      aliases: [shadow, shade, dark band], anchors: [], anchors_source: "2 anh task 35 (runs/LVL-EXP-040/hard_negatives_v0.json); gom 30-50 box o lo M0",
      use: [loc_nhap_am, lop_nhieu_rfdetr, do_bao_nham], export: false}
 good_pool: train                       # FID-011 v1.3 (Andy #552): nhom chi gom anh good -> train; bi thay boi good_hold_frac khi co

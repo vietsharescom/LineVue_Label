@@ -1,4 +1,4 @@
-"""Loc anh LineVue cho Andy tang mau lop hiem (discoloration · bong_ram · deposit son / keo · spaced) — FID-018 §3.1 D4 / lo M0.
+"""Loc anh LineVue cho Andy tang mau lop hiem (discoloration · shadow · deposit son / keo · spaced) — FID-018 §3.1 D4 / lo M0.
 Chi lay `train_fit` CHUA nguoi xet (khong co trong so muc dich QD 118) -> moi group_id (cum khung) 1 anh, seed co dinh ->
 tam anh nho danh so de Andy luot nhanh. KHONG dung model chon anh, KHONG dong vao thuoc / gold / hold / test.
   python scripts/linevue_m0_candidates.py [--per-sheet 16] [--seed 20261024]

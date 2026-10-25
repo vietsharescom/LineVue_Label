@@ -1,0 +1,172 @@
+{
+ "fig1": {
+  "Anomaly maps S4+S5, top 3": {
+   "precision": 0.591,
+   "recall": 0.213
+  },
+  "Anomaly maps S4+S5, top 5": {
+   "precision": 0.543,
+   "recall": 0.254
+  },
+  "Maps + Qwen gate, top 3": {
+   "precision": 0.76,
+   "recall": 0.213
+  },
+  "RF-DETR, 41 train images": {
+   "precision": 0.843,
+   "recall": 0.09
+  }
+ },
+ "fig2": {
+  "good": {
+   "has_defect": 113,
+   "clean": 15
+  },
+  "anomaly": {
+   "has_defect": 69,
+   "clean": 2
+  }
+ },
+ "fig3": {
+  "Answer key GT3 v1.3 (24 images, relabelled 25 Oct)": {
+   "mold": 82,
+   "discoloration": 4,
+   "shadow": 7,
+   "crushed": 66,
+   "long_scratch": 45,
+   "welded_strand": 7,
+   "other": 5,
+   "deposit": 46
+  },
+  "Train labels before (task 39 + s1b002)": {
+   "mold": 0,
+   "discoloration": 0,
+   "shadow": 0,
+   "crushed": 91,
+   "long_scratch": 76,
+   "welded_strand": 1,
+   "other": 31,
+   "deposit": 22
+  },
+  "Rare-class batch 25 Oct (60 images)": {
+   "mold": 147,
+   "discoloration": 13,
+   "shadow": 21,
+   "crushed": 159,
+   "long_scratch": 69,
+   "welded_strand": 14,
+   "other": 1,
+   "deposit": 35
+  }
+ },
+ "fig3_group": {
+  "mold": "environment",
+  "discoloration": "environment",
+  "shadow": "environment (not a defect)",
+  "crushed": "service damage",
+  "long_scratch": "service damage",
+  "welded_strand": "service damage",
+  "other": "service damage",
+  "deposit": "foreign material"
+ },
+ "fig4": {
+  "total_images": 2230,
+  "reviewed": 200,
+  "by_purpose": {
+   "Train labels + example images": 112,
+   "Dev answer key (gold_dev)": 48,
+   "Blind answer key (GT3)": 22,
+   "Clean: normal bank + negatives": 7,
+   "Clean: negatives": 5,
+   "Clean: false-alarm check": 4,
+   "Clean: calibration": 1,
+   "Unsure (excluded)": 1
+  }
+ },
+ "fig5": {
+  "mold": "val_anomaly_new_inspection_22_unspecified_f00011560_000798",
+  "deposit": "val_anomaly_new_inspection_40_unspecified_f00069023_000599",
+  "discoloration": "val_anomaly_new_inspection_04_unspecified_f00010697_000705",
+  "welded_strand": "val_anomaly_new_inspection_20_unspecified_f00084849_001243",
+  "shadow": "val_anomaly_old_old_defect_folder_unspecified_idx000942_000942"
+ },
+ "fig9": {
+  "Find region": "GPT strip x2: F1 0.44 (dev) Local maps S4+S5: F1 0.40-0.42 (dev) free of API cost",
+  "Mask (SAM 3)": "From a GPT box: mIoU 0.425 vs 0.483 from an expert box (Hydro)",
+  "OBB": "Derived from the mask not yet measured on LineVue",
+  "Class name": "GPT / Qwen: cannot name Example images (Hydro): top-3 0.82",
+  "Own detector": "RF-DETR, Hydro expert labels: F1 0.64-0.66 (GPT 0.69) LineVue 41 img: R 0.09"
+ },
+ "plan": [
+  {
+   "status": "done",
+   "step": "Class card + class list locked",
+   "detail": "v1.0 → v1.5 (decisions 121–127)",
+   "who": "Claude + Andy",
+   "effort": "24–25 Oct"
+  },
+  {
+   "status": "done",
+   "step": "Blind answer key GT3 fixed for new classes",
+   "detail": "v1.2 (138 boxes) → v1.3 (262 boxes), frozen, all changes logged",
+   "who": "Andy",
+   "effort": "24–25 Oct"
+  },
+  {
+   "status": "done",
+   "step": "Rare-class training labels",
+   "detail": "60 images / 459 boxes; register 200 images (112 train)",
+   "who": "Andy",
+   "effort": "25 Oct"
+  },
+  {
+   "status": "next",
+   "step": "Naming test: example images old vs old + 60",
+   "detail": "on GT3 v1.3 boxes, kNN + logistic, no API cost",
+   "who": "Claude",
+   "effort": "minutes GPU (estimate)"
+  },
+  {
+   "status": "next",
+   "step": "EXP-053: one full Stage 0 round on GT3 v1.3",
+   "detail": "Qwen baseline · GPT P0 / P1 · local maps · union → SAM 3 → OBB → name → score",
+   "who": "Claude (Andy approves)",
+   "effort": "~0.6 USD, <1 h GPU (estimate)"
+  },
+  {
+   "status": "next",
+   "step": "Andy marks masks / OBBs ok / not ok",
+   "detail": "from EXP-053 drafts",
+   "who": "Andy",
+   "effort": "20–30 min (estimate)"
+  },
+  {
+   "status": "later",
+   "step": "Box 5 early signal",
+   "detail": "PILOT_WITH_DRAFTS / PILOT_MANUAL / TECH_INCONCLUSIVE",
+   "who": "Claude",
+   "effort": "after EXP-053"
+  },
+  {
+   "status": "later",
+   "step": "Timed pilot M0 (30 images, 6 tasks)",
+   "detail": "minutes per finished image, drafts vs manual",
+   "who": "Andy",
+   "effort": "1–1.5 h (estimate)"
+  },
+  {
+   "status": "later",
+   "step": "More Stage 1 batches → label audit → RF-DETR Stage 2",
+   "detail": "until a detector stops improving; own evaluation plan",
+   "who": "Andy + Claude",
+   "effort": "weeks (estimate)"
+  },
+  {
+   "status": "open",
+   "step": "Questions to James / customer",
+   "detail": "classes (mold, shadow, discoloration, loosened strands) · box rule · folders",
+   "who": "Andy",
+   "effort": "this meeting"
+  }
+ ]
+}
