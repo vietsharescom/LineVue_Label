@@ -49,6 +49,7 @@ Sinh bằng `python scripts/check_docs.py --index` (docs/iso/AIMS_MANUAL.md §4,
 | SES | LVL-SES-20261023-01 — Kế hoạch FID-017 ưu tiên Qwen → F3 / F4 / F8.1 / F8.4 chạy thật → thước đo quyết định đánh giá → gold_linevue v2 |  |  |  | 2026-10-23 | [LVL-SES-20261023-01.md](sessions/2026-10/LVL-SES-20261023-01.md) |
 | SES | LVL-SES-20261023-02 — Chuẩn vết theo Hydro (DEC-001) → GT2 làm thước Qwen → F8.1 tách Gate / Ranking → bản đồ: C5 / T10 / S5 / kho B1 · kho Hydro → GPU đêm EXP-049 / EXP-050 |  |  |  | 2026-10-23 | [LVL-SES-20261023-02.md](sessions/2026-10/LVL-SES-20261023-02.md) |
 | SES | LVL-SES-20261024-01 — Làm sạch kho (KHÔNG ĐẠT) → thước box S3 / S4 / S5 → proposal S4 + S5 → GT3 chấm khoá → pilot RF-DETR → đánh giá tổng hợp (RPT-028) |  |  |  | 2026-10-24 | [LVL-SES-20261024-01.md](sessions/2026-10/LVL-SES-20261024-01.md) |
+| SES | LVL-SES-20261024-02 — Làm rõ RPT-028 theo pipeline James → dataset LineVue (bản chụp CVAT, sổ mục đích) → lớp LineVue (Class Card v2.1) → FID-018 Stage 0 trọn vòng → CONS-041 |  |  |  | 2026-10-24 | [LVL-SES-20261024-02.md](sessions/2026-10/LVL-SES-20261024-02.md) |
 | DAY | LVL-DAY-20261010 — Báo cáo ngày |  |  |  | 2026-10-10 | [LVL-DAY-20261010.md](daily/2026-10/LVL-DAY-20261010.md) |
 | DAY | LVL-DAY-20261011 — Báo cáo ngày |  |  |  | 2026-10-11 | [LVL-DAY-20261011.md](daily/2026-10/LVL-DAY-20261011.md) |
 | DAY | LVL-DAY-20261017 — Báo cáo ngày 16 – 17/10/2026 |  |  |  | 2026-10-17 | [LVL-DAY-20261017.md](daily/2026-10/LVL-DAY-20261017.md) |
