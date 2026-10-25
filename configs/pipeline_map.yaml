@@ -47,11 +47,11 @@ tang:
          thieu: "CHƯA CÓ SỐ ĐO vị trí — cần vùng tham chiếu (polygon đợt 0 / P0b) → W6 (M4)"}
       - {id: l_sam3, ten: "S3 SAM 3 vẽ mask lỗi", fid: [FID-004, FID-012, FID-017], exp: [EXP-021, EXP-042], trang_thai: chua,
          thieu: "chưa chạy trên vùng gom đúng; EXP-042 (F5 chế độ cắt M0–M4) đã chạy: CHƯA KẾT LUẬN — mask gold v1 = SAM 3 cả khung (186 / 188, CA-044) → cần mask độc lập; giữ M0"}
-      - {id: l_names, ten: "S2 đặt tên", fid: [FID-012, FID-015, FID-016], exp: [EXP-018, EXP-029], trang_thai: chua,
+      - {id: l_names, ten: "S2 đặt tên", fid: [FID-012, FID-015, FID-016], exp: [EXP-018, EXP-029, EXP-052], trang_thai: chua,
          thieu: "Qwen gọi 'normal'; anchors cần lớp + ảnh mẫu LineVue (từ polygon đợt 0 loai_vet)"}
       - {id: l_audit, ten: "Kiểm nhãn Good / Anomaly + Gold", fid: [FID-014], exp: [EXP-033], trang_thai: mot_phan,
          thieu: "bước 1–3 xong; đợt 0: task thử CVAT 26 / 27 — chờ Andy thử → 2 task thật"}
-      - {id: l_good, ten: "Good enough? / Gold vị trí", fid: [FID-005, FID-003, FID-017], exp: [EXP-038, EXP-045, EXP-048], trang_thai: mot_phan,
+      - {id: l_good, ten: "Good enough? / Gold vị trí", fid: [FID-005, FID-003, FID-017, FID-018], exp: [EXP-038, EXP-045, EXP-048, EXP-053], trang_thai: mot_phan,
          thieu: "Gold LineVue v1 (QĐ 67–69, EXP-038): 50 ảnh / 188 vết đóng băng; chưa xem lại 15 %; cần thêm ảnh lỗi rõ (James)"}
       - {id: l_stage1, ten: "Stage 1 nháp → người sửa CVAT", fid: [FID-006, FID-017], exp: [EXP-041, EXP-047], trang_thai: chua,
          thieu: "FID-017 v1.2 APPROVED (QĐ 97–101): GPT S2 làm nháp chính (F2) + bản đồ đã sửa (F3) + gộp nguồn, 20 % ảnh không gợi ý (F4); Qwen = điểm thứ hai kết hợp bản đồ (V1-rank, EXP-041 Q0 / Q3); F0 split_audit xong; F2 / F3 / F4 chưa code"}

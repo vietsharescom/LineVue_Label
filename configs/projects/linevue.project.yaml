@@ -7,16 +7,52 @@ created_by: Claude (FID-011 S0-A, #534)
 data_dir: data/clean/LineVue_v1           # v4 (FID-011 v2.2 P0'): bo sach — scripts/linevue_clean.py, clean_map.csv; raw giu nguyen
 raw_dir: data/raw/LineVue data
 independence_unit: group_id            # UNG VIEN: luot kiem tra + cum khung lien nhau (khoang cach > 30 khung -> cum moi); CHUA xac nhan (D-04, cau hoi James)
-classes:                               # QD 69 (Andy #1115-#1118): 7 lop Hydro + other; dinh nghia chuyen gia CableInspect-AD Table S1 (EXP-037 §2b)
-                                       # them 2026-10-20 cho LVL-EXP-040 (QD 77). Truoc do: [] (FID-011 S0-C)
-  - {class_id: spaced_strand, name: spaced strand, definition_version: 1, type: [box], prompts: ["spaced strand on the cable"], anchors: []}
-  - {class_id: deposit,       name: deposit,       definition_version: 1, type: [box], prompts: ["deposit on the cable"],       anchors: []}
-  - {class_id: broken_strand, name: broken strand, definition_version: 1, type: [box], prompts: ["broken strand on the cable"], anchors: []}
-  - {class_id: long_scratch,  name: long scratch,  definition_version: 1, type: [box], prompts: ["long scratch on the cable"],  anchors: []}
-  - {class_id: crushed,       name: crushed,       definition_version: 1, type: [box], prompts: ["crushed area on the cable"],  anchors: []}
-  - {class_id: welded_strand, name: welded strand, definition_version: 1, type: [box], prompts: ["welded strand on the cable"], anchors: []}
-  - {class_id: bent_strand,   name: bent strand,   definition_version: 1, type: [box], prompts: ["bent strand on the cable"],   anchors: []}
-  - {class_id: other,         name: other,         definition_version: 1, type: [box], prompts: ["special defect on the cable"], anchors: []}
+# Class Card v2 (QD 119, Andy #1662-#1676 "ok vay chot lam di", 2026-10-24) — khuon 3 tang: vat can kiem · prompt tim loi · lop = ten + prompt + aliases + anchors.
+# Thay 7 lop Hydro + other (QD 69 / QD 104 / DEC-001 C2 — chuan VE box DEC-001 giu nguyen). Ban v1 giu trong git (truoc 2026-10-24).
+# Truong them (domain / roi_prompt / detect_prompt / aliases / anchors_source / non_defect) chi doc boi EXP-053 tro di; validate_project bo qua.
+domain: >-
+  installed overhead power-line cable, inspected over its service life (aging in the field) —
+  typical defects: crushed spots, long scratches, deposits (paint, glue), discoloration / oxidation;
+  bent or broken strands are rare (unlike factory / lab cables such as Hydro CableInspect-AD)   # Andy #1675
+roi_prompt: "the power cable (the thick braided metal wire)"
+detect_prompt: >-
+  This is an installed overhead power-line cable in service. Find every defect on the cable strands.
+  Natural wear, light reflections, shadows and tree shade on the cable are NOT defects.
+class_card:                            # v2.1 (FID-018 v0.2 / CONS-041 G1 — vong doi FID-016)
+  version: "2.1"
+  status: provisional                  # candidate -> provisional -> approved (FID-016 §3.4)
+  approved_by: null                    # Andy ky khi duyet ket qua EXP-053
+  severity: [light, important]         # muc nang chung moi lop (= thuoc tinh `cap` nhan GT3 / DEC-001)
+  boundary_examples: []                # vi du bien chap nhan / tu choi (1-2 anh / lop) — gom khi duyet lo M0
+classes:                               # 6 lop loi (QD 119); definition_version 2 -> cold start lai tu DEFINED (FID-002 §3.2)
+  - {class_id: crushed, name: crushed, definition_version: 2, type: [box],
+     prompts: ["strands flattened or dented (deformed wire), short area of a few strands"],
+     aliases: [crushed, crush, dent, dented strand, flattened strand, deformed strand, pinched strand, nick],
+     anchors: [], anchors_source: "projects/linevue/data/labels/image_purpose.json muc_dich=nhan_train+anh_mau, lop=crushed"}
+  - {class_id: long_scratch, name: long scratch, definition_version: 2, type: [box],
+     prompts: ["elongated abrasion running along the strands"],
+     aliases: [long scratch, longitudinal scratch, surface scratch, deep scratch, scrape along strand],
+     anchors: [], anchors_source: "… lop=long scratch"}
+  - {class_id: spaced_strand, name: spaced strand, definition_version: 2, type: [box],
+     prompts: ["gap between strands - strands separated or opened"],
+     aliases: [spaced strand, strand gap, separated strand, opened strand, loose strand],
+     anchors: [], anchors_source: "… lop=spaced strand"}
+  - {class_id: deposit, name: deposit, definition_version: 2, type: [box],
+     prompts: ["foreign material on the strand surface, including paint spots and glue or adhesive residue"],
+     aliases: [deposit, foreign material, foreign object, debris, buildup, residue, contamination, paint spot, paint mark, glue, adhesive],
+     anchors: [], anchors_source: "… lop=deposit"}
+  - {class_id: discoloration, name: discoloration, definition_version: 1, type: [box],
+     prompts: ["color change of the metal: stains, oxidation or rust, peeling or flaking coating"],
+     aliases: [discoloration, stain, oxidation, rust, corrosion, tarnish, peeling paint, flaking coating],
+     anchors: [], anchors_source: "chua co — gom tu train_fit (lo M0)"}
+  - {class_id: other, name: other, definition_version: 2, type: [box],
+     prompts: ["any other defect on the cable such as welded, broken or bent strand, pit, raised rough area"],
+     aliases: [welded strand, broken strand, bent strand, pit, pitting, raised, rough],
+     anchors: [], anchors_source: "… lop in (other, welded strand, broken strand, bent strand)"}
+non_defect:                            # QD 119 (#1674): KHONG phai loi — lop nhieu; khong tinh vao ket qua loi, bo khi xuat annotation
+  - {class_id: bong_ram, name: shadow, is_defect: false, prompts: ["shadow or tree shade falling across the cable"],
+     aliases: [shadow, shade, dark band], anchors: [], anchors_source: "2 anh task 35 (runs/LVL-EXP-040/hard_negatives_v0.json); gom 30-50 box o lo M0",
+     use: [loc_nhap_am, lop_nhieu_rfdetr, do_bao_nham], export: false}
 good_pool: train                       # FID-011 v1.3 (Andy #552): nhom chi gom anh good -> train; bi thay boi good_hold_frac khi co
 no_run_frame_pool: train               # FID-011 v2.2: anh ten tep khong luot / khung (old_defect_folder) -> chi train
 good_hold_frac: 0.15                   # FID-011 v2.0 §8 diem 1 — Andy xac nhan #566 (doi y #552; FID-003 v2.2): ~15 % don vi good vao be hold

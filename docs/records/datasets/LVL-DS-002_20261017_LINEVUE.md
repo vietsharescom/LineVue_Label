@@ -1,5 +1,5 @@
 # LVL-DS-002 — LineVue (dữ liệu khách, chỉ nhãn cấp ảnh)
-ID: LVL-DS-002 | Version: v0.6 | Status: DRAFT | Date: 2026-10-17
+ID: LVL-DS-002 | Version: v0.7 | Status: DRAFT | Date: 2026-10-24
 Đường dẫn: `data/raw/LineVue data/` (ngoài git — QĐ 36 / Andy #533 "để ở thư mục data dự án. git lên nặng chưa cần")
 
 | Mục | Giá trị |
@@ -98,9 +98,20 @@ Mọi ảnh vào phép chia (18 miền: 13 lượt + 4 `old_video` + `old_defect
   **Andy xem lại + khoanh (#834, [nguồn](../source/20261018_andy_nhom_lan_nhan.md) — V0 mắt Andy, chưa theo rubric khách):** `09_a000` — khoanh vết trên các ảnh ANOMALY ([hình](LVL-DS-002/figs/andy_khoanh_inspection_09_a000.png)), ảnh GOOD sạch → nhãn khớp · `09_a002` — **ảnh GOOD f71978 (`inspection_09:g046`) có vết defect**, ảnh ANOMALY f81636 cũng có vết ([hình](LVL-DS-002/figs/andy_khoanh_inspection_09_a002.png)) → **1 ảnh `good` nghi có lỗi** · `04_a006` — ảnh ANOMALY chỉ **xước rất nhẹ** (như f670 #539: có thể là "khác thường nhưng chấp nhận được"). **Đánh giá (Claude):** cơ chế gộp nhóm vẫn là dHash (không phải model phát hiện), nhưng mắt Andy cho **ít nhất 1 ca good nghi lỗi** (f71978 thuộc `train_fit` good, **không** nằm trong 58 ảnh để riêng → thuộc nhóm ảnh dựng bộ nhớ good của EXP-030 / 031 / 032) + 1 ca anomaly rất nhẹ → **ủng hộ** giả thuyết khách lẫn nhãn / ranh giới mơ hồ của FID-014; **chưa đo được tỉ lệ** (3 nhóm do dHash gom, không phải mẫu ngẫu nhiên). Chưa đổi nhãn nào — quyết định Keep / Move theo rubric ở đợt kiểm nhãn (FID-014 §4).
   **Hệ quả:** (1) phép chia **chặt hơn** (gộp thừa, không tách) → không gây rò; (2) FID-014: nhóm lẫn nhãn xếp phía anomaly + cờ `mixed_label` (`label_audit.group_table`); 3 nhóm `train_fit` **đã lộ** (có hình) → vào `exposed.csv`, **ngoài quần thể Gold** (QĐ 45 b), vẫn được người xem ở đợt kiểm nhãn như mọi ảnh khác; (3) nhóm `hold`: không xử lý.
 
+## Báo cáo dữ liệu tổng + sự thật theo người (Andy #1636, V0 2026-10-24)
+Báo cáo đầy đủ (ngoài git): `projects/linevue/data/LINEVUE_DATA_REPORT.md` + **`LINEVUE_DATA_TABLE.xlsx`** (bảng Excel duy nhất) + `linevue_data_inventory.json` (2.230 dòng: vai trò v4 · thư mục khách · bộ người đã xét · sự thật) + `linevue_data_summary.json`, sinh bằng `projects/linevue/data/linevue_data_report.py`.
+- **Bản chụp CVAT mới nhất** (Andy #1643, `projects/linevue/data/cvat_snapshot/20261025T0100Z/`, task 32–35 / 37–39, sha256 trong `index.json`) → mọi nhãn người gom ở `projects/linevue/data/labels/human_labels_all.jsonl` (box, mã `set` + `task_id`) + `human_images_all.csv` (ảnh, trạng thái quy đổi); mỗi task một thiết kế nhãn → bảng quy đổi `LINEVUE_DATA_REPORT.md` §4. Bản pull cũ giữ nguyên (khoá GT3 122 box).
+- **Người đã xét 140 / 2.230 ảnh (6 %)**: GT3 24 (22 có vết · 2 không · 132 box) · gold_dev 50 (xác minh đề xuất, GT2 247 vết) · task 39 47 / 141 (38 có vết · 8 lành · 1 không chắc · 164 box) · s1b002 20 (16 · 4); s1b001 (task 34) dở — không dùng; handover50 khoá.
+- **Thư mục khách ≠ sự thật**: thư mục "good" đã xét → **77 có vết** / 12 không vết / 2 tin yếu · "anomaly" → 47 có vết / **2 không vết**.
+- Ảnh lành chắc dùng được (`train_fit`): **12**; kho B0 526 "good" chưa xác nhận.
+- **Sổ mục đích (QĐ 118):** `projects/linevue/data/labels/image_purpose.json` — 140 ảnh người đã xét, mỗi ảnh một mục đích: 64 được học (nhãn train / ảnh mẫu 53 · kho + ảnh âm 7 · ảnh âm 4) · 76 để dành (thước GT3 22 + 4 lành · thước dev 48 · hiệu chỉnh 1 · loại tạm 1).
+- **Vai trò dùng (Andy #1638)** — gold tách riêng, sổ `DATA_ROLES_SET` đè phép chia v4: train_fit 1.283 · train_dev còn **246** (đã bị model chạy / đề xuất → không sạch) · **gold_dev 50** · hold còn **400** · **GT3 24** · test 226 · loại 1. Ảnh vật lý vẫn chung thư mục.
+- Số trên theo bản chụp CVAT mới nhất; bản khoá cũ: GT3 122 box · task 39 151 box (RPT-028 §9.20, CA-055).
+
 ## Lịch sử
 | Version | Date | Thay đổi |
 |---|---|---|
+| v0.7 | 2026-10-24 | Andy #1636: mục "Báo cáo dữ liệu tổng" — 137 ảnh người đã xét, thư mục khách ≠ sự thật (74 / 88 "good" có vết), ảnh lành chắc 12; báo cáo + CSV ở `projects/linevue/data/` |
 | v0.6 | 2026-10-18 | Andy #834 khoanh 2 hình: `09_a002` ảnh GOOD f71978 có vết defect (1 good nghi lỗi, thuộc bộ nhớ good), `04_a006` anomaly xước rất nhẹ → ủng hộ giả thuyết lẫn nhãn FID-014, chưa đo tỉ lệ; 2 ảnh khoanh lưu `figs/andy_khoanh_*.png` |
 | v0.5 | 2026-10-18 | Andy #833: ghi chú **4 nhóm vật lý lẫn nhãn** (3 `train_fit` có hình + `mixed_groups.json`, 1 `hold` không đọc) — do gộp dHash 0 bit, chưa phải bằng chứng sai nhãn; 3 nhóm `train_fit` vào danh sách ảnh đã lộ (FID-014 §2.2); CA-026 |
 | v0.4 | 2026-10-17 | Bộ chỉ dây cáp `LineVue_v1_cable` (EXP-022 S0, Andy #658 / #662): 882 ảnh, crop + thay nền + mask PNG không nén mất, sổ sha256, 3 ảnh cờ; CA-021 |
