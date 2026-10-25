@@ -258,6 +258,45 @@ def record_card_event(statelog, kind, card, by, authority_level, reason, *, old=
                                  json.dumps(old, sort_keys=True, ensure_ascii=False, default=str).encode()).hexdigest()})
 
 
+# ----------------------------------------------------------------------------- FID-018 v1.2 §2: quy ten tu do -> class_id
+AMBIGUOUS_DEFAULT = ("gouge", "abrasion", "scratch", "damage", "defect", "wear", "mark")   # FID-018 §2 / §6 vi du; yaml `class_card.ambiguous_terms` ghi de
+
+
+def _norm(t):
+    t = re.sub(r"[^a-z0-9 ]+", " ", str(t).lower()).strip()
+    return " ".join(w[:-1] if len(w) > 3 and w.endswith("s") and not w.endswith("ss") else w for w in t.split())
+
+
+def normalize_name(text, classes, non_defect=(), ambiguous=AMBIGUOUS_DEFAULT):
+    """Ten tu do (vd tu GPT) -> (trang thai, class_id | None). Bon trang thai:
+      `matched` (alias / ten / class_id mot nghia) · `needs_visual_classification` (khop >= 2 lop, hoac chi la tu mo ho) ·
+      `other_flag` (khong khop — gan `other` + co nguoi duyet) · `non_defect` (khop lop khong phai loi, vd shadow).
+    Khop ca cum (uu tien) roi theo tu nguyen ven trong cau; hoa / thuong + so nhieu don gian khong anh huong."""
+    q = _norm(text)
+    if not q:
+        return "other_flag", "other"
+    terms = {}
+    for c in list(classes) + list(non_defect):
+        for a in [c["class_id"].replace("_", " "), c.get("name", "")] + list(c.get("aliases") or []):
+            if a:
+                terms.setdefault(_norm(a), set()).add(c["class_id"])
+    nd = {c["class_id"] for c in non_defect}
+    hit = terms.get(q)
+    if hit is None:
+        hit = set()
+        for t, cs in terms.items():
+            if re.search(rf"(^| ){re.escape(t)}( |$)", q):
+                hit |= cs
+    if len(hit) == 1:
+        cid = next(iter(hit))
+        return ("non_defect" if cid in nd else "matched"), cid
+    if len(hit) >= 2:
+        return "needs_visual_classification", None
+    if any(re.search(rf"(^| ){re.escape(_norm(a))}( |$)", q) for a in ambiguous):
+        return "needs_visual_classification", None
+    return "other_flag", "other"
+
+
 def deliverable(card) -> bool:
     """Nhan GIAO KHACH chi tu Class Card `approved`; `provisional` chi pilot noi bo ('taxonomy tam')."""
     return card.get("status") == "approved"
@@ -265,4 +304,4 @@ def deliverable(card) -> bool:
 
 __all__ = ["STATUSES", "AUTHORITY", "VOTE_THRESHOLD", "ACCEPTANCE_STATES", "CardError", "validate_entry", "validate_card",
            "localization_type", "check_transition", "classify_change", "check_versions", "check_ids", "vote_physical_defect",
-           "CARD_EVENTS", "check_evidence", "record_card_event", "deliverable"]
+           "CARD_EVENTS", "check_evidence", "record_card_event", "deliverable", "AMBIGUOUS_DEFAULT", "normalize_name"]

@@ -33,3 +33,15 @@ def test_problems_missing_and_unknown():
     pmap = {"tang": [{"buoc": [{"id": "a", "fid": ["FID-001"], "exp": ["EXP-777"], "trang_thai": "ok"}]}]}
     errs = P.problems(docs, pmap)
     assert any("EXP-001: chưa có" in e for e in errs) and any("EXP-777 không có tệp" in e for e in errs)
+
+
+def test_problems_plan():
+    docs = {"FID-001": {"code": "FID-001", "kind": "FID", "stale_s0": False}}
+    pmap = {"tang": [{"buoc": [{"id": "a", "fid": ["FID-001"], "exp": [], "trang_thai": "ok"}]}],
+            "ke_hoach": [{"id": "K1", "viec": "x", "trang_thai": "tiep", "buoc": ["zz"], "lien_quan": ["EXP-777"]},
+                         {"id": "K2", "viec": "y", "trang_thai": "lam_roi"},
+                         {"id": "K3", "viec": "z", "trang_thai": "xong"}]}
+    errs = P.problems(docs, pmap)
+    assert any("K1: bước zz" in e for e in errs) and any("K1: EXP-777" in e for e in errs)
+    assert any("K1: việc chưa xong" in e for e in errs) and any("K2: trang_thai" in e for e in errs)
+    assert not any("K3" in e for e in errs) and [k["id"] for k in P.open_plan(pmap)] == ["K1", "K2"]

@@ -6,7 +6,8 @@ Thực thi SESSION START cho LineVue_Label (LVL) theo `docs/iso/AIMS_MANUAL.md` 
 4. `python -m pytest tests -q` (PowerShell, `$env:PYTHONIOENCODING='utf-8'`) — gồm check_docs; đỏ → ALERT.
 5. Nhắc nguồn: mọi yêu cầu / thiết kế chỉ dựa vào `docs/records/source/` (Andy 2026-10-11); `D:\Auto_Label` không phải nguồn yêu cầu.
 6. `_inbox/` có tệp → liệt kê, hỏi Andy để xử lý theo AIMS_MANUAL §13.3 (dataset → data/raw + thẻ DS; tài liệu → REF; trả lời AI → CONS; hình → figs của thí nghiệm / báo cáo).
+6b. `python scripts/progress.py --plan` — **KẾ HOẠCH** (`configs/pipeline_map.yaml` `ke_hoach`, Andy #1761): đối chiếu với dữ liệu thật (giờ sửa task CVAT trong kế hoạch so với tệp đã kéo / bảng dữ liệu đã sinh); dòng nào lệch hoặc cũ hơn dữ liệu → ALERT. "3 việc tiếp" lấy từ đây, không chỉ từ PROJECT_STATUS.
 7. Andy giao việc → ghi từng việc vào PROJECT_STATUS "HÀNG ĐỢI PHIÊN" trước khi làm (AIMS_MANUAL §11b).
-8. Báo 1 khối: SESSION START LVL [ngày] · Trạng thái · WORKING_ON · HÀNG ĐỢI · INBOX · Tests · Git · 3 việc tiếp · Việc mở · ⚠️ ALERTS. Hỏi Andy bắt đầu từ đâu.
+8. Báo 1 khối: SESSION START LVL [ngày] · Trạng thái · WORKING_ON · HÀNG ĐỢI · INBOX · Tests · Git · KẾ HOẠCH (việc chưa xong) · 3 việc tiếp · Việc mở · ⚠️ ALERTS. Hỏi Andy bắt đầu từ đâu.
 
 KHÔNG: đọc .env / token · ghi ra ngoài thư mục repo (`D:\LineVue_Label` / laptop `C:\Projects\LineVue_Label`) · commit / push / pull · sửa file trước khi Andy chọn việc.

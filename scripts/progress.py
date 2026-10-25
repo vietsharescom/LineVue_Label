@@ -5,7 +5,9 @@
 Khong ai sua tay 2 ban nay. So / phien ban / trang thai lay tu README; trang thai buoc + ghi chu lay tu pipeline_map.yaml.
   python scripts/progress.py            # sinh lai
   python scripts/progress.py --check    # chi kiem: loi -> ma thoat 1 (test_progress goi)
-Kiem: EXP DONE ma bang §0 con "chua chay" / "(dien" · EXP / FID chua co trong ban do · ban do tro toi ma khong co tep · ban sinh cu."""
+  python scripts/progress.py --plan     # in KE HOACH (viec chua xong) ra man hinh — lenh `start` goi (Andy #1761 "khong bi quen")
+Kiem: EXP DONE ma bang §0 con "chua chay" / "(dien" · EXP / FID chua co trong ban do · ban do tro toi ma khong co tep · ban sinh cu
+  · ke_hoach: trang_thai sai · tro toi buoc / EXP / FID khong co · viec chua xong thieu `ai` / `tiep_theo`."""
 import html
 import re
 import sys
@@ -22,6 +24,8 @@ HEAD = re.compile(r"Version: (v[\d.]+) \| Status: (\w+).*?\| Date: (\d{4}-\d{2}-
 STALE_RE = re.compile(r"chưa chạy|\(điền", re.I)
 LINK = re.compile(r"\[([^\]]+)\]\([^)]+\)")
 STATE = {"ok": ("✅", "đã làm, có số"), "mot_phan": ("⚠️", "một phần / số yếu"), "chua": ("❌", "chưa làm")}
+PLAN_STATE = {"dang": ("▶", "đang làm"), "tiep": ("⏭", "làm tiếp"), "cho_andy": ("⏳", "chờ Andy"),
+              "sau": ("…", "sau"), "xong": ("✅", "xong")}
 
 
 def _clean(s, n=260):
@@ -80,7 +84,19 @@ def problems(docs, pmap):
     out += [f"pipeline_map: {c} không có tệp" for c in sorted(used) if c not in docs]
     out += [f"pipeline_map: bước {b['id']} trang_thai '{b['trang_thai']}' sai" for t in pmap["tang"] for b in t["buoc"]
             if b["trang_thai"] not in STATE]
+    steps = {b["id"] for t in pmap["tang"] for b in t["buoc"]}
+    for k in pmap.get("ke_hoach", []):
+        if k.get("trang_thai") not in PLAN_STATE:
+            out.append(f"ke_hoach {k.get('id')}: trang_thai '{k.get('trang_thai')}' sai")
+        out += [f"ke_hoach {k.get('id')}: bước {s} không có" for s in k.get("buoc", []) if s not in steps]
+        out += [f"ke_hoach {k.get('id')}: {c} không có tệp" for c in k.get("lien_quan", []) if c not in docs]
+        if k.get("trang_thai") != "xong" and not (k.get("ai") and k.get("tiep_theo")):
+            out.append(f"ke_hoach {k.get('id')}: việc chưa xong phải có `ai` + `tiep_theo`")
     return out
+
+
+def open_plan(pmap):
+    return [k for k in pmap.get("ke_hoach", []) if k["trang_thai"] != "xong"]
 
 
 def counts(docs):
@@ -97,6 +113,14 @@ def build_md(docs, pmap):
     out = [BEGIN, "", f"### Tổng (tự đếm từ README — đến {c['date']})",
            f"FID: **{c['fid_ok']} / {c['fid']} APPROVED** · EXP: **{c['exp_done']} DONE** · {c['exp_appr']} APPROVED (đang chạy) · "
            f"{c['exp_draft']} DRAFT · {c['exp_sup']} SUPERSEDED (tổng {c['exp']})", ""]
+    if pmap.get("ke_hoach"):
+        out += [f"### Kế hoạch — việc tiếp (configs/pipeline_map.yaml `ke_hoach`, cập nhật {pmap.get('ke_hoach_ngay', '?')})",
+                "| # | Việc | | Ai | Bước tiếp theo / điều kiện | Liên quan |", "|---|---|---|---|---|---|"]
+        for k in pmap["ke_hoach"]:
+            rel = " · ".join(k.get("lien_quan", []) + k.get("buoc", [])) or "—"
+            out.append(f"| {k['id']} | {k['viec']} | {PLAN_STATE[k['trang_thai']][0]} {PLAN_STATE[k['trang_thai']][1]} | "
+                       f"{k.get('ai', '—')} | {k.get('tiep_theo', '—')} | {rel} |".replace("\n", " "))
+        out.append("")
     for t in pmap["tang"]:
         n = {k: sum(b["trang_thai"] == k for b in t["buoc"]) for k in STATE}
         out += [f"### {t['ten']}", f"✅ {n['ok']} · ⚠️ {n['mot_phan']} · ❌ {n['chua']} bước", "",
@@ -154,6 +178,21 @@ def build_html(docs, pmap):
              f'<div class="tile"><b>{c["exp_done"]}</b><span>thí nghiệm DONE</span></div>'
              f'<div class="tile"><b>{c["exp_appr"]}</b><span>đang chạy (APPROVED)</span></div>'
              f'<div class="tile"><b>{c["exp_draft"]}</b><span>DRAFT chưa chạy</span></div></div>']
+    if pmap.get("ke_hoach"):
+        n = {s: sum(k["trang_thai"] == s for k in pmap["ke_hoach"]) for s in PLAN_STATE}
+        parts.append(f'<section><h2>Kế hoạch — việc tiếp</h2><div class="counts">cập nhật {e(str(pmap.get("ke_hoach_ngay", "?")))} · '
+                     + " · ".join(f'{PLAN_STATE[s][0]} {n[s]} {PLAN_STATE[s][1]}' for s in PLAN_STATE)
+                     + '</div><div class="tbl"><table><thead><tr><th>#</th><th>Việc</th><th>Trạng thái</th><th>Ai</th>'
+                     '<th>Bước tiếp theo / điều kiện</th><th>Liên quan</th></tr></thead><tbody>')
+        for k in pmap["ke_hoach"]:
+            s = k["trang_thai"]
+            cls = {"xong": "ok", "dang": "mot_phan", "tiep": "mot_phan", "cho_andy": "chua", "sau": ""}[s]
+            rel = "<br>".join(f'<span class="code">{e(x)}</span>' + (f' <span class="st">{e(docs[x]["version"])} {e(docs[x]["status"])}</span>'
+                                                                   if x in docs else "") for x in k.get("lien_quan", [])) or "—"
+            parts.append(f'<tr class="{cls}"><td class="code">{e(k["id"])}</td><td class="step">{e(k["viec"])}</td>'
+                         f'<td><span class="pill {cls}">{PLAN_STATE[s][0]} {e(PLAN_STATE[s][1])}</span></td><td>{e(k.get("ai", "—"))}</td>'
+                         f'<td class="note">{e(k.get("tiep_theo", "—"))}</td><td>{rel}</td></tr>')
+        parts.append("</tbody></table></div></section>")
     for t in pmap["tang"]:
         n = {k: sum(b["trang_thai"] == k for b in t["buoc"]) for k in STATE}
         parts.append(f'<section><h2>{e(t["ten"])}</h2><div class="counts">✅ {n["ok"]} đã làm · ⚠️ {n["mot_phan"]} một phần · '
@@ -205,6 +244,12 @@ def run(check=False):
 
 
 if __name__ == "__main__":
+    if "--plan" in sys.argv:
+        pm = yaml.safe_load(MAP.read_text(encoding="utf-8"))
+        print(f"KE HOACH (pipeline_map.yaml, cap nhat {pm.get('ke_hoach_ngay', '?')}) — viec chua xong:")
+        for k in open_plan(pm):
+            print(f"  {PLAN_STATE[k['trang_thai']][0]} {k['id']} [{k['ai']}] {k['viec']} -> {k['tiep_theo']}")
+        sys.exit(0)
     chk = "--check" in sys.argv
     errs = run(check=chk)
     for x in errs:

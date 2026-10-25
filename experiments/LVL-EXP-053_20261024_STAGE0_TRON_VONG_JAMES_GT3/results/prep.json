@@ -1,0 +1,110 @@
+{
+ "at": "2026-10-25T18:44:38+00:00",
+ "thuoc": {
+  "chinh": {
+   "sha256": "d4150b192036867e1ab946fbb1d5ad8311caf8f22da7b48fb9bcd440c9f1ec4c",
+   "n_box": 262,
+   "kinds": {
+    "defect": 254,
+    "nuisance": 7,
+    "ignore": 1
+   }
+  },
+  "kem": {
+   "sha256": "97dd9ca7bb3c47137ec3bafc6a523a57d1d8fdc5930bbbbfa2d34065597d4d9f",
+   "box_id_chung_giu_nguyen": 121
+  }
+ },
+ "n_images": 24,
+ "n_units_group_id": 24,
+ "class_card": {
+  "ontology_version": "1.5",
+  "config_hash": "7ecba2c9b221a971987db483ce172200b2dc3669b5d0483a171150faf95e18d9"
+ },
+ "anh_mau": {
+  "A-cu": {
+   "n_anh": 53,
+   "n_box": 220,
+   "theo_lop": {
+    "crushed": {
+     "box": 91,
+     "anh": 40
+    },
+    "deposit": {
+     "box": 22,
+     "anh": 15
+    },
+    "long_scratch": {
+     "box": 76,
+     "anh": 33
+    },
+    "other": {
+     "box": 30,
+     "anh": 16
+    },
+    "welded_strand": {
+     "box": 1,
+     "anh": 1
+    }
+   }
+  },
+  "A-moi": {
+   "n_anh": 112,
+   "n_box": 679,
+   "theo_lop": {
+    "crushed": {
+     "box": 250,
+     "anh": 80
+    },
+    "deposit": {
+     "box": 57,
+     "anh": 31
+    },
+    "discoloration": {
+     "box": 13,
+     "anh": 13
+    },
+    "long_scratch": {
+     "box": 145,
+     "anh": 65
+    },
+    "mold": {
+     "box": 147,
+     "anh": 37
+    },
+    "other": {
+     "box": 31,
+     "anh": 17
+    },
+    "shadow": {
+     "box": 21,
+     "anh": 15
+    },
+    "welded_strand": {
+     "box": 15,
+     "anh": 9
+    }
+   }
+  }
+ },
+ "ro": {
+  "A-cu": {
+   "chung_anh": 0,
+   "chung_group_id": 0,
+   "chung_video": "12 / 13"
+  },
+  "A-moi": {
+   "chung_anh": 0,
+   "chung_group_id": 0,
+   "chung_video": "12 / 13"
+  }
+ },
+ "N2": {
+  "n_box": 66,
+  "nguon": {
+   "props": "runs/LVL-EXP-044/f85_props_s45.json",
+   "qwen": "runs/LVL-EXP-044/qwen_f85_s45.jsonl",
+   "top_k": 3
+  }
+ }
+}
