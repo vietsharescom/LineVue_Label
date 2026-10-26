@@ -195,8 +195,10 @@ def gpt(price, confirm):
     print(f"can goi API: {todo} luot (da cache {2 * len(ids) - todo})", flush=True)
     if todo and not confirm:
         raise SystemExit("them --confirm-cost de goi API (tran tong N1 = %.2f USD)" % C["nguon"]["N1"]["cost_cap_usd"])
+    tok_cap = int(C["nguon"]["N1"]["token_cap"])
     if todo and not price:
-        raise SystemExit("DUNG: chua co gia token {in_per_mtok, out_per_mtok} — Andy cung cap (khong doan gia, gpt_region)")
+        # khong doan gia (gpt_region): tran theo TOKEN thay USD (Andy #1771 "DUYET NHIEU LA DU") — chi phi that doc o hoa don
+        print(f"khong co gia token -> tran {tok_cap} token tong (vao + ra); usd trong ban ghi = 0 (chua quy doi)", flush=True)
     client = None
     if todo:
         sys.path.insert(0, str(ROOT / C["nguon"]["N1"]["exp037_dir"]))
@@ -205,8 +207,18 @@ def gpt(price, confirm):
         from openai import OpenAI
         client = OpenAI()
     cap, spent, out = float(C["nguon"]["N1"]["cost_cap_usd"]), 0.0, {}
+    used = {"tok": 0, "max_call": int(C["nguon"]["N1"]["est_tokens_per_call"])}
+
+    def capped(cfg, jpeg):
+        if used["tok"] + used["max_call"] > tok_cap:            # dung TRUOC luot goi (uoc luot toi = lon nhat da gap)
+            raise SystemExit(f"DUNG: da dung {used['tok']} + uoc {used['max_call']} > tran {tok_cap} token")
+        r = gr.call_openai(client, cfg, jpeg)
+        t = r["tokens_in"] + r["tokens_out"]
+        used["tok"] += t
+        used["max_call"] = max(used["max_call"], t)
+        return r
     for arm, cfg in cfgs.items():
-        run = gr.Runner(cfg, cache, (lambda jpeg, cfg=cfg: gr.call_openai(client, cfg, jpeg)), price=price or {"in_per_mtok": 0, "out_per_mtok": 0},
+        run = gr.Runner(cfg, cache, (lambda jpeg, cfg=cfg: capped(cfg, jpeg)), price=price or {"in_per_mtok": 0, "out_per_mtok": 0},
                         est_call_usd=0.006, cost_cap_usd=max(cap - spent, 1e-9))
         preds, unread = {}, 0
         for i in ids:
@@ -223,8 +235,12 @@ def gpt(price, confirm):
         out[arm] = {"preds": preds, "unreadable": unread, "spent_usd": round(run.spent, 4), "n_api": run.n_api, "config": cfg}
         _write(RUNS / f"{arm.lower().replace('-', '_')}.json", out[arm])
         print(f"{arm}: {sum(len(v) for v in preds.values())} box · khong doc {unread} · {run.n_api} luot API · {run.spent:.4f} USD", flush=True)
+    toks = [r for r in _jl(cache)]
     _write(RES / "gpt.json", {"at": _now(), **{a: {k: v for k, v in o.items() if k not in ("preds", "config")} for a, o in out.items()},
-                              "tong_usd": round(spent, 4)})
+                              "tong_usd": round(spent, 4) if price else None,
+                              "token": {"vao": sum(r["tokens_in"] for r in toks), "ra": sum(r["tokens_out"] for r in toks),
+                                        "tran": tok_cap, "luot_cache": len(toks)},
+                              "ghi_chu": None if price else "khong co gia token — tran theo token; chi phi that xem hoa don OpenAI"})
 
 
 # ----------------------------------------------------------------------------- merge [CPU]
@@ -351,6 +367,140 @@ def name():
     save_emb(have)
 
 
+# ----------------------------------------------------------------------------- push_mark / pull_mark [CVAT]
+MARK_TASK, MARK = RUNS / "mark_task.json", RUNS / "mark.json"
+DAT = ["chua_xet", "dat", "khong_dat"]
+
+
+def _cvat_mask(m):
+    """mask numpy -> points shape 'mask' CVAT (RLE theo hang trong bbox + [l, t, r, b]) — nhu scripts/cvat_roundtrip.py (T4 PASS)."""
+    ys, xs = np.nonzero(m)
+    l, t, r, b = int(xs.min()), int(ys.min()), int(xs.max()), int(ys.max())
+    flat = m[t:b + 1, l:r + 1].astype(np.uint8).ravel()
+    ch = np.flatnonzero(np.diff(flat)) + 1
+    edges = np.concatenate([[0], ch, [len(flat)]])
+    runs = list(np.diff(edges))
+    if flat[0] == 1:
+        runs = [0] + runs
+    return [float(x) for x in runs] + [float(l), float(t), float(r), float(b)]
+
+
+def mark_items():
+    """Andy #1771 (chon cach 1): moi box nhap (N1-P0 / N1-P1 / N2, khac nhau) CHAM vet + 48 box Andy chon ngau nhien trai lop (seed)."""
+    g = thuoc("chinh")
+    items, seen = [], {}
+    for s in ("N1-P0", "N1-P1", "N2"):
+        for i, v in (load_source(s) or {}).items():
+            D = [b for b in g["boxes"][i] if b["kind"] == "defect"]
+            for p in v:
+                k = _bkey(i, p["box"])
+                if k in seen:
+                    seen[k]["nguon"].append(s)
+                elif any(s0.touch(p["box"], b["bbox"]) for b in D):
+                    seen[k] = {"key": k, "image_id": i, "box": p["box"], "nguon": [s]}
+                    items.append(seen[k])
+    rng = np.random.default_rng(C["seed"])
+    by = {}
+    for i in g["images"]:
+        for b in g["boxes"][i]:
+            if b["kind"] == "defect":
+                by.setdefault(b["lop"], []).append({"key": _bkey(i, b["bbox"]), "image_id": i, "box": b["bbox"], "nguon": ["ANDY"], "lop": b["lop"]})
+    for c in by:
+        by[c] = [by[c][t] for t in rng.permutation(len(by[c]))]
+    pick, n = [], int(C["danh_dau"]["mau_box_andy"])
+    while len(pick) < n and any(by.values()):                       # vong tron theo lop -> lop it van co mat
+        for c in sorted(by):
+            if by[c] and len(pick) < n:
+                pick.append(by[c].pop())
+    return items + [x for x in pick if x["key"] not in seen]
+
+
+def push_mark():
+    from cvat_sdk.api_client import models
+    from cvat_sdk.core.proxies.tasks import ResourceType
+
+    from lvl.cvat_client import connect
+    from lvl.geometry import decode_rle
+    if MARK_TASK.exists():
+        raise SystemExit("da co task danh dau — khong tao lai")
+    sam = {r["key"]: r for r in _jl(RUNS / "sam3.jsonl")}
+    items = mark_items()
+    miss = [x["key"] for x in items if x["key"] not in sam]
+    if miss:
+        raise SystemExit(f"DUNG: {len(miss)} box chua co mask (chay lai sam3)")
+    mf, ids = manifest(), thuoc("chinh")["images"]
+    fr = {i: f for f, i in enumerate(ids)}
+    client, org, ver = connect()
+    sel = lambda n: models.AttributeRequest(name=n, mutable=True, input_type="select", default_value="chua_xet", values=DAT)  # noqa: E731
+    mid = models.AttributeRequest(name="mid", mutable=False, input_type="text", default_value="", values=[""])
+    labs = [models.PatchedLabelRequest(name="kiem", type="mask", attributes=[mid, sel("mask_dat"), sel("obb_dat")]),
+            models.PatchedLabelRequest(name="obb", type="rectangle", attributes=[
+                models.AttributeRequest(name="mid", mutable=False, input_type="text", default_value="", values=[""])])]
+    name = f"linevue-exp053-danh-dau-mask-obb-{datetime.now(timezone.utc).strftime('%Y%m%d-%H%M%S')}"
+    task = client.tasks.create_from_data(spec=models.TaskWriteRequest(name=name, labels=labs), resource_type=ResourceType.LOCAL,
+                                         resources=[str(image_path(mf, i)) for i in ids],
+                                         data_params={"image_quality": 100, "sorting_method": "predefined"})
+    L = {l.name: l for l in task.get_labels()}
+    A = {(l.name, a.name): a.id for l in L.values() for a in l.attributes}
+    shapes, auto = [], {}
+    for n, x in enumerate(items):
+        x["mid"] = f"m{n:03d}"
+        r = sam[x["key"]]
+        if not r["mask_rle"]:
+            auto[x["key"]] = {"mask_ok": False, "obb_ok": False, "ly_do": "mask rong"}
+            continue
+        m = decode_rle(r["mask_rle"])
+        shapes.append(models.LabeledShapeRequest(type="mask", frame=fr[x["image_id"]], label_id=L["kiem"].id, points=_cvat_mask(m),
+                                                 attributes=[models.AttributeValRequest(spec_id=A[("kiem", "mid")], value=x["mid"])]))
+        o = r["obb"]
+        shapes.append(models.LabeledShapeRequest(type="rectangle", frame=fr[x["image_id"]], label_id=L["obb"].id, rotation=o["theta"],
+                                                 points=[o["cx"] - o["w"] / 2, o["cy"] - o["h"] / 2, o["cx"] + o["w"] / 2, o["cy"] + o["h"] / 2],
+                                                 attributes=[models.AttributeValRequest(spec_id=A[("obb", "mid")], value=x["mid"])]))
+    task.set_annotations(models.LabeledDataRequest(shapes=shapes))
+    rec = {"at": _now(), "org": org, "cvat_server": ver, "task_id": task.id, "task": name, "frame_images": ids,
+           "n_items": len(items), "n_nhap": sum(x["nguon"] != ["ANDY"] for x in items), "n_andy": sum(x["nguon"] == ["ANDY"] for x in items),
+           "auto": auto, "items": items, "shapes_dat": len(shapes)}
+    _write(MARK_TASK, rec)
+    print(json.dumps({k: rec[k] for k in ("task_id", "task", "n_items", "n_nhap", "n_andy", "shapes_dat")}, ensure_ascii=False))
+
+
+def pull_mark(confirm):
+    from lvl import stage1
+    from lvl.cvat_client import connect
+    if not confirm:
+        raise SystemExit("can --confirm (Andy bao da danh dau xong)")
+    t = _read(MARK_TASK)
+    client, _, _ = connect()
+    tk = client.tasks.retrieve(t["task_id"])
+    got = stage1.pull_task(client, t["task_id"])
+    by_mid = {s["attributes"].get("mid"): s["attributes"] for s in got["shapes"] if s["label"] == "kiem"}
+    out = dict(t["auto"])
+    for x in t["items"]:
+        if x["key"] in out:
+            continue
+        a = by_mid.get(x["mid"]) or {}
+        out[x["key"]] = {"mask_ok": {"dat": True, "khong_dat": False}.get(a.get("mask_dat")),
+                         "obb_ok": {"dat": True, "khong_dat": False}.get(a.get("obb_dat")), "mid": x["mid"]}
+    n_unrev = sum(v["mask_ok"] is None or v["obb_ok"] is None for v in out.values())
+    _write(MARK, {"pulled_at": _now(), "cvat_updated": str(tk.updated_date), "task_id": t["task_id"], "n": len(out),
+                  "chua_xet": n_unrev, "marks": out})
+    print(json.dumps({"n": len(out), "chua_xet": n_unrev, "cvat_updated": str(tk.updated_date)}))
+
+
+def mask_obb_stats(marks, items):
+    """% dat tach mask / OBB, tach box Andy (tran) / nhap moi nguon. Chua xet -> khong tinh (bao so)."""
+    out = {}
+    for grp in ("ANDY", "N1-P0", "N1-P1", "N2"):
+        ks = [x["key"] for x in items if grp in x["nguon"]]
+        row = {"n": len(ks)}
+        for f in ("mask_ok", "obb_ok"):
+            v = [marks[k][f] for k in ks if k in marks and marks[k][f] is not None]
+            row[f.replace("_ok", "_dat")] = round(sum(v) / len(v), 4) if v else None
+            row[f.replace("_ok", "_n_xet")] = len(v)
+        out["tran (box Andy)" if grp == "ANDY" else grp] = row
+    return out
+
+
 # ----------------------------------------------------------------------------- score [CPU]
 def _knn(Q, bank):
     from lvl.anchors import l2n
@@ -439,11 +589,16 @@ def score():
         import collections as Co
         maj = Co.Counter(t for _, t in q).most_common(1)[0]
         out["ten_oracle"] = {"n_box_andy": len(q), "moc_lop_dong_nhat": {"lop": maj[0], "top1": round(maj[1] / len(q), 4)}, "cau_hinh": orc}
+        marks = _read(MARK)["marks"] if MARK.exists() else {}
+        if marks:
+            out["mask_obb"] = mask_obb_stats(marks, _read(MARK_TASK)["items"])
+            out["mask_obb_chua_xet"] = _read(MARK)["chua_xet"]
         named = {}
         for s, v in srcs.items():
             qs = [(_bkey(i, p["box"]), "_") for i in ids for p in v.get(i, []) if _bkey(i, p["box"]) in emb]
             pred = {r["key"]: r["top3"][0] for r in naming(emb, anch["A-moi"], qs, "all", seed, "knn")}
-            pv = {i: [dict(p, class_id=pred.get(_bkey(i, p["box"]))) for p in v.get(i, [])] for i in ids}
+            pv = {i: [dict(p, class_id=pred.get(_bkey(i, p["box"])), **{f: (marks.get(_bkey(i, p["box"])) or {}).get(f)
+                                                                         for f in ("mask_ok", "obb_ok")}) for p in v.get(i, [])] for i in ids}
             named[s] = s0.score_named(pv, g13)
         out["ten_predicted_box"] = named
     # ten tu do N1 -> quy alias (tang 1, QD 131)
@@ -488,8 +643,9 @@ def record(by, reason, signal, source):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("step", choices=["prep", "gpt", "merge", "sam3", "name", "score", "record"])
+    ap.add_argument("step", choices=["prep", "gpt", "merge", "sam3", "name", "push_mark", "pull_mark", "score", "record"])
     ap.add_argument("--confirm-cost", action="store_true")
+    ap.add_argument("--confirm", action="store_true", help="pull_mark: Andy bao da danh dau xong")
     ap.add_argument("--price-in", type=float, help="USD / 1M token vao (Andy cung cap)")
     ap.add_argument("--price-out", type=float, help="USD / 1M token ra")
     ap.add_argument("--by")
@@ -501,9 +657,11 @@ if __name__ == "__main__":
         pr = C["nguon"]["N1"].get("price") or ({"in_per_mtok": a.price_in, "out_per_mtok": a.price_out}
                                               if a.price_in is not None and a.price_out is not None else None)
         gpt(pr, a.confirm_cost)
+    elif a.step == "pull_mark":
+        pull_mark(a.confirm)
     elif a.step == "record":
         if not (a.by and a.reason and a.signal):
             raise SystemExit("record can --by --reason --signal (nguoi quyet)")
         record(a.by, a.reason, a.signal, a.source)
     else:
-        {"prep": prep, "merge": merge, "sam3": sam3, "name": name, "score": score}[a.step]()
+        {"prep": prep, "merge": merge, "sam3": sam3, "name": name, "push_mark": push_mark, "score": score}[a.step]()

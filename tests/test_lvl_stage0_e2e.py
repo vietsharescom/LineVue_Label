@@ -117,6 +117,7 @@ def test_normalize_name_four_states():
     cl, nd = CFG["classes"], CFG["non_defect"]
     assert normalize_name("Dents", cl, nd) == ("matched", "crushed")
     assert normalize_name("long scratch along the strand", cl, nd) == ("matched", "long_scratch")
+    assert normalize_name("Long scratches", cl, nd) == ("matched", "long_scratch")              # so nhieu -es (EXP-053 #1774)
     assert normalize_name("gouge", cl, nd) == ("needs_visual_classification", None)
     assert normalize_name("dirt", cl, nd) == ("needs_visual_classification", None)           # alias thuoc 2 lop
     assert normalize_name("bird nest", cl, nd) == ("other_flag", "other")

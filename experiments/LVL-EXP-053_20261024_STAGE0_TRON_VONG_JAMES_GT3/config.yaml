@@ -23,8 +23,10 @@ nguon:
     exp037_dir: experiments/LVL-EXP-037_20261019_GPT_LINEVUE_50_ANH
     P0: A-box                                                  # prompt EXP-037 A-box = cau mo tron (khong mo ta loi, khong cau loai tru)
     P1: class_card                                             # domain + detect_prompt (yaml) + cau dinh dang dau ra cua A-box
-    cost_cap_usd: 1.0                                          # QD 130 muc 4
-    price: null                                                # {in_per_mtok, out_per_mtok} USD — Andy cung cap; null -> buoc gpt dung (khong doan gia)
+    cost_cap_usd: 5.0                                          # Andy #1772 "5 usd" (truoc: 1.0 — QD 130 muc 4); chi ap khi co gia token
+    price: null                                                # {in_per_mtok, out_per_mtok} USD neu co; null -> chan theo token (khong doan gia)
+    token_cap: 250000                                          # Andy #1771: tran tong token vao + ra (~2,4 x uoc 48 luot theo EXP-038 V0)
+    est_tokens_per_call: 2166                                  # EXP-038 V0: TB 1.959 vao + 207 ra / luot (gpt_crop.jsonl 50 luot)
   N2:                                                          # EXP-044 §4d "P1 V1-rank top3" (QD 112 / 113)
     props: runs/LVL-EXP-044/f85_props_s45.json
     qwen: runs/LVL-EXP-044/qwen_f85_s45.jsonl
@@ -41,6 +43,8 @@ goi_ten:
   method: S-knn
   logistic: {C: 1.0, class_weight: balanced, max_iter: 2000}
   K: [1, 3, 5, 10, all]
+danh_dau:                                                      # Andy #1771 chon cach 1: moi nhap CHAM vet + mau box Andy (tran)
+  mau_box_andy: 48                                             # chon ngau nhien seed, vong tron theo lop
 cham:
   n_boot: 2000
   bootstrap_unit: group_id

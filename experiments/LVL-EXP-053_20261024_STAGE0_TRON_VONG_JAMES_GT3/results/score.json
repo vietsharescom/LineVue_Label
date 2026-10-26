@@ -1,0 +1,1461 @@
+{
+ "scored_at": "2026-10-25T19:32:07+00:00",
+ "prep": {
+  "at": "2026-10-25T18:44:38+00:00",
+  "thuoc": {
+   "chinh": {
+    "sha256": "d4150b192036867e1ab946fbb1d5ad8311caf8f22da7b48fb9bcd440c9f1ec4c",
+    "n_box": 262,
+    "kinds": {
+     "defect": 254,
+     "nuisance": 7,
+     "ignore": 1
+    }
+   },
+   "kem": {
+    "sha256": "97dd9ca7bb3c47137ec3bafc6a523a57d1d8fdc5930bbbbfa2d34065597d4d9f",
+    "box_id_chung_giu_nguyen": 121
+   }
+  },
+  "n_images": 24,
+  "n_units_group_id": 24,
+  "class_card": {
+   "ontology_version": "1.5",
+   "config_hash": "7ecba2c9b221a971987db483ce172200b2dc3669b5d0483a171150faf95e18d9"
+  },
+  "anh_mau": {
+   "A-cu": {
+    "n_anh": 53,
+    "n_box": 220,
+    "theo_lop": {
+     "crushed": {
+      "box": 91,
+      "anh": 40
+     },
+     "deposit": {
+      "box": 22,
+      "anh": 15
+     },
+     "long_scratch": {
+      "box": 76,
+      "anh": 33
+     },
+     "other": {
+      "box": 30,
+      "anh": 16
+     },
+     "welded_strand": {
+      "box": 1,
+      "anh": 1
+     }
+    }
+   },
+   "A-moi": {
+    "n_anh": 112,
+    "n_box": 679,
+    "theo_lop": {
+     "crushed": {
+      "box": 250,
+      "anh": 80
+     },
+     "deposit": {
+      "box": 57,
+      "anh": 31
+     },
+     "discoloration": {
+      "box": 13,
+      "anh": 13
+     },
+     "long_scratch": {
+      "box": 145,
+      "anh": 65
+     },
+     "mold": {
+      "box": 147,
+      "anh": 37
+     },
+     "other": {
+      "box": 31,
+      "anh": 17
+     },
+     "shadow": {
+      "box": 21,
+      "anh": 15
+     },
+     "welded_strand": {
+      "box": 15,
+      "anh": 9
+     }
+    }
+   }
+  },
+  "ro": {
+   "A-cu": {
+    "chung_anh": 0,
+    "chung_group_id": 0,
+    "chung_video": "12 / 13"
+   },
+   "A-moi": {
+    "chung_anh": 0,
+    "chung_group_id": 0,
+    "chung_video": "12 / 13"
+   }
+  },
+  "N2": {
+   "n_box": 66,
+   "nguon": {
+    "props": "runs/LVL-EXP-044/f85_props_s45.json",
+    "qwen": "runs/LVL-EXP-044/qwen_f85_s45.jsonl",
+    "top_k": 3
+   }
+  }
+ },
+ "box": {
+  "N1-P0": {
+   "v1.3": {
+    "thuoc": {
+     "version": "1.3",
+     "sha256": "d4150b192036"
+    },
+    "n_images": 24,
+    "n_units": 24,
+    "tam": {
+     "p": 1.0,
+     "r": 0.1496,
+     "f1": 0.2603,
+     "p_ci95": [
+      1.0,
+      1.0
+     ],
+     "r_ci95": [
+      0.0827,
+      0.2331
+     ],
+     "f1_ci95": [
+      0.1527,
+      0.3781
+     ],
+     "p_hit": 43,
+     "p_n": 43,
+     "g_hit": 38,
+     "g_n": 254,
+     "fp_on_shadow": 0,
+     "n_drafts": 43
+    },
+    "iou03": {
+     "tp": 25,
+     "fp": 18,
+     "fn": 229,
+     "precision": 0.5814,
+     "recall": 0.0984,
+     "f1": 0.1684
+    },
+    "drafts_per_image": {
+     "mean": 1.792,
+     "max": 8
+    },
+    "recall_by_class": {
+     "crushed": {
+      "r": 0.2424,
+      "n": 66
+     },
+     "deposit": {
+      "r": 0.0,
+      "n": 46
+     },
+     "discoloration": {
+      "r": 0.5,
+      "n": 4
+     },
+     "long_scratch": {
+      "r": 0.2727,
+      "n": 44
+     },
+     "mold": {
+      "r": 0.0122,
+      "n": 82
+     },
+     "other": {
+      "r": 0.5556,
+      "n": 9
+     },
+     "welded_strand": {
+      "r": 0.6667,
+      "n": 3
+     }
+    }
+   },
+   "v1.2_chung": {
+    "thuoc": {
+     "version": "1.2",
+     "sha256": "97dd9ca7bb3c"
+    },
+    "n_images": 24,
+    "n_units": 24,
+    "tam": {
+     "p": 0.814,
+     "r": 0.2417,
+     "f1": 0.3727,
+     "p_ci95": [
+      0.6249,
+      0.9535
+     ],
+     "r_ci95": [
+      0.1143,
+      0.3817
+     ],
+     "f1_ci95": [
+      0.1982,
+      0.5304
+     ],
+     "p_hit": 35,
+     "p_n": 43,
+     "g_hit": 29,
+     "g_n": 120,
+     "fp_on_shadow": 0,
+     "n_drafts": 43
+    },
+    "iou03": {
+     "tp": 21,
+     "fp": 22,
+     "fn": 99,
+     "precision": 0.4884,
+     "recall": 0.175,
+     "f1": 0.2577
+    },
+    "drafts_per_image": {
+     "mean": 1.792,
+     "max": 8
+    },
+    "recall_by_class": {
+     "crushed": {
+      "r": 0.2407,
+      "n": 54
+     },
+     "deposit": {
+      "r": 0.0,
+      "n": 19
+     },
+     "long_scratch": {
+      "r": 0.2821,
+      "n": 39
+     },
+     "other": {
+      "r": 0.625,
+      "n": 8
+     }
+    }
+   }
+  },
+  "N1-P1": {
+   "v1.3": {
+    "thuoc": {
+     "version": "1.3",
+     "sha256": "d4150b192036"
+    },
+    "n_images": 24,
+    "n_units": 24,
+    "tam": {
+     "p": 1.0,
+     "r": 0.1772,
+     "f1": 0.301,
+     "p_ci95": [
+      1.0,
+      1.0
+     ],
+     "r_ci95": [
+      0.1083,
+      0.2595
+     ],
+     "f1_ci95": [
+      0.1954,
+      0.4121
+     ],
+     "p_hit": 51,
+     "p_n": 51,
+     "g_hit": 45,
+     "g_n": 254,
+     "fp_on_shadow": 0,
+     "n_drafts": 51
+    },
+    "iou03": {
+     "tp": 28,
+     "fp": 23,
+     "fn": 226,
+     "precision": 0.549,
+     "recall": 0.1102,
+     "f1": 0.1836
+    },
+    "drafts_per_image": {
+     "mean": 2.125,
+     "max": 11
+    },
+    "recall_by_class": {
+     "crushed": {
+      "r": 0.2424,
+      "n": 66
+     },
+     "deposit": {
+      "r": 0.0435,
+      "n": 46
+     },
+     "discoloration": {
+      "r": 0.75,
+      "n": 4
+     },
+     "long_scratch": {
+      "r": 0.3636,
+      "n": 44
+     },
+     "mold": {
+      "r": 0.0122,
+      "n": 82
+     },
+     "other": {
+      "r": 0.5556,
+      "n": 9
+     },
+     "welded_strand": {
+      "r": 0.6667,
+      "n": 3
+     }
+    }
+   },
+   "v1.2_chung": {
+    "thuoc": {
+     "version": "1.2",
+     "sha256": "97dd9ca7bb3c"
+    },
+    "n_images": 24,
+    "n_units": 24,
+    "tam": {
+     "p": 0.8431,
+     "r": 0.2833,
+     "f1": 0.4241,
+     "p_ci95": [
+      0.6765,
+      0.963
+     ],
+     "r_ci95": [
+      0.1478,
+      0.4224
+     ],
+     "f1_ci95": [
+      0.2481,
+      0.5735
+     ],
+     "p_hit": 43,
+     "p_n": 51,
+     "g_hit": 34,
+     "g_n": 120,
+     "fp_on_shadow": 0,
+     "n_drafts": 51
+    },
+    "iou03": {
+     "tp": 24,
+     "fp": 27,
+     "fn": 96,
+     "precision": 0.4706,
+     "recall": 0.2,
+     "f1": 0.2807
+    },
+    "drafts_per_image": {
+     "mean": 2.125,
+     "max": 11
+    },
+    "recall_by_class": {
+     "crushed": {
+      "r": 0.2407,
+      "n": 54
+     },
+     "deposit": {
+      "r": 0.0526,
+      "n": 19
+     },
+     "long_scratch": {
+      "r": 0.3846,
+      "n": 39
+     },
+     "other": {
+      "r": 0.625,
+      "n": 8
+     }
+    }
+   }
+  },
+  "N2": {
+   "v1.3": {
+    "thuoc": {
+     "version": "1.3",
+     "sha256": "d4150b192036"
+    },
+    "n_images": 24,
+    "n_units": 24,
+    "tam": {
+     "p": 0.697,
+     "r": 0.1378,
+     "f1": 0.2301,
+     "p_ci95": [
+      0.5588,
+      0.8333
+     ],
+     "r_ci95": [
+      0.1053,
+      0.1776
+     ],
+     "f1_ci95": [
+      0.1805,
+      0.2885
+     ],
+     "p_hit": 46,
+     "p_n": 66,
+     "g_hit": 35,
+     "g_n": 254,
+     "fp_on_shadow": 5,
+     "n_drafts": 66
+    },
+    "iou03": {
+     "tp": 7,
+     "fp": 59,
+     "fn": 247,
+     "precision": 0.1061,
+     "recall": 0.0276,
+     "f1": 0.0438
+    },
+    "drafts_per_image": {
+     "mean": 2.75,
+     "max": 3
+    },
+    "recall_by_class": {
+     "crushed": {
+      "r": 0.2424,
+      "n": 66
+     },
+     "deposit": {
+      "r": 0.0652,
+      "n": 46
+     },
+     "discoloration": {
+      "r": 0.75,
+      "n": 4
+     },
+     "long_scratch": {
+      "r": 0.1591,
+      "n": 44
+     },
+     "mold": {
+      "r": 0.0122,
+      "n": 82
+     },
+     "other": {
+      "r": 0.3333,
+      "n": 9
+     },
+     "welded_strand": {
+      "r": 0.6667,
+      "n": 3
+     }
+    }
+   },
+   "v1.2_chung": {
+    "thuoc": {
+     "version": "1.2",
+     "sha256": "97dd9ca7bb3c"
+    },
+    "n_images": 24,
+    "n_units": 24,
+    "tam": {
+     "p": 0.5,
+     "r": 0.2,
+     "f1": 0.2857,
+     "p_ci95": [
+      0.3429,
+      0.6552
+     ],
+     "r_ci95": [
+      0.15,
+      0.2553
+     ],
+     "f1_ci95": [
+      0.2151,
+      0.3558
+     ],
+     "p_hit": 33,
+     "p_n": 66,
+     "g_hit": 24,
+     "g_n": 120,
+     "fp_on_shadow": 2,
+     "n_drafts": 66
+    },
+    "iou03": {
+     "tp": 6,
+     "fp": 60,
+     "fn": 114,
+     "precision": 0.0909,
+     "recall": 0.05,
+     "f1": 0.0645
+    },
+    "drafts_per_image": {
+     "mean": 2.75,
+     "max": 3
+    },
+    "recall_by_class": {
+     "crushed": {
+      "r": 0.2407,
+      "n": 54
+     },
+     "deposit": {
+      "r": 0.1053,
+      "n": 19
+     },
+     "long_scratch": {
+      "r": 0.1538,
+      "n": 39
+     },
+     "other": {
+      "r": 0.375,
+      "n": 8
+     }
+    }
+   }
+  },
+  "N3": {
+   "v1.3": {
+    "thuoc": {
+     "version": "1.3",
+     "sha256": "d4150b192036"
+    },
+    "n_images": 24,
+    "n_units": 24,
+    "tam": {
+     "p": 0.8,
+     "r": 0.2283,
+     "f1": 0.3553,
+     "p_ci95": [
+      0.6813,
+      0.896
+     ],
+     "r_ci95": [
+      0.1692,
+      0.3038
+     ],
+     "f1_ci95": [
+      0.2746,
+      0.4491
+     ],
+     "p_hit": 80,
+     "p_n": 100,
+     "g_hit": 58,
+     "g_n": 254,
+     "fp_on_shadow": 5,
+     "n_drafts": 100
+    },
+    "iou03": {
+     "tp": 29,
+     "fp": 71,
+     "fn": 225,
+     "precision": 0.29,
+     "recall": 0.1142,
+     "f1": 0.1638
+    },
+    "drafts_per_image": {
+     "mean": 4.167,
+     "max": 12
+    },
+    "recall_by_class": {
+     "crushed": {
+      "r": 0.3333,
+      "n": 66
+     },
+     "deposit": {
+      "r": 0.1087,
+      "n": 46
+     },
+     "discoloration": {
+      "r": 1.0,
+      "n": 4
+     },
+     "long_scratch": {
+      "r": 0.4318,
+      "n": 44
+     },
+     "mold": {
+      "r": 0.0122,
+      "n": 82
+     },
+     "other": {
+      "r": 0.5556,
+      "n": 9
+     },
+     "welded_strand": {
+      "r": 0.6667,
+      "n": 3
+     }
+    }
+   },
+   "v1.2_chung": {
+    "thuoc": {
+     "version": "1.2",
+     "sha256": "97dd9ca7bb3c"
+    },
+    "n_images": 24,
+    "n_units": 24,
+    "tam": {
+     "p": 0.66,
+     "r": 0.375,
+     "f1": 0.4783,
+     "p_ci95": [
+      0.4949,
+      0.7864
+     ],
+     "r_ci95": [
+      0.2589,
+      0.4962
+     ],
+     "f1_ci95": [
+      0.3499,
+      0.5959
+     ],
+     "p_hit": 66,
+     "p_n": 100,
+     "g_hit": 45,
+     "g_n": 120,
+     "fp_on_shadow": 2,
+     "n_drafts": 100
+    },
+    "iou03": {
+     "tp": 25,
+     "fp": 75,
+     "fn": 95,
+     "precision": 0.25,
+     "recall": 0.2083,
+     "f1": 0.2273
+    },
+    "drafts_per_image": {
+     "mean": 4.167,
+     "max": 12
+    },
+    "recall_by_class": {
+     "crushed": {
+      "r": 0.3519,
+      "n": 54
+     },
+     "deposit": {
+      "r": 0.1579,
+      "n": 19
+     },
+     "long_scratch": {
+      "r": 0.4615,
+      "n": 39
+     },
+     "other": {
+      "r": 0.625,
+      "n": 8
+     }
+    }
+   }
+  }
+ },
+ "pairs": {
+  "N1-P1 - N1-P0": {
+   "dP": {
+    "obs": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "clear": false
+   },
+   "dR": {
+    "obs": 0.0276,
+    "ci95": [
+     -0.0282,
+     0.0794
+    ],
+    "clear": false
+   },
+   "dF1": {
+    "obs": 0.0407,
+    "ci95": [
+     -0.0409,
+     0.1158
+    ],
+    "clear": false
+   }
+  },
+  "N2 - N1-P0": {
+   "dP": {
+    "obs": -0.303,
+    "ci95": [
+     -0.4412,
+     -0.1667
+    ],
+    "clear": true
+   },
+   "dR": {
+    "obs": -0.0118,
+    "ci95": [
+     -0.0889,
+     0.0582
+    ],
+    "clear": false
+   },
+   "dF1": {
+    "obs": -0.0302,
+    "ci95": [
+     -0.1394,
+     0.0803
+    ],
+    "clear": false
+   }
+  },
+  "N3 - N1-P0": {
+   "dP": {
+    "obs": -0.2,
+    "ci95": [
+     -0.3187,
+     -0.104
+    ],
+    "clear": true
+   },
+   "dR": {
+    "obs": 0.0787,
+    "ci95": [
+     0.0256,
+     0.1346
+    ],
+    "clear": true
+   },
+   "dF1": {
+    "obs": 0.095,
+    "ci95": [
+     0.018,
+     0.1793
+    ],
+    "clear": true
+   }
+  },
+  "N2 - N1-P1": {
+   "dP": {
+    "obs": -0.303,
+    "ci95": [
+     -0.4412,
+     -0.1667
+    ],
+    "clear": true
+   },
+   "dR": {
+    "obs": -0.0394,
+    "ci95": [
+     -0.1157,
+     0.0336
+    ],
+    "clear": false
+   },
+   "dF1": {
+    "obs": -0.0709,
+    "ci95": [
+     -0.177,
+     0.0392
+    ],
+    "clear": false
+   }
+  },
+  "N3 - N1-P1": {
+   "dP": {
+    "obs": -0.2,
+    "ci95": [
+     -0.3187,
+     -0.104
+    ],
+    "clear": true
+   },
+   "dR": {
+    "obs": 0.0512,
+    "ci95": [
+     0.021,
+     0.0887
+    ],
+    "clear": true
+   },
+   "dF1": {
+    "obs": 0.0543,
+    "ci95": [
+     0.0094,
+     0.1111
+    ],
+    "clear": true
+   }
+  },
+  "N3 - N2": {
+   "dP": {
+    "obs": 0.103,
+    "ci95": [
+     0.0496,
+     0.1602
+    ],
+    "clear": true
+   },
+   "dR": {
+    "obs": 0.0906,
+    "ci95": [
+     0.0376,
+     0.1545
+    ],
+    "clear": true
+   },
+   "dF1": {
+    "obs": 0.1252,
+    "ci95": [
+     0.0549,
+     0.2041
+    ],
+    "clear": true
+   }
+  }
+ },
+ "N0": "HOAN (QD 131)",
+ "ten_oracle": {
+  "n_box_andy": 254,
+  "moc_lop_dong_nhat": {
+   "lop": "mold",
+   "top1": 0.3228
+  },
+  "cau_hinh": {
+   "A-cu knn K=1": {
+    "n": 254,
+    "n_unsupported_class": 86,
+    "top1": 0.1488,
+    "top3": 0.4881,
+    "macro_top1": 0.1773,
+    "top1_by_class": {
+     "crushed": 0.0606,
+     "deposit": 0.1087,
+     "long_scratch": 0.2727,
+     "other": 0.4444,
+     "welded_strand": 0.0
+    },
+    "confusion": {
+     "long_scratch->welded_strand": 12,
+     "long_scratch->deposit": 9,
+     "other->welded_strand": 3,
+     "other->deposit": 2,
+     "long_scratch->crushed": 8,
+     "deposit->other": 15,
+     "deposit->crushed": 8,
+     "deposit->long_scratch": 14,
+     "crushed->welded_strand": 15,
+     "crushed->long_scratch": 33,
+     "crushed->deposit": 4,
+     "long_scratch->other": 3,
+     "deposit->welded_strand": 4,
+     "crushed->other": 10,
+     "welded_strand->other": 1,
+     "welded_strand->long_scratch": 1,
+     "welded_strand->deposit": 1
+    }
+   },
+   "A-cu knn K=3": {
+    "n": 254,
+    "n_unsupported_class": 86,
+    "top1": 0.2917,
+    "top3": 0.6607,
+    "macro_top1": 0.2163,
+    "top1_by_class": {
+     "crushed": 0.3939,
+     "deposit": 0.2609,
+     "long_scratch": 0.2045,
+     "other": 0.2222,
+     "welded_strand": 0.0
+    },
+    "confusion": {
+     "long_scratch->deposit": 11,
+     "other->welded_strand": 1,
+     "other->crushed": 4,
+     "long_scratch->other": 13,
+     "deposit->other": 14,
+     "deposit->long_scratch": 10,
+     "long_scratch->crushed": 11,
+     "crushed->other": 17,
+     "deposit->crushed": 10,
+     "crushed->long_scratch": 14,
+     "crushed->deposit": 9,
+     "other->deposit": 2,
+     "welded_strand->other": 1,
+     "welded_strand->long_scratch": 1,
+     "welded_strand->deposit": 1
+    }
+   },
+   "A-cu knn K=5": {
+    "n": 254,
+    "n_unsupported_class": 86,
+    "top1": 0.2917,
+    "top3": 0.7024,
+    "macro_top1": 0.234,
+    "top1_by_class": {
+     "crushed": 0.3939,
+     "deposit": 0.2609,
+     "long_scratch": 0.1818,
+     "other": 0.3333,
+     "welded_strand": 0.0
+    },
+    "confusion": {
+     "other->crushed": 3,
+     "long_scratch->other": 16,
+     "deposit->other": 18,
+     "deposit->long_scratch": 8,
+     "long_scratch->deposit": 9,
+     "long_scratch->crushed": 11,
+     "crushed->other": 19,
+     "deposit->crushed": 8,
+     "crushed->long_scratch": 10,
+     "crushed->deposit": 11,
+     "other->deposit": 3,
+     "welded_strand->other": 1,
+     "welded_strand->long_scratch": 1,
+     "welded_strand->deposit": 1
+    }
+   },
+   "A-cu knn K=10": {
+    "n": 254,
+    "n_unsupported_class": 86,
+    "top1": 0.2976,
+    "top3": 0.7143,
+    "macro_top1": 0.2463,
+    "top1_by_class": {
+     "crushed": 0.3182,
+     "deposit": 0.2391,
+     "long_scratch": 0.3409,
+     "other": 0.3333,
+     "welded_strand": 0.0
+    },
+    "confusion": {
+     "other->deposit": 3,
+     "long_scratch->other": 12,
+     "deposit->other": 10,
+     "deposit->long_scratch": 22,
+     "long_scratch->deposit": 7,
+     "long_scratch->crushed": 10,
+     "crushed->other": 18,
+     "crushed->long_scratch": 7,
+     "other->crushed": 3,
+     "crushed->deposit": 20,
+     "deposit->crushed": 3,
+     "welded_strand->long_scratch": 1,
+     "welded_strand->crushed": 1,
+     "welded_strand->deposit": 1
+    }
+   },
+   "A-cu knn K=all": {
+    "n": 254,
+    "n_unsupported_class": 86,
+    "top1": 0.3095,
+    "top3": 0.75,
+    "macro_top1": 0.1873,
+    "top1_by_class": {
+     "crushed": 0.4848,
+     "deposit": 0.0652,
+     "long_scratch": 0.3864,
+     "other": 0.0,
+     "welded_strand": 0.0
+    },
+    "confusion": {
+     "long_scratch->crushed": 20,
+     "other->crushed": 9,
+     "deposit->long_scratch": 27,
+     "crushed->other": 11,
+     "deposit->crushed": 8,
+     "crushed->long_scratch": 20,
+     "deposit->other": 8,
+     "long_scratch->deposit": 2,
+     "long_scratch->other": 5,
+     "welded_strand->other": 2,
+     "crushed->deposit": 3,
+     "welded_strand->long_scratch": 1
+    }
+   },
+   "A-cu logistic K=all": {
+    "n": 254,
+    "n_unsupported_class": 86,
+    "top1": 0.375,
+    "top3": 0.7917,
+    "macro_top1": 0.2344,
+    "top1_by_class": {
+     "crushed": 0.5,
+     "deposit": 0.2174,
+     "long_scratch": 0.4545,
+     "other": 0.0,
+     "welded_strand": 0.0
+    },
+    "confusion": {
+     "long_scratch->deposit": 5,
+     "other->deposit": 4,
+     "other->crushed": 5,
+     "deposit->other": 19,
+     "deposit->long_scratch": 14,
+     "crushed->deposit": 11,
+     "crushed->long_scratch": 10,
+     "long_scratch->other": 4,
+     "long_scratch->crushed": 15,
+     "deposit->crushed": 3,
+     "crushed->other": 12,
+     "welded_strand->long_scratch": 2,
+     "welded_strand->deposit": 1
+    }
+   },
+   "A-cu knn K=all XAO NHAN (sanity)": {
+    "n": 254,
+    "n_unsupported_class": 86,
+    "top1": 0.2738,
+    "top3": 0.8214,
+    "macro_top1": 0.1864,
+    "top1_by_class": {
+     "crushed": 0.3939,
+     "deposit": 0.1087,
+     "long_scratch": 0.3182,
+     "other": 0.1111,
+     "welded_strand": 0.0
+    },
+    "confusion": {
+     "long_scratch->crushed": 23,
+     "other->crushed": 4,
+     "long_scratch->other": 5,
+     "deposit->long_scratch": 25,
+     "deposit->crushed": 12,
+     "deposit->other": 4,
+     "crushed->deposit": 8,
+     "crushed->long_scratch": 29,
+     "long_scratch->deposit": 2,
+     "crushed->other": 3,
+     "welded_strand->deposit": 2,
+     "welded_strand->crushed": 1,
+     "other->long_scratch": 3,
+     "other->deposit": 1
+    }
+   },
+   "A-moi knn K=1": {
+    "n": 254,
+    "n_unsupported_class": 0,
+    "top1": 0.2717,
+    "top3": 0.6102,
+    "macro_top1": 0.338,
+    "top1_by_class": {
+     "crushed": 0.0303,
+     "deposit": 0.5435,
+     "discoloration": 0.5,
+     "long_scratch": 0.1364,
+     "mold": 0.378,
+     "other": 0.1111,
+     "welded_strand": 0.6667
+    },
+    "confusion": {
+     "long_scratch->mold": 17,
+     "long_scratch->other": 10,
+     "other->long_scratch": 2,
+     "other->welded_strand": 3,
+     "deposit->other": 3,
+     "deposit->mold": 8,
+     "deposit->crushed": 4,
+     "mold->deposit": 16,
+     "mold->long_scratch": 7,
+     "long_scratch->discoloration": 2,
+     "crushed->other": 19,
+     "crushed->mold": 8,
+     "crushed->discoloration": 3,
+     "long_scratch->crushed": 1,
+     "long_scratch->deposit": 3,
+     "mold->other": 10,
+     "crushed->welded_strand": 4,
+     "mold->welded_strand": 6,
+     "deposit->long_scratch": 4,
+     "mold->crushed": 10,
+     "long_scratch->welded_strand": 4,
+     "crushed->deposit": 24,
+     "crushed->long_scratch": 6,
+     "other->crushed": 1,
+     "welded_strand->discoloration": 1,
+     "other->deposit": 2,
+     "deposit->discoloration": 2,
+     "discoloration->crushed": 1,
+     "long_scratch->shadow": 1,
+     "mold->discoloration": 2,
+     "discoloration->shadow": 1
+    }
+   },
+   "A-moi knn K=3": {
+    "n": 254,
+    "n_unsupported_class": 0,
+    "top1": 0.311,
+    "top3": 0.7165,
+    "macro_top1": 0.3995,
+    "top1_by_class": {
+     "crushed": 0.3939,
+     "deposit": 0.3696,
+     "discoloration": 0.5,
+     "long_scratch": 0.3864,
+     "mold": 0.1463,
+     "other": 0.3333,
+     "welded_strand": 0.6667
+    },
+    "confusion": {
+     "other->shadow": 2,
+     "other->welded_strand": 2,
+     "deposit->long_scratch": 8,
+     "deposit->welded_strand": 6,
+     "deposit->mold": 11,
+     "mold->deposit": 11,
+     "mold->crushed": 17,
+     "long_scratch->welded_strand": 8,
+     "crushed->other": 15,
+     "long_scratch->discoloration": 2,
+     "long_scratch->mold": 6,
+     "crushed->welded_strand": 6,
+     "mold->welded_strand": 18,
+     "other->long_scratch": 1,
+     "long_scratch->other": 6,
+     "mold->long_scratch": 21,
+     "long_scratch->crushed": 4,
+     "crushed->shadow": 2,
+     "deposit->other": 1,
+     "deposit->crushed": 2,
+     "crushed->long_scratch": 6,
+     "mold->other": 3,
+     "crushed->mold": 6,
+     "crushed->deposit": 5,
+     "welded_strand->mold": 1,
+     "other->crushed": 1,
+     "discoloration->mold": 1,
+     "long_scratch->shadow": 1,
+     "deposit->discoloration": 1,
+     "discoloration->shadow": 1
+    }
+   },
+   "A-moi knn K=5": {
+    "n": 254,
+    "n_unsupported_class": 0,
+    "top1": 0.3465,
+    "top3": 0.7008,
+    "macro_top1": 0.4003,
+    "top1_by_class": {
+     "crushed": 0.3333,
+     "deposit": 0.4565,
+     "discoloration": 0.5,
+     "long_scratch": 0.3182,
+     "mold": 0.3049,
+     "other": 0.2222,
+     "welded_strand": 0.6667
+    },
+    "confusion": {
+     "long_scratch->mold": 9,
+     "long_scratch->deposit": 1,
+     "other->shadow": 2,
+     "other->welded_strand": 2,
+     "deposit->long_scratch": 5,
+     "deposit->mold": 11,
+     "mold->crushed": 13,
+     "long_scratch->welded_strand": 7,
+     "crushed->other": 14,
+     "long_scratch->discoloration": 2,
+     "crushed->welded_strand": 11,
+     "other->long_scratch": 1,
+     "long_scratch->other": 7,
+     "mold->long_scratch": 15,
+     "mold->deposit": 15,
+     "long_scratch->crushed": 4,
+     "deposit->welded_strand": 5,
+     "crushed->shadow": 1,
+     "crushed->mold": 10,
+     "mold->welded_strand": 11,
+     "deposit->crushed": 3,
+     "mold->other": 3,
+     "crushed->deposit": 4,
+     "other->mold": 1,
+     "crushed->long_scratch": 4,
+     "other->crushed": 1,
+     "welded_strand->other": 1,
+     "discoloration->welded_strand": 1,
+     "deposit->discoloration": 1,
+     "discoloration->shadow": 1
+    }
+   },
+   "A-moi knn K=10": {
+    "n": 254,
+    "n_unsupported_class": 0,
+    "top1": 0.2874,
+    "top3": 0.6535,
+    "macro_top1": 0.3685,
+    "top1_by_class": {
+     "crushed": 0.2879,
+     "deposit": 0.4348,
+     "discoloration": 0.5,
+     "long_scratch": 0.2727,
+     "mold": 0.1951,
+     "other": 0.2222,
+     "welded_strand": 0.6667
+    },
+    "confusion": {
+     "long_scratch->crushed": 11,
+     "other->mold": 1,
+     "other->discoloration": 2,
+     "long_scratch->mold": 6,
+     "deposit->other": 3,
+     "deposit->long_scratch": 7,
+     "deposit->mold": 6,
+     "deposit->discoloration": 1,
+     "mold->crushed": 16,
+     "crushed->other": 8,
+     "long_scratch->discoloration": 2,
+     "crushed->long_scratch": 7,
+     "mold->long_scratch": 21,
+     "other->long_scratch": 1,
+     "long_scratch->deposit": 4,
+     "mold->deposit": 19,
+     "long_scratch->other": 4,
+     "long_scratch->welded_strand": 5,
+     "crushed->discoloration": 3,
+     "deposit->welded_strand": 6,
+     "crushed->shadow": 1,
+     "crushed->deposit": 16,
+     "mold->welded_strand": 6,
+     "deposit->crushed": 3,
+     "crushed->mold": 7,
+     "mold->other": 4,
+     "crushed->welded_strand": 5,
+     "other->crushed": 2,
+     "welded_strand->long_scratch": 1,
+     "other->welded_strand": 1,
+     "discoloration->welded_strand": 1,
+     "discoloration->shadow": 1
+    }
+   },
+   "A-moi knn K=all": {
+    "n": 254,
+    "n_unsupported_class": 0,
+    "top1": 0.4055,
+    "top3": 0.8346,
+    "macro_top1": 0.3059,
+    "top1_by_class": {
+     "crushed": 0.5606,
+     "deposit": 0.3478,
+     "discoloration": 0.5,
+     "long_scratch": 0.3182,
+     "mold": 0.4146,
+     "other": 0.0,
+     "welded_strand": 0.0
+    },
+    "confusion": {
+     "long_scratch->crushed": 18,
+     "other->crushed": 5,
+     "other->discoloration": 1,
+     "deposit->long_scratch": 6,
+     "deposit->mold": 10,
+     "deposit->crushed": 14,
+     "mold->crushed": 23,
+     "long_scratch->mold": 9,
+     "crushed->other": 5,
+     "crushed->mold": 10,
+     "crushed->long_scratch": 10,
+     "other->long_scratch": 1,
+     "mold->deposit": 12,
+     "crushed->welded_strand": 1,
+     "crushed->shadow": 1,
+     "mold->welded_strand": 2,
+     "mold->long_scratch": 10,
+     "other->welded_strand": 1,
+     "welded_strand->crushed": 1,
+     "welded_strand->deposit": 1,
+     "other->mold": 1,
+     "mold->other": 1,
+     "welded_strand->long_scratch": 1,
+     "long_scratch->other": 3,
+     "crushed->deposit": 2,
+     "discoloration->crushed": 1,
+     "discoloration->shadow": 1
+    }
+   },
+   "A-moi logistic K=all": {
+    "n": 254,
+    "n_unsupported_class": 0,
+    "top1": 0.4803,
+    "top3": 0.8031,
+    "macro_top1": 0.5369,
+    "top1_by_class": {
+     "crushed": 0.4545,
+     "deposit": 0.5652,
+     "discoloration": 0.75,
+     "long_scratch": 0.3409,
+     "mold": 0.5366,
+     "other": 0.1111,
+     "welded_strand": 1.0
+    },
+    "confusion": {
+     "long_scratch->mold": 6,
+     "long_scratch->crushed": 17,
+     "other->crushed": 3,
+     "other->welded_strand": 3,
+     "deposit->other": 2,
+     "deposit->long_scratch": 7,
+     "mold->other": 3,
+     "mold->crushed": 7,
+     "long_scratch->discoloration": 2,
+     "crushed->long_scratch": 6,
+     "other->mold": 2,
+     "long_scratch->deposit": 1,
+     "mold->deposit": 14,
+     "crushed->welded_strand": 5,
+     "deposit->crushed": 4,
+     "crushed->mold": 8,
+     "mold->welded_strand": 7,
+     "mold->long_scratch": 6,
+     "deposit->mold": 5,
+     "mold->shadow": 1,
+     "crushed->other": 8,
+     "deposit->welded_strand": 1,
+     "long_scratch->welded_strand": 3,
+     "crushed->deposit": 9,
+     "deposit->discoloration": 1,
+     "discoloration->shadow": 1
+    }
+   },
+   "A-moi knn K=all XAO NHAN (sanity)": {
+    "n": 254,
+    "n_unsupported_class": 0,
+    "top1": 0.185,
+    "top3": 0.5945,
+    "macro_top1": 0.1249,
+    "top1_by_class": {
+     "crushed": 0.3485,
+     "deposit": 0.0652,
+     "discoloration": 0.0,
+     "long_scratch": 0.2273,
+     "mold": 0.122,
+     "other": 0.1111,
+     "welded_strand": 0.0
+    },
+    "confusion": {
+     "long_scratch->deposit": 13,
+     "long_scratch->mold": 10,
+     "other->crushed": 5,
+     "deposit->long_scratch": 9,
+     "deposit->welded_strand": 2,
+     "deposit->mold": 12,
+     "deposit->crushed": 17,
+     "mold->deposit": 10,
+     "mold->crushed": 31,
+     "crushed->long_scratch": 14,
+     "crushed->deposit": 7,
+     "long_scratch->crushed": 9,
+     "crushed->shadow": 2,
+     "long_scratch->other": 1,
+     "long_scratch->discoloration": 1,
+     "mold->shadow": 3,
+     "mold->other": 11,
+     "crushed->mold": 15,
+     "crushed->other": 3,
+     "mold->long_scratch": 15,
+     "deposit->discoloration": 1,
+     "welded_strand->mold": 2,
+     "deposit->other": 2,
+     "mold->welded_strand": 2,
+     "welded_strand->deposit": 1,
+     "other->long_scratch": 2,
+     "discoloration->shadow": 1,
+     "discoloration->long_scratch": 2,
+     "crushed->discoloration": 2,
+     "discoloration->crushed": 1,
+     "other->shadow": 1
+    }
+   }
+  }
+ },
+ "ten_predicted_box": {
+  "N1-P0": {
+   "n_defects": 254,
+   "tp_vi_tri_va_lop": 16,
+   "recall_co_lop": 0.063,
+   "macro_recall_co_lop": 0.0725,
+   "recall_by_class": {
+    "crushed": 0.1667,
+    "deposit": 0.0,
+    "discoloration": 0.25,
+    "long_scratch": 0.0909,
+    "mold": 0.0,
+    "other": 0.0,
+    "welded_strand": 0.0
+   },
+   "annotation_hoan_chinh": 0,
+   "ti_le_hoan_chinh": 0.0
+  },
+  "N1-P1": {
+   "n_defects": 254,
+   "tp_vi_tri_va_lop": 15,
+   "recall_co_lop": 0.0591,
+   "macro_recall_co_lop": 0.0693,
+   "recall_by_class": {
+    "crushed": 0.1667,
+    "deposit": 0.0,
+    "discoloration": 0.25,
+    "long_scratch": 0.0682,
+    "mold": 0.0,
+    "other": 0.0,
+    "welded_strand": 0.0
+   },
+   "annotation_hoan_chinh": 0,
+   "ti_le_hoan_chinh": 0.0
+  },
+  "N2": {
+   "n_defects": 254,
+   "tp_vi_tri_va_lop": 13,
+   "recall_co_lop": 0.0512,
+   "macro_recall_co_lop": 0.0756,
+   "recall_by_class": {
+    "crushed": 0.1515,
+    "deposit": 0.0217,
+    "discoloration": 0.0,
+    "long_scratch": 0.0227,
+    "mold": 0.0,
+    "other": 0.0,
+    "welded_strand": 0.3333
+   },
+   "annotation_hoan_chinh": 0,
+   "ti_le_hoan_chinh": 0.0
+  },
+  "N3": {
+   "n_defects": 254,
+   "tp_vi_tri_va_lop": 20,
+   "recall_co_lop": 0.0787,
+   "macro_recall_co_lop": 0.081,
+   "recall_by_class": {
+    "crushed": 0.2273,
+    "deposit": 0.0217,
+    "discoloration": 0.25,
+    "long_scratch": 0.0682,
+    "mold": 0.0,
+    "other": 0.0,
+    "welded_strand": 0.0
+   },
+   "annotation_hoan_chinh": 0,
+   "ti_le_hoan_chinh": 0.0
+  }
+ },
+ "ten_tu_do_N1": {
+  "N1-P0": {
+   "other_flag": 11,
+   "needs_visual_classification": 28,
+   "matched": 4
+  },
+  "N1-P1": {
+   "other_flag": 20,
+   "matched": 28,
+   "needs_visual_classification": 3
+  }
+ },
+ "o5_de_xuat": {
+  "signal": "TECH_INCONCLUSIVE",
+  "source": null,
+  "candidates": [],
+  "reasons": [
+   "nguon qua nguong deu thua ro mot nguon khac — khong nguon nao ro"
+  ]
+ }
+}

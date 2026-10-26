@@ -2,16 +2,15 @@
  "exp": "LVL-EXP-053",
  "command": [
   "python",
-  "experiments/LVL-EXP-053_20261024_STAGE0_TRON_VONG_JAMES_GT3/exp053.py",
-  "prep"
+  "experiments/LVL-EXP-053_20261024_STAGE0_TRON_VONG_JAMES_GT3/phu_bo_mold.py"
  ],
- "git_commit": "6d812a126cd34ae463f5f783782f36ac18d2eab2",
+ "git_commit": "f60aaeed45a337fced589651e61f2dfcff82c976",
  "git_dirty": true,
  "python": "3.11.9",
  "platform": "Windows-10-10.0.26200-SP0",
  "gpu": "NVIDIA GeForce RTX 2060, 6144 MiB",
- "started_utc": "2026-10-25T18:44:37+00:00",
- "log": "runs/LVL-EXP-053/stdout_20261025T184437Z.log",
+ "started_utc": "2026-10-25T20:02:27+00:00",
+ "log": "runs/LVL-EXP-053/stdout_20261025T200227Z.log",
  "exit_code": 0,
- "ended_utc": "2026-10-25T18:44:38+00:00"
+ "ended_utc": "2026-10-25T20:02:30+00:00"
 }

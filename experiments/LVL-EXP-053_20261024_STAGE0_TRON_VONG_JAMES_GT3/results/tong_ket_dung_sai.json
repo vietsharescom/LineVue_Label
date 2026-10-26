@@ -1,0 +1,279 @@
+{
+ "n_vet": 254,
+ "lop": {
+  "crushed": {
+   "n": 66,
+   "N1-P0": {
+    "dung": 16,
+    "sot": 50
+   },
+   "N1-P1": {
+    "dung": 16,
+    "sot": 50
+   },
+   "N2": {
+    "dung": 16,
+    "sot": 50
+   },
+   "N3": {
+    "dung": 22,
+    "sot": 44
+   },
+   "ten_knn": {
+    "dung": 37,
+    "sai": 29,
+    "nham_thanh": {
+     "mold": 10,
+     "long_scratch": 10,
+     "other": 5
+    }
+   },
+   "ten_logistic": {
+    "dung": 30,
+    "sai": 36,
+    "nham_thanh": {
+     "deposit": 9,
+     "mold": 8,
+     "other": 8
+    }
+   }
+  },
+  "long_scratch": {
+   "n": 44,
+   "N1-P0": {
+    "dung": 12,
+    "sot": 32
+   },
+   "N1-P1": {
+    "dung": 16,
+    "sot": 28
+   },
+   "N2": {
+    "dung": 7,
+    "sot": 37
+   },
+   "N3": {
+    "dung": 19,
+    "sot": 25
+   },
+   "ten_knn": {
+    "dung": 14,
+    "sai": 30,
+    "nham_thanh": {
+     "crushed": 18,
+     "mold": 9,
+     "other": 3
+    }
+   },
+   "ten_logistic": {
+    "dung": 15,
+    "sai": 29,
+    "nham_thanh": {
+     "crushed": 17,
+     "mold": 6,
+     "welded_strand": 3
+    }
+   }
+  },
+  "mold": {
+   "n": 82,
+   "N1-P0": {
+    "dung": 1,
+    "sot": 81
+   },
+   "N1-P1": {
+    "dung": 1,
+    "sot": 81
+   },
+   "N2": {
+    "dung": 1,
+    "sot": 81
+   },
+   "N3": {
+    "dung": 1,
+    "sot": 81
+   },
+   "ten_knn": {
+    "dung": 34,
+    "sai": 48,
+    "nham_thanh": {
+     "crushed": 23,
+     "deposit": 12,
+     "long_scratch": 10
+    }
+   },
+   "ten_logistic": {
+    "dung": 44,
+    "sai": 38,
+    "nham_thanh": {
+     "deposit": 14,
+     "crushed": 7,
+     "welded_strand": 7
+    }
+   }
+  },
+  "deposit": {
+   "n": 46,
+   "N1-P0": {
+    "dung": 0,
+    "sot": 46
+   },
+   "N1-P1": {
+    "dung": 2,
+    "sot": 44
+   },
+   "N2": {
+    "dung": 3,
+    "sot": 43
+   },
+   "N3": {
+    "dung": 5,
+    "sot": 41
+   },
+   "ten_knn": {
+    "dung": 16,
+    "sai": 30,
+    "nham_thanh": {
+     "crushed": 14,
+     "mold": 10,
+     "long_scratch": 6
+    }
+   },
+   "ten_logistic": {
+    "dung": 26,
+    "sai": 20,
+    "nham_thanh": {
+     "long_scratch": 7,
+     "mold": 5,
+     "crushed": 4
+    }
+   }
+  },
+  "discoloration": {
+   "n": 4,
+   "N1-P0": {
+    "dung": 2,
+    "sot": 2
+   },
+   "N1-P1": {
+    "dung": 3,
+    "sot": 1
+   },
+   "N2": {
+    "dung": 3,
+    "sot": 1
+   },
+   "N3": {
+    "dung": 4,
+    "sot": 0
+   },
+   "ten_knn": {
+    "dung": 2,
+    "sai": 2,
+    "nham_thanh": {
+     "crushed": 1,
+     "shadow": 1
+    }
+   },
+   "ten_logistic": {
+    "dung": 3,
+    "sai": 1,
+    "nham_thanh": {
+     "shadow": 1
+    }
+   }
+  },
+  "welded_strand": {
+   "n": 3,
+   "N1-P0": {
+    "dung": 2,
+    "sot": 1
+   },
+   "N1-P1": {
+    "dung": 2,
+    "sot": 1
+   },
+   "N2": {
+    "dung": 2,
+    "sot": 1
+   },
+   "N3": {
+    "dung": 2,
+    "sot": 1
+   },
+   "ten_knn": {
+    "dung": 0,
+    "sai": 3,
+    "nham_thanh": {
+     "crushed": 1,
+     "deposit": 1,
+     "long_scratch": 1
+    }
+   },
+   "ten_logistic": {
+    "dung": 3,
+    "sai": 0,
+    "nham_thanh": {}
+   }
+  },
+  "other": {
+   "n": 9,
+   "N1-P0": {
+    "dung": 5,
+    "sot": 4
+   },
+   "N1-P1": {
+    "dung": 5,
+    "sot": 4
+   },
+   "N2": {
+    "dung": 3,
+    "sot": 6
+   },
+   "N3": {
+    "dung": 5,
+    "sot": 4
+   },
+   "ten_knn": {
+    "dung": 0,
+    "sai": 9,
+    "nham_thanh": {
+     "crushed": 5,
+     "discoloration": 1,
+     "long_scratch": 1
+    }
+   },
+   "ten_logistic": {
+    "dung": 1,
+    "sai": 8,
+    "nham_thanh": {
+     "crushed": 3,
+     "welded_strand": 3,
+     "mold": 2
+    }
+   }
+  }
+ },
+ "bao_nham": {
+  "N1-P0": {
+   "nhap": 43,
+   "bao_nham": 0,
+   "tren_bong": 0
+  },
+  "N1-P1": {
+   "nhap": 51,
+   "bao_nham": 0,
+   "tren_bong": 0
+  },
+  "N2": {
+   "nhap": 66,
+   "bao_nham": 20,
+   "tren_bong": 5
+  },
+  "N3": {
+   "nhap": 100,
+   "bao_nham": 20,
+   "tren_bong": 5
+  }
+ }
+}

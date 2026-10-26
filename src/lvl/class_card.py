@@ -262,9 +262,18 @@ def record_card_event(statelog, kind, card, by, authority_level, reason, *, old=
 AMBIGUOUS_DEFAULT = ("gouge", "abrasion", "scratch", "damage", "defect", "wear", "mark")   # FID-018 §2 / §6 vi du; yaml `class_card.ambiguous_terms` ghi de
 
 
+def _sing(w):
+    """So nhieu tieng Anh don gian: scratches -> scratch, dents -> dent; giu 'ss' (abrasion khong doi)."""
+    if len(w) > 4 and w.endswith(("ches", "shes", "xes", "sses")):
+        return w[:-2]
+    if len(w) > 3 and w.endswith("s") and not w.endswith("ss"):
+        return w[:-1]
+    return w
+
+
 def _norm(t):
     t = re.sub(r"[^a-z0-9 ]+", " ", str(t).lower()).strip()
-    return " ".join(w[:-1] if len(w) > 3 and w.endswith("s") and not w.endswith("ss") else w for w in t.split())
+    return " ".join(_sing(w) for w in t.split())
 
 
 def normalize_name(text, classes, non_defect=(), ambiguous=AMBIGUOUS_DEFAULT):

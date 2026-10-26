@@ -37,11 +37,11 @@ tang:
          thieu: "25/10: Class Card v2 khoá để đo, ontology v1.5 (QĐ 119–127): 7 lớp crushed · long_scratch · deposit · mold · discoloration · welded_strand · other + shadow (không phải lỗi); domain = lão hoá ngoài trời (môi trường · hư hại khi sử dụng), khác Hydro. Còn: James / khách xác nhận lớp + cách vẽ box"}
       - {id: l_s0, ten: "S0 tách cáp (Qwen box → SAM 3)", fid: [FID-012], exp: [EXP-022], trang_thai: ok,
          thieu: "882 + 572 ảnh có mask cáp"}
-      - {id: l_qwen_text, ten: "S1 tìm lỗi — Qwen hỏi bằng chữ", fid: [FID-011, FID-017], exp: [EXP-017, EXP-018, EXP-028, EXP-036, EXP-037, EXP-043, EXP-044, EXP-049, EXP-050], trang_thai: mot_phan,
+      - {id: l_qwen_text, ten: "S1 tìm lỗi — Qwen hỏi bằng chữ", fid: [FID-011, FID-017], exp: [EXP-017, EXP-018, EXP-028, EXP-036, EXP-037, EXP-043, EXP-044, EXP-049, EXP-050, EXP-054], trang_thai: mot_phan,
          thieu: "F8 theo RPT-025 v0.3: F8.1 tách đôi (QĐ 106) — bản đồ cũ S3 + S4 + S5: F8.1a Gate INCONCLUSIVE · F8.1b Ranking PASS dev (EXP-048 §4c, GT2); EXP-049 F8.2 few-shot README DRAFT chờ duyệt; EXP-044 (F8.1 trên F3 B0): a FAIL / b INCONCLUSIVE; EXP-043 (F8.3 a) TẠM DỪNG (CA-045); gần đoán mò; EXP-036 prompt Andy (tìm + gọi tên, box → SAM 3): báo lỗi 20 / 20 ảnh, box cả cáp / bu-lông; EXP-028 (A3) chưa chạy; EXP-037 GPT-6.1 Sol: LineVue box trên cáp R 0,64 / FPR 0,28; Hydro box F1 0,69 (point 0,32), hỏi 1 lớp / lượt F1 0,20 — không phân lớp được"}
       - {id: l_qwen_knn, ten: "S1 tìm lỗi — so với ảnh tốt (Qwen-kNN)", fid: [FID-012], exp: [EXP-020, EXP-021, EXP-022, EXP-023, EXP-024, EXP-030, EXP-032], trang_thai: mot_phan,
          thieu: "AUROC trong lượt là thước chính (QĐ 39); chưa chọn biến thể (chờ pointing P0b)"}
-      - {id: l_detector, ten: "S1 tìm lỗi — detector không chữ", fid: [FID-013, FID-017], exp: [EXP-031, EXP-046], trang_thai: ok,
+      - {id: l_detector, ten: "S1 tìm lỗi — detector không chữ", fid: [FID-013, FID-017], exp: [EXP-031, EXP-046, EXP-055], trang_thai: ok,
          thieu: "DINOv2 tốt nhất hiện có; PatchCore vượt 6 GB; kho ảnh lành dựng từ nhãn khách good (nghi lẫn vết) → FID-017 F3 kho B0 / B1 / B2 + ngưỡng hai tầng"}
       - {id: l_loc, ten: "Vị trí (point / OBB / box)", fid: [FID-012], exp: [EXP-024, EXP-032], trang_thai: mot_phan,
          thieu: "CHƯA CÓ SỐ ĐO vị trí — cần vùng tham chiếu (polygon đợt 0 / P0b) → W6 (M4)"}
@@ -80,11 +80,11 @@ ke_hoach:
   - {id: K3, viec: "Thử gọi tên bằng ảnh mẫu (C0 kNN + C1 logistic + đường K; cũ vs + 60 ảnh) — bước con EXP-053", trang_thai: sau,
      ai: "Claude", buoc: [l_names], lien_quan: [EXP-052, EXP-053],
      tiep_theo: "sau khi K2 APPROVED; 0 USD, oracle-box GT3 v1.3"}
-  - {id: K4, viec: "Chạy EXP-053 (N1 GPT · N2 local · N3 gộp → SAM 3 → OBB → tên → chấm)", trang_thai: sau,
+  - {id: K4, viec: "Chạy EXP-053 (N1 GPT · N2 local · N3 gộp → SAM 3 → OBB → tên → chấm)", trang_thai: dang,
      ai: "Claude (Andy ok tiền)", buoc: [l_good, l_sam3], lien_quan: [EXP-053],
      tiep_theo: "K2 APPROVED + Andy ok ~0,6 USD (ước lượng V3); code exp053.py + thêm trạng thái src/lvl/decide.py"}
-  - {id: K5, viec: "Andy đánh dấu mask / OBB đạt / không đạt", trang_thai: sau, ai: "Andy", buoc: [l_sam3, l_loc], lien_quan: [EXP-053],
-     tiep_theo: "sau K4; ~20–30 phút (ước lượng)"}
+  - {id: K5, viec: "Andy đánh dấu mask / OBB đạt / không đạt", trang_thai: cho_andy, ai: "Andy", buoc: [l_sam3, l_loc], lien_quan: [EXP-053],
+     tiep_theo: "CVAT task 43 (24 ảnh, 188 mục: 140 nháp chạm vết + 48 box Andy) — đổi mask_dat / obb_dat trên label `kiem`; xong → exp053.py pull_mark --confirm → score; ~25–35 phút (ước lượng)"}
   - {id: K6, viec: "Ô 5 tín hiệu sớm (PILOT_WITH_DRAFTS / PILOT_MANUAL / TECH_INCONCLUSIVE)", trang_thai: sau, ai: "Claude",
      buoc: [l_good], lien_quan: [FID-018], tiep_theo: "sau K4 + K5; ghi sổ decide.record"}
   - {id: K7, viec: "Pilot M0 tính giờ (30 ảnh, nháp vs vẽ tay)", trang_thai: sau, ai: "Andy", buoc: [l_stage1], lien_quan: [FID-018],
@@ -95,6 +95,9 @@ ke_hoach:
      tiep_theo: "Andy quyết gửi / sửa; mục 5 bảng kế hoạch phải khớp danh sách này"}
   - {id: K10, viec: "Câu hỏi James / khách: lớp (mold, shadow, discoloration, welded), cách vẽ box", trang_thai: cho_andy, ai: "Andy",
      buoc: [l_class], lien_quan: [], tiep_theo: "hỏi trong buổi họp"}
+  - {id: K14, viec: "Tranh luận hết ý RPT-031 (gỡ / nới R1–R9) → cập nhật FID-018 v1.3 → mới code", trang_thai: dang, ai: "Andy + Claude",
+     buoc: [l_good], lien_quan: [FID-018, EXP-054, EXP-055],
+     tiep_theo: "Andy #1793: đã bàn câu 1 (GPT ~2 box) · 2 (may need repair) · 3 (Qwen structural); còn R3–R9 → chốt → FID-018 v1.3 APPROVED → viết lại README EXP-054 / 055 → Andy duyệt → code"}
   - {id: K11, viec: "Alias tầng 2 — fuzzy (sai chính tả / tên gần giống) trong class_card.normalize_name", trang_thai: sau, ai: "Claude",
      buoc: [l_names], lien_quan: [FID-018, EXP-053],
      tiep_theo: "QĐ 131: chỉ làm khi EXP-053 cho thấy tỉ lệ tên GPT rơi vào other_flag / needs_visual_classification cao"}

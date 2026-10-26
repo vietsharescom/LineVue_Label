@@ -1,0 +1,21 @@
+{
+ "at": "2026-10-25T18:57:26+00:00",
+ "N1-P0": {
+  "unreadable": 0,
+  "spent_usd": 0.0,
+  "n_api": 24
+ },
+ "N1-P1": {
+  "unreadable": 0,
+  "spent_usd": 0.0,
+  "n_api": 24
+ },
+ "tong_usd": null,
+ "token": {
+  "vao": 99158,
+  "ra": 11266,
+  "tran": 250000,
+  "luot_cache": 48
+ },
+ "ghi_chu": "khong co gia token — tran theo token; chi phi that xem hoa don OpenAI"
+}
