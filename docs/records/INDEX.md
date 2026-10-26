@@ -53,6 +53,7 @@ Sinh bằng `python scripts/check_docs.py --index` (docs/iso/AIMS_MANUAL.md §4,
 | SES | LVL-SES-20261024-02 — Làm rõ RPT-028 theo pipeline James → dataset LineVue (bản chụp CVAT, sổ mục đích) → lớp LineVue (Class Card v2.1) → FID-018 Stage 0 trọn vòng → CONS-041 |  |  |  | 2026-10-24 | [LVL-SES-20261024-02.md](sessions/2026-10/LVL-SES-20261024-02.md) |
 | SES | LVL-SES-20261025-01 — Kế hoạch theo dõi + bảng dữ liệu task 40–42 → FID-018 v1.2 (GT3 v1.3) → EXP-053 lần A chạy thật → báo cáo + đề xuất gỡ ràng buộc (RPT-031) |  |  |  | 2026-10-25 | [LVL-SES-20261025-01.md](sessions/2026-10/LVL-SES-20261025-01.md) |
 | SES | LVL-SES-20261025-02 — Tranh luận RPT-031 xong → GPT cross-check 5 vòng → FID-018 v1.4 APPROVED → code nền tảng vòng 2 → EXP-056 RF-DETR 2 × 2 trên VALID → RPT-032 |  |  |  | 2026-10-25 | [LVL-SES-20261025-02.md](sessions/2026-10/LVL-SES-20261025-02.md) |
+| SES | LVL-SES-20261026-01 — Chuỗi GPU qua đêm → EXP-054 / 055 chấm xong (cổng A: RF-DETR ô dải cáp thắng N3) → tư vấn CONS-045 (3 AI) → lộ trình tới deploy + FID-018 §3.5 / FID-019 v0.3 |  |  |  | 2026-10-26 | [LVL-SES-20261026-01.md](sessions/2026-10/LVL-SES-20261026-01.md) |
 | DAY | LVL-DAY-20261010 — Báo cáo ngày |  |  |  | 2026-10-10 | [LVL-DAY-20261010.md](daily/2026-10/LVL-DAY-20261010.md) |
 | DAY | LVL-DAY-20261011 — Báo cáo ngày |  |  |  | 2026-10-11 | [LVL-DAY-20261011.md](daily/2026-10/LVL-DAY-20261011.md) |
 | DAY | LVL-DAY-20261017 — Báo cáo ngày 16 – 17/10/2026 |  |  |  | 2026-10-17 | [LVL-DAY-20261017.md](daily/2026-10/LVL-DAY-20261017.md) |
@@ -64,6 +65,7 @@ Sinh bằng `python scripts/check_docs.py --index` (docs/iso/AIMS_MANUAL.md §4,
 | DAY | LVL-DAY-20261023 — Nhật ký ngày 2026-10-23 |  |  |  | 2026-10-23 | [LVL-DAY-20261023.md](daily/2026-10/LVL-DAY-20261023.md) |
 | DAY | LVL-DAY-20261024 — Nhật ký ngày 2026-10-24 |  |  |  | 2026-10-24 | [LVL-DAY-20261024.md](daily/2026-10/LVL-DAY-20261024.md) |
 | DAY | LVL-DAY-20261025 — Nhật ký ngày 2026-10-25 |  |  |  | 2026-10-25 | [LVL-DAY-20261025.md](daily/2026-10/LVL-DAY-20261025.md) |
+| DAY | LVL-DAY-20261026 — Nhật ký ngày 2026-10-26 |  |  |  | 2026-10-26 | [LVL-DAY-20261026.md](daily/2026-10/LVL-DAY-20261026.md) |
 | CONS | LVL-CONS-001 — Cross-check LVL-FID-001 (Pilot): còn sót gì so với đề bài LineVue | v1.0 | DONE |  | 2026-10-11 | [LVL-CONS-001_20261011_FID001_CROSSCHECK.md](consultations/LVL-CONS-001_20261011_FID001_CROSSCHECK.md) |
 | CONS | LVL-CONS-002 — Cross-check LVL-FID-001 v1.0 (GPT): rủi ro phương pháp đo | v1.0 | DONE |  | 2026-10-11 | [LVL-CONS-002_20261011_FID001_CROSSCHECK_GPT.md](consultations/LVL-CONS-002_20261011_FID001_CROSSCHECK_GPT.md) |
 | CONS | LVL-CONS-003 — Cross-check LVL-FID-001 v1.1 (Grok) | v1.0 | DONE |  | 2026-10-11 | [LVL-CONS-003_20261011_FID001_CROSSCHECK_GROK.md](consultations/LVL-CONS-003_20261011_FID001_CROSSCHECK_GROK.md) |
