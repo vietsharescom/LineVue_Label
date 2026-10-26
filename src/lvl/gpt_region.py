@@ -214,25 +214,79 @@ class Runner:
         return {**rec, "cached": False}
 
 
+CABLE_ROI = "Only consider the cable itself; ignore the background, clamps, bolts and support hardware."   # QD 134 — bat buoc
+
+
+def check_prompt(prompt, *, arm=None, approved_arms=None):
+    """FID-018 v1.4 §3.4.2 (4): cau gioi han doi tuong (CABLE_ROI) BAT BUOC moi nhanh; cau loc ngu nghia (bong / natural wear /
+    may need repair) bat / tat — chi nhanh trong danh sach duyet. -> prompt_sha256. Sai -> GptRegionError."""
+    if CABLE_ROI not in prompt:
+        raise GptRegionError(f"prompt nhanh {arm!r} thieu cau chi xet cap (QD 134)")
+    if approved_arms is not None and arm not in approved_arms:
+        raise GptRegionError(f"nhanh {arm!r} khong co trong danh sach duyet {sorted(approved_arms)}")
+    return _sha(prompt.encode())
+
+
+def tile_crops(crop_xyxy, n=1, overlap=0.10):
+    """QD 138 (R4): chia dai cap thanh n doan doc truc dai, chong `overlap` (ti le chieu dai doan). n = 1 -> [crop] (nhu cu).
+    -> [crop_xyxy doan] tat dinh, phu kin dai."""
+    if n <= 1:
+        return [tuple(crop_xyxy)]
+    x0, y0, x1, y1 = crop_xyxy
+    vertical = (y1 - y0) >= (x1 - x0)
+    a, b = (y0, y1) if vertical else (x0, x1)
+    L = b - a
+    seg = L / (n - (n - 1) * overlap)
+    step = seg * (1 - overlap)
+    out = []
+    for k in range(n):
+        s = a + k * step
+        e = b if k == n - 1 else s + seg
+        out.append((x0, s, x1, e) if vertical else (s, y0, e, y1))
+    return [tuple(round(v, 2) for v in c) for c in out]
+
+
 def run_batch(runner, items, *, mode, roles, load_image, prep_hash=None):
     """items: [{image_id, image_sha256, path, crop_xyxy}] · roles {image_id: vai tro} · mode TRAIN_DRAFT / EVAL_LOCKED / DEV_EXPLORE.
+    prep.tiles > 1 (QD 138): moi doan mot luot (khoa cache image_sha256:tK/N), box quy ve anh goc, xep hang xen ke theo doan
+    (hang 1 moi doan truoc), loc "ca cap" + NMS tren CA dai (gop trung mep doan). tiles vang / 1 = nhu cu.
     -> {drafts: [...], blocked: [{image_id, reason}], counts}. Anh bi chan -> khong goi API."""
     drafts, blocked = [], []
     n = {"images": len(items), "api_calls": 0, "cached": 0, "unreadable": 0, "raw": 0, "filtered_whole": 0, "after_nms": 0}
+    nt = int(runner.cfg["prep"].get("tiles", 1))
+    ov = float(runner.cfg["prep"].get("tile_overlap", 0.10))
     for it in items:
         lock = runner.cfg["config_hash"] if mode == "EVAL_LOCKED" else None
         if split_audit.permission(mode, roles.get(it["image_id"]), lock, it.get("locked_hash")) != "allowed":
             blocked.append({"image_id": it["image_id"], "reason": f"{mode} khong cho vai tro {roles.get(it['image_id'])!r}"})
             continue
-        rec = runner.ask(it["image_sha256"], lambda it=it: prepare_image(load_image(it["path"]), it["crop_xyxy"],
-                                                                         runner.cfg["prep"])[0],
-                         meta={"image_id": it["image_id"], "crop_xyxy": list(it["crop_xyxy"])})
-        n["cached" if rec["cached"] else "api_calls"] += 1
-        items_ = parse_answer(rec["raw"])
-        if items_ is None:
-            n["unreadable"] += 1
-            continue
-        boxes = to_image(items_, it["crop_xyxy"])
+        if nt > 1:
+            got, bad = [], 0
+            for t, tc in enumerate(tile_crops(it["crop_xyxy"], nt, ov)):
+                rec = runner.ask(f"{it['image_sha256']}:t{t}/{nt}",
+                                 lambda tc=tc, it=it: prepare_image(load_image(it["path"]), tc, runner.cfg["prep"])[0],
+                                 meta={"image_id": it["image_id"], "crop_xyxy": list(tc), "tile": t})
+                n["cached" if rec["cached"] else "api_calls"] += 1
+                its = parse_answer(rec["raw"])
+                if its is None:
+                    bad += 1
+                    continue
+                got += [{**b, "_t": t} for b in to_image(its, tc)]
+            if bad == nt:
+                n["unreadable"] += 1
+                continue
+            got.sort(key=lambda b: (b["rank"], b["_t"]))                  # xen ke: hang 1 moi doan truoc
+            boxes = [{**b, "rank": r + 1, "tile_rank": b["rank"], "tile": b.pop("_t")} for r, b in enumerate(got)]
+        else:
+            rec = runner.ask(it["image_sha256"], lambda it=it: prepare_image(load_image(it["path"]), it["crop_xyxy"],
+                                                                             runner.cfg["prep"])[0],
+                             meta={"image_id": it["image_id"], "crop_xyxy": list(it["crop_xyxy"])})
+            n["cached" if rec["cached"] else "api_calls"] += 1
+            items_ = parse_answer(rec["raw"])
+            if items_ is None:
+                n["unreadable"] += 1
+                continue
+            boxes = to_image(items_, it["crop_xyxy"])
         pp = postprocess(boxes, it["crop_xyxy"])
         n["raw"] += len(boxes)
         n["filtered_whole"] += len(pp["filtered"])
@@ -252,4 +306,5 @@ def to_drafts(image_id, image_sha256, boxes, *, cfg, prep_hash=None):
 
 
 __all__ = ["SCORE_KIND", "VERSION", "GptRegionError", "CostCapReached", "ModelMismatch", "config_from_run", "config_hash",
-           "prepare_image", "parse_answer", "to_image", "postprocess", "call_openai", "Runner", "run_batch", "to_drafts"]
+           "prepare_image", "parse_answer", "to_image", "postprocess", "call_openai", "Runner", "run_batch", "to_drafts",
+           "CABLE_ROI", "check_prompt", "tile_crops"]
