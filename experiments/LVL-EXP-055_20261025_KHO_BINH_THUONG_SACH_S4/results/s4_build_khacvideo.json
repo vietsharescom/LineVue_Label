@@ -1,0 +1,77 @@
+{
+ "at": "2026-10-26T04:34:10+00:00",
+ "bank": "khacvideo",
+ "n_images": 13,
+ "n_patch": 53248,
+ "n_patch_giu": 23182,
+ "ti_le_bo": 0.5646,
+ "n_memory": 2318,
+ "t_s": 1.8,
+ "vram_peak_mb": 176.0,
+ "cable_from_exp054": [
+  "val_anomaly_old_old_defect_folder_unspecified_idx000161_000161",
+  "val_anomaly_old_old_defect_folder_unspecified_idx000332_000332",
+  "val_anomaly_old_old_defect_folder_unspecified_idx000518_000518",
+  "val_anomaly_old_old_defect_folder_unspecified_idx000532_000532",
+  "val_anomaly_old_old_defect_folder_unspecified_idx000671_000671",
+  "val_anomaly_old_old_defect_folder_unspecified_idx000692_000692",
+  "val_anomaly_old_old_defect_folder_unspecified_idx000875_000875",
+  "val_anomaly_old_old_defect_folder_unspecified_idx000942_000942",
+  "val_anomaly_old_old_defect_folder_unspecified_idx000965_000965",
+  "val_anomaly_old_old_defect_folder_unspecified_idx001108_001108"
+ ],
+ "per_image": {
+  "val_anomaly_old_old_defect_folder_unspecified_idx000161_000161": {
+   "patch": 4096,
+   "giu": 236
+  },
+  "val_anomaly_old_old_defect_folder_unspecified_idx000332_000332": {
+   "patch": 4096,
+   "giu": 858
+  },
+  "val_anomaly_old_old_defect_folder_unspecified_idx000518_000518": {
+   "patch": 4096,
+   "giu": 978
+  },
+  "val_anomaly_old_old_defect_folder_unspecified_idx000532_000532": {
+   "patch": 4096,
+   "giu": 103
+  },
+  "val_anomaly_old_old_defect_folder_unspecified_idx000671_000671": {
+   "patch": 4096,
+   "giu": 1971
+  },
+  "val_anomaly_old_old_defect_folder_unspecified_idx000692_000692": {
+   "patch": 4096,
+   "giu": 1282
+  },
+  "val_anomaly_old_old_defect_folder_unspecified_idx000875_000875": {
+   "patch": 4096,
+   "giu": 2985
+  },
+  "val_anomaly_old_old_defect_folder_unspecified_idx000942_000942": {
+   "patch": 4096,
+   "giu": 502
+  },
+  "val_anomaly_old_old_defect_folder_unspecified_idx000965_000965": {
+   "patch": 4096,
+   "giu": 1882
+  },
+  "val_anomaly_old_old_defect_folder_unspecified_idx001108_001108": {
+   "patch": 4096,
+   "giu": 2153
+  },
+  "val_normal_new_inspection_09_unspecified_f00014331_000283": {
+   "patch": 4096,
+   "giu": 2609
+  },
+  "val_normal_new_inspection_09_unspecified_f00014445_000558": {
+   "patch": 4096,
+   "giu": 3991
+  },
+  "val_normal_new_inspection_09_unspecified_f00014631_000594": {
+   "patch": 4096,
+   "giu": 3632
+  }
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "n_bank_B0": 526,
+ "n_bank_B0v": 390,
+ "n_drop_valid_videos": 136,
+ "cable_from_exp054": [
+  "val_anomaly_new_inspection_22_unspecified_f00011560_000798",
+  "val_anomaly_new_inspection_29_unspecified_f00015095_001008",
+  "val_anomaly_new_inspection_29_unspecified_f00069889_000064"
+ ],
+ "memory": "runs\\LVL-EXP-055\\s4_B1region_khacvideo_memory.pt",
+ "n_memory": 2318,
+ "memory_from_valid_videos": 0,
+ "step": "s4",
+ "set": "valid_B1khacvideo",
+ "valid_sha256": "52f1a1e1531197ee",
+ "n_valid": 15,
+ "valid_videos": [
+  "inspection_15",
+  "inspection_22",
+  "inspection_29"
+ ]
+}

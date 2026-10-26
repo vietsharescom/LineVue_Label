@@ -378,7 +378,7 @@ def rule_2b(cand, base, units_of, *, rule=None, n_boot=2000, seed=0):
         ds.append(_prf_k(_agg(pc[i] for i in pick))[1] - _prf_k(_agg(pb[i] for i in pick))[1])
     fp_c, fp_b = cand["main"]["fp_per_image"], base["main"]["fp_per_image"]
     checks = {"d_recall": rc - rb >= rule["d_recall"],
-              "units": bool(us) and better / len(us) >= rule["maj_units"] - 1e-9,
+              "units": bool(us) and better / len(us) >= rule["maj_units"] - 1e-6,   # CA-063: config ghi 0.6666667 > 2/3
               "precision": cand["main"]["p"] >= rule["p_min"],
               "fp_budget": fp_c <= rule["fp_ratio"] * fp_b if fp_b > 0 else fp_c == 0}
     return {"label": "PROVISIONAL_WINNER" if all(checks.values()) else "INCONCLUSIVE", "checks": checks,

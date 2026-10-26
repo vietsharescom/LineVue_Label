@@ -127,6 +127,16 @@ def test_normalize_name_four_states():
     assert normalize_name("Rust patch", boiler) == ("matched", "corrosion")                  # doi khach khong sua code
 
 
+def test_alias_r9_scrape_scraping_long_scratch_ontology_kept():                 # FID-018 §3.4.3 R9 · QD 141 / 143
+    import yaml
+    P = yaml.safe_load((Path(__file__).resolve().parents[1] / "configs" / "projects" / "linevue.project.yaml").read_text(encoding="utf-8"))
+    cl, nd = P["classes"], P.get("non_defect") or []
+    for t in ("scrape", "Scraping", "scraping marks", "scrape along strand"):
+        assert normalize_name(t, cl, nd) == ("matched", "long_scratch"), t
+    assert normalize_name("gouge", cl, nd)[0] != "matched"                                   # mo ho — khong them
+    assert P["class_card"]["ontology_version"] == "1.5"                                      # alias dong nghia khong tang ontology
+
+
 def test_yaml_linevue_maps():
     p = yaml.safe_load((ROOT / "configs/projects/linevue.project.yaml").read_text(encoding="utf-8"))
     ren, nd = s0.class_maps(p)

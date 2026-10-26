@@ -1,5 +1,5 @@
 # LVL-EXP-056 — RF-DETR Small 2 × 2 {1 lớp, nhiều lớp} × {cả ảnh 512, ô dải cáp gần × 1} trên nhãn LineVue `train_fit` — chọn trên VALID_SELECTION, GT3 chấm một lần
-ID: LVL-EXP-056 | Version: v0.2 | Status: APPROVED | Date: 2026-10-25
+ID: LVL-EXP-056 | Version: v0.3 | Status: APPROVED | Date: 2026-10-26
 Truy vết: SRS-ST2-001 · SRS-P1-006 · SRS-CS-005 · [FID-018 v1.4](../../docs/features/LVL-FID-018_20261024_STAGE0_TRON_VONG_CLASS_CARD_V2.md) APPROVED §3.4 (QĐ 132 / 135 / 141 / 142 / 143) · [LVL-RPT-031 v0.15](../../docs/records/reports/LVL-RPT-031_20261025_DE_XUAT_GO_RANG_BUOC_STAGE0/README.md) §11, §17, §19 · [CONS-043](../../docs/records/consultations/LVL-CONS-043_20261025_GPT_TU_VAN_TONG_HOP_SAU_EXP053.md) ý 10 · [CONS-044](../../docs/records/consultations/LVL-CONS-044_20261025_GPT_CROSSCHECK_FID018_V13.md) P0-02 / r2-6 · nối [EXP-051](../LVL-EXP-051_20261024_RFDETR_PILOT_NHAN_TASK39/README.md) (pilot 1 lớp, 41 ảnh)
 Owner: Andy Phan | Author: Claude | Chạy (sau khi duyệt gộp EXP-054 / 055 / 056 — QĐ 142; **chính thức sau task 44**): `python scripts/run_exp.py LVL-EXP-056 -- python experiments/LVL-EXP-056_20261025_RFDETR_O_DAI_CAP_2X2/exp056.py <bước>` | Phần nặng: `runs/LVL-EXP-056/` (ngoài git)
 
@@ -94,6 +94,16 @@ Theo lớp R0-tile: crushed 0,42 · long_scratch 0,68 · deposit 0,40 (10 vết)
 
 **4e. GT3:** chưa chấm — chờ chốt checkpoint (best vs cuối) rồi khoá `selection.json`, chấm **một lần**.
 
+**4f. Chẩn đoán gọi tên theo lớp — nhánh nhiều lớp R1 (V0, 2026-10-26 05:30 UTC, Andy #1860; [name_diag.py](name_diag.py) → [results/name_diag_valid.json](results/name_diag_valid.json); bản thử, checkpoint `best` chọn trên VALID — CT-080; KHÔNG chọn cấu hình):** trong các cặp ghép tâm 1–1 @ K = 10 (nháp đúng chỗ), % nháp có `cls` = lớp vết.
+
+| Nhánh | Vết đúng chỗ / 172 | Đúng tên / đúng chỗ (top-1) | Đúng chỗ + đúng tên / vết | crushed | long_scratch | mold | Nhầm chính |
+|---|---|---|---|---|---|---|---|
+| R1-full | 67 | **0,33** | 0,13 | 0 / 22 | 8 / 20 | 14 / 22 | crushed → mold 18 · long_scratch → mold 11 |
+| R1-tile | 90 | **0,21** | 0,11 | 5 / 28 | 1 / 23 | 12 / 34 | crushed → discoloration 14 · mold → discoloration 13 |
+| R1-tile 50 % | 86 | **0,42** | 0,21 | 29 / 31 | 0 / 24 | 7 / 26 | long_scratch → crushed 22 · mold → crushed 18 |
+
+**Đọc:** RF-DETR nhiều lớp **chưa gọi tên được** — mỗi nhánh dồn về **một lớp chiếm ưu thế khác nhau** (mold / discoloration / crushed) → top-1 0,21–0,42 là do lớp dồn, không phải phân biệt lớp (long_scratch gần 0 ở 2 / 3 nhánh). Không so thẳng EXP-053 (logistic ảnh mẫu top-1 **0,48** / top-3 0,80 là **oracle-box trên GT3**, tập khác). Khớp QĐ 134: RF-DETR không thay gọi tên bằng ảnh mẫu; dùng RF-DETR làm **nguồn vị trí (R0 / 1 lớp)**, tên lấy từ ảnh mẫu (C0 / C1 → R8). Đo lại sau task 44 (~90 ảnh).
+
 ## 5. Kết luận: PROVISIONAL_WINNER / INCONCLUSIVE
 (chưa chạy)
 
@@ -103,5 +113,6 @@ Theo lớp R0-tile: crushed 0,42 · long_scratch 0,68 · deposit 0,40 (10 vết)
 ## 7. Lịch sử
 | Version | Date | Thay đổi |
 |---|---|---|
+| v0.3 | 2026-10-26 | §4f chẩn đoán gọi tên theo lớp R1 (Andy #1860) + Word `report_v0.3.docx` (giữa kỳ — bản thử trước task 44; kết quả §4a–§4d phiên 25/10 ghi vào bản này) · tiêu chí §2 không đổi |
 | v0.2 | 2026-10-25 | **APPROVED** — Andy #1837 "duyệt all và code ngay" (QĐ 144, duyệt gộp; chính thức sau task 44); nội dung = v0.1 |
 | v0.1 | 2026-10-25 | Bản đầu theo **FID-018 v1.4 APPROVED** §3.4.3 (Andy #1836 "viết read me exp cho xong"): 2 × 2 {1 lớp, nhiều lớp} × {cả ảnh 512, ô dải cáp gần × 1} (QĐ 135) · manifest khoá chung tách video, chỉ ảnh `annotation_complete` (53 ảnh cũ sau task 44) · đường học 50 / 100 % + luật đọc (QĐ 141) · R2 / R3 có điều kiện (QĐ 142) · luật 2b + ngân sách FP, `PROVISIONAL_WINNER` / `PRODUCTIVITY_NOT_VERIFIED` (QĐ 143) · không `promote`. Chờ Andy **duyệt gộp** EXP-054 / 055 / 056 |

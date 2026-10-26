@@ -61,7 +61,7 @@ classes:                              # 7 lop loi (QD 119 + QD 122 spaced -> oth
      anchors: [], anchors_source: "projects/linevue/data/labels/image_purpose.json muc_dich=nhan_train+anh_mau, lop=crushed"}
   - {class_id: long_scratch, name: long scratch, definition_version: 2, type: [box],
      prompts: ["elongated abrasion running along the strands"],
-     aliases: [long scratch, longitudinal scratch, surface scratch, deep scratch, scrape along strand],
+     aliases: [long scratch, longitudinal scratch, surface scratch, deep scratch, scrape along strand, scrape, scraping],   # R9 (QD 141 / 143: alias dong nghia mot-mot -> ontology giu 1.5; "gouge" mo ho -> khong them)
      anchors: [], anchors_source: "… lop=long scratch"}
   - {class_id: deposit, name: deposit, definition_version: 3, type: [box],
      prompts: ["foreign material attached to the strand surface: paint spots, glue or adhesive residue, tape or black sleeve wrapped on the cable (NOT mold or weathering dirt)"],

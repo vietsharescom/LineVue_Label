@@ -1,0 +1,17 @@
+{
+ "M": {
+  "text": "This is a close-up of an overhead power-line cable (stranded conductor). Does the marked region contain a visible structural defect in the cable conductor? Answer YES, NO, or UNCERTAIN.",
+  "draw": "M",
+  "sha256": "6435d82152a7042498dfd0abb1a3cc2f09a7b538b7bd9521b8693536150088c7"
+ },
+ "M2": {
+  "text": "This is a close-up of an overhead power-line cable (stranded conductor). Only consider the cable itself; ignore the background, clamps, bolts and support hardware. Does the marked region contain any visible defect, deterioration, contamination (such as mold, dirt, paint or tape), discoloration or structural damage of the cable? Shadows and light reflections are not defects. Answer YES, NO, or UNCERTAIN.",
+  "draw": "M",
+  "sha256": "0bef5a7df826e37898ada6d62ba8e2c0d1b2ff41933d767da26123122ed5c9ba"
+ },
+ "N2": {
+  "text": "This is a close-up of an overhead power-line cable (stranded conductor). Only consider the cable itself; ignore the background, clamps, bolts and support hardware. Does the center of this image contain any visible defect, deterioration, contamination (such as mold, dirt, paint or tape), discoloration or structural damage of the cable? Shadows and light reflections are not defects. Answer YES, NO, or UNCERTAIN.",
+  "draw": "N",
+  "sha256": "0364d68dfc56bb2957a56b3cef5776b807c32b60f0b3187361fc37ef5d6bde12"
+ }
+}

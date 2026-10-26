@@ -1,0 +1,29 @@
+{
+ "src": "S4 PatchCore kho B0, bo bo nho cung anh",
+ "set": "valid_B1du",
+ "n_bank_images": 390,
+ "n_bank_patches": 83055,
+ "n_memory": 8305,
+ "n_eval": 15,
+ "memory_excluded_per_image": {
+  "val_anomaly_new_inspection_22_unspecified_f00011560_000798": 0,
+  "val_anomaly_new_inspection_29_unspecified_f00015095_001008": 0,
+  "val_anomaly_new_inspection_29_unspecified_f00069889_000064": 0,
+  "val_normal_new_inspection_15_unspecified_f00003502_000869": 0,
+  "val_normal_new_inspection_15_unspecified_f00003574_000506": 0,
+  "val_normal_new_inspection_15_unspecified_f00003862_000196": 0,
+  "val_normal_new_inspection_15_unspecified_f00004036_000635": 0,
+  "val_normal_new_inspection_15_unspecified_f00007499_000140": 0,
+  "val_normal_new_inspection_29_unspecified_f00001236_000828": 0,
+  "val_normal_new_inspection_29_unspecified_f00001908_000970": 0,
+  "val_normal_new_inspection_29_unspecified_f00002100_000210": 0,
+  "val_normal_new_inspection_29_unspecified_f00002538_000298": 0,
+  "val_normal_new_inspection_29_unspecified_f00002652_000589": 0,
+  "val_normal_new_inspection_29_unspecified_f00015256_000311": 0,
+  "val_normal_new_inspection_29_unspecified_f00015496_000000": 0
+ },
+ "t_bank_s": 0.1,
+ "memory_cached": "runs\\LVL-EXP-055\\s4_B1region_du_memory.pt",
+ "t_total_s": 1.9,
+ "vram_peak_mb": 298.9
+}

@@ -1,86 +1,61 @@
-# LVL-EXP-052 — Gọi tên lỗi bằng ảnh mẫu (anchors) trên LineVue: 5 nhánh A / B-Qwen / B-GPT / C / D cùng ảnh mẫu, cùng 122 box GT3, chấm một lần
-ID: LVL-EXP-052 | Version: v0.2 | Status: DRAFT | Date: 2026-10-24
-Truy vết: slide James ô 1 *"Define class — Type, **anchors**, prompts"* (SL1-1) → SRS-CS-001 · SRS §5b D-12 · [FID-015 v1.0](../../docs/features/LVL-FID-015_20261018_GOI_Y_NHAN_ANCHORS.md) (APPROVED — nhánh A) · nguồn [20261018_andy_anchors_goi_y_nhan.md](../../docs/records/source/20261018_andy_anchors_goi_y_nhan.md) · [RPT-028 v0.2](../../docs/records/reports/LVL-RPT-028_20261024_DANH_GIA_TONG_HOP_GPT_SAM3_VA_CAI_TIEN/README.md) §9.2 (cách A–D) · Andy #1614 ("đưa ảnh mẫu của từng lớp và ảnh mẫu (anchors) ra nhãn cho từng box … a, b, c, d ghi lại đưa vào thử nghiệm") · CT-066 · CA-052 · nối tiếp [EXP-034](../LVL-EXP-034_20261018_GOI_Y_NHAN_ANCHORS_A1/README.md) (Hydro)
+# LVL-EXP-052 — Gọi tên lỗi bằng ảnh mẫu (R8): chọn cấu hình bằng kiểm chéo theo video trên ảnh mẫu + top-3 gợi ý cho người chọn, VALID / GT3 chấm cấu hình khoá
+ID: LVL-EXP-052 | Version: v0.3 | Status: DRAFT | Date: 2026-10-26
+Truy vết: slide James ô 1 *"Define class — Type, **anchors**, prompts"* (SL1-1) → SRS-CS-001 · SRS §5b D-12 · [FID-018 v1.4](../../docs/features/LVL-FID-018_20261024_STAGE0_TRON_VONG_CLASS_CARD_V2.md) APPROVED §3.4.3 dòng **R8** (QĐ 141) · [FID-015 v1.0](../../docs/features/LVL-FID-015_20261018_GOI_Y_NHAN_ANCHORS.md) (APPROVED — nhánh A) · QĐ 134 (tên GPT / RF-DETR chỉ là ứng viên; tên = Class Card + ảnh mẫu) · **QĐ 146** (lộ trình deploy D2, [nguồn](../../docs/records/source/20261026_andy_qd146_lo_trinh_deploy.md)) · mốc [EXP-053](../LVL-EXP-053_20261024_STAGE0_TRON_VONG_JAMES_GT3/README.md) §9 (C0 / C1) · [EXP-056](../LVL-EXP-056_20261025_RFDETR_O_DAI_CAP_2X2/README.md) §4f (RF-DETR nhiều lớp chưa gọi tên được) · [RPT-032](../../docs/records/reports/LVL-RPT-032_20261026_BAO_CAO_THU_NGHIEM_VONG2_PROPOSAL/README.md) §8 đề xuất 7 (ảnh mẫu top-3 = gợi ý cho người chọn trên box RF-DETR)
 Owner: Andy Phan | Author: Claude | Chạy (sau khi duyệt): `python scripts/run_exp.py LVL-EXP-052 -- python experiments/LVL-EXP-052_20261024_GOI_TEN_ANCHORS_LINEVUE_GT3/exp052.py <bước>` | Phần nặng: `runs/LVL-EXP-052/` (ngoài git)
 
 ## 0. Tóm tắt (kế hoạch — chưa chạy, chưa có code)
 | Câu hỏi | Trả lời |
 |---|---|
-| Mục đích | Khi box lỗi **đã đúng chỗ**, cách nào gán **đúng tên lỗi** LineVue cho box đó, dùng ảnh mẫu (anchors) của khách: **A** so ảnh DINOv2 · **B** VLM (Qwen / GPT) xem ảnh mẫu từng lớp trong prompt rồi chọn lớp · **C** bộ phân loại nhẹ trên vector DINOv2 · **D** model riêng RF-DETR nhiều lớp. Cách nào đủ tốt để điền sẵn lớp trong CVAT? |
-| Vì sao | GPT / Qwen gọi tên bằng chữ **không làm được** (EXP-018 / 036 / 037; RPT-028 §9.2). Chưa ai thử ảnh mẫu trên LineVue |
-| Ảnh mẫu (chung mọi nhánh) | **A1** = box người vẽ có lớp trên ảnh `train_fit`: task 39 + s1b002 — 41 ảnh, 169 box (§1) |
-| Tập thử | **GT3** = task 38, 24 ảnh `hold`, **122 box Andy vẽ mù** có lớp — mọi nhánh dự đoán xong rồi mới **chấm một lần** |
-| Chỉ số | top-1 (+ top-3 nếu nhánh cho thứ hạng) theo box và macro 3 lớp chính · recall từng lớp · ma trận nhầm · KTC 95 % bootstrap theo ảnh · so cặp giữa các nhánh |
-| Chi phí (V3) | A / C: vài phút GPU + CPU · B-Qwen: ~10 phút GPU · D: ~10 phút GPU · **B-GPT: ~1 USD** (cần Andy ok tiền) · không cần công Andy |
-| Kết quả / Ổn chưa / Cải thiện | (chưa chạy) — tiêu chí §2 |
+| Mục đích | Chọn **cấu hình gọi tên bằng ảnh mẫu** (cách cắt crop · K · bộ phân loại C0 kNN / C1 logistic · backbone DINOv2 small / base) **không nhìn thước**, bằng kiểm chéo theo video trên chính ảnh mẫu → khoá → chấm một lần trên VALID (+ GT3). Đầu ra cho pipeline = **top-3 tên gợi ý** trong CVAT (người chọn) |
+| Vì sao | EXP-053 oracle-box: logistic top-1 0,48 / top-3 0,80 nhưng cấu hình **chọn tay**, ảnh mẫu chung video với GT3 12 / 13 → có thể lạc quan · RF-DETR nhiều lớp dồn về một lớp (EXP-056 §4f) · GPT / Qwen gọi tên bằng chữ không làm được (EXP-018 / 036 / 037) |
+| Chỉ số | **Chính:** top-3 (box) và top-1 macro 4 lớp chính (crushed · long_scratch · mold · deposit), oracle-box, ghép theo box người · phụ: top-1 box · recall từng lớp · ma trận nhầm · tỉ lệ `unsupported_class` / `uncertain` · coverage–accuracy theo điểm |
+| Đầu vào | ảnh mẫu = box người `train_fit` **annotation_complete** (112 ảnh / 679 box lô tăng mẫu + task 39 / s1b002 sau task 44), **bỏ ảnh VALID** khi chấm trên VALID (manifest khoá sha `52f1a1e1…`) · VALID 15 ảnh / 172 vết · GT3 v1.3 (254 vết) chấm một lần |
+| Đầu ra | `results/cv.json` (bảng cấu hình × điểm kiểm chéo) · `results/selection.json` (khoá) · `results/score_valid.json` · `results/score_gt3.json` |
+| Độ chính xác / Ổn chưa | (chưa chạy) — §2 |
+| So với | mốc **đoán lớp đông nhất** + **xáo nhãn ảnh mẫu** · EXP-053 C1 (cấu hình tay) trên cùng box |
+| Cải thiện | cấu hình thắng → `class_card` gợi ý top-3 trong EXP-057 (D3) |
 
-## 1. Dữ liệu (V0 — đếm 2026-10-24; ảnh ngoài git)
-**Ảnh mẫu A1** (`runs/LVL-EXP-051/labels.json`, `pos`): 41 ảnh `train_fit`, 169 box — task 39 (DEC-001, cùng chuẩn với GT3) 114 + s1b002 (Andy sửa nháp Stage 1) 55:
+## 1. Mục tiêu
+FID-018 §3.4.3 R8: gọi tên là bước cuối của mỗi annotation (box → mask → OBB → **tên**). Câu hỏi: cấu hình nào gợi ý đúng tên trong top-3 đủ thường để người chỉ cần **chọn** (không gõ), và có ổn khi đổi video không?
 
-| Lớp | crushed | long scratch | deposit | other | spaced | welded | broken |
-|---|---|---|---|---|---|---|---|
-| Box | 71 | 55 | 18 | 17 | 6 | 1 | 1 |
+## 2. Kế hoạch + tiêu chí (chốt TRƯỚC khi chạy)
+**2.1 Lưới cấu hình (khoá, không dò thêm):** crop {E-crop0 vuông 448 đệm xám · E-crop2 box ×2 ngữ cảnh} × backbone {DINOv2-small · DINOv2-base} × bộ phân loại {C0 kNN K ∈ {5, tất cả} · C1 logistic `class_weight=balanced`, C = 1} = **12 cấu hình**, seed 0.
+**2.2 Chọn (không nhìn VALID / GT3):** kiểm chéo **bỏ-một-video** (`run`) trên ảnh mẫu (ảnh VALID đã bỏ); điểm chọn = **top-3 box trung bình theo video**; hoà (< 0,02) → top-1 macro cao hơn → rẻ hơn (small, C0). Ghi `selection.json` **trước** khi chấm VALID.
+**2.3 Tiêu chí (chấm cấu hình khoá trên VALID, oracle-box):**
 
-- **Không dùng gold v1 / v2 làm ảnh mẫu** — gold là thước, FID-015 §9 cấm lấy anchors từ Gold (bản v0.1 đề xuất sai — CA-052). Không dùng ảnh Hydro (FID-015 §9, FID-016).
-- 1 ảnh có ở cả task 39 và s1b002 → giữ box task 39 (như EXP-051 §1).
+| Tiêu chí | Chỉ số | Ngưỡng | Đơn vị |
+|---|---|---|---|
+| Đủ dùng làm gợi ý | top-3 (box) | **≥ 0,80** (đề xuất Claude theo EXP-053 0,80–0,83 — **Andy chốt khi duyệt**) và cận dưới KTC 95 % (bootstrap theo video) > mốc đoán đông nhất top-3 | box người, 4 lớp chính |
+| Không chỉ đoán lớp đông | top-1 macro 4 lớp | > mốc đoán đông nhất (0,25) **và** > xáo nhãn | box |
+| Ổn định theo video | top-3 thấp nhất trong các video kiểm chéo | ghi (mô tả) | video |
 
-**Tập thử GT3** (`runs/LVL-EXP-044/f85_gt3.json`, khoá EXP-044 §2.5): 24 ảnh / 13 video, 122 box, toàn bộ `chac = sure`: **crushed 54 · long scratch 40 · deposit 18** · welded 4 · spaced 3 · other 2 · bent 1 (bent không có ảnh mẫu → luôn sai, ghi riêng).
+ĐẠT = cả hai dòng đầu · KHÔNG ĐẠT = top-3 < 0,70 · còn lại INCONCLUSIVE. Lớp < 10 vết trên tập chấm → `NOT_EVALUABLE` (FID §3.4.2 2b) — VALID: discoloration 1 · welded 0 · other 0.
+**2.4 GT3 một lần** cho cấu hình khoá (DEV_DIAGNOSTIC, chung video ảnh mẫu → ghi "có thể lạc quan").
+**2.5 Nhánh B (VLM xem tấm ảnh mẫu) — có điều kiện:** chỉ mở khi cấu hình khoá **KHÔNG ĐẠT**; B-Qwen trước (0 USD), B-GPT cần Andy `--confirm-cost` (~0,5–1 USD V3, bản v0.2). Nhánh D (RF-DETR nhiều lớp) **bỏ** — đã có EXP-056 §4f.
+**2.6 Giới hạn ghi trước:** VALID 3 video → KTC rộng · ảnh mẫu lớp hiếm ít (discoloration / welded) · oracle-box ≠ chất lượng pipeline (predicted-box chấm ở EXP-057).
 
-**Rò rỉ:** ảnh chung A1 ∩ GT3 = 0 · chung `group_id` 0 · dHash gần nhất 9 bit (EXP-051 §1) · **chung video 10 / 13** (đếm thô theo tên video trong `image_id`) → cùng cáp, cùng ánh sáng → số có thể lạc quan; báo riêng box GT3 thuộc video có / không có ảnh mẫu.
-
-## 2. Năm nhánh (chốt TRƯỚC khi chạy — cùng A1, cùng 122 box GT3 vùng chuẩn = box Andy)
-| Nhánh | Cách | Chốt cấu hình | Ra | FID |
-|---|---|---|---|---|
-| **A** (chính) | cắt box → DINOv2-small → so với mọi ảnh mẫu (kNN) | nguyên EXP-034: **E-crop0 \| S-knn**, K = tất cả, `crop_square` 448 đệm xám | top-3 + điểm giống + trạng thái `suggest` / `uncertain_known` / `possible_new_class` | FID-015 v1.0 ✅ |
-| **B-Qwen** | Qwen3-VL-4B nf4 (tại chỗ) xem **tấm ảnh mẫu** (mỗi lớp 1 hàng, tối đa 5 crop / lớp, tên lớp in trên hàng) + crop box cần gọi tên → "chọn đúng 1 tên trong danh sách" | ảnh mẫu chọn tất định (seed 0, mỗi crop khác `group_id` nếu đủ); prompt + danh sách 7 lớp ghi trong `config.yaml` trước khi chạy; trả lời ngoài danh sách = sai | top-1 | **chưa có** — FID-015 v1.1 |
-| **B-GPT** | như B-Qwen, cùng tấm ảnh mẫu + cùng prompt, model `gpt-6.1-sol` (như EXP-037), `image_detail: high` | như trên; LineVue được gửi AI ngoài (QĐ 36) | top-1 | **chưa có** — FID-015 v1.1 + Andy ok tiền |
-| **B0** (đối chứng của B) | như B nhưng **không có tấm ảnh mẫu**, chỉ danh sách tên + định nghĩa chữ (DEC-001) | cùng prompt bỏ ảnh mẫu; chạy với Qwen (0 USD); GPT chỉ khi Andy ok | top-1 | như B |
-| **C** | logistic (cân lớp) trên vector DINOv2 E-crop0 của A1 | `class_weight=balanced`, C = 1, seed 0, không dò | top-3 theo xác suất | **chưa có** — FID-015 v1.1 |
-| **D** | RF-DETR Small **nhiều lớp** train trên A1 (dữ liệu + chia valid như EXP-051) → dự đoán trên ảnh GT3 → lớp của box dự đoán **trúng tâm** box GT3 | công thức EXP-051 (15 epoch, batch 2, accum 8, seed 0), giữ 7 lớp | top-1 trên box được tìm thấy + tỉ lệ box tìm thấy | FID-017 F6 (EXP-051 đã duyệt 1 lớp) — cần Andy xác nhận bản nhiều lớp |
-
-**Lưu ý so sánh:** A / B / C nhận **box Andy** (gọi tên khi vùng đúng). D phải **tự tìm vùng** → chỉ chấm tên trên box D tìm thấy; báo kèm tỉ lệ tìm thấy (dự kiến thấp — EXP-051 R 0,09). D là mốc tham chiếu, không so thẳng.
-
-| Mục chung | Chốt |
-|---|---|
-| Mốc | đoán mọi box = crushed: top-1 box **54 / 122 = 0,44**, macro 3 lớp **0,33** · xáo nhãn ảnh mẫu (A, C — sanity) |
-| Chỉ số chính | **top-1 macro 3 lớp chính** (crushed · long scratch · deposit) |
-| **ĐẠT** (đề xuất — Andy chốt) | cận dưới KTC 95 % top-1 macro **> 0,33** **và** top-1 box **> 0,44** |
-| **KHÔNG ĐẠT** | cận trên KTC top-1 macro ≤ 0,33 |
-| INCONCLUSIVE | còn lại |
-| So nhánh | hiệu top-1 ghép cặp (cùng box) A − B-Qwen · A − B-GPT · A − C · B − B0, KTC bootstrap theo ảnh — **mô tả**, chọn nhánh vào pipeline do Andy quyết |
-| Ghi thêm | recall từng lớp · ma trận nhầm · coverage–accuracy theo điểm giống (A, C) · giây / box · USD (B-GPT) · video có / không ảnh mẫu · 4 lớp hiếm chỉ mô tả |
-| Rủi ro ghi trước | box DEC-001 mảnh (~22 px) → crop phóng to · lớp lệch (crushed 44 %) · ảnh mẫu ít ở lớp hiếm (welded 1, broken 1) · chung video → lạc quan · B: Qwen 4B có thể không đọc nổi tấm 7 hàng (EXP-049) |
-
-## 3. Cách chạy (dự kiến — mọi dự đoán trước, chấm sau)
+## 3. Cách chạy (code viết sau khi duyệt)
 | Bước | Máy | Việc | Ra |
 |---|---|---|---|
-| `data` | CPU | gom A1, chuẩn tên lớp, kiểm vai trò (chỉ `train_fit`) + rò; dựng **tấm ảnh mẫu** cho B (lưu PNG + sha256) | `results/data.json`, `runs/LVL-EXP-052/anchor_sheet.png` |
-| `embed` | GPU | E-crop0 cho 169 box A1 + 122 box GT3 | `runs/LVL-EXP-052/emb.npz` |
-| `predA` / `predC` | CPU | kNN / logistic | `preds_A.jsonl`, `preds_C.jsonl` |
-| `qwen` | GPU | B-Qwen + B0-Qwen | `preds_Bqwen.jsonl`, `preds_B0qwen.jsonl` |
-| `gpt --confirm-cost` | API | B-GPT (+ B0-GPT nếu Andy ok); in ước token trước, chỉ gọi khi có `--confirm-cost` | `preds_Bgpt.jsonl` |
-| `d_train` / `d_predict` | GPU | RF-DETR nhiều lớp trên A1 → ảnh GT3 | `preds_D.jsonl` |
-| `dev` | CPU | bỏ-một-nhóm trong A1 cho A / C (thấy trước, bắt lỗi code — không chọn cấu hình) | `results/dev.json` |
-| `score` | CPU | **một lần**, khi đủ preds mọi nhánh đã chạy → bảng + hình (ma trận nhầm, coverage–accuracy, 6 ví dụ đúng / sai mỗi nhánh) | `results/score.json` |
+| `data` | CPU | gom ảnh mẫu từ sổ mục đích (`train_fit`, `annotation_complete`, bỏ VALID / GT3) · kiểm rò (chung ảnh / video) · đếm theo lớp | `results/data.json` |
+| `embed` | GPU (nhẹ) | vector 2 crop × 2 backbone cho ảnh mẫu + VALID + GT3 (dùng lại `exp053.load_emb` khi trùng cấu hình) | `runs/LVL-EXP-052/emb_*.npz` |
+| `cv` | CPU | kiểm chéo bỏ-một-video 12 cấu hình → chọn → **khoá** | `results/cv.json` · `results/selection.json` |
+| `score --set valid` → `--set gt3` | CPU | cấu hình khoá, một lần mỗi tập | `results/score_*.json` + hình |
 
-- Thử khô trước (`--dry`, 3 box / nhánh) — kiểm toạ độ crop + tấm ảnh mẫu bằng hình; B-GPT thử khô 1 lượt (Andy ok).
-- Không chạy gì trên `inspection_14` / gold_final; không dùng gold v1 / v2.
-- Ước token B-GPT (V3): EXP-037 trung bình ~2.600 token vào / lượt (1,93 M / 750) ≈ 0,0067 USD; 2 ảnh / lượt (tấm ảnh mẫu + crop) `high` → ~2–3 lần → **~0,5–1 USD / 122 box**. Bước `gpt` in ước thật trước khi gọi.
+Chi phí (V3): GPU ~10–20 phút (4 lượt embed) · 0 USD · Andy 0 công. Không đổi code `class_card` / pipeline cho tới khi Andy duyệt kết quả.
 
-## 4. Andy cần quyết trước khi code — **Andy đồng ý cả 4 (QĐ 116, #1615); làm sau khi thảo luận RPT-028 xong; còn chờ: Andy duyệt văn bản FID-015 v1.1 + README này → APPROVED**
-1. Duyệt **FID-015 v1.1** thêm nhánh B (VLM + tấm ảnh mẫu) và C (logistic) — hiện FID-015 chỉ phủ A.
-2. D (RF-DETR nhiều lớp) có làm trong EXP này không.
-3. B-GPT: ok ~1 USD (+ B0-GPT).
-4. Tiêu chí ĐẠT §2.
-
-## 5. Kết quả
+## 4. Kết quả
 (chưa chạy)
 
-## 6. Kết luận
+## 5. Kết luận: ĐẠT / KHÔNG ĐẠT / INCONCLUSIVE
 (chưa chạy)
 
-## Lịch sử
+## 6. Đánh giá, bài học, vì sao không chọn phương án khác
+- Không chọn cấu hình trên GT3 / VALID (QĐ 142) · không dùng gold v1 / v2 làm ảnh mẫu (FID-015 §9, CA-052) · không dùng tên RF-DETR / GPT làm tên chính (QĐ 134; EXP-056 §4f) · nhánh A / C v0.2 đã chạy dạng tay trong EXP-053 (FID-018 v0.6) → v0.3 chỉ còn bước **chọn có kiểm chéo** + top-3.
+
+## 7. Lịch sử
 | Version | Ngày | Thay đổi |
 |---|---|---|
+| v0.3 | 2026-10-26 | **Viết lại thành R8** (FID-018 v1.4 §3.4.3; QĐ 146 D2; Andy #1853 "Gọi tên R8 … code ngay"): lưới 12 cấu hình chọn bằng kiểm chéo bỏ-một-video trên ảnh mẫu → khoá → VALID / GT3 một lần; chỉ số chính top-3 + top-1 macro 4 lớp; nhánh B có điều kiện, bỏ D (EXP-056 §4f) |
 | v0.2 | 2026-10-24 | Andy #1614: thêm nhánh **B-Qwen / B-GPT / B0** (ảnh mẫu từng lớp trong prompt VLM), **C** (logistic trên DINOv2), **D** (RF-DETR nhiều lớp); mọi nhánh cùng ảnh mẫu A1, cùng GT3, chấm một lần · **bỏ gold v1 khỏi ảnh mẫu** (FID-015 §9 — CA-052) |
 | v0.1 | 2026-10-24 | Nháp đầu (Andy #1609) — chỉ nhánh A, ảnh mẫu A1 + gold v1 (sai, CA-052) |

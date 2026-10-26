@@ -1,0 +1,214 @@
+{
+ "at": "2026-10-26T04:33:44+00:00",
+ "bank": "du",
+ "n_images": 45,
+ "n_patch": 197632,
+ "n_patch_giu": 83055,
+ "ti_le_bo": 0.5797,
+ "n_memory": 8305,
+ "t_s": 7.2,
+ "vram_peak_mb": 369.3,
+ "cable_from_exp054": [
+  "val_anomaly_new_inspection_04_unspecified_f00004393_000744",
+  "val_anomaly_new_inspection_04_unspecified_f00010697_000705",
+  "val_anomaly_new_inspection_05_unspecified_f00086112_000818",
+  "val_anomaly_new_inspection_20_unspecified_f00005007_000477",
+  "val_anomaly_new_inspection_20_unspecified_f00036048_000123",
+  "val_anomaly_new_inspection_20_unspecified_f00048505_000670",
+  "val_anomaly_new_inspection_20_unspecified_f00084849_001243",
+  "val_anomaly_new_inspection_40_unspecified_f00012271_000195",
+  "val_anomaly_new_inspection_40_unspecified_f00069023_000599",
+  "val_anomaly_old_old_defect_folder_unspecified_idx000161_000161",
+  "val_anomaly_old_old_defect_folder_unspecified_idx000332_000332",
+  "val_anomaly_old_old_defect_folder_unspecified_idx000518_000518",
+  "val_anomaly_old_old_defect_folder_unspecified_idx000532_000532",
+  "val_anomaly_old_old_defect_folder_unspecified_idx000671_000671",
+  "val_anomaly_old_old_defect_folder_unspecified_idx000692_000692",
+  "val_anomaly_old_old_defect_folder_unspecified_idx000875_000875",
+  "val_anomaly_old_old_defect_folder_unspecified_idx000942_000942",
+  "val_anomaly_old_old_defect_folder_unspecified_idx000965_000965",
+  "val_anomaly_old_old_defect_folder_unspecified_idx001108_001108"
+ ],
+ "per_image": {
+  "val_anomaly_new_inspection_04_unspecified_f00004393_000744": {
+   "patch": 4096,
+   "giu": 768
+  },
+  "val_anomaly_new_inspection_04_unspecified_f00010697_000705": {
+   "patch": 4096,
+   "giu": 256
+  },
+  "val_anomaly_new_inspection_05_unspecified_f00086112_000818": {
+   "patch": 4096,
+   "giu": 489
+  },
+  "val_anomaly_new_inspection_20_unspecified_f00005007_000477": {
+   "patch": 4096,
+   "giu": 2722
+  },
+  "val_anomaly_new_inspection_20_unspecified_f00036048_000123": {
+   "patch": 4096,
+   "giu": 1891
+  },
+  "val_anomaly_new_inspection_20_unspecified_f00048505_000670": {
+   "patch": 4096,
+   "giu": 2489
+  },
+  "val_anomaly_new_inspection_20_unspecified_f00084849_001243": {
+   "patch": 4096,
+   "giu": 2370
+  },
+  "val_anomaly_new_inspection_40_unspecified_f00012271_000195": {
+   "patch": 4096,
+   "giu": 1987
+  },
+  "val_anomaly_new_inspection_40_unspecified_f00069023_000599": {
+   "patch": 4096,
+   "giu": 2075
+  },
+  "val_anomaly_old_old_defect_folder_unspecified_idx000161_000161": {
+   "patch": 4096,
+   "giu": 236
+  },
+  "val_anomaly_old_old_defect_folder_unspecified_idx000332_000332": {
+   "patch": 4096,
+   "giu": 858
+  },
+  "val_anomaly_old_old_defect_folder_unspecified_idx000518_000518": {
+   "patch": 4096,
+   "giu": 978
+  },
+  "val_anomaly_old_old_defect_folder_unspecified_idx000532_000532": {
+   "patch": 4096,
+   "giu": 103
+  },
+  "val_anomaly_old_old_defect_folder_unspecified_idx000671_000671": {
+   "patch": 4096,
+   "giu": 1971
+  },
+  "val_anomaly_old_old_defect_folder_unspecified_idx000692_000692": {
+   "patch": 4096,
+   "giu": 1282
+  },
+  "val_anomaly_old_old_defect_folder_unspecified_idx000875_000875": {
+   "patch": 4096,
+   "giu": 2985
+  },
+  "val_anomaly_old_old_defect_folder_unspecified_idx000942_000942": {
+   "patch": 4096,
+   "giu": 502
+  },
+  "val_anomaly_old_old_defect_folder_unspecified_idx000965_000965": {
+   "patch": 4096,
+   "giu": 1882
+  },
+  "val_anomaly_old_old_defect_folder_unspecified_idx001108_001108": {
+   "patch": 4096,
+   "giu": 2153
+  },
+  "val_normal_new_inspection_04_unspecified_f00000874_000569": {
+   "patch": 4096,
+   "giu": 609
+  },
+  "val_normal_new_inspection_04_unspecified_f00001048_000130": {
+   "patch": 4096,
+   "giu": 363
+  },
+  "val_normal_new_inspection_05_unspecified_f00000480_000312": {
+   "patch": 4096,
+   "giu": 3452
+  },
+  "val_normal_new_inspection_05_unspecified_f00001476_000385": {
+   "patch": 4096,
+   "giu": 256
+  },
+  "val_normal_new_inspection_05_unspecified_f00090816_000682": {
+   "patch": 4096,
+   "giu": 2411
+  },
+  "val_normal_new_inspection_05_unspecified_f00091026_000805": {
+   "patch": 4096,
+   "giu": 2677
+  },
+  "val_normal_new_inspection_09_unspecified_f00014331_000283": {
+   "patch": 4096,
+   "giu": 2609
+  },
+  "val_normal_new_inspection_09_unspecified_f00014445_000558": {
+   "patch": 4096,
+   "giu": 3991
+  },
+  "val_normal_new_inspection_09_unspecified_f00014631_000594": {
+   "patch": 4096,
+   "giu": 3632
+  },
+  "val_normal_new_inspection_19_unspecified_f00001762_000235": {
+   "patch": 4096,
+   "giu": 1930
+  },
+  "val_normal_new_inspection_19_unspecified_f00082800_000121": {
+   "patch": 4096,
+   "giu": 3256
+  },
+  "val_normal_new_inspection_19_unspecified_f00083346_000585": {
+   "patch": 4096,
+   "giu": 2291
+  },
+  "val_normal_new_inspection_19_unspecified_f00087764_000480": {
+   "patch": 4096,
+   "giu": 2713
+  },
+  "val_normal_new_inspection_19_unspecified_f00088004_000161": {
+   "patch": 4096,
+   "giu": 3396
+  },
+  "val_normal_old_old_video_1_k_655xxx_win_20240617_10_06_12_pro_unspecified_f00024780_000651": {
+   "patch": 8192,
+   "giu": 1293
+  },
+  "val_normal_old_old_video_1_k_655xxx_win_20240617_10_06_12_pro_unspecified_f00026640_000072": {
+   "patch": 8192,
+   "giu": 2028
+  },
+  "val_normal_old_old_video_1_k_655xxx_win_20240617_10_06_12_pro_unspecified_f00029820_000183": {
+   "patch": 8192,
+   "giu": 1325
+  },
+  "val_normal_old_old_video_1_k_655xxx_win_20240617_10_06_12_pro_unspecified_f00033780_000734": {
+   "patch": 8192,
+   "giu": 4547
+  },
+  "val_normal_old_old_video_1_k_655xxx_win_20240617_10_06_12_pro_unspecified_f00034440_000846": {
+   "patch": 8192,
+   "giu": 778
+  },
+  "val_normal_old_old_video_2_k_655xxx_win_20240617_10_34_48_pro_unspecified_f00000000_000383": {
+   "patch": 3072,
+   "giu": 3072
+  },
+  "val_normal_old_old_video_2_k_655xxx_win_20240617_10_34_48_pro_unspecified_f00017700_000746": {
+   "patch": 3072,
+   "giu": 1144
+  },
+  "val_normal_old_old_video_2_k_655xxx_win_20240617_10_34_48_pro_unspecified_f00019260_000618": {
+   "patch": 3072,
+   "giu": 1309
+  },
+  "val_normal_old_old_video_2_k_655xxx_win_20240617_10_34_48_pro_unspecified_f00019920_000710": {
+   "patch": 3072,
+   "giu": 1312
+  },
+  "val_normal_old_old_video_3_k_655xxx_win_20240617_10_48_28_pro_unspecified_f00008880_000553": {
+   "patch": 3072,
+   "giu": 1661
+  },
+  "val_normal_old_old_video_3_k_655xxx_win_20240617_10_48_28_pro_unspecified_f00011640_000288": {
+   "patch": 3072,
+   "giu": 1536
+  },
+  "val_normal_old_old_video_3_k_655xxx_win_20240617_10_48_28_pro_unspecified_f00012360_000612": {
+   "patch": 3072,
+   "giu": 1467
+  }
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "at": "2026-10-26T04:34:45+00:00",
+ "token_dung": 98186,
+ "P1": {
+  "images": 15,
+  "api_calls": 15,
+  "cached": 0,
+  "unreadable": 0,
+  "raw": 53,
+  "filtered_whole": 0,
+  "after_nms": 53,
+  "spent_usd": 0.0
+ },
+ "T4-P1": {
+  "images": 15,
+  "api_calls": 60,
+  "cached": 0,
+  "unreadable": 0,
+  "raw": 136,
+  "filtered_whole": 0,
+  "after_nms": 136,
+  "spent_usd": 0.0
+ }
+}

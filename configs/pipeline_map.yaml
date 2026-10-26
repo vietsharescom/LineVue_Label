@@ -37,7 +37,7 @@ tang:
          thieu: "25/10: Class Card v2 khoá để đo, ontology v1.5 (QĐ 119–127): 7 lớp crushed · long_scratch · deposit · mold · discoloration · welded_strand · other + shadow (không phải lỗi); domain = lão hoá ngoài trời (môi trường · hư hại khi sử dụng), khác Hydro. Còn: James / khách xác nhận lớp + cách vẽ box"}
       - {id: l_s0, ten: "S0 tách cáp (Qwen box → SAM 3)", fid: [FID-012], exp: [EXP-022], trang_thai: ok,
          thieu: "882 + 572 ảnh có mask cáp"}
-      - {id: l_qwen_text, ten: "S1 tìm lỗi — Qwen hỏi bằng chữ", fid: [FID-011, FID-017], exp: [EXP-017, EXP-018, EXP-028, EXP-036, EXP-037, EXP-043, EXP-044, EXP-049, EXP-050, EXP-054], trang_thai: mot_phan,
+      - {id: l_qwen_text, ten: "S1 tìm lỗi — Qwen hỏi bằng chữ", fid: [FID-011, FID-017], exp: [EXP-017, EXP-018, EXP-028, EXP-036, EXP-037, EXP-043, EXP-044, EXP-049, EXP-050, EXP-054, EXP-061], trang_thai: mot_phan,
          thieu: "F8 theo RPT-025 v0.3: F8.1 tách đôi (QĐ 106) — bản đồ cũ S3 + S4 + S5: F8.1a Gate INCONCLUSIVE · F8.1b Ranking PASS dev (EXP-048 §4c, GT2); EXP-049 F8.2 few-shot README DRAFT chờ duyệt; EXP-044 (F8.1 trên F3 B0): a FAIL / b INCONCLUSIVE; EXP-043 (F8.3 a) TẠM DỪNG (CA-045); gần đoán mò; EXP-036 prompt Andy (tìm + gọi tên, box → SAM 3): báo lỗi 20 / 20 ảnh, box cả cáp / bu-lông; EXP-028 (A3) chưa chạy; EXP-037 GPT-6.1 Sol: LineVue box trên cáp R 0,64 / FPR 0,28; Hydro box F1 0,69 (point 0,32), hỏi 1 lớp / lượt F1 0,20 — không phân lớp được"}
       - {id: l_qwen_knn, ten: "S1 tìm lỗi — so với ảnh tốt (Qwen-kNN)", fid: [FID-012], exp: [EXP-020, EXP-021, EXP-022, EXP-023, EXP-024, EXP-030, EXP-032], trang_thai: mot_phan,
          thieu: "AUROC trong lượt là thước chính (QĐ 39); chưa chọn biến thể (chờ pointing P0b)"}
@@ -51,19 +51,19 @@ tang:
          thieu: "GPT / Qwen không gọi đúng tên; ảnh mẫu LineVue nay có: sổ mục đích 112 ảnh nhãn train + ảnh mẫu (lô 60 ảnh 25/10: mold 147 · deposit 35 · shadow 21 · welded 14 · discoloration 13). Tiếp: thử gọi tên kNN + logistic (cũ vs + 60 ảnh) trên GT3 v1.3 — trong EXP-053"}
       - {id: l_audit, ten: "Kiểm nhãn Good / Anomaly + Gold", fid: [FID-014], exp: [EXP-033], trang_thai: mot_phan,
          thieu: "bước 1–3 xong; đợt 0: task thử CVAT 26 / 27 — chờ Andy thử → 2 task thật"}
-      - {id: l_good, ten: "Good enough? / Gold vị trí", fid: [FID-005, FID-003, FID-017, FID-018], exp: [EXP-038, EXP-045, EXP-048, EXP-053], trang_thai: mot_phan,
+      - {id: l_good, ten: "Good enough? / Gold vị trí", fid: [FID-005, FID-003, FID-017, FID-018], exp: [EXP-038, EXP-045, EXP-048, EXP-053, EXP-057], trang_thai: mot_phan,
          thieu: "FID-018 v1.1 APPROVED (QĐ 121): Stage 0 trọn vòng + ô 5 hai thời điểm; good enough = tiết kiệm công (QĐ 117). Thước mù GT3: v1.0 122 box (EXP-044: nguồn local R 0,21–0,28) → v1.2 138 → **v1.3 262 box đóng băng 25/10** (vẽ lại mốc / deposit). Tiếp: EXP-053 README v0.1 DRAFT (24/10, cũ: GT3 132 box / ảnh mẫu 53 / lớp QĐ 119) → v0.2 trên GT3 v1.3 (kế hoạch K2) → pilot giờ công M0. Gold dev v1 50 ảnh / 188 vết (lạc quan)"}
-      - {id: l_stage1, ten: "Stage 1 nháp → người sửa CVAT", fid: [FID-006, FID-017], exp: [EXP-041, EXP-047], trang_thai: chua,
+      - {id: l_stage1, ten: "Stage 1 nháp → người sửa CVAT", fid: [FID-006, FID-017, FID-019], exp: [EXP-041, EXP-047, EXP-058], trang_thai: chua,
          thieu: "FID-017 v1.2 APPROVED (QĐ 97–101): GPT S2 làm nháp chính (F2) + bản đồ đã sửa (F3) + gộp nguồn, 20 % ảnh không gợi ý (F4); Qwen = điểm thứ hai kết hợp bản đồ (V1-rank, EXP-041 Q0 / Q3); F0 split_audit xong; F2 / F3 / F4 chưa code"}
       - {id: l_rare, ten: "Lô tăng mẫu lớp hiếm (nhãn train)", fid: [FID-018], exp: [], trang_thai: ok,
          thieu: "25/10 (QĐ 123): Andy lướt 487 dải cáp train_fit (không dùng model chọn) → đánh dấu 157 → vẽ 60 ảnh / 459 box (CVAT task 41 + 42); sổ mục đích 200 ảnh. Thư mục khách 'good': 113 có vết / 15 lành. Spaced 0 / 733 ảnh. Còn ít: welded 14 · discoloration 13 box"}
-      - {id: l_stage2, ten: "Stage 2", fid: [FID-007, FID-017, FID-018], exp: [EXP-051, EXP-056], trang_thai: chua, thieu: "EXP-051 pilot RF-DETR 1 lớp, 41 ảnh: GT3 P 0,84 / R 0,09 (quá ít nhãn). Theo FID-018: thêm lô Stage 1 → audit nhãn → train → giữ / bỏ theo kế hoạch đánh giá riêng"}
-      - {id: l_valid, ten: "Validation hold / đề thi", fid: [FID-011], exp: [], trang_thai: chua, thieu: "chưa mở (PA-026)"}
+      - {id: l_stage2, ten: "Stage 2", fid: [FID-007, FID-017, FID-018, FID-019], exp: [EXP-051, EXP-056, EXP-059], trang_thai: chua, thieu: "EXP-051 pilot RF-DETR 1 lớp, 41 ảnh: GT3 P 0,84 / R 0,09 (quá ít nhãn). Theo FID-018: thêm lô Stage 1 → audit nhãn → train → giữ / bỏ theo kế hoạch đánh giá riêng"}
+      - {id: l_valid, ten: "Validation hold / đề thi", fid: [FID-011], exp: [EXP-060], trang_thai: chua, thieu: "chưa mở (PA-026)"}
 
 # KẾ HOẠCH — việc tiếp theo thứ tự (Andy #1761 "đưa vào hệ thống theo dõi không bị quên"). Sửa tay; `progress.py --plan` in ra ở `start`.
 # trang_thai: dang | tiep | cho_andy | sau | xong · việc chưa xong bắt buộc có `ai` + `tiep_theo` (check đỏ nếu thiếu).
 # Dữ liệu / tài liệu đổi (pull CVAT, đóng băng thước, đổi ontology) → xem lại mọi dòng ở đây trong cùng lượt.
-ke_hoach_ngay: "2026-10-25"  # cap nhat SES-20261025-02 (K2 / K4 xong lan A, K14, K15)
+ke_hoach_ngay: "2026-10-26"  # cap nhat SES-20261026-01 (#1865: lo trinh toi deploy D1-D7)
 ke_hoach:
   - {id: K0a, viec: "Class Card / ontology v1.5 (QĐ 119–127)", trang_thai: xong, buoc: [l_class], lien_quan: [FID-018]}
   - {id: K0b, viec: "GT3 v1.3 đóng băng 262 box (task 40)", trang_thai: xong, buoc: [l_good], lien_quan: [FID-018]}
@@ -77,36 +77,59 @@ ke_hoach:
   - {id: K2, viec: "EXP-053 README — Stage 0 trọn vòng trên GT3 v1.3", trang_thai: xong, ai: "Claude code (README v0.3 APPROVED — QĐ 130 / 131)",
      buoc: [l_good], lien_quan: [FID-018, EXP-053],
      tiep_theo: "lõi xong (stage0_e2e.py · decide.stage0_signal / record_signal · class_card.normalize_name · config.yaml · 11 test) → viết exp053.py (prep · gpt · merge · sam3 · name · score · record) → chạy prep; bước gpt cần Andy cho giá token"}
-  - {id: K3, viec: "Thử gọi tên bằng ảnh mẫu (C0 kNN + C1 logistic + đường K; cũ vs + 60 ảnh) — bước con EXP-053", trang_thai: sau,
+  - {id: K3, viec: "Thử gọi tên bằng ảnh mẫu (C0 kNN + C1 logistic + đường K; cũ vs + 60 ảnh) — bước con EXP-053", trang_thai: xong,
      ai: "Claude", buoc: [l_names], lien_quan: [EXP-052, EXP-053],
-     tiep_theo: "sau khi K2 APPROVED; 0 USD, oracle-box GT3 v1.3"}
+     tiep_theo: "xong trong EXP-053 lần A (logistic top-1 0,48 / top-3 0,80); phần còn lại GỘP → D2 (EXP-052 v0.3) — theo dõi ở D2"}
   - {id: K4, viec: "Chạy EXP-053 (N1 GPT · N2 local · N3 gộp → SAM 3 → OBB → tên → chấm)", trang_thai: xong,
      ai: "Claude (Andy ok tiền)", buoc: [l_good, l_sam3], lien_quan: [EXP-053],
      tiep_theo: "lần A xong 25/10 (commit f0e425d: GPT 48 lượt, SAM 3, gọi tên, chấm — README v0.4 §9); lần B (mask / OBB) chờ K5 task 43"}
   - {id: K5, viec: "Andy đánh dấu mask / OBB đạt / không đạt", trang_thai: cho_andy, ai: "Andy", buoc: [l_sam3, l_loc], lien_quan: [EXP-053],
      tiep_theo: "CVAT task 43 (24 ảnh, 188 mục: 140 nháp chạm vết + 48 box Andy) — đổi mask_dat / obb_dat trên label `kiem`; xong → exp053.py pull_mark --confirm → score; ~25–35 phút (ước lượng)"}
-  - {id: K6, viec: "Ô 5 tín hiệu sớm (PILOT_WITH_DRAFTS / PILOT_MANUAL / TECH_INCONCLUSIVE)", trang_thai: sau, ai: "Claude",
-     buoc: [l_good], lien_quan: [FID-018], tiep_theo: "sau K4 + K5; ghi sổ decide.record"}
-  - {id: K7, viec: "Pilot M0 tính giờ (30 ảnh, nháp vs vẽ tay)", trang_thai: sau, ai: "Andy", buoc: [l_stage1], lien_quan: [FID-018],
-     tiep_theo: "sau K6; ~1–1,5 giờ (ước lượng)"}
-  - {id: K8, viec: "Thêm lô Stage 1 → audit nhãn → RF-DETR Stage 2", trang_thai: sau, ai: "Andy + Claude", buoc: [l_stage1, l_stage2],
-     lien_quan: [EXP-051], tiep_theo: "sau K7; kế hoạch đánh giá riêng"}
+  - {id: K6, viec: "Ô 5 tín hiệu sớm (PILOT_WITH_DRAFTS / PILOT_MANUAL / TECH_INCONCLUSIVE)", trang_thai: xong, ai: "Claude",
+     buoc: [l_good], lien_quan: [FID-018], tiep_theo: "GỘP → D3 (EXP-057 ô 5 A cho nguồn mới; CT-078 bản ghi EXP-053 cũ) — theo dõi ở D3"}
+  - {id: K7, viec: "Pilot M0 tính giờ (30 ảnh, nháp vs vẽ tay)", trang_thai: xong, ai: "Andy", buoc: [l_stage1], lien_quan: [FID-018],
+     tiep_theo: "GỘP → D4 (EXP-058) — theo dõi ở D4"}
+  - {id: K8, viec: "Thêm lô Stage 1 → audit nhãn → RF-DETR Stage 2", trang_thai: xong, ai: "Andy + Claude", buoc: [l_stage1, l_stage2],
+     lien_quan: [EXP-051], tiep_theo: "GỘP → D5 (EXP-059) + D9 (FID-019) — theo dõi ở D5 / D9"}
   - {id: K9, viec: "Andy xem RPT-030 v0.5 — gửi họp nhóm?", trang_thai: cho_andy, ai: "Andy", buoc: [l_class], lien_quan: [],
      tiep_theo: "Andy quyết gửi / sửa; mục 5 bảng kế hoạch phải khớp danh sách này"}
   - {id: K10, viec: "Câu hỏi James / khách: lớp (mold, shadow, discoloration, welded), cách vẽ box", trang_thai: cho_andy, ai: "Andy",
      buoc: [l_class], lien_quan: [], tiep_theo: "hỏi trong buổi họp"}
-  - {id: K14, viec: "Vòng 2 cứu proposal: FID-018 v1.4 → EXP-054 / 055 / 056", trang_thai: dang, ai: "Andy + Claude",
+  - {id: K14, viec: "Vòng 2 cứu proposal: FID-018 v1.4 → EXP-054 / 055 / 056 — GỘP → D1 (theo dõi ở D1)", trang_thai: xong, ai: "Andy + Claude",
      buoc: [l_good], lien_quan: [FID-018, EXP-054, EXP-055, EXP-056],
      tiep_theo: "FID-018 v1.4 APPROVED (QĐ 143) · README QĐ 144 · EXP-056 VALID: R1-tile R@10 0,52 / F1 0,56 (low-data pilot; bỏ box cả dải 0,44) · RPT-032 → chờ Andy CT-080 (luật lọc box cả dải + checkpoint cuối + GT3 một lần) · CT-081 EXP-054 B1 --confirm-cost"}
   - {id: K15, viec: "Andy rà 53 ảnh mẫu cũ (s1b002 + task 39, vẽ trước QĐ 125 / 126): thêm mold / discoloration / shadow", trang_thai: cho_andy, ai: "Andy (song song, lúc rảnh)",
      buoc: [l_rare], lien_quan: [FID-018, EXP-055, EXP-056],
      tiep_theo: "CVAT task 44 (53 khung, 220 box cũ, không nháp) — thêm box lop mold / discoloration / shadow, không sửa box cũ, tag da_ra_het mỗi khung; xong → fid018_ra54_task.py pull --confirm; ~30–45 phút (V3); bắt buộc trước EXP-056 chính thức, không chặn code / EXP-054"}
+  # LỘ TRÌNH TỚI DEPLOY (Andy #1865; deploy = QĐ 73 Phase 1A / 1B + test bàn giao 50 ảnh QĐ 65). Số EXP mới = dự kiến, mở khi tới lượt (README duyệt trước).
+  - {id: D1, viec: "Hoàn tất vòng 2 proposal: EXP-054 (Qwen M2 / N2 + mốc N3 VALID + B2) · EXP-055 (GT3 một lần) · EXP-056 chính thức (~90 ảnh, sau task 44)", trang_thai: dang,
+     ai: "Claude (Andy: A1 CT-080 · A2 task 44 · B2 --confirm-cost)", buoc: [l_good, l_stage2], lien_quan: [FID-018, EXP-054, EXP-055, EXP-056],
+     tiep_theo: "26/10 (V0, VALID): EXP-054 B1 INCONCLUSIVE · Qwen kiểm lần hai DỪNG · N3 VALID R 0,29 · cổng A RF-DETR R1-tile vs N3 PROVISIONAL_WINNER (+0,23, 3/3) · EXP-055 INCONCLUSIVE → nguồn chính = RF-DETR ô dải cáp (RPT-032 đề xuất 1); xác nhận ở EXP-056 chính thức sau A1 CT-080 + A2 task 44"}
+  - {id: D2, viec: "Gọi tên R8 — EXP-052 v0.3 DRAFT (kiểm chéo theo video trên ảnh mẫu, top-3 gợi ý — RPT-032 đề xuất 7)", trang_thai: cho_andy, ai: "Andy duyệt README → Claude",
+     buoc: [l_names], lien_quan: [FID-018, EXP-052, EXP-053], tiep_theo: "0 USD; ~1–2 giờ sau duyệt (V3)"}
+  - {id: D3, viec: "Stage 0 vòng 2 trọn chuỗi — EXP-057 DRAFT: RF-DETR ô dải cáp (lọc box cả dải, checkpoint cuối) → SAM 3 → OBB → tên top-3 → CVAT; micro-pilot 6 ảnh (cổng C) + annotation trọn bộ VALID (cổng B) → ô 5 A", trang_thai: cho_andy,
+     ai: "Andy duyệt README + CT-080 → Claude; Andy micro-pilot ~20–30 phút + đánh dấu VALID ~25–35 phút", buoc: [l_good, l_sam3, l_loc, l_names], lien_quan: [FID-018, EXP-053, EXP-057],
+     tiep_theo: "RPT-032 đề xuất 5: micro-pilot ngay sau CT-080 (bản thử R1-tile, không chờ task 44); ô 5 A theo FID-018 §4 A"}
+  - {id: D4, viec: "Lô M0 30 ảnh tính giờ — EXP-058 DRAFT: D sửa nháp vs M vẽ tay, 15 cặp / 6 task (FID-018 §4 B) → ô 5 B, bằng chứng Phase 1B", trang_thai: sau, ai: "Andy ~1–1,5 giờ + Claude",
+     buoc: [l_stage1], lien_quan: [FID-018, EXP-058], tiep_theo: "sau D3 ô 5 A = PILOT_WITH_DRAFTS (= K7)"}
+  - {id: D6, viec: "I-gold vẽ mù = gold `decision` LineVue (FID-019 §3.2b E1 — QĐ 148: không có video mới → ~33 đơn vị `inspection_14`)", trang_thai: sau, ai: "Claude chia theo đơn vị → Andy vẽ mù ~1 giờ (V3)",
+     buoc: [l_valid], lien_quan: [FID-007, FID-019], tiep_theo: "TRƯỚC ô 16 của D5 (EXP-059); nhiều lớp + unsure; không chọn ảnh bằng model (thay kế hoạch cũ 'D5 từ hold khác video' — không làm được, V0)"}
+  - {id: D5, viec: "Vòng Stage 1 → Stage 2 — EXP-059 DRAFT (slide 2 ô 7–16: đủ nhãn → v1 trên mọi nhãn đã duyệt → nháp box + mask → đến hạn N → giữ nếu tốt hơn trên gold, FID-007 §3.5) → Phase 1A", trang_thai: sau,
+     ai: "Andy + Claude", buoc: [l_stage1, l_stage2], lien_quan: [FID-006, FID-007, FID-008, EXP-059], tiep_theo: "sau D4 + D6 + D9 (FID-019 APPROVED); Andy chốt min_gain / gold_decision_max_reads"}
+  - {id: D8, viec: "Qwen tại chỗ — EXP-061 DRAFT: benchmark local (giây / ảnh, VRAM) + so box Qwen với GPT P1 + RF-DETR cùng VALID (SRS-P1-002 / 003 / 004, slide 3 ô 2)", trang_thai: cho_andy,
+     ai: "Andy duyệt README → Claude (GPU ~30–60 phút, 0 USD)", buoc: [l_qwen_text], lien_quan: [FID-017, FID-018, EXP-041, EXP-061], tiep_theo: "chạy được ngay sau duyệt (GPT P1 VALID đã có từ EXP-054 B1); mở lại K13"}
+  - {id: D9, viec: "Tích hợp pipeline LineVue — FID-019 DRAFT: nguồn nháp gọi model thật + adapter train RF-DETR ô dải cáp + evaluate / keep FID-007 + lệnh một người dùng (SRS-P1-005 / 006 / 007)", trang_thai: cho_andy,
+     ai: "Andy duyệt FID → Claude code + test", buoc: [l_stage1, l_stage2], lien_quan: [FID-007, FID-008, FID-019], tiep_theo: "song song D3–D4; xong trước D5"}
+  - {id: D10, viec: "Cập nhật truy vết SRS (P1-002…007 đang ghi 'chưa làm' dù đã có EXP) trước bàn giao", trang_thai: sau, ai: "Claude → Andy duyệt",
+     buoc: [l_data], lien_quan: [], tiep_theo: "trước D7"}
+  - {id: D7, viec: "Test bàn giao ~50 ảnh (QĐ 65) — EXP-060 DRAFT: pipeline khoá chạy MỘT LẦN trên ảnh chọn mù từ test (inspection_14), kiểm bằng mắt + P / R cấp ảnh → DEPLOY", trang_thai: sau,
+     ai: "Claude chạy · Andy kiểm", buoc: [l_valid], lien_quan: [FID-009, FID-011, EXP-060], tiep_theo: "cuối cùng; Andy chốt chia test 226 ảnh / 83 đơn vị giữa bàn giao và gold_final (EXP-060 §2.2); ngày deploy chưa chốt (PA-042)"}
   - {id: K11, viec: "Alias tầng 2 — fuzzy (sai chính tả / tên gần giống) trong class_card.normalize_name", trang_thai: sau, ai: "Claude",
      buoc: [l_names], lien_quan: [FID-018, EXP-053],
      tiep_theo: "QĐ 131: chỉ làm khi EXP-053 cho thấy tỉ lệ tên GPT rơi vào other_flag / needs_visual_classification cao"}
   - {id: K12, viec: "Alias tầng 3 — LLM semantic mapping tên tự do → class_id", trang_thai: sau, ai: "Andy quyết → Claude",
      buoc: [l_names], lien_quan: [FID-018],
      tiep_theo: "QĐ 131: chỉ xét khi khách mới có nhiều tên tự do mà anchors chưa có mẫu; phải sửa FID-018 §2 trước (tốn tiền, không tất định)"}
-  - {id: K13, viec: "N0 Qwen A11_vote2 trên GT3 (báo công bằng nhánh tại chỗ, slide 3 mục 2)", trang_thai: sau, ai: "Claude",
+  - {id: K13, viec: "N0 Qwen A11_vote2 trên GT3 (báo công bằng nhánh tại chỗ, slide 3 mục 2)", trang_thai: xong, ai: "Claude",
      buoc: [l_qwen_text], lien_quan: [EXP-041, EXP-053],
-     tiep_theo: "QĐ 131 hoãn: cần tham số hoá exp041 (A3 / A8 / A10 / A9 nhận danh sách ảnh + khung cáp GT3) + 4 lượt GPU"}
+     tiep_theo: "GỘP → D8 (EXP-061, trên VALID thay GT3) — theo dõi ở D8"}

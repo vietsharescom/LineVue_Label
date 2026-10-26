@@ -134,7 +134,7 @@ Andy 2026-10-10: *"folder hay file nào giữ lại đều có ý nghĩa và có
 | `docs/records/references/` (+ `REF_TEMPLATE.md`, thư mục `LVL-REF-…/`) | tài liệu tham khảo | INDEX (thẻ chủ đề) | Claude · khi Andy `lưu tham khảo` / xử lý inbox |
 | `docs/records/reports/` (thư mục `LVL-RPT-…/`) · `decisions/` · `meetings/` | LVL-RPT · LVL-DEC · LVL-MOM | INDEX, PROJECT_STATUS | Claude · khi phát sinh |
 | `docs/records/sent/` (+ `SENT_LOG.md`) | bản đã gửi ra ngoài, đóng băng | INDEX, LVL-RPT | Claude · cùng lượt Andy báo đã gửi; không sửa |
-| `docs/records/consultations/` (+ `CONS_TEMPLATE.md`, thư mục nguyên văn `LVL-CONS-NNN/`) | tư vấn kiểm chéo §12 | INDEX, ý được nhận ghi mã CONS ở SRS / FID / DEC | Claude · mỗi lượt tư vấn; nguyên văn không sửa |
+| `docs/records/consultations/` (+ `CONS_TEMPLATE.md`, **`CONS_CONTEXT_LINEVUE.md`** = bối cảnh dự án dán một lần đầu mỗi phiên tư vấn, dùng lại cho mọi AI — Andy #1886, thư mục nguyên văn `LVL-CONS-NNN/`) | tư vấn kiểm chéo §12 | INDEX, ý được nhận ghi mã CONS ở SRS / FID / DEC | Claude · mỗi lượt tư vấn; nguyên văn không sửa |
 | `docs/records/source/` | **nguồn đầu vào duy nhất** — 3 slide James 09/10, mô tả Andy (tham khảo), lời Andy nguyên văn; mọi yêu cầu / thiết kế chỉ dựa vào đây (Andy 2026-10-11) | [COPY_MANIFEST.md](../records/COPY_MANIFEST.md) (từng tệp + sha256) | không sửa; thêm nguồn → thêm dòng COPY_MANIFEST |
 | `docs/records/Andy_Note/` | ghi chú tay của Andy | §6 | Andy |
 | `docs/records/COPY_MANIFEST.md` | danh sách nguồn đầu vào + sha256 | SRS phần đầu, README | Claude · khi chép thêm |
@@ -394,6 +394,7 @@ sha256 tệp nhãn, đường dẫn, dùng cho FID / EXP nào). Dữ liệu khá
 - `end` thấy `_inbox/` còn tệp → báo Andy. Phân biệt: **references** = kiến thức dùng lâu · **consultations** = hỏi để quyết một việc · **Andy_Note** = ghi chú riêng.
 
 ## 14. THEO DÕI TIẾN ĐỘ BẰNG JIRA — "ghi một lần, hiển thị nhiều nơi" (THỬ NGHIỆM 2 TUẦN)
+> **QĐ 147 (2026-10-26) — KẾT THÚC THỬ NGHIỆM, CHỌN J7 PHƯƠNG ÁN THAY:** Jira **dừng** (board đứng từ 12/10 — connector chưa xác thực, không ai cập nhật); **board tiến độ duy nhất = `configs/pipeline_map.yaml` → `docs/records/reports/LVL-RPT-018_…/pipeline.html`** (sinh tự động bởi `scripts/progress.py`). Bảng J1–J8 dưới giữ làm lịch sử; mở lại Jira cần QĐ mới. Epic theo stage: CT-084.
 > **TẠM DỪNG (QĐ 57, Andy #956, 2026-10-18):** connector Jira chưa xác thực từ ≥ 17-10, phiên vẫn chạy → Jira lệch mà không ai biết. Tiến độ nay = **repo + bản đồ sinh tự động** (`configs/pipeline_map.yaml` → `scripts/progress.py` → LVL-RPT-018 + `pipeline.html` artifact; `tests/test_progress.py` đỏ khi lệch). J1–J8 dưới đây **không áp dụng** cho tới khi Andy quyết bỏ hẳn hoặc khôi phục.
 **Vấn đề (Andy 2026-10-10):** tiến độ bị viết tay ở 4–5 nơi (ở dự án trước) →
 không theo kịp, tốn thời gian, rối. Andy đã học Jira, có phần mềm; quyết định **cài Jira và thử ở LVL trước** (gói Free đủ cho ≤ 10 người — V2, kiểm trang chính thức).

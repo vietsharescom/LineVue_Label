@@ -1,0 +1,134 @@
+{
+ "at": "2026-10-26T05:30:33+00:00",
+ "note": "chan doan — ban thu truoc task 44, checkpoint best chon tren VALID (CT-080); khong chon cau hinh",
+ "k": 10,
+ "arms": {
+  "R1-full": {
+   "n_vet": 172,
+   "dung_cho": 67,
+   "dung_cho_dung_ten": 22,
+   "top1_tren_box_dung_cho": 0.3284,
+   "dung_cho_dung_ten_tren_vet": 0.1279,
+   "theo_lop": {
+    "crushed": {
+     "dung": 0,
+     "n": 22,
+     "top1": 0.0
+    },
+    "deposit": {
+     "dung": 0,
+     "n": 2,
+     "top1": 0.0
+    },
+    "discoloration": {
+     "dung": 0,
+     "n": 1,
+     "top1": 0.0
+    },
+    "long_scratch": {
+     "dung": 8,
+     "n": 20,
+     "top1": 0.4
+    },
+    "mold": {
+     "dung": 14,
+     "n": 22,
+     "top1": 0.636
+    }
+   },
+   "nham_nhieu_nhat": [
+    "crushed -> mold (18)",
+    "long_scratch -> mold (11)",
+    "mold -> long_scratch (8)",
+    "crushed -> long_scratch (4)",
+    "discoloration -> long_scratch (1)",
+    "deposit -> mold (1)"
+   ]
+  },
+  "R1-tile": {
+   "n_vet": 172,
+   "dung_cho": 90,
+   "dung_cho_dung_ten": 19,
+   "top1_tren_box_dung_cho": 0.2111,
+   "dung_cho_dung_ten_tren_vet": 0.1105,
+   "theo_lop": {
+    "crushed": {
+     "dung": 5,
+     "n": 28,
+     "top1": 0.179
+    },
+    "deposit": {
+     "dung": 0,
+     "n": 4,
+     "top1": 0.0
+    },
+    "discoloration": {
+     "dung": 1,
+     "n": 1,
+     "top1": 1.0
+    },
+    "long_scratch": {
+     "dung": 1,
+     "n": 23,
+     "top1": 0.043
+    },
+    "mold": {
+     "dung": 12,
+     "n": 34,
+     "top1": 0.353
+    }
+   },
+   "nham_nhieu_nhat": [
+    "crushed -> discoloration (14)",
+    "mold -> discoloration (13)",
+    "long_scratch -> crushed (9)",
+    "mold -> crushed (7)",
+    "long_scratch -> mold (7)",
+    "long_scratch -> discoloration (6)",
+    "crushed -> mold (5)"
+   ]
+  },
+  "R1-tile_f50": {
+   "n_vet": 172,
+   "dung_cho": 86,
+   "dung_cho_dung_ten": 36,
+   "top1_tren_box_dung_cho": 0.4186,
+   "dung_cho_dung_ten_tren_vet": 0.2093,
+   "theo_lop": {
+    "crushed": {
+     "dung": 29,
+     "n": 31,
+     "top1": 0.935
+    },
+    "deposit": {
+     "dung": 0,
+     "n": 4,
+     "top1": 0.0
+    },
+    "discoloration": {
+     "dung": 0,
+     "n": 1,
+     "top1": 0.0
+    },
+    "long_scratch": {
+     "dung": 0,
+     "n": 24,
+     "top1": 0.0
+    },
+    "mold": {
+     "dung": 7,
+     "n": 26,
+     "top1": 0.269
+    }
+   },
+   "nham_nhieu_nhat": [
+    "long_scratch -> crushed (22)",
+    "mold -> crushed (18)",
+    "deposit -> crushed (3)",
+    "deposit -> mold (1)",
+    "mold -> welded_strand (1)",
+    "discoloration -> welded_strand (1)"
+   ]
+  }
+ }
+}

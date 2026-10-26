@@ -216,6 +216,48 @@ def test_exp054_arms_roi_and_single_factor_pairs():
     assert cfgs["T4-P1"]["prompt"] == cfgs["P1"]["prompt"] and cfgs["T4-P1"]["config_hash"] != cfgs["P1"]["config_hash"]
 
 
+def test_rule_2b_two_of_three_units_with_rounded_config():                    # CA-063
+    import yaml
+    cfg = yaml.safe_load((ROOT / "experiments" / "LVL-EXP-054_20261025_PROMPT_V16_GPT_QWEN_GT3" / "config.yaml").read_text(encoding="utf-8"))
+    m = cfg["cham"]["rule_2b"]["maj_units"]
+    assert 2 / 3 >= m - 1e-6 and 1 / 3 < m - 1e-6                                   # 2 / 3 video dat, 1 / 3 khong
+
+
+def test_exp054_bank_b0v_drops_valid_videos():                                 # QD 145 / CA-061
+    m = _exp("maps_gpu", "LVL-EXP-054_20261025_PROMPT_V16_GPT_QWEN_GT3")
+    rows = [{"image_id": "a", "run": "v1"}, {"image_id": "b", "run": "v2"}, {"image_id": "c", "run": "v3"}]
+    keep, n = m.bank_b0v([{"image_id": "a"}, {"image_id": "b"}, {"image_id": "c"}], rows, {"v1", "v3"})
+    assert [r["image_id"] for r in keep] == ["b"] and n == 2
+
+
+@pytest.mark.parametrize("rot", [False, True])
+def test_exp055_patch_keep_grid_matches_strip_frame(rot):                      # README EXP-055 §3: o luoi <-> toa do
+    import numpy as np
+    from lvl import stage0 as st
+    e = _exp("exp055", "LVL-EXP-055_20261025_KHO_BINH_THUONG_SACH_S4")
+    W, H, crop = 200, 100, (50, 0, 150, 100)                                  # dai 100 x 100, 1 o, luoi 10 x 10 (o 10 px)
+    f = e.forbid_mask([{"bbox": [62, 12, 5, 5]}], W, H, margin=0)
+    keep = e.patch_keep(f, crop, rot, [[0, 0, 100, 100]], 10, 10)
+    assert keep.shape == (1, 10, 10) and (~keep).sum() == 1                  # box 5 px nam gon trong 1 o
+    fr = st.Frame((W, H), [50, 0, 100, 100], rot)
+    x, y = fr.from_orig(64.5, 14.5)                                          # tam box -> toa do dai
+    assert not keep[0, int(y // 10), int(x // 10)]
+    big = e.forbid_mask([{"bbox": [62, 12, 5, 5]}], W, H, margin=16)          # noi le 16 px -> nhieu o hon, van chua o tam
+    k2 = e.patch_keep(big, crop, rot, [[0, 0, 100, 100]], 10, 10)
+    assert (~k2).sum() > 1 and not k2[0, int(y // 10), int(x // 10)] and keep[~k2].sum() == (~k2).sum() - 1
+
+
+def test_exp054_qwen_prompts_old_key_unchanged_new_have_roi_and_shadow():      # QD 136 · RPT-031 §7.4
+    e = _exp("exp054", "LVL-EXP-054_20261025_PROMPT_V16_GPT_QWEN_GT3")
+    e41 = e._e41()
+    Q = e.q_prompts(e41)
+    assert Q["M"][0] == e41.Q0_PROMPTS["M"] and set(e41.Q0_PROMPTS) == {"M", "N"}     # khoa cu khong doi, exp041 khong them khoa
+    for v in ("M2", "N2"):
+        t = Q[v][0]
+        assert gr.CABLE_ROI in t and "Shadows and light reflections are not defects." in t and "structural defect" not in t
+    assert "marked region" in Q["M2"][0] and Q["M2"][1] == "M" and "center of this image" in Q["N2"][0] and Q["N2"][1] == "N"
+
+
 # ------------------------------------------------------------------ du lieu that (bo qua neu khong co — ngoai git)
 VAL = ROOT / "projects" / "linevue" / "data" / "splits" / "valid_selection_v1.json"
 

@@ -7,7 +7,10 @@ Buoc da code (README §3):
   gpt    [API]  --step B1 | B2 [--confirm-cost]: B1 = P1 ca dai vs T4-P1 (4 doan) tren VALID · B2 = 2 x 2 + P1v2 (cach cat thang
                 B1) + P-Andy (ca dai) tren VALID — tran token ca EXP (config); khong co --confirm-cost -> chi in so luot
   score  [CPU]  --step B1 | B2: ghep tam 1-1, R@K, luat 2b -> results/selection_<buoc>.json (KHOA, khong ghi de)
-Chua code: maps (S4 + S5 tren VALID) / qwen / N3 tren VALID / B3 / gt3 — viet sau, cung README.
+  maps   [GPU]  maps_gpu.py s4 (.venv-ad, kho B0′ — QD 145) / s5 (.venv-aclip) -> runs/LVL-EXP-054/maps_S{4,5}_valid.npz
+  props  [CPU]  de xuat ban do S4 + S5 tren VALID (MAP_LOCK = F85_LOCK EXP-044) -> runs/LVL-EXP-054/props_valid.json
+  qwen   [GPU]  K-81b tai lap cau M -> Qwen NF4 cau M / M2 / N2 tren de xuat ban do + box RF-DETR R1-tile top 10 -> qwen_valid.jsonl
+Chua code: score Qwen / N2 tren VALID · N3 tren VALID (can N1-P1 = gpt B1) · B3 · gt3 — viet sau, cung README.
   python scripts/run_exp.py LVL-EXP-054 -- python experiments/LVL-EXP-054_20261025_PROMPT_V16_GPT_QWEN_GT3/exp054.py <buoc>"""
 import argparse
 import csv
@@ -328,10 +331,253 @@ def score(step):
                      ensure_ascii=False)[:2000])
 
 
+# ----------------------------------------------------------------------------- props [CPU] (README §2.6 a — F85_LOCK EXP-044)
+MAP_LOCK = {"sources": ["S4", "S5"], "max_regions_per_source": 3, "nms_iou": 0.5, "top_saved": 10, "n2_top_k": 5,
+            "bank_S4": "B0′ = B0 bo 3 video VALID (QD 145) — maps_gpu.py", "rank_pct_pool": "anh VALID, tung nguon",
+            "v1": "(rank_pct + hang phan vi s Qwen trong de xuat VALID) / 2 (= EXP-053 n2_from_exp044)"}
+RFDETR_ARM = "R1-tile"                                                # EXP-056 pilot tot nhat (checkpoint best — CT-080 chua doi)
+RFDETR_TOP = 10
+
+
+def _e41():
+    sys.path.insert(0, str(ROOT / "experiments" / "LVL-EXP-041_20261020_CHAY_LAI_E2E_LINEVUE_KIEM_DAU_VAO"))
+    import exp041
+    return exp041
+
+
+def _cable_mask(i, mf, from54):
+    import numpy as np
+    from PIL import Image
+    d = RUNS / "cable" / "mask" if i in from54 else ROOT / "data" / "clean" / "LineVue_v1_cable" / "mask"
+    return np.asarray(Image.open(d / Path(mf[i]["path"]).with_suffix(".png"))) > 0
+
+
+def props(s4=None, out=None, res=None, bank=None):
+    """Mac dinh EXP-054 (S4 kho B0′). EXP-055 goi voi `s4` = ban do kho B1-vung, S5 giu (khong kho)."""
+    import numpy as np
+
+    from lvl import anomaly_region as ar
+    e41 = _e41()
+    v = valid()
+    ids, mf = sorted(v["valid"]), manifest()
+    from54 = set(_read(RES / "valid_s4_check.json")["cable_from_exp054"])
+    L = {**MAP_LOCK, **({"bank_S4": bank} if bank else {})}
+    files = {"S4": Path(s4) if s4 else RUNS / "maps_S4_valid.npz", "S5": RUNS / "maps_S5_valid.npz"}
+    maps = {}
+    for s in L["sources"]:
+        z = np.load(files[s], allow_pickle=True)
+        maps[s] = dict(zip(list(z["ids"]), z["maps"]))
+        if sorted(maps[s]) != ids:
+            raise SystemExit(f"DUNG: ban do {s} khong khop danh sach VALID")
+    per = {}
+    for s in L["sources"]:
+        per[s] = {i: [{**b, "src": s} for b in ar.legacy_boxes(maps[s][i], _cable_mask(i, mf, from54), mf[i]["width"], mf[i]["height"],
+                                                                max_regions=L["max_regions_per_source"])] for i in ids}
+        sc = sorted(p["score"] for x in per[s].values() for p in x)
+        for x in per[s].values():
+            for p in x:
+                p["rank_pct"] = float(np.searchsorted(sc, p["score"], side="right")) / len(sc)
+    P = {i: e41._nms([p for s in L["sources"] for p in per[s][i]], thr=L["nms_iou"], key=lambda p: -p["rank_pct"])[:L["top_saved"]]
+         for i in ids}
+    _write(out or RUNS / "props_valid.json", {"at": _now(), "lock": L, "maps": {s: str(f.relative_to(ROOT)) for s, f in files.items()},
+                                              "proposals": P})
+    rec = {"at": _now(), "n_images": len(ids), "n_props": sum(len(x) for x in P.values()),
+           "n_images_with_props": sum(1 for x in P.values() if x), "per_image": {i: len(P[i]) for i in ids}}
+    _write(res or RES / "props_valid.json", rec)
+    print(json.dumps({k: rec[k] for k in ("n_images", "n_props", "n_images_with_props")}), flush=True)
+
+
+# ----------------------------------------------------------------------------- qwen [GPU] (README §2.6 — QD 136)
+_Q_ASK = ("any visible defect, deterioration, contamination (such as mold, dirt, paint or tape), discoloration or structural "
+          "damage of the cable? Shadows and light reflections are not defects. Answer YES, NO, or UNCERTAIN.")   # RPT-031 §7.4
+
+
+def q_prompts(e41):
+    """M (cu, EXP-041 — khong doi chuoi) · M2 / N2 (RPT-031 §7.4 + cau chi xet cap QD 134). Dinh nghia o day, KHONG them vao
+    exp041.Q0_PROMPTS (exp041 lap qua moi khoa -> them khoa doi hanh vi EXP-041 khi chay lai). -> {bien the: (cau, kieu ve)}"""
+    ctx = e41.Q0_CTX + gr.CABLE_ROI + " "
+    return {"M": (e41.Q0_PROMPTS["M"], "M"),
+            "M2": (ctx + "Does the marked region contain " + _Q_ASK, "M"),
+            "N2": (ctx + "Does the center of this image contain " + _Q_ASK, "N")}
+
+
+def q_items(props_file=None, rfdetr=True):
+    """De xuat ban do VALID (props) + box RF-DETR R1-tile top 10 / anh -> [{src, image_id, k, box}]."""
+    P = _read(props_file or RUNS / "props_valid.json")["proposals"]
+    R = _read(ROOT / "runs" / "LVL-EXP-056" / f"preds_{RFDETR_ARM}_valid.json")["preds"] if rfdetr else {}
+    out = []
+    for i in sorted(P):
+        out += [{"src": "maps", "image_id": i, "k": k, "box": p["box"]} for k, p in enumerate(P[i])]
+        out += [{"src": "rfdetr", "image_id": i, "k": k, "box": p["box"], "det_score": p["score"]}
+                for k, p in enumerate(s0.rank_by_score(R.get(i, []))[:RFDETR_TOP])]
+    return [x for x in out if x["box"][2] > 0 and x["box"][3] > 0]
+
+
+def qwen(props_file=None, out=None, variants=("M", "M2", "N2"), rfdetr=True, res=None):
+    import math
+
+    from PIL import Image
+
+    from lvl import qwen_verify as qv
+    from lvl import vlm_run
+    e41 = _e41()
+    mf = manifest()
+    Q = {k: x for k, x in q_prompts(e41).items() if k in variants}
+    items = q_items(props_file, rfdetr)
+    out = Path(out) if out else RUNS / "qwen_valid.jsonl"
+    res = Path(res) if res else RES
+    done = {json.loads(x)["key"] for x in out.read_text(encoding="utf-8").splitlines() if x.strip()} if out.exists() else set()
+    model, proc, _ = vlm_run.load(e41.C, e41.C["models"][0]["key"])
+
+    def s_of(im, it, text, draw):
+        lp, _, sec = e41._yesno_fast(model, proc, e41._q0_image(im, it, draw), text)
+        ly = math.log(sum(math.exp(lp[c]) for c in e41.Q0_CAND["yes"]))
+        ln = math.log(sum(math.exp(lp[c]) for c in e41.Q0_CAND["no"]))
+        return qv.yes_no_score(ly, ln), sec
+    try:
+        q0 = _read(e41.RUNS / e41.Q0_ITEMS)["items"][:20]                 # K-81b: tai lap s cau M (= exp044.qwen_gpu)
+        old = {r["key"]: r["s"] for r in e41._jl(e41.RUNS / e41.Q0Q) if r["variant"] == "M" and e41._qnorm(r.get("quant")) == "nf4"}
+        rep = []
+        for it in q0:
+            im = Image.open(ROOT / e41.C["data"]["root"] / mf[it["image_id"]]["path"]).convert("RGB")
+            rep.append(abs(s_of(im, it, Q["M"][0], "M")[0] - old[it["key"]]))
+        k81b = {"n": len(rep), "max_abs": round(max(rep), 6), "pass": max(rep) <= 1e-3}
+        print("K-81b", k81b, flush=True)
+        _write(res / "qwen_k81b.json", k81b)
+        if not k81b["pass"]:
+            raise SystemExit("K-81b FAIL: s cau M khong tai lap — dung")
+        cur, im = None, None
+        with out.open("a", encoding="utf-8") as fh:
+            for it in sorted(items, key=lambda x: x["image_id"]):
+                if it["image_id"] != cur:
+                    cur = it["image_id"]
+                    im = Image.open(ROOT / C["data"]["root"] / mf[cur]["path"]).convert("RGB")
+                W, H = im.size
+                q = {"box": it["box"], "crop": list(qv.square_crop(it["box"], W, H, mult=4.0, lo=128, hi=640))}
+                for var, (text, draw) in Q.items():
+                    key = f"{it['src']}:{var}:{it['image_id']}:{it['k']}"
+                    if key in done:
+                        continue
+                    s, sec = s_of(im, q, text, draw)
+                    fh.write(json.dumps({"key": key, **it, "variant": var, "s": s, "sec": sec, "quant": "nf4",
+                                         "model": e41.C["models"][0]["hf_id"], "prompt_sha256": hashlib.sha256(text.encode()).hexdigest(),
+                                         "at": _now()}, ensure_ascii=False) + "\n")
+                    fh.flush()
+    finally:
+        del model, proc
+        vlm_run.release()
+    _write(res / "qwen_prompts.json", {v: {"text": t, "draw": d, "sha256": hashlib.sha256(t.encode()).hexdigest()} for v, (t, d) in Q.items()})
+    print("qwen xong", len(items), "muc x", len(Q), "cau", flush=True)
+
+
+def n2_from(props_file, qwen_file, variant="M", k=None):
+    """N2 = de xuat ban do xep V1-rank (= EXP-053 n2_from_exp044): v1 = (rank_pct + hang phan vi s Qwen trong moi de xuat VALID) / 2
+    -> top k (MAP_LOCK n2_top_k). -> {image_id: [{box, rank_pct, s, v1}]} (anh khong de xuat -> [])."""
+    import numpy as np
+    k = k or MAP_LOCK["n2_top_k"]
+    P = _read(props_file)["proposals"]
+    S = {}
+    for ln in Path(qwen_file).read_text(encoding="utf-8").splitlines():
+        if ln.strip():
+            r = json.loads(ln)
+            if r["src"] == "maps" and r["variant"] == variant:
+                S[f"{r['image_id']}:{r['k']}"] = r["s"]
+    srt = sorted(S.values())
+    out = {}
+    for i, L in P.items():
+        rows = [{"box": p["box"], "rank_pct": p["rank_pct"], "s": S[f"{i}:{j}"],
+                 "v1": (p["rank_pct"] + float(np.searchsorted(srt, S[f"{i}:{j}"], side="right")) / len(srt)) / 2}
+                for j, p in enumerate(L) if f"{i}:{j}" in S]
+        out[i] = sorted(rows, key=lambda p: (-p["v1"], -p["box"][2] * p["box"][3], p["box"][0], p["box"][1]))[:k]
+    return out
+
+
+def score_qwen():
+    """[CPU] README §2.6 / §2.7 tren VALID: (a) N2 (ban do top 5, xep V1) theo cau M / M2 / N2 + ban do khong Qwen ·
+    (b) Qwen kiem lan hai tren box RF-DETR R1-tile: AUROC, phan vi diem theo lop, R / F1 @ 10 truoc / sau loai box
+    s < t (t = trung vi s tren box RF-DETR VALID cua cau do — luat ghi truoc nhu EXP-044 gate), so TP bi loai ·
+    (c) N3 tren VALID = N1-P1 (B1) ∪ N2 (M) (luat merge_n3 EXP-053) -> runs/LVL-EXP-054/n3_valid.json (moc cong A)."""
+    import statistics
+
+    import numpy as np
+
+    from lvl import qwen_verify as qv
+    v = valid()
+    gt = _gt_valid(v)
+    units = {i: v["units"][i] for i in v["valid"]}
+    nb, seed, rule, K = C["cham"]["n_boot"], C["seed"], C["cham"]["rule_2b"], C["cham"]["k"]
+    ks = tuple(range(1, K + 1))
+    sc = lambda P: s0.score_at_k(P, gt, units, ks=ks, n_boot=nb, seed=seed)   # noqa: E731
+    rows = [json.loads(x) for x in (RUNS / "qwen_valid.jsonl").read_text(encoding="utf-8").splitlines() if x.strip()]
+    props = _read(RUNS / "props_valid.json")["proposals"]
+    out = {"at": _now(), "valid_sha256": C["valid"]["sha256"], "k": K, "n2": {}, "rfdetr": {}, "class_pct": {}}
+    out["n2"]["ban_do_top5"] = {x: y for x, y in sc({i: L[:MAP_LOCK["n2_top_k"]] for i, L in props.items()}).items() if x != "per_image"}
+    n2s = {}
+    for var in ("M", "M2", "N2"):
+        n2s[var] = n2_from(RUNS / "props_valid.json", RUNS / "qwen_valid.jsonl", var)
+        out["n2"][var] = {x: y for x, y in sc(n2s[var]).items() if x != "per_image"}
+
+    def lab(i, box):
+        D = [g for g in gt["boxes"][i] if g["kind"] == "defect"]
+        hit = [g for g in D if s0.touch(box, g["bbox"])]
+        sh = any(g["kind"] == "nuisance" and s0.touch(box, g["bbox"]) for g in gt["boxes"][i])
+        return (1 if hit else 0), (hit[0]["lop"] if hit else ("shadow" if sh else "khong_vet"))
+    R = _read(ROOT / "runs" / "LVL-EXP-056" / f"preds_{RFDETR_ARM}_valid.json")["preds"]
+    base = {i: s0.rank_by_score(R.get(i, []))[:RFDETR_TOP] for i in v["valid"]}
+    out["rfdetr"]["khong_qwen"] = {x: y for x, y in sc(base).items() if x != "per_image"}
+    for var in ("M", "M2", "N2"):
+        S = {(r["image_id"], r["k"]): r["s"] for r in rows if r["src"] == "rfdetr" and r["variant"] == var}
+        t = statistics.median(S.values())
+        items, keep, removed_tp = [], {}, 0
+        for i, L in base.items():
+            keep[i] = []
+            for k, p in enumerate(L):
+                s = S.get((i, k))
+                y, _ = lab(i, p["box"])
+                items.append((units[i], y, s))
+                if s is not None and s >= t:
+                    keep[i].append(p)
+                elif y:
+                    removed_tp += 1
+        r = sc(keep)
+        out["rfdetr"][var] = {"t_trung_vi": round(t, 6), "auroc": qv.auroc_ci(items, seed=seed),
+                              "sau_loc": {x: y for x, y in r.items() if x != "per_image"},
+                              "box_chua_tam_vet_bi_loai": removed_tp, "n_box_truoc": sum(len(x) for x in base.values()),
+                              "n_box_sau": sum(len(x) for x in keep.values())}
+        # phan vi diem theo lop (de xuat ban do + box RF-DETR, chung mot thang trong cau do)
+        allr = [r2 for r2 in rows if r2["variant"] == var]
+        srt = sorted(r2["s"] for r2 in allr)
+        by = {}
+        for r2 in allr:
+            _, c = lab(r2["image_id"], r2["box"])
+            by.setdefault(c, []).append(float(np.searchsorted(srt, r2["s"], side="right")) / len(srt))
+        out["class_pct"][var] = {c: {"n": len(x), "pv_tb": round(float(np.mean(x)), 3)} for c, x in sorted(by.items())}
+    n1 = _read(RUNS / "B1_P1.json")["preds"]
+    n3 = s0.merge_n3({i: n1.get(i, []) for i in v["valid"]}, {i: n2s["M"].get(i, []) for i in v["valid"]})
+    _write(RUNS / "n3_valid.json", {"at": _now(), "rule": "merge_n3 EXP-053 (N1-P1 B1 ca dai ∪ N2 cau M top 5, kho B0′)", "preds": n3})
+    out["n3_valid"] = {x: y for x, y in sc(n3).items() if x != "per_image"}
+    out["rule_2b_rfdetr_vs_n3"] = s0.rule_2b(sc(base), sc(n3), units, rule=rule, n_boot=nb, seed=seed)
+    out["productivity"] = "PRODUCTIVITY_NOT_VERIFIED"
+    _write(RES / "score_qwen_valid.json", out)
+    m = lambda d: {k: d["main"][k] for k in ("p", "r", "f1", "fp_per_image", "tp", "p_n")}   # noqa: E731
+    for k, d in out["n2"].items():
+        print("N2", k, m(d), "mold", d["recall_by_class"].get("mold"))
+    print("RF-DETR khong Qwen", m(out["rfdetr"]["khong_qwen"]))
+    for var in ("M", "M2", "N2"):
+        d = out["rfdetr"][var]
+        print("RF-DETR loc", var, "t", d["t_trung_vi"], "AUROC", d["auroc"]["auroc"], d["auroc"]["ci95"], m(d["sau_loc"]),
+              "TP loai", d["box_chua_tam_vet_bi_loai"], d["n_box_truoc"], "->", d["n_box_sau"])
+        print("  phan vi", {c: x["pv_tb"] for c, x in out["class_pct"][var].items()})
+    print("N3 VALID", m(out["n3_valid"]), "mold", out["n3_valid"]["recall_by_class"].get("mold"))
+    r = out["rule_2b_rfdetr_vs_n3"]
+    print("RF-DETR vs N3:", r["label"], r["checks"], r["d_recall"], r["units_better"])
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("buoc", choices=["prep", "cable", "gpt", "score"])
+    ap.add_argument("buoc", choices=["prep", "cable", "gpt", "score", "props", "qwen", "score_qwen"])
     ap.add_argument("--step", choices=["B1", "B2"], default="B1")
     ap.add_argument("--confirm-cost", action="store_true")
     A = ap.parse_args()
-    {"prep": prep, "cable": cable, "gpt": lambda: gpt(A.step, A.confirm_cost), "score": lambda: score(A.step)}[A.buoc]()
+    {"prep": prep, "cable": cable, "gpt": lambda: gpt(A.step, A.confirm_cost), "score": lambda: score(A.step),
+     "props": props, "qwen": qwen, "score_qwen": score_qwen}[A.buoc]()
