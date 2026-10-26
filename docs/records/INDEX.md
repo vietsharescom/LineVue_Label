@@ -51,6 +51,7 @@ Sinh bằng `python scripts/check_docs.py --index` (docs/iso/AIMS_MANUAL.md §4,
 | SES | LVL-SES-20261024-01 — Làm sạch kho (KHÔNG ĐẠT) → thước box S3 / S4 / S5 → proposal S4 + S5 → GT3 chấm khoá → pilot RF-DETR → đánh giá tổng hợp (RPT-028) |  |  |  | 2026-10-24 | [LVL-SES-20261024-01.md](sessions/2026-10/LVL-SES-20261024-01.md) |
 | SES | LVL-SES-20261024-02 — Làm rõ RPT-028 theo pipeline James → dataset LineVue (bản chụp CVAT, sổ mục đích) → lớp LineVue (Class Card v2.1) → FID-018 Stage 0 trọn vòng → CONS-041 |  |  |  | 2026-10-24 | [LVL-SES-20261024-02.md](sessions/2026-10/LVL-SES-20261024-02.md) |
 | SES | LVL-SES-20261025-01 — Kế hoạch theo dõi + bảng dữ liệu task 40–42 → FID-018 v1.2 (GT3 v1.3) → EXP-053 lần A chạy thật → báo cáo + đề xuất gỡ ràng buộc (RPT-031) |  |  |  | 2026-10-25 | [LVL-SES-20261025-01.md](sessions/2026-10/LVL-SES-20261025-01.md) |
+| SES | LVL-SES-20261025-02 — Tranh luận RPT-031 xong → GPT cross-check 5 vòng → FID-018 v1.4 APPROVED → code nền tảng vòng 2 → EXP-056 RF-DETR 2 × 2 trên VALID → RPT-032 |  |  |  | 2026-10-25 | [LVL-SES-20261025-02.md](sessions/2026-10/LVL-SES-20261025-02.md) |
 | DAY | LVL-DAY-20261010 — Báo cáo ngày |  |  |  | 2026-10-10 | [LVL-DAY-20261010.md](daily/2026-10/LVL-DAY-20261010.md) |
 | DAY | LVL-DAY-20261011 — Báo cáo ngày |  |  |  | 2026-10-11 | [LVL-DAY-20261011.md](daily/2026-10/LVL-DAY-20261011.md) |
 | DAY | LVL-DAY-20261017 — Báo cáo ngày 16 – 17/10/2026 |  |  |  | 2026-10-17 | [LVL-DAY-20261017.md](daily/2026-10/LVL-DAY-20261017.md) |

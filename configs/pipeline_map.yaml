@@ -95,9 +95,9 @@ ke_hoach:
      tiep_theo: "Andy quyết gửi / sửa; mục 5 bảng kế hoạch phải khớp danh sách này"}
   - {id: K10, viec: "Câu hỏi James / khách: lớp (mold, shadow, discoloration, welded), cách vẽ box", trang_thai: cho_andy, ai: "Andy",
      buoc: [l_class], lien_quan: [], tiep_theo: "hỏi trong buổi họp"}
-  - {id: K14, viec: "Tranh luận RPT-031 → FID-018 v1.3 / v1.4 → README EXP-054 / 055 / 056 → code", trang_thai: dang, ai: "Andy + Claude",
+  - {id: K14, viec: "Vòng 2 cứu proposal: FID-018 v1.4 → EXP-054 / 055 / 056", trang_thai: dang, ai: "Andy + Claude",
      buoc: [l_good], lien_quan: [FID-018, EXP-054, EXP-055, EXP-056],
-     tiep_theo: "tranh luận xong (RPT-031 v0.15, QĐ 133–142) + GPT cross-check (CONS-044) → FID-018 v1.4 DRAFT → Andy duyệt → code nền tảng (chấm 1–1, manifest VALID theo video, toạ độ đoạn, xếp hạng N4, hash prompt, test) → README EXP-054 / 055 / 056 duyệt gộp → chạy"}
+     tiep_theo: "FID-018 v1.4 APPROVED (QĐ 143) · README QĐ 144 · EXP-056 VALID: R1-tile R@10 0,52 / F1 0,56 (low-data pilot; bỏ box cả dải 0,44) · RPT-032 → chờ Andy CT-080 (luật lọc box cả dải + checkpoint cuối + GT3 một lần) · CT-081 EXP-054 B1 --confirm-cost"}
   - {id: K15, viec: "Andy rà 53 ảnh mẫu cũ (s1b002 + task 39, vẽ trước QĐ 125 / 126): thêm mold / discoloration / shadow", trang_thai: cho_andy, ai: "Andy (song song, lúc rảnh)",
      buoc: [l_rare], lien_quan: [FID-018, EXP-055, EXP-056],
      tiep_theo: "CVAT task 44 (53 khung, 220 box cũ, không nháp) — thêm box lop mold / discoloration / shadow, không sửa box cũ, tag da_ra_het mỗi khung; xong → fid018_ra54_task.py pull --confirm; ~30–45 phút (V3); bắt buộc trước EXP-056 chính thức, không chặn code / EXP-054"}
