@@ -185,6 +185,37 @@ def test_check_prompt_roi_mandatory_semantic_optional():
         gr.check_prompt(p0, arm="P9", approved_arms=arms)
 
 
+# ------------------------------------------------------------------ EXP-056 o dai cap · EXP-054 prompt
+def _exp(name, folder):
+    import importlib.util
+    sp = importlib.util.spec_from_file_location(name, ROOT / "experiments" / folder / f"{name}.py")
+    m = importlib.util.module_from_spec(sp)
+    sp.loader.exec_module(m)
+    return m
+
+
+def test_exp056_square_tiles_native_and_cover():
+    e = _exp("exp056", "LVL-EXP-056_20261025_RFDETR_O_DAI_CAP_2X2")
+    t = e.square_tiles((819, 0, 1170, 1080), 1920, 1080, 512, 0.10)       # dai doc 351 x 1080 (vd GT3)
+    assert all(abs((x1 - x0) - 512) < 0.2 and abs((y1 - y0) - 512) < 0.2 for x0, y0, x1, y1 in t)   # do phan giai goc
+    assert t[0][1] == 0 and t[-1][3] == 1080 and all(a[3] > b[1] for a, b in zip(t, t[1:]))       # phu kin, chong
+    assert all(0 <= x0 and x1 <= 1920 for x0, _, x1, _ in t)
+    kept = e.boxes_in_tile([{"bbox": [900, 500, 10, 40]}, {"bbox": [900, 490, 10, 40]}], (750, 0, 1262, 512), 0.5)
+    assert len(kept) == 1 and kept[0]["bbox"] == [150, 490, 10, 22]           # box 2: 22 / 40 trong o -> giu, cat theo o
+
+
+@pytest.mark.skipif(not (ROOT / "runs" / "LVL-EXP-038" / "gpt_crop.jsonl").exists(), reason="ban ghi S2 EXP-038 ngoai git")
+def test_exp054_arms_roi_and_single_factor_pairs():
+    e = _exp("exp054", "LVL-EXP-054_20261025_PROMPT_V16_GPT_QWEN_GT3")
+    cfgs, p1_old = e.base_cfgs(e.project())
+    assert all(gr.CABLE_ROI in c["prompt"] for c in cfgs.values()) and gr.CABLE_ROI not in p1_old      # CA-060
+    import difflib
+    for a, b in (("P0", "P0-MR"), ("P1", "P1-NW")):
+        ops = [o for o in difflib.SequenceMatcher(a=cfgs[a]["prompt"].split(), b=cfgs[b]["prompt"].split()).get_opcodes() if o[0] != "equal"]
+        assert len(ops) == 1                                                  # ablation dung mot yeu to
+    assert cfgs["T4-P1"]["prompt"] == cfgs["P1"]["prompt"] and cfgs["T4-P1"]["config_hash"] != cfgs["P1"]["config_hash"]
+
+
 # ------------------------------------------------------------------ du lieu that (bo qua neu khong co — ngoai git)
 VAL = ROOT / "projects" / "linevue" / "data" / "splits" / "valid_selection_v1.json"
 

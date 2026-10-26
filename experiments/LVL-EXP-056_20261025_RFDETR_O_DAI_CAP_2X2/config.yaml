@@ -1,0 +1,22 @@
+# LVL-EXP-056 v0.2 (APPROVED — QD 144) — cau hinh KHOA truoc khi chay. Doi dong nao -> tang ban README + ghi lich su.
+exp: LVL-EXP-056
+seed: 0
+project_config: configs/projects/linevue.project.yaml
+data:
+  root: data/clean/LineVue_v1
+  manifest: projects/linevue/split/v4/manifest.json
+  labels_train: projects/linevue/data/labels/m0_rare_labels.json   # anh annotation_complete (lo tang mau); + ra54 sau task 44
+  labels_ra54: projects/linevue/data/labels/ra54_v1_5.json
+  cable_maps: [data/clean/LineVue_v1_cable/cable_map_full.csv, runs/LVL-EXP-054/cable/cable_map_full.csv, runs/LVL-EXP-044/cable/cable_map_full.csv]
+valid: {file: projects/linevue/data/splits/valid_selection_v1.json, sha256: 52f1a1e1531197ee}
+thuoc_gt3: {file: projects/linevue/data/labels/gt3_v1_3.json, sha256: d4150b192036}
+model: {cls: RFDETRSmall, pretrain_weights: projects/linevue/models/pretrain/rf-detr-small.pth}
+box: {epochs: 15, batch_size: 2, grad_accum_steps: 8, lr: 1.0e-4, num_workers: 0}   # cong thuc EXP-051 (khong do)
+classes_multi: [crushed, long_scratch, deposit, mold, discoloration, welded_strand]  # `other` (1 box train) khong train duoc — README §2.1
+tile: {size: 512, overlap: 0.10, min_box_frac: 0.5}             # o vuong do phan giai goc doc khung cap
+predict: {min_score: 0.01, nms_iou: 0.5, k: 10}
+rare_repeat: {min_box: 30, times: 2}                             # lap anh lop < 30 box (FID §3.0 "lech lop — Stage 2")
+preflight: {min_train_images: 30, min_box_per_class_report: 10}
+arms: [R0-full, R1-full, R0-tile, R1-tile]
+curve_frac: 0.5
+cham: {n_boot: 2000, rule_2b: {d_recall: 0.05, maj_units: 0.6666667, p_min: 0.5, fp_ratio: 1.5}}

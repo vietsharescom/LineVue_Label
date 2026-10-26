@@ -53,7 +53,21 @@ Bước `bank` **đếm trước** (số ảnh, số patch, số video mỗi kho
 **Vì sao không ảnh hưởng code / pipeline LineVue:** bộ nhớ mới = tệp mới, `runs/LVL-EXP-046/s4_B0_memory.pt` giữ · EXP-046 / 053 không chạy lại · `anomaly_region` / `exp031` chỉ được gọi (tham số lọc có mặc định = như cũ).
 
 ## 4. Kết quả
-(chưa chạy)
+**4.0 Bước 0 — heatmap diagnostic (V0, 2026-10-26 02:21 UTC, `exp055.py diag` → [results/heatmap_diag.json](results/heatmap_diag.json); bản đồ đã lưu `runs/LVL-EXP-046/maps_S{4,5}_f85.npz` 23 × 42, mask cáp `runs/LVL-EXP-044/cable/mask`; GT3 v1.3 = DEV_DIAGNOSTIC, chỉ chẩn đoán):** AUROC ô lưới trong box (theo lớp) vs ô cáp ngoài mọi box cùng ảnh; 21 / 24 ảnh có cả ô vết và ô lành; ô trong box `ignore` bỏ.
+
+| Lớp (box GT3) | S4 kho B0 | S5 AnomalyCLIP | Đọc (ngưỡng 0,6, ghi trước) |
+|---|---|---|---|
+| **mold** (74) | **0,60** | **0,57** | **không thấy** (S4 đúng ngưỡng) |
+| **deposit** (39) | **0,56** | **0,48** | **không thấy** |
+| crushed (63) | 0,55 | 0,74 | S4 không thấy · S5 thấy |
+| long_scratch (39) | 0,72 | 0,73 | thấy |
+| other (8) · welded (3) · discoloration (2) | 0,84 · 0,67 · 0,75 | 0,89 · 0,84 · 0,12 | < 10 box → chỉ mô tả |
+| gộp mọi vết | 0,69 (TB / ảnh 0,71; 0,34–0,89) | 0,68 (0,65; 0,23–0,95) | — |
+| shadow vs lành (7 box) | 0,46 | 0,50 | bản đồ **không** coi bóng là bất thường hơn cáp lành |
+
+**Đọc:** bản đồ (cả kho B0 lẫn S5 không kho) **gần như không phân biệt mold / deposit với cáp lành** → khớp giả thuyết R5 (kho "good" bẩn coi mốc là bình thường — S4) **và** cho thấy S5 (không cần kho) cũng yếu với mold → dựng kho sạch (bước 1) **đúng hướng cho S4**, nhưng kỳ vọng S4′ cải thiện mold là V3. Vết cơ học (long_scratch) bản đồ đã thấy (0,72–0,73) → phần trượt của các lớp này nằm ở **dựng box / xếp hạng**, không ở heatmap (ghi đề xuất, không làm trong EXP này). Crushed: S4 0,55 vs S5 0,74 → kho B0 có thể cũng "học" vết móp là bình thường (V3).
+
+**Bước 1 trở đi:** (chưa chạy)
 
 ## 5. Kết luận: PROVISIONAL_WINNER / INCONCLUSIVE
 (chưa chạy)

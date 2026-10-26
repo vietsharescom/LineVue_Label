@@ -63,7 +63,36 @@ Code: `exp056.py` (mới) dùng `stage2_rfdetr.py` / `coco_dataset` / `pipeline.
 **Vì sao không ảnh hưởng code / pipeline LineVue:** model mới chỉ nằm trong `runs/LVL-EXP-056/`, **không `promote`**, không ghi sổ model pipeline · `stage2_rfdetr` chỉ được gọi (cắt ô là hàm mới, mặc định không cắt = như cũ) · không đụng GT3, EXP-051 / 053.
 
 ## 4. Kết quả
-(chưa chạy)
+**Trạng thái: LOW-DATA PILOT** (45 ảnh train lô tăng mẫu, trước task 44) · VALID = manifest khoá `52f1a1e1…` (15 ảnh / 3 video / 172 vết) · ghép tâm 1–1, K = 10 · bootstrap theo video (3 video → KTC không ổn định, chỉ mô tả) · checkpoint `best_total` (RF-DETR chọn theo mAP trên VALID — **thiên lệch chọn**, chờ Andy quyết dùng checkpoint cuối; R0-tile: best epoch 13 mAP50 0,138, epoch cuối 14 0,125) · `PRODUCTIVITY_NOT_VERIFIED`.
+
+**4a. Preflight (2026-10-26 02:31 UTC, `results/preflight.json`):** ĐẠT 5 / 5 sau bước `cable` EXP-054 (22 / 22 khung cáp) · train 45 ảnh / 266 vết (crushed 95 · mold 87 · long_scratch 32 · deposit 25 · welded 14 · discoloration 12 · other 1) · VALID 15 / 172 · train ↔ VALID không chung video.
+
+**4b. Dữ liệu (`results/data_*.json`):** R0-full 45 ảnh / 266 box · R1-full 70 (45 + 25 lặp lớp hiếm) / 470 · R0-tile 125 ô / 331 · R1-tile 194 ô (125 + 69 lặp) / 590. *Lỗi code đã sửa trước khi train R1: lần ghi ảnh lặp ghi đè `_annotations.coco.json` — R0-full không bị ảnh hưởng (không lặp).* Lưu ý: chỉ nhánh nhiều lớp lặp ảnh hiếm → R1 − R0 = tác dụng **gộp** (nhiều lớp + lặp mẫu).
+
+**4c. VALID (V0, `results/score_valid.json`; mốc = R0-full vì N3 trên VALID — EXP-054 — chưa có):**
+
+| Nhánh | Train | val mAP50 (max) | **R@10** [KTC video] | **P 1–1** | **F1@10** | R@5 | FP / ảnh | R mold (60) | R ≤ 13 px | R không mold | box / vết (trung vị) |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| R0-full (cả ảnh 512) | 344 s · 4,6 GB | 0,011 | 0,081 [0,02; 0,44] | 0,093 | 0,087 | 0,04 | 9,1 | 0,12 | 0,04 | 0,06 | 3,6 |
+| **R0-tile (ô 512 px gốc)** | 545 s · 4,6 GB | 0,138 | **0,488** [0,45; 0,67] | **0,56** | **0,522** | 0,30 | 4,4 | **0,45** | **0,42** | 0,51 | 1,2 |
+| R1-full (6 lớp + lặp, cả ảnh) | 358 s | 0,030 | 0,390 [0,38; 0,44] | 0,45 | 0,416 | 0,24 | 5,5 | 0,37 | 0,36 | 0,40 | 4,4 |
+| **R1-tile (6 lớp + lặp, ô)** | 753 s | 0,048 | **0,523** [0,51; 0,67] | **0,60** | **0,559** | 0,33 | 4,0 | **0,57** | **0,53** | 0,50 | 1,6 |
+
+Theo lớp R0-tile: crushed 0,42 · long_scratch 0,68 · deposit 0,40 (10 vết) · mold 0,45 · discoloration `NOT_EVALUABLE` (1 vết). Theo video R@10: inspection_15 0,52 (mốc 0,12) · 22 0,67 (0,44) · 29 0,45 (0,02).
+
+**Luật 2b R0-tile vs R0-full:** `PROVISIONAL_WINNER` — ΔR@10 +0,41 (KTC video 0,22–0,43) · 3 / 3 video tốt hơn · P 0,56 ≥ 0,5 · FP 4,4 ≤ 1,5 × 9,1. **So mục tiêu nghiên cứu (QĐ 143):** R@10 0,49 / F1@10 0,52 — **qua mốc M2** (R ≥ 0,45, F1 ≥ 0,50), chưa tới mục tiêu (0,55 / 0,60). *Mốc đúng cho cổng A là N3 trên VALID (EXP-054) — chưa có; so với N3 trên GT3 (R 0,22 / P 0,56, khác tập) chỉ để tham khảo.*
+
+**Luật 2b (cùng VALID, K 10):** R0-tile vs R0-full `PROVISIONAL_WINNER` (+0,41, 3 / 3) · R1-full vs R0-full `INCONCLUSIVE` (+0,31 nhưng P 0,45 < 0,5, 2 / 3) · R1-tile vs R0-full `PROVISIONAL_WINNER` (+0,44, 3 / 3) · **R1-tile vs R0-tile `INCONCLUSIVE`** (+0,035, KTC −0,02 – 0,07, 1 / 3 video).
+
+**Đọc 2 × 2 (V0, mô tả):** **ô dải cáp là tác dụng chính** — cả ảnh → ô: 1 lớp +0,41, nhiều lớp +0,13 · nhiều lớp (+ lặp mẫu, **gộp**) giúp mạnh khi cả ảnh (+0,31) nhưng **không rõ** khi đã dùng ô (+0,035). R1-tile qua **M2** (R ≥ 0,45, F1 ≥ 0,50), gần mục tiêu (0,55 / 0,60): thiếu ~0,03 R / ~0,04 F1. Theo lớp R1-tile: long_scratch 0,62 · mold 0,57 · crushed 0,44 · deposit 0,40 (10 vết) · discoloration `NOT_EVALUABLE`. Val mAP50 thấp (≤ 0,14) mà R ghép tâm cao → mAP (IoU chặt, theo lớp) không hợp để đọc kiểu box mảnh DEC-001 (CA-051).
+
+**Độ nhạy — box rộng gần cả dải (phát hiện khi vẽ ví dụ ảnh RPT-032; chọn SAU khi xem → chỉ mô tả, V0 `RPT-032/results/sensitivity_box_ca_dai.json`):** nhánh ô sinh 17–23 / 150 box có cạnh ngắn ≥ 0,8 bề rộng dải (thường bằng cả ô 512 px); không box Andy nào > 0,51 · bỏ chúng: R0-tile R 0,49 → **0,37** · R1-tile R 0,52 → **0,44**, F1 0,56 → **0,50** · R1-full 0,39 → 0,38 · R0-full không đổi → ô vẫn hơn rõ, nhưng lần chạy chính thức cần **luật lọc box "cả dải" ghi trước** (RPT-032 §8 đề xuất 1). Checkpoint `best`: R0-tile epoch 13 / cuối 14 · **R1-tile epoch 7 (mAP50 0,048) / cuối 14 (0,039)**.
+
+**Chọn nhánh cho đường học** (luật ghi trước: nhiều nhánh qua → R@10 cao nhất): **R1-tile**.
+
+**4d. Đường học (R6, QĐ 141) — R1-tile:** 50 % video train (seed 0: 24 ảnh / 5 video, 115 ô / 370 box gồm lặp) → VALID **R@10 0,500 · P 0,57 · F1 0,534** · 100 % (45 ảnh / 10 video) **0,523 · 0,60 · 0,559** → Δ R@10 **+0,023** (KTC video −0,02 – 0,11), 2 / 3 video → **ngang** theo luật đọc (ngưỡng +0,05). *Đọc có điều kiện (GPT r5):* trên 24 → 45 ảnh đường học **rất nhiễu**; **không** kết luận "bão hoà" / "đủ nhãn" — mới gợi ý cách nhìn (ô dải cáp) quan trọng hơn số ảnh **ở cỡ dữ liệu này**; kiểm lại sau task 44 (~90 ảnh).
+
+**4e. GT3:** chưa chấm — chờ chốt checkpoint (best vs cuối) rồi khoá `selection.json`, chấm **một lần**.
 
 ## 5. Kết luận: PROVISIONAL_WINNER / INCONCLUSIVE
 (chưa chạy)

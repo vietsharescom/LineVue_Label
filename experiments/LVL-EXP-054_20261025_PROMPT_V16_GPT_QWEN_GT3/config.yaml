@@ -1,0 +1,54 @@
+# LVL-EXP-054 v0.3 (APPROVED — QD 144) — cau hinh KHOA truoc khi chay. Doi bat ky dong nao -> tang ban README + ghi lich su.
+exp: LVL-EXP-054
+seed: 0
+project_config: configs/projects/linevue.project.yaml          # ontology v1.5 (giu — QD 143: prompt moi chi tang prompt_version)
+data:
+  root: data/clean/LineVue_v1
+  manifest: projects/linevue/split/v4/manifest.json
+  labels_train: projects/linevue/data/labels/m0_rare_labels.json  # nhan day du (annotation_complete) — thuoc VALID
+  cable_maps:                                                  # khung cat cap: uu tien theo thu tu; anh thieu -> buoc `cable` (GPU)
+    - data/clean/LineVue_v1_cable/cable_map_full.csv           # EXP-022 (882 anh)
+    - runs/LVL-EXP-054/cable/cable_map_full.csv                # buoc `cable` EXP-054 (anh VALID / train con thieu)
+    - runs/LVL-EXP-044/cable/cable_map_full.csv                # 24 anh GT3 (EXP-044 f85_cable.py)
+valid:
+  file: projects/linevue/data/splits/valid_selection_v1.json
+  sha256: 52f1a1e1531197ee                                     # khoa 25/10 (scripts/valid_selection.py) — sai -> dung
+thuoc_gt3: {file: projects/linevue/data/labels/gt3_v1_3.json, sha256: d4150b192036}
+gpt:
+  exp037_dir: experiments/LVL-EXP-037_20261019_GPT_LINEVUE_50_ANH
+  exp038_config: experiments/LVL-EXP-038_20261019_LINEVUE_GOLD_DEV50/config.yaml
+  run_rows: runs/LVL-EXP-038/gpt_crop.jsonl                    # ban ghi S2 -> model / temperature / zoom (gpt_region.config_from_run)
+  tiles: 4                                                     # QD 138: so doan B1 (khoa, khong do)
+  tile_overlap: 0.10
+  token_cap: 1250000                                           # tran tong token vao + ra ca EXP (~1,1 x uoc 520 luot x 2.166 token — V3)
+  est_tokens_per_call: 2166                                    # EXP-038 V0 (ca dai); doan nho hon -> it hon (V3)
+  est_usd_per_call: 0.006                                      # EXP-038 V0 ~0,30 USD / 50 luot
+  cost_cap_usd: 5.0                                            # QD 142 / 144 — chi ap khi co gia token
+  price: null                                                  # {in_per_mtok, out_per_mtok} neu co; null -> chan theo token (khong doan gia)
+arms:                                                          # danh sach nhanh DA DUYET (gpt_region.check_prompt) — README §2.2 / §2.3
+  approved: [P1, T4-P1, P0, P0-MR, P1-NW, P1v2, P-Andy]
+  p0_mr_remove: " that may need repair"
+  p1_roi_anchor: "This is an installed overhead power-line cable in service."   # chen CABLE_ROI ngay sau cau nay (P1 vong 2 — CA-060)
+  p1_nw_old: "Natural wear, light reflections, shadows and tree shade on the cable are NOT defects."
+  p1_nw_new: "Light reflections, shadows and tree shade on the cable are NOT defects."
+  p1v2: >-
+    This is an inspection image of an installed overhead power-line cable (stranded conductor).
+    Only consider the cable itself; ignore the background, clamps, bolts and support hardware.
+    Find every visible defect, deterioration, contamination, discoloration, structural damage,
+    or abnormal condition on the cable strands, including small, thin or light ones — for example
+    black mold or dirt streaks along strands, stains or oxidation, paint, glue or tape on the cable,
+    scratches or scraping, crushed or dented strands, loose, separated or welded strands.
+    Images usually contain several defects: list each one separately, do not merge separate
+    defects into one box, and do not skip a defect because it looks minor.
+    Shadows, tree shade and light reflections are NOT defects.
+    For each defect give one tight bounding box around the affected strands and a short name
+    (1-3 words). Coordinates are integers on a 0-1000 scale relative to the image width and height.
+    Output only a JSON list: [{"bbox_2d": [x1, y1, x2, y2], "label": "<name>"}]. If there is no defect, output [].
+  p_andy_core: "Find every visible defect, deterioration, contamination, discoloration, structural damage, or abnormal condition."   # Andy #1790 nguyen van
+  p_andy_shadow: "Shadows, tree shade and light reflections are NOT defects."
+cham:
+  k: 10
+  n_boot: 2000
+  unit: run                                                    # bootstrap theo video (QD 143)
+  rule_2b: {d_recall: 0.05, maj_units: 0.6666667, p_min: 0.5, fp_ratio: 1.5}
+  b3_gate: {mold_r_max: 0.10, mold_n_min: 30}                  # README §2.4

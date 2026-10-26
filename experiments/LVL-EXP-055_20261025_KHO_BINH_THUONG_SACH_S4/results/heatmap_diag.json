@@ -1,0 +1,135 @@
+{
+ "at": "2026-10-26T02:21:03+00:00",
+ "thuoc": "GT3 v1.3 (DEV_DIAGNOSTIC — khong chon cau hinh)",
+ "grid": [
+  23,
+  42
+ ],
+ "read_thr": 0.6,
+ "maps": {
+  "S4": {
+   "file": "runs/LVL-EXP-046/maps_S4_f85.npz",
+   "n": 24
+  },
+  "S5": {
+   "file": "runs/LVL-EXP-046/maps_S5_f85.npz",
+   "n": 24
+  }
+ },
+ "nguon": {
+  "S4": {
+   "n_images": 21,
+   "n_cell_vet": 1056,
+   "n_cell_lanh": 2009,
+   "auroc_pooled": 0.6899,
+   "auroc_per_image_mean": 0.708,
+   "auroc_per_image_min_max": [
+    0.3431,
+    0.8932
+   ],
+   "by_class": {
+    "crushed": {
+     "n_box": 63,
+     "n_cell": 232,
+     "auroc": 0.5518,
+     "doc": "khong thay (<= 0,6)"
+    },
+    "deposit": {
+     "n_box": 39,
+     "n_cell": 163,
+     "auroc": 0.564,
+     "doc": "khong thay (<= 0,6)"
+    },
+    "discoloration": {
+     "n_box": 2,
+     "n_cell": 132,
+     "auroc": 0.748,
+     "doc": "thay (> 0,6)"
+    },
+    "long_scratch": {
+     "n_box": 39,
+     "n_cell": 316,
+     "auroc": 0.7197,
+     "doc": "thay (> 0,6)"
+    },
+    "mold": {
+     "n_box": 74,
+     "n_cell": 118,
+     "auroc": 0.5997,
+     "doc": "khong thay (<= 0,6)"
+    },
+    "other": {
+     "n_box": 8,
+     "n_cell": 97,
+     "auroc": 0.8411,
+     "doc": "thay (> 0,6)"
+    },
+    "welded_strand": {
+     "n_box": 3,
+     "n_cell": 62,
+     "auroc": 0.6659,
+     "doc": "thay (> 0,6)"
+    }
+   },
+   "shadow_vs_lanh": 0.4598,
+   "n_shadow_box": 7
+  },
+  "S5": {
+   "n_images": 21,
+   "n_cell_vet": 1056,
+   "n_cell_lanh": 2009,
+   "auroc_pooled": 0.6835,
+   "auroc_per_image_mean": 0.646,
+   "auroc_per_image_min_max": [
+    0.2286,
+    0.9461
+   ],
+   "by_class": {
+    "crushed": {
+     "n_box": 63,
+     "n_cell": 232,
+     "auroc": 0.7378,
+     "doc": "thay (> 0,6)"
+    },
+    "deposit": {
+     "n_box": 39,
+     "n_cell": 163,
+     "auroc": 0.4838,
+     "doc": "khong thay (<= 0,6)"
+    },
+    "discoloration": {
+     "n_box": 2,
+     "n_cell": 132,
+     "auroc": 0.1222,
+     "doc": "khong thay (<= 0,6)"
+    },
+    "long_scratch": {
+     "n_box": 39,
+     "n_cell": 316,
+     "auroc": 0.7266,
+     "doc": "thay (> 0,6)"
+    },
+    "mold": {
+     "n_box": 74,
+     "n_cell": 118,
+     "auroc": 0.5696,
+     "doc": "khong thay (<= 0,6)"
+    },
+    "other": {
+     "n_box": 8,
+     "n_cell": 97,
+     "auroc": 0.8878,
+     "doc": "thay (> 0,6)"
+    },
+    "welded_strand": {
+     "n_box": 3,
+     "n_cell": 62,
+     "auroc": 0.842,
+     "doc": "thay (> 0,6)"
+    }
+   },
+   "shadow_vs_lanh": 0.4979,
+   "n_shadow_box": 7
+  }
+ }
+}

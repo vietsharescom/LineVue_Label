@@ -1,0 +1,98 @@
+{
+ "at": "2026-10-26T02:26:38+00:00",
+ "valid_sha256": "52f1a1e1531197ee",
+ "n_valid": 15,
+ "n_train": 45,
+ "valid_videos": [
+  "inspection_15",
+  "inspection_22",
+  "inspection_29"
+ ],
+ "khung_cap": {
+  "co": 38,
+  "thieu_valid": [
+   "val_anomaly_new_inspection_22_unspecified_f00011560_000798",
+   "val_anomaly_new_inspection_29_unspecified_f00015095_001008",
+   "val_anomaly_new_inspection_29_unspecified_f00069889_000064"
+  ],
+  "thieu_train": [
+   "val_anomaly_new_inspection_04_unspecified_f00004393_000744",
+   "val_anomaly_new_inspection_04_unspecified_f00010697_000705",
+   "val_anomaly_new_inspection_05_unspecified_f00086112_000818",
+   "val_anomaly_new_inspection_20_unspecified_f00005007_000477",
+   "val_anomaly_new_inspection_20_unspecified_f00036048_000123",
+   "val_anomaly_new_inspection_20_unspecified_f00048505_000670",
+   "val_anomaly_new_inspection_20_unspecified_f00084849_001243",
+   "val_anomaly_new_inspection_40_unspecified_f00012271_000195",
+   "val_anomaly_new_inspection_40_unspecified_f00069023_000599",
+   "val_anomaly_old_old_defect_folder_unspecified_idx000161_000161",
+   "val_anomaly_old_old_defect_folder_unspecified_idx000332_000332",
+   "val_anomaly_old_old_defect_folder_unspecified_idx000518_000518",
+   "val_anomaly_old_old_defect_folder_unspecified_idx000532_000532",
+   "val_anomaly_old_old_defect_folder_unspecified_idx000671_000671",
+   "val_anomaly_old_old_defect_folder_unspecified_idx000692_000692",
+   "val_anomaly_old_old_defect_folder_unspecified_idx000875_000875",
+   "val_anomaly_old_old_defect_folder_unspecified_idx000942_000942",
+   "val_anomaly_old_old_defect_folder_unspecified_idx000965_000965",
+   "val_anomaly_old_old_defect_folder_unspecified_idx001108_001108"
+  ]
+ },
+ "nhanh": {
+  "P0": {
+   "version": "S2.v2-EXP054-P0",
+   "prompt_sha256": "7c3c5b4309b33732fd987b16fddde8802aa0c1c48bc91b36e382f5870299ffa8",
+   "config_hash": "074f0433806d2c6f65f7deca0dfc1fe919e1bb51403a997898590108b88a194a",
+   "tiles": 1,
+   "prompt": "This is an inspection image of an overhead power-line cable (stranded conductor). Only consider the cable itself; ignore the background, clamps, bolts and support hardware. Find every defect on the cable that may need repair. For each defect give one tight bounding box and a short name (1-3 words) describing the defect. Coordinates are integers on a 0-1000 scale relative to the image width and height. Output only a JSON list: [{\"bbox_2d\": [x1, y1, x2, y2], \"label\": \"<name>\"}]. If there is no defect, output []."
+  },
+  "P0-MR": {
+   "version": "S2.v2-EXP054-P0-MR",
+   "prompt_sha256": "4b6590533abe5ed19fdd4c5d804c5ca4daf6d980277fdb1b614b63d5003d2d51",
+   "config_hash": "432c42bbc5489829cd0099e62a1de06c242ca25df13ea76d14425d370d4f9c99",
+   "tiles": 1,
+   "prompt": "This is an inspection image of an overhead power-line cable (stranded conductor). Only consider the cable itself; ignore the background, clamps, bolts and support hardware. Find every defect on the cable. For each defect give one tight bounding box and a short name (1-3 words) describing the defect. Coordinates are integers on a 0-1000 scale relative to the image width and height. Output only a JSON list: [{\"bbox_2d\": [x1, y1, x2, y2], \"label\": \"<name>\"}]. If there is no defect, output []."
+  },
+  "P1": {
+   "version": "S2.v2-EXP054-P1",
+   "prompt_sha256": "bdb6d4da5c2eb9634b120025e6f7949e12a9f3a8554ea5a5a804e1069b20a646",
+   "config_hash": "fbc655819bec6085ac2d13bc8d79a6e697d8b75b962fded80d28d3089d6fdf63",
+   "tiles": 1,
+   "prompt": "installed overhead power-line cable, good quality when installed and inspected over its service life outdoors. Defects come from aging in the field, in two groups: (1) environment — black mold / weathering dirt, discoloration (stain, oxidation, peeling coating); shadows and tree shade are NOT defects; (2) service damage — scraping / long scratches, crushed or dented strands, loosened or separated strands, welded strands; plus foreign material attached (paint, glue, tape). Factory / lab defect types (as in Hydro CableInspect-AD) are rare. This is an installed overhead power-line cable in service. Only consider the cable itself; ignore the background, clamps, bolts and support hardware. Find every defect on the cable strands. Natural wear, light reflections, shadows and tree shade on the cable are NOT defects. For each defect give one tight bounding box and a short name (1-3 words) describing the defect. Coordinates are integers on a 0-1000 scale relative to the image width and height. Output only a JSON list: [{\"bbox_2d\": [x1, y1, x2, y2], \"label\": \"<name>\"}]. If there is no defect, output []."
+  },
+  "P1-NW": {
+   "version": "S2.v2-EXP054-P1-NW",
+   "prompt_sha256": "05f548a38ac1631e33dc7ce95df86a2100a8a8a650ba2e65803b47df1928b56e",
+   "config_hash": "1c914de9cf122b3224e140fb75523b9e2483b8fd6acf3b0f3ba578cb4f061647",
+   "tiles": 1,
+   "prompt": "installed overhead power-line cable, good quality when installed and inspected over its service life outdoors. Defects come from aging in the field, in two groups: (1) environment — black mold / weathering dirt, discoloration (stain, oxidation, peeling coating); shadows and tree shade are NOT defects; (2) service damage — scraping / long scratches, crushed or dented strands, loosened or separated strands, welded strands; plus foreign material attached (paint, glue, tape). Factory / lab defect types (as in Hydro CableInspect-AD) are rare. This is an installed overhead power-line cable in service. Only consider the cable itself; ignore the background, clamps, bolts and support hardware. Find every defect on the cable strands. Light reflections, shadows and tree shade on the cable are NOT defects. For each defect give one tight bounding box and a short name (1-3 words) describing the defect. Coordinates are integers on a 0-1000 scale relative to the image width and height. Output only a JSON list: [{\"bbox_2d\": [x1, y1, x2, y2], \"label\": \"<name>\"}]. If there is no defect, output []."
+  },
+  "P1v2": {
+   "version": "S2.v2-EXP054-P1v2",
+   "prompt_sha256": "9a1b4f40a23e00d29ea5fe1997871357a937d29d4a1c601676c80cd6c926c70a",
+   "config_hash": "d743354487ea4bf57082772ac0c043f81569f54ac5851a255b4a5bdbc69ffedf",
+   "tiles": 1,
+   "prompt": "This is an inspection image of an installed overhead power-line cable (stranded conductor). Only consider the cable itself; ignore the background, clamps, bolts and support hardware. Find every visible defect, deterioration, contamination, discoloration, structural damage, or abnormal condition on the cable strands, including small, thin or light ones — for example black mold or dirt streaks along strands, stains or oxidation, paint, glue or tape on the cable, scratches or scraping, crushed or dented strands, loose, separated or welded strands. Images usually contain several defects: list each one separately, do not merge separate defects into one box, and do not skip a defect because it looks minor. Shadows, tree shade and light reflections are NOT defects. For each defect give one tight bounding box around the affected strands and a short name (1-3 words). Coordinates are integers on a 0-1000 scale relative to the image width and height. Output only a JSON list: [{\"bbox_2d\": [x1, y1, x2, y2], \"label\": \"<name>\"}]. If there is no defect, output []."
+  },
+  "P-Andy": {
+   "version": "S2.v2-EXP054-P-Andy",
+   "prompt_sha256": "5919969bd8b088d9451f9922b44c96dd4f0bb8e10032f2ac6ad68f81d911d4e9",
+   "config_hash": "edbb09d07395fccc90026e461d42fa8be720afe97d657477445dc050bcf918dd",
+   "tiles": 1,
+   "prompt": "This is an inspection image of an overhead power-line cable (stranded conductor). Only consider the cable itself; ignore the background, clamps, bolts and support hardware. Find every visible defect, deterioration, contamination, discoloration, structural damage, or abnormal condition. Shadows, tree shade and light reflections are NOT defects. For each defect give one tight bounding box and a short name (1-3 words) describing the defect. Coordinates are integers on a 0-1000 scale relative to the image width and height. Output only a JSON list: [{\"bbox_2d\": [x1, y1, x2, y2], \"label\": \"<name>\"}]. If there is no defect, output []."
+  },
+  "T4-P1": {
+   "version": "S2.v2-EXP054-T4-P1",
+   "prompt_sha256": "bdb6d4da5c2eb9634b120025e6f7949e12a9f3a8554ea5a5a804e1069b20a646",
+   "config_hash": "51c7d11e2dcda8f34c4449f75732f963a61aeb70a7497469ab7ad2fa4fd61cb8",
+   "tiles": 4,
+   "prompt": "installed overhead power-line cable, good quality when installed and inspected over its service life outdoors. Defects come from aging in the field, in two groups: (1) environment — black mold / weathering dirt, discoloration (stain, oxidation, peeling coating); shadows and tree shade are NOT defects; (2) service damage — scraping / long scratches, crushed or dented strands, loosened or separated strands, welded strands; plus foreign material attached (paint, glue, tape). Factory / lab defect types (as in Hydro CableInspect-AD) are rare. This is an installed overhead power-line cable in service. Only consider the cable itself; ignore the background, clamps, bolts and support hardware. Find every defect on the cable strands. Natural wear, light reflections, shadows and tree shade on the cable are NOT defects. For each defect give one tight bounding box and a short name (1-3 words) describing the defect. Coordinates are integers on a 0-1000 scale relative to the image width and height. Output only a JSON list: [{\"bbox_2d\": [x1, y1, x2, y2], \"label\": \"<name>\"}]. If there is no defect, output []."
+  }
+ },
+ "uoc_luot": {
+  "B1": 75,
+  "B2_neu_doan": 255,
+  "B2_neu_ca_dai": 75
+ },
+ "uoc_usd_xau_nhat_B1_B2": 1.98,
+ "token_cap": 1250000
+}

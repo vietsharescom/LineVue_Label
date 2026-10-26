@@ -1,0 +1,8 @@
+{
+ "at": "2026-10-26T02:54:28+00:00",
+ "arm": "R1-full",
+ "weights": "runs\\LVL-EXP-056\\models\\R1-full\\checkpoint_best_total.pth",
+ "seconds": 358.4,
+ "vram_peak_mb": 4594,
+ "rfdetr": "?"
+}
