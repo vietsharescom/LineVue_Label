@@ -1,8 +1,9 @@
 # LVL-REF-004 — Mức độ nghiêm trọng các loại hư hại bề mặt dây dẫn trên không (ACSR) + LineVue (Kinectrics) — tìm kiếm web cho định nghĩa lớp LineVue
-ID: LVL-REF-004 | Version: v1.3 | Status: DONE | Date: 2026-10-27
+ID: LVL-REF-004 | Version: v1.4 | Status: DONE | Date: 2026-10-27
 Nguồn: tìm kiếm web phiên SES-20261027-01 (Andy #1966) — các URL ở §3 (chỉ đọc tóm tắt kết quả tìm kiếm; **chưa đọc toàn văn**; trang brochure Kinectrics `…_070425.pdf` trả 404 khi mở) | Độ tin cậy: **V2** (tóm tắt thứ cấp kết quả tìm kiếm, nguồn công nghiệp + vài bài bình duyệt) · phần "dữ liệu khách là ảnh camera LineVue" = **V3 chưa xác nhận** | Thẻ: ontology, Class Card, mức độ nghiêm trọng, K10, QĐ 119–127
 
 ## 1. Tóm tắt (điều cần nhớ)
+- **(v1.4 — Andy #2000 / #2001, §2d):** loại vết gặp **nhiều nhất** và khó gọi tên — **vệt đen dài dọc sợi** (ví dụ `inspection_29 f00002652_000589` e3_022 · `inspection_29 f00001908_000970` e3_021 · `inspection_15 f00003862_000196` e3_015 — nhãn cũ trên cùng vệt ghi `mold` / `crushed` → **một loại vệt, 3 lớp, ≥ 2 video**) — Andy thường ghi `deposit` nhưng nhận định là **bụi / mốc bẩn lâu ngày** → có thể lẫn `deposit` (v1.5 = vật lạ bám) với `mold`; **cần định nghĩa `deposit` của chuyên gia khách** và biết bụi / mốc có là hạng mục họ quan tâm không (hỏi ở K10).
 - **(v1.3 — Andy #1971 xác nhận cách hiểu, [nguyên văn](../source/20261027_andy_lop_quan_trong_crushed_scratch_discoloration.md)):** LineVue = **sản phẩm thật của Kinectrics** kiểm tra dây cáp điện; **robot chạy trên dây ngoài trời chụp ảnh khi đang vận hành**; mục đích = **chẩn đoán / dự báo lỗi, tiết kiệm công thợ leo cao, máy bay, drone**; đoạn dây **không có robot** có thể dùng **ảnh drone** — **cùng một model**. → Hệ quả (đề xuất, chưa vào SRS): model phải chịu được **đổi nguồn ảnh robot → drone** (góc nhìn, khoảng cách, độ phân giải, chuyển động) — hiện **0 ảnh drone** để đo (V0: 2 241 JPG đều 1920 × 1080 từ lượt robot).
 - **(v1.2 — V1, đọc PDF gốc `LVL-REF-004/goc/05_Kinectrics_OHL_condition_brochure_letter.pdf` tr. 6–8):** Kinectrics: *"Visual examinations provide an overall integrity assessment at close proximity. These inspections are performed using a **high-resolution camera system combined with AI-based image processing** … several key parameters are assessed, such as: • **Signs of overheating** • **Cracking** • **Damage** • **Wear** • **Corrosion** • **Discolouration** • **Conductor bird caging or popped strands**"* · *"Kinectrics has integrated Artificial Intelligence (AI) and Machine Learning (ML) with its LineVue device"* · bảng thông số (tr. 8): cả 3 bản Transmission / Distribution / Modular đều có **"High definition camera"**; đường kính dây 6–45 mm; ~40 m / phút; cảm biến lõi thép LMA ± 5 % / 0,75 m + Local Flaw (rỗ, đứt sợi thép). → **7 tham số trực quan này của chính Kinectrics là khung lớp gold đáng dựa nhất** (§2b).
 - **LineVue® (Kinectrics, Toronto)** = họ công cụ robot chạy dọc **dây dẫn trên không có lõi thép (ACSR / ACSS) và dây chống sét**, đo **diện tích còn lại của lõi thép**, phát hiện **đứt sợi / rỗ ăn mòn** lõi thép; bản phân phối có **camera gắn trên máy để xem mặt ngoài dây**; chạy ~30 m / phút, trên dây đang mang điện tới 500 kV. → Dữ liệu khách (2 241 JPG 1920 × 1080, sợi bện xoắn chụp sát, tên tệp `new_inspection_NN`) **có thể** là ảnh camera của robot này — **V3, cần Andy xác nhận với khách**.
@@ -43,6 +44,75 @@ Nguồn: tìm kiếm web phiên SES-20261027-01 (Andy #1966) — các URL ở §
 
 **Mỗi vết gold ghi thêm** (đã có thuộc tính `cap` / `chac` trong CVAT): **mức nghiêm trọng** `cap` = nhẹ / quan trọng (đề xuất thêm "nặng" cho nhóm A / B) · `chac` = sure / unsure.
 **Việc tiếp (đề xuất, chờ Andy):** (1) Andy xem ~20 vết đang gán `mold` + 20 `deposit` → có phải **ăn mòn** không (≤ 30 phút, V3 × 3) · (2) Andy chốt danh sách lớp + nhóm mức độ → QĐ → Class Card v1.6 / FID-018 · (3) quy đổi nhãn cũ bằng bảng (không vẽ lại) · (4) chỉ số chính tập trung **nhóm A + B + C** (crushed / broken / bird_caging / arc_burn / discoloration / abrasion / corrosion), nhóm E chỉ mô tả · (5) hỏi khách: LineVue = robot Kinectrics? camera nào? loại dây (ACSR?) — để khớp đúng tài liệu.
+## 2d. Quan sát thực địa của Andy — "vết đen dọc sợi": deposit hay bụi / mốc bẩn? (v1.4 — Andy #2000–#2008, [nguyên văn](../source/20261027_andy_vet_den_doc_soi_deposit_hay_ban.md)) — GHI NHẬN, phân tích sau full pipeline
+> **Trạng thái mục này: GHI NHẬN (Andy #2008 "trước hết ghi nhận báo cáo, và phân tích sau khi đã có kết quả full pipeline").** Các ví dụ + nhận định của Andy dưới đây là **quan sát đã ghi lại**; các "hệ quả / đề xuất" của Claude (lớp chính = hư hại gốc + `be_mat` · mold ghi cấp ảnh · lớp không-lỗi `ranh_ban` · vai trò mold — **đã chốt (b), QĐ 158**) là **giả thuyết chưa phân tích, chưa quyết** (trừ vai trò mold) — sẽ phân tích **sau khi có kết quả full pipeline** (D3 micro-pilot → D4 / D5), cùng audit lớp + câu trả lời chuyên gia (K10). Bộ lớp v1.5 giữ nguyên tới lúc đó (QĐ 157). Hạn cứng duy nhất: vai trò mold trong thước I-gold phải chốt **trước lần đọc I-gold đầu** (mục 5).
+>
+> **Danh sách ví dụ đã ghi (task 47, mã gốc):** e3_022 `inspection_29 f00002652_000589` · e3_021 `inspection_29 f00001908_000970` · e3_015 `inspection_15 f00003862_000196` · e3_000 / e3_001 / e3_004 `inspection_22 f00011560_000798` · e3_025 `inspection_29 f00015496_000000` (+ e3_027 cùng ảnh, chỉ lời Andy).
+
+**Ví dụ (mã gốc):** ảnh `val_normal_new_inspection_29_unspecified_f00002652_000589` (VALID, video inspection_29, thư mục khách *normal*) · box nháp **[1068, 2, 34, 89]** (x, y, w, h, px ảnh gốc 1920 × 1080; RF-DETR R0-full, điểm 0,126) · khung **e3_022** CVAT task 47 (E3). Hai box cam = `crushed` Andy đã vẽ trước ([1021, 1, 33, 199] · [1096, 126, 20, 110]).
+
+![e3_022 — vệt đen dài dọc rãnh giữa hai sợi (đỏ = nháp máy · cam = box crushed đã có); cắt ảnh gốc, phóng 3× Lanczos](LVL-REF-004/figs/e3_022_inspection_29_f00002652_vet_den_doc_soi.png)
+
+![e3_022 trên CVAT task 47 (ảnh chụp màn hình của Andy)](LVL-REF-004/figs/e3_022_andy_cvat_task47.png)
+
+**Ví dụ 2 (Andy #2001 "đây là ví dụ thứ 2 về deposit"):** ảnh `val_normal_new_inspection_29_unspecified_f00001908_000970` (VALID, inspection_29) · box nháp **[1112, 6, 40, 638]** (RF-DETR R0-full, điểm 0,115) · khung **e3_021** task 47 — Andy chấm **`vet_that` + `deposit`** (kéo dài khung theo vệt). **Cùng ảnh, box Andy vẽ trước đó ghi `mold` [1094, 222, 33, 95] nằm trên cùng dải tối** (V0, nhãn VALID) → **cùng một loại vệt đang mang hai lớp `deposit` / `mold`** — bằng chứng cụ thể cho nghi vấn lẫn lớp dưới đây.
+
+![e3_021 — vệt đen dài dọc rãnh (đỏ = nháp máy · cam = box Andy đã có, gồm 1 box `mold` trên cùng dải); cắt ảnh gốc, phóng 3×](LVL-REF-004/figs/e3_021_inspection_29_f00001908_vet_den_doc_soi.png)
+
+![e3_021 trên CVAT task 47 — Andy chấm vet_that + deposit (ảnh chụp màn hình)](LVL-REF-004/figs/e3_021_andy_cvat_task47.png)
+
+**Ví dụ 3 (Andy #2002 "more"):** ảnh `val_normal_new_inspection_15_unspecified_f00003862_000196` (VALID, **video khác — inspection_15**) · box nháp **[973, 528, 28, 71]** (R0-full, điểm 0,093) · khung **e3_015** — Andy chấm **`vet_that` + `deposit`**. **Ngay dưới nháp, phần nối tiếp cùng vệt tối đã có box Andy cũ ghi `crushed` [983, 594, 19, 80]** (V0) → loại vệt này còn lẫn cả với `crushed`; xuất hiện ở ≥ 2 video.
+
+![e3_015 — vệt tối dọc rãnh (đỏ = nháp · cam dưới = box `crushed` cũ trên cùng vệt); cắt ảnh gốc, phóng 3×](LVL-REF-004/figs/e3_015_inspection_15_f00003862_vet_den_doc_soi.png)
+
+![e3_015 trên CVAT task 47 — Andy chấm vet_that + deposit](LVL-REF-004/figs/e3_015_andy_cvat_task47.png)
+
+**Ví dụ đối chiếu — `mold` theo Andy (Andy #2003 "đây là mold đen đen"):** ảnh `val_anomaly_new_inspection_22_unspecified_f00011560_000798` (VALID, inspection_22, thư mục khách *anomaly*) · box nháp **[959, 528, 12, 38]** (RF-DETR **R1-tile**, điểm 0,284) · khung **e3_000** — Andy chấm **`vet_that` + `mold`**. Quanh đó nhãn cũ cũng ghi `mold` (3 box: [971, 555, 31, 102] · [856, 494, 60, 220] · [919, 461, 12, 29]) → **nhất quán**. Khác ba ví dụ trên: đây là **mảng / đốm đen trên mặt sợi**, không phải vệt tối dài chạy dọc rãnh giữa hai sợi — gợi ý một ranh giới để audit (V3).
+
+![e3_000 — mốc đen trên mặt sợi (đỏ = nháp R1-tile · cam = box cũ: mold ×3, crushed ×2); cắt ảnh gốc, phóng 3×](LVL-REF-004/figs/e3_000_inspection_22_f00011560_mold_den.png)
+
+![e3_000 trên CVAT task 47 — Andy chấm vet_that + mold](LVL-REF-004/figs/e3_000_andy_cvat_task47.png)
+
+**Ví dụ "hai lớp chồng nhau" (Andy #2005):** ảnh `val_normal_new_inspection_29_unspecified_f00015496_000000` · box nháp **[915, 32, 9, 26]** (R1-tile, điểm 0,173) · khung **e3_025** — Andy chấm **`vet_that` + `long_scratch`** và suy luận: *"bản chất trước đây là long scratch, theo thời gian bị mold"* (vết xước cũ bị bẩn / mốc bám vào). Gần đó nhãn cũ có 2 box `long_scratch` dài + 1 `shadow`.
+
+![e3_025 — vết xước dọc sợi đã bám bẩn / mốc (đỏ = nháp R1-tile · cam = box cũ long_scratch ×2, shadow); cắt ảnh gốc, phóng 3×](LVL-REF-004/figs/e3_025_inspection_29_f00015496_scratch_bam_ban.png)
+
+![e3_025 trên CVAT task 47 — Andy chấm vet_that + long_scratch](LVL-REF-004/figs/e3_025_andy_cvat_task47.png)
+
+**Hệ quả cho bộ lớp (đề xuất Claude, V3 — chờ audit / chuyên gia):** một vết có thể mang **hai thông tin**: **hư hại gốc** (cơ chế: xước, ép bẹp…) và **tình trạng bề mặt** (bẩn / mốc bám). Một lớp duy nhất buộc người gán chọn một → lẫn lớp như 3 ví dụ trên. Đề xuất: **lớp chính = hư hại gốc** (quyết mức nghiêm trọng — xước vẫn là xước dù đã bám bẩn) + **thuộc tính phụ `be_mat`** = sạch / bẩn-mốc bám / không rõ; vết **chỉ có** bẩn / mốc, không thấy hư hại bên dưới → lớp `mold` (vai trò theo mục 5). Khớp GPT CONS-049 T5 ("tách nhãn quan sát được khỏi chẩn đoán cơ chế").
+
+**Ví dụ "mold nhẹ, không đếm được" (Andy #2006):** cùng ảnh e3_000 (`val_anomaly_new_inspection_22_unspecified_f00011560_000798`) · box nháp **[910, 609, 14, 28]** (R1-tile, điểm 0,181) · khung **e3_001** — Andy chấm `vet_that` + `mold`: *"không có scratch bên dưới, chỉ là lớp mold đen rất nhẹ; nếu tính mold thì không thể nào đếm hết hay detect"*.
+
+![e3_001 — mốc đen rất nhẹ trên mặt sợi, không có hư hại bên dưới (đỏ = nháp R1-tile · cam = box cũ mold ×3, crushed ×2); cắt ảnh gốc, phóng 3×](LVL-REF-004/figs/e3_001_inspection_22_f00011560_mold_nhe.png)
+
+![e3_001 trên CVAT task 47](LVL-REF-004/figs/e3_001_andy_cvat_task47.png)
+
+**Hệ quả (đề xuất Claude, V3):** mốc / bẩn là **tình trạng bề mặt lan toả**, không phải vật thể rời → **đếm từng box không có nghĩa** (không có ranh giới rõ, người không vẽ hết, máy không thể "đủ"); số box mold làm R thấp giả. Hướng: ghi mold ở **cấp ảnh / đoạn cáp** (thuộc tính, vd. `muc_ban` = không / nhẹ / nặng) thay vì box, **ra khỏi chỉ số box chính** (lựa chọn (b) mục 5) — chỉ vẽ box khi bẩn che một hư hại cần đánh giá (→ lớp hư hại + `be_mat`). Andy chốt cùng vai trò mold (trước D5).
+
+**Ví dụ "rãnh giữa hai sợi bị đen — không phải lỗi" (Andy #2007):** cùng ảnh e3_000 (`val_anomaly_new_inspection_22_unspecified_f00011560_000798`) · box nháp **[939, 1, 39, 133]** (R0-full, điểm 0,116) · khung **e3_004** — Andy: *"là gap hai sợi theo thời gian đen do mold bụi — không nên tính vào mold"*. Nhìn hình (V2): ngay cạnh, box cũ Andy ghi **`mold` [1050, 3, 35, 119]** cũng là kiểu rãnh đen này.
+
+![e3_004 — rãnh tự nhiên giữa hai sợi bị bụi / mốc làm đen (đỏ = nháp R0-full · cam = box cũ: discoloration, mold); cắt ảnh gốc, phóng 3×](LVL-REF-004/figs/e3_004_inspection_22_f00011560_ranh_soi_den.png)
+
+![e3_004 trên CVAT task 47](LVL-REF-004/figs/e3_004_andy_cvat_task47.png)
+
+**Hệ quả (Claude, V2 / V3 — cần Andy xác nhận):** **rãnh giữa hai sợi là cấu trúc bình thường của dây bện**; bụi / mốc lâu ngày làm rãnh đen hơn → dễ bị gán `mold` / `deposit` dù **không phải lỗi**. (1) Cần xem lại 3 ví dụ "deposit" ở trên (e3_022 · e3_021 · e3_015 — đều là *vệt tối dài dọc rãnh*): có cùng hiện tượng này không → nếu có, đó **không phải deposit**. (2) Nếu nhãn train / VALID có nhiều box như vậy, model học vẽ nháp lên rãnh → khớp quan sát chạy thử D9 (RPT-034 §2.3: *"phần lớn nháp nằm ở rãnh tối giữa sợi"*) → nhiều FP. (3) Đề xuất: lớp **không-lỗi** riêng (như `shadow`) — vd. `ranh_ban` (rãnh bẩn) — để máy học **không** vẽ nháp, không tính vào chỉ số; đưa vào audit để đếm.
+**Trong task 47:** khung kiểu này chọn **`khong_phai_vet`** (e3_004: Andy đang để `vet_that` + `mold` lúc chụp — nên đổi).
+
+**Tổng 3 ví dụ (V0):** cùng một kiểu vệt tối dài dọc rãnh giữa sợi, trên 2 video, đang mang **3 lớp khác nhau** trong nhãn hiện có (`deposit` · `mold` · `crushed`) và 2 kết luận khác nhau trong task 47.
+
+**Andy (V3 — nhận định người gán, chưa xác minh):** đây là **một trong những vết gặp nhiều nhất** trên LineVue, **khó biết là gì**: vết to hơn bình thường; **không** phải sợi giãn (*spaced strand*); **chưa chắc** là `deposit`; Andy cho là **bẩn bám lâu ngày / bụi mốc đen**. Thực tế Andy **thường vẽ và ghi `deposit`** cho loại này → máy có thể học và nhận dạng được (theo nhãn đó).
+**Vấn đề định nghĩa (Claude, V1 với nguồn trong REF này):**
+- Lớp `deposit` v1.5 (QĐ 125) = **vật lạ bám**: sơn, keo, băng dính, ống bọc đen — **không** gồm mốc / bẩn thời tiết (đó là `mold`). Nhận định của Andy (bẩn / mốc đen) **khớp `mold`** hơn `deposit` → nhãn hiện có **có thể đang lẫn hai lớp** (cùng chiều nghi vấn §2b dòng `corrosion` / `mold`).
+- Chưa có nguồn chuyên gia nào trong REF-004 / 005 coi bụi / mốc bám là hư hại (§2b nhóm E); Hydro-Québec gọi *deposit* là lớp riêng nhưng ảnh phòng thí nghiệm (REF-005 §3.1) — **định nghĩa `deposit` của chuyên gia khách (Kinectrics / James) chưa có**.
+- Nếu đúng là bẩn / mốc **không** thuộc lớp chuyên gia quan tâm: (a) vẫn có thể giữ một lớp "bẩn / mốc" để máy **không báo nhầm** thành lỗi quan trọng (giống `shadow`), nhưng **không** tính vào chỉ số chính; (b) **không** gộp vào `deposit` nếu `deposit` của chuyên gia nghĩa là vật lạ bám (có thể gây phóng điện).
+**Việc cần (chờ Andy / khách):**
+1. **Hỏi chuyên gia / khách (K10 — buổi họp James):** "*deposit*" trong báo cáo LineVue của Kinectrics nghĩa là gì? Bụi / bẩn / mốc bám lâu ngày có là hạng mục họ đánh giá không? Có ảnh mẫu định nghĩa không?
+2. **Audit lớp mù (QĐ 157 (c), CVAT chưa tạo):** đưa thêm loại "vệt đen dọc sợi" vào ~50 vùng, ghi `nhin_thay` / `co_che_nghi` — đếm xem trong nhãn `deposit` hiện có bao nhiêu là loại này.
+3. **Trong E3 (task 47) hiện tại:** loại này đang được chấm khác nhau (e3_022 `khong_phai_vet` · e3_021 `vet_that` + `deposit`) và nhãn cũ cũng lẫn `deposit` / `mold` → khi tổng hợp E3, Claude **gom riêng nhóm "vệt đen dọc sợi"** (báo số, không trộn vào kết luận P) cho tới khi chốt định nghĩa; Andy chọn theo cảm nhận, ghi nhất quán từ đây (đề xuất: `vet_that` + `deposit` như thói quen vẽ, hoặc `khong_chac`).
+5. **"Bỏ mold thì chỉ số tốt hơn" (Andy #2004, e3_027 `val_normal_new_inspection_29_unspecified_f00015496_000000`):** V0 EXP-056 §4h (1) — bỏ mold + discoloration (chuyển thành vùng bỏ qua): VALID R1-tile **R 0,52 → 0,62 · P 0,59 → 0,53 · F1 0,55 → 0,57** (GT3 R 0,45 → 0,56 · P 0,48 → 0,42). R tăng rõ, P giảm, F1 gần như không đổi. Quyết vai trò mold phải theo **chuyên gia / ontology** (K10 + audit), **không** theo chỉ số (đổi lớp để số đẹp = dò trên thước). Ba lựa chọn: (a) mold là lỗi chính — giữ · (b) lớp phụ không tính chỉ số chính, máy vẫn vẽ để không báo nhầm (như `shadow`) — số "bỏ mold" ở trên chính là cách đọc này · (c) bỏ hẳn khỏi nhãn — không khuyến nghị (nháp trên mold thành FP). **Hạn chót:** trước **lần đọc I-gold đầu tiên** ở D5 (hiện 0 / 3 lần đọc) — sau đó đổi lớp = đổi thước đã khoá (QĐ 149 / 150).
+   **→ ĐÃ CHỌN: phương án (b) — QĐ 158 (Andy #2010, 27/10, [nguyên văn](../source/20261027_andy_qd158_tach_mold_phuong_an_b.md)):** "turn này tôi sẽ làm theo tính hợp lý tách mold ra khỏi". `mold` = lớp phụ: vẫn vẽ / gán, **không tính** chỉ số chính + cổng ô 16 (vết mold = vùng bỏ qua khi chấm). Số tham chiếu (EXP-056 §4h (1), VALID R1-tile): R 0,62 · P 0,53 · F1 0,57. Cấu hình khoá (`stage2.main_classes`, luật chấm ô 16, README EXP-059) **sửa sau khi Andy duyệt, trước lần đọc I-gold đầu**. Các đề xuất khác trong §2d vẫn **ghi nhận**.
+4. **Đếm mức lẫn:** sau audit, đếm trong nhãn hiện có bao nhiêu box `deposit` và `mold` thuộc loại vệt đen dọc sợi → quyết gộp / tách (bộ lớp v1.6).
+
 ## 2c. Tệp gốc tiếng Anh (Andy #1969 "kèm file tiếng anh gốc"; tải 2026-10-27, `LVL-REF-004/goc/`, ~129 MB — **ngoài git cho tới khi Andy quyết licence**, L4)
 | Tệp | Kiểm |
 |---|---|

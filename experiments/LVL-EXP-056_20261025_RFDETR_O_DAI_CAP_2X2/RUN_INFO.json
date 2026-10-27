@@ -2,18 +2,20 @@
  "exp": "LVL-EXP-056",
  "command": [
   "python",
-  "experiments/LVL-EXP-056_20261025_RFDETR_O_DAI_CAP_2X2/cv_e2.py",
-  "cham",
-  "--run",
-  "chinh_thuc"
+  "experiments/LVL-EXP-056_20261025_RFDETR_O_DAI_CAP_2X2/e3_task.py",
+  "pull",
+  "--confirm",
+  "--v2",
+  "--turn",
+  "2"
  ],
- "git_commit": "756cf4ac7955f64f5c335b641c56ffea33363df4",
+ "git_commit": "ce8aa3c4eaffe9d562894748ad3173a7a86cad71",
  "git_dirty": true,
  "python": "3.11.9",
  "platform": "Windows-10-10.0.26200-SP0",
  "gpu": "NVIDIA GeForce RTX 2060, 6144 MiB",
- "started_utc": "2026-10-27T17:32:17+00:00",
- "log": "runs/LVL-EXP-056/stdout_20261027T173217Z.log",
+ "started_utc": "2026-10-27T21:13:22+00:00",
+ "log": "runs/LVL-EXP-056/stdout_20261027T211322Z.log",
  "exit_code": 0,
- "ended_utc": "2026-10-27T17:32:28+00:00"
+ "ended_utc": "2026-10-27T21:13:26+00:00"
 }

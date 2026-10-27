@@ -1,5 +1,5 @@
 # LVL-RPT-034 — D9 tích hợp pipeline LineVue (FID-019 bước 8 + 9) và chất lượng nháp hiện tại
-ID: LVL-RPT-034 | Version: v0.1 | Status: DRAFT | Date: 2026-10-27
+ID: LVL-RPT-034 | Version: v0.2 | Status: DRAFT | Date: 2026-10-27
 Truy vết: SRS-P1-005 / 006 / 007 · [FID-019 v1.1](../../../features/LVL-FID-019_20261026_TICH_HOP_PIPELINE_VONG_LOI_LINEVUE.md) §3.4 / §4 · [LVL-EXP-056](../../../../experiments/LVL-EXP-056_20261025_RFDETR_O_DAI_CAP_2X2/README.md) §4g / §4h · [LVL-EXP-052](../../../../experiments/LVL-EXP-052_20261024_GOI_TEN_ANCHORS_LINEVUE_GT3/README.md) · QĐ 78 / 149 / 150 / 152 / 154 · kế hoạch `configs/pipeline_map.yaml` D9
 Owner: Andy Phan | Author: Claude | Đọc cho: Andy | Số: **V0** = đo / đọc trong repo 27/10 · **V2** = nhìn hình, chưa có nhãn · **V3** = giả thuyết chưa kiểm
 
@@ -11,7 +11,7 @@ Owner: Andy Phan | Author: Claude | Đọc cho: Andy | Số: **V0** = đo / đ�
 | Q3 | Có đo **cắt số nháp mỗi ảnh** (ngưỡng điểm / K < 10) trên VALID không | Đo song song, CPU, dữ liệu đã lưu, 0 USD | K 3: P 0,80 nhưng R 0,21 (§2.1) — đổi FP lấy sót vết, cần số trước khi chọn |
 | Q4 | Tên gợi ý: **danh sách lớp cố định** (A) hay giữ top-3 ảnh mẫu (B) | Chờ Andy (câu hỏi (2) đang mở) | Top-3 ảnh mẫu 0,83 < đoán 3 lớp đông nhất 0,97 (§2.2) |
 
-**Kết luận (một đoạn):** Chuỗi pipeline LineVue đã **code đủ 9 / 9 bước FID-019** và **chạy được trên GPU thật** (RF-DETR R1-tile checkpoint cuối → tên ảnh mẫu → SAM 3 M0 → nháp CVAT; ~4,5 giây / ảnh, VRAM ~1,3 GB). **Chất lượng nháp chưa tốt và chưa chứng minh giúp nhanh hơn vẽ tay:** khoảng một nửa vết nằm trong 10 nháp (R@10 0,52 VALID / 0,45 GT3), ~4–5 nháp sai mỗi ảnh, tên gợi ý chưa hơn danh sách lớp cố định. Chưa thể chạy lô Stage 1 thật (D5) khi chưa có: tách khung cáp cho 666 / 1170 ảnh, cấu hình nguồn nháp khoá ở ô 5 A (D3), script đếm cho `keep`.
+**Kết luận (một đoạn):** Chuỗi pipeline LineVue đã **code đủ 9 / 9 bước FID-019** và **chạy được trên GPU thật** (RF-DETR R1-tile checkpoint cuối → tên ảnh mẫu → SAM 3 M0 → nháp CVAT; ~4,5 giây / ảnh, VRAM ~1,3 GB). **Chất lượng nháp chưa tốt và chưa chứng minh giúp nhanh hơn vẽ tay:** khoảng một nửa vết nằm trong 10 nháp (R@10 0,52 VALID / 0,45 GT3), ~4–5 nháp sai mỗi ảnh, tên gợi ý chưa hơn danh sách lớp cố định. Chưa thể chạy lô Stage 1 thật (D5) khi chưa có: tách khung cáp (kho đủ điều kiện 823 ảnh, chỉ 297 có khung và **toàn bộ là thư mục `good`** — đính chính v0.2, CA-070), cấu hình nguồn nháp khoá ở ô 5 A (D3), script đếm cho `keep`.
 
 ## 1. Đã làm (V0 — code + test, 27/10)
 ### 1.1 Bước 8 — tích hợp `Pipeline` + CLI + thuộc tính CVAT (FID-019 §3.4)
@@ -45,7 +45,8 @@ Code / test: `src/lvl/pipeline.py` · `src/lvl/linevue_models.py` · `src/lvl/st
 | GT3 (24 ảnh / 13 video, chấm một lần) | 0,48 | 0,45 | 5,3 |
 
 - GT3: R1-tile thua R0-full ΔR −0,075 (KTC 95 % [−0,12; −0,025]) — luật 2b INCONCLUSIVE.
-- Chẩn đoán E1 (VALID): ~85 % vết có nháp khớp IoU ≥ 0,3 nhưng chỉ **52 %** nằm trong top 10; ~42 % xếp hạng > 10 → **xếp hạng** là chỗ yếu, không phải "không thấy".
+- Chẩn đoán E1 (VALID, 172 vết, **cùng luật IoU ≥ 0,3** — đính chính v0.2, CA-070): **88 %** vết có nháp khớp ở đâu đó nhưng chỉ **31 %** nằm trong top 10 · 15 % hạng 11–20 · 41 % hạng > 20 · 12 % không có nháp khớp → **xếp hạng** là chỗ yếu, không phải "không thấy". (v0.1 ghi "85 % vs 52 %" — trộn luật IoU với luật chạm.)
+- R1-tile được **giữ theo luật** (*retained by rule*, QĐ 152) — mọi so sánh nhánh đều INCONCLUSIVE, **không** phải "đã chứng minh tốt nhất".
 
 ![Hình 2 — P / R / FP theo số nháp mỗi ảnh (VALID, R1-tile checkpoint cuối, EXP-056)](figs/fig2_p_r_theo_k.png)
 
@@ -76,7 +77,7 @@ Mỗi ảnh có vết, Andy dự kiến: xoá ~4 nháp sai · vẽ thêm ~một 
 ## 3. Chưa làm / rủi ro
 | # | Thiếu | Ảnh hưởng | Đề xuất |
 |---|---|---|---|
-| R1 | Tách khung cáp (S0) cho **666 / 1170** ảnh train_fit chưa vẽ | ảnh thiếu khung → `needs_s0`, không có nháp | thêm bước S0 vào `draft` trước D5 |
+| R1 | Tách khung cáp (S0): kho Stage 1 theo **bảng tầng kho** (`scripts/linevue_pool_tiers.py`, CA-070 (c)) = **823 ảnh đủ điều kiện, chỉ 297 có khung — toàn bộ thư mục `good`** (ảnh anomaly 0 có khung) · v0.1 ghi 1.170 / 504 (bộ lọc lỏng còn ảnh video VALID); RPT-033 ghi 902 (trừ video VALID 165, đúng là 244) | ảnh thiếu khung → `needs_s0`, không có nháp | bảng tầng kho (thô → đủ điều kiện → có khung → lô) + bước S0 vào `draft` trước D5 |
 | R2 | Cấu hình nguồn nháp **chưa khoá** ở ô 5 A | provenance chạy thử ghi `d9_smoke`, không phải `o5A` | D3: sửa README EXP-057 → Andy duyệt |
 | R3 | Script đếm (tp, fp, fn) theo khung cho `keep` | `keep` nhận bảng đếm làm sẵn | viết trước khi đọc I-gold (EXP-059) |
 | R4 | `due` checklist 3 phần | chưa báo "đến hạn train lại" theo FID-019 | code trước vòng 2 |
@@ -96,4 +97,5 @@ Mỗi ảnh có vết, Andy dự kiến: xoá ~4 nháp sai · vẽ thêm ~một 
 ## 5. Lịch sử
 | Version | Date | Thay đổi |
 |---|---|---|
+| v0.2 | 2026-10-27 | **Đính chính (CA-070, GPT phát hiện — CONS-049 T1 / T2):** §2.1 E1 cùng luật IoU 0,3 (88 % có nháp khớp / 31 % trong top 10, thay "85 % / 52 %") + "retained by rule" · §0 / R1 kho Stage 1 theo bảng tầng kho 823 / 297 có khung, toàn `good` (thay 1.170 / 504) |
 | v0.1 | 2026-10-27 | Tạo (Andy #1980 "BÁO CÁO WORD THEO CHUẨN"): D9 bước 8 + 9 · chất lượng nháp từ EXP-056 / 052 · chạy thử GPU 5 ảnh · 3 hình · rủi ro R1–R6 |
