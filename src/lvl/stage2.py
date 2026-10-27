@@ -446,9 +446,15 @@ def record_keep(store, statelog, result: dict, by: str, extra: dict = None):
 
 
 def active_model(statelog):
-    """Model dang dung = MODEL_KEPT moi nhat (None khi chua co)."""
-    e = next((e for e in reversed(statelog.events) if e.get("to") == "MODEL_KEPT"), None)
-    return e["model_id"] if e else None
+    """Model dang dung = MODEL_KEPT moi nhat (None khi chua co). FID-019 v1.1: MODEL_ROLLBACK bo model dang dung ->
+    tro ve model giu truoc do (khong co su kien rollback -> y nhu truoc)."""
+    stack = []
+    for e in statelog.events:
+        if e.get("to") == "MODEL_KEPT":
+            stack.append(e["model_id"])
+        elif e.get("to") == "MODEL_ROLLBACK" and stack and stack[-1] == e.get("model_id"):
+            stack.pop()
+    return stack[-1] if stack else None
 
 
 # ----------------------------------------------------------------------------- T11 bat nhap theo lop

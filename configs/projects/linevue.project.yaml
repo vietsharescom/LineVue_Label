@@ -127,3 +127,27 @@ split:                                 # FID-009 v1.0 — tao 1 lan, co dinh TRU
   buffer_frames: 30                    # bang nguong cum khung — anh 2 tap khac nhau cach <= 30 khung trong cung luot bi loai
   similarity: {model: dinov2, threshold: null, calibrated: false}   # chua hieu chinh -> tat (S9); dHash gan trung chi bao cao
   stratify_seed: 0
+stage2:                                # FID-019 v1.1 §3.5b / §3.4 / §3.6 — QD 149 / 150 / 151; KHOA TRUOC khi Andy ve xong I-gold (CVAT task 45)
+  locked_at: "2026-10-26"              # doi bat ky khoa nao duoi day = QD moi, ghi ly do (khong doi sau khi doc I-gold)
+  gate_metric: box_f1_iou03_class_aware   # FID-007 §3.5 (Q2) — so quyet dinh; ghep tam 1-1 = so van hanh, bao kem
+  min_gain: 0                          # FID-007 Andy #334 — can duoi KTC 95 % cua Delta gop > 0
+  gold_decision_max_reads: 3           # tran van hanh; mot lan doc = mot quyet dinh ung vien da dang ky (CONS-046 GPT r2 P0-2)
+  gold_file: projects/linevue/data/splits/igold_v1.json
+  gold_sha256_prefix: 95022e2ba86eb4af
+  bootstrap_unit: block                # khoi = gop cluster lien ke < gap_frames khung (QD 149)
+  gap_frames: 120
+  classifier_locked_until_kept: true   # classifier anh mau khoa chung cho moc + ung vien toi khi mot detector MODEL_KEPT
+  classifier_eval_set: anchors_leave_one_video_out   # classifier moi cham tren tap phat trien rieng, KHONG tren I-gold
+  after_max_reads: keep_active_shadow_candidates     # MAX_READS_REACHED -> giu model hien hanh, ung vien shadow, khong promote
+  retrain_trigger: null                # Q9: vong 1 = khi Andy chon ENOUGH_LABELS; vong sau N theo lop chinh — chot sau lo 1 (QD moi)
+  main_classes: [crushed, long_scratch, mold, deposit]
+  batch:
+    size: 50
+    canary_per_batch: 8                # QD 149 — ve mu truoc khi mo nhap, chi bao dong
+    targeted_max_frac: 0.30            # QD 149 — chi tu vong 2, ghi selection_source
+  monitor:                             # nguong van hanh V3 — replay lo cu roi khoa truoc lo Stage 1 dau (FID-019 §3.6)
+    add_pct_max: 0.40
+    canary_recall_drop: 0.10
+    fp_shadow_ratio: 1.5
+    fp_shadow_abs: null                # chot sau replay
+    calibrated: false

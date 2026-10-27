@@ -25,6 +25,7 @@ MIN_GROUPS = 5                                        # lop it don vi -> REPORTA
 IOU_BINS = ((0.0, 0.3), (0.3, 0.7), (0.7, 0.9), (0.9, 1.01))
 CHECKLIST_LABEL = "lvl_checklist"
 REGION = "_region"                 # FID-008 v1.2 §3.10c: nhap KHONG lop (tim vung truoc, gan lop sau) — khong phai lop du an
+OPTIONAL_DRAFT_KEYS = ("ten_goi_y", "needs_review", "nguon", "obb", "lop_goi_y_top1")   # FID-019 v1.1 §3.4 (tuy chon, giu nguyen)
 REGION_LABEL = "vung_nghi"         # nhan CVAT cua nhap REGION; Andy doi sang lop dung hoac xoa; pull chan neu con
 REVIEWED_DIR = "labels/reviewed"
 
@@ -107,6 +108,8 @@ def prepare_drafts(batch: dict, drafts, modes: dict, meta: dict, dv: dict) -> di
             continue
         out.append({**{k: d.get(k) for k in ("image_id", "image_sha256", "class_id", "box", "mask_rle", "score", "score_kind",
                                              "source_run_id", "merged_from", "prep_hash", "degraded")},
+                    **{k: d[k] for k in OPTIONAL_DRAFT_KEYS if k in d},          # FID-019 v1.1 §3.4: giu goi y ten / co
+
                     "annotation_id": f"{batch['batch_id']}-d{len(out):05d}",
                     "definition_version": None if d["class_id"] == REGION else dv[d["class_id"]],
                     **{k: meta[k] for k in DRAFT_META}, "pipeline_version": PIPELINE_VERSION,
