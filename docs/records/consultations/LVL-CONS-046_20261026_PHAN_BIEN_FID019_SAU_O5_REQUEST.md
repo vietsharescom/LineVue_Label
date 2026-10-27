@@ -161,7 +161,7 @@ CONS-045: nguồn nháp RF-DETR, luật lọc, R0 / R1, micro-pilot / M0, giữ 
 
 | # | Ý Grok r2 | Claude kiểm (mức) | Nhận | Vào đâu |
 |---|---|---|---|---|
-| R2-1 | Q2 giữ IoU 0,3 có lớp — **khoá trong Class Card / `project.yaml` trước khi vẽ I-gold** | V0: **chưa có `project.yaml` LineVue**; `src/lvl/stage2.py` đã bắt buộc `min_gain` / `gold_decision_max_reads` (từ chối nếu thiếu) | **nhận** — ghi vào config dự án khi code, trước khi vẽ | FID-019 v0.6 §3.5b |
+| R2-1 | Q2 giữ IoU 0,3 có lớp — **khoá trong Class Card / `project.yaml` trước khi vẽ I-gold** | V0: ~~**chưa có `project.yaml` LineVue**~~ → **đính chính CA-066:** `configs/projects/linevue.project.yaml` có sẵn, chỉ chưa có khoá stage2; `src/lvl/stage2.py` đã bắt buộc `min_gain` / `gold_decision_max_reads` (từ chối nếu thiếu) | **nhận** — ghi vào config dự án khi code, trước khi vẽ | FID-019 v0.6 §3.5b |
 | R2-2 | Q6: replay lô cũ (task 39 / 40–42) rồi khoá policy trước lô Stage 1 đầu; không dùng ngưỡng V3 trực tiếp | đã có ở v0.5 §3.6 (V1) | **nhận** (đã có) | §3.6 |
 | R2-3 | sửa đồng bộ tài liệu cuối §6 **trong cùng commit APPROVED** | khớp CA-059 | **nhận** | §6 điều kiện (3) |
 | R2-4 | rủi ro còn lại: lực ô 16 thấp (cao) · cluster chưa xác nhận · một người · ontology · GPU — không chặn | khớp §6 rủi ro | ghi nhận | — |
