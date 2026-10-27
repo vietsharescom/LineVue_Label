@@ -1,0 +1,9 @@
+{
+ "at": "2026-10-27T15:25:50+00:00",
+ "method": "logistic",
+ "ly_do": "top-3 TB video cao hon >= 0,02",
+ "embedding": "E-crop0",
+ "backbone": "DINOv2-small (EXP-034 encoder)",
+ "anh_mau_n_box": 652,
+ "khoa_truoc_khi_cham_VALID": true
+}

@@ -1,0 +1,110 @@
+{
+ "at": "2026-10-27T15:25:56+00:00",
+ "selection": {
+  "at": "2026-10-27T15:25:50+00:00",
+  "method": "logistic",
+  "ly_do": "top-3 TB video cao hon >= 0,02",
+  "embedding": "E-crop0",
+  "backbone": "DINOv2-small (EXP-034 encoder)",
+  "anh_mau_n_box": 652,
+  "khoa_truoc_khi_cham_VALID": true
+ },
+ "ket_qua": {
+  "a_nhap_R1tile": {
+   "n": 89,
+   "n_unsupported_class": 0,
+   "top1": 0.427,
+   "top3": 0.8315,
+   "macro_top1": 0.3894,
+   "top1_by_class": {
+    "crushed": 0.5588,
+    "deposit": 0.3333,
+    "long_scratch": 0.4483,
+    "mold": 0.2174
+   },
+   "confusion": {
+    "mold->crushed": 4,
+    "mold->welded_strand": 3,
+    "mold->long_scratch": 9,
+    "deposit->welded_strand": 1,
+    "mold->other": 2,
+    "crushed->other": 8,
+    "long_scratch->other": 7,
+    "long_scratch->mold": 4,
+    "crushed->deposit": 3,
+    "crushed->long_scratch": 2,
+    "crushed->mold": 1,
+    "long_scratch->crushed": 2,
+    "long_scratch->welded_strand": 1,
+    "crushed->welded_strand": 1,
+    "long_scratch->discoloration": 2,
+    "deposit->long_scratch": 1
+   },
+   "top3_ci95_video": [
+    0.75,
+    0.8529
+   ],
+   "moc_doan_3_lop_dong_nhat_top3": 0.9663,
+   "moc_doan_1_lop_top1": 0.382,
+   "lop_dong_nhat_anh_mau": [
+    "crushed",
+    "long_scratch",
+    "mold"
+   ],
+   "xao_nhan_top1_tb": 0.1281,
+   "xao_nhan_top3_tb": 0.5382,
+   "rfdetr_tu_goi_top1": 0.427
+  },
+  "b_box_Andy": {
+   "n": 172,
+   "n_unsupported_class": 0,
+   "top1": 0.3953,
+   "top3": 0.843,
+   "macro_top1": 0.3415,
+   "top1_by_class": {
+    "crushed": 0.4375,
+    "deposit": 0.5,
+    "discoloration": 0.0,
+    "long_scratch": 0.4865,
+    "mold": 0.2833
+   },
+   "confusion": {
+    "discoloration->welded_strand": 1,
+    "mold->welded_strand": 2,
+    "mold->other": 14,
+    "mold->crushed": 5,
+    "crushed->deposit": 9,
+    "mold->long_scratch": 14,
+    "mold->deposit": 8,
+    "crushed->other": 15,
+    "deposit->welded_strand": 1,
+    "deposit->crushed": 1,
+    "crushed->welded_strand": 2,
+    "crushed->long_scratch": 10,
+    "long_scratch->other": 9,
+    "long_scratch->mold": 8,
+    "long_scratch->crushed": 2,
+    "deposit->other": 1,
+    "deposit->mold": 2
+   },
+   "top3_ci95_video": [
+    0.4444,
+    0.8673
+   ],
+   "moc_doan_3_lop_dong_nhat_top3": 0.936,
+   "moc_doan_1_lop_top1": 0.3721,
+   "lop_dong_nhat_anh_mau": [
+    "crushed",
+    "long_scratch",
+    "mold"
+   ],
+   "xao_nhan_top1_tb": 0.1314,
+   "xao_nhan_top3_tb": 0.5279
+  }
+ },
+ "tieu_chi": {
+  "top3_ge_080_va_ktc_tren_moc": false,
+  "top1_hon_rfdetr_va_xao": false
+ },
+ "nhan": "INCONCLUSIVE"
+}

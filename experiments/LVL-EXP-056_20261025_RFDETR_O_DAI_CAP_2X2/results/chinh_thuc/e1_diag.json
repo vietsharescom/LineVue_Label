@@ -1,0 +1,390 @@
+{
+ "at": "2026-10-27T15:23:15+00:00",
+ "ghi_chu": "E1 chi mo ta — GT3 khoa, khong chon; checkpoint cuoi",
+ "nguyen_nhan_thu_tu": [
+  "trung@10",
+  "tranh_1_1",
+  "hang_11_20",
+  "hang_gt20",
+  "bi_NMS",
+  "mep_o",
+  "ngoai_o",
+  "khong_nhap"
+ ],
+ "ket_qua": {
+  "VALID|R1-tile": {
+   "n_vet": 172,
+   "nguyen_nhan": {
+    "trung@10": 89,
+    "tranh_1_1": 8,
+    "hang_11_20": 34,
+    "hang_gt20": 41,
+    "bi_NMS": 0,
+    "mep_o": 0,
+    "ngoai_o": 0,
+    "khong_nhap": 0
+   },
+   "ty_le": {
+    "trung@10": 0.517,
+    "tranh_1_1": 0.047,
+    "hang_11_20": 0.198,
+    "hang_gt20": 0.238,
+    "bi_NMS": 0.0,
+    "mep_o": 0.0,
+    "ngoai_o": 0.0,
+    "khong_nhap": 0.0
+   },
+   "theo_lop": {
+    "crushed": {
+     "trung@10": 34,
+     "tranh_1_1": 5,
+     "hang_gt20": 15,
+     "hang_11_20": 10
+    },
+    "deposit": {
+     "trung@10": 3,
+     "hang_11_20": 3,
+     "hang_gt20": 4
+    },
+    "discoloration": {
+     "hang_11_20": 1
+    },
+    "long_scratch": {
+     "trung@10": 29,
+     "hang_11_20": 5,
+     "hang_gt20": 3
+    },
+    "mold": {
+     "hang_11_20": 15,
+     "trung@10": 23,
+     "tranh_1_1": 3,
+     "hang_gt20": 19
+    }
+   },
+   "R_top10_kiem_lai": 0.5174,
+   "vet_sot_khop_iou03": {
+    "hang_gt20": 51,
+    "khong": 16,
+    "hang_11_20": 14,
+    "top10": 1,
+    "tho": 1
+   },
+   "moi_vet_khop_iou03": {
+    "hang_gt20": 70,
+    "top10": 54,
+    "khong": 20,
+    "hang_11_20": 26,
+    "tho": 2
+   },
+   "n_tho_tb_anh": 900.0,
+   "n_sau_NMS_tb_anh": 317.4
+  },
+  "VALID|R0-full": {
+   "n_vet": 172,
+   "nguyen_nhan": {
+    "trung@10": 90,
+    "tranh_1_1": 69,
+    "hang_11_20": 3,
+    "hang_gt20": 10,
+    "bi_NMS": 0,
+    "mep_o": 0,
+    "ngoai_o": 0,
+    "khong_nhap": 0
+   },
+   "ty_le": {
+    "trung@10": 0.523,
+    "tranh_1_1": 0.401,
+    "hang_11_20": 0.017,
+    "hang_gt20": 0.058,
+    "bi_NMS": 0.0,
+    "mep_o": 0.0,
+    "ngoai_o": 0.0,
+    "khong_nhap": 0.0
+   },
+   "theo_lop": {
+    "crushed": {
+     "trung@10": 35,
+     "tranh_1_1": 24,
+     "hang_gt20": 5
+    },
+    "deposit": {
+     "trung@10": 7,
+     "tranh_1_1": 2,
+     "hang_gt20": 1
+    },
+    "discoloration": {
+     "trung@10": 1
+    },
+    "long_scratch": {
+     "trung@10": 22,
+     "tranh_1_1": 12,
+     "hang_11_20": 1,
+     "hang_gt20": 2
+    },
+    "mold": {
+     "trung@10": 25,
+     "tranh_1_1": 31,
+     "hang_gt20": 2,
+     "hang_11_20": 2
+    }
+   },
+   "R_top10_kiem_lai": 0.5233,
+   "vet_sot_khop_iou03": {
+    "khong": 58,
+    "hang_gt20": 19,
+    "hang_11_20": 3,
+    "tho": 1,
+    "top10": 1
+   },
+   "moi_vet_khop_iou03": {
+    "hang_gt20": 39,
+    "khong": 92,
+    "top10": 30,
+    "hang_11_20": 9,
+    "tho": 2
+   },
+   "n_tho_tb_anh": 291.7,
+   "n_sau_NMS_tb_anh": 218.1
+  },
+  "GT3|R1-tile": {
+   "n_vet": 254,
+   "nguyen_nhan": {
+    "trung@10": 114,
+    "tranh_1_1": 16,
+    "hang_11_20": 44,
+    "hang_gt20": 80,
+    "bi_NMS": 0,
+    "mep_o": 0,
+    "ngoai_o": 0,
+    "khong_nhap": 0
+   },
+   "ty_le": {
+    "trung@10": 0.449,
+    "tranh_1_1": 0.063,
+    "hang_11_20": 0.173,
+    "hang_gt20": 0.315,
+    "bi_NMS": 0.0,
+    "mep_o": 0.0,
+    "ngoai_o": 0.0,
+    "khong_nhap": 0.0
+   },
+   "theo_lop": {
+    "crushed": {
+     "trung@10": 44,
+     "hang_gt20": 9,
+     "hang_11_20": 10,
+     "tranh_1_1": 3
+    },
+    "deposit": {
+     "tranh_1_1": 3,
+     "hang_gt20": 20,
+     "hang_11_20": 12,
+     "trung@10": 11
+    },
+    "discoloration": {
+     "trung@10": 4
+    },
+    "long_scratch": {
+     "trung@10": 27,
+     "tranh_1_1": 6,
+     "hang_11_20": 3,
+     "hang_gt20": 8
+    },
+    "mold": {
+     "hang_11_20": 18,
+     "trung@10": 18,
+     "hang_gt20": 43,
+     "tranh_1_1": 3
+    },
+    "other": {
+     "trung@10": 7,
+     "tranh_1_1": 1,
+     "hang_11_20": 1
+    },
+    "welded_strand": {
+     "trung@10": 3
+    }
+   },
+   "R_top10_kiem_lai": 0.4488,
+   "vet_sot_khop_iou03": {
+    "hang_gt20": 80,
+    "khong": 35,
+    "hang_11_20": 23,
+    "tho": 2
+   },
+   "moi_vet_khop_iou03": {
+    "top10": 73,
+    "hang_11_20": 34,
+    "hang_gt20": 99,
+    "khong": 43,
+    "tho": 5
+   },
+   "n_tho_tb_anh": 898.2,
+   "n_sau_NMS_tb_anh": 345.8
+  },
+  "GT3|R0-full": {
+   "n_vet": 254,
+   "nguyen_nhan": {
+    "trung@10": 133,
+    "tranh_1_1": 107,
+    "hang_11_20": 6,
+    "hang_gt20": 8,
+    "bi_NMS": 0,
+    "mep_o": 0,
+    "ngoai_o": 0,
+    "khong_nhap": 0
+   },
+   "ty_le": {
+    "trung@10": 0.524,
+    "tranh_1_1": 0.421,
+    "hang_11_20": 0.024,
+    "hang_gt20": 0.031,
+    "bi_NMS": 0.0,
+    "mep_o": 0.0,
+    "ngoai_o": 0.0,
+    "khong_nhap": 0.0
+   },
+   "theo_lop": {
+    "crushed": {
+     "trung@10": 48,
+     "tranh_1_1": 17,
+     "hang_11_20": 1
+    },
+    "deposit": {
+     "trung@10": 16,
+     "tranh_1_1": 25,
+     "hang_gt20": 2,
+     "hang_11_20": 3
+    },
+    "discoloration": {
+     "trung@10": 4
+    },
+    "long_scratch": {
+     "trung@10": 28,
+     "tranh_1_1": 16
+    },
+    "mold": {
+     "tranh_1_1": 43,
+     "trung@10": 31,
+     "hang_gt20": 6,
+     "hang_11_20": 2
+    },
+    "other": {
+     "trung@10": 5,
+     "tranh_1_1": 4
+    },
+    "welded_strand": {
+     "tranh_1_1": 2,
+     "trung@10": 1
+    }
+   },
+   "R_top10_kiem_lai": 0.5236,
+   "vet_sot_khop_iou03": {
+    "khong": 75,
+    "hang_gt20": 36,
+    "hang_11_20": 8,
+    "top10": 1,
+    "tho": 1
+   },
+   "moi_vet_khop_iou03": {
+    "hang_gt20": 72,
+    "top10": 42,
+    "khong": 115,
+    "hang_11_20": 22,
+    "tho": 3
+   },
+   "n_tho_tb_anh": 289.7,
+   "n_sau_NMS_tb_anh": 211.4
+  }
+ },
+ "R_theo_K_1_20": {
+  "VALID|R1-tile": {
+   "1": 0.0698,
+   "2": 0.1337,
+   "3": 0.2093,
+   "4": 0.25,
+   "5": 0.2907,
+   "6": 0.3372,
+   "7": 0.3953,
+   "8": 0.4419,
+   "9": 0.4884,
+   "10": 0.5174,
+   "11": 0.5465,
+   "12": 0.5698,
+   "13": 0.5756,
+   "14": 0.6047,
+   "15": 0.6279,
+   "16": 0.6395,
+   "17": 0.6512,
+   "18": 0.6628,
+   "19": 0.686,
+   "20": 0.6977
+  },
+  "VALID|R0-full": {
+   "1": 0.0872,
+   "2": 0.1686,
+   "3": 0.2384,
+   "4": 0.2965,
+   "5": 0.3488,
+   "6": 0.3895,
+   "7": 0.4128,
+   "8": 0.4477,
+   "9": 0.4884,
+   "10": 0.5233,
+   "11": 0.5291,
+   "12": 0.5465,
+   "13": 0.5581,
+   "14": 0.5814,
+   "15": 0.6047,
+   "16": 0.6163,
+   "17": 0.6395,
+   "18": 0.657,
+   "19": 0.6628,
+   "20": 0.6802
+  },
+  "GT3|R1-tile": {
+   "1": 0.0827,
+   "2": 0.1457,
+   "3": 0.2047,
+   "4": 0.2598,
+   "5": 0.2913,
+   "6": 0.3346,
+   "7": 0.3701,
+   "8": 0.4094,
+   "9": 0.4134,
+   "10": 0.4488,
+   "11": 0.4528,
+   "12": 0.4803,
+   "13": 0.5079,
+   "14": 0.5315,
+   "15": 0.5512,
+   "16": 0.5709,
+   "17": 0.5787,
+   "18": 0.6024,
+   "19": 0.6142,
+   "20": 0.6378
+  },
+  "GT3|R0-full": {
+   "1": 0.0906,
+   "2": 0.1575,
+   "3": 0.2283,
+   "4": 0.2953,
+   "5": 0.3465,
+   "6": 0.3819,
+   "7": 0.4331,
+   "8": 0.4764,
+   "9": 0.5,
+   "10": 0.5236,
+   "11": 0.5512,
+   "12": 0.5787,
+   "13": 0.5906,
+   "14": 0.5906,
+   "15": 0.6181,
+   "16": 0.626,
+   "17": 0.6378,
+   "18": 0.6496,
+   "19": 0.6614,
+   "20": 0.6811
+  }
+ }
+}

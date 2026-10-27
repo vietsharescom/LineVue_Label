@@ -113,3 +113,23 @@ def test_session_must_be_in_matching_month_folder(tmp_path):            # canary
     (r / "docs/records/sessions/LVL-SES-20261011-01.md").write_text("# s\nID: LVL-SES-20261011-01 | Date: 2026-10-11\n", encoding="utf-8")
     errs = " | ".join(_finish(r))
     assert "khong cung thang" in errs and "thu muc thang YYYY-MM" in errs
+
+
+def test_data_store_stale(tmp_path):
+    """AIMS §13.2 (#1951): nhan moi hon Excel -> bao do; Excel moi hon -> sach; khong co du lieu -> bo qua."""
+    import os
+    import time
+    assert cd.data_store_stale(tmp_path) == []
+    d = tmp_path / "projects/linevue/data"
+    (d / "labels").mkdir(parents=True)
+    xlsx = d / "LINEVUE_DATA_TABLE.xlsx"
+    xlsx.write_text("x")
+    lab = d / "labels/igold_v1_labels.json"
+    lab.write_text("{}")
+    old = time.time() - 100
+    os.utime(xlsx, (old, old))
+    errs = cd.data_store_stale(tmp_path)
+    assert len(errs) == 1 and "rebuild_data_store.py" in errs[0]
+    os.utime(lab, (old - 100, old - 100))
+    (d / "labels/human_labels_summary.json").write_text("{}")      # dau ra cua chuoi build — khong tinh
+    assert cd.data_store_stale(tmp_path) == []

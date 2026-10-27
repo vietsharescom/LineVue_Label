@@ -319,7 +319,30 @@ def check(root: Path = ROOT) -> list:
             continue
         if BANNED.search(Path(name).stem):
             errs.append(f"ten cam (master/final/synthesis/new/copy): {f}")
+    errs += data_store_stale(root)
     return errs
+
+
+# Kho du lieu LineVue (ngoai git) — AIMS_MANUAL §13.2, Andy #1951: nhan / split / ban chup CVAT moi hon Excel -> phai sinh lai
+DATA_OUT = {"human_labels_all.jsonl", "human_images_all.csv", "human_labels_summary.json", "image_purpose.json", "clean_confirmed.json"}
+
+
+def data_store_stale(root: Path) -> list:
+    d = root / "projects/linevue/data"
+    xlsx = d / "LINEVUE_DATA_TABLE.xlsx"
+    if not xlsx.exists():                       # may khong co du lieu khach (laptop / test) -> bo qua
+        return []
+    t0 = xlsx.stat().st_mtime + 1
+    inputs = [p for p in (d / "labels").rglob("*.json") if p.name not in DATA_OUT] + list((d / "splits").glob("*.json")) + \
+        list((root / "projects/linevue/handover").glob("*.json"))
+    snap = d / "cvat_snapshot"
+    if snap.exists():
+        inputs += [p / "index.json" for p in snap.iterdir() if (p / "index.json").exists()]
+    newer = sorted(p.relative_to(root).as_posix() for p in inputs if p.stat().st_mtime > t0)
+    if newer:
+        return [f"kho du lieu LineVue cu hon {len(newer)} tep nhan / split (vd {newer[0]}) — chay: python projects/linevue/data/rebuild_data_store.py "
+                "[--pull] roi cap nhat LINEVUE_DATA_REPORT.md (AIMS_MANUAL §13.2)"]
+    return []
 
 
 def main(argv) -> int:

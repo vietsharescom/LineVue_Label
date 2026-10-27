@@ -1,0 +1,188 @@
+{
+ "at": "2026-10-27T15:25:50+00:00",
+ "luat": "README §2.2",
+ "ket_qua": {
+  "knn": {
+   "top3_tb_video": 0.7228,
+   "macro_top1_tb_video": 0.3122,
+   "top3_video_thap_nhat": 0.0,
+   "theo_video": {
+    "inspection_04": {
+     "n": 160,
+     "top3": 0.8125,
+     "top1": 0.4125,
+     "macro_top1": 0.338
+    },
+    "inspection_05": {
+     "n": 88,
+     "top3": 0.8864,
+     "top1": 0.5341,
+     "macro_top1": 0.5039
+    },
+    "inspection_09": {
+     "n": 64,
+     "top3": 0.8438,
+     "top1": 0.375,
+     "macro_top1": 0.3034
+    },
+    "inspection_15": {
+     "n": 27,
+     "top3": 0.8519,
+     "top1": 0.5185,
+     "macro_top1": 0.2714
+    },
+    "inspection_19": {
+     "n": 46,
+     "top3": 0.8261,
+     "top1": 0.4348,
+     "macro_top1": 0.3551
+    },
+    "inspection_20": {
+     "n": 43,
+     "top3": 0.7907,
+     "top1": 0.3488,
+     "macro_top1": 0.1794
+    },
+    "inspection_22": {
+     "n": 1,
+     "top3": 0.0,
+     "top1": 0.0,
+     "macro_top1": 0.0
+    },
+    "inspection_29": {
+     "n": 57,
+     "top3": 0.807,
+     "top1": 0.4737,
+     "macro_top1": 0.3285
+    },
+    "inspection_40": {
+     "n": 55,
+     "top3": 0.9091,
+     "top1": 0.5455,
+     "macro_top1": 0.6391
+    },
+    "inspection_47": {
+     "n": 5,
+     "top3": 1.0,
+     "top1": 0.4,
+     "macro_top1": 0.4444
+    },
+    "old_defect_folder": {
+     "n": 82,
+     "top3": 0.7073,
+     "top1": 0.3171,
+     "macro_top1": 0.369
+    },
+    "old_video_1_20240617": {
+     "n": 19,
+     "top3": 0.6842,
+     "top1": 0.3158,
+     "macro_top1": 0.3056
+    },
+    "old_video_2_20240617": {
+     "n": 4,
+     "top3": 1.0,
+     "top1": 0.5,
+     "macro_top1": 0.3333
+    },
+    "old_video_4_20240617": {
+     "n": 1,
+     "top3": 0.0,
+     "top1": 0.0,
+     "macro_top1": 0.0
+    }
+   }
+  },
+  "logistic": {
+   "top3_tb_video": 0.7544,
+   "macro_top1_tb_video": 0.2914,
+   "top3_video_thap_nhat": 0.0,
+   "theo_video": {
+    "inspection_04": {
+     "n": 160,
+     "top3": 0.8187,
+     "top1": 0.4562,
+     "macro_top1": 0.3764
+    },
+    "inspection_05": {
+     "n": 88,
+     "top3": 0.875,
+     "top1": 0.5,
+     "macro_top1": 0.5334
+    },
+    "inspection_09": {
+     "n": 64,
+     "top3": 0.7969,
+     "top1": 0.3281,
+     "macro_top1": 0.3254
+    },
+    "inspection_15": {
+     "n": 27,
+     "top3": 0.7778,
+     "top1": 0.4074,
+     "macro_top1": 0.2571
+    },
+    "inspection_19": {
+     "n": 46,
+     "top3": 0.8043,
+     "top1": 0.4348,
+     "macro_top1": 0.3566
+    },
+    "inspection_20": {
+     "n": 43,
+     "top3": 0.8837,
+     "top1": 0.3721,
+     "macro_top1": 0.3254
+    },
+    "inspection_22": {
+     "n": 1,
+     "top3": 1.0,
+     "top1": 0.0,
+     "macro_top1": 0.0
+    },
+    "inspection_29": {
+     "n": 57,
+     "top3": 0.8246,
+     "top1": 0.4737,
+     "macro_top1": 0.3382
+    },
+    "inspection_40": {
+     "n": 55,
+     "top3": 0.8545,
+     "top1": 0.4182,
+     "macro_top1": 0.2505
+    },
+    "inspection_47": {
+     "n": 5,
+     "top3": 1.0,
+     "top1": 0.4,
+     "macro_top1": 0.4444
+    },
+    "old_defect_folder": {
+     "n": 82,
+     "top3": 0.5976,
+     "top1": 0.3049,
+     "macro_top1": 0.3605
+    },
+    "old_video_1_20240617": {
+     "n": 19,
+     "top3": 0.5789,
+     "top1": 0.3684,
+     "macro_top1": 0.5111
+    },
+    "old_video_2_20240617": {
+     "n": 4,
+     "top3": 0.75,
+     "top1": 0.0,
+     "macro_top1": 0.0
+    },
+    "old_video_4_20240617": {
+     "n": 1,
+     "top3": 0.0,
+     "top1": 0.0,
+     "macro_top1": 0.0
+    }
+   }
+  }
+ }
+}

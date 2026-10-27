@@ -1,0 +1,49 @@
+{
+ "at": "2026-10-27T15:25:16+00:00",
+ "n_anh": 91,
+ "n_box": 652,
+ "theo_lop": {
+  "crushed": 266,
+  "long_scratch": 155,
+  "mold": 124,
+  "deposit": 61,
+  "welded_strand": 21,
+  "discoloration": 13,
+  "other": 12
+ },
+ "anh_theo_lop": {
+  "crushed": 76,
+  "long_scratch": 58,
+  "mold": 36,
+  "deposit": 27,
+  "discoloration": 13,
+  "welded_strand": 11,
+  "other": 10
+ },
+ "theo_video": {
+  "inspection_04": 160,
+  "inspection_05": 88,
+  "old_defect_folder": 82,
+  "inspection_09": 64,
+  "inspection_29": 57,
+  "inspection_40": 55,
+  "inspection_19": 46,
+  "inspection_20": 43,
+  "inspection_15": 27,
+  "old_video_1_20240617": 19,
+  "inspection_47": 5,
+  "old_video_2_20240617": 4,
+  "old_video_4_20240617": 1,
+  "inspection_22": 1
+ },
+ "theo_bo": {
+  "B1_task39": 1,
+  "m0_tangmau": 266,
+  "ra54": 385
+ },
+ "ro": {
+  "chung_VALID": 0,
+  "chung_GT3": 0,
+  "chung_Igold": 0
+ }
+}

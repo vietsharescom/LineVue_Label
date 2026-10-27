@@ -3,7 +3,8 @@ ve ngay 24/10 truoc QD 125 / 126 (chua co lop mold / shadow) -> bo sung mold / d
   push : anh goc + box cu (lop v1.5 nhu anchors.json) — KHONG nhap model, KHONG nguon; tag `da_ra_het` theo tung khung
   pull : (Andy bao xong, --confirm) -> labels/ra54_v1_5.json + ra54_changes.csv; kiem box cu khong doi hinh / khong bi xoa;
          chi khung co tag `da_ra_het` -> annotation_complete = true
-  PYTHONPATH=src python scripts/fid018_ra54_task.py push|pull [--confirm]"""
+  PYTHONPATH=src python scripts/fid018_ra54_task.py push|pull [--confirm] [--andy-done]
+  --andy-done: Andy bao xong ca task -> moi khung annotation_complete; box cu doi hinh / bi xoa ghi vao ra54_changes.csv, khong chan"""
 import csv
 import hashlib
 import json
@@ -127,7 +128,14 @@ def pull():
         else:
             rows.append([img, "", "them", a["lop"]])
     lost = sorted(set(t["old"]) - seen)
+    # --andy-done: Andy bao xong ca task (#1933) -> moi khung la xong; box cu sua / xoa = Andy sua nhan, ghi so, khong chan
+    andy_done = "--andy-done" in sys.argv
+    if andy_done:
+        done = set(t["frame_images"])
+        rows += [[t["old"][b]["image_id"], b, "doi_hinh", t["old"][b]["lop"]] for b in bad]
+        rows += [[t["old"][b]["image_id"], b, "xoa", t["old"][b]["lop"]] for b in lost]
     out = {"pulled_at": _now(), "task_id": t["task_id"], "cvat_updated": str(tk.updated_date),
+           "complete_basis": "Andy bao xong ca task (#1932 / #1933)" if andy_done else f"tag {TAG}",
            "ontology_version": PROJ["class_card"]["ontology_version"], "n_images": len(gt),
            "n_boxes": sum(len(v) for v in gt.values()), "n_old_kept": len(seen), "n_them": sum(r[2] == "them" for r in rows),
            "n_doi_lop": sum(r[2] == "doi_lop" for r in rows), "geometry_changed": bad, "old_lost": lost,
@@ -141,7 +149,7 @@ def pull():
             w.writerow(r + ["Andy", out["pulled_at"][:10]])
     print(json.dumps({k: v for k, v in out.items() if k not in ("labels", "annotation_complete")}, ensure_ascii=False),
           "sha256", hashlib.sha256(raw).hexdigest(), flush=True)
-    if bad or lost:
+    if (bad or lost) and not andy_done:
         raise SystemExit(f"CANH BAO: {len(bad)} box cu doi hinh, {len(lost)} box cu bi xoa — bao Andy")
 
 

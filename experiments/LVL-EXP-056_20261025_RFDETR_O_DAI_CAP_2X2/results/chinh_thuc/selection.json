@@ -1,0 +1,22 @@
+{
+ "arm": "R1-tile",
+ "ckpt": "last",
+ "moc": [
+  "R0-full"
+ ],
+ "chon_boi": "Andy #1938 'ok R1-tile' (27/10) — CT-080",
+ "ly_do": "checkpoint cuoi khong chon tren VALID (FID-019 H3); nhieu lop cho ten goi y; pipeline D9 xay tren nhanh nay",
+ "at": "2026-10-27T13:45:59+00:00",
+ "valid_sha256": "52f1a1e1531197ee",
+ "weights": {
+  "R1-tile": {
+   "path": "runs\\LVL-EXP-056\\chinh_thuc\\models\\R1-tile\\last.ckpt",
+   "sha256": "cb91beaf14298fd7d09be404c45323a3c0640a1770724db6dc25a11fcbd11043"
+  },
+  "R0-full": {
+   "path": "runs\\LVL-EXP-056\\chinh_thuc\\models\\R0-full\\last.ckpt",
+   "sha256": "9ab5edc615c8279d274c5425d90673f38c203e4155d65f5adfbfef4834b189ba"
+  }
+ },
+ "score_valid_sha256": "7fd22abdfe4a55617b379bf8b6674c109255ae1f7af85b9af0f330467c1a62ac"
+}

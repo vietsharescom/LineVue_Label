@@ -1,0 +1,17 @@
+{
+ "exp": "LVL-EXP-052",
+ "command": [
+  "python",
+  "experiments/LVL-EXP-052_20261024_GOI_TEN_ANCHORS_LINEVUE_GT3/exp052.py",
+  "score"
+ ],
+ "git_commit": "756cf4ac7955f64f5c335b641c56ffea33363df4",
+ "git_dirty": true,
+ "python": "3.11.9",
+ "platform": "Windows-10-10.0.26200-SP0",
+ "gpu": "NVIDIA GeForce RTX 2060, 6144 MiB",
+ "started_utc": "2026-10-27T15:25:53+00:00",
+ "log": "runs/LVL-EXP-052/stdout_20261027T152553Z.log",
+ "exit_code": 0,
+ "ended_utc": "2026-10-27T15:25:56+00:00"
+}

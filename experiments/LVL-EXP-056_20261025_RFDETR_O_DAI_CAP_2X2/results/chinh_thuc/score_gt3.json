@@ -1,0 +1,389 @@
+{
+ "at": "2026-10-27T13:46:16+00:00",
+ "selection_sha256": "5bea97ede04ef759c4f6a1689a7e8b4f04b02eacb212d762fa2221eb8a0f2393",
+ "n_images": 24,
+ "n_gt": 262,
+ "units": "run (video)",
+ "n_units": 13,
+ "canh_bao": "train_fit chung video GT3 (README §2.6) — so co the lac quan; GT3 cham MOT lan",
+ "score": {
+  "R1-tile": {
+   "k": 10,
+   "n_images": 24,
+   "n_units": 13,
+   "main": {
+    "p": 0.475,
+    "r": 0.4488,
+    "f1": 0.4615,
+    "p_ci95": [
+     0.3842,
+     0.545
+    ],
+    "r_ci95": [
+     0.364,
+     0.5412
+    ],
+    "f1_ci95": [
+     0.384,
+     0.5309
+    ],
+    "fp_per_image": 5.25,
+    "fp_on_shadow": 9,
+    "tp": 114,
+    "p_n": 240,
+    "g_n": 254
+   },
+   "curve": {
+    "1": {
+     "p": 0.875,
+     "r": 0.0827,
+     "f1": 0.1511,
+     "fp_per_image": 0.125,
+     "drafts_per_image": 1.0
+    },
+    "2": {
+     "p": 0.7708,
+     "r": 0.1457,
+     "f1": 0.245,
+     "fp_per_image": 0.4583,
+     "drafts_per_image": 2.0
+    },
+    "3": {
+     "p": 0.7222,
+     "r": 0.2047,
+     "f1": 0.319,
+     "fp_per_image": 0.8333,
+     "drafts_per_image": 3.0
+    },
+    "4": {
+     "p": 0.6875,
+     "r": 0.2598,
+     "f1": 0.3771,
+     "fp_per_image": 1.25,
+     "drafts_per_image": 4.0
+    },
+    "5": {
+     "p": 0.6167,
+     "r": 0.2913,
+     "f1": 0.3957,
+     "fp_per_image": 1.9167,
+     "drafts_per_image": 5.0
+    },
+    "6": {
+     "p": 0.5903,
+     "r": 0.3346,
+     "f1": 0.4271,
+     "fp_per_image": 2.4583,
+     "drafts_per_image": 6.0
+    },
+    "7": {
+     "p": 0.5595,
+     "r": 0.3701,
+     "f1": 0.4455,
+     "fp_per_image": 3.0833,
+     "drafts_per_image": 7.0
+    },
+    "8": {
+     "p": 0.5417,
+     "r": 0.4094,
+     "f1": 0.4664,
+     "fp_per_image": 3.6667,
+     "drafts_per_image": 8.0
+    },
+    "9": {
+     "p": 0.4861,
+     "r": 0.4134,
+     "f1": 0.4468,
+     "fp_per_image": 4.625,
+     "drafts_per_image": 9.0
+    },
+    "10": {
+     "p": 0.475,
+     "r": 0.4488,
+     "f1": 0.4615,
+     "fp_per_image": 5.25,
+     "drafts_per_image": 10.0
+    }
+   },
+   "recall_by_class": {
+    "crushed": {
+     "r": 0.6667,
+     "n": 66
+    },
+    "deposit": {
+     "r": 0.2391,
+     "n": 46
+    },
+    "discoloration": {
+     "r": null,
+     "n": 4,
+     "status": "NOT_EVALUABLE"
+    },
+    "long_scratch": {
+     "r": 0.6136,
+     "n": 44
+    },
+    "mold": {
+     "r": 0.2195,
+     "n": 82
+    },
+    "other": {
+     "r": null,
+     "n": 9,
+     "status": "NOT_EVALUABLE"
+    },
+    "welded_strand": {
+     "r": null,
+     "n": 3,
+     "status": "NOT_EVALUABLE"
+    }
+   },
+   "recall_by_width": {
+    "0-13": {
+     "r": 0.2432,
+     "n": 74
+    },
+    "13-19": {
+     "r": 0.4118,
+     "n": 85
+    },
+    "19-inf": {
+     "r": 0.6421,
+     "n": 95
+    }
+   },
+   "recall_excl_mold": 0.5581,
+   "area_ratio_median": 0.728
+  },
+  "R0-full": {
+   "k": 10,
+   "n_images": 24,
+   "n_units": 13,
+   "main": {
+    "p": 0.5542,
+    "r": 0.5236,
+    "f1": 0.5385,
+    "p_ci95": [
+     0.4611,
+     0.625
+    ],
+    "r_ci95": [
+     0.4503,
+     0.6037
+    ],
+    "f1_ci95": [
+     0.469,
+     0.5969
+    ],
+    "fp_per_image": 4.4583,
+    "fp_on_shadow": 11,
+    "tp": 133,
+    "p_n": 240,
+    "g_n": 254
+   },
+   "curve": {
+    "1": {
+     "p": 0.9583,
+     "r": 0.0906,
+     "f1": 0.1655,
+     "fp_per_image": 0.0417,
+     "drafts_per_image": 1.0
+    },
+    "2": {
+     "p": 0.8333,
+     "r": 0.1575,
+     "f1": 0.2649,
+     "fp_per_image": 0.3333,
+     "drafts_per_image": 2.0
+    },
+    "3": {
+     "p": 0.8056,
+     "r": 0.2283,
+     "f1": 0.3558,
+     "fp_per_image": 0.5833,
+     "drafts_per_image": 3.0
+    },
+    "4": {
+     "p": 0.7812,
+     "r": 0.2953,
+     "f1": 0.4286,
+     "fp_per_image": 0.875,
+     "drafts_per_image": 4.0
+    },
+    "5": {
+     "p": 0.7333,
+     "r": 0.3465,
+     "f1": 0.4706,
+     "fp_per_image": 1.3333,
+     "drafts_per_image": 5.0
+    },
+    "6": {
+     "p": 0.6736,
+     "r": 0.3819,
+     "f1": 0.4874,
+     "fp_per_image": 1.9583,
+     "drafts_per_image": 6.0
+    },
+    "7": {
+     "p": 0.6548,
+     "r": 0.4331,
+     "f1": 0.5213,
+     "fp_per_image": 2.4167,
+     "drafts_per_image": 7.0
+    },
+    "8": {
+     "p": 0.6302,
+     "r": 0.4764,
+     "f1": 0.5426,
+     "fp_per_image": 2.9583,
+     "drafts_per_image": 8.0
+    },
+    "9": {
+     "p": 0.588,
+     "r": 0.5,
+     "f1": 0.5404,
+     "fp_per_image": 3.7083,
+     "drafts_per_image": 9.0
+    },
+    "10": {
+     "p": 0.5542,
+     "r": 0.5236,
+     "f1": 0.5385,
+     "fp_per_image": 4.4583,
+     "drafts_per_image": 10.0
+    }
+   },
+   "recall_by_class": {
+    "crushed": {
+     "r": 0.7273,
+     "n": 66
+    },
+    "deposit": {
+     "r": 0.3478,
+     "n": 46
+    },
+    "discoloration": {
+     "r": null,
+     "n": 4,
+     "status": "NOT_EVALUABLE"
+    },
+    "long_scratch": {
+     "r": 0.6364,
+     "n": 44
+    },
+    "mold": {
+     "r": 0.378,
+     "n": 82
+    },
+    "other": {
+     "r": null,
+     "n": 9,
+     "status": "NOT_EVALUABLE"
+    },
+    "welded_strand": {
+     "r": null,
+     "n": 3,
+     "status": "NOT_EVALUABLE"
+    }
+   },
+   "recall_by_width": {
+    "0-13": {
+     "r": 0.3378,
+     "n": 74
+    },
+    "13-19": {
+     "r": 0.4353,
+     "n": 85
+    },
+    "19-inf": {
+     "r": 0.7474,
+     "n": 95
+    }
+   },
+   "recall_excl_mold": 0.593,
+   "area_ratio_median": 6.254
+  }
+ },
+ "rule_2b_vs_moc": {
+  "R1-tile": {
+   "label": "INCONCLUSIVE",
+   "checks": {
+    "d_recall": false,
+    "units": false,
+    "precision": false,
+    "fp_budget": true
+   },
+   "d_recall": -0.0748,
+   "units_better": "2 / 13",
+   "by_unit": {
+    "inspection_04": {
+     "r_cand": 0.7,
+     "r_base": 0.75
+    },
+    "inspection_05": {
+     "r_cand": 0.3846,
+     "r_base": 0.5385
+    },
+    "inspection_15": {
+     "r_cand": 0.7,
+     "r_base": 0.6
+    },
+    "inspection_19": {
+     "r_cand": 0.4615,
+     "r_base": 0.5256
+    },
+    "inspection_20": {
+     "r_cand": 0.4615,
+     "r_base": 0.3077
+    },
+    "inspection_22": {
+     "r_cand": 0.25,
+     "r_base": 0.3
+    },
+    "inspection_29": {
+     "r_cand": 0.2593,
+     "r_base": 0.3704
+    },
+    "inspection_40": {
+     "r_cand": 0.48,
+     "r_base": 0.6
+    },
+    "inspection_47": {
+     "r_cand": 0.2308,
+     "r_base": 0.4615
+    },
+    "inspection_49": {
+     "r_cand": 0.0,
+     "r_base": 1.0
+    },
+    "old_video_1_20240617": {
+     "r_cand": 1.0,
+     "r_base": 1.0
+    },
+    "old_video_2_20240617": {
+     "r_cand": 0.8,
+     "r_base": 0.8
+    },
+    "old_video_3_20240617": {
+     "r_cand": 0.5833,
+     "r_base": 0.5833
+    }
+   },
+   "d_recall_ci95": [
+    -0.1192,
+    -0.025
+   ],
+   "fp_per_image": {
+    "cand": 5.25,
+    "base": 4.4583
+   },
+   "rule": {
+    "d_recall": 0.05,
+    "maj_units": 0.6666667,
+    "p_min": 0.5,
+    "fp_ratio": 1.5
+   },
+   "productivity": "PRODUCTIVITY_NOT_VERIFIED"
+  }
+ }
+}

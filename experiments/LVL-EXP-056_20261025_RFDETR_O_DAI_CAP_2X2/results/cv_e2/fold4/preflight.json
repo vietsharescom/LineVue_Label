@@ -1,0 +1,55 @@
+{
+ "at": "2026-10-27T17:25:49+00:00",
+ "valid_sha256": "52f1a1e1531197ee",
+ "n_train": 76,
+ "n_valid": 24,
+ "video_train": [
+  "inspection_04",
+  "inspection_05",
+  "inspection_19",
+  "inspection_20",
+  "inspection_22",
+  "inspection_29",
+  "inspection_40",
+  "inspection_47",
+  "old_defect_folder",
+  "old_video_2_20240617",
+  "old_video_3_20240617",
+  "old_video_4_20240617"
+ ],
+ "video_valid": [
+  "inspection_09",
+  "inspection_15",
+  "old_video_1_20240617"
+ ],
+ "box_train": {
+  "crushed": 240,
+  "deposit": 56,
+  "discoloration": 9,
+  "long_scratch": 111,
+  "mold": 146,
+  "other": 7,
+  "welded_strand": 21
+ },
+ "box_valid": {
+  "crushed": 48,
+  "deposit": 4,
+  "discoloration": 5,
+  "long_scratch": 52,
+  "mold": 37,
+  "other": 2
+ },
+ "lop_chi_mo_ta_train_lt10": [
+  "discoloration"
+ ],
+ "thieu_khung_cap": [],
+ "checks": {
+  "train_va_valid_khong_chung_video": true,
+  "moi_anh_train_annotation_complete": true,
+  "moi_anh_valid_annotation_complete": true,
+  "du_anh_train": true,
+  "khung_cap_cho_tile": true
+ },
+ "dat": true,
+ "ghi_chu": "CHINH THUC sau task 44 (ra54_v1_5 + valid_selection_v1_ext)"
+}

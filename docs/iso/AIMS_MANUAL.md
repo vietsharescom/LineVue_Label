@@ -388,6 +388,7 @@ Báo cáo tổng hợp (LVL-RPT) cùng kiểu: thư mục `docs/records/reports/
 ### 13.2 Dataset
 Dữ liệu (ảnh, nhãn) ở `data/raw/<tên_nguồn>/` — **không bao giờ vào git**. Mỗi bộ có **thẻ** `docs/records/datasets/LVL-DS-NNN_…md` (nguồn, licence, số ảnh / nhãn,
 sha256 tệp nhãn, đường dẫn, dùng cho FID / EXP nào). Dữ liệu khách không gộp giữa dự án; không công khai → không ra dịch vụ ngoài. **Ngoại lệ LineVue (QĐ 36, 2026-10-17):** được gửi dịch vụ AI ngoài và được đưa lên GitHub; việc đưa ảnh vào git (sửa `.gitignore` `data/`, ~1 GB) vẫn hỏi Andy trước.
+**Kho dữ liệu LineVue luôn mới (Andy #1951, 2026-10-27; CA-068):** mỗi khi **thêm hoặc đổi dữ liệu** — kéo task CVAT về (`pull`), tạo / sửa tệp nhãn `projects/linevue/data/labels/`, split `splits/`, tập bàn giao `handover/` — **trong cùng lượt** Claude chạy `python projects/linevue/data/rebuild_data_store.py [--pull]` (bản chụp CVAT → nhãn người → sổ mục đích → kiểm kê → `LINEVUE_DATA_TABLE.xlsx`), thêm task mới vào `TASKS` + `SETS` (`build_human_labels.py`, đặt đúng **vai trò**: thước = không train), rồi cập nhật khối "Cập nhật <ngày>" đầu `LINEVUE_DATA_REPORT.md` và đối chiếu tập dữ liệu kế hoạch dùng (RPT-033 §I / `pipeline_map`). **`check_docs` báo đỏ** khi tệp nhãn / split / bản chụp mới hơn Excel. Tổng vết lỗi đếm theo lớp lỗi, **không** lấy số box (shadow không phải lỗi — CA-068).
 
 ### 13.3 Tài liệu tham khảo + cửa vào duy nhất
 - **Cửa vào:** Andy thả **mọi thứ** (ảnh, dataset, PDF, trang web, ảnh chụp màn hình, trả lời AI) vào `_inbox/` (ngoài git) — hoặc dán vào chat + `lưu tham khảo: <chủ đề>`.

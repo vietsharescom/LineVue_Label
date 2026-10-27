@@ -1,0 +1,3094 @@
+{
+ "at": "2026-10-27T14:22:23+00:00",
+ "excl": [
+  "mold",
+  "discoloration"
+ ],
+ "luat_excl": "vet mold / discoloration -> ignore (stage0_e2e)",
+ "score": {
+  "VALID": {
+   "R0-full": {
+    "tat_ca": {
+     "main": {
+      "p": 0.58,
+      "r": 0.5058,
+      "f1": 0.5404,
+      "p_ci95": [
+       0.5222,
+       0.68
+      ],
+      "r_ci95": [
+       0.4796,
+       0.6667
+      ],
+      "f1_ci95": [
+       0.5,
+       0.6316
+      ],
+      "fp_per_image": 4.2,
+      "fp_on_shadow": 1,
+      "tp": 87,
+      "p_n": 150,
+      "g_n": 172
+     },
+     "recall_by_class": {
+      "crushed": {
+       "r": 0.4062,
+       "n": 64
+      },
+      "deposit": {
+       "r": 0.7,
+       "n": 10
+      },
+      "discoloration": {
+       "r": null,
+       "n": 1,
+       "status": "NOT_EVALUABLE"
+      },
+      "long_scratch": {
+       "r": 0.5676,
+       "n": 37
+      },
+      "mold": {
+       "r": 0.5333,
+       "n": 60
+      }
+     },
+     "area_ratio_median": 12.472
+    },
+    "khong_mold_disc": {
+     "main": {
+      "p": 0.5077,
+      "r": 0.5946,
+      "f1": 0.5477,
+      "p_ci95": [
+       0.3333,
+       0.5625
+      ],
+      "r_ci95": [
+       0.5625,
+       1.0
+      ],
+      "f1_ci95": [
+       0.5,
+       0.5625
+      ],
+      "fp_per_image": 4.2667,
+      "fp_on_shadow": 1,
+      "tp": 66,
+      "p_n": 130,
+      "g_n": 111
+     },
+     "recall_by_class": {
+      "crushed": {
+       "r": 0.5781,
+       "n": 64
+      },
+      "deposit": {
+       "r": 0.6,
+       "n": 10
+      },
+      "long_scratch": {
+       "r": 0.6216,
+       "n": 37
+      }
+     },
+     "area_ratio_median": 10.323
+    },
+    "bo_box_ca_dai": {
+     "main": {
+      "p": 0.5743,
+      "r": 0.4942,
+      "f1": 0.5312,
+      "p_ci95": [
+       0.5169,
+       0.6735
+      ],
+      "r_ci95": [
+       0.4694,
+       0.6667
+      ],
+      "f1_ci95": [
+       0.492,
+       0.6316
+      ],
+      "fp_per_image": 4.2,
+      "fp_on_shadow": 1,
+      "tp": 85,
+      "p_n": 148,
+      "g_n": 172
+     },
+     "recall_by_class": {
+      "crushed": {
+       "r": 0.3906,
+       "n": 64
+      },
+      "deposit": {
+       "r": 0.7,
+       "n": 10
+      },
+      "discoloration": {
+       "r": null,
+       "n": 1,
+       "status": "NOT_EVALUABLE"
+      },
+      "long_scratch": {
+       "r": 0.5676,
+       "n": 37
+      },
+      "mold": {
+       "r": 0.5167,
+       "n": 60
+      }
+     },
+     "area_ratio_median": 12.47
+    },
+    "bo_box_ca_dai_khong_mold_disc": {
+     "main": {
+      "p": 0.5,
+      "r": 0.5766,
+      "f1": 0.5356,
+      "p_ci95": [
+       0.3333,
+       0.5484
+      ],
+      "r_ci95": [
+       0.5312,
+       1.0
+      ],
+      "f1_ci95": [
+       0.5,
+       0.5397
+      ],
+      "fp_per_image": 4.2667,
+      "fp_on_shadow": 1,
+      "tp": 64,
+      "p_n": 128,
+      "g_n": 111
+     },
+     "recall_by_class": {
+      "crushed": {
+       "r": 0.5469,
+       "n": 64
+      },
+      "deposit": {
+       "r": 0.6,
+       "n": 10
+      },
+      "long_scratch": {
+       "r": 0.6216,
+       "n": 37
+      }
+     },
+     "area_ratio_median": 9.437
+    },
+    "iou": {
+     "0.1": {
+      "r": 0.2791,
+      "p": 0.32,
+      "tp": 48
+     },
+     "0.3": {
+      "r": 0.1221,
+      "p": 0.14,
+      "tp": 21
+     },
+     "0.5": {
+      "r": 0.0407,
+      "p": 0.0467,
+      "tp": 7
+     }
+    }
+   },
+   "R0-full_last": {
+    "tat_ca": {
+     "main": {
+      "p": 0.6,
+      "r": 0.5233,
+      "f1": 0.559,
+      "p_ci95": [
+       0.5,
+       0.68
+      ],
+      "r_ci95": [
+       0.5204,
+       0.5556
+      ],
+      "f1_ci95": [
+       0.5263,
+       0.5913
+      ],
+      "fp_per_image": 4.0,
+      "fp_on_shadow": 2,
+      "tp": 90,
+      "p_n": 150,
+      "g_n": 172
+     },
+     "recall_by_class": {
+      "crushed": {
+       "r": 0.5469,
+       "n": 64
+      },
+      "deposit": {
+       "r": 0.7,
+       "n": 10
+      },
+      "discoloration": {
+       "r": null,
+       "n": 1,
+       "status": "NOT_EVALUABLE"
+      },
+      "long_scratch": {
+       "r": 0.5946,
+       "n": 37
+      },
+      "mold": {
+       "r": 0.4167,
+       "n": 60
+      }
+     },
+     "area_ratio_median": 4.554
+    },
+    "khong_mold_disc": {
+     "main": {
+      "p": 0.5349,
+      "r": 0.6216,
+      "f1": 0.575,
+      "p_ci95": [
+       0.3333,
+       0.5938
+      ],
+      "r_ci95": [
+       0.5938,
+       1.0
+      ],
+      "f1_ci95": [
+       0.5,
+       0.5938
+      ],
+      "fp_per_image": 4.0,
+      "fp_on_shadow": 2,
+      "tp": 69,
+      "p_n": 129,
+      "g_n": 111
+     },
+     "recall_by_class": {
+      "crushed": {
+       "r": 0.6094,
+       "n": 64
+      },
+      "deposit": {
+       "r": 0.7,
+       "n": 10
+      },
+      "long_scratch": {
+       "r": 0.6216,
+       "n": 37
+      }
+     },
+     "area_ratio_median": 3.996
+    },
+    "bo_box_ca_dai": {
+     "main": {
+      "p": 0.6014,
+      "r": 0.5174,
+      "f1": 0.5562,
+      "p_ci95": [
+       0.5,
+       0.6735
+      ],
+      "r_ci95": [
+       0.5077,
+       0.5556
+      ],
+      "f1_ci95": [
+       0.5263,
+       0.5789
+      ],
+      "fp_per_image": 3.9333,
+      "fp_on_shadow": 2,
+      "tp": 89,
+      "p_n": 148,
+      "g_n": 172
+     },
+     "recall_by_class": {
+      "crushed": {
+       "r": 0.5312,
+       "n": 64
+      },
+      "deposit": {
+       "r": 0.7,
+       "n": 10
+      },
+      "discoloration": {
+       "r": null,
+       "n": 1,
+       "status": "NOT_EVALUABLE"
+      },
+      "long_scratch": {
+       "r": 0.5946,
+       "n": 37
+      },
+      "mold": {
+       "r": 0.4167,
+       "n": 60
+      }
+     },
+     "area_ratio_median": 4.546
+    },
+    "bo_box_ca_dai_khong_mold_disc": {
+     "main": {
+      "p": 0.5354,
+      "r": 0.6126,
+      "f1": 0.5714,
+      "p_ci95": [
+       0.3333,
+       0.5806
+      ],
+      "r_ci95": [
+       0.5625,
+       1.0
+      ],
+      "f1_ci95": [
+       0.5,
+       0.5767
+      ],
+      "fp_per_image": 3.9333,
+      "fp_on_shadow": 2,
+      "tp": 68,
+      "p_n": 127,
+      "g_n": 111
+     },
+     "recall_by_class": {
+      "crushed": {
+       "r": 0.5938,
+       "n": 64
+      },
+      "deposit": {
+       "r": 0.7,
+       "n": 10
+      },
+      "long_scratch": {
+       "r": 0.6216,
+       "n": 37
+      }
+     },
+     "area_ratio_median": 3.407
+    },
+    "iou": {
+     "0.1": {
+      "r": 0.2965,
+      "p": 0.34,
+      "tp": 51
+     },
+     "0.3": {
+      "r": 0.1744,
+      "p": 0.2,
+      "tp": 30
+     },
+     "0.5": {
+      "r": 0.0756,
+      "p": 0.0867,
+      "tp": 13
+     }
+    }
+   },
+   "R1-full": {
+    "tat_ca": {
+     "main": {
+      "p": 0.6067,
+      "r": 0.5291,
+      "f1": 0.5652,
+      "p_ci95": [
+       0.5778,
+       0.9
+      ],
+      "r_ci95": [
+       0.4615,
+       1.0
+      ],
+      "f1_ci95": [
+       0.5217,
+       0.9474
+      ],
+      "fp_per_image": 3.9333,
+      "fp_on_shadow": 3,
+      "tp": 91,
+      "p_n": 150,
+      "g_n": 172
+     },
+     "recall_by_class": {
+      "crushed": {
+       "r": 0.4531,
+       "n": 64
+      },
+      "deposit": {
+       "r": 0.7,
+       "n": 10
+      },
+      "discoloration": {
+       "r": null,
+       "n": 1,
+       "status": "NOT_EVALUABLE"
+      },
+      "long_scratch": {
+       "r": 0.5676,
+       "n": 37
+      },
+      "mold": {
+       "r": 0.55,
+       "n": 60
+      }
+     },
+     "area_ratio_median": 11.694
+    },
+    "khong_mold_disc": {
+     "main": {
+      "p": 0.5113,
+      "r": 0.6126,
+      "f1": 0.5574,
+      "p_ci95": [
+       0.3,
+       0.5632
+      ],
+      "r_ci95": [
+       0.5,
+       1.0
+      ],
+      "f1_ci95": [
+       0.4615,
+       0.6012
+      ],
+      "fp_per_image": 4.3333,
+      "fp_on_shadow": 3,
+      "tp": 68,
+      "p_n": 133,
+      "g_n": 111
+     },
+     "recall_by_class": {
+      "crushed": {
+       "r": 0.5938,
+       "n": 64
+      },
+      "deposit": {
+       "r": 0.8,
+       "n": 10
+      },
+      "long_scratch": {
+       "r": 0.5946,
+       "n": 37
+      }
+     },
+     "area_ratio_median": 10.279
+    },
+    "bo_box_ca_dai": {
+     "main": {
+      "p": 0.5986,
+      "r": 0.5116,
+      "f1": 0.5517,
+      "p_ci95": [
+       0.5682,
+       0.8889
+      ],
+      "r_ci95": [
+       0.4615,
+       0.8889
+      ],
+      "f1_ci95": [
+       0.5217,
+       0.8889
+      ],
+      "fp_per_image": 3.9333,
+      "fp_on_shadow": 3,
+      "tp": 88,
+      "p_n": 147,
+      "g_n": 172
+     },
+     "recall_by_class": {
+      "crushed": {
+       "r": 0.4219,
+       "n": 64
+      },
+      "deposit": {
+       "r": 0.7,
+       "n": 10
+      },
+      "discoloration": {
+       "r": null,
+       "n": 1,
+       "status": "NOT_EVALUABLE"
+      },
+      "long_scratch": {
+       "r": 0.5405,
+       "n": 37
+      },
+      "mold": {
+       "r": 0.55,
+       "n": 60
+      }
+     },
+     "area_ratio_median": 10.921
+    },
+    "bo_box_ca_dai_khong_mold_disc": {
+     "main": {
+      "p": 0.5077,
+      "r": 0.5946,
+      "f1": 0.5477,
+      "p_ci95": [
+       0.3333,
+       0.5529
+      ],
+      "r_ci95": [
+       0.5,
+       1.0
+      ],
+      "f1_ci95": [
+       0.4706,
+       0.5839
+      ],
+      "fp_per_image": 4.2667,
+      "fp_on_shadow": 3,
+      "tp": 66,
+      "p_n": 130,
+      "g_n": 111
+     },
+     "recall_by_class": {
+      "crushed": {
+       "r": 0.5625,
+       "n": 64
+      },
+      "deposit": {
+       "r": 0.8,
+       "n": 10
+      },
+      "long_scratch": {
+       "r": 0.5946,
+       "n": 37
+      }
+     },
+     "area_ratio_median": 9.83
+    },
+    "iou": {
+     "0.1": {
+      "r": 0.2616,
+      "p": 0.3,
+      "tp": 45
+     },
+     "0.3": {
+      "r": 0.1105,
+      "p": 0.1267,
+      "tp": 19
+     },
+     "0.5": {
+      "r": 0.0233,
+      "p": 0.0267,
+      "tp": 4
+     }
+    }
+   },
+   "R1-full_last": {
+    "tat_ca": {
+     "main": {
+      "p": 0.42,
+      "r": 0.3663,
+      "f1": 0.3913,
+      "p_ci95": [
+       0.3444,
+       0.6
+      ],
+      "r_ci95": [
+       0.3163,
+       0.6667
+      ],
+      "f1_ci95": [
+       0.3298,
+       0.6316
+      ],
+      "fp_per_image": 5.8,
+      "fp_on_shadow": 1,
+      "tp": 63,
+      "p_n": 150,
+      "g_n": 172
+     },
+     "recall_by_class": {
+      "crushed": {
+       "r": 0.3594,
+       "n": 64
+      },
+      "deposit": {
+       "r": 0.3,
+       "n": 10
+      },
+      "discoloration": {
+       "r": null,
+       "n": 1,
+       "status": "NOT_EVALUABLE"
+      },
+      "long_scratch": {
+       "r": 0.3784,
+       "n": 37
+      },
+      "mold": {
+       "r": 0.3667,
+       "n": 60
+      }
+     },
+     "area_ratio_median": 1.845
+    },
+    "khong_mold_disc": {
+     "main": {
+      "p": 0.3333,
+      "r": 0.3964,
+      "f1": 0.3621,
+      "p_ci95": [
+       0.2989,
+       0.4
+      ],
+      "r_ci95": [
+       0.3421,
+       0.6667
+      ],
+      "f1_ci95": [
+       0.319,
+       0.5
+      ],
+      "fp_per_image": 5.8667,
+      "fp_on_shadow": 1,
+      "tp": 44,
+      "p_n": 132,
+      "g_n": 111
+     },
+     "recall_by_class": {
+      "crushed": {
+       "r": 0.4062,
+       "n": 64
+      },
+      "deposit": {
+       "r": 0.3,
+       "n": 10
+      },
+      "long_scratch": {
+       "r": 0.4054,
+       "n": 37
+      }
+     },
+     "area_ratio_median": 1.815
+    },
+    "bo_box_ca_dai": {
+     "main": {
+      "p": 0.42,
+      "r": 0.3663,
+      "f1": 0.3913,
+      "p_ci95": [
+       0.3444,
+       0.6
+      ],
+      "r_ci95": [
+       0.3163,
+       0.6667
+      ],
+      "f1_ci95": [
+       0.3298,
+       0.6316
+      ],
+      "fp_per_image": 5.8,
+      "fp_on_shadow": 1,
+      "tp": 63,
+      "p_n": 150,
+      "g_n": 172
+     },
+     "recall_by_class": {
+      "crushed": {
+       "r": 0.3594,
+       "n": 64
+      },
+      "deposit": {
+       "r": 0.3,
+       "n": 10
+      },
+      "discoloration": {
+       "r": null,
+       "n": 1,
+       "status": "NOT_EVALUABLE"
+      },
+      "long_scratch": {
+       "r": 0.3784,
+       "n": 37
+      },
+      "mold": {
+       "r": 0.3667,
+       "n": 60
+      }
+     },
+     "area_ratio_median": 1.845
+    },
+    "bo_box_ca_dai_khong_mold_disc": {
+     "main": {
+      "p": 0.3333,
+      "r": 0.3964,
+      "f1": 0.3621,
+      "p_ci95": [
+       0.2989,
+       0.4
+      ],
+      "r_ci95": [
+       0.3421,
+       0.6667
+      ],
+      "f1_ci95": [
+       0.319,
+       0.5
+      ],
+      "fp_per_image": 5.8667,
+      "fp_on_shadow": 1,
+      "tp": 44,
+      "p_n": 132,
+      "g_n": 111
+     },
+     "recall_by_class": {
+      "crushed": {
+       "r": 0.4062,
+       "n": 64
+      },
+      "deposit": {
+       "r": 0.3,
+       "n": 10
+      },
+      "long_scratch": {
+       "r": 0.4054,
+       "n": 37
+      }
+     },
+     "area_ratio_median": 1.815
+    },
+    "iou": {
+     "0.1": {
+      "r": 0.2442,
+      "p": 0.28,
+      "tp": 42
+     },
+     "0.3": {
+      "r": 0.1453,
+      "p": 0.1667,
+      "tp": 25
+     },
+     "0.5": {
+      "r": 0.0581,
+      "p": 0.0667,
+      "tp": 10
+     }
+    }
+   },
+   "R0-tile": {
+    "tat_ca": {
+     "main": {
+      "p": 0.6067,
+      "r": 0.5291,
+      "f1": 0.5652,
+      "p_ci95": [
+       0.5,
+       0.74
+      ],
+      "r_ci95": [
+       0.5,
+       0.5692
+      ],
+      "f1_ci95": [
+       0.5213,
+       0.6435
+      ],
+      "fp_per_image": 3.9333,
+      "fp_on_shadow": 3,
+      "tp": 91,
+      "p_n": 150,
+      "g_n": 172
+     },
+     "recall_by_class": {
+      "crushed": {
+       "r": 0.4688,
+       "n": 64
+      },
+      "deposit": {
+       "r": 0.4,
+       "n": 10
+      },
+      "discoloration": {
+       "r": null,
+       "n": 1,
+       "status": "NOT_EVALUABLE"
+      },
+      "long_scratch": {
+       "r": 0.7297,
+       "n": 37
+      },
+      "mold": {
+       "r": 0.4833,
+       "n": 60
+      }
+     },
+     "area_ratio_median": 1.011
+    },
+    "khong_mold_disc": {
+     "main": {
+      "p": 0.5234,
+      "r": 0.6036,
+      "f1": 0.5607,
+      "p_ci95": [
+       0.3333,
+       0.6176
+      ],
+      "r_ci95": [
+       0.5658,
+       1.0
+      ],
+      "f1_ci95": [
+       0.5,
+       0.6364
+      ],
+      "fp_per_image": 4.0667,
+      "fp_on_shadow": 3,
+      "tp": 67,
+      "p_n": 128,
+      "g_n": 111
+     },
+     "recall_by_class": {
+      "crushed": {
+       "r": 0.5625,
+       "n": 64
+      },
+      "deposit": {
+       "r": 0.4,
+       "n": 10
+      },
+      "long_scratch": {
+       "r": 0.7297,
+       "n": 37
+      }
+     },
+     "area_ratio_median": 0.88
+    },
+    "bo_box_ca_dai": {
+     "main": {
+      "p": 0.5931,
+      "r": 0.5,
+      "f1": 0.5426,
+      "p_ci95": [
+       0.375,
+       0.7347
+      ],
+      "r_ci95": [
+       0.3333,
+       0.5538
+      ],
+      "f1_ci95": [
+       0.3529,
+       0.6316
+      ],
+      "fp_per_image": 3.9333,
+      "fp_on_shadow": 3,
+      "tp": 86,
+      "p_n": 145,
+      "g_n": 172
+     },
+     "recall_by_class": {
+      "crushed": {
+       "r": 0.4375,
+       "n": 64
+      },
+      "deposit": {
+       "r": 0.4,
+       "n": 10
+      },
+      "discoloration": {
+       "r": null,
+       "n": 1,
+       "status": "NOT_EVALUABLE"
+      },
+      "long_scratch": {
+       "r": 0.7297,
+       "n": 37
+      },
+      "mold": {
+       "r": 0.45,
+       "n": 60
+      }
+     },
+     "area_ratio_median": 0.982
+    },
+    "bo_box_ca_dai_khong_mold_disc": {
+     "main": {
+      "p": 0.5203,
+      "r": 0.5766,
+      "f1": 0.547,
+      "p_ci95": [
+       0.2857,
+       0.6364
+      ],
+      "r_ci95": [
+       0.5395,
+       0.6667
+      ],
+      "f1_ci95": [
+       0.4,
+       0.6462
+      ],
+      "fp_per_image": 3.9333,
+      "fp_on_shadow": 3,
+      "tp": 64,
+      "p_n": 123,
+      "g_n": 111
+     },
+     "recall_by_class": {
+      "crushed": {
+       "r": 0.5156,
+       "n": 64
+      },
+      "deposit": {
+       "r": 0.4,
+       "n": 10
+      },
+      "long_scratch": {
+       "r": 0.7297,
+       "n": 37
+      }
+     },
+     "area_ratio_median": 0.789
+    },
+    "iou": {
+     "0.1": {
+      "r": 0.4012,
+      "p": 0.46,
+      "tp": 69
+     },
+     "0.3": {
+      "r": 0.3023,
+      "p": 0.3467,
+      "tp": 52
+     },
+     "0.5": {
+      "r": 0.1744,
+      "p": 0.2,
+      "tp": 30
+     }
+    }
+   },
+   "R0-tile_last": {
+    "tat_ca": {
+     "main": {
+      "p": 0.56,
+      "r": 0.4884,
+      "f1": 0.5217,
+      "p_ci95": [
+       0.3,
+       0.64
+      ],
+      "r_ci95": [
+       0.3333,
+       0.5
+      ],
+      "f1_ci95": [
+       0.3158,
+       0.5565
+      ],
+      "fp_per_image": 4.4,
+      "fp_on_shadow": 3,
+      "tp": 84,
+      "p_n": 150,
+      "g_n": 172
+     },
+     "recall_by_class": {
+      "crushed": {
+       "r": 0.5469,
+       "n": 64
+      },
+      "deposit": {
+       "r": 0.4,
+       "n": 10
+      },
+      "discoloration": {
+       "r": null,
+       "n": 1,
+       "status": "NOT_EVALUABLE"
+      },
+      "long_scratch": {
+       "r": 0.7297,
+       "n": 37
+      },
+      "mold": {
+       "r": 0.3,
+       "n": 60
+      }
+     },
+     "area_ratio_median": 0.891
+    },
+    "khong_mold_disc": {
+     "main": {
+      "p": 0.5,
+      "r": 0.5946,
+      "f1": 0.5432,
+      "p_ci95": [
+       0.2222,
+       0.5263
+      ],
+      "r_ci95": [
+       0.5789,
+       0.6667
+      ],
+      "f1_ci95": [
+       0.3333,
+       0.5714
+      ],
+      "fp_per_image": 4.4,
+      "fp_on_shadow": 3,
+      "tp": 66,
+      "p_n": 132,
+      "g_n": 111
+     },
+     "recall_by_class": {
+      "crushed": {
+       "r": 0.5469,
+       "n": 64
+      },
+      "deposit": {
+       "r": 0.4,
+       "n": 10
+      },
+      "long_scratch": {
+       "r": 0.7297,
+       "n": 37
+      }
+     },
+     "area_ratio_median": 0.669
+    },
+    "bo_box_ca_dai": {
+     "main": {
+      "p": 0.56,
+      "r": 0.4884,
+      "f1": 0.5217,
+      "p_ci95": [
+       0.3,
+       0.64
+      ],
+      "r_ci95": [
+       0.3333,
+       0.5
+      ],
+      "f1_ci95": [
+       0.3158,
+       0.5565
+      ],
+      "fp_per_image": 4.4,
+      "fp_on_shadow": 3,
+      "tp": 84,
+      "p_n": 150,
+      "g_n": 172
+     },
+     "recall_by_class": {
+      "crushed": {
+       "r": 0.5469,
+       "n": 64
+      },
+      "deposit": {
+       "r": 0.4,
+       "n": 10
+      },
+      "discoloration": {
+       "r": null,
+       "n": 1,
+       "status": "NOT_EVALUABLE"
+      },
+      "long_scratch": {
+       "r": 0.7297,
+       "n": 37
+      },
+      "mold": {
+       "r": 0.3,
+       "n": 60
+      }
+     },
+     "area_ratio_median": 0.891
+    },
+    "bo_box_ca_dai_khong_mold_disc": {
+     "main": {
+      "p": 0.5,
+      "r": 0.5946,
+      "f1": 0.5432,
+      "p_ci95": [
+       0.2222,
+       0.5263
+      ],
+      "r_ci95": [
+       0.5789,
+       0.6667
+      ],
+      "f1_ci95": [
+       0.3333,
+       0.5714
+      ],
+      "fp_per_image": 4.4,
+      "fp_on_shadow": 3,
+      "tp": 66,
+      "p_n": 132,
+      "g_n": 111
+     },
+     "recall_by_class": {
+      "crushed": {
+       "r": 0.5469,
+       "n": 64
+      },
+      "deposit": {
+       "r": 0.4,
+       "n": 10
+      },
+      "long_scratch": {
+       "r": 0.7297,
+       "n": 37
+      }
+     },
+     "area_ratio_median": 0.669
+    },
+    "iou": {
+     "0.1": {
+      "r": 0.4419,
+      "p": 0.5067,
+      "tp": 76
+     },
+     "0.3": {
+      "r": 0.3023,
+      "p": 0.3467,
+      "tp": 52
+     },
+     "0.5": {
+      "r": 0.1744,
+      "p": 0.2,
+      "tp": 30
+     }
+    }
+   },
+   "R1-tile": {
+    "tat_ca": {
+     "main": {
+      "p": 0.5667,
+      "r": 0.4942,
+      "f1": 0.528,
+      "p_ci95": [
+       0.5,
+       0.7
+      ],
+      "r_ci95": [
+       0.4592,
+       0.5556
+      ],
+      "f1_ci95": [
+       0.4787,
+       0.6087
+      ],
+      "fp_per_image": 4.3333,
+      "fp_on_shadow": 3,
+      "tp": 85,
+      "p_n": 150,
+      "g_n": 172
+     },
+     "recall_by_class": {
+      "crushed": {
+       "r": 0.4531,
+       "n": 64
+      },
+      "deposit": {
+       "r": 0.4,
+       "n": 10
+      },
+      "discoloration": {
+       "r": null,
+       "n": 1,
+       "status": "NOT_EVALUABLE"
+      },
+      "long_scratch": {
+       "r": 0.6757,
+       "n": 37
+      },
+      "mold": {
+       "r": 0.45,
+       "n": 60
+      }
+     },
+     "area_ratio_median": 0.697
+    },
+    "khong_mold_disc": {
+     "main": {
+      "p": 0.5,
+      "r": 0.5586,
+      "f1": 0.5277,
+      "p_ci95": [
+       0.375,
+       0.6364
+      ],
+      "r_ci95": [
+       0.5,
+       1.0
+      ],
+      "f1_ci95": [
+       0.478,
+       0.6462
+      ],
+      "fp_per_image": 4.1333,
+      "fp_on_shadow": 3,
+      "tp": 62,
+      "p_n": 124,
+      "g_n": 111
+     },
+     "recall_by_class": {
+      "crushed": {
+       "r": 0.5156,
+       "n": 64
+      },
+      "deposit": {
+       "r": 0.4,
+       "n": 10
+      },
+      "long_scratch": {
+       "r": 0.6757,
+       "n": 37
+      }
+     },
+     "area_ratio_median": 0.539
+    },
+    "bo_box_ca_dai": {
+     "main": {
+      "p": 0.5638,
+      "r": 0.4884,
+      "f1": 0.5234,
+      "p_ci95": [
+       0.4944,
+       0.7
+      ],
+      "r_ci95": [
+       0.449,
+       0.5556
+      ],
+      "f1_ci95": [
+       0.4706,
+       0.6087
+      ],
+      "fp_per_image": 4.3333,
+      "fp_on_shadow": 3,
+      "tp": 84,
+      "p_n": 149,
+      "g_n": 172
+     },
+     "recall_by_class": {
+      "crushed": {
+       "r": 0.4531,
+       "n": 64
+      },
+      "deposit": {
+       "r": 0.4,
+       "n": 10
+      },
+      "discoloration": {
+       "r": null,
+       "n": 1,
+       "status": "NOT_EVALUABLE"
+      },
+      "long_scratch": {
+       "r": 0.6757,
+       "n": 37
+      },
+      "mold": {
+       "r": 0.4333,
+       "n": 60
+      }
+     },
+     "area_ratio_median": 0.689
+    },
+    "bo_box_ca_dai_khong_mold_disc": {
+     "main": {
+      "p": 0.4959,
+      "r": 0.5495,
+      "f1": 0.5214,
+      "p_ci95": [
+       0.375,
+       0.6364
+      ],
+      "r_ci95": [
+       0.4868,
+       1.0
+      ],
+      "f1_ci95": [
+       0.4684,
+       0.6462
+      ],
+      "fp_per_image": 4.1333,
+      "fp_on_shadow": 3,
+      "tp": 61,
+      "p_n": 123,
+      "g_n": 111
+     },
+     "recall_by_class": {
+      "crushed": {
+       "r": 0.5,
+       "n": 64
+      },
+      "deposit": {
+       "r": 0.4,
+       "n": 10
+      },
+      "long_scratch": {
+       "r": 0.6757,
+       "n": 37
+      }
+     },
+     "area_ratio_median": 0.527
+    },
+    "iou": {
+     "0.1": {
+      "r": 0.4302,
+      "p": 0.4933,
+      "tp": 74
+     },
+     "0.3": {
+      "r": 0.3198,
+      "p": 0.3667,
+      "tp": 55
+     },
+     "0.5": {
+      "r": 0.2151,
+      "p": 0.2467,
+      "tp": 37
+     }
+    }
+   },
+   "R1-tile_last": {
+    "tat_ca": {
+     "main": {
+      "p": 0.5933,
+      "r": 0.5174,
+      "f1": 0.5528,
+      "p_ci95": [
+       0.4,
+       0.68
+      ],
+      "r_ci95": [
+       0.4444,
+       0.5231
+      ],
+      "f1_ci95": [
+       0.4211,
+       0.5913
+      ],
+      "fp_per_image": 4.0667,
+      "fp_on_shadow": 3,
+      "tp": 89,
+      "p_n": 150,
+      "g_n": 172
+     },
+     "recall_by_class": {
+      "crushed": {
+       "r": 0.5312,
+       "n": 64
+      },
+      "deposit": {
+       "r": 0.3,
+       "n": 10
+      },
+      "discoloration": {
+       "r": null,
+       "n": 1,
+       "status": "NOT_EVALUABLE"
+      },
+      "long_scratch": {
+       "r": 0.7838,
+       "n": 37
+      },
+      "mold": {
+       "r": 0.3833,
+       "n": 60
+      }
+     },
+     "area_ratio_median": 0.872
+    },
+    "khong_mold_disc": {
+     "main": {
+      "p": 0.5308,
+      "r": 0.6216,
+      "f1": 0.5726,
+      "p_ci95": [
+       0.3333,
+       0.5789
+      ],
+      "r_ci95": [
+       0.5789,
+       1.0
+      ],
+      "f1_ci95": [
+       0.5,
+       0.6286
+      ],
+      "fp_per_image": 4.0667,
+      "fp_on_shadow": 3,
+      "tp": 69,
+      "p_n": 130,
+      "g_n": 111
+     },
+     "recall_by_class": {
+      "crushed": {
+       "r": 0.5781,
+       "n": 64
+      },
+      "deposit": {
+       "r": 0.3,
+       "n": 10
+      },
+      "long_scratch": {
+       "r": 0.7838,
+       "n": 37
+      }
+     },
+     "area_ratio_median": 0.677
+    },
+    "bo_box_ca_dai": {
+     "main": {
+      "p": 0.5906,
+      "r": 0.5116,
+      "f1": 0.5483,
+      "p_ci95": [
+       0.3333,
+       0.68
+      ],
+      "r_ci95": [
+       0.3333,
+       0.5231
+      ],
+      "f1_ci95": [
+       0.3333,
+       0.5913
+      ],
+      "fp_per_image": 4.0667,
+      "fp_on_shadow": 3,
+      "tp": 88,
+      "p_n": 149,
+      "g_n": 172
+     },
+     "recall_by_class": {
+      "crushed": {
+       "r": 0.5312,
+       "n": 64
+      },
+      "deposit": {
+       "r": 0.3,
+       "n": 10
+      },
+      "discoloration": {
+       "r": null,
+       "n": 1,
+       "status": "NOT_EVALUABLE"
+      },
+      "long_scratch": {
+       "r": 0.7838,
+       "n": 37
+      },
+      "mold": {
+       "r": 0.3667,
+       "n": 60
+      }
+     },
+     "area_ratio_median": 0.872
+    },
+    "bo_box_ca_dai_khong_mold_disc": {
+     "main": {
+      "p": 0.5271,
+      "r": 0.6126,
+      "f1": 0.5667,
+      "p_ci95": [
+       0.25,
+       0.5789
+      ],
+      "r_ci95": [
+       0.5789,
+       0.6875
+      ],
+      "f1_ci95": [
+       0.3636,
+       0.6286
+      ],
+      "fp_per_image": 4.0667,
+      "fp_on_shadow": 3,
+      "tp": 68,
+      "p_n": 129,
+      "g_n": 111
+     },
+     "recall_by_class": {
+      "crushed": {
+       "r": 0.5625,
+       "n": 64
+      },
+      "deposit": {
+       "r": 0.3,
+       "n": 10
+      },
+      "long_scratch": {
+       "r": 0.7838,
+       "n": 37
+      }
+     },
+     "area_ratio_median": 0.672
+    },
+    "iou": {
+     "0.1": {
+      "r": 0.4535,
+      "p": 0.52,
+      "tp": 78
+     },
+     "0.3": {
+      "r": 0.3081,
+      "p": 0.3533,
+      "tp": 53
+     },
+     "0.5": {
+      "r": 0.1919,
+      "p": 0.22,
+      "tp": 33
+     }
+    }
+   },
+   "R1-tile_f50": {
+    "tat_ca": {
+     "main": {
+      "p": 0.5733,
+      "r": 0.5,
+      "f1": 0.5342,
+      "p_ci95": [
+       0.5,
+       0.66
+      ],
+      "r_ci95": [
+       0.4898,
+       0.5556
+      ],
+      "f1_ci95": [
+       0.5106,
+       0.5739
+      ],
+      "fp_per_image": 4.2667,
+      "fp_on_shadow": 3,
+      "tp": 86,
+      "p_n": 150,
+      "g_n": 172
+     },
+     "recall_by_class": {
+      "crushed": {
+       "r": 0.5,
+       "n": 64
+      },
+      "deposit": {
+       "r": 0.5,
+       "n": 10
+      },
+      "discoloration": {
+       "r": null,
+       "n": 1,
+       "status": "NOT_EVALUABLE"
+      },
+      "long_scratch": {
+       "r": 0.6486,
+       "n": 37
+      },
+      "mold": {
+       "r": 0.4,
+       "n": 60
+      }
+     },
+     "area_ratio_median": 0.516
+    },
+    "khong_mold_disc": {
+     "main": {
+      "p": 0.5082,
+      "r": 0.5586,
+      "f1": 0.5322,
+      "p_ci95": [
+       0.4286,
+       0.5758
+      ],
+      "r_ci95": [
+       0.5263,
+       1.0
+      ],
+      "f1_ci95": [
+       0.5063,
+       0.6
+      ],
+      "fp_per_image": 4.0,
+      "fp_on_shadow": 3,
+      "tp": 62,
+      "p_n": 122,
+      "g_n": 111
+     },
+     "recall_by_class": {
+      "crushed": {
+       "r": 0.5156,
+       "n": 64
+      },
+      "deposit": {
+       "r": 0.5,
+       "n": 10
+      },
+      "long_scratch": {
+       "r": 0.6486,
+       "n": 37
+      }
+     },
+     "area_ratio_median": 0.357
+    },
+    "bo_box_ca_dai": {
+     "main": {
+      "p": 0.5705,
+      "r": 0.4942,
+      "f1": 0.5296,
+      "p_ci95": [
+       0.4444,
+       0.66
+      ],
+      "r_ci95": [
+       0.4444,
+       0.5077
+      ],
+      "f1_ci95": [
+       0.4444,
+       0.5739
+      ],
+      "fp_per_image": 4.2667,
+      "fp_on_shadow": 3,
+      "tp": 85,
+      "p_n": 149,
+      "g_n": 172
+     },
+     "recall_by_class": {
+      "crushed": {
+       "r": 0.5,
+       "n": 64
+      },
+      "deposit": {
+       "r": 0.5,
+       "n": 10
+      },
+      "discoloration": {
+       "r": null,
+       "n": 1,
+       "status": "NOT_EVALUABLE"
+      },
+      "long_scratch": {
+       "r": 0.6486,
+       "n": 37
+      },
+      "mold": {
+       "r": 0.4,
+       "n": 60
+      }
+     },
+     "area_ratio_median": 0.509
+    },
+    "bo_box_ca_dai_khong_mold_disc": {
+     "main": {
+      "p": 0.5041,
+      "r": 0.5495,
+      "f1": 0.5259,
+      "p_ci95": [
+       0.3333,
+       0.5758
+      ],
+      "r_ci95": [
+       0.5263,
+       0.6667
+      ],
+      "f1_ci95": [
+       0.4444,
+       0.5846
+      ],
+      "fp_per_image": 4.0,
+      "fp_on_shadow": 3,
+      "tp": 61,
+      "p_n": 121,
+      "g_n": 111
+     },
+     "recall_by_class": {
+      "crushed": {
+       "r": 0.5,
+       "n": 64
+      },
+      "deposit": {
+       "r": 0.5,
+       "n": 10
+      },
+      "long_scratch": {
+       "r": 0.6486,
+       "n": 37
+      }
+     },
+     "area_ratio_median": 0.355
+    },
+    "iou": {
+     "0.1": {
+      "r": 0.4012,
+      "p": 0.46,
+      "tp": 69
+     },
+     "0.3": {
+      "r": 0.2907,
+      "p": 0.3333,
+      "tp": 50
+     },
+     "0.5": {
+      "r": 0.2093,
+      "p": 0.24,
+      "tp": 36
+     }
+    }
+   },
+   "R1-tile_f50_last": {
+    "tat_ca": {
+     "main": {
+      "p": 0.5267,
+      "r": 0.4593,
+      "f1": 0.4907,
+      "p_ci95": [
+       0.4889,
+       0.6
+      ],
+      "r_ci95": [
+       0.449,
+       0.5556
+      ],
+      "f1_ci95": [
+       0.4681,
+       0.5263
+      ],
+      "fp_per_image": 4.7333,
+      "fp_on_shadow": 3,
+      "tp": 79,
+      "p_n": 150,
+      "g_n": 172
+     },
+     "recall_by_class": {
+      "crushed": {
+       "r": 0.4062,
+       "n": 64
+      },
+      "deposit": {
+       "r": 0.4,
+       "n": 10
+      },
+      "discoloration": {
+       "r": null,
+       "n": 1,
+       "status": "NOT_EVALUABLE"
+      },
+      "long_scratch": {
+       "r": 0.6486,
+       "n": 37
+      },
+      "mold": {
+       "r": 0.4167,
+       "n": 60
+      }
+     },
+     "area_ratio_median": 0.57
+    },
+    "khong_mold_disc": {
+     "main": {
+      "p": 0.448,
+      "r": 0.5045,
+      "f1": 0.4746,
+      "p_ci95": [
+       0.4286,
+       0.4571
+      ],
+      "r_ci95": [
+       0.4868,
+       1.0
+      ],
+      "f1_ci95": [
+       0.4654,
+       0.6
+      ],
+      "fp_per_image": 4.6,
+      "fp_on_shadow": 3,
+      "tp": 56,
+      "p_n": 125,
+      "g_n": 111
+     },
+     "recall_by_class": {
+      "crushed": {
+       "r": 0.4375,
+       "n": 64
+      },
+      "deposit": {
+       "r": 0.4,
+       "n": 10
+      },
+      "long_scratch": {
+       "r": 0.6486,
+       "n": 37
+      }
+     },
+     "area_ratio_median": 0.397
+    },
+    "bo_box_ca_dai": {
+     "main": {
+      "p": 0.5267,
+      "r": 0.4593,
+      "f1": 0.4907,
+      "p_ci95": [
+       0.4889,
+       0.6
+      ],
+      "r_ci95": [
+       0.449,
+       0.5556
+      ],
+      "f1_ci95": [
+       0.4681,
+       0.5263
+      ],
+      "fp_per_image": 4.7333,
+      "fp_on_shadow": 3,
+      "tp": 79,
+      "p_n": 150,
+      "g_n": 172
+     },
+     "recall_by_class": {
+      "crushed": {
+       "r": 0.4062,
+       "n": 64
+      },
+      "deposit": {
+       "r": 0.4,
+       "n": 10
+      },
+      "discoloration": {
+       "r": null,
+       "n": 1,
+       "status": "NOT_EVALUABLE"
+      },
+      "long_scratch": {
+       "r": 0.6486,
+       "n": 37
+      },
+      "mold": {
+       "r": 0.4167,
+       "n": 60
+      }
+     },
+     "area_ratio_median": 0.57
+    },
+    "bo_box_ca_dai_khong_mold_disc": {
+     "main": {
+      "p": 0.448,
+      "r": 0.5045,
+      "f1": 0.4746,
+      "p_ci95": [
+       0.4286,
+       0.4571
+      ],
+      "r_ci95": [
+       0.4868,
+       1.0
+      ],
+      "f1_ci95": [
+       0.4654,
+       0.6
+      ],
+      "fp_per_image": 4.6,
+      "fp_on_shadow": 3,
+      "tp": 56,
+      "p_n": 125,
+      "g_n": 111
+     },
+     "recall_by_class": {
+      "crushed": {
+       "r": 0.4375,
+       "n": 64
+      },
+      "deposit": {
+       "r": 0.4,
+       "n": 10
+      },
+      "long_scratch": {
+       "r": 0.6486,
+       "n": 37
+      }
+     },
+     "area_ratio_median": 0.397
+    },
+    "iou": {
+     "0.1": {
+      "r": 0.3895,
+      "p": 0.4467,
+      "tp": 67
+     },
+     "0.3": {
+      "r": 0.3023,
+      "p": 0.3467,
+      "tp": 52
+     },
+     "0.5": {
+      "r": 0.186,
+      "p": 0.2133,
+      "tp": 32
+     }
+    }
+   },
+   "N3": {
+    "tat_ca": {
+     "main": {
+      "p": 0.4762,
+      "r": 0.2907,
+      "f1": 0.361,
+      "p_ci95": [
+       0.4474,
+       0.5
+      ],
+      "r_ci95": [
+       0.2615,
+       0.3333
+      ],
+      "f1_ci95": [
+       0.3301,
+       0.4
+      ],
+      "fp_per_image": 3.6667,
+      "fp_on_shadow": 6,
+      "tp": 50,
+      "p_n": 105,
+      "g_n": 172
+     },
+     "recall_by_class": {
+      "crushed": {
+       "r": 0.3438,
+       "n": 64
+      },
+      "deposit": {
+       "r": 0.3,
+       "n": 10
+      },
+      "discoloration": {
+       "r": null,
+       "n": 1,
+       "status": "NOT_EVALUABLE"
+      },
+      "long_scratch": {
+       "r": 0.3243,
+       "n": 37
+      },
+      "mold": {
+       "r": 0.2167,
+       "n": 60
+      }
+     },
+     "area_ratio_median": 0.935
+    },
+    "khong_mold_disc": {
+     "main": {
+      "p": 0.4105,
+      "r": 0.3514,
+      "f1": 0.3786,
+      "p_ci95": [
+       0.3226,
+       0.4576
+      ],
+      "r_ci95": [
+       0.3125,
+       0.6667
+      ],
+      "f1_ci95": [
+       0.3175,
+       0.5
+      ],
+      "fp_per_image": 3.7333,
+      "fp_on_shadow": 6,
+      "tp": 39,
+      "p_n": 95,
+      "g_n": 111
+     },
+     "recall_by_class": {
+      "crushed": {
+       "r": 0.375,
+       "n": 64
+      },
+      "deposit": {
+       "r": 0.3,
+       "n": 10
+      },
+      "long_scratch": {
+       "r": 0.3243,
+       "n": 37
+      }
+     },
+     "area_ratio_median": 0.838
+    },
+    "bo_box_ca_dai": {
+     "main": {
+      "p": 0.4762,
+      "r": 0.2907,
+      "f1": 0.361,
+      "p_ci95": [
+       0.4474,
+       0.5
+      ],
+      "r_ci95": [
+       0.2615,
+       0.3333
+      ],
+      "f1_ci95": [
+       0.3301,
+       0.4
+      ],
+      "fp_per_image": 3.6667,
+      "fp_on_shadow": 6,
+      "tp": 50,
+      "p_n": 105,
+      "g_n": 172
+     },
+     "recall_by_class": {
+      "crushed": {
+       "r": 0.3438,
+       "n": 64
+      },
+      "deposit": {
+       "r": 0.3,
+       "n": 10
+      },
+      "discoloration": {
+       "r": null,
+       "n": 1,
+       "status": "NOT_EVALUABLE"
+      },
+      "long_scratch": {
+       "r": 0.3243,
+       "n": 37
+      },
+      "mold": {
+       "r": 0.2167,
+       "n": 60
+      }
+     },
+     "area_ratio_median": 0.935
+    },
+    "bo_box_ca_dai_khong_mold_disc": {
+     "main": {
+      "p": 0.4105,
+      "r": 0.3514,
+      "f1": 0.3786,
+      "p_ci95": [
+       0.3226,
+       0.4576
+      ],
+      "r_ci95": [
+       0.3125,
+       0.6667
+      ],
+      "f1_ci95": [
+       0.3175,
+       0.5
+      ],
+      "fp_per_image": 3.7333,
+      "fp_on_shadow": 6,
+      "tp": 39,
+      "p_n": 95,
+      "g_n": 111
+     },
+     "recall_by_class": {
+      "crushed": {
+       "r": 0.375,
+       "n": 64
+      },
+      "deposit": {
+       "r": 0.3,
+       "n": 10
+      },
+      "long_scratch": {
+       "r": 0.3243,
+       "n": 37
+      }
+     },
+     "area_ratio_median": 0.838
+    },
+    "iou": {
+     "0.1": {
+      "r": 0.2616,
+      "p": 0.4286,
+      "tp": 45
+     },
+     "0.3": {
+      "r": 0.1512,
+      "p": 0.2476,
+      "tp": 26
+     },
+     "0.5": {
+      "r": 0.0814,
+      "p": 0.1333,
+      "tp": 14
+     }
+    }
+   }
+  },
+  "GT3": {
+   "R1-tile_last": {
+    "tat_ca": {
+     "main": {
+      "p": 0.475,
+      "r": 0.4488,
+      "f1": 0.4615,
+      "p_ci95": [
+       0.3842,
+       0.545
+      ],
+      "r_ci95": [
+       0.364,
+       0.5412
+      ],
+      "f1_ci95": [
+       0.384,
+       0.5309
+      ],
+      "fp_per_image": 5.25,
+      "fp_on_shadow": 9,
+      "tp": 114,
+      "p_n": 240,
+      "g_n": 254
+     },
+     "recall_by_class": {
+      "crushed": {
+       "r": 0.6667,
+       "n": 66
+      },
+      "deposit": {
+       "r": 0.2391,
+       "n": 46
+      },
+      "discoloration": {
+       "r": null,
+       "n": 4,
+       "status": "NOT_EVALUABLE"
+      },
+      "long_scratch": {
+       "r": 0.6136,
+       "n": 44
+      },
+      "mold": {
+       "r": 0.2195,
+       "n": 82
+      },
+      "other": {
+       "r": null,
+       "n": 9,
+       "status": "NOT_EVALUABLE"
+      },
+      "welded_strand": {
+       "r": null,
+       "n": 3,
+       "status": "NOT_EVALUABLE"
+      }
+     },
+     "area_ratio_median": 0.728
+    },
+    "khong_mold_disc": {
+     "main": {
+      "p": 0.4215,
+      "r": 0.5595,
+      "f1": 0.4808,
+      "p_ci95": [
+       0.3272,
+       0.5021
+      ],
+      "r_ci95": [
+       0.4564,
+       0.6517
+      ],
+      "f1_ci95": [
+       0.3954,
+       0.5487
+      ],
+      "fp_per_image": 5.375,
+      "fp_on_shadow": 9,
+      "tp": 94,
+      "p_n": 223,
+      "g_n": 168
+     },
+     "recall_by_class": {
+      "crushed": {
+       "r": 0.6667,
+       "n": 66
+      },
+      "deposit": {
+       "r": 0.2609,
+       "n": 46
+      },
+      "long_scratch": {
+       "r": 0.6364,
+       "n": 44
+      },
+      "other": {
+       "r": null,
+       "n": 9,
+       "status": "NOT_EVALUABLE"
+      },
+      "welded_strand": {
+       "r": null,
+       "n": 3,
+       "status": "NOT_EVALUABLE"
+      }
+     },
+     "area_ratio_median": 0.746
+    },
+    "bo_box_ca_dai": {
+     "main": {
+      "p": 0.4706,
+      "r": 0.4409,
+      "f1": 0.4553,
+      "p_ci95": [
+       0.381,
+       0.5385
+      ],
+      "r_ci95": [
+       0.36,
+       0.5298
+      ],
+      "f1_ci95": [
+       0.3784,
+       0.5223
+      ],
+      "fp_per_image": 5.25,
+      "fp_on_shadow": 9,
+      "tp": 112,
+      "p_n": 238,
+      "g_n": 254
+     },
+     "recall_by_class": {
+      "crushed": {
+       "r": 0.6667,
+       "n": 66
+      },
+      "deposit": {
+       "r": 0.2391,
+       "n": 46
+      },
+      "discoloration": {
+       "r": null,
+       "n": 4,
+       "status": "NOT_EVALUABLE"
+      },
+      "long_scratch": {
+       "r": 0.5909,
+       "n": 44
+      },
+      "mold": {
+       "r": 0.2073,
+       "n": 82
+      },
+      "other": {
+       "r": null,
+       "n": 9,
+       "status": "NOT_EVALUABLE"
+      },
+      "welded_strand": {
+       "r": null,
+       "n": 3,
+       "status": "NOT_EVALUABLE"
+      }
+     },
+     "area_ratio_median": 0.715
+    },
+    "bo_box_ca_dai_khong_mold_disc": {
+     "main": {
+      "p": 0.4208,
+      "r": 0.5536,
+      "f1": 0.4781,
+      "p_ci95": [
+       0.3289,
+       0.5023
+      ],
+      "r_ci95": [
+       0.45,
+       0.6483
+      ],
+      "f1_ci95": [
+       0.3952,
+       0.5468
+      ],
+      "fp_per_image": 5.3333,
+      "fp_on_shadow": 9,
+      "tp": 93,
+      "p_n": 221,
+      "g_n": 168
+     },
+     "recall_by_class": {
+      "crushed": {
+       "r": 0.6667,
+       "n": 66
+      },
+      "deposit": {
+       "r": 0.2609,
+       "n": 46
+      },
+      "long_scratch": {
+       "r": 0.6136,
+       "n": 44
+      },
+      "other": {
+       "r": null,
+       "n": 9,
+       "status": "NOT_EVALUABLE"
+      },
+      "welded_strand": {
+       "r": null,
+       "n": 3,
+       "status": "NOT_EVALUABLE"
+      }
+     },
+     "area_ratio_median": 0.745
+    },
+    "iou": {
+     "0.1": {
+      "r": 0.3858,
+      "p": 0.4083,
+      "tp": 98
+     },
+     "0.3": {
+      "r": 0.2874,
+      "p": 0.3042,
+      "tp": 73
+     },
+     "0.5": {
+      "r": 0.1969,
+      "p": 0.2083,
+      "tp": 50
+     }
+    }
+   },
+   "R0-full_last": {
+    "tat_ca": {
+     "main": {
+      "p": 0.5542,
+      "r": 0.5236,
+      "f1": 0.5385,
+      "p_ci95": [
+       0.4611,
+       0.625
+      ],
+      "r_ci95": [
+       0.4503,
+       0.6037
+      ],
+      "f1_ci95": [
+       0.469,
+       0.5969
+      ],
+      "fp_per_image": 4.4583,
+      "fp_on_shadow": 11,
+      "tp": 133,
+      "p_n": 240,
+      "g_n": 254
+     },
+     "recall_by_class": {
+      "crushed": {
+       "r": 0.7273,
+       "n": 66
+      },
+      "deposit": {
+       "r": 0.3478,
+       "n": 46
+      },
+      "discoloration": {
+       "r": null,
+       "n": 4,
+       "status": "NOT_EVALUABLE"
+      },
+      "long_scratch": {
+       "r": 0.6364,
+       "n": 44
+      },
+      "mold": {
+       "r": 0.378,
+       "n": 82
+      },
+      "other": {
+       "r": null,
+       "n": 9,
+       "status": "NOT_EVALUABLE"
+      },
+      "welded_strand": {
+       "r": null,
+       "n": 3,
+       "status": "NOT_EVALUABLE"
+      }
+     },
+     "area_ratio_median": 6.254
+    },
+    "khong_mold_disc": {
+     "main": {
+      "p": 0.4789,
+      "r": 0.6071,
+      "f1": 0.5354,
+      "p_ci95": [
+       0.3551,
+       0.594
+      ],
+      "r_ci95": [
+       0.5087,
+       0.6875
+      ],
+      "f1_ci95": [
+       0.4329,
+       0.6099
+      ],
+      "fp_per_image": 4.625,
+      "fp_on_shadow": 14,
+      "tp": 102,
+      "p_n": 213,
+      "g_n": 168
+     },
+     "recall_by_class": {
+      "crushed": {
+       "r": 0.7424,
+       "n": 66
+      },
+      "deposit": {
+       "r": 0.3696,
+       "n": 46
+      },
+      "long_scratch": {
+       "r": 0.6364,
+       "n": 44
+      },
+      "other": {
+       "r": null,
+       "n": 9,
+       "status": "NOT_EVALUABLE"
+      },
+      "welded_strand": {
+       "r": null,
+       "n": 3,
+       "status": "NOT_EVALUABLE"
+      }
+     },
+     "area_ratio_median": 6.647
+    },
+    "bo_box_ca_dai": {
+     "main": {
+      "p": 0.5489,
+      "r": 0.5079,
+      "f1": 0.5276,
+      "p_ci95": [
+       0.454,
+       0.6203
+      ],
+      "r_ci95": [
+       0.4333,
+       0.5868
+      ],
+      "f1_ci95": [
+       0.4568,
+       0.5842
+      ],
+      "fp_per_image": 4.4167,
+      "fp_on_shadow": 10,
+      "tp": 129,
+      "p_n": 235,
+      "g_n": 254
+     },
+     "recall_by_class": {
+      "crushed": {
+       "r": 0.697,
+       "n": 66
+      },
+      "deposit": {
+       "r": 0.3478,
+       "n": 46
+      },
+      "discoloration": {
+       "r": null,
+       "n": 4,
+       "status": "NOT_EVALUABLE"
+      },
+      "long_scratch": {
+       "r": 0.6136,
+       "n": 44
+      },
+      "mold": {
+       "r": 0.3537,
+       "n": 82
+      },
+      "other": {
+       "r": null,
+       "n": 9,
+       "status": "NOT_EVALUABLE"
+      },
+      "welded_strand": {
+       "r": null,
+       "n": 3,
+       "status": "NOT_EVALUABLE"
+      }
+     },
+     "area_ratio_median": 5.433
+    },
+    "bo_box_ca_dai_khong_mold_disc": {
+     "main": {
+      "p": 0.476,
+      "r": 0.5893,
+      "f1": 0.5266,
+      "p_ci95": [
+       0.3561,
+       0.5895
+      ],
+      "r_ci95": [
+       0.4886,
+       0.6724
+      ],
+      "f1_ci95": [
+       0.424,
+       0.6039
+      ],
+      "fp_per_image": 4.5417,
+      "fp_on_shadow": 13,
+      "tp": 99,
+      "p_n": 208,
+      "g_n": 168
+     },
+     "recall_by_class": {
+      "crushed": {
+       "r": 0.7121,
+       "n": 66
+      },
+      "deposit": {
+       "r": 0.3696,
+       "n": 46
+      },
+      "long_scratch": {
+       "r": 0.6136,
+       "n": 44
+      },
+      "other": {
+       "r": null,
+       "n": 9,
+       "status": "NOT_EVALUABLE"
+      },
+      "welded_strand": {
+       "r": null,
+       "n": 3,
+       "status": "NOT_EVALUABLE"
+      }
+     },
+     "area_ratio_median": 3.891
+    },
+    "iou": {
+     "0.1": {
+      "r": 0.3031,
+      "p": 0.3208,
+      "tp": 77
+     },
+     "0.3": {
+      "r": 0.1654,
+      "p": 0.175,
+      "tp": 42
+     },
+     "0.5": {
+      "r": 0.0787,
+      "p": 0.0833,
+      "tp": 20
+     }
+    }
+   }
+  }
+ },
+ "vi_du": [
+  {
+   "fig": "fig5_vi_du_valid_inspection_15.png",
+   "set": "VALID",
+   "image_id": "val_normal_new_inspection_15_unspecified_f00003574_000506",
+   "run": "inspection_15",
+   "ket_qua": [
+    {
+     "arm": "R0-full",
+     "tp": 8,
+     "g_n": 15
+    },
+    {
+     "arm": "R1-tile",
+     "tp": 7,
+     "g_n": 15
+    }
+   ]
+  },
+  {
+   "fig": "fig6_vi_du_valid_inspection_22.png",
+   "set": "VALID",
+   "image_id": "val_anomaly_new_inspection_22_unspecified_f00011560_000798",
+   "run": "inspection_22",
+   "ket_qua": [
+    {
+     "arm": "R0-full",
+     "tp": 5,
+     "g_n": 9
+    },
+    {
+     "arm": "R1-tile",
+     "tp": 4,
+     "g_n": 9
+    }
+   ]
+  },
+  {
+   "fig": "fig7_vi_du_valid_inspection_29.png",
+   "set": "VALID",
+   "image_id": "val_normal_new_inspection_29_unspecified_f00002538_000298",
+   "run": "inspection_29",
+   "ket_qua": [
+    {
+     "arm": "R0-full",
+     "tp": 9,
+     "g_n": 26
+    },
+    {
+     "arm": "R1-tile",
+     "tp": 10,
+     "g_n": 26
+    }
+   ]
+  },
+  {
+   "fig": "fig8_vi_du_gt3_inspection_22.png",
+   "set": "GT3",
+   "image_id": "val_anomaly_new_inspection_22_unspecified_f00081648_000140",
+   "run": "inspection_22",
+   "ket_qua": [
+    {
+     "arm": "R0-full",
+     "tp": 6,
+     "g_n": 20
+    },
+    {
+     "arm": "R1-tile",
+     "tp": 5,
+     "g_n": 20
+    }
+   ]
+  }
+ ],
+ "goi_ten": {
+  "VALID|R1-full": {
+   "n_vet": 172,
+   "dung_cho": 91,
+   "dung_ten": 21,
+   "top1": 0.2308,
+   "dung_cho_dung_ten_tren_vet": 0.1221,
+   "moc_doan_lop_dong_nhat": {
+    "lop": "mold",
+    "top1": 0.3626
+   },
+   "theo_lop": {
+    "crushed": {
+     "dung": 0,
+     "n": 29,
+     "top1": 0.0
+    },
+    "deposit": {
+     "dung": 0,
+     "n": 7,
+     "top1": 0.0
+    },
+    "discoloration": {
+     "dung": 0,
+     "n": 1,
+     "top1": 0.0
+    },
+    "long_scratch": {
+     "dung": 21,
+     "n": 21,
+     "top1": 1.0
+    },
+    "mold": {
+     "dung": 0,
+     "n": 33,
+     "top1": 0.0
+    }
+   },
+   "model_doan": {
+    "long_scratch": 81,
+    "welded_strand": 5,
+    "discoloration": 3,
+    "mold": 2
+   },
+   "confusion": {
+    "mold -> long_scratch": 29,
+    "crushed -> long_scratch": 26,
+    "long_scratch -> long_scratch": 21,
+    "deposit -> long_scratch": 4,
+    "mold -> welded_strand": 3,
+    "discoloration -> long_scratch": 1,
+    "deposit -> welded_strand": 1,
+    "crushed -> welded_strand": 1,
+    "mold -> discoloration": 1,
+    "deposit -> discoloration": 1,
+    "crushed -> discoloration": 1,
+    "crushed -> mold": 1,
+    "deposit -> mold": 1
+   }
+  },
+  "VALID|R1-full_last": {
+   "n_vet": 172,
+   "dung_cho": 63,
+   "dung_ten": 22,
+   "top1": 0.3492,
+   "dung_cho_dung_ten_tren_vet": 0.1279,
+   "moc_doan_lop_dong_nhat": {
+    "lop": "crushed",
+    "top1": 0.3651
+   },
+   "theo_lop": {
+    "crushed": {
+     "dung": 17,
+     "n": 23,
+     "top1": 0.739
+    },
+    "deposit": {
+     "dung": 0,
+     "n": 3,
+     "top1": 0.0
+    },
+    "discoloration": {
+     "dung": 0,
+     "n": 1,
+     "top1": 0.0
+    },
+    "long_scratch": {
+     "dung": 5,
+     "n": 14,
+     "top1": 0.357
+    },
+    "mold": {
+     "dung": 0,
+     "n": 22,
+     "top1": 0.0
+    }
+   },
+   "model_doan": {
+    "crushed": 41,
+    "long_scratch": 21,
+    "welded_strand": 1
+   },
+   "confusion": {
+    "crushed -> crushed": 17,
+    "mold -> crushed": 12,
+    "mold -> long_scratch": 9,
+    "long_scratch -> crushed": 9,
+    "crushed -> long_scratch": 6,
+    "long_scratch -> long_scratch": 5,
+    "deposit -> crushed": 2,
+    "discoloration -> crushed": 1,
+    "mold -> welded_strand": 1,
+    "deposit -> long_scratch": 1
+   }
+  },
+  "VALID|R1-tile": {
+   "n_vet": 172,
+   "dung_cho": 85,
+   "dung_ten": 39,
+   "top1": 0.4588,
+   "dung_cho_dung_ten_tren_vet": 0.2267,
+   "moc_doan_lop_dong_nhat": {
+    "lop": "crushed",
+    "top1": 0.3412
+   },
+   "theo_lop": {
+    "crushed": {
+     "dung": 27,
+     "n": 29,
+     "top1": 0.931
+    },
+    "deposit": {
+     "dung": 0,
+     "n": 4,
+     "top1": 0.0
+    },
+    "long_scratch": {
+     "dung": 10,
+     "n": 25,
+     "top1": 0.4
+    },
+    "mold": {
+     "dung": 2,
+     "n": 27,
+     "top1": 0.074
+    }
+   },
+   "model_doan": {
+    "crushed": 62,
+    "long_scratch": 18,
+    "mold": 3,
+    "welded_strand": 1,
+    "deposit": 1
+   },
+   "confusion": {
+    "crushed -> crushed": 27,
+    "mold -> crushed": 17,
+    "long_scratch -> crushed": 15,
+    "long_scratch -> long_scratch": 10,
+    "mold -> long_scratch": 6,
+    "deposit -> crushed": 3,
+    "mold -> mold": 2,
+    "crushed -> long_scratch": 2,
+    "deposit -> mold": 1,
+    "mold -> welded_strand": 1,
+    "mold -> deposit": 1
+   }
+  },
+  "VALID|R1-tile_last": {
+   "n_vet": 172,
+   "dung_cho": 89,
+   "dung_ten": 38,
+   "top1": 0.427,
+   "dung_cho_dung_ten_tren_vet": 0.2209,
+   "moc_doan_lop_dong_nhat": {
+    "lop": "crushed",
+    "top1": 0.382
+   },
+   "theo_lop": {
+    "crushed": {
+     "dung": 28,
+     "n": 34,
+     "top1": 0.824
+    },
+    "deposit": {
+     "dung": 0,
+     "n": 3,
+     "top1": 0.0
+    },
+    "long_scratch": {
+     "dung": 9,
+     "n": 29,
+     "top1": 0.31
+    },
+    "mold": {
+     "dung": 1,
+     "n": 23,
+     "top1": 0.043
+    }
+   },
+   "model_doan": {
+    "crushed": 60,
+    "long_scratch": 22,
+    "discoloration": 4,
+    "mold": 3
+   },
+   "confusion": {
+    "crushed -> crushed": 28,
+    "long_scratch -> crushed": 16,
+    "mold -> crushed": 15,
+    "long_scratch -> long_scratch": 9,
+    "mold -> long_scratch": 6,
+    "crushed -> long_scratch": 6,
+    "long_scratch -> discoloration": 3,
+    "deposit -> mold": 1,
+    "mold -> discoloration": 1,
+    "deposit -> crushed": 1,
+    "long_scratch -> mold": 1,
+    "mold -> mold": 1,
+    "deposit -> long_scratch": 1
+   }
+  },
+  "VALID|R1-tile_f50": {
+   "n_vet": 172,
+   "dung_cho": 86,
+   "dung_ten": 42,
+   "top1": 0.4884,
+   "dung_cho_dung_ten_tren_vet": 0.2442,
+   "moc_doan_lop_dong_nhat": {
+    "lop": "crushed",
+    "top1": 0.3721
+   },
+   "theo_lop": {
+    "crushed": {
+     "dung": 32,
+     "n": 32,
+     "top1": 1.0
+    },
+    "deposit": {
+     "dung": 1,
+     "n": 5,
+     "top1": 0.2
+    },
+    "discoloration": {
+     "dung": 1,
+     "n": 1,
+     "top1": 1.0
+    },
+    "long_scratch": {
+     "dung": 2,
+     "n": 24,
+     "top1": 0.083
+    },
+    "mold": {
+     "dung": 6,
+     "n": 24,
+     "top1": 0.25
+    }
+   },
+   "model_doan": {
+    "crushed": 72,
+    "mold": 9,
+    "long_scratch": 3,
+    "discoloration": 1,
+    "deposit": 1
+   },
+   "confusion": {
+    "crushed -> crushed": 32,
+    "long_scratch -> crushed": 20,
+    "mold -> crushed": 17,
+    "mold -> mold": 6,
+    "deposit -> crushed": 3,
+    "long_scratch -> mold": 2,
+    "long_scratch -> long_scratch": 2,
+    "deposit -> mold": 1,
+    "discoloration -> discoloration": 1,
+    "mold -> long_scratch": 1,
+    "deposit -> deposit": 1
+   }
+  },
+  "VALID|R1-tile_f50_last": {
+   "n_vet": 172,
+   "dung_cho": 79,
+   "dung_ten": 42,
+   "top1": 0.5316,
+   "dung_cho_dung_ten_tren_vet": 0.2442,
+   "moc_doan_lop_dong_nhat": {
+    "lop": "crushed",
+    "top1": 0.3291
+   },
+   "theo_lop": {
+    "crushed": {
+     "dung": 25,
+     "n": 26,
+     "top1": 0.962
+    },
+    "deposit": {
+     "dung": 0,
+     "n": 4,
+     "top1": 0.0
+    },
+    "long_scratch": {
+     "dung": 6,
+     "n": 24,
+     "top1": 0.25
+    },
+    "mold": {
+     "dung": 11,
+     "n": 25,
+     "top1": 0.44
+    }
+   },
+   "model_doan": {
+    "crushed": 50,
+    "mold": 15,
+    "long_scratch": 12,
+    "welded_strand": 2
+   },
+   "confusion": {
+    "crushed -> crushed": 25,
+    "long_scratch -> crushed": 15,
+    "mold -> mold": 11,
+    "mold -> crushed": 7,
+    "long_scratch -> long_scratch": 6,
+    "mold -> long_scratch": 5,
+    "deposit -> crushed": 3,
+    "long_scratch -> mold": 3,
+    "mold -> welded_strand": 2,
+    "deposit -> mold": 1,
+    "crushed -> long_scratch": 1
+   }
+  },
+  "GT3|R1-tile_last": {
+   "n_vet": 254,
+   "dung_cho": 114,
+   "dung_ten": 51,
+   "top1": 0.4474,
+   "dung_cho_dung_ten_tren_vet": 0.2008,
+   "moc_doan_lop_dong_nhat": {
+    "lop": "crushed",
+    "top1": 0.386
+   },
+   "theo_lop": {
+    "crushed": {
+     "dung": 39,
+     "n": 44,
+     "top1": 0.886
+    },
+    "deposit": {
+     "dung": 0,
+     "n": 11,
+     "top1": 0.0
+    },
+    "discoloration": {
+     "dung": 1,
+     "n": 4,
+     "top1": 0.25
+    },
+    "long_scratch": {
+     "dung": 6,
+     "n": 27,
+     "top1": 0.222
+    },
+    "mold": {
+     "dung": 4,
+     "n": 18,
+     "top1": 0.222
+    },
+    "other": {
+     "dung": 0,
+     "n": 7,
+     "top1": 0.0
+    },
+    "welded_strand": {
+     "dung": 1,
+     "n": 3,
+     "top1": 0.333
+    }
+   },
+   "model_doan": {
+    "crushed": 80,
+    "long_scratch": 12,
+    "discoloration": 8,
+    "mold": 8,
+    "welded_strand": 5,
+    "deposit": 1
+   },
+   "confusion": {
+    "crushed -> crushed": 39,
+    "long_scratch -> crushed": 18,
+    "deposit -> crushed": 7,
+    "long_scratch -> long_scratch": 6,
+    "other -> crushed": 6,
+    "mold -> crushed": 6,
+    "mold -> mold": 4,
+    "mold -> long_scratch": 3,
+    "mold -> discoloration": 3,
+    "discoloration -> crushed": 3,
+    "crushed -> long_scratch": 2,
+    "long_scratch -> discoloration": 2,
+    "deposit -> mold": 2,
+    "mold -> welded_strand": 2,
+    "deposit -> discoloration": 1,
+    "crushed -> welded_strand": 1,
+    "other -> welded_strand": 1,
+    "welded_strand -> welded_strand": 1,
+    "welded_strand -> deposit": 1,
+    "deposit -> long_scratch": 1,
+    "welded_strand -> crushed": 1,
+    "long_scratch -> mold": 1,
+    "crushed -> mold": 1,
+    "discoloration -> discoloration": 1,
+    "crushed -> discoloration": 1
+   }
+  }
+ },
+ "ghi_chu": "chi doc du doan da luu; GT3 khong chon lai nhanh"
+}

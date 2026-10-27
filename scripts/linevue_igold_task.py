@@ -5,7 +5,8 @@
          video — tranh doan tu khung lien ke); kiem moi anh dung vai tro `test` + nam trong igold_v1.json (sha khop)
   pull : (Andy bao xong, --confirm) -> projects/linevue/data/labels/igold_v1_labels.json (ngoai git) + bao so vet / khoi theo lop
          (so nhom co vet cua tung lop — FID-019 E1-luc), anh chua tag `da_ve_het` -> annotation_complete = false
-  PYTHONPATH=src python scripts/linevue_igold_task.py push | pull [--confirm]"""
+  PYTHONPATH=src python scripts/linevue_igold_task.py push | pull [--confirm] [--andy-done]
+  --andy-done: Andy bao xong ca task -> moi khung annotation_complete (khong bat tag tung khung — CA-067)"""
 import hashlib
 import json
 import random
@@ -110,6 +111,9 @@ def pull():
     tk = client.tasks.retrieve(t["task_id"])
     got = stage1.pull_task(client, t["task_id"])
     done = {t["frame_images"][x["frame"]] for x in got["tags"] if x["label"] == TAG}
+    andy_done = "--andy-done" in sys.argv                    # Andy bao xong ca task -> moi khung xong (CA-067, #1937)
+    if andy_done:
+        done = set(t["frame_images"])
     labels = {i: [] for i in t["frame_images"]}
     for s in got["shapes"]:
         if s["label"] != "vet":
@@ -123,7 +127,14 @@ def pull():
     out = {"pulled_at": _now(), "task_id": t["task_id"], "cvat_updated": str(tk.updated_date), "igold_sha256": t["igold_sha256"],
            "ontology_version": PROJ["class_card"]["ontology_version"], "n_images": len(labels),
            "n_boxes": sum(len(v) for v in labels.values()), "annotation_complete": {i: i in done for i in labels},
-           "n_complete": len(done), "block_of": block_of, **summarize(labels, block_of), "labels": labels}
+           "n_complete": len(done), "complete_basis": "Andy bao xong ca task (#1937)" if andy_done else f"tag {TAG}",
+           "block_of": block_of, **summarize(labels, block_of), "labels": labels}
+    if OUT.exists() and json.loads(OUT.read_text(encoding="utf-8")).get("n_boxes") == 0 and out["n_boxes"] > 0:
+        # ban keo RONG (0 box, truoc khi Andy ve — 27/10 04:00Z) khong phai gold -> giu ban sao, ghi ban that (#1937)
+        bak = OUT.with_name(OUT.stem + "_rong_" + json.loads(OUT.read_text(encoding="utf-8"))["pulled_at"][:19].replace(":", "") + ".json")
+        bak.write_bytes(OUT.read_bytes())
+        out["thay_ban_rong"] = bak.name
+        OUT.unlink()
     if OUT.exists():
         raise SystemExit(f"DA KHOA: {OUT.relative_to(ROOT)} da co — gold khong ghi de (sua = ban moi + ly do)")
     raw = json.dumps(out, ensure_ascii=False, indent=1, sort_keys=True).encode("utf-8")

@@ -1,0 +1,53 @@
+{
+ "at": "2026-10-27T15:50:40+00:00",
+ "valid_sha256": "52f1a1e1531197ee",
+ "n_train": 88,
+ "n_valid": 12,
+ "video_train": [
+  "inspection_05",
+  "inspection_09",
+  "inspection_15",
+  "inspection_19",
+  "inspection_20",
+  "inspection_22",
+  "inspection_29",
+  "inspection_40",
+  "inspection_47",
+  "old_defect_folder",
+  "old_video_1_20240617",
+  "old_video_2_20240617",
+  "old_video_3_20240617",
+  "old_video_4_20240617"
+ ],
+ "video_valid": [
+  "inspection_04"
+ ],
+ "box_train": {
+  "crushed": 233,
+  "deposit": 44,
+  "discoloration": 10,
+  "long_scratch": 125,
+  "mold": 140,
+  "other": 5,
+  "welded_strand": 21
+ },
+ "box_valid": {
+  "crushed": 55,
+  "deposit": 16,
+  "discoloration": 4,
+  "long_scratch": 38,
+  "mold": 43,
+  "other": 4
+ },
+ "lop_chi_mo_ta_train_lt10": [],
+ "thieu_khung_cap": [],
+ "checks": {
+  "train_va_valid_khong_chung_video": true,
+  "moi_anh_train_annotation_complete": true,
+  "moi_anh_valid_annotation_complete": true,
+  "du_anh_train": true,
+  "khung_cap_cho_tile": true
+ },
+ "dat": true,
+ "ghi_chu": "CHINH THUC sau task 44 (ra54_v1_5 + valid_selection_v1_ext)"
+}

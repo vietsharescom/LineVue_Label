@@ -1,0 +1,41 @@
+{
+ "at": "2026-10-27T17:08:23+00:00",
+ "arm": "R1-tile",
+ "frac": 1.0,
+ "classes": [
+  "crushed",
+  "long_scratch",
+  "deposit",
+  "mold",
+  "discoloration",
+  "welded_strand"
+ ],
+ "tile": true,
+ "n_train_images": 76,
+ "train_videos": [
+  "inspection_04",
+  "inspection_05",
+  "inspection_19",
+  "inspection_20",
+  "inspection_22",
+  "inspection_29",
+  "inspection_40",
+  "inspection_47",
+  "old_defect_folder",
+  "old_video_2_20240617",
+  "old_video_3_20240617",
+  "old_video_4_20240617"
+ ],
+ "counts": {
+  "train": {
+   "images": 265,
+   "boxes": 935
+  },
+  "valid": {
+   "images": 72,
+   "boxes": 193
+  },
+  "train_rep_images": 48
+ },
+ "rare_repeat_images": 18
+}

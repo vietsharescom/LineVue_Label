@@ -1,0 +1,36 @@
+{
+ "at": "2026-10-27T12:36:38+00:00",
+ "arm": "R0-full",
+ "frac": 1.0,
+ "classes": [
+  "defect"
+ ],
+ "tile": false,
+ "n_train_images": 85,
+ "train_videos": [
+  "inspection_04",
+  "inspection_05",
+  "inspection_09",
+  "inspection_19",
+  "inspection_20",
+  "inspection_40",
+  "inspection_47",
+  "old_defect_folder",
+  "old_video_1_20240617",
+  "old_video_2_20240617",
+  "old_video_3_20240617",
+  "old_video_4_20240617"
+ ],
+ "counts": {
+  "train": {
+   "images": 85,
+   "boxes": 566
+  },
+  "valid": {
+   "images": 15,
+   "boxes": 172
+  },
+  "train_rep_images": 0
+ },
+ "rare_repeat_images": 0
+}
