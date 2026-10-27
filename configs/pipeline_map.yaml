@@ -63,7 +63,7 @@ tang:
 # KẾ HOẠCH — việc tiếp theo thứ tự (Andy #1761 "đưa vào hệ thống theo dõi không bị quên"). Sửa tay; `progress.py --plan` in ra ở `start`.
 # trang_thai: dang | tiep | cho_andy | sau | xong · việc chưa xong bắt buộc có `ai` + `tiep_theo` (check đỏ nếu thiếu).
 # Dữ liệu / tài liệu đổi (pull CVAT, đóng băng thước, đổi ontology) → xem lại mọi dòng ở đây trong cùng lượt.
-ke_hoach_ngay: "2026-10-26"  # cap nhat SES-20261026-01 (#1865: lo trinh toi deploy D1-D7)
+ke_hoach_ngay: "2026-10-27"  # cap nhat end SES-20261026-02 (FID-019 v1.1 APPROVED, EXP-059 / 060 APPROVED, D6 chia xong + task 45, D9 7/9)
 ke_hoach:
   - {id: K0a, viec: "Class Card / ontology v1.5 (QĐ 119–127)", trang_thai: xong, buoc: [l_class], lien_quan: [FID-018]}
   - {id: K0b, viec: "GT3 v1.3 đóng băng 262 box (task 40)", trang_thai: xong, buoc: [l_good], lien_quan: [FID-018]}
@@ -114,15 +114,15 @@ ke_hoach:
      buoc: [l_stage1], lien_quan: [FID-018, EXP-058], tiep_theo: "sau D3 ô 5 A = PILOT_WITH_DRAFTS (= K7)"}
   - {id: D6, viec: "I-gold vẽ mù = gold `decision` LineVue (FID-019 v1.0 §3.2b E1 — QĐ 149: chia lại `inspection_14` theo khối 120 khung, supersede handover50_v1 → v2, 4 / 4 khối anomaly, I-gold ≥ 15 khối / ≥ 30 ảnh; dry-run V0 khả thi)", trang_thai: dang, ai: "Claude chạy script chia (chỉ manifest) → Andy vẽ mù ~1–1,5 giờ (V3)",
      buoc: [l_valid], lien_quan: [FID-007, FID-019], tiep_theo: "26/10 ĐÃ CHIA + khoá (igold_v1.json 30 ảnh / 15 khối · handover50_v2.json 50 ảnh / 16 khối) · CVAT task 45 (vẽ mù, 0 shape) đã tạo → Andy vẽ nhiều lớp + unsure, tag da_ve_het mỗi khung → linevue_igold_task.py pull --confirm; TRƯỚC ô 16 của D5 và trước mọi kết quả Stage 2"}
-  - {id: D5, viec: "Vòng Stage 1 → Stage 2 — EXP-059 DRAFT (slide 2 ô 7–16: đủ nhãn → v1 trên mọi nhãn đã duyệt → nháp box + mask → đến hạn N → giữ nếu tốt hơn trên gold, FID-007 §3.5) → Phase 1A", trang_thai: sau,
-     ai: "Andy + Claude", buoc: [l_stage1, l_stage2], lien_quan: [FID-006, FID-007, FID-008, EXP-059], tiep_theo: "sau D4 (ô 5 B) + D6 + D9; README EXP-059 v0.2 chờ duyệt; min_gain 0 / max_reads 3 đã chốt (QĐ 149 / 150)"}
+  - {id: D5, viec: "Vòng Stage 1 → Stage 2 — EXP-059 v1.0 APPROVED (QĐ 151; slide 2 ô 7–16: đủ nhãn → v1 trên mọi nhãn đã duyệt → nháp box + mask → đến hạn N → giữ nếu tốt hơn trên gold, FID-007 §3.5) → Phase 1A", trang_thai: sau,
+     ai: "Andy + Claude", buoc: [l_stage1, l_stage2], lien_quan: [FID-006, FID-007, FID-008, EXP-059], tiep_theo: "sau D4 (ô 5 B) + D6 (Andy vẽ task 45) + D9 (CT-088 bước 8); README EXP-059 v1.0 APPROVED (QĐ 151); min_gain 0 / max_reads 3 khoá trong linevue.project.yaml"}
   - {id: D8, viec: "Qwen tại chỗ — EXP-061 DRAFT: benchmark local (giây / ảnh, VRAM) + so box Qwen với GPT P1 + RF-DETR cùng VALID (SRS-P1-002 / 003 / 004, slide 3 ô 2)", trang_thai: cho_andy,
      ai: "Andy duyệt README → Claude (GPU ~30–60 phút, 0 USD)", buoc: [l_qwen_text], lien_quan: [FID-017, FID-018, EXP-041, EXP-061], tiep_theo: "chạy được ngay sau duyệt (GPT P1 VALID đã có từ EXP-054 B1); mở lại K13"}
-  - {id: D9, viec: "Tích hợp pipeline LineVue — FID-019 v1.0 APPROVED (QĐ 150): nguồn nháp gọi model thật + adapter train RF-DETR ô dải cáp + evaluate / keep / rollback + sổ ứng viên + giám sát + lệnh một người dùng (SRS-P1-005 / 006 / 007)", trang_thai: tiep,
-     ai: "Claude code + test", buoc: [l_stage1, l_stage2], lien_quan: [FID-007, FID-008, FID-019], tiep_theo: "song song D3–D4 (độc lập FID-018 §3.5 — nguồn giả / bản thử tới khi ô 5 khoá cấu hình); xong trước D5"}
+  - {id: D9, viec: "Tích hợp pipeline LineVue — FID-019 v1.1 APPROVED (QĐ 150): nguồn nháp gọi model thật + adapter train RF-DETR ô dải cáp + evaluate / keep / rollback + sổ ứng viên + giám sát + lệnh một người dùng (SRS-P1-005 / 006 / 007)", trang_thai: dang,
+     ai: "Claude code + test", buoc: [l_stage1, l_stage2], lien_quan: [FID-007, FID-008, FID-019], tiep_theo: "26/10: 7 / 9 bước xong (CT-088: rfdetr_tiles · linevue_source · stage2_rfdetr_tile · promotion · batch_select · monitor · provenance · khối stage2 khoá); còn bước 8 tích hợp Pipeline + CLI + thuộc tính CVAT, rồi chạy GPU thật; độc lập FID-018 §3.5; xong trước D5"}
   - {id: D10, viec: "Cập nhật truy vết SRS (P1-002…007 đang ghi 'chưa làm' dù đã có EXP) trước bàn giao", trang_thai: sau, ai: "Claude → Andy duyệt",
      buoc: [l_data], lien_quan: [], tiep_theo: "trước D7"}
-  - {id: D7, viec: "Test bàn giao ~50 ảnh (QĐ 65) — EXP-060 DRAFT: pipeline khoá chạy MỘT LẦN trên ảnh chọn mù từ test (inspection_14), kiểm bằng mắt + P / R cấp ảnh → DEPLOY", trang_thai: sau,
+  - {id: D7, viec: "Test bàn giao ~50 ảnh (QĐ 65) — EXP-060 v1.0 APPROVED (QĐ 151): pipeline khoá chạy MỘT LẦN trên handover50_v2 (50 ảnh / 16 khối), acceptance test = rubric đếm của người + vẽ mù 10 ảnh + bảng khối → DEPLOY", trang_thai: sau,
      ai: "Claude chạy · Andy kiểm", buoc: [l_valid], lien_quan: [FID-009, FID-011, EXP-060], tiep_theo: "cuối cùng; I-handover = handover50_v2 chia theo khối (QĐ 149, EXP-060 v0.2 §2.1); ngày deploy chưa chốt (PA-042)"}
   - {id: K11, viec: "Alias tầng 2 — fuzzy (sai chính tả / tên gần giống) trong class_card.normalize_name", trang_thai: sau, ai: "Claude",
      buoc: [l_names], lien_quan: [FID-018, EXP-053],
