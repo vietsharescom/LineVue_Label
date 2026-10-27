@@ -191,9 +191,24 @@ def cvat_points_mask(points, h: int, w: int):
     return m
 
 
+HINT_ATTRS = ("ten_goi_y", "needs_review", "nguon")   # FID-019 v1.1 §3.4 `push` — chi khi nhap co khoa tuy chon
+UNSUPPORTED = "chua_ho_tro"                          # H24: box lop chua bat nhap -> hien, needs_review, KHONG top-3
+
+
+def _hint_attrs(d) -> dict:
+    if not any(k in d for k in OPTIONAL_DRAFT_KEYS):
+        return {}
+    if d["class_id"] == REGION and d.get("needs_review"):
+        ten = UNSUPPORTED
+    else:
+        ten = "; ".join(f"{t['class_id']} {float(t['p']):.2f}" for t in d.get("ten_goi_y") or [])
+    return {"ten_goi_y": ten, "needs_review": "true" if d.get("needs_review") else "false", "nguon": str(d.get("nguon") or "")}
+
+
 def cvat_shapes(drafts, frame_of: dict) -> list:
     """Nhap -> shape CVAT (dict trung tinh SDK): co mask -> 'mask', khong -> 'rectangle'. Chi annotation_id +
-    annotation_source di len CVAT (KHONG co injected_error, KHONG model / score — nguoi sua khong thay)."""
+    annotation_source di len CVAT (KHONG co injected_error, KHONG model / score — nguoi sua khong thay).
+    FID-019 v1.1: nhap co goi y ten -> them `ten_goi_y` (top-3 + diem; lop chua bat -> `chua_ho_tro`) · `needs_review` · `nguon`."""
     out = []
     for d in drafts:
         if d.get("mask_rle"):
@@ -203,7 +218,7 @@ def cvat_shapes(drafts, frame_of: dict) -> list:
             typ, pts = "rectangle", [float(x), float(y), float(x + w), float(y + h)]
         out.append({"frame": frame_of[d["image_id"]], "label": REGION_LABEL if d["class_id"] == REGION else d["class_id"],
                     "type": typ, "points": pts, "rotation": 0.0,
-                    "attributes": {"annotation_id": d["annotation_id"], "annotation_source": "model_draft"}})
+                    "attributes": {"annotation_id": d["annotation_id"], "annotation_source": "model_draft", **_hint_attrs(d)}})
     return out
 
 
@@ -255,7 +270,11 @@ def from_cvat(batch: dict, drafts, shapes, image_of: dict, sizes: dict, dv: dict
             src = "draft_accepted" if same else "draft_edited"
         seen.add(aid)
         unit = (batch["units"].get(img) or [None])[0]
-        labels.append({"annotation_id": aid, "project_id": None, "image_id": img, "unit_id": unit, "class_id": s["label"],
+        hint = {k: d[k] for k in OPTIONAL_DRAFT_KEYS if k in d} if d else {}
+        extra = {"draft_hint": hint} if hint else {}                   # FID-019 §4 (i): round-trip top-3 / OBB khong mat
+        if "needs_review" in (s.get("attributes") or {}):
+            extra["needs_review_cvat"] = str(s["attributes"]["needs_review"]).lower() == "true"
+        labels.append({**extra,"annotation_id": aid, "project_id": None, "image_id": img, "unit_id": unit, "class_id": s["label"],
                        "definition_version": dv[s["label"]], "bbox": box,
                        "mask_rle": encode_rle(m) if m is not None else None,
                        "mask_status": "verified" if m is not None else "unknown",
@@ -457,10 +476,13 @@ def record_enough(store, statelog, class_id: str, definition_version: int, repor
 
 
 # ----------------------------------------------------------------------------- CVAT I/O (kiem that o buoc thu, khong unit test)
-def cvat_labels_spec(classes, region=False):
+def cvat_labels_spec(classes, region=False, hints=False):
     """Nhan task: moi lop 1 label 'any' (annotation_id text + annotation_source select) + tag lvl_checklist (1 thuoc tinh / lop).
-    region=True (v1.2 §3.10c): them label `vung_nghi` cho nhap khong lop — KHONG co o checklist (khong phai lop du an)."""
+    region=True (v1.2 §3.10c): them label `vung_nghi` cho nhap khong lop — KHONG co o checklist (khong phai lop du an).
+    hints=True (FID-019 v1.1 §3.4): them `ten_goi_y` (text) · `needs_review` (select) · `nguon` (text)."""
     attrs = [("annotation_id", "text", [""]), ("annotation_source", "select", ["model_draft", *SOURCES])]
+    if hints:
+        attrs += [("ten_goi_y", "text", [""]), ("needs_review", "select", ["false", "true"]), ("nguon", "text", [""])]
     labs = [{"name": c, "type": "any", "attributes": attrs} for c in classes]
     if region:
         labs.append({"name": REGION_LABEL, "type": "any", "attributes": attrs})
@@ -474,7 +496,8 @@ def push_task(client, name: str, image_paths: list, classes, shapes) -> dict:
     from cvat_sdk.core.proxies.tasks import ResourceType
     labs = [models.PatchedLabelRequest(name=l["name"], type=l["type"], attributes=[
         models.AttributeRequest(name=n, mutable=True, input_type=t, default_value=v[0], values=v) for n, t, v in l["attributes"]])
-        for l in cvat_labels_spec(classes, region=any(s["label"] == REGION_LABEL for s in shapes))]
+        for l in cvat_labels_spec(classes, region=any(s["label"] == REGION_LABEL for s in shapes),
+                                  hints=any("needs_review" in s["attributes"] for s in shapes))]
     task = client.tasks.create_from_data(spec=models.TaskWriteRequest(name=name, labels=labs), resource_type=ResourceType.LOCAL,
                                          resources=[str(p) for p in image_paths],
                                          data_params={"image_quality": 100, "sorting_method": "predefined"})

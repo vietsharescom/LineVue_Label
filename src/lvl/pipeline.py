@@ -18,7 +18,7 @@ import uuid
 from datetime import datetime, timezone
 from pathlib import Path
 
-from . import data_roles, decide, stage1, stage2
+from . import batch_select, data_roles, decide, monitor, promotion, provenance, stage1, stage2
 from .store import ProjectStore, StateLog, StoreError, _Lock, sha256_file
 
 PIPELINE_VERSION = "lvl-pipeline-v1"
@@ -28,6 +28,8 @@ EXPERT_DIR = "labels/expert_import"
 EXCLUDED_REL = "labels/excluded_from_train.json"               # v1.1 §3.9f — append-only, khong xoa dong
 STAGE1_STATES = ("STAGE1_WITH_DRAFTS", "STAGE1_FROM_SCRATCH")
 MODEL_DECISIONS = ("MODEL_KEPT", "MODEL_REJECTED", "MODEL_INCONCLUSIVE", "NO_VALID_BASELINE")
+MONITOR_LOG = "pipeline/monitor.jsonl"                         # FID-019 §3.6 — moi lo mot dong (noi tiep)
+STOP_AFTER = 2                                                 # FID-019 §3.4 luat dung: 2 vong lien tiep REJECTED / INCONCLUSIVE
 
 
 class PipelineError(ValueError):
@@ -226,9 +228,15 @@ class LineVueStage0Source:
 
 # ----------------------------------------------------------------------------- pipeline
 class Pipeline:
-    def __init__(self, store: ProjectStore, statelog: StateLog, cfg: dict):
-        self.store, self.log, self.cfg = store, statelog, cfg
+    def __init__(self, store: ProjectStore, statelog: StateLog, cfg: dict, stage2_cfg: dict = None):
+        """stage2_cfg = khoi `stage2` da kiem (promotion.load_cfg) — co thi o 16 di qua so ung vien + tran doc (FID-019)."""
+        self.store, self.log, self.cfg, self.s2 = store, statelog, cfg, stage2_cfg
         self.runs = RunLog(store)
+
+    def _need_s2(self, step):
+        if self.s2 is None:
+            raise PipelineError(f"{step}: du an khong co khoi stage2 trong project.yaml (FID-019 §3.5b)")
+        return self.s2
 
     # ---------------------------------------------------------------- khung chay chung §3.4
     def _class_state(self, class_id):
@@ -355,6 +363,12 @@ class Pipeline:
                 off = [c for c in cls if not self._enabled(c, mid)]
                 if off:
                     raise Blocked(f"draft: model {mid} chua enable cho {off} — chi chay che do thu (trial + --by + ly do)")
+            pv = (getattr(source, "meta", None) or {}).get("provenance")
+            if pv:                                                   # FID-019 §3.7: thieu truong -> tu choi dung artefact
+                try:
+                    provenance.load(pv, "draft_source")
+                except (provenance.ProvenanceError, OSError, ValueError) as e:
+                    raise Blocked(f"draft: provenance nguon nhap khong dung duoc ({e})") from e
             raw, meta = source.drafts(b, cls)
             dv = {c["class_id"]: c["definition_version"] for c in self.cfg["classes"]}
             out = stage1.prepare_drafts(b, raw, modes, meta, dv)
@@ -383,11 +397,21 @@ class Pipeline:
     def task_name(self, batch_id):
         return f"{self.store.project_id}-{batch_id}"
 
-    def push(self, batch_id, client, image_paths: dict, by, classes=None):
+    def _canary(self, batch_id):
+        return {i for i, d in batch_select.ledger(self.store).items() if "canary" in d["roles"] and d.get("batch_id") == batch_id}
+
+    def push(self, batch_id, client, image_paths: dict, by, classes=None, blind=()):
         """image_paths {image_id: duong dan}. Ten task <project>-<batch>; co task trung ten -> dung lai (chong tao trung khi timeout).
-        classes = pham vi lop cua lo (mac dinh moi lop du an; pilot 1 lop — Q1 = A); checklist chi gom cac lop nay."""
+        classes = pham vi lop cua lo (mac dinh moi lop du an; pilot 1 lop — Q1 = A); checklist chi gom cac lop nay.
+        FID-019 §3.4: anh `blind` + canary cua lo (so vai tro) day KHONG nhap (ve mu); nhap cua ung vien SHADOW -> blocked."""
+        blind = set(blind or ()) | self._canary(batch_id)
+
         def f():
             b, d = self._batch(batch_id), self._drafts(batch_id)
+            mid = self.store.read_json("data", f"drafts/{batch_id}.json").get("model_id")
+            if mid and promotion.is_shadow(self.store, mid):
+                raise Blocked(f"push: nhap cua ung vien SHADOW {mid} — chi luu so, khong hien cho nguoi (QD 149)")
+            d = [x for x in d if x["image_id"] not in blind]
             order = sorted(b["images"])
             frame_of = {i: k for k, i in enumerate(order)}
             name = self.task_name(batch_id)
@@ -408,10 +432,12 @@ class Pipeline:
                 rec = {**stage1.push_task(client, name, [image_paths[i] for i in order], cls, stage1.cvat_shapes(d, frame_of)),
                        "reused": False}
             rec.update(task_name=name, frame_of=frame_of, classes=cls)
+            if blind:
+                rec["blind"] = sorted(blind)
             p = self.store.write_json("reports", f"pipeline/cvat/{batch_id}.json", rec)
-            return {"task_id": rec["task_id"], "reused": rec["reused"], "_outputs": [p]}
+            return {"task_id": rec["task_id"], "reused": rec["reused"], "n_blind": len(blind), "_outputs": [p]}
         return self.run("push", f, inputs={"batch_id": batch_id, "drafts": self._sha("data", f"drafts/{batch_id}.json"),
-                                           "classes": sorted(classes or [])}, by=by)
+                                           "classes": sorted(classes or []), "blind": sorted(blind)}, by=by)
 
     def _sha(self, kind, rel):
         p = self.store.path(kind, rel)
@@ -427,7 +453,8 @@ class Pipeline:
             got = stage1.pull_task(client, rec["task_id"])
             image_of = {v: k for k, v in rec["frame_of"].items()}
             dv = {c["class_id"]: c["definition_version"] for c in self.cfg["classes"]}
-            d = [x for x in d if x["class_id"] in rec["classes"] or x["class_id"] == stage1.REGION]
+            d = [x for x in d if (x["class_id"] in rec["classes"] or x["class_id"] == stage1.REGION)
+                 and x["image_id"] not in set(rec.get("blind", []))]               # anh ve mu: nhap khong len CVAT -> khong 'deleted'
             out = stage1.from_cvat(b, d, got["shapes"], image_of, sizes, dv, by)
             cl = stage1.Checklist(list(b["images"]), rec["classes"])
             cl.from_tags(got["tags"], image_of, by)
@@ -664,8 +691,13 @@ class Pipeline:
         v1.1: su kien ghi model_origin (pipeline / experiment) + keep_scope / model_quality_claim (vd pipeline_pilot /
         development_evidence_only) de khong doc nham thanh duyet model san xuat.
         v1.2 §3.10a (P28): purpose = keep_candidate (chi gold_dev) | final_evaluate (chi gold_final, mot lan / cau hinh khoa);
-        sai -> blocked; final_evaluate ghi GOLD_FINAL_SCORED (moi lan cham deu ghi)."""
+        sai -> blocked; final_evaluate ghi GOLD_FINAL_SCORED (moi lan cham deu ghi).
+        FID-019 (du an co khoi stage2): cong lay tu project.yaml (cfg truyen vao phai trung hoac rong), ung vien phai co trong so
+        ung vien, mot lan doc / ung vien, het tran -> MAX_READS_REACHED + blocked (promotion.evaluate)."""
         self._need_person(by, reason)
+        if self.s2 is not None and cfg and any(cfg.get(k) != self.s2[k] for k in stage2.REQUIRED_CFG):
+            raise PipelineError(f"keep: cong khoa trong project.yaml stage2 ({ {k: self.s2[k] for k in stage2.REQUIRED_CFG} }) — "
+                                f"khong doi qua tham so")
 
         def f():
             gold_use = None
@@ -674,8 +706,15 @@ class Pipeline:
                     gold_use = data_roles.check_gold_use(self.log, purpose, gold_role, gold_version, config_hash=config_hash)
                 except data_roles.RolesError as e:
                     raise Blocked(f"keep: {e}") from e
-            res = stage2.evaluate_keep(self.store, cfg=cfg, frames=frames, candidate=candidate, current=current,
-                                       class_groups=class_groups, reason=reason, n_boot=n_boot)
+            if self.s2 is not None:
+                try:
+                    res = promotion.evaluate(self.store, self.log, self.s2, candidate=candidate, current=current, frames=frames,
+                                             class_groups=class_groups, reason=reason, by=by, n_boot=n_boot)
+                except promotion.PromotionError as e:
+                    raise Blocked(f"keep: {e}") from e
+            else:
+                res = stage2.evaluate_keep(self.store, cfg=cfg, frames=frames, candidate=candidate, current=current,
+                                           class_groups=class_groups, reason=reason, n_boot=n_boot)
             rec = self._model_record(candidate["model_id"]) or {}
             extra = {"model_origin": rec.get("origin", "pipeline"), "keep_scope": scope, "model_quality_claim": claim,
                      "keep_purpose": purpose, "gold_role": gold_role, "gold_version": gold_version,
@@ -683,8 +722,13 @@ class Pipeline:
             ev = stage2.record_keep(self.store, self.log, res, by, extra=extra)
             if purpose == "final_evaluate":
                 data_roles.record_final_scored(self.log, gold_version, config_hash, ev["hash"], by, reason)
-            return {"outcome": res["outcome"], "classes": {k: v.get("status") for k, v in res.get("classes", {}).items()},
-                    "event": ev["hash"], "model_origin": extra["model_origin"]}
+            out = {"outcome": res["outcome"], "classes": {k: v.get("status") for k, v in res.get("classes", {}).items()},
+                   "event": ev["hash"], "model_origin": extra["model_origin"]}
+            if self.s2 is not None:                                    # FID-019 §3.5b ba trang thai (lop: chua bat lop nao)
+                st = promotion.statuses(res, pipeline_ok=res["outcome"] != "NO_VALID_BASELINE")
+                out.update(candidate_model_status=st["candidate_model_status"], class_enablement=st["class_enablement"],
+                           not_validated_for_class=st["not_validated_for_class"])
+            return out
         return self.run("keep", f, inputs={"candidate": candidate["model_id"], "reason": reason, "scope": scope}, by=by)
 
     def enable(self, class_id, model_id, timing: dict, by, reason):
@@ -723,6 +767,132 @@ class Pipeline:
                                    "evidence": [{"path": str(p.relative_to(self.store.root)).replace("\\", "/"), "sha256": sha256_file(p)}]})
             return {"event": ev["hash"], "_outputs": [p]}
         return self.run("import_experiment", f, inputs={"exp": exp_id, "kind": kind, "payload": _h(payload)}, by=by)
+
+    # ---------------------------------------------------------------- FID-019 v1.1 §3.4 / §3.6 / §3.7 (LineVue, khoi stage2)
+    def select(self, batch_id, rows, images, protected, *, round_no, seed, excluded_ids, train_count_by_video, by,
+               targeted=None, reserve_n=0, unit_roles=None):
+        """Chon lo Stage 1 (batch_select: vong 1 ngau nhien phan tang video, targeted <= 30 % tu vong 2, canary) -> so vai tro
+        -> `batch` (check_batch chan gold / test). rows = manifest; images {image_id: {sha256, split, units}} cho check_batch."""
+        cb = self._need_s2("select")["batch"]
+
+        def f():
+            try:
+                sel = batch_select.select_batch(rows, round_no=round_no, n=cb["size"], n_canary=cb["canary_per_batch"], seed=seed,
+                                                excluded_ids=excluded_ids, train_count_by_video=train_count_by_video,
+                                                targeted=targeted, targeted_max_frac=cb["targeted_max_frac"], reserve_n=reserve_n)
+            except batch_select.BatchError as e:
+                raise Blocked(f"select: {e}") from e
+            ids = {x["image_id"] for x in sel["batch"]}
+            have = {i for i, d in batch_select.ledger(self.store).items() if d.get("batch_id") == batch_id and "batch" in d["roles"]}
+            if have and have != ids:                                    # ghi so do dang -> nguoi kiem, khong tu sua
+                raise PipelineError(f"select: so vai tro co lo {batch_id} voi {len(have)} anh khac lua chon — kiem so roi dat batch_id moi")
+            if not have:
+                batch_select.record_batch(self.store, batch_id, sel, by)
+            p = self.store.write_json("data", f"batches/{batch_id}.selection.json", sel)
+            return {"n": len(sel["batch"]), "n_canary": sum(1 for x in sel["batch"] if x.get("canary")),
+                    "n_targeted": sel["n_targeted"], "videos": sel["videos"], "_outputs": [p]}
+        r = self.run("select", f, inputs={"batch_id": batch_id, "rows": _h(rows), "round": round_no, "seed": seed,
+                                          "excluded": _h(sorted(excluded_ids)), "targeted": _h(targeted or []), "reserve": reserve_n},
+                     by=by)
+        chosen = self.store.read_json("data", f"batches/{batch_id}.selection.json")["batch"]
+        miss = [x["image_id"] for x in chosen if x["image_id"] not in images]
+        if miss:
+            raise PipelineError(f"select: thieu thong tin anh (sha256 / split / units) cho {miss[:5]}")
+        b = self.batch(batch_id, {x["image_id"]: images[x["image_id"]] for x in chosen}, protected, by, unit_roles)
+        return {**r, "batch": b}
+
+    def register(self, model_id, *, hypothesis, detector_version, classifier_version, prov: dict, by):
+        """Dang ky ung vien TRUOC khi doc gold + ghi provenance.json cua model (thieu truong -> tu choi). Tran het -> shadow."""
+        s2 = self._need_s2("register")
+        self._need_person(by, hypothesis)
+
+        def f():
+            rec = self._model_record(model_id)
+            if rec is None:
+                raise Blocked(f"register: chua co record model {model_id} (train / import_model truoc)")
+            if prov.get("model_id") != model_id or prov.get("weights_sha256") != rec.get("weights_sha256"):
+                raise Blocked("register: provenance khong khop model (model_id / weights_sha256)")
+            if prov.get("detector_version") != detector_version:
+                raise Blocked("register: provenance detector_version khac tham so")
+            _, fam, ver = model_id.split("/")
+            try:
+                p = provenance.write(self.store.path("models", f"stage2/{fam}/{ver}/provenance.json"),
+                                     provenance.build("model", **{k: v for k, v in prov.items() if k != "kind"}))
+                status = promotion.register(self.store, self.log, s2, model_id=model_id, hypothesis=hypothesis,
+                                            detector_version=detector_version, classifier_version=classifier_version, by=by)
+            except (provenance.ProvenanceError, promotion.PromotionError) as e:
+                raise Blocked(f"register: {e}") from e
+            return {"model_id": model_id, "status": status, "_outputs": [p]}
+        return self.run("register", f, inputs={"model": model_id, "hyp": hypothesis, "prov": _h(prov)}, by=by)
+
+    def rollback(self, by, reason):
+        """Tra active_model ve model giu truoc (su kien MODEL_ROLLBACK; khong xoa model, khong dong nhan nguoi da duyet)."""
+        self._need_person(by, reason)
+
+        def f():
+            try:
+                return promotion.rollback(self.log, by, reason)
+            except promotion.PromotionError as e:
+                raise Blocked(str(e)) from e
+        return self.run("rollback", f, inputs={"active": stage2.active_model(self.log), "n_events": len(self.log.events),
+                                               "reason": reason}, by=by)
+
+    def _monitor_rows(self):
+        p = self.store.path("reports", MONITOR_LOG)
+        return [json.loads(x) for x in p.read_text(encoding="utf-8").splitlines() if x.strip()] if p.exists() else []
+
+    def monitor(self, batch_id, per_image, by, safety_flags=None):
+        """§3.6: so lo (batch_stats) noi vao so giam sat + drift so lo dau + safety trigger. Cung lo hai lan -> loi (khong ghi de)."""
+        cm = self._need_s2("monitor")["monitor"]
+
+        def f():
+            rows = self._monitor_rows()
+            if any(r["batch_id"] == batch_id for r in rows):
+                raise PipelineError(f"monitor: lo {batch_id} da ghi so giam sat — khong ghi de")
+            try:
+                s = monitor.batch_stats(per_image)
+                saf = monitor.safety(safety_flags or {})
+                dr = monitor.drift([r["stats"] for r in rows] + [s], cm)
+            except monitor.MonitorError as e:
+                raise Blocked(f"monitor: {e}") from e
+            p = self.store.path("reports", MONITOR_LOG)
+            p.parent.mkdir(parents=True, exist_ok=True)
+            with p.open("a", encoding="utf-8") as fh:
+                fh.write(json.dumps({"batch_id": batch_id, "at": _now(), "by": by, "stats": s, "safety": saf, "drift": dr},
+                                    ensure_ascii=False) + "\n")
+            return {"stats": s, "safety": saf, "drift": dr,
+                    "manual_first": saf["manual_first_now"] or dr["manual_first_next_batch"]}
+        return self.run("monitor", f, inputs={"batch_id": batch_id, "per_image": _h(per_image), "flags": _h(safety_flags or {})},
+                        by=by)
+
+    def stop_check(self):
+        """§3.4 luat dung: STOP_AFTER quyet dinh pipeline lien tiep REJECTED / INCONCLUSIVE hoac MAX_READS_REACHED -> tam dung,
+        can nguoi ghi stop_reason (het_gold / du_lieu_khong_cai_thien / het_loi_ich_cong). Khong ket luan 'bao hoa'."""
+        dec = [e["to"] for e in self.log.events if e.get("to") in MODEL_DECISIONS and e.get("origin", "pipeline") == "pipeline"]
+        why = []
+        if any(e.get("to") == "MAX_READS_REACHED" for e in self.log.events):
+            why.append("MAX_READS_REACHED")
+        if len(dec) >= STOP_AFTER and all(x in ("MODEL_REJECTED", "MODEL_INCONCLUSIVE") for x in dec[-STOP_AFTER:]):
+            why.append(f"{STOP_AFTER} quyet dinh lien tiep {dec[-STOP_AFTER:]}")
+        rec = next((e for e in reversed(self.log.events) if e.get("to") == "PIPELINE_PAUSED"), None)
+        return {"paused": bool(why), "why": why, "stop_reason": rec.get("stop_reason") if rec else None}
+
+    STOP_REASONS = ("het_gold", "du_lieu_khong_cai_thien", "het_loi_ich_cong")
+
+    def stop(self, stop_reason, by, reason):
+        """Nguoi ghi ly do tam dung khi luat dung bat (su kien PIPELINE_PAUSED, khong doi trang thai lop)."""
+        self._need_person(by, reason)
+        if stop_reason not in self.STOP_REASONS:
+            raise PipelineError(f"stop_reason phai thuoc {self.STOP_REASONS}")
+
+        def f():
+            chk = self.stop_check()
+            if not chk["paused"]:
+                raise Blocked("stop: luat dung chua bat (FID-019 §3.4)")
+            ev = self.log._append({"class_id": None, "definition_version": None, "from": None, "to": "PIPELINE_PAUSED",
+                                   "kind": "STAGE2_STOP", "by": by, "stop_reason": stop_reason, "reason": reason, "why": chk["why"]})
+            return {"event": ev["hash"], "why": chk["why"]}
+        return self.run("stop", f, inputs={"stop_reason": stop_reason, "n_events": len(self.log.events)}, by=by)
 
     def due(self, triggers: dict):
         """o 15: nhan moi / SUA LAI sau lan train gan nhat (khoa annotation_id + label_revision). Chi doc, khong doi trang thai."""
@@ -766,10 +936,16 @@ class Pipeline:
             pulled = self.store.path("data", f"{stage1.REVIEWED_DIR}/{bid}.json").exists()
             cvat.append({"batch_id": bid, "task_id": self.store.read_json("reports", f"pipeline/cvat/{p.name}")["task_id"],
                          "pulled": pulled})
-        return {"project": {"project_id": self.store.project_id, "n_classes": len(self.cfg["classes"]), "n_events": len(self.log.events),
-                            "recovery_required": [{"step": r["step"], "class_id": r.get("class_id"), "run_id": r["run_id"]} for r in pending],
-                            "run_outcomes": self.run_outcomes(), "data_roles": data_roles.summary(self.log)},
-                "classes": rows, "models": models, "experiment": exper, "cvat_tasks": cvat}
+        out = {"project": {"project_id": self.store.project_id, "n_classes": len(self.cfg["classes"]), "n_events": len(self.log.events),
+                           "recovery_required": [{"step": r["step"], "class_id": r.get("class_id"), "run_id": r["run_id"]} for r in pending],
+                           "run_outcomes": self.run_outcomes(), "data_roles": data_roles.summary(self.log)},
+               "classes": rows, "models": models, "experiment": exper, "cvat_tasks": cvat}
+        if self.s2 is not None:                                         # FID-019: so ung vien + tran doc + luat dung
+            out["stage2"] = {"active_model": stage2.active_model(self.log), "gold_reads": promotion.budget(self.store, self.s2),
+                             "candidates": {k: v["status"] for k, v in promotion.candidates(self.store).items() if k != "__classifier__"},
+                             "classifier_locked": promotion.active_classifier(self.store), "stop": self.stop_check(),
+                             "monitor_batches": len(self._monitor_rows())}
+        return out
 
     def next_step(self, class_id, st, reviewed):
         """Buoc tiep tu MAY TRANG THAI + dieu kien (khong tu su kien cuoi)."""
@@ -811,7 +987,8 @@ def open_project(project_id, root=None):
     cfg_raw = yaml.safe_load((root / "configs" / "projects" / f"{project_id}.project.yaml").read_text(encoding="utf-8"))
     store = ProjectStore(root / "projects", project_id)
     cfg = store.load_config(cfg_raw)
-    return Pipeline(store, StateLog(store, cfg), cfg)
+    s2 = promotion.load_cfg(cfg_raw) if "stage2" in cfg_raw else None          # FID-019 §3.5b: khoi stage2 khoa -> kiem ngay
+    return Pipeline(store, StateLog(store, cfg), cfg, stage2_cfg=s2)
 
 
 def _print_status(s):
@@ -836,10 +1013,24 @@ def _print_status(s):
     print("MUC THI NGHIEM (khong mo cong): " + (", ".join(f"{e['exp_id']} {e['to']}" for e in s["experiment"]) or "chua nhap"))
     for t in s["cvat_tasks"]:
         print(f"CVAT lo {t['batch_id']}: task {t['task_id']} — {'da pull' if t['pulled'] else 'CHO Andy sua'}")
+    s2 = s.get("stage2")
+    if s2:
+        g, st = s2["gold_reads"], s2["stop"]
+        print(f"STAGE 2: active_model {s2['active_model'] or '-'} · doc gold {g['used']} / {g['max']} · classifier khoa "
+              f"{s2['classifier_locked'] or '-'} · ung vien " + (", ".join(f"{k} {v}" for k, v in s2["candidates"].items()) or "-")
+              + f" · lo giam sat {s2['monitor_batches']}")
+        if st["paused"]:
+            print(f"  !! TAM DUNG (luat dung): {'; '.join(st['why'])} — stop_reason: {st['stop_reason'] or 'CHUA GHI (lenh stop)'}")
 
 
-def make_source(spec):
-    """Tham so JSON -> nguon nhap: {"type": "stored_sam3", "files": {lop: tep}, "meta": {...}} | {"type": "linevue_stage0"}."""
+def make_source(spec, project_cfg=None):
+    """Tham so JSON -> nguon nhap: {"type": "stored_sam3", "files": {lop: tep}, "meta": {...}} | {"type": "linevue_stage0"} |
+    {"type": "linevue", ...spec linevue_models.build} (FID-019 D9 buoc 9 — nap model that, GPU; tra (nguon, unload))."""
+    if spec["type"] == "linevue":
+        from . import linevue_models
+        src, desc, unload = linevue_models.build(spec, project_cfg or {})
+        src.unload, src.describe = unload, desc
+        return src
     if spec["type"] == "stored_sam3":
         return StoredSam3Source(spec["files"], spec["meta"])
     if spec["type"] == "linevue_stage0":
@@ -858,12 +1049,23 @@ def _sets(protected):
 
 
 STEPS = ("status", "init", "decide", "batch", "draft", "push", "pull", "import_expert", "enough", "enable", "import_experiment", "due",
-         "import_model", "exclude", "release", "cancel", "roles", "lock", "downgrade", "gate")
+         "import_model", "exclude", "release", "cancel", "roles", "lock", "downgrade", "gate",
+         "select", "train", "register", "keep", "rollback", "monitor", "stop")          # FID-019 v1.1 §3.4
+
+
+def make_adapter(pl, spec):
+    """Tham so JSON -> adapter train: {"type": "rfdetr_tile", "image_paths", "sizes", "crops", "negatives"} (FID-019 §3.4 `train`)."""
+    if spec.get("type") != "rfdetr_tile":
+        raise PipelineError(f"adapter la: {spec.get('type')} (CLI chi co rfdetr_tile; adapter khac goi qua Python)")
+    from .stage2_rfdetr_tile import RFDetrTileAdapter
+    labs, _ = pl.labels()
+    return RFDetrTileAdapter(pl.store, labs, spec["image_paths"], {k: tuple(v) for k, v in spec["sizes"].items()},
+                             {k: list(v) for k, v in spec["crops"].items()}, negatives=spec.get("negatives", ()))
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(prog="python -m lvl.pipeline", description="Pipeline mot nguoi dung LVL (FID-008). train / keep "
-                                 "goi qua Python (adapter GPU + bang cham gold — README EXP P12).")
+    ap = argparse.ArgumentParser(prog="python -m lvl.pipeline", description="Pipeline mot nguoi dung LVL (FID-008 + FID-019). keep "
+                                 "nhan bang dem (tp, fp, fn) theo khung da cham san (--args); train qua CLI chi adapter rfdetr_tile.")
     ap.add_argument("project")
     ap.add_argument("step", choices=STEPS)
     ap.add_argument("--args", help="tep JSON tham so buoc")
@@ -886,13 +1088,20 @@ def main(argv=None):
         elif a.step == "batch":
             r = pl.batch(g["batch_id"], g["images"], _sets(g["protected"]), a.by, g.get("unit_roles"))
         elif a.step == "draft":
-            r = pl.draft(g["batch_id"], make_source(g["source"]), a.by, inject_rate=g.get("inject_rate", 0.0), seed=g.get("seed", 0),
-                         sizes=sizes, trial=g.get("trial", False), reason=g.get("reason", ""), inject_kinds=g.get("inject_kinds"))
+            import yaml
+            raw = yaml.safe_load((Path(__file__).resolve().parents[2] / "configs" / "projects" / f"{a.project}.project.yaml")
+                                 .read_text(encoding="utf-8"))
+            src = make_source(g["source"], raw)
+            try:
+                r = pl.draft(g["batch_id"], src, a.by, inject_rate=g.get("inject_rate", 0.0), seed=g.get("seed", 0),
+                             sizes=sizes, trial=g.get("trial", False), reason=g.get("reason", ""), inject_kinds=g.get("inject_kinds"))
+            finally:
+                getattr(src, "unload", lambda: None)()
         elif a.step in ("push", "pull"):
             from .cvat_client import connect
             client, org, ver = connect()
             if a.step == "push":
-                r = pl.push(g["batch_id"], client, g["image_paths"], a.by, classes=g.get("classes"))
+                r = pl.push(g["batch_id"], client, g["image_paths"], a.by, classes=g.get("classes"), blind=g.get("blind", ()))
             else:
                 r = pl.pull(g["batch_id"], client, sizes, a.by, timing=g.get("timing"), recover=a.recover)
             r = {**r, "cvat_org": org, "cvat_server": ver}
@@ -921,6 +1130,29 @@ def main(argv=None):
             r = pl.cancel(g["run_id"], a.by, g["reason"], delete=g.get("delete", ()), logs=g.get("logs", ()))
         elif a.step in ("exclude", "release"):
             r = getattr(pl, a.step)(g["image_id"], a.by, g["reason"])
+        elif a.step == "select":
+            r = pl.select(g["batch_id"], g["rows"], g["images"], _sets(g["protected"]), round_no=g["round"], seed=g["seed"],
+                          excluded_ids=g["excluded_ids"], train_count_by_video=g.get("train_count_by_video", {}), by=a.by,
+                          targeted=[tuple(x) for x in g.get("targeted", [])], reserve_n=g.get("reserve_n", 0),
+                          unit_roles=g.get("unit_roles"))
+        elif a.step == "train":
+            r = pl.train(make_adapter(pl, g["adapter"]), images=g["images"], protected=_sets(g["protected"]),
+                         buffer_frames=g["buffer_frames"], pretrain=g["pretrain"], family=g["family"], seed=g["seed"],
+                         config=g["config"], by=a.by, client_project=g.get("client_project", True))
+        elif a.step == "register":
+            r = pl.register(g["model_id"], hypothesis=g["hypothesis"], detector_version=g["detector_version"],
+                            classifier_version=g["classifier_version"], prov=g["provenance"], by=a.by)
+        elif a.step == "keep":
+            r = pl.keep(cfg=g.get("cfg"), frames=g["frames"], candidate=g["candidate"], current=g.get("current"),
+                        class_groups=g["class_groups"], reason=g["reason"], by=a.by, n_boot=g.get("n_boot", 2000),
+                        scope=g.get("scope"), claim=g.get("claim"), purpose=g.get("purpose"), gold_role=g.get("gold_role"),
+                        gold_version=g.get("gold_version"), config_hash=g.get("config_hash"))
+        elif a.step == "rollback":
+            r = pl.rollback(a.by, g["reason"])
+        elif a.step == "monitor":
+            r = pl.monitor(g["batch_id"], g["per_image"], a.by, safety_flags=g.get("safety"))
+        elif a.step == "stop":
+            r = pl.stop(g["stop_reason"], a.by, g["reason"])
         else:
             r = pl.due(g.get("triggers", {}))
     except Blocked as e:

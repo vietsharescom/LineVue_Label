@@ -60,7 +60,7 @@ def _reg_append(store, row):
 
 
 def candidates(store) -> dict:
-    """{model_id: {..., status: registered | shadow | evaluated}} — dong cuoi moi model quyet dinh."""
+    """{model_id: {..., status: registered | shadow | evaluating | evaluated}} — dong cuoi moi model quyet dinh."""
     out = {}
     for r in _reg_rows(store):
         out[r["model_id"]] = {**out.get(r["model_id"], {}), **r}
@@ -113,12 +113,14 @@ def evaluate(store, statelog, cfg, *, candidate, current, frames, class_groups, 
         raise PromotionError(f"{mid} chua dang ky trong so ung vien — khong doc gold")
     if reg["status"] == "shadow":
         raise PromotionError(f"{mid} la ung vien SHADOW (sau MAX_READS_REACHED) — khong doc gold, khong promote")
-    if reg["status"] == "evaluated":
-        raise PromotionError(f"{mid} da doc gold mot lan — khong doc lai (cach dem khong phu thuoc ket qua)")
+    if reg["status"] in ("evaluating", "evaluated"):
+        raise PromotionError(f"{mid} da doc gold mot lan ({reg['status']}) — khong doc lai (cach dem khong phu thuoc ket qua; "
+                             "'evaluating' = lan doc truoc bi ngat truoc khi ghi ket qua -> Andy quyet)")
     b = budget(store, cfg)
     if b["exhausted"]:
         record_max_reads(statelog, b, by)
         raise PromotionError(f"MAX_READS_REACHED ({b['used']} / {b['max']}) — giu model hien hanh, ung vien moi = shadow")
+    _reg_append(store, {"model_id": mid, "status": "evaluating", "by": by})    # FID-019 §4 (i): keep bi ngat -> khong doc lai
     res = stage2.evaluate_keep(store, cfg=cfg, frames=frames, candidate=candidate, current=current,
                                class_groups=class_groups, reason=reason, n_boot=n_boot, seed=seed)
     _reg_append(store, {"model_id": mid, "status": "evaluated", "outcome": res["outcome"], "by": by})
