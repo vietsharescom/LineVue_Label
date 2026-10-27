@@ -1,5 +1,5 @@
 # LineVue_Label (LVL) — Bối cảnh dự án cho người / AI tư vấn
-Phiên bản: **v1.0** | Số liệu cập nhật tới: **2026-10-26** | Chủ dự án: Andy Phan (Maple Leaf Group) | Soạn: Claude
+Phiên bản: **v1.2** | Số liệu cập nhật tới: **2026-10-26** | Chủ dự án: Andy Phan (Maple Leaf Group) | Soạn: Claude
 > **Cách dùng (Andy):** phiên tư vấn mới với một AI → dán **toàn bộ tệp này một lần**, rồi dán **phiếu hỏi** (`LVL-CONS-NNN_…_REQUEST.md` mục 1, hoặc một FID / README cần phản biện). Các lần sau trong cùng phiên chỉ dán phần mới. Tệp này dùng lại cho mọi AI; cập nhật khi số liệu / quyết định lớn đổi (tăng phiên bản, ghi ngày).
 > **Tệp này là TÓM TẮT** để người ngoài hiểu nhanh — nguồn hiệu lực: SRS · FID-018 (Stage 0) · FID-019 (sau ô 5) · `pipeline_map` (tiến độ). Lệch nhau → theo nguồn hiệu lực.
 > **Gửi người tư vấn:** bạn không đọc được kho mã. Mọi thông tin cần ở dưới; mã EXP / QĐ / FID để chúng tôi truy lại, bạn không cần mở. Mức chắc chắn: **V0** = đã đo trên dữ liệu thật · **V1** = suy từ số đã đo · **V3** = ước lượng.
@@ -30,7 +30,7 @@ Công cụ **gán nhãn ảnh lỗi có AI hỗ trợ** cho khách công nghiệ
 | train_fit | 1.283 | 17 | **1.223 ảnh chưa ai vẽ** |
 | train_dev | 296 | 14 | đã bị model chạy nhiều; gồm gold_dev 50 (thước dev cũ, lạc quan) |
 | hold | 424 | 15 | gồm 24 ảnh GT3; **chỉ 1 video (4 ảnh) chưa dùng** ở train / VALID / GT3 |
-| test (khoá) | 226 | **1** (`inspection_14`) | 83 đơn vị vật lý; cho bàn giao + gold_final |
+| test (khoá) | 226 | **1** (`inspection_14`) | 83 đơn vị vật lý = **8 đơn vị thư mục `anomaly` (120 ảnh) + 75 `good` (106 ảnh)**; cho bàn giao + gold. `handover50_v1` (khoá 19/10) đã chiếm **cả 8 anomaly** → **QĐ 149: supersede bằng `handover50_v2`**, chia **theo khối** (gộp cluster liền kề < 120 khung → 35 khối, 8 khối anomaly chia 4 / 4); dry-run: bàn giao 16 khối / 50 ảnh · I-gold 15 khối / 30 ảnh (V0 26/10) |
 
 **Nhãn người (200 ảnh đã xét, ontology v1.5):**
 
@@ -41,8 +41,7 @@ Công cụ **gán nhãn ảnh lỗi có AI hỗ trợ** cho khách công nghiệ
 | 53 ảnh cũ | chờ rà (CVAT task 44) | vẽ trước khi có lớp mold → chưa dùng |
 | **GT3 v1.3** | thước **chẩn đoán**, chấm cấu hình khoá một lần | 24 ảnh · 254 vết; chung video với ảnh mẫu 12 / 13 → lạc quan |
 | ảnh mẫu (anchors) | gọi tên | 112 ảnh · 679 box |
-| D5 (dự kiến) | gold `decision` cho Stage 2 | chưa vẽ |
-| gold_final (dự kiến) | so sánh chính, vẽ mù trước | chưa vẽ (từ `test`) |
+| I-gold (thay "D5" cũ) | gold `decision` cho Stage 2 + gold_final, vẽ mù nhiều lớp + `unsure` | chưa vẽ; ≥ 15 khối / ≥ 30 ảnh từ `test`, không chung khối với bàn giao (QĐ 149) |
 
 ## 5. Lớp lỗi + cách vẽ
 **Ontology v1.5:** `crushed` · `long_scratch` · `deposit` · `mold` · `discoloration` · `welded_strand` · `other`; **`shadow` = không phải lỗi** (bóng cây / dây rất nhiều). Box vẽ theo **DEC-001: box mảnh bám sợi** (cạnh ngắn trung vị 13–19 px) → IoU chặt cho số rất thấp. Chưa có xác nhận lớp từ James / khách.
@@ -76,7 +75,7 @@ Công cụ **gán nhãn ảnh lỗi có AI hỗ trợ** cho khách công nghiệ
 - **Luật 2b (thắng / thua):** ΔR@10 ≥ +0,05 · cùng chiều ≥ 2 / 3 video · P ≥ 0,5 · FP / ảnh ≤ 1,5 × mốc → `PROVISIONAL_WINNER`; thiếu → `INCONCLUSIVE`. Chưa đo công người → `PRODUCTIVITY_NOT_VERIFIED`.
 - Mục tiêu nghiên cứu (không phải cổng): R@10 ≥ 0,55 · F1@10 ≥ 0,60.
 - **Ô 5 (good enough):** quyết theo gộp; nguồn đi tiếp nếu P và R không thua rõ (KTC 95 % của hiệu ghép cặp); `PILOT_WITH_DRAFTS` / `PILOT_MANUAL` / `TECH_INCONCLUSIVE`, rồi **lô M0 30 ảnh đo công người** → `STAGE1_WITH_DRAFTS` / `FROM_SCRATCH` / `INCONCLUSIVE`.
-- **Stage 2 giữ model (FID-007):** Δ box F1 @ IoU 0,3 **có xét lớp**, ghép cặp, KTC bootstrap theo đơn vị, phủ quyết theo lớp; `min_gain` + giới hạn số lần đọc gold khai trước.
+- **Stage 2 giữ model (FID-007 + FID-019 v1.0):** Δ box F1 @ IoU 0,3 **có xét lớp** (lớp = top-1 classifier ảnh mẫu khoá chung cho mốc và ứng viên), ghép cặp, KTC bootstrap theo **khối**, phủ quyết theo lớp ≥ 5 nhóm · `min_gain` 0 · `gold_decision_max_reads` 3 (một lần đọc = một quyết định ứng viên đã đăng ký; hết lượt → giữ model hiện hành, ứng viên shadow) · trạng thái tách: model / từng lớp / pipeline · báo "single-video · algorithmic clusters · decision confidence thấp".
 - Lớp < 10 vết trên tập chấm → `NOT_EVALUABLE`.
 
 ## 9. Quyết định lớn còn hiệu lực (không cần bàn lại trừ khi thấy sai rõ)
@@ -89,8 +88,8 @@ Ghép tâm 1–1 là số chính (box mảnh) · mold giữ là lỗi · câu "c
 | D2 | chọn cách gợi ý tên (kiểm chéo theo video) | EXP-052 v0.3 | kế hoạch |
 | D3 | trọn chuỗi box → mask → OBB → tên → CVAT; micro-pilot 6 ảnh | EXP-057 | kế hoạch |
 | D4 | lô M0 30 ảnh đo công người (Phase 1B) | EXP-058 | kế hoạch |
-| D6 | gold `decision` vẽ mù (I-gold ~33 đơn vị `inspection_14` — khách không có video mới) | — | kế hoạch |
-| D9 | tích hợp pipeline (adapter train, nguồn nháp gọi model thật) | FID-019 | nháp |
+| D6 | gold `decision` vẽ mù (I-gold từ `inspection_14`, chia theo khối — QĐ 149) | — | làm tiếp |
+| D9 | tích hợp pipeline (adapter train, nguồn nháp gọi model thật, sổ ứng viên, rollback, giám sát) | FID-019 **v1.0 APPROVED** | làm tiếp |
 | D5 | vòng Stage 1 → Stage 2 (Phase 1A) | EXP-059 | kế hoạch |
 | D8 | Qwen tại chỗ: benchmark + so box với GPT | EXP-061 | kế hoạch |
 | D7 | test bàn giao ~50 ảnh | EXP-060 | cuối cùng |
@@ -108,4 +107,6 @@ Ghép tâm 1–1 là số chính (box mảnh) · mold giữ là lỗi · câu "c
 ## Lịch sử
 | Version | Date | Thay đổi |
 |---|---|---|
+| v1.2 | 2026-10-26 | Sau CONS-046 + QĐ 149 / 150: `handover50_v2` chia theo khối · I-gold ≥ 15 khối / ≥ 30 ảnh · §8 luật ô 16 LineVue (bootstrap khối, `min_gain` 0, `max_reads` 3, classifier khoá chung, ba trạng thái) · §10 D6 / D9 (FID-019 v1.0 APPROVED) |
+| v1.1 | 2026-10-26 | §4 `test` = 8 đơn vị anomaly + 75 good, `handover50_v1` đã khoá chiếm cả 8 anomaly (V0, CA-065) · "D5" → I-gold · §10 D6 / D9 (Andy #1904, cho CONS-046) |
 | v1.0 | 2026-10-26 | Bản đầu (Andy #1886): bối cảnh dùng lại cho mọi AI tư vấn — số tới 26/10 (EXP-053–056, CONS-045) |

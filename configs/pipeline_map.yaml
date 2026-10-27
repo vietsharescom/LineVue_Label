@@ -112,18 +112,18 @@ ke_hoach:
      tiep_theo: "RPT-032 đề xuất 5: micro-pilot ngay sau CT-080 (bản thử R1-tile, không chờ task 44); ô 5 A theo FID-018 §4 A"}
   - {id: D4, viec: "Lô M0 30 ảnh tính giờ — EXP-058 DRAFT: D sửa nháp vs M vẽ tay, 15 cặp / 6 task (FID-018 §4 B) → ô 5 B, bằng chứng Phase 1B", trang_thai: sau, ai: "Andy ~1–1,5 giờ + Claude",
      buoc: [l_stage1], lien_quan: [FID-018, EXP-058], tiep_theo: "sau D3 ô 5 A = PILOT_WITH_DRAFTS (= K7)"}
-  - {id: D6, viec: "I-gold vẽ mù = gold `decision` LineVue (FID-019 §3.2b E1 — QĐ 148: không có video mới → ~33 đơn vị `inspection_14`)", trang_thai: sau, ai: "Claude chia theo đơn vị → Andy vẽ mù ~1 giờ (V3)",
-     buoc: [l_valid], lien_quan: [FID-007, FID-019], tiep_theo: "TRƯỚC ô 16 của D5 (EXP-059); nhiều lớp + unsure; không chọn ảnh bằng model (thay kế hoạch cũ 'D5 từ hold khác video' — không làm được, V0)"}
+  - {id: D6, viec: "I-gold vẽ mù = gold `decision` LineVue (FID-019 v1.0 §3.2b E1 — QĐ 149: chia lại `inspection_14` theo khối 120 khung, supersede handover50_v1 → v2, 4 / 4 khối anomaly, I-gold ≥ 15 khối / ≥ 30 ảnh; dry-run V0 khả thi)", trang_thai: tiep, ai: "Claude chạy script chia (chỉ manifest) → Andy vẽ mù ~1–1,5 giờ (V3)",
+     buoc: [l_valid], lien_quan: [FID-007, FID-019], tiep_theo: "chia ngay (FID-019 APPROVED); vẽ TRƯỚC ô 16 của D5 (EXP-059) và trước mọi kết quả Stage 2; nhiều lớp + unsure; không chọn ảnh bằng model"}
   - {id: D5, viec: "Vòng Stage 1 → Stage 2 — EXP-059 DRAFT (slide 2 ô 7–16: đủ nhãn → v1 trên mọi nhãn đã duyệt → nháp box + mask → đến hạn N → giữ nếu tốt hơn trên gold, FID-007 §3.5) → Phase 1A", trang_thai: sau,
-     ai: "Andy + Claude", buoc: [l_stage1, l_stage2], lien_quan: [FID-006, FID-007, FID-008, EXP-059], tiep_theo: "sau D4 + D6 + D9 (FID-019 APPROVED); Andy chốt min_gain / gold_decision_max_reads"}
+     ai: "Andy + Claude", buoc: [l_stage1, l_stage2], lien_quan: [FID-006, FID-007, FID-008, EXP-059], tiep_theo: "sau D4 (ô 5 B) + D6 + D9; README EXP-059 v0.2 chờ duyệt; min_gain 0 / max_reads 3 đã chốt (QĐ 149 / 150)"}
   - {id: D8, viec: "Qwen tại chỗ — EXP-061 DRAFT: benchmark local (giây / ảnh, VRAM) + so box Qwen với GPT P1 + RF-DETR cùng VALID (SRS-P1-002 / 003 / 004, slide 3 ô 2)", trang_thai: cho_andy,
      ai: "Andy duyệt README → Claude (GPU ~30–60 phút, 0 USD)", buoc: [l_qwen_text], lien_quan: [FID-017, FID-018, EXP-041, EXP-061], tiep_theo: "chạy được ngay sau duyệt (GPT P1 VALID đã có từ EXP-054 B1); mở lại K13"}
-  - {id: D9, viec: "Tích hợp pipeline LineVue — FID-019 DRAFT: nguồn nháp gọi model thật + adapter train RF-DETR ô dải cáp + evaluate / keep FID-007 + lệnh một người dùng (SRS-P1-005 / 006 / 007)", trang_thai: cho_andy,
-     ai: "Andy duyệt FID → Claude code + test", buoc: [l_stage1, l_stage2], lien_quan: [FID-007, FID-008, FID-019], tiep_theo: "song song D3–D4; xong trước D5"}
+  - {id: D9, viec: "Tích hợp pipeline LineVue — FID-019 v1.0 APPROVED (QĐ 150): nguồn nháp gọi model thật + adapter train RF-DETR ô dải cáp + evaluate / keep / rollback + sổ ứng viên + giám sát + lệnh một người dùng (SRS-P1-005 / 006 / 007)", trang_thai: tiep,
+     ai: "Claude code + test", buoc: [l_stage1, l_stage2], lien_quan: [FID-007, FID-008, FID-019], tiep_theo: "song song D3–D4 (độc lập FID-018 §3.5 — nguồn giả / bản thử tới khi ô 5 khoá cấu hình); xong trước D5"}
   - {id: D10, viec: "Cập nhật truy vết SRS (P1-002…007 đang ghi 'chưa làm' dù đã có EXP) trước bàn giao", trang_thai: sau, ai: "Claude → Andy duyệt",
      buoc: [l_data], lien_quan: [], tiep_theo: "trước D7"}
   - {id: D7, viec: "Test bàn giao ~50 ảnh (QĐ 65) — EXP-060 DRAFT: pipeline khoá chạy MỘT LẦN trên ảnh chọn mù từ test (inspection_14), kiểm bằng mắt + P / R cấp ảnh → DEPLOY", trang_thai: sau,
-     ai: "Claude chạy · Andy kiểm", buoc: [l_valid], lien_quan: [FID-009, FID-011, EXP-060], tiep_theo: "cuối cùng; Andy chốt chia test 226 ảnh / 83 đơn vị giữa bàn giao và gold_final (EXP-060 §2.2); ngày deploy chưa chốt (PA-042)"}
+     ai: "Claude chạy · Andy kiểm", buoc: [l_valid], lien_quan: [FID-009, FID-011, EXP-060], tiep_theo: "cuối cùng; I-handover = handover50_v2 chia theo khối (QĐ 149, EXP-060 v0.2 §2.1); ngày deploy chưa chốt (PA-042)"}
   - {id: K11, viec: "Alias tầng 2 — fuzzy (sai chính tả / tên gần giống) trong class_card.normalize_name", trang_thai: sau, ai: "Claude",
      buoc: [l_names], lien_quan: [FID-018, EXP-053],
      tiep_theo: "QĐ 131: chỉ làm khi EXP-053 cho thấy tỉ lệ tên GPT rơi vào other_flag / needs_visual_classification cao"}
