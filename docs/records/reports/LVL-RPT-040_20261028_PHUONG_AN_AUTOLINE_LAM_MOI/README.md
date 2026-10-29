@@ -1,5 +1,5 @@
 # LVL-RPT-040 — Phương án AutoLine làm mới: chép chọn lọc hay viết mới · hệ ISO · LVL khoá gì, AutoLine được vào gì
-ID: LVL-RPT-040 | Version: v0.7 | Status: APPROVED (§8, Andy #2194 → QĐ 170 sửa lần 3 + QĐ 171) | Date: 2026-10-28
+ID: LVL-RPT-040 | Version: v0.8 | Status: APPROVED (§8, Andy #2194 → QĐ 170 sửa lần 3 + QĐ 171; v0.8 đồng bộ sau dọn ổ đĩa — Andy #2215 "ok cập nhật mới nhất kế hoạch") | Date: 2026-10-28
 Truy vết: SRS-P1-005 / 006 / 007 (pipeline một người dùng + hạ tầng — phần dựng lại ở AutoLine) · SRS-CS-012 (SL1-a, không gộp dữ liệu khách) · ràng buộc SRS D-02 · QĐ 170 (đang đổi lần 3, #2186) · [LVL-RPT-038](../LVL-RPT-038_20261028_MIGRATE_LVL_SANG_AUTOLINE/README.md) (tách nhà, dự phòng) · [LVL-RPT-039](../LVL-RPT-039_20261028_RA_SOAT_TRON_LAN_V15_LINEVUE_HYDRO/README.md) (rà trộn lẫn) · [LVL-CONS-052](../../consultations/LVL-CONS-052_20261028_KIEM_PHUONG_AN_MIGRATE_AUTOLINE.md) `gpt_r4_chep_chon_loc.md`
 Yêu cầu: Andy #2186 "phức tạp quá. làm mới dự án từ đầu luôn" · #2188 "vậy viết tôi phương án mới lấy gì riêng hay làm moi81 hoàn toàn nhanh hơn? iso thì làm gì và khi đi mới thì hệ thống linevue tạm khoá gì có cho gì auotline vào khôn"
 Owner: Andy Phan | Author: Claude | Đọc cho: Andy (chọn phương án trước khi tạo bất kỳ tệp nào ở `D:\AutoLine`) — chưa gửi ai
@@ -76,7 +76,7 @@ Mức chắc chắn: **V0** đếm / đo trên tệp · **V1** nguồn gốc · 
 ### 4b.3 Mang gì về dataset sang AutoLine
 | Thứ | Cách | Ghi chú |
 |---|---|---|
-| Ảnh gốc `data/raw/*` | **đọc tại LVL** (không chép), `configs/data_sources.yaml` ghi đường dẫn + sha256 manifest | GĐ 2; quyền đọc ≠ quyền train (§9 C) |
+| Ảnh gốc | ~~đọc tại LVL~~ → **v0.8: nhập vào kho AutoLine** (§9.3) từ nguồn hiện có (§4b.3b): Hydro + DS-005 + DS-006 ← `D:\Auto_Label\data\raw\` · LineVue ← `D:\LineVue_Label\data\raw\LineVue data` · DS-003 / 004 ← tải lại Roboflow · Andytest 43 ảnh ← `Downloads\NewData\Andytest\`; `configs/data_sources.yaml` ghi nguồn + sha256 | GĐ 2; quyền đọc ≠ quyền train (§9 C) |
 | Thẻ DS | **viết thẻ mới `ALN-DS-NNN`**, mỗi thẻ có `Dự án: autoline`, bảng **vai trò theo dự án**, trỏ thẻ LVL gốc `@lvl-v1.5-final` | sửa lệch đường dẫn ngay ở thẻ mới |
 | Nhãn chuyên gia Hydro (`cable_*.json`, `cable_*_seg.json`) | đọc tại LVL (nằm trong `data/raw/cableinspect_ad`) | chuẩn, không sửa |
 | Nhãn LineVue v1.5 (`projects/linevue/data/labels/`, GT3, VALID, I-gold) | **đọc** làm điểm xuất phát chấm lại; kết quả chấm lại = tệp mới trong AutoLine | không ghi ngược |
@@ -110,14 +110,14 @@ So từng tệp: danh sách đường dẫn tương đối + sha256 từng tệp
 ## 5. Thứ tự dựng AutoLine (mỗi bước: test xanh mới đi tiếp)
 | GĐ | Việc | Ai | Kết quả |
 |---|---|---|---|
-| 0 | **Khoá LVL có bằng chứng** (§6, §9 A): **đối chiếu thẻ DS ↔ đĩa** (§4b.1 — 3 thẻ lệch, 2 thư mục nghi trùng, Andy quyết) → commit hồ sơ phiên này (Andy confirm; hiện working tree còn 33 mục) → danh sách tệp ngoài git có chủ đích → manifest sha256 (`data/raw`, `projects/linevue`, checkpoint baseline) → **hồ sơ bằng chứng đóng băng** (commit, `git status`, sha256 tổng manifest, 626 test, giờ) | Claude, Andy | LVL FROZEN có bằng chứng |
+| 0 | **Khoá LVL có bằng chứng** (§6, §9 A): (a) **đối chiếu thẻ DS ↔ đĩa** ✅ (§4b.3b; Andy #2196 + dọn ổ đĩa #2200–#2204) → (b) **commit** ✅ `bd6f73e` + `ef5f628` → (c) danh sách tệp ngoài git có chủ đích + manifest sha256 (`data/raw/LineVue data`, `data/clean`, `projects/linevue`, checkpoint baseline) + **hồ sơ bằng chứng đóng băng** (commit, `git status`, sha256 tổng manifest, test **624 passed + 2 skipped** — 2 test đọc Hydro bỏ qua sau khi xoá Hydro khỏi LVL, giờ) — **chưa làm** | Claude, Andy | LVL FROZEN có bằng chứng |
 | — | **Cổng cứng (GPT §9 A + Grok K4):** **không bắt đầu GĐ 1 khi chưa có hồ sơ bằng chứng đóng băng của GĐ 0** | | |
 | 1 | Repo rỗng `D:\AutoLine` + `git init` + **khung ISO** (§4) + `source/` + `pyproject.toml` | Claude | check_docs + test công cụ xanh |
-| 2 | **Kiểm kê + quyền + nhập kho dữ liệu** (v0.5, GPT lượt 6): kiểm kê raw / nhãn / gold / split / checkpoint / dẫn xuất → bảng điều kiện dùng từng nguồn → **nhập** nguồn đã duyệt vào `datasets/sources/` (sha256 + manifest có trường `usage`) → LineVue ở `quarantine` tới khi Andy xác nhận QĐ 36 áp cho AutoLine | Claude, Andy duyệt từng nguồn + cho chép > 1 GB | test: pipeline từ chối dataset không có `usage` hợp lệ; grep `LineVue_Label` trong `src/` + `configs/` = 0 |
+| 2 | **Kiểm kê + quyền + nhập kho dữ liệu** (v0.5, GPT lượt 6): kiểm kê raw / nhãn / gold / split / checkpoint / dẫn xuất → bảng điều kiện dùng từng nguồn → **nhập** nguồn đã duyệt vào `datasets/sources/` (sha256 + manifest có trường `usage`) — **nguồn v0.8:** Hydro + DS-005 + DS-006 từ `D:\Auto_Label\data\raw\` (bản duy nhất, chỉ đọc) · LineVue từ LVL (QĐ 171 — đã xác nhận, không cần cách ly) · DS-003 / 004 tải lại Roboflow, so bản ghi lúc chép (zip + nhãn + tên / cỡ) · Andytest 43 ảnh corrosion · DS-007 tạm bỏ | Claude, Andy duyệt từng nguồn + cho chép > 1 GB | test: pipeline từ chối dataset không có `usage` hợp lệ; grep `LineVue_Label` trong `src/` + `configs/` = 0 |
 | 3a | **Đợt chép đầu (V0 không phụ thuộc ngoài nhóm, §9.4 R5):** `geometry` `masks` `score` `data` `manifest` `prep` `fuse` `provenance` `monitor` + test; mỗi module một dòng **sổ kế thừa** (R4) | Claude | test đợt đầu xanh, ghi trước / sau |
 | 3b | **Đợt 2:** `project` `store` `gold` `split` `split_audit` `score_mask` `decide` + test | Claude | test xanh |
 | 4 | **Bộ lớp Hydro** (Andy trả lời 2 điểm QĐ 164) → `autoline.project.yaml` (hoặc tên dự án Andy chọn) | Andy quyết, Claude viết | cấu hình hợp lệ + test |
-| 5 | Stage 0 / 1: `sam3_*`, `rfdetr_tiles`, `anchors`, `stage1`, `cvat_client`, `class_card`, `manifest`, `prep` | Claude | test xanh |
+| 5 | Stage 0 / 1: `sam3_run` `sam3_mode` `rfdetr_tiles` `anchors` `stage1` `cvat_client` `class_card` (`manifest` / `prep` đã ở 3a); **quyết nguồn model SAM 3**: hiện chỉ ở `D:\Auto_Label\models\sam3` (LVL trỏ tới ở 7 chỗ, #2212) → đọc từ đó hay chép vào `models/` AutoLine có sha256 + licence | Claude | test xanh |
 | 6 | Stage 2 + pipeline (6 module sửa) + **chạy thử thật** (GPU, vài ảnh, cùng checkpoint baseline) **so với LVL** trên cùng ảnh (Grok K7) | Claude | test tích hợp xanh + kết quả chạy thật khớp LVL |
 | 7 | GitHub private `vietsharescom/AutoLine` — **push khi Andy confirm** | Andy | |
 
@@ -131,13 +131,14 @@ Việc trước mắt (N1 EXP-063 thu gọn khung · N2 chấm lại gold) làm 
 |---|---|
 | Toàn bộ LVL = **FROZEN** | commit cuối (hồ sơ phiên này) + tag `lvl-v1.5-final` đã có; khối "LVL ĐÓNG BĂNG — mở lại cần QĐ Andy" đầu PROJECT_STATUS + CLAUDE.md |
 | Code, cấu hình, kho `projects/`, gold, task CVAT 40–47, kế hoạch | không sửa; kế hoạch D3–D7 / E3 / E4 / D8 ghi "treo" |
-| Ảnh gốc `data/raw/` + kho `projects/linevue/` | **manifest sha256** lập lúc khoá (RPT-039 / CONS-053: test xanh ≠ dữ liệu an toàn); AutoLine so manifest trước khi đọc |
-| Thư mục LVL | **cấm xoá / di chuyển / đổi tên** khi AutoLine còn đọc dữ liệu từ đây |
+| Ảnh gốc còn lại `data/raw/LineVue data` + `data/clean` + kho `projects/linevue/` | **manifest sha256** lập lúc khoá (RPT-039 / CONS-053: test xanh ≠ dữ liệu an toàn); AutoLine so manifest khi nhập LineVue (v0.8: Hydro / DS-003…006 đã xoá khỏi LVL — §4b.3b) |
+| Thư mục LVL | **cấm xoá / di chuyển / đổi tên** tới khi AutoLine nhập xong LineVue (GĐ 2) |
+| **`D:\Auto_Label`** (v0.8) | **cấm xoá**: bản duy nhất trên máy của Hydro, DS-005, DS-006 + model SAM 3 mà LVL đang dùng (#2212) |
 
 ### 6.2 AutoLine được vào LVL — chỉ đọc 4 thứ
 | Vào gì | Để làm gì | Điều kiện |
 |---|---|---|
-| Ảnh gốc `data/raw/` (Hydro, LineVue, 5 dataset ngoài) | train / chấm theo chuẩn Hydro | đọc, sha256 khớp manifest; **gộp để train vẫn tạm dừng** tới khi có SRS D-13 (A1) + văn bản licence (A5) |
+| Ảnh gốc `data/raw/LineVue data` (v0.8: chỉ còn LineVue trong LVL) | **nhập** vào kho AutoLine ở GĐ 2 (QĐ 171) | đọc lúc nhập, sha256 khớp manifest; **gộp để train vẫn tạm dừng** tới khi có SRS D-13 (A1) + văn bản licence (A5) |
 | Code `src/lvl/` | chép chọn lọc (§3) | mỗi lần chép ghi COPY_MANIFEST AutoLine (đường dẫn gốc + sha256 + `@lvl-v1.5-final`) |
 | Checkpoint v1.5 (RF-DETR R1-tile…) | **baseline A** để so (CONS-051) | đọc, ghi sha256; không train tiếp trên đó trong LVL |
 | Hồ sơ cũ (EXP / RPT / CONS / thẻ DS / `source/`) | tra cứu | trỏ link `LVL-…@lvl-v1.5-final` |
@@ -235,6 +236,7 @@ Nguyên văn: [LVL-CONS-052/gpt_r7_ke_thua.md](../../consultations/LVL-CONS-052/
 | Phiên bản | Ngày | Nội dung |
 |---|---|---|
 | v0.1 | 2026-10-28 | Bản đầu (Andy #2186 / #2188) |
+| v0.8 | 2026-10-28 | Andy #2215 "ok cập nhật mới nhất kế hoạch": đồng bộ kế hoạch sau dọn ổ đĩa — §5 GĐ 0 trạng thái (a) ✅ (b) ✅ (c) chưa; GĐ 2 nguồn dữ liệu mới (Auto_Label / LVL LineVue / Roboflow / Andytest); GĐ 5 bỏ lặp `manifest` `prep` + nguồn model SAM 3; §4b.3 / §6.1 / §6.2 sửa theo (cấm xoá `D:\Auto_Label`); kế hoạch đưa vào `configs/pipeline_map.yaml` A0–A7, việc LVL treo |
 | v0.7 | 2026-10-28 | Andy duyệt §8 (#2194 → QĐ 170 sửa lần 3, QĐ 171); **§4b.3b kết quả kiểm kê dataset V0**: 2 thư mục = bản trùng DS-003 / DS-004 · `High voltage…` = DS-006 khác tên · DS-005 chỉ ở Auto_Label · DS-007 mất dấu nguồn |
 | v0.6 | 2026-10-28 | §9.4 GPT lượt 7 kế thừa (#2193): **sổ kết quả được kế thừa** (7 trường) · đợt chép đầu sửa theo import V0 (`score_mask` phụ thuộc `gold` / `store` → đợt 2) · GĐ 3 tách 3a / 3b · checkpoint baseline chỉ tham chiếu tới khi xác minh quyền |
 | v0.5 | 2026-10-28 | §9.3 GPT lượt 6 dataset (#2192): **đổi phương án dữ liệu** — nhập ảnh vào kho riêng AutoLine (~13,7 GB) thay đọc lâu dài LVL · 3 vùng (Hydro / LineVue cách ly tới khi xác nhận QĐ 36 / 5 bộ ngoài) · manifest có trường `usage` · GĐ 2 = kiểm kê + quyền + nhập kho · §8 câu 3 đổi, thêm câu 10 |

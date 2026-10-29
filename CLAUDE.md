@@ -2,10 +2,13 @@
 # Con trỏ cho Claude đọc mỗi phiên. KHÔNG chứa quy định riêng — mọi quy định ở docs/iso/AIMS_MANUAL.md (nguồn duy nhất).
 # ============================================================================
 
+## ⛔ LVL ĐÃ ĐÓNG BĂNG (2026-10-28, QĐ 170 sửa lần 3)
+Dự án làm tiếp ở **`D:\AutoLine`** (LVL-RPT-040 v0.8; bàn giao: LVL-RPT-041). Ở LVL **không làm việc mới, không sửa code / cấu hình / dữ liệu**; chỉ tra cứu. Mốc: tag `lvl-v1.5-final` + manifest đóng băng `docs/records/reports/LVL-RPT-041_…/manifest_dong_bang_lvl_20261028.json` (sha256 tổng `b83a6d90…`). Mở lại = QĐ mới của Andy. **Cấm xoá `D:\Auto_Label`** (bản duy nhất Hydro / DS-005 / DS-006 + model SAM 3).
+
 ## DỰ ÁN
 Owner: Andy Phan (Viet) | Maple Leaf Group, Canada | tiếng Việt mặc định (tài liệu gửi James: tiếng Anh).
 Dự án mới theo **3 slide James 09/10**: cold start cho lớp mới (VLM + SAM 3 + gold set) → vòng gán nhãn 2 stage với model pre-label riêng của dự án; Phase 1: thử GPT, đo VLM mở họ Qwen tại chỗ, pipeline một người dùng. Code viết mới trong LVL.
-**MỌI YÊU CẦU / THIẾT KẾ CHỈ DỰA VÀO `docs/records/source/`** (Andy 2026-10-11, "ngay từ lúc này"). Dự án cũ `D:\Auto_Label` **không phải nguồn yêu cầu**; Hydro chỉ làm dataset thử khi chưa có dữ liệu LineVue.
+**MỌI YÊU CẦU / THIẾT KẾ CHỈ DỰA VÀO `docs/records/source/`** (Andy 2026-10-11, "ngay từ lúc này"). Dự án cũ `D:\Auto_Label` **không phải nguồn yêu cầu**. Hydro: ~~chỉ làm dataset thử~~ → **chuẩn nhãn + nền huấn luyện** (QĐ 161 / 162 / 164 / 166; sửa 2026-10-28, RPT-039 B1).
 
 ## ĐỌC GÌ
 ```
