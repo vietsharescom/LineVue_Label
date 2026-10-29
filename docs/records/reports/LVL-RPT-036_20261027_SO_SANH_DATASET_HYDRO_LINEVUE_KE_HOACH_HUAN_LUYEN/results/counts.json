@@ -1,0 +1,93 @@
+{
+ "hydro": {
+  "n_box": 3864,
+  "type": {
+   "deposit": 610,
+   "spaced strand": 1309,
+   "welded strand": 288,
+   "long scratch": 515,
+   "broken strand": 580,
+   "crushed": 399,
+   "bent strand": 163
+  },
+  "grade": {
+   "deposit|light": 402,
+   "spaced strand|light": 943,
+   "welded strand|deep": 115,
+   "spaced strand|important": 366,
+   "long scratch|light": 394,
+   "welded strand|partial": 93,
+   "deposit|important": 208,
+   "broken strand|complete": 102,
+   "broken strand|partial": 119,
+   "crushed|light": 316,
+   "broken strand|extracted": 359,
+   "crushed|important": 83,
+   "long scratch|important": 121,
+   "bent strand|light": 147,
+   "welded strand|superficial": 80,
+   "bent strand|important": 16
+  },
+  "unique_defects": {
+   "deposit": 39,
+   "spaced strand": 81,
+   "welded strand": 17,
+   "long scratch": 24,
+   "broken strand": 31,
+   "crushed": 29,
+   "bent strand": 15
+  },
+  "v16": {
+   "(phụ) foreign / surface_dirt": 610,
+   "bird_caging": 1668,
+   "overheating": 288,
+   "wear": 515,
+   "damage": 783
+  }
+ },
+ "linevue": {
+  "sets": [
+   "ra54",
+   "m0_tangmau",
+   "GT3",
+   "Igold",
+   "s1b002",
+   "B1_task39",
+   "gold_dev50_GT2"
+  ],
+  "n_box": 1436,
+  "n_img": 212,
+  "class_v15": {
+   "deposit": 130,
+   "other": 66,
+   "crushed": 533,
+   "long_scratch": 337,
+   "mold": 269,
+   "discoloration": 19,
+   "shadow": 55,
+   "welded_strand": 27
+  },
+  "img_per_class": {
+   "deposit": 55,
+   "other": 40,
+   "crushed": 159,
+   "long_scratch": 127,
+   "mold": 71,
+   "discoloration": 19,
+   "shadow": 45,
+   "welded_strand": 16
+  },
+  "v16": {
+   "chưa quy đổi (Andy xem)": 242,
+   "damage": 533,
+   "wear": 337,
+   "(phụ) foreign / surface_dirt": 269,
+   "(phụ) shadow": 55
+  },
+  "img_per_d": {
+   "D2": 184,
+   "D3": 15,
+   "D1": 13
+  }
+ }
+}

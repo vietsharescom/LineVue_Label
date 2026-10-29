@@ -1,0 +1,201 @@
+{
+ "araz.v1i.yolov5pytorch": {
+  "format": "yolo",
+  "n_img_export": 1980,
+  "n_img_goc": 1676,
+  "box": {
+   "broken_cable": 2023
+  },
+  "licence_dong": "License: CC BY 4.0"
+ },
+ "high-voltage-transmission-lines.v1i.coco": {
+  "format": "coco",
+  "n_img_export": 1278,
+  "n_img_goc": 490,
+  "sizes": {
+   "540x960": 1200,
+   "1080x1438": 65,
+   "1477x1108": 9
+  },
+  "box": {
+   "Moderate_condition_Stains": 400,
+   "Metal_Cable": 404,
+   "Out_of_use_Cracks": 86
+  },
+  "anh_goc_co_lop": {
+   "Moderate_condition_Stains": 400,
+   "Metal_Cable": 400,
+   "Out_of_use_Cracks": 78
+  },
+  "box_chiem_anh_trung_vi": {
+   "Moderate_condition_Stains": 0.118,
+   "Metal_Cable": 0.178,
+   "Out_of_use_Cracks": 0.247
+  },
+  "licence_dong": "License: CC BY 4.0"
+ },
+ "kinectrics_general_sector2/Corrosion_detection-1": {
+  "format": "coco",
+  "n_img_export": 279,
+  "n_img_goc": 93,
+  "sizes": {
+   "416x416": 279
+  },
+  "box": {
+   "Galvanic": 471,
+   "Non corroded": 534,
+   "Pitting": 1227,
+   "Crevice": 402,
+   "Stress Corrosion cracking": 114
+  },
+  "anh_goc_co_lop": {
+   "Galvanic": 38,
+   "Non corroded": 52,
+   "Pitting": 67,
+   "Crevice": 33,
+   "Stress Corrosion cracking": 9
+  },
+  "box_chiem_anh_trung_vi": {
+   "Galvanic": 0.009,
+   "Non corroded": 0.017,
+   "Pitting": 0.009,
+   "Crevice": 0.01,
+   "Stress Corrosion cracking": 0.007
+  },
+  "licence_dong": "License: CC BY 4.0"
+ },
+ "kinectrics_general_sector2/hydro_reference_examples": {
+  "format": "khac",
+  "files": 7,
+  "licence_dong": null
+ },
+ "kinectrics_general_sector2/in-pipe-corrosion-and-cracks-3": {
+  "format": "coco",
+  "n_img_export": 1777,
+  "n_img_goc": 409,
+  "sizes": {
+   "640x640": 1777
+  },
+  "box": {
+   "Corrosion": 3143,
+   "crack": 817
+  },
+  "anh_goc_co_lop": {
+   "Corrosion": 150,
+   "crack": 259
+  },
+  "box_chiem_anh_trung_vi": {
+   "Corrosion": 0.051,
+   "crack": 0.08
+  },
+  "licence_dong": "License: CC BY 4.0"
+ },
+ "kinectrics_general_sector2/Pipe-defects-5": {
+  "format": "coco",
+  "n_img_export": 92,
+  "n_img_goc": 57,
+  "sizes": {
+   "1500x1125": 8,
+   "612x408": 7,
+   "2048x1536": 6
+  },
+  "box": {
+   "rupture": 115,
+   "crack": 122,
+   "hole": 335
+  },
+  "anh_goc_co_lop": {
+   "rupture": 42,
+   "crack": 41,
+   "hole": 40
+  },
+  "box_chiem_anh_trung_vi": {
+   "rupture": 0.01,
+   "crack": 0.026,
+   "hole": 0.003
+  },
+  "licence_dong": "License: CC BY 4.0"
+ },
+ "kinectrics_general_sector2/Pipe-Inspection-1": {
+  "format": "coco",
+  "n_img_export": 348,
+  "n_img_goc": 153,
+  "sizes": {
+   "416x416": 348
+  },
+  "box": {
+   "crack": 175,
+   "rust": 115,
+   "void": 115
+  },
+  "anh_goc_co_lop": {
+   "crack": 75,
+   "rust": 42,
+   "void": 55
+  },
+  "box_chiem_anh_trung_vi": {
+   "crack": 0.047,
+   "rust": 0.048,
+   "void": 0.079
+  },
+  "licence_dong": "License: CC BY 4.0"
+ },
+ "kinectrics_general_sector2/ultimate_crack_check": {
+  "format": "khac",
+  "files": 3,
+  "licence_dong": null
+ },
+ "transmission-line.v3i.coco": {
+  "format": "coco",
+  "n_img_export": 1185,
+  "n_img_goc": 493,
+  "sizes": {
+   "640x640": 1185
+  },
+  "box": {
+   "Defect": 2798
+  },
+  "anh_goc_co_lop": {
+   "Defect": 493
+  },
+  "box_chiem_anh_trung_vi": {
+   "Defect": 0.011
+  },
+  "licence_dong": "License: CC BY 4.0"
+ },
+ "Wire Rope Defects.v1i.coco": {
+  "format": "coco",
+  "n_img_export": 16524,
+  "n_img_goc": 3396,
+  "sizes": {
+   "640x640": 15241,
+   "1104x480": 936,
+   "640x480": 253
+  },
+  "box": {
+   "unknown_defect": 745,
+   "wear": 6525,
+   "broken_wire": 12815,
+   "bird_caging": 661,
+   "mechanical_damage": 4182,
+   "kink": 396
+  },
+  "anh_goc_co_lop": {
+   "unknown_defect": 492,
+   "wear": 496,
+   "broken_wire": 1460,
+   "bird_caging": 550,
+   "mechanical_damage": 634,
+   "kink": 392
+  },
+  "box_chiem_anh_trung_vi": {
+   "unknown_defect": 0.009,
+   "wear": 0.009,
+   "broken_wire": 0.01,
+   "bird_caging": 0.034,
+   "mechanical_damage": 0.016,
+   "kink": 0.06
+  },
+  "licence_dong": "License: MIT"
+ }
+}

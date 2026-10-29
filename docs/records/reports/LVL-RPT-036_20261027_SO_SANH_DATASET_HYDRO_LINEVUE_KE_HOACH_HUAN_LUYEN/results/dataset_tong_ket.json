@@ -1,0 +1,116 @@
+{
+ "DS-001 Hydro": {
+  "phu": {
+   "loi_vat_ly": 39,
+   "anh": 542,
+   "box": 610
+  },
+  "bird_caging": {
+   "loi_vat_ly": 88,
+   "anh": 1378,
+   "box": 1668
+  },
+  "overheating": {
+   "loi_vat_ly": 17,
+   "anh": 288,
+   "box": 288
+  },
+  "wear": {
+   "loi_vat_ly": 24,
+   "anh": 419,
+   "box": 515
+  },
+  "damage": {
+   "loi_vat_ly": 59,
+   "anh": 723,
+   "box": 783
+  }
+ },
+ "DS-002 LineVue (v1.5 -> v1.6 bang)": {
+  "chưa quy đổi (Andy xem)": 242,
+  "damage": 533,
+  "wear": 337,
+  "(phụ) foreign / surface_dirt": 269,
+  "(phụ) shadow": 55
+ },
+ "DS-002 LineVue v1.5 chi tiet": {
+  "deposit": {
+   "box": 130,
+   "anh": 55
+  },
+  "other": {
+   "box": 66,
+   "anh": 40
+  },
+  "crushed": {
+   "box": 533,
+   "anh": 159
+  },
+  "long_scratch": {
+   "box": 337,
+   "anh": 127
+  },
+  "mold": {
+   "box": 269,
+   "anh": 71
+  },
+  "discoloration": {
+   "box": 19,
+   "anh": 19
+  },
+  "shadow": {
+   "box": 55,
+   "anh": 45
+  },
+  "welded_strand": {
+   "box": 27,
+   "anh": 16
+  }
+ },
+ "DS-003 rf100": {
+  "overheating": {
+   "box": 690,
+   "anh": 584
+  },
+  "damage/bird_caging (cho xem)": {
+   "box": 822,
+   "anh": 767
+  }
+ },
+ "DS-004 algo (phan ngoai DS-003)": {
+  "overheating": {
+   "box": 452,
+   "anh": 307
+  },
+  "wear (NGHI — khong dung)": {
+   "box": 1182,
+   "anh": 198
+  },
+  "damage/bird_caging (cho xem)": {
+   "box": 325,
+   "anh": 138
+  }
+ },
+ "DS-005 transmission-line": {
+  "chua quy doi (ve lai)": {
+   "box": 2798,
+   "anh": 493
+  }
+ },
+ "DS-006 hv-lines": {
+  "discolouration?/surface_dirt (cap anh, ve lai)": {
+   "box": 400,
+   "anh": 400
+  },
+  "damage/bird_caging (cap anh, ve lai)": {
+   "box": 86,
+   "anh": 78
+  }
+ },
+ "DS-007 MPCD (drone, rieng)": {
+  "broken strand": {
+   "box": 1906,
+   "anh": 1871
+  }
+ }
+}

@@ -21,3 +21,9 @@ _inbox/
 
 # Tep goc tai ve cua tai lieu tham khao (PDF ben thu ba, licence chua kiem — Andy #1969, L4)
 docs/records/references/*/goc/
+
+# QD 170 / Andy #2160: figs RPT-036 co anh khach LineVue — ngoai git
+docs/records/reports/LVL-RPT-036_20261027_SO_SANH_DATASET_HYDRO_LINEVUE_KE_HOACH_HUAN_LUYEN/figs/fig1_toan_canh.png
+docs/records/reports/LVL-RPT-036_20261027_SO_SANH_DATASET_HYDRO_LINEVUE_KE_HOACH_HUAN_LUYEN/figs/fig2_ty_le_soi.png
+docs/records/reports/LVL-RPT-036_20261027_SO_SANH_DATASET_HYDRO_LINEVUE_KE_HOACH_HUAN_LUYEN/figs/fig4_lop_linevue.png
+docs/records/reports/LVL-RPT-036_20261027_SO_SANH_DATASET_HYDRO_LINEVUE_KE_HOACH_HUAN_LUYEN/figs/fig6_chuan_hoa_soi.png

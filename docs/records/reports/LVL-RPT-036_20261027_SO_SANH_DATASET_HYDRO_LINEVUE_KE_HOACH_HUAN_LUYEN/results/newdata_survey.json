@@ -1,0 +1,158 @@
+{
+ "araz.v1i.yolov5pytorch.zip": {
+  "format": "yolo (zip)",
+  "names": "'broken_cable'",
+  "box_theo_id": {
+   "0": 2023
+  },
+  "n_img_goc": 1676,
+  "n_img_export": 1980,
+  "licence_dong": "License: CC BY 4.0",
+  "trung_auto_label": {
+   "bo": "araz.v1i.yolov5pytorch",
+   "anh_goc_chung": 1676,
+   "anh_goc_moi": 0
+  }
+ },
+ "cable damage.v1i.coco.zip": {
+  "n_img_export": 1318,
+  "n_img_goc": 1318,
+  "categories": [
+   "break",
+   "cable-damage",
+   "thunderbolt"
+  ],
+  "box": {
+   "thunderbolt": 690,
+   "break": 822
+  },
+  "anh_goc_co_lop": {
+   "thunderbolt": 584,
+   "break": 767
+  },
+  "sizes": {
+   "632x480": 575,
+   "1920x1080": 568,
+   "1080x1920": 87
+  },
+  "format": "coco (zip)",
+  "licence_dong": "License: CC BY 4.0"
+ },
+ "cable-damage-algo.v1i.coco.zip": {
+  "n_img_export": 2000,
+  "n_img_goc": 1932,
+  "categories": [
+   "break",
+   "heat_damage",
+   "wear"
+  ],
+  "box": {
+   "break": 1182,
+   "heat_damage": 1182,
+   "wear": 1182
+  },
+  "anh_goc_co_lop": {
+   "break": 906,
+   "heat_damage": 892,
+   "wear": 198
+  },
+  "sizes": {
+   "640x640": 579,
+   "632x480": 575,
+   "1920x1080": 568
+  },
+  "format": "coco (zip)",
+  "licence_dong": "License: CC BY 4.0"
+ },
+ "cable-damage-fsod-clca.v1i.coco.zip": {
+  "n_img_export": 173,
+  "n_img_goc": 173,
+  "categories": [
+   "break",
+   "cable-damage-fsod-clca-clca",
+   "thunderbolt"
+  ],
+  "box": {
+   "break": 104,
+   "thunderbolt": 94
+  },
+  "anh_goc_co_lop": {
+   "break": 98,
+   "thunderbolt": 78
+  },
+  "sizes": {
+   "632x480": 73,
+   "1920x1080": 66,
+   "1080x1920": 19
+  },
+  "format": "coco (zip)",
+  "licence_dong": "License: MIT"
+ },
+ "High voltage transmission lines.v1i.coco.zip": {
+  "n_img_export": 1278,
+  "n_img_goc": 490,
+  "categories": [
+   "Metal_Cable",
+   "Moderate_condition_Stains",
+   "Out_of_use_Cracks"
+  ],
+  "box": {
+   "Metal_Cable": 404,
+   "Out_of_use_Cracks": 86,
+   "Moderate_condition_Stains": 400
+  },
+  "anh_goc_co_lop": {
+   "Metal_Cable": 400,
+   "Out_of_use_Cracks": 78,
+   "Moderate_condition_Stains": 400
+  },
+  "sizes": {
+   "540x960": 1200,
+   "1080x1438": 65,
+   "1477x1108": 9
+  },
+  "format": "coco (zip)",
+  "licence_dong": "License: CC BY 4.0",
+  "trung_auto_label": {
+   "bo": "high-voltage-transmission-lines.v1i.coco",
+   "anh_goc_chung": 490,
+   "anh_goc_moi": 0
+  }
+ },
+ "furnas_dataset_v0.07": {
+  "format": "csv / xml / yolo / coco",
+  "n_img_co_nhan": 6289,
+  "box": {
+   "insulator_ok": 8675,
+   "stockbridge_ok": 3045,
+   "insulator_unk": 1819,
+   "insulator_nok": 2054,
+   "spacer_ok": 1116,
+   "bird_nest": 371,
+   "baliser_ok": 136,
+   "baliser_aok": 365,
+   "baliser_nok": 204,
+   "spacer_nok": 23
+  },
+  "n_img_thu_muc": 6295
+ },
+ "MulticableData/detection_brokencable": {
+  "format": "yolo txt",
+  "n_label_file": 1871,
+  "anh_co_doi_tuong": 1871,
+  "doi_tuong_theo_id": {
+   "0": 1906
+  }
+ },
+ "MulticableData/seg_cable": {
+  "format": "yolo txt",
+  "n_label_file": 1871,
+  "anh_co_doi_tuong": 1869,
+  "doi_tuong_theo_id": {
+   "1": 2501
+  }
+ },
+ "MulticableData/images": {
+  "n_img": 1871
+ }
+}

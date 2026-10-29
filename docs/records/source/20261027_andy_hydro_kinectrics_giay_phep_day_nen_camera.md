@@ -1,0 +1,7 @@
+# Andy 2026-10-27 — Hydro và Kinectrics là khách hàng của nhau; model LineVue phải đáp ứng mọi loại dây; khảo sát quy chuẩn dây + tỉ lệ camera + nền; Kinectrics có giấy phép
+
+Nguồn: chat phiên LVL 2026-10-27 (SES-20261028-01), lời Andy nguyên văn (giữ lỗi gõ), hàng đợi #2058 — sau khi đọc LVL-RPT-036 v0.1 (#2057).
+
+- #2058: "công ty hydro và kinetric cùng ngành điện cao thế họ là khách hàng của nhau. model linevue phải đáp ứng được hết. 1. VỀ loại dây là điện cao thế có thể  ĐƯỜNG KÍNH DÂY khác nhau như trong data của linvue hay của hydro: hệ thống phải detect được tất cả các loại. 2. Claude khảo sát toàn bộ dây điện cao thế công nghiệp quy chuẩn thế nào và cách quy đổi tỉ lệ camera thế nào về cùng chuẩn. 3. về nền cáp: hydro cũng lấy hình mẩu từ cao thế trên cao vì có nhei62u mẫu welded strand...khi họ làm chuyên nghiệp thì làm tông màu xanh quy chẩun. còn linevue chưa làm nên họ lấy từ môi trướng ngoài. việc này claude khảo sát và quy chuẩn. 4. về giấy phép thì kinetric có giấy phép không lo. ghi rõ trong dự án 5. về camera cả hai đều quay video trên cáp rồi cắt hình cmaera chạy cáp đứng yên. hình của hydro chuẩn hơn do họ làm chuẩn."
+
+Ghi chú Claude (không phải lời Andy): (4) là **lời xác nhận của Andy** — trong repo **chưa có văn bản giấy phép** (thư / hợp đồng Hydro-Québec ↔ Kinectrics); đề nghị lưu bản chụp vào `docs/records/source/` khi có. Ghi QĐ 161 / 162 trong PROJECT_STATUS; phân tích ở LVL-RPT-036 v0.2 + LVL-REF-008.
