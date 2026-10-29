@@ -1,5 +1,6 @@
 # LVL-DS-004 — cable-damage-algo (break · heat_damage · wear) — chứa trọn RF100 Cable Damage + 614 ảnh thêm
-ID: LVL-DS-004 | Version: v0.1 | Status: DRAFT | Date: 2026-10-28
+ID: LVL-DS-004 | Version: v0.2 | Status: DRAFT — **ĐÃ XOÁ KHỎI LVL 2026-10-28** | Date: 2026-10-28
+**v0.2 (2026-10-28, Andy #2200–#2204 "xoá data trừ linevue" — Andy chọn "Xoá hết trừ LineVue" dù đã được báo không còn bản khác):** `data/raw/cable_damage_algo/` **đã xoá**. **Không còn bản nào trên máy** (zip Downloads đã mất; `Downloads\NewData\Andytest\cable_damage_algo_*_andy_corrosion` chỉ là phần con). Lấy lại: tải từ Roboflow ([cable-damage-algo-cvvdy](https://universe.roboflow.com/van-an-phan/cable-damage-algo-cvvdy), CC BY 4.0) rồi so với bản ghi lúc chép `reports/LVL-RPT-040_…/bang_chung_xoa_data_raw/cable_damage_algo_sha256_luc_chep.json` — **có sha256 tệp zip + tệp nhãn + tên và cỡ từng tệp, KHÔNG có sha256 từng ảnh** (đính chính #2211). Phần con còn trên máy: `Downloads\NewData\Andytest\` 37 ảnh (khớp tên + cỡ, V0).
 Đường dẫn: `data/raw/cable_damage_algo/` (ngoài git) — chép từ `C:\Users\PC\Downloads\NewData\cable-damage-algo.v1i.coco.zip` (zip sha256 `9a184f984bf96967…`), [scripts/gom_dataset_ngoai.py](../../../scripts/gom_dataset_ngoai.py); `COPY_MANIFEST.json` trong thư mục. QĐ 163 (Andy #2065).
 
 | Mục | Giá trị |

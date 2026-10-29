@@ -1,0 +1,30 @@
+[
+ {
+  "a": "D:/LineVue_Label/data/raw/cableinspect_ad",
+  "b": "D:/Auto_Label/data/raw/CableInspect-AD",
+  "files_a": 4807,
+  "files_b": 4806,
+  "images_a": 4798,
+  "images_b": 4798,
+  "dirs_a": [
+   "Cable_1",
+   "Cable_2",
+   "Cable_3"
+  ],
+  "dirs_b": [
+   "Cable_1",
+   "Cable_2",
+   "Cable_3"
+  ],
+  "same_path_same_hash": 4806,
+  "distinct_content_a": 4807,
+  "distinct_content_b": 4806,
+  "content_shared": 4806,
+  "only_a_content": 1,
+  "only_b_content": 0,
+  "only_a_examples": [
+   "COPY_MANIFEST.json"
+  ],
+  "only_b_examples": []
+ }
+]

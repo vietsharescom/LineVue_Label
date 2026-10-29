@@ -1,5 +1,6 @@
 # LVL-DS-003 — RF100 Cable Damage (break · thunderbolt) — nguồn chính cho `overheating`
-ID: LVL-DS-003 | Version: v0.1 | Status: DRAFT | Date: 2026-10-28
+ID: LVL-DS-003 | Version: v0.2 | Status: DRAFT — **ĐÃ XOÁ KHỎI LVL 2026-10-28** | Date: 2026-10-28
+**v0.2 (2026-10-28, Andy #2200–#2204 "xoá data trừ linevue" — Andy chọn "Xoá hết trừ LineVue" dù đã được báo không còn bản khác):** `data/raw/rf100_cable_damage/` **đã xoá**. **Không còn bản nào trên máy** (zip Downloads đã mất; `Downloads\NewData\Andytest\rf100_cable_damage_train_andy_corrosion` chỉ là phần con Andy làm). Lấy lại: tải từ Roboflow ([cable-damage-hlnfk](https://universe.roboflow.com/van-an-phan/cable-damage-hlnfk), CC BY 4.0) rồi so với bản ghi lúc chép `reports/LVL-RPT-040_…/bang_chung_xoa_data_raw/rf100_cable_damage_sha256_luc_chep.json` — **bản ghi này có sha256 tệp zip + 3 tệp nhãn `_annotations.coco.json` + tên và cỡ (byte) từng tệp, KHÔNG có sha256 từng ảnh** (đính chính #2211). Phần con còn trên máy: `Downloads\NewData\Andytest\` 6 ảnh (khớp tên + cỡ, V0).
 Đường dẫn: `data/raw/rf100_cable_damage/` (ngoài git) — chép từ `C:\Users\PC\Downloads\NewData\cable damage.v1i.coco.zip` (zip sha256 `f15f5c286618da1d…`), giải nén an toàn bằng [scripts/gom_dataset_ngoai.py](../../../scripts/gom_dataset_ngoai.py); danh sách tệp + sha256: `data/raw/rf100_cable_damage/COPY_MANIFEST.json`. QĐ 163 (Andy #2065).
 
 | Mục | Giá trị |

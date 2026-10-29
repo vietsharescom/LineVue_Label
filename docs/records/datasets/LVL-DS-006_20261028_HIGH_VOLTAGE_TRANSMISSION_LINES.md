@@ -1,5 +1,6 @@
 # LVL-DS-006 — high-voltage-transmission-lines.v1i — nhãn cấp ảnh (Stains · Cracks · Metal_Cable)
-ID: LVL-DS-006 | Version: v0.2 | Status: DRAFT | Date: 2026-10-28
+ID: LVL-DS-006 | Version: v0.3 | Status: DRAFT — **ĐÃ XOÁ KHỎI LVL 2026-10-28** | Date: 2026-10-28
+**v0.3 (2026-10-28, Andy #2200–#2204 "xoá data trừ linevue"):** `data/raw/High voltage transmission lines.v1i.coco/` **đã xoá** (đã chứng minh trùng 1.283 / 1.283 tệp với nguồn). **Bản còn lại: `D:\Auto_Label\data\raw\high-voltage-transmission-lines.v1i.coco\`**. Danh sách sha256: `reports/LVL-RPT-040_…/bang_chung_xoa_data_raw/ds006_sha256.json`.
 **ĐÍNH CHÍNH v0.2 (2026-10-28, kiểm kê V0 — LVL-RPT-040 §4b.3b; Andy #2196 "ok all"):** đường dẫn thật là **`data/raw/High voltage transmission lines.v1i.coco/`** (tạo 28/10 15:13–15:14; 1.278 ảnh / 1.283 tệp, **trùng 1.283 / 1.283 tệp sha256** với nguồn `D:\Auto_Label\data\raw\high-voltage-transmission-lines.v1i.coco`); thư mục `hv_transmission_lines_v1i/` **không tồn tại**; **không có `COPY_MANIFEST.json`** (bằng chứng trùng: `reports/LVL-RPT-040_…/kiem_ke_dataset_20261028.json` cặp so với nguồn chạy ngày 28/10). Quyết định: **sửa thẻ theo tên thư mục**, không đổi tên dữ liệu.
 Đường dẫn (bản v0.1, sai tên): `data/raw/hv_transmission_lines_v1i/` (ngoài git) — chép từ `D:\Auto_Label\data\raw\high-voltage-transmission-lines.v1i.coco` (chỉ đọc, L3; bản zip trong Downloads\NewData **trùng 100 %** ảnh gốc — V0) bằng [scripts/gom_dataset_ngoai.py](../../../scripts/gom_dataset_ngoai.py); `COPY_MANIFEST.json` trong thư mục. QĐ 163 (Andy #2065).
 
