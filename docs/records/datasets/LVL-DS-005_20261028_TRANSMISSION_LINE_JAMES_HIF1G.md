@@ -1,6 +1,7 @@
 # LVL-DS-005 — transmission-line.v3i (james-hif1g) — dây nhôm bện ngoài trời, 1 lớp `Defect`
-ID: LVL-DS-005 | Version: v0.1 | Status: DRAFT | Date: 2026-10-28
-Đường dẫn: `data/raw/transmission_line_v3i/` (ngoài git) — chép (sao chép, giữ nguồn) từ `D:\Auto_Label\data\raw\transmission-line.v3i.coco` (chỉ đọc, L3) bằng [scripts/gom_dataset_ngoai.py](../../../scripts/gom_dataset_ngoai.py); `COPY_MANIFEST.json` trong thư mục. QĐ 163 (Andy #2065).
+ID: LVL-DS-005 | Version: v0.2 | Status: DRAFT | Date: 2026-10-28
+**ĐÍNH CHÍNH v0.2 (2026-10-28, kiểm kê V0 — LVL-RPT-040 §4b.3b; Andy #2196 "ok all"):** bộ này **chưa từng có trong `data/raw/` của LVL** (dòng đường dẫn dưới ghi "đã chép" là sai). Nguồn còn ở `D:\Auto_Label\data\raw\transmission-line.v3i.coco` (chỉ đọc). Quyết định: **không chép vào LVL** (LVL đóng băng, QĐ 170 sửa lần 3); **AutoLine nhập thẳng từ nguồn Auto_Label ở GĐ 2** sau khi duyệt quyền.
+Đường dẫn (bản v0.1, sai): `data/raw/transmission_line_v3i/` (ngoài git) — chép (sao chép, giữ nguồn) từ `D:\Auto_Label\data\raw\transmission-line.v3i.coco` (chỉ đọc, L3) bằng [scripts/gom_dataset_ngoai.py](../../../scripts/gom_dataset_ngoai.py); `COPY_MANIFEST.json` trong thư mục. QĐ 163 (Andy #2065).
 
 | Mục | Giá trị |
 |---|---|

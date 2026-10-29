@@ -1,0 +1,318 @@
+﻿nhom,duong_dan_LVL,quyet_dinh,bytes,sha256,ghi_chu
+A code,src/lvl/__init__.py,MANG,115,772e062c94af8a83b814b0fe28069a93ec139e4ea51235e3ad49aa3075be2e2d,loi pipeline; giu package lvl (cho Andy chot)
+A code,src/lvl/anchors.py,MANG,12198,c0d201dc00c23de000ab4eb4bd9222af70ce7207c2bac7dd47abdd5596b8e500,loi pipeline; giu package lvl (cho Andy chot)
+A code,src/lvl/anomaly_region.py,MANG,7826,05d9f43ee02c0ff5047a714ea6ceca3bca8c65737ce4ddae1fdd3456da1e4d36,loi pipeline; giu package lvl (cho Andy chot)
+A code,src/lvl/audit.py,MANG,9620,af5a061a281024740183147a87c3362c4eb1af6f2c0e8ff0d5dbaeb034328e4b,loi pipeline; giu package lvl (cho Andy chot)
+A code,src/lvl/batch_select.py,MANG,8429,8df4df80b874e039d8c45c7faca2633669222156fc8b3381e8d654248ec5c1f9,loi pipeline; giu package lvl (cho Andy chot)
+A code,src/lvl/bench.py,MANG,7385,2cea1577b84c259cfe6cd1b4d237136a35eaa1452652273d3c0c4e6757a192ee,loi pipeline; giu package lvl (cho Andy chot)
+A code,src/lvl/class_card.py,MANG,16662,5a28212218b337532438bc71e0524c743d51e2e3a1c2255326d6e9b1e1027687,loi pipeline; giu package lvl (cho Andy chot)
+A code,src/lvl/cvat_client.py,MANG,1712,bbc1aca686fef9601a160b6fac34ac31e156e56e51b1b2e46e3b02b310e810c5,loi pipeline; giu package lvl (cho Andy chot)
+A code,src/lvl/data.py,MANG,4970,a896c80496d8fec5d7856aaf90f1fc7532f4a274bf8a608029e98b0b6cfb6c64,loi pipeline; giu package lvl (cho Andy chot)
+A code,src/lvl/data_roles.py,MANG,11176,4dfde8b787165bd8305c12f69dacd3ad955f00c78d2104c1ee81826b9f5416d6,loi pipeline; giu package lvl (cho Andy chot)
+A code,src/lvl/decide.py,MANG,7746,011d4406ded160034e34164d1d608e0c18207b765f71274d89ce9581e5861019,loi pipeline; giu package lvl (cho Andy chot)
+A code,src/lvl/figs.py,MANG,11336,8cb49b5da5cfbb9f74f6b0b5cdac5aec22e2c3a5547e4601761a0fd584330725,loi pipeline; giu package lvl (cho Andy chot)
+A code,src/lvl/fuse.py,MANG,3003,eb4e0e963a73bd6244741016d04a58b64f291ba8190de51424b17e439dd8bfff,loi pipeline; giu package lvl (cho Andy chot)
+A code,src/lvl/geometry.py,MANG,8113,6d2b3bc7eec6d746683ab21d0d6164dcf27cfad2f4c233c4295fdf4ba4932f5f,loi pipeline; giu package lvl (cho Andy chot)
+A code,src/lvl/gold.py,MANG,20182,2d89ea762a1f1c8a5c7c106db269ce2693852d98f10e12cfedbdd6506ffb5ff5,loi pipeline; giu package lvl (cho Andy chot)
+A code,src/lvl/gpt_region.py,MANG,16886,e38768f6926f4448a2fecca4f7d1bea624aabb3c827630666fa20f2e4d9293cd,loi pipeline; giu package lvl (cho Andy chot)
+A code,src/lvl/hydro_gold.py,MANG,12997,7ca00a52a9b525950831c96b1efa75933e92f4283ff7e184677124571422e089,loi pipeline; giu package lvl (cho Andy chot)
+A code,src/lvl/hydro_sim.py,MANG,5737,dec581356220144bbbd07f35f41dd5e9795490c4160dd192e2570bccc0000857,loi pipeline; giu package lvl (cho Andy chot)
+A code,src/lvl/label_audit.py,MANG,10993,c9c30339204b18e1dcfd6ce3d9fffd96615844280a6a11b892c9c3b4d19cc844,loi pipeline; giu package lvl (cho Andy chot)
+A code,src/lvl/linevue_models.py,MANG,9280,8675cc2699fc771fc39b1ccf09204327e2f62cd30826b5187d7e9140515a431a,loi pipeline; giu package lvl (cho Andy chot)
+A code,src/lvl/linevue_source.py,MANG,5367,e53ad428791325161f7f31e4f0dc0343132c38d2d082faecc8de2e60a91c239e,loi pipeline; giu package lvl (cho Andy chot)
+A code,src/lvl/manifest.py,MANG,10326,1116ed6edc7ae5c71937a693c8ebf1f37022e2840e9f2c53e9bd99398a077d56,loi pipeline; giu package lvl (cho Andy chot)
+A code,src/lvl/masks.py,MANG,5162,601d50b9741f99c5bcb622d1e40c1d77a480f95818124797bc0c744145b55edb,loi pipeline; giu package lvl (cho Andy chot)
+A code,src/lvl/monitor.py,MANG,4054,26e89aa4606f871d7285856c78eaf57162ed2fb4093c9a8ae07dd42898114345,loi pipeline; giu package lvl (cho Andy chot)
+A code,src/lvl/pipeline.py,MANG,73231,cf38103f74cf004a13202adc1e7818b357cdc47e62a84d9779aab1d3235a62a2,loi pipeline; giu package lvl (cho Andy chot)
+A code,src/lvl/prep.py,MANG,6707,8a12c7f6d0d010678769e8a78def3b5ce56d4fb3267262fc2199588829e8631a,loi pipeline; giu package lvl (cho Andy chot)
+A code,src/lvl/project.py,MANG,7247,014ebd66bcf62a95f1b79b718d9c611ff13456791a5bbdc8edf79f56ee7b9778,loi pipeline; giu package lvl (cho Andy chot)
+A code,src/lvl/promotion.py,MANG,10216,25828bd2cc03c13c3ff954dce8fb82fb2296966ac15a3023d42424d5edc855f8,loi pipeline; giu package lvl (cho Andy chot)
+A code,src/lvl/provenance.py,MANG,4291,e8aa3c82477a8fb0fc51c3be0106b5a3020bb9e8d03520ab511d41cdfe6ecd99,loi pipeline; giu package lvl (cho Andy chot)
+A code,src/lvl/qwen_verify.py,MANG,11067,d795bbbb852d3a9c43edb3d7bc328eb875a79784029c29cb3230ac3e5351dbe1,loi pipeline; giu package lvl (cho Andy chot)
+A code,src/lvl/region.py,MANG,4913,690b6cddb9d7e659e4e5a29a3337011788e9476efd6469223886b6911ef191be,loi pipeline; giu package lvl (cho Andy chot)
+A code,src/lvl/region_score.py,MANG,9095,1cd030a8b563d199db31bdc14412583c8a4126d00ee4a5c29812eb24c5388046,loi pipeline; giu package lvl (cho Andy chot)
+A code,src/lvl/rfdetr_tiles.py,MANG,4029,a25a0e840db75daa773908a611d760299633b96feaa07b675198cdbdc66952e2,loi pipeline; giu package lvl (cho Andy chot)
+A code,src/lvl/sam3_mode.py,MANG,7727,c7a0a62e8582cfd21b44e86311420db379381855019f285e941c9591d4fda1a4,loi pipeline; giu package lvl (cho Andy chot)
+A code,src/lvl/sam3_run.py,MANG,25296,b737964fb23e64517d7c91a0b6401f62a9e04a88665641e86321fe8c6b611349,loi pipeline; giu package lvl (cho Andy chot)
+A code,src/lvl/score.py,MANG,8904,16eb3afdd8e6b9a7c0c715316236d446f4624eea9a3b8fca45d17515b93f081e,loi pipeline; giu package lvl (cho Andy chot)
+A code,src/lvl/score_mask.py,MANG,15916,44154a8cd4b9666e12ebd124e6aa5eff3debfe05b3016905e0bfe2d53c439bef,loi pipeline; giu package lvl (cho Andy chot)
+A code,src/lvl/split.py,MANG,40366,6de6dd3e55b8deea4025c4734c76472cf0b203c35900cc424873ee384ec54663,loi pipeline; giu package lvl (cho Andy chot)
+A code,src/lvl/split_audit.py,MANG,8234,226c255cdb5c1e2ac755aa9663fa4cb21aa94a1d89dcabb920573341ae4943c8,loi pipeline; giu package lvl (cho Andy chot)
+A code,src/lvl/stage0.py,MANG,17004,6d41c75b926d2c5f0e239172da9cbf86b2c9b88c9c5195d02559af24f6fb43ef,loi pipeline; giu package lvl (cho Andy chot)
+A code,src/lvl/stage0_e2e.py,MANG,22264,182c505d76fbf568f1ea0cf579a53d4fd37567c25eddcea08ce945ad26818f96,loi pipeline; giu package lvl (cho Andy chot)
+A code,src/lvl/stage1.py,MANG,31273,83b40ae0168c15900c6cd396cc7431fe31d9028dcc212817a54ef6be4cc37557,loi pipeline; giu package lvl (cho Andy chot)
+A code,src/lvl/stage2.py,MANG,26999,18ceee2976e9274dbea4d07520c8d6c754920f819c1f567ecfda0bf279ec1b8d,loi pipeline; giu package lvl (cho Andy chot)
+A code,src/lvl/stage2_models.py,MANG,9069,27949ffc5bbbee1625d59ff67f1be871127eed63df16dc05560182c167dd7b1f,loi pipeline; giu package lvl (cho Andy chot)
+A code,src/lvl/stage2_rfdetr.py,MANG,5222,30fc5c15a1bc901da470c36837bb99b1286cbbf5bb8fa1282acee102eb26cce4,loi pipeline; giu package lvl (cho Andy chot)
+A code,src/lvl/stage2_rfdetr_tile.py,MANG,7345,d9815fa2612ca7c361cd8f668811005ea5ecfb280a0ba4b8b384e0de98977e5c,loi pipeline; giu package lvl (cho Andy chot)
+A code,src/lvl/store.py,MANG,14955,83fb8c77d6371e3cb06217798563eeca64445eded4d297245216bb5e03c9783c,loi pipeline; giu package lvl (cho Andy chot)
+A code,src/lvl/stored.py,MANG,5052,49ec06315e3c8d26e0317bbec58e9e4a7a60e610cec083ab8dc10231fe71bd15,loi pipeline; giu package lvl (cho Andy chot)
+A code,src/lvl/vlm_run.py,MANG,17295,909dd9ebcb2a392ed78d8930b56b7786265b0706a8af2b9d861a328edf476c22,loi pipeline; giu package lvl (cho Andy chot)
+A code,tests/_lvl_world.py,MANG,3646,76192b356499e7f0e7efa9178c033b13a714f713800495591d333d6430b8dd8b,626 test; test can du lieu se tro LVL chi doc hoac skip
+A code,tests/test_check_docs.py,MANG,7913,e53933f05c236a415680b72baed51d78f0c712f664f31c7bc38da81b0a8405b7,626 test; test can du lieu se tro LVL chi doc hoac skip
+A code,tests/test_fid017_trace.py,MANG,2767,27b66ebbd8e5b8a686a6d867b3bbae0b1567c672e80481eddac03e865dcba21a,626 test; test can du lieu se tro LVL chi doc hoac skip
+A code,tests/test_hooks.py,MANG,5349,1e8587416672845a7b2be9c799ee423eb65361e6e492a69f881e72dc407b3d32,626 test; test can du lieu se tro LVL chi doc hoac skip
+A code,tests/test_linevue_cable_mask_scope.py,MANG,8306,93b62b84338f38b136ff6076783daed3f8c084c9b9d394b63e75020a88b08ff3,626 test; test can du lieu se tro LVL chi doc hoac skip
+A code,tests/test_linevue_split_v2.py,MANG,2793,f0e3ad7b24b2831c1cf57dfbb6aa35687552172da13b5422689b0f5cf893fdbe,626 test; test can du lieu se tro LVL chi doc hoac skip
+A code,tests/test_lvl_anchors.py,MANG,7419,7eb68ce3f64120c9726203267229f952a2b62e67926553807758dd546bf72aed,626 test; test can du lieu se tro LVL chi doc hoac skip
+A code,tests/test_lvl_anomaly_region.py,MANG,5710,db85605a5709339186bb324712f7a3a275d36926b7ed0745dc2f2025a31b8a2f,626 test; test can du lieu se tro LVL chi doc hoac skip
+A code,tests/test_lvl_audit.py,MANG,3281,a9d2ffd507d2ddf23c3d4f2cc687403f0691726727e9dafec5e7dc2935fa1efb,626 test; test can du lieu se tro LVL chi doc hoac skip
+A code,tests/test_lvl_batch_select.py,MANG,4026,450fc3e6e38cfd2177b11d074dcfd37571785fd8c02ec1d7c74648fd024812ab,626 test; test can du lieu se tro LVL chi doc hoac skip
+A code,tests/test_lvl_class_card.py,MANG,6937,9e601cc351e71c6f2f91143179cde87717d09e3ada02c1c4dbcb8b3b744759b2,626 test; test can du lieu se tro LVL chi doc hoac skip
+A code,tests/test_lvl_cvat_rle.py,MANG,866,996b5fdf7d60cfc44bc5d1b6941de43e36017664925778ced2dcb3cf9a1dbe34,626 test; test can du lieu se tro LVL chi doc hoac skip
+A code,tests/test_lvl_data_roles.py,MANG,6375,2a2e7c2eb384640598181ea3857b7523ac7e4cf672ae42761b2019f18c2041ad,626 test; test can du lieu se tro LVL chi doc hoac skip
+A code,tests/test_lvl_decide.py,MANG,5066,51e155b780fa6a5b41cf659ad1f865ef6876311961cd4f0f7312ad0b6d10aa61,626 test; test can du lieu se tro LVL chi doc hoac skip
+A code,tests/test_lvl_exp033.py,MANG,3002,9725fdd9b8c62a2e283f425655a6d846b331b8232ba24189bf115ba93fa4262d,626 test; test can du lieu se tro LVL chi doc hoac skip
+A code,tests/test_lvl_exp034.py,MANG,12474,9da95a3639b09959d6654dd0a95823055995186fe1f8f7ac7d694b3474c42eca,626 test; test can du lieu se tro LVL chi doc hoac skip
+A code,tests/test_lvl_fuse.py,MANG,2676,afe864d3dadb851f77473cd92fbc8a33b08bb0573562941deb3677c185f45d2a,626 test; test can du lieu se tro LVL chi doc hoac skip
+A code,tests/test_lvl_geometry.py,MANG,7636,e21f3437d0088f5277591b73dddcde37086f26b2c29eaad178d4a0a3a8facb20,626 test; test can du lieu se tro LVL chi doc hoac skip
+A code,tests/test_lvl_gold.py,MANG,10082,c0a5ca125bae5bcba99f5a496a945829022ef76f8fc67bb22d3101348adf7f09,626 test; test can du lieu se tro LVL chi doc hoac skip
+A code,tests/test_lvl_gold_provenance.py,MANG,2336,b50e4bcf799ce0db618880c117a3f513002219bd31078843d7c6c3c423811839,626 test; test can du lieu se tro LVL chi doc hoac skip
+A code,tests/test_lvl_gpt_region.py,MANG,10104,00fa67d100411dd5e9e4e8c99a0cefd53b6684cd5e5179cc1f468d2be8824575,626 test; test can du lieu se tro LVL chi doc hoac skip
+A code,tests/test_lvl_label_audit.py,MANG,6982,b9348ace57490dca891c283704cef7d4e56a11f9e7e7f660d290a7cfcf44a5a0,626 test; test can du lieu se tro LVL chi doc hoac skip
+A code,tests/test_lvl_linevue_models.py,MANG,4780,9342a62c310d9c60e6dc409183954406b83b69cb22ff0c4e48293e76cc9a85e2,626 test; test can du lieu se tro LVL chi doc hoac skip
+A code,tests/test_lvl_linevue_source.py,MANG,3188,2559030f365dcb617235f8dec78d073400338f7235bb99b4e54191155ccee5f3,626 test; test can du lieu se tro LVL chi doc hoac skip
+A code,tests/test_lvl_manifest.py,MANG,10685,ab2e2ccdc8527b1cb59133adde4f872bf507630e38ff86d59fb894636d14041d,626 test; test can du lieu se tro LVL chi doc hoac skip
+A code,tests/test_lvl_pipeline.py,MANG,33230,3790b65d0e92d322d74e5daf487b779b6dcc8a7903a333156acded2f6c9af91f,626 test; test can du lieu se tro LVL chi doc hoac skip
+A code,tests/test_lvl_pipeline_linevue.py,MANG,22191,a19eb4c317a48ee8c2e3de5eb93e2506258dcf98308beafe0a6834ca31783862,626 test; test can du lieu se tro LVL chi doc hoac skip
+A code,tests/test_lvl_prep.py,MANG,3708,7dc6a8755abda6859e9f446283661a1edf6d62c31e9ae22373410d7072a67e78,626 test; test can du lieu se tro LVL chi doc hoac skip
+A code,tests/test_lvl_project.py,MANG,4862,3ddcd03b46daacd422c0ea199c62a23fd0ea1c666d6568deac6074ef664ef900,626 test; test can du lieu se tro LVL chi doc hoac skip
+A code,tests/test_lvl_promotion.py,MANG,6129,b9d067f2c404b9da0949f3a45cb1f47434e5200f4ae4e154b9a60418bb881868,626 test; test can du lieu se tro LVL chi doc hoac skip
+A code,tests/test_lvl_provenance_monitor.py,MANG,3597,c2afdb567167b7f393f04cd57934e8a4fdc3530fbf8f2ca71cebab921df25d1c,626 test; test can du lieu se tro LVL chi doc hoac skip
+A code,tests/test_lvl_qwen_verify.py,MANG,8160,3a0957287b0961e6d6ab602d3b539955d63edf68350ce02ffb56a522bdb5919b,626 test; test can du lieu se tro LVL chi doc hoac skip
+A code,tests/test_lvl_region.py,MANG,2912,8b2332c986fcec3e7cb7591deff248c03fea01b43657cd03fe765bd68497ce4c,626 test; test can du lieu se tro LVL chi doc hoac skip
+A code,tests/test_lvl_region_score.py,MANG,3264,341d8f6151f40d3e8c879dbca7d7fa896c666c427b45cb3158a1f753a2ecde5b,626 test; test can du lieu se tro LVL chi doc hoac skip
+A code,tests/test_lvl_rfdetr_tiles.py,MANG,2858,9c81f99dbeb5924113181be2a0304b26232cebbe733a2575f199f25150de8fd6,626 test; test can du lieu se tro LVL chi doc hoac skip
+A code,tests/test_lvl_round2.py,MANG,15635,36bea788ecd0eabce8c64a833487931a3320d5f1576b92fe3f4727236e6f3d70,626 test; test can du lieu se tro LVL chi doc hoac skip
+A code,tests/test_lvl_sam3_gate.py,MANG,18068,3771efb32c89d322353d637607d768ff01728a9e03181263483747f8c8e123ea,626 test; test can du lieu se tro LVL chi doc hoac skip
+A code,tests/test_lvl_sam3_mode.py,MANG,6921,2638bfabf23ea77e2921bc24604a9ccb311374cc2a20b002a372a7f7c5a2f311,626 test; test can du lieu se tro LVL chi doc hoac skip
+A code,tests/test_lvl_score.py,MANG,12494,530c9a152a94ae7315169cc7bc27e9704875a35cb9ffafc5ec8d9bc1f0a0d003,626 test; test can du lieu se tro LVL chi doc hoac skip
+A code,tests/test_lvl_score033.py,MANG,12622,b47b13381d766826c5687f2f2508f29a8dcf145f0d2858f1a58e9442e04d3922,626 test; test can du lieu se tro LVL chi doc hoac skip
+A code,tests/test_lvl_score_mask.py,MANG,9770,0b72ebaf76eb566a03e1585d8c4c6debfaf3434fef334ba768b0211cbbd38e13,626 test; test can du lieu se tro LVL chi doc hoac skip
+A code,tests/test_lvl_split.py,MANG,16619,db69c2a5a3a82a212d554da7fab0e386fb7809946ffd016e0ec862dc0992c5c4,626 test; test can du lieu se tro LVL chi doc hoac skip
+A code,tests/test_lvl_split_audit.py,MANG,5715,a8aa01fef1af9d1816fe3ee4b4628326273032d02b46e7c561afd739cdd5f02c,626 test; test can du lieu se tro LVL chi doc hoac skip
+A code,tests/test_lvl_stage0.py,MANG,10618,5f0e4d2342b72a12878d9571c706509dcc061757fb81de720f4f80971d8f9583,626 test; test can du lieu se tro LVL chi doc hoac skip
+A code,tests/test_lvl_stage0_e2e.py,MANG,10886,14780de7cb879e9dbd2c0bff54d1430d14fda6e3b899e0af68ec5f368684be80,626 test; test can du lieu se tro LVL chi doc hoac skip
+A code,tests/test_lvl_stage1.py,MANG,13283,9122aaddd47b35bc9d05be042eb7505405603f6c9f5ac312a3e552bf76ae75e2,626 test; test can du lieu se tro LVL chi doc hoac skip
+A code,tests/test_lvl_stage2.py,MANG,17196,289f781374a02d2f08c7be0be022114ee77be3bec1b39b36de2a331b376c8da1,626 test; test can du lieu se tro LVL chi doc hoac skip
+A code,tests/test_lvl_stage2_models.py,MANG,2681,03516c1eb9e9ab109ea20867443dc2a97e6faa134290fd73a448070ad3edfe08,626 test; test can du lieu se tro LVL chi doc hoac skip
+A code,tests/test_lvl_stage2_rfdetr.py,MANG,2539,46474bb9b8cbbbdfcdbfe25719d04dfe91df5d4145d90c1111af30c842d4e7fd,626 test; test can du lieu se tro LVL chi doc hoac skip
+A code,tests/test_lvl_stage2_rfdetr_tile.py,MANG,3603,c66b208ff7978ccafb3a185f425692d9085a375defa0bd0d3a9040159273e0c2,626 test; test can du lieu se tro LVL chi doc hoac skip
+A code,tests/test_lvl_store.py,MANG,10818,f722a54dedb97af3c4c7ff1f43f0e6065beaafba4ad4f6d4123c5561eb50c76e,626 test; test can du lieu se tro LVL chi doc hoac skip
+A code,tests/test_progress.py,MANG,2872,707b21331b75a6d60f775508511db0afd89a912aa2c5b675b55279a156eb42c6,626 test; test can du lieu se tro LVL chi doc hoac skip
+A code,tests/test_run_exp.py,MANG,2040,736668cc422673289dccfa5915ef99913843cdecc683774d680e134e7e2c2dfb,626 test; test can du lieu se tro LVL chi doc hoac skip
+A code,scripts/check_docs.py,MANG,20094,a0e513e2b0450482e65404bcd671eeb9048545302c64cccbebfe6925995e3e2c,tat ca script (nho); 4 tep gan cung duong dan sua o B
+A code,scripts/ct018_dv2_hydro_sim.py,MANG,3971,f8f742ef63a62a214381a4518e7c63b9c6bc8a78d342fdba59fdf44a9cf6ce6c,tat ca script (nho); 4 tep gan cung duong dan sua o B
+A code,scripts/cvat_roundtrip.py,MANG,7287,c7bd43ccd4a29a0526fa9f1de77aad84e3c7494141e082b0eb68c0ff0d869310,tat ca script (nho); 4 tep gan cung duong dan sua o B
+A code,scripts/e6_record_hydro_sim.py,MANG,5799,56a6aee274ce8ad6335cd49a1e2a280298dfb25e48941897b5e2e429bf90bdca,tat ca script (nho); 4 tep gan cung duong dan sua o B
+A code,scripts/fetch_rfdetr_weights.py,MANG,3344,01c303be95564f7783a809fa77b22c8907ee43da0779b18d451be8ab1b43d681,tat ca script (nho); 4 tep gan cung duong dan sua o B
+A code,scripts/fid018_gt3_task.py,MANG,10910,b3f50fa5ec6504621d0ea1a58cb58c05a6aabf70940c6858f99a5a3c03cfb0a8,tat ca script (nho); 4 tep gan cung duong dan sua o B
+A code,scripts/fid018_m0_task.py,MANG,7128,604cb33d35512436954ee61d38a8265ca24b2da3a7c3745ddd99786630032c5b,tat ca script (nho); 4 tep gan cung duong dan sua o B
+A code,scripts/fid018_ra54_task.py,MANG,8692,d5e993f28e7eb3be7bb64c251476a5fa88dc9621fcece97f223803d3fbc156e1,tat ca script (nho); 4 tep gan cung duong dan sua o B
+A code,scripts/gom_dataset_ngoai.py,MANG,4254,edab576e26654ddba025190384a552125176c91d4f142ca0942531e99ec14949,tat ca script (nho); 4 tep gan cung duong dan sua o B
+A code,scripts/hook_guard.py,MANG,5322,82716a5710d96e73274840af8a2f104bfbc9b7440eb60c80424cd8b710cc5eb7,tat ca script (nho); 4 tep gan cung duong dan sua o B
+A code,scripts/hydro_vet_bang_chuan.py,MANG,6305,dcbb419da6af45e0af941208ade8d697fab935208481ec3e7995929a221f85de,tat ca script (nho); 4 tep gan cung duong dan sua o B
+A code,scripts/hydro_vet_chuan.py,MANG,6501,bf4fdbc84e593233c1b01bf2b00e964043c3334919aac3ceef9f6d083fb464cc,tat ca script (nho); 4 tep gan cung duong dan sua o B
+A code,scripts/linevue_cable_mask.py,MANG,16889,470aea4e2fd02460618aefbb29b2374e9a8c919e44c01521c37ebef4736078a3,tat ca script (nho); 4 tep gan cung duong dan sua o B
+A code,scripts/linevue_clean.py,MANG,3253,82b8af35ea727f0c3221c1ae9acd007043e7159884681b0ebf8fa7e3e9cf4e36,tat ca script (nho); 4 tep gan cung duong dan sua o B
+A code,scripts/linevue_contact_sheets.py,MANG,1563,d7302152fa4af4d1dff3cec26fa59f74a79664b90aad588c5d85eb047aec9117,tat ca script (nho); 4 tep gan cung duong dan sua o B
+A code,scripts/linevue_d9_smoke.py,MANG,7436,e7a91a7186b7cb790a01006614f77a669fa64b6cdf0a392277358840e4876f32,tat ca script (nho); 4 tep gan cung duong dan sua o B
+A code,scripts/linevue_frame_quality.py,MANG,4665,36de1666282209ff7f8f3aa3c316e67ffd04fdd7d8bcba7f2d2586ac14c76d59,tat ca script (nho); 4 tep gan cung duong dan sua o B
+A code,scripts/linevue_good_suspects.py,MANG,3158,e119d5ffcd9b0ea134a25cb5dda82e8ae57fd2ace169678309427855666013ea,tat ca script (nho); 4 tep gan cung duong dan sua o B
+A code,scripts/linevue_handover50.py,MANG,3290,1178aaa1e823889a2585e9f29f46339de845d69858d5734c9058f73bd4504066,tat ca script (nho); 4 tep gan cung duong dan sua o B
+A code,scripts/linevue_igold_task.py,MANG,8437,f25c78c86cc1710f03da7178af109106ce709f4ed2136ee51b96662c685afd35,tat ca script (nho); 4 tep gan cung duong dan sua o B
+A code,scripts/linevue_image_meta.py,MANG,922,b690fbbd6c7096498e0f6b7f918cc2206c675441c7aedd4c9e044b4ecbc6c863,tat ca script (nho); 4 tep gan cung duong dan sua o B
+A code,scripts/linevue_inventory.py,MANG,4074,3bf52847b4bbea9c9a1cf3bf9e06825541fd232f3bc6b9c738f144c74d8eb5da,tat ca script (nho); 4 tep gan cung duong dan sua o B
+A code,scripts/linevue_m0_candidates.py,MANG,5088,df2a4606951b1d7fe919e7b63106f032266c4ef04b62fd8a139b74fa41b4ff3f,tat ca script (nho); 4 tep gan cung duong dan sua o B
+A code,scripts/linevue_manifest.py,MANG,5766,ef8465730fdba8e833fc4320960f1927f4dd268c55a7b7813bf67e49563369b4,tat ca script (nho); 4 tep gan cung duong dan sua o B
+A code,scripts/linevue_namer_bank.py,MANG,2343,e45f762d5ced81a099a7172680457d79c0f868b1abe3ad99b8f64fe988c0184b,tat ca script (nho); 4 tep gan cung duong dan sua o B
+A code,scripts/linevue_pair_zoom.py,MANG,1104,224ac9d05cca4c57dd4da68a491914292c5686634227e48827545554f311e314,tat ca script (nho); 4 tep gan cung duong dan sua o B
+A code,scripts/linevue_pool_tiers.py,MANG,3570,0c9da616fe51f601ea0a3940aaa3ae6b027063efdb60bb383c7871192cd74490,tat ca script (nho); 4 tep gan cung duong dan sua o B
+A code,scripts/linevue_s0a_check.py,MANG,1783,77857dc739ddba38e70c8d37ac5cb7a53e9b1483689dd97fc5ad678a1be64c88,tat ca script (nho); 4 tep gan cung duong dan sua o B
+A code,scripts/linevue_split_similarity.py,MANG,3282,3fbe4cba3d6b60f947272c26035df444c4d843b44ed7df7f0e6bac66c53c5c7e,tat ca script (nho); 4 tep gan cung duong dan sua o B
+A code,scripts/linevue_split_v2.py,MANG,10246,ba8ee2d50529e0a99d56b00e316a3d57bad4ba138af9778da93aa9011133885c,tat ca script (nho); 4 tep gan cung duong dan sua o B
+A code,scripts/pipeline_hydro_args.py,MANG,5338,3ec1f99c01589130471190bc43229ba791be1ae56574d91d0f7090c429825bcd,tat ca script (nho); 4 tep gan cung duong dan sua o B
+A code,scripts/progress.py,MANG,16310,25314ac037de659e3c942e6a23f1de3428306f0fa4bab0f532752dfe7de0543e,tat ca script (nho); 4 tep gan cung duong dan sua o B
+A code,scripts/run_exp.py,MANG,3929,04e2d24211dcc14edb92ac2983927f533e905bbfd20cd8682ee26987d4ec5742,tat ca script (nho); 4 tep gan cung duong dan sua o B
+A code,scripts/session_digest.py,MANG,3906,22a8c6aa570afc6c80bb7b0f6f4406acc3a6a52e51b802b7f30d646fe9f2d453,tat ca script (nho); 4 tep gan cung duong dan sua o B
+A code,scripts/valid_selection.py,MANG,8606,b629f366fb2a05c5ef7f59796d4f5533eba7c8604be3fb5ceda42827d0ce8f75,tat ca script (nho); 4 tep gan cung duong dan sua o B
+A code,requirements.txt,MANG,14,b4a94e3a7daa7e0ded26a84df1d84b199dedabe79260603e466394ceaf38e043,
+A code,.gitattributes,MANG,231,4143441bdc9c1478ee2da8c81e3deedbf7b1fc447b7a3e3ad5ac227670f7bf22,
+A code,.gitignore,MANG_SUA,941,4dcc1b5dda0af5b2f81541975e75a6fa6c4d8be1ec925865f3e1388c587fb5cc,them luat ALN
+B he ISO,.claude/settings.json,MANG_SUA,1183,bd03ba08c0317984971944cc42a1e00605270e2fe6f32a49604725f8a3992e1f,hook digest / guard
+B he ISO,.claude/commands/end.md,MANG_SUA,1960,8caceb6490218c805ff553a036ed4b4c80e1d08633bd076053c9054748b4b581,start / note / end -> ALN
+B he ISO,.claude/commands/note.md,MANG_SUA,561,7bbbad5bcc371f5445e8e0783b186a7892580c28ded0a656ef5e8463270e3fb1,start / note / end -> ALN
+B he ISO,.claude/commands/start.md,MANG_SUA,2260,db018fa6c39ee07dcc13d7eb460802c63a4dc0027abe529337ff031aa5ebadd6,start / note / end -> ALN
+B he ISO,docs/iso/AIMS_MANUAL.md,MANG_SUA,86461,3f3c718513cc971a056fd8ba76009e12d10d55d2b98305dc3fa9c1472bdf6ed9,"so tay moi: ALN-, D:\AutoLine, LVL chi doc"
+B he ISO,docs/iso/SRS.md,MANG_SUA,27452,9ce4b30fef0f0540c346559168a6de952a4f736fd4b4502eb95b579b340246f9,"cung de bai 3 slide; doi ma -> ALN-SRS, ghi nguon LVL@tag"
+B he ISO,docs/iso/SOFTWARE_ARCHITECTURE.md,MANG_SUA,8711,0fb81022b025f9117941ed7145cfcdda567ee62fe5aa831fedc18aa4ecf78fad,kien truc loi dang mang theo
+B he ISO,docs/features/FID_TEMPLATE.md,MANG,853,f1e7d1d776b4256c9c1ae6a4bfbd486922fd9c5b1fa852bf63c8cfd261bdd371,mau
+B he ISO,docs/records/consultations/CONS_TEMPLATE.md,MANG,1577,52dbf26bf032cea49588efae84dae5f9551ca4ee796f350187f9177d2740a438,mau
+B he ISO,docs/records/datasets/DS_TEMPLATE.md,MANG,712,efcd2190c1d829cf2c6377e98885c4473b63c348f8f52086df775dfc2faf1112,mau
+B he ISO,docs/records/references/REF_TEMPLATE.md,MANG,690,736c1d0659a073331e9d28c1201694fb09ac7c36158fc148a0cc2df4b4873ed7,mau
+B he ISO,experiments/EXP_TEMPLATE.md,MANG,2360,b77832dc0f4525418bd36b01dee7d35802ccb2dc3c5fff6ae50c431c11715c8c,mau
+C nguon,docs/records/source/20260916_james_scope/20260916_cv_auto_labeling_tool_scope.docx,MANG,11476,3a2e5db08dfb01c51192562f332c6186173fadbff02c7d3c96d690a989d6cccb,de bai goc + loi Andy nguyen van (nguon yeu cau duy nhat)
+C nguon,docs/records/source/20260916_james_scope/auto_labeling_student_kickoff.pptx,MANG,159827,1060f50e1dd16c2fa3d92c804dcb4ec3e67c9687563e2eeb31b6c167b280d594,de bai goc + loi Andy nguyen van (nguon yeu cau duy nhat)
+C nguon,docs/records/source/20260916_james_scope/BAN_CHU_scope_va_kickoff.md,MANG,9432,890536d0a25954af5c7cfaa789f8a49308ae8063725f14fe715820bc2e49f6ac,de bai goc + loi Andy nguyen van (nguon yeu cau duy nhat)
+C nguon,docs/records/source/20261009_james_slides/1.jpg,MANG,41441,7d1f097ee5eb5d21eaeb3748fd734758c39a09e423bd5644e099e1a35e978b58,de bai goc + loi Andy nguyen van (nguon yeu cau duy nhat)
+C nguon,docs/records/source/20261009_james_slides/2.jpg,MANG,44774,38dc1a6a560bc205bb06f6d0d66c694d343309b2dc1fa218bd40b21b8e168aff,de bai goc + loi Andy nguyen van (nguon yeu cau duy nhat)
+C nguon,docs/records/source/20261009_james_slides/3.jpg,MANG,38414,31529f76f0c514860ea44829e7478f456702e6a7b48f5ddf5a28833449ebced3,de bai goc + loi Andy nguyen van (nguon yeu cau duy nhat)
+C nguon,docs/records/source/20261009_james_slides/all.jpg,MANG,286756,100aaaaa7801d31cbcd1b9d7cfe245059407b2c5d6a7e95916545cc4785d8c29,de bai goc + loi Andy nguyen van (nguon yeu cau duy nhat)
+C nguon,docs/records/source/20261011_andy_yeu_cau.md,MANG,4215,67a2038b67c1c4ca6dcd9eb54c700c2914e07baf108b557a11e579a62b589b45,de bai goc + loi Andy nguyen van (nguon yeu cau duy nhat)
+C nguon,docs/records/source/20261016_andy_khong_lop.md,MANG,919,24716f7638625e7411305c4de1da6e844e48b9723a856603000fdda45357f770,de bai goc + loi Andy nguyen van (nguon yeu cau duy nhat)
+C nguon,docs/records/source/20261016_andy_pipeline_san.md,MANG,767,11c796bc19bc278e1906d0668c96c38af42b3108cbf1efc38886449f9b000ba5,de bai goc + loi Andy nguyen van (nguon yeu cau duy nhat)
+C nguon,docs/records/source/20261017_andy_chuan_chi_so.md,MANG,1847,eb0d07ea650953e41ad84ef9bb46bd985f11527cac660bc7b993519f2685cf9e,de bai goc + loi Andy nguyen van (nguon yeu cau duy nhat)
+C nguon,docs/records/source/20261017_andy_danh_gia_f670.md,MANG,3065,a44bfa00bf98aa6db6856d0e76f864b64d416bc7e181f9363f1930eddef1474b,de bai goc + loi Andy nguyen van (nguon yeu cau duy nhat)
+C nguon,docs/records/source/20261017_andy_duyet_ke_hoach.md,MANG,1873,8fcc1a972722de3b98049aff89a22b246afffcf2160dc2f48a3b0436f1b19d96,de bai goc + loi Andy nguyen van (nguon yeu cau duy nhat)
+C nguon,docs/records/source/20261017_andy_gold_chi_loi.md,MANG,1264,d388aaa80a7b56782a41094f899c5a7037ed0617fc254ca5f8f4f2bfdf883349,de bai goc + loi Andy nguyen van (nguon yeu cau duy nhat)
+C nguon,docs/records/source/20261017_andy_khong_chuyen_gia.md,MANG,1027,f134deaa4224ae54290609d88186c6a5efea2c57ddd39415a46b37b7eb6b6536,de bai goc + loi Andy nguyen van (nguon yeu cau duy nhat)
+C nguon,docs/records/source/20261017_andy_phuong_an_b_qwen_sam3.md,MANG,3217,8742760e6e95740e7973d4abd349ae3d7e631bd16070fbfc22708fae11424d99,de bai goc + loi Andy nguyen van (nguon yeu cau duy nhat)
+C nguon,docs/records/source/20261017_andy_prompt_khach.md,MANG,1205,8de1ef27e6824b62e693d58cf2b0a24f0ccaa06d8277b0e8bed0fb8519b863c6,de bai goc + loi Andy nguyen van (nguon yeu cau duy nhat)
+C nguon,docs/records/source/20261017_andy_quyen_du_lieu_linevue.md,MANG,1173,c42f1c798742c1f559d56df0235fba17a0469a7f8103d729b508496f6d16f8e9,de bai goc + loi Andy nguyen van (nguon yeu cau duy nhat)
+C nguon,docs/records/source/20261017_andy_review_pipeline_ke_hoach.md,MANG,6831,77754cc7732877bc7af55e4ffba1e9147503a9eeb37e24fe4a3e9e6217ce6e22,de bai goc + loi Andy nguyen van (nguon yeu cau duy nhat)
+C nguon,docs/records/source/20261017_andy_stage0_kham_pha.md,MANG,1947,19c3b48499e8e4a245f484b0f803ef1ce98dfe1cc71eeb25ce92710fa8cfc710,de bai goc + loi Andy nguyen van (nguon yeu cau duy nhat)
+C nguon,docs/records/source/20261017_andy_vung_kiem_tra.md,MANG,602,6cf8b354bc9bf077070fda3bbd7b1ddc852d1b9573642769cb677d8214849311,de bai goc + loi Andy nguyen van (nguon yeu cau duy nhat)
+C nguon,docs/records/source/20261018_andy_anchors_goi_y_nhan.md,MANG,3039,f52a5708da4d19d8b122e661a752eb1141de0ff28cdcc9c39da7abd46c82f8de,de bai goc + loi Andy nguyen van (nguon yeu cau duy nhat)
+C nguon,docs/records/source/20261018_andy_class_card.md,MANG,5588,458a5e32e5f2f61063a616ea999563f8d7fc6a347f7f7d557901e6ea92891540,de bai goc + loi Andy nguyen van (nguon yeu cau duy nhat)
+C nguon,docs/records/source/20261018_andy_gold_quy_trinh.md,MANG,4191,9f4b9397271b4760bf7ebd4229e6e85301637224e5eb3ce03372581f514a9b9b,de bai goc + loi Andy nguyen van (nguon yeu cau duy nhat)
+C nguon,docs/records/source/20261018_andy_kiem_nhan_gold_ca_bien.md,MANG,4964,c87ca54dba31c2398d3f971607179321650b066308aeea7bb90367228e04e551,de bai goc + loi Andy nguyen van (nguon yeu cau duy nhat)
+C nguon,docs/records/source/20261018_andy_nhom_lan_nhan.md,MANG,1465,821fed5a83b50bfc752dceb3da93275c11aa12c0c6f625a690ede5ece59439ff,de bai goc + loi Andy nguyen van (nguon yeu cau duy nhat)
+C nguon,docs/records/source/20261019_andy_auto_label_nhieu_khach.md,MANG,11597,3bc11e46ebe09cc389969f04b0c78ea09a3cfa99d6d80754034631d9e1b67816,de bai goc + loi Andy nguyen van (nguon yeu cau duy nhat)
+C nguon,docs/records/source/20261019_james_50_anh_loi_ro.md,MANG,918,6b03dfadfd72ab029496931af8651f81f41a01cacf86cfd0a938c42734936ae7,de bai goc + loi Andy nguyen van (nguon yeu cau duy nhat)
+C nguon,docs/records/source/20261020_andy_vai_tro_du_lieu.md,MANG,1199,1367a5a11abe0f5af17b675023f46b50b10b0cc72fbae5253b0e43eb580dbc76,de bai goc + loi Andy nguyen van (nguon yeu cau duy nhat)
+C nguon,docs/records/source/20261021_andy_quy_trinh_bao_cao_hop.md,MANG,3027,592324e138615ad67e4396547b6b29c6bfb697b251f330ea6cc59cbeca9c56f7,de bai goc + loi Andy nguyen van (nguon yeu cau duy nhat)
+C nguon,docs/records/source/20261023_andy_quy_uoc_vet_theo_hydro.md,MANG,3390,edb4f16afc23674afa3c6269a8687d1bfb470dc0cb783e06aae5648bea61b93a,de bai goc + loi Andy nguyen van (nguon yeu cau duy nhat)
+C nguon,docs/records/source/20261024_andy_qd108_anomalyclip_b1_b2.md,MANG,1968,605e9f24e8a6145c860605cc75a59b2ef1557c1020e23faf19f3b09a17fc19c7,de bai goc + loi Andy nguyen van (nguon yeu cau duy nhat)
+C nguon,docs/records/source/20261024_andy_qd109_qwen_recognition.md,MANG,2081,1aacc86c810ef1d1d70de4072598fc4a1ac47d3f2a02e4b1264fdc9c784f7f6a,de bai goc + loi Andy nguyen van (nguon yeu cau duy nhat)
+C nguon,docs/records/source/20261024_andy_qd110_kho_hydro_chuan_hoa.md,MANG,1341,4edf4c1b95cd76655b8637bec97ae19e0ecf18a8b9c3118b83a5527a396b61b2,de bai goc + loi Andy nguyen van (nguon yeu cau duy nhat)
+C nguon,docs/records/source/20261024_andy_qd112_s5_patchcore_proposal.md,MANG,840,7e065c2b9698709da1a106e7c070bbb0ae1d6e206f765dc869f275dd2d0528b5,de bai goc + loi Andy nguyen van (nguon yeu cau duy nhat)
+C nguon,docs/records/source/20261024_andy_qd113_chot_phuong_an_b.md,MANG,1250,b7bf28eb117afea7881d325ec4dbe56e6141d8f1dea6d086717b72b0e4ae6c08,de bai goc + loi Andy nguyen van (nguon yeu cau duy nhat)
+C nguon,docs/records/source/20261024_andy_qd113_proposal_mac_dinh_uu_tien.md,MANG,1163,24728c6e331a599a81451fdff9700e7295fba8360fd1e29ddaab4fae0943bbd0,de bai goc + loi Andy nguyen van (nguon yeu cau duy nhat)
+C nguon,docs/records/source/20261024_andy_qd114_khong_ve_lap.md,MANG,1016,ab2069b87d961943eb61802c73e94871a93fe758b52f4f9c10905f5c0fe82f89,de bai goc + loi Andy nguyen van (nguon yeu cau duy nhat)
+C nguon,docs/records/source/20261024_andy_qd115_dung_task39_pilot_stage1.md,MANG,1513,ada833bb4dcb106e14339cb5ab1198a4098c9e5064d2ea9f7222593d4b5213d9,de bai goc + loi Andy nguyen van (nguon yeu cau duy nhat)
+C nguon,docs/records/source/20261024_andy_qd116_dong_y_exp052_goi_ten_anchors.md,MANG,3077,a0ddde9df102a8c0332408b79f9c166f6b5b9676fd384681376ff2123c402532,de bai goc + loi Andy nguyen van (nguon yeu cau duy nhat)
+C nguon,docs/records/source/20261024_andy_qd117_good_enough_tiet_kiem_cong.md,MANG,1367,74c9ccdbafe458bdcca0fc67f7f69013f74b505e13894f1fd5a3041253596528,de bai goc + loi Andy nguyen van (nguon yeu cau duy nhat)
+C nguon,docs/records/source/20261024_andy_qd118_de_danh_anh_theo_muc_dich.md,MANG,1479,a041ee2559ccd81d5359bcf9175284cd050bd04061d5dd74e082cd2473ef19bf,de bai goc + loi Andy nguyen van (nguon yeu cau duy nhat)
+C nguon,docs/records/source/20261024_andy_qd119_lop_loi_linevue.md,MANG,3582,c7585fa09f994b41192ed15ede4a1d56ea517aba928ebbc7d700d6dee09e8ec5,de bai goc + loi Andy nguyen van (nguon yeu cau duy nhat)
+C nguon,docs/records/source/20261024_andy_qd120_khoa_thuoc_ontology_gt3.md,MANG,1904,076aedcad290310332542fffc0a37e89cd04928e3ff354eb70545bc900274246,de bai goc + loi Andy nguyen van (nguon yeu cau duy nhat)
+C nguon,docs/records/source/20261024_andy_qd121_duyet_fid018.md,MANG,926,985e81a4aa2721a1827d310a1f9009d0c18fcc239327a69e96ceb64e8c0005da,de bai goc + loi Andy nguyen van (nguon yeu cau duy nhat)
+C nguon,docs/records/source/20261024_andy_tach_f81_gate_ranking.md,MANG,1078,52d7eedc2f5c415694d6b54579bcb03277480ab5536c3ab75ec6d2a080e6bb39,de bai goc + loi Andy nguyen van (nguon yeu cau duy nhat)
+C nguon,docs/records/source/20261024_andy_uu_tien_b1_b2_proposal.md,MANG,1638,7956992a725b636e047116e6e882163fcc3af5720a8f525af9cd1e2efb01216e,de bai goc + loi Andy nguyen van (nguon yeu cau duy nhat)
+C nguon,docs/records/source/20261025_andy_nhan_xet_loi_linevue_ngoai_troi.md,MANG,1378,4d6c8536c86cefd0d533d47d26dfac75b0572f0ba984339b028afbaf33eefc60,de bai goc + loi Andy nguyen van (nguon yeu cau duy nhat)
+C nguon,docs/records/source/20261025_andy_qd122_spaced_vao_other.md,MANG,921,7f7a97135277b0716d5d242235475026164edbd80267e6b6111522f2cfd19735,de bai goc + loi Andy nguyen van (nguon yeu cau duy nhat)
+C nguon,docs/records/source/20261025_andy_qd123_lo_tang_mau_60.md,MANG,977,fd970f8e6c18933f9caa3d51873baa7ff2e453a6d3d009dea36b9924a5d4a85c,de bai goc + loi Andy nguyen van (nguon yeu cau duy nhat)
+C nguon,docs/records/source/20261025_andy_qd124_tach_welded.md,MANG,978,82c78bb9020424e3d6d0628c412fe30b86d40294628815a8af0fb07d4658a7a8,de bai goc + loi Andy nguyen van (nguon yeu cau duy nhat)
+C nguon,docs/records/source/20261025_andy_qd125_lop_mold.md,MANG,1243,d77f50ee54f059f7bda42a4a212163d08ef893e56f96c9d2199e69c1d1915df0,de bai goc + loi Andy nguyen van (nguon yeu cau duy nhat)
+C nguon,docs/records/source/20261025_andy_qd126_shadow.md,MANG,751,b8f37627d51331063c6f3e2664fc10954b1754e24e4a53b20e0f0759f5e4b14d,de bai goc + loi Andy nguyen van (nguon yeu cau duy nhat)
+C nguon,docs/records/source/20261025_andy_qd128_thuoc_gt3_v1_3.md,MANG,1404,151f00435517050ef5ec3fca51f1357b2e5eb1a90220bb0baa8e895c8e62938b,de bai goc + loi Andy nguyen van (nguon yeu cau duy nhat)
+C nguon,docs/records/source/20261025_andy_qd129_duyet_fid018_v1_2.md,MANG,993,74f4230afb54f3e2b53a3165d705b9a8ce45a4335d03e90fb13d5a96c0c459b5,de bai goc + loi Andy nguyen van (nguon yeu cau duy nhat)
+C nguon,docs/records/source/20261025_andy_qd130_duyet_exp053_v0_2.md,MANG,961,2b43edc1448020e42ec8119d6bbd9067542390c8b2e4a7dad1fa126bee41085f,de bai goc + loi Andy nguyen van (nguon yeu cau duy nhat)
+C nguon,docs/records/source/20261025_andy_qd131_hoan_n0_alias.md,MANG,1636,fbed88cc9eb739f8a4df054b3410a8cc1926c376546e9c5ecb98fe0c1e2358d5,de bai goc + loi Andy nguyen van (nguon yeu cau duy nhat)
+C nguon,docs/records/source/20261025_andy_qd132_duyet_rpt031.md,MANG,2878,452c539df7436e5ab8d121f3dd33efdb3e036bb1b3d14706435318ee5ae88713,de bai goc + loi Andy nguyen van (nguon yeu cau duy nhat)
+C nguon,docs/records/source/20261025_andy_qd133_topk_n2.md,MANG,1431,85910437fa8b5cbbcc4461a1f2b666fa91882c147949c922128a096a4809ed99,de bai goc + loi Andy nguyen van (nguon yeu cau duy nhat)
+C nguon,docs/records/source/20261025_andy_qd134_giu_chi_xet_cap.md,MANG,1559,1bb0386985d1536a14579ebb31cbfe1f3db46f457f852662769e0925cf15cd9e,de bai goc + loi Andy nguyen van (nguon yeu cau duy nhat)
+C nguon,docs/records/source/20261025_andy_qd135_proposal_rfdetr_o_cap.md,MANG,1991,39dae7edca8cdd9702a05d234d8eb2c836ad87f198ac713df0b8d6f96f6365a4,de bai goc + loi Andy nguyen van (nguon yeu cau duy nhat)
+C nguon,docs/records/source/20261025_andy_qd136_qwen_m2_p1_nw.md,MANG,1975,b6c5a5605254b0a20798a636b52a9ed308204f5c9281c3e1c84441ff3582e3d1,de bai goc + loi Andy nguyen van (nguon yeu cau duy nhat)
+C nguon,docs/records/source/20261025_andy_qd137_p0_mr_2x2.md,MANG,1257,06d9f014dfb44d7f7c34e77cab13a3a049e86f34d585bea0fe6d4b35ecf2a809,de bai goc + loi Andy nguyen van (nguon yeu cau duy nhat)
+C nguon,docs/records/source/20261025_andy_qd138_gpt_theo_doan_truoc.md,MANG,1694,d8e1ab493034cd8b1ea4c4c397f3bbb6c7de8cca4ee1560ffda83298a01c8acb,de bai goc + loi Andy nguyen van (nguon yeu cau duy nhat)
+C nguon,docs/records/source/20261025_andy_qd139_r3_co_dieu_kien.md,MANG,1556,4d340096fe1bc206459047162610697325a65c5da825fe3626861e132ccbfea9,de bai goc + loi Andy nguyen van (nguon yeu cau duy nhat)
+C nguon,docs/records/source/20261025_andy_qd140_r5_kho_sach.md,MANG,1397,c5a50d8a122b01005a31c8d4113261e33f6728189fe9e5ab18a99607889911ec,de bai goc + loi Andy nguyen van (nguon yeu cau duy nhat)
+C nguon,docs/records/source/20261025_andy_qd141_r6_r9.md,MANG,1371,621d3216ff8e9b048d02701b76792773e8545121c246b36219f0fd956ad8f3a5,de bai goc + loi Andy nguyen van (nguon yeu cau duy nhat)
+C nguon,docs/records/source/20261025_andy_qd142_cons043_gpt.md,MANG,1480,a8f0e8279217a2a25409ae5c56769c656e38768eaac57207f87daf693b9b1f36,de bai goc + loi Andy nguyen van (nguon yeu cau duy nhat)
+C nguon,docs/records/source/20261025_andy_qd143_duyet_fid018_v1_4.md,MANG,2175,0a927ab6ce7d55e7530381297b4f439529402acf65c9bb57d4d6b3cf29862ce2,de bai goc + loi Andy nguyen van (nguon yeu cau duy nhat)
+C nguon,docs/records/source/20261025_andy_qd144_duyet_exp054_055_056.md,MANG,1119,4d52b30ef675ccc7fa025a89ad13c8fdf1bd8e2b683c4b266ec571998502fd55,de bai goc + loi Andy nguyen van (nguon yeu cau duy nhat)
+C nguon,docs/records/source/20261026_andy_confirm_cost_exp054_b1.md,MANG,815,7d3756f2f3aa4d16fa2582d95a82fbf7db81ad0c42b0f616ec7ece525be0d7db,de bai goc + loi Andy nguyen van (nguon yeu cau duy nhat)
+C nguon,docs/records/source/20261026_andy_qd145_kho_s4_b0v.md,MANG,1458,8030b69ecc936eb9b95de8f39a4888132aa5cd0fada686049c52333a5cbff3e8,de bai goc + loi Andy nguyen van (nguon yeu cau duy nhat)
+C nguon,docs/records/source/20261026_andy_qd146_lo_trinh_deploy.md,MANG,1588,364b0351e5dc70fa9ff9f02bcf2e30463060ca86113e212c05b284f7a79eb02a,de bai goc + loi Andy nguyen van (nguon yeu cau duy nhat)
+C nguon,docs/records/source/20261026_andy_qd147_jira_b_epic.md,MANG,1530,484fdbc347a3a5c593ccf10b7560bfe4a20fa8cb36c789606359945f2cce8152,de bai goc + loi Andy nguyen van (nguon yeu cau duy nhat)
+C nguon,docs/records/source/20261026_andy_qd148_fid019_a_khong_video_moi.md,MANG,1526,285a544bd877fbaae42abb45517e4b0e9c087942c23833fecbc4cb833fc79c07,de bai goc + loi Andy nguyen van (nguon yeu cau duy nhat)
+C nguon,docs/records/source/20261026_andy_qd149_cons046_gold_khoi.md,MANG,2438,b5a291f7e8464f3a9bb138a47f6ed5d882652495073405f0f1275793b7e28632,de bai goc + loi Andy nguyen van (nguon yeu cau duy nhat)
+C nguon,docs/records/source/20261026_andy_qd150_fid019_doc_lap_approved.md,MANG,2032,42ac53cb708299a7c1649a49c980904944c88beccb6ede4d15fffd428117f3f5,de bai goc + loi Andy nguyen van (nguon yeu cau duy nhat)
+C nguon,docs/records/source/20261026_andy_qd151_duyet_exp059_exp060.md,MANG,1303,61969bf26345c9537ca44d505278836e87b88f596372fb7dfd42803a0692c69a,de bai goc + loi Andy nguyen van (nguon yeu cau duy nhat)
+C nguon,docs/records/source/20261027_andy_3_loai_duong_kinh_day.md,MANG,645,4b7e96411840b38e6e2795b0b63aa7cd698cc7eb2dbb67a610395a5782b7ab89,de bai goc + loi Andy nguyen van (nguon yeu cau duy nhat)
+C nguon,docs/records/source/20261027_andy_4_rui_ro_uu_tien.md,MANG,336,1f433a02c451912dc356c72cdb360d7a36183d3a6a1bccdc17fc1e4e6cae49ca,de bai goc + loi Andy nguyen van (nguon yeu cau duy nhat)
+C nguon,docs/records/source/20261027_andy_7_tham_so_kinectrics_muc_tieu_lop.md,MANG,1545,09814c2c665203681221ba4e357f4ab53837e80f692a4cfc254ad7cf28385245,de bai goc + loi Andy nguyen van (nguon yeu cau duy nhat)
+C nguon,docs/records/source/20261027_andy_cong_nghe_zeroshot_hydro_can_bang_chat_loc.md,MANG,1671,bd9e1368bdcd1c0247b6969a6fd8187311eeeea22e3652c9396236df2081267e,de bai goc + loi Andy nguyen van (nguon yeu cau duy nhat)
+C nguon,docs/records/source/20261027_andy_giai_doan_moi_linevue_khao_sat_dataset_classes.md,MANG,3425,6adf8018b52a21b5221da180000ffffe9c23961feb0e358598e4b97c6c127fab,de bai goc + loi Andy nguyen van (nguon yeu cau duy nhat)
+C nguon,docs/records/source/20261027_andy_hydro_kinectrics_giay_phep_day_nen_camera.md,MANG,1770,d487b06749d7a5a2ed0adb8c4bb406d2790ef43f9b47ba43f944a0eefb6a9794,de bai goc + loi Andy nguyen van (nguon yeu cau duy nhat)
+C nguon,docs/records/source/20261027_andy_hydro_nen_huan_luyen_ket_hop_linevue.md,MANG,1249,0cbe6090d31662d3c942c44a30e9824c8b3132cc829b6b2eee69329c739f6aad,de bai goc + loi Andy nguyen van (nguon yeu cau duy nhat)
+C nguon,docs/records/source/20261027_andy_kinectrics_khong_cung_cap_tu_tim_hieu.md,MANG,1037,e90dbb5cd9de9f3d4d8439428181919a4bc01a12eebe3df9aa8a24e1e317e52a,de bai goc + loi Andy nguyen van (nguon yeu cau duy nhat)
+C nguon,docs/records/source/20261027_andy_linevue_robot_camera_co_dinh.md,MANG,1350,1aa035959062ad4b0a45b93af6bcac6e61d895182679d2151a69309373a69b43,de bai goc + loi Andy nguyen van (nguon yeu cau duy nhat)
+C nguon,docs/records/source/20261027_andy_linevue_robot_camera_co_dinh.png,MANG,879518,9f7564c8792b251e5a16771e6e09d0e87a9535ff605ee360f9e692a94c8e6fb0,de bai goc + loi Andy nguyen van (nguon yeu cau duy nhat)
+C nguon,docs/records/source/20261027_andy_lop_quan_trong_crushed_scratch_discoloration.md,MANG,2307,c9d7f3e6a6ce59243658b2b6abe140ef7071a48f6600021a28fb60093c372d9d,de bai goc + loi Andy nguyen van (nguon yeu cau duy nhat)
+C nguon,docs/records/source/20261027_andy_nhu_cau_kinectrics_quy_trinh_dan_nhan.md,MANG,1322,57821d466698041507847e5750d407d8f952b1ed8ee95f2e5f6b376ec83c5180,de bai goc + loi Andy nguyen van (nguon yeu cau duy nhat)
+C nguon,docs/records/source/20261027_andy_qd152_153_nhan_nhan_sua_va_huong_rfdetr.md,MANG,1163,270d7483d95299bea995f9b532cbcd1be495082994fe46ec257cbfba09ca241e,de bai goc + loi Andy nguyen van (nguon yeu cau duy nhat)
+C nguon,docs/records/source/20261027_andy_qd154_ke_hoach_sau_cons048.md,MANG,1107,276ca7f2b49444f4eb27eaf639e039d4f9ae700ce716de42034b2a501e6cf158,de bai goc + loi Andy nguyen van (nguon yeu cau duy nhat)
+C nguon,docs/records/source/20261027_andy_qd155_bo_task43_gop_d3.md,MANG,414,dc585673cb078b6bc373e33f84a9698ad77e287450dfc3ae494c3f8c522ae73a,de bai goc + loi Andy nguyen van (nguon yeu cau duy nhat)
+C nguon,docs/records/source/20261027_andy_qd156_chay_theo_ke_hoach.md,MANG,560,3868b2a3ace58e7ad63f1e1df87db84090c22d97b28ae2c92d2633b08874ac7d,de bai goc + loi Andy nguyen van (nguon yeu cau duy nhat)
+C nguon,docs/records/source/20261027_andy_qd157_ket_luan_cons049.md,MANG,608,d3794a48bb9d40e55674db8b10b5c885867c99ec06417d195aa8ec437f8b2ea3,de bai goc + loi Andy nguyen van (nguon yeu cau duy nhat)
+C nguon,docs/records/source/20261027_andy_qd158_tach_mold_phuong_an_b.md,MANG,694,7384cf3ddab1f1e83448caae3d73865aaf3abcc8eee1ccc6c5cc177d5187a2c7,de bai goc + loi Andy nguyen van (nguon yeu cau duy nhat)
+C nguon,docs/records/source/20261027_andy_qd159_160_khong_chuyen_gia_ngoai_gop_mold.md,MANG,1158,31239556c9a3df879343f761b482aad1552bbcedbefc77f762b5ecd18b33e8a5,de bai goc + loi Andy nguyen van (nguon yeu cau duy nhat)
+C nguon,docs/records/source/20261027_andy_trong_tam_nghien_cuu_dataset_classes_gold.md,MANG,1617,5da4d6a1680268b3682f4390ac70e8510be7159a3d914002e90a41c81f7fa8c7,de bai goc + loi Andy nguyen van (nguon yeu cau duy nhat)
+C nguon,docs/records/source/20261027_andy_vet_den_doc_soi_deposit_hay_ban.md,MANG,2626,197bfadac777a15fc7edc00f7faa638119b2348195b3f4c1ac545a805b0ca3d0,de bai goc + loi Andy nguyen van (nguon yeu cau duy nhat)
+C nguon,docs/records/source/20261028_andy_cons051_tu_van_linevue_new.md,MANG,2045,1fc085f7ce750e2ad6088a585db1d334bb3bed8268d6d5c815a3b01c96d3af9e,de bai goc + loi Andy nguyen van (nguon yeu cau duy nhat)
+C nguon,docs/records/source/20261028_andy_qd163_gom_dataset_ve_lvl.md,MANG,1440,8587c483776884b02981c4cdf94321ef20f69956a1918a761f3a6e7abcbb6518,de bai goc + loi Andy nguyen van (nguon yeu cau duy nhat)
+C nguon,docs/records/source/20261028_andy_qd164_hydro_chuan_other_deposit_overheating.md,MANG,8541,a9e43eed5cbcce5cb7d838fd4f8a668c1f9f8de9340a8e89df37c49ccfab148f,de bai goc + loi Andy nguyen van (nguon yeu cau duy nhat)
+C nguon,docs/records/source/20261028_andy_rpt037_dataset_ground_truth_chuan_hydro.md,MANG,5523,f94711a5ffb7f0b3f5d2a16ba7eb1ad646ba731da63a29be0f9419a6dcfd1d20,de bai goc + loi Andy nguyen van (nguon yeu cau duy nhat)
+C nguon,docs/records/source/PIPELINE LINEVUE.md,MANG,5098,32cdc48da9b14d95b3424421cf685dbd8e6a1e45b68c52b97c2aac14a95e8451,de bai goc + loi Andy nguyen van (nguon yeu cau duy nhat)
+D ho so hieu luc,docs/records/reports/LVL-RPT-037_20261028_DATASET_GROUND_TRUTH_LINEVUE_NEW_CHUAN_HYDRO/LVL-RPT-037_DATASET_GROUND_TRUTH_LINEVUE_NEW_v0.1.docx,MANG,44087,819663667aeee7d5f5e5579b8f96fa00ad3e2343a4b3480b9bc87fdf0661624c,dataset + ground truth chuan Hydro
+D ho so hieu luc,docs/records/reports/LVL-RPT-037_20261028_DATASET_GROUND_TRUTH_LINEVUE_NEW_CHUAN_HYDRO/LVL-RPT-037_DATASET_GROUND_TRUTH_LINEVUE_NEW_v0.2.docx,MANG,46925,d54a3d0a89d57a6236254277bdfbe411c860ce8b7b867f341e699724c36548af,dataset + ground truth chuan Hydro
+D ho so hieu luc,docs/records/reports/LVL-RPT-037_20261028_DATASET_GROUND_TRUTH_LINEVUE_NEW_CHUAN_HYDRO/LVL-RPT-037_DATASET_GROUND_TRUTH_LINEVUE_NEW_v0.3.docx,MANG,49815,64acdc75c8e4dcdd25e60ea5b9f4aa2e4d383e30b0c942892c0fbc24c152c349,dataset + ground truth chuan Hydro
+D ho so hieu luc,docs/records/reports/LVL-RPT-037_20261028_DATASET_GROUND_TRUTH_LINEVUE_NEW_CHUAN_HYDRO/LVL-RPT-037_DATASET_GROUND_TRUTH_LINEVUE_NEW_v0.4.docx,MANG,50975,4db218232ce45cef28e9eece6df75a2ef9a8ff7dcad75c6a55a378db0dd08619,dataset + ground truth chuan Hydro
+D ho so hieu luc,docs/records/reports/LVL-RPT-037_20261028_DATASET_GROUND_TRUTH_LINEVUE_NEW_CHUAN_HYDRO/make_report.py,MANG,1081,4a37400157ae985f840689687b151be683c5b880bc08686064cd0e813b6329e2,dataset + ground truth chuan Hydro
+D ho so hieu luc,docs/records/reports/LVL-RPT-037_20261028_DATASET_GROUND_TRUTH_LINEVUE_NEW_CHUAN_HYDRO/README.md,MANG,25870,832698d953fcac10200772e79981c8c18de50568111d0d8daa5850b83c4bb64b,dataset + ground truth chuan Hydro
+D ho so hieu luc,docs/records/reports/LVL-RPT-037_20261028_DATASET_GROUND_TRUTH_LINEVUE_NEW_CHUAN_HYDRO/~$L-RPT-037_DATASET_GROUND_TRUTH_LINEVUE_NEW_v0.2.docx,MANG,162,c6cec1b1d47375e307ba0cf9a7470c43735a632dfffa3fa7f3a220e855d0bb0d,dataset + ground truth chuan Hydro
+D ho so hieu luc,docs/records/consultations/LVL-CONS-051_20261028_LINEVUE_NEW_ZEROSHOT_GOLD_LOP_MODEL_REQUEST.md,MANG,82287,05f8dea4c0d8e9ae88a61b68ce5b342b11b1d73641412590e01469aed852097b,tu van linevue_new
+D ho so hieu luc,docs/records/consultations/LVL-CONS-051/DANH_GIA_PHAN_2.md,MANG,28068,199572086e54d3c11b157b597faeb2efaae51c32cfbffb61423f8121dc1995a6,tra loi 3 AI + danh gia
+D ho so hieu luc,docs/records/consultations/LVL-CONS-051/gpt_bo_sung1.md,MANG,7243,de4aa0400caf74752a314f1d1d17f46e606b99d69e81ebd026f305a6b114743d,tra loi 3 AI + danh gia
+D ho so hieu luc,docs/records/consultations/LVL-CONS-051/gpt_phan1_v08.md,MANG,42784,1bc6fde1a822fe2154b7c47a526fc1b54946b0a7d9c44c51a86927bf07994ddd,tra loi 3 AI + danh gia
+D ho so hieu luc,docs/records/consultations/LVL-CONS-051/gpt_phan2_v08.md,MANG,39055,7129a585543454974bed11910aaac4e7acfa6fb5eae0d821500ef9921028d4f6,tra loi 3 AI + danh gia
+D ho so hieu luc,docs/records/consultations/LVL-CONS-051/grok_bo_sung1.md,MANG,3372,33fe974dc73f34733c13ad8b68c897970bf1641f15bcad7b6a421cda40d0c503,tra loi 3 AI + danh gia
+D ho so hieu luc,docs/records/consultations/LVL-CONS-051/grok_phan1_v08.md,MANG,12267,6b718f646f024459949fed5842c1d6d5f17160a9d18cd88e57750ef71b1bb6af,tra loi 3 AI + danh gia
+D ho so hieu luc,docs/records/consultations/LVL-CONS-051/grok_phan2_v08.md,MANG,7664,02e768b34b12ed486c7f94325e5d922ecb868706e825b56a593948a4fc097d87,tra loi 3 AI + danh gia
+D ho so hieu luc,docs/records/consultations/LVL-CONS-051/pilot_bo_sung1.md,MANG,5644,ecaf65d9e818acc055e0317c78d8d0281f051c4208a66b3cab94f46a3577fc01,tra loi 3 AI + danh gia
+D ho so hieu luc,docs/records/consultations/LVL-CONS-051/pilot_phan1_v04.md,MANG,5187,183a00c91781ba4629d122e34782e3e2da339b6d9eca5add4840a295eaec4803,tra loi 3 AI + danh gia
+D ho so hieu luc,docs/records/consultations/LVL-CONS-051/pilot_phan1_v08.md,MANG,7131,7726082b0cb5830ee051655eab0bae73ba59f5c80313a47d3da04d7cf4aeef2d,tra loi 3 AI + danh gia
+D ho so hieu luc,docs/records/consultations/LVL-CONS-051/pilot_phan2_v08.md,MANG,5482,4f9638b5f6d74d8f8a5a7cc5ee2e6faca1e133926c9474fb84187f52a41d5e3d,tra loi 3 AI + danh gia
+D ho so hieu luc,docs/records/references/LVL-REF-007_20261027_NGUON_VA_TU_KHOA_CHUAN_DATASET_GOLD.md,MANG,16404,89432395e1a56418f8956c406be1cb67aa299736cf24339afa3f55759208d5ab,nguon + tu khoa chuan dataset / gold
+D ho so hieu luc,docs/records/references/LVL-REF-007/goc/PGE_TD-1001M_Electric_Transmission_Preventive_Maintenance_Manual_2020.pdf,MANG,881517,cc35371e3251c4f949597d1ebd429b4bb1e91f600db880dd94c120f94e06fd0e,
+D ho so hieu luc,docs/records/references/LVL-REF-007/goc/PGE_TD-1001M_tr22_bang_uu_tien_day_dan.png,MANG,171303,8fb7a002dcf4639b36c1ae92c8c82e474c1f86352fcdc4f7e5fdd27c7e2cd534,
+D ho so hieu luc,docs/records/references/LVL-REF-007/goc/SCE_TIMP_trang48_dau_hieu_day_dan.png,MANG,158150,3c3f69f3cb35077cae98361b7460cb8a61ca0da2bd58e5254441e921ab95522a,
+D ho so hieu luc,docs/records/references/LVL-REF-007/goc/SCE_Transmission_Inspection_and_Maintenance_Program_TIMP.pdf,MANG,5094061,83070e47351830c4d65ffa286a4bb71c59e5a177c9b16b79dd1049787fed7945,
+D ho so hieu luc,docs/records/datasets/LVL-DS-001_20261011_HYDRO_CABLEINSPECT_AD.md,MANG,5225,26d86c24c7516920f9befcf6ab10e529f269b86375a8d106a04fe74ea3720a86,the dataset (du lieu that van o LVL)
+D ho so hieu luc,docs/records/datasets/LVL-DS-002_20261017_LINEVUE.md,MANG,20424,e850175f2e8d0605b78b56fc25ff55312f9525e117b309d625bec07b5d22dba0,the dataset (du lieu that van o LVL)
+D ho so hieu luc,docs/records/datasets/LVL-DS-003_20261028_RF100_CABLE_DAMAGE.md,MANG,2354,4a9459dc4318f080c525a212e3d3d3860c8cf221afb092694536c0ccb72c3f7d,the dataset (du lieu that van o LVL)
+D ho so hieu luc,docs/records/datasets/LVL-DS-004_20261028_CABLE_DAMAGE_ALGO.md,MANG,1942,4584b4ed5e5cd8e115ac9fa693e3b6d5ac3f065862fe28416d17ed90184065c9,the dataset (du lieu that van o LVL)
+D ho so hieu luc,docs/records/datasets/LVL-DS-005_20261028_TRANSMISSION_LINE_JAMES_HIF1G.md,MANG,1785,5999fac468c8cee56801e9a6a32022f2995fa45527927b8f8862183b2eba702b,the dataset (du lieu that van o LVL)
+D ho so hieu luc,docs/records/datasets/LVL-DS-006_20261028_HIGH_VOLTAGE_TRANSMISSION_LINES.md,MANG,1857,b26f2e5f1b85366a2d17d37f66402898ebb0c382c5bb4becfb9e485f6e9aef1e,the dataset (du lieu that van o LVL)
+D ho so hieu luc,docs/records/datasets/LVL-DS-007_20261028_MPCD_MULTICABLE_DRONE.md,MANG,2046,ee08c1c9469fbc0b5df2b4570c99090097daf912d3b71dc0f79889effcef9725,the dataset (du lieu that van o LVL)
+D ho so hieu luc,docs/records/datasets/LVL-DS-002/fig_mixed_groups.py,MANG,3586,88fb58dc7193e5816b3683ed4f0128297e9b2d0d6aec0d7d58aa7191caf6c33f,
+D ho so hieu luc,docs/records/datasets/LVL-DS-002/figs/andy_khoanh_inspection_09_a000.png,MANG,1536352,893867162ab2353655a0de46f19921d9a68c998427d7e7710abc4a64cc62e8c6,
+D ho so hieu luc,docs/records/datasets/LVL-DS-002/figs/andy_khoanh_inspection_09_a002.png,MANG,1128062,44cabe091af446795a8af2d7b0cd2667452b1a1caa95da0880700d13d051dfd9,
+D ho so hieu luc,docs/records/datasets/LVL-DS-002/figs/ds002_mixed_pu_inspection_04_a006.jpg,MANG,172735,f1b7becdd00e87a39b8b2af99d1070bac8cb62a37a58a89d3b6cce3efc8a4257,
+D ho so hieu luc,docs/records/datasets/LVL-DS-002/figs/ds002_mixed_pu_inspection_09_a000.jpg,MANG,377181,106c9107b95825454be14ac4bf8098b9e30d1f07d671d35238e2aaff2c4f7361,
+D ho so hieu luc,docs/records/datasets/LVL-DS-002/figs/ds002_mixed_pu_inspection_09_a002.jpg,MANG,99497,29f72ffe405047f64ce348d87e2e9533c1201ff3a01242187c39b9e1b21d42d0,
+D ho so hieu luc,docs/records/datasets/LVL-DS-002/mixed_groups.json,MANG,10144,143ec192e2e69b2798f93d8b69caff7fc8f902f4b82e2de2d7766404c29acd65,
+D ho so hieu luc,experiments/LVL-EXP-063_20261028_THU_GON_KHUNG_VIDEO/README.md,MANG_SUA,4918,cf8811da2eea97ef6ebe8b9520f384190c44af19b1225e379f0c1ef05343608c,-> ALN-EXP-001 (DRAFT)
+E khong mang,configs/pipeline_map.yaml,KHONG,29875,5eec7a008aebeba1b00cca915710b6c364a809b7bafe85943a529e8709cb3c19,ke hoach D cua LVL; ALN viet moi
+E khong mang,configs/projects/hydro_sim.project.yaml,KHONG,4926,45cceabdfe54a990fc60d8cb43db6860aa1e0402d2116fd213923afe5973d6fc,cau hinh v1.5; ALN viet moi (tham khao @tag)
+E khong mang,configs/projects/linevue.project.yaml,KHONG,15301,245715ede2642789293fd3569223b754ee7755c07555d5593df4a12461b83825,cau hinh v1.5; ALN viet moi (tham khao @tag)
+E khong mang,docs/features/LVL-FID-001_20261011_VLM_ZEROSHOT_BOX_BENCH.md,KHONG,18720,73c0a95a6c95b930fb6eff7d7ccd2cedc3a6749ce6837d05a2ae33f19cc769b9,tro link @lvl-v1.5-final; FID moi cho viec moi
+E khong mang,docs/features/LVL-FID-002_20261011_PROJECT_CLASS.md,KHONG,12790,9ad7efb85de29e44166b7347c5956b7c0c74c867e303dc1dfee4c65e5fd44de1,tro link @lvl-v1.5-final; FID moi cho viec moi
+E khong mang,docs/features/LVL-FID-003_20261011_GOLD_SET_CVAT.md,KHONG,23092,f0370a859d2cf541767e18a19cc79816a86ae05a88a613f52e712c711f5f8980,tro link @lvl-v1.5-final; FID moi cho viec moi
+E khong mang,docs/features/LVL-FID-004_20261011_SAM3_MASK_OBB.md,KHONG,31900,953b33602e54256a8ee5d5fe9556309a108e4382b1d160cf40b96afb3bcc7c00,tro link @lvl-v1.5-final; FID moi cho viec moi
+E khong mang,docs/features/LVL-FID-005_20261011_SCORE_GOLD_GOOD_ENOUGH.md,KHONG,15941,a1055ee87c2d4d44f09b369ed9fe15c81ee56005fcea34af4f3ed9ac4cee5d3a,tro link @lvl-v1.5-final; FID moi cho viec moi
+E khong mang,docs/features/LVL-FID-006_20261012_STAGE1_DRAFT_REVIEW_CVAT.md,KHONG,19007,1a90b459a72e798236efb332376c3f6bbffd9d46721196554f0282fdd4476ce5,tro link @lvl-v1.5-final; FID moi cho viec moi
+E khong mang,docs/features/LVL-FID-007_20261012_STAGE2_TRAIN_RETRAIN_GOLD.md,KHONG,57093,b3eab7a78914f1f8cceab498a0c203d8ba9aa09d74f08b0acbeb2ce3e9b9c3bf,tro link @lvl-v1.5-final; FID moi cho viec moi
+E khong mang,docs/features/LVL-FID-008_20261018_PIPELINE_MOT_NGUOI_DUNG.md,KHONG,69586,f21c4b8601efe8726c972260873623afbb5482865978b1b0f63cdaa26c5a0356,tro link @lvl-v1.5-final; FID moi cho viec moi
+E khong mang,docs/features/LVL-FID-009_20261011_DATA_SPLIT.md,KHONG,37341,b21704b9933efb368d0d984817fb726999fa7a66c41e9fc81ca05902c2fd4da2,tro link @lvl-v1.5-final; FID moi cho viec moi
+E khong mang,docs/features/LVL-FID-011_20261017_STAGE0_DETECT_DISCOVER.md,KHONG,8171,ac0d3cfb0afd5678d6d2d004397c25ed4fc7f468ee05a8856aac90d6a6e8a20f,tro link @lvl-v1.5-final; FID moi cho viec moi
+E khong mang,docs/features/LVL-FID-012_20261017_STAGE0_PIPELINE_CHINH_QWEN_SAM3.md,KHONG,38374,559eb4b67cafdafa1b4870cca07fd4966fe63a25191d31c90bbdaf767d6fd3a3,tro link @lvl-v1.5-final; FID moi cho viec moi
+E khong mang,docs/features/LVL-FID-013_20261017_STAGE0_THU_NGHIEM_THEM_DOI_CHUNG.md,KHONG,41089,49c33597d117af0ab7adca7806e28fa2c38739acbb70d7faf8001e6333144172,tro link @lvl-v1.5-final; FID moi cho viec moi
+E khong mang,docs/features/LVL-FID-014_20261018_KIEM_NHAN_CA_BIEN_GOLD.md,KHONG,37705,59141b15abc69fc3cabec8afb2c00e1ad46e27f845e1843872855f378453257f,tro link @lvl-v1.5-final; FID moi cho viec moi
+E khong mang,docs/features/LVL-FID-015_20261018_GOI_Y_NHAN_ANCHORS.md,KHONG,21843,fb1ef992224aa72eaa110191e184686aa9da70ff32b0ce6d455b861dd73b2c13,tro link @lvl-v1.5-final; FID moi cho viec moi
+E khong mang,docs/features/LVL-FID-016_20261018_CLASS_CARD_ONTOLOGY_2_TANG.md,KHONG,38498,261364f2434c81f6b2f26304df40c56216c6b029478830ce8376e4cd2a4911a3,tro link @lvl-v1.5-final; FID moi cho viec moi
+E khong mang,docs/features/LVL-FID-017_20261022_CAI_THIEN_NGUON_NHAP_LOCAL_LINEVUE.md,KHONG,86561,b02e1fa09d9a9333641d4142d39f7a7c3a11d13f60204167b5f4922f85cca8e2,tro link @lvl-v1.5-final; FID moi cho viec moi
+E khong mang,docs/features/LVL-FID-018_20261024_STAGE0_TRON_VONG_CLASS_CARD_V2.md,KHONG,95458,6cb9a281903058ae66ef8d30ceb5760cc3d8c22ca0b1e8f219de7d635c9473bb,tro link @lvl-v1.5-final; FID moi cho viec moi
+E khong mang,docs/features/LVL-FID-019_20261026_TICH_HOP_PIPELINE_VONG_LOI_LINEVUE.md,KHONG,41003,75fe57df9b3183c32019fdba9c0c68f2d708b0ad0875745b1ab239fa2a11c764,tro link @lvl-v1.5-final; FID moi cho viec moi
+E khong mang,PROJECT_STATUS.md,KHONG,1226036,f4aa5a84090d1dfea9d26a0fe023610114a3216c65366e2ba450cca7a69a3866,trich QD 161-170 + viec mo con hieu luc vao file moi

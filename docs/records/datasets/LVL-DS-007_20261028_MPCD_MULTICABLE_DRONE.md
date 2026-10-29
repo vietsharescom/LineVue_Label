@@ -1,6 +1,7 @@
 # LVL-DS-007 — MPCD (Merged Public Power Cable Dataset, PowerLine-MTYOLO) — ảnh drone: sợi đứt + mask cáp
-ID: LVL-DS-007 | Version: v0.1 | Status: DRAFT | Date: 2026-10-28
-Đường dẫn: `data/raw/mpcd_multicable/` (ngoài git) — chép từ `C:\Users\PC\Downloads\NewData\MulticableData` bằng [scripts/gom_dataset_ngoai.py](../../../scripts/gom_dataset_ngoai.py) (bỏ 4 tệp `.cache` pickle — không tin cậy); `COPY_MANIFEST.json` trong thư mục. QĐ 163 (Andy #2065).
+ID: LVL-DS-007 | Version: v0.2 | Status: DRAFT — **TẠM BỎ KHỎI KẾ HOẠCH** | Date: 2026-10-28
+**ĐÍNH CHÍNH v0.2 (2026-10-28, kiểm kê V0 — LVL-RPT-040 §4b.3b; Andy #2196 "ok all"):** `data/raw/mpcd_multicable/` **không tồn tại**; nguồn `C:\Users\PC\Downloads\NewData\MulticableData` **không còn** (NewData chỉ còn `Andytest\`); không thấy `*multicable*` / `*mpcd*` trong Downloads / Desktop / Documents / `_inbox`. Quyết định: **tạm bỏ khỏi kế hoạch** (AutoLine không dùng) tới khi Andy có lại bản; licence dữ liệu vẫn chưa kiểm.
+Đường dẫn (bản v0.1, không có trên đĩa): `data/raw/mpcd_multicable/` (ngoài git) — chép từ `C:\Users\PC\Downloads\NewData\MulticableData` bằng [scripts/gom_dataset_ngoai.py](../../../scripts/gom_dataset_ngoai.py) (bỏ 4 tệp `.cache` pickle — không tin cậy); `COPY_MANIFEST.json` trong thư mục. QĐ 163 (Andy #2065).
 
 | Mục | Giá trị |
 |---|---|

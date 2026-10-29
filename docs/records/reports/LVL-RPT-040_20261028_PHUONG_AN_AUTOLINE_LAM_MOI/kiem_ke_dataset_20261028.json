@@ -1,0 +1,89 @@
+{
+ "ngay": "2026-10-28",
+ "cach": "so danh sach tep + sha256 tung tep (chi doc)",
+ "cap": [
+  {
+   "a": "cable damage.v1i.coco",
+   "b": "rf100_cable_damage",
+   "files_a": 1323,
+   "files_b": 1324,
+   "images_a": 1318,
+   "images_b": 1318,
+   "dirs_a": [
+    "test",
+    "train",
+    "valid"
+   ],
+   "dirs_b": [
+    "test",
+    "train",
+    "valid"
+   ],
+   "same_path_same_hash": 1323,
+   "distinct_content_a": 1323,
+   "distinct_content_b": 1324,
+   "content_shared": 1323,
+   "only_a_content": 0,
+   "only_b_content": 1,
+   "only_a_examples": [],
+   "only_b_examples": [
+    "COPY_MANIFEST.json"
+   ]
+  },
+  {
+   "a": "cable-damage-algo.v1i.coco",
+   "b": "cable_damage_algo",
+   "files_a": 2005,
+   "files_b": 2006,
+   "images_a": 2000,
+   "images_b": 2000,
+   "dirs_a": [
+    "test",
+    "train",
+    "valid"
+   ],
+   "dirs_b": [
+    "test",
+    "train",
+    "valid"
+   ],
+   "same_path_same_hash": 2005,
+   "distinct_content_a": 2005,
+   "distinct_content_b": 2006,
+   "content_shared": 2005,
+   "only_a_content": 0,
+   "only_b_content": 1,
+   "only_a_examples": [],
+   "only_b_examples": [
+    "COPY_MANIFEST.json"
+   ]
+  },
+  {
+   "a": "D:/LineVue_Label/data/raw/High voltage transmission lines.v1i.coco",
+   "b": "D:/Auto_Label/data/raw/high-voltage-transmission-lines.v1i.coco",
+   "files_a": 1283,
+   "files_b": 1283,
+   "images_a": 1278,
+   "images_b": 1278,
+   "dirs_a": [
+    "test",
+    "train",
+    "valid"
+   ],
+   "dirs_b": [
+    "test",
+    "train",
+    "valid"
+   ],
+   "same_path_same_hash": 1283,
+   "distinct_content_a": 1283,
+   "distinct_content_b": 1283,
+   "content_shared": 1283,
+   "only_a_content": 0,
+   "only_b_content": 0,
+   "only_a_examples": [],
+   "only_b_examples": []
+  }
+ ],
+ "ghi_chu": "2 cap dau (cable damage.v1i.coco, cable-damage-algo.v1i.coco) = ban trung hoan toan DS-003 / DS-004; so lai truoc khi xoa (1323/1323, 2005/2005) roi XOA theo Andy #2196 ok all"
+}
